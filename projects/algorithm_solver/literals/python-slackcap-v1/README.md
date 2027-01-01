@@ -1,6 +1,6 @@
 # python-slackcap-v1: bounded relaxation of the per-program caps for the Python repair (board item 74, T4)
 
-[Freeze](FREEZE.md) `8275f594b`. **Review:** a fresh-context Claude subagent stood in for codex, who is out until
+[Freeze](FREEZE.doc.jsonl) `8275f594b`. **Review:** a fresh-context Claude subagent stood in for codex, who is out until
 2026-10-30, and found no blocker. The run started at 15:28:07Z and ended at 15:43:09Z on cores 0, 1, 2 and 4. Each arm
 used its 900 s budget, and all exited 0.
 

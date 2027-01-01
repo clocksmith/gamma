@@ -1,0 +1,139 @@
+{"type":"document","version":1,"sha256":"7c6782a9aa7370c379ee63e5a70d0d765dddd3a74bed7b6bb0575ed3e7af809a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item 33: all-substring character-fraction relaxation"}
+{"type":"break"}
+{"type":"text","text":"2026-10-23. Frozen execution contract after root and independent synthetic"}
+{"type":"text","text":"review; launch awaits Claude review and release of item 30 cores 0/1. No corpus access occurred during design. This is the"}
+{"type":"text","text":"next candidate-space extension after item 28; it does not alter that run."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed question and populations"}
+{"type":"break"}
+{"type":"text","text":"On the two original item 13 fit-only populations, can any dictionary of at most"}
+{"type":"text","text":"256 exact literal entries attain C/T <= 10%, where C is single-character"}
+{"type":"text","text":"selections and T is all eight-bit selections? The objective is F = 10C - T."}
+{"type":"text","text":"Only a positive independently replayed integer lower bound rules this out."}
+{"type":"break"}
+{"type":"text","text":"Use exactly the 300 fit IDs and source hashes inherited through"}
+{"type":"text","text":"[item 28's contract](../all-length-fraction-v1/contract.json): R/control-256 and"}
+{"type":"text","text":"naming/scope_joint-256. Load only each `fit-sources.json` and seed dictionary."}
+{"type":"text","text":"Check every selected source against the pinned item 13 qualification receipt."}
+{"type":"text","text":"No source execution, rewriting, validation source load, protected population"}
+{"type":"text","text":"access, ledger/catalog write, promotion, training, publication or deployment."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Complete candidate class and mathematical restriction"}
+{"type":"break"}
+{"type":"text","text":"All nonempty exact substrings occurring in at least one selected source are"}
+{"type":"text","text":"eligible, at every length, except the frozen complete-fit-source and extracted"}
+{"type":"text","text":"solve-definition/body bans from the inherited `forbidden_strings` procedure."}
+{"type":"text","text":"One-owner entries are included. Occurring characters are optional entries"}
+{"type":"text","text":"charged against the same 256 slots. There are no mandatory entries, length"}
+{"type":"text","text":"ceilings, top-k pool cuts, occurrence caps, or source exclusions. Unused seed"}
+{"type":"text","text":"entries are removed without changing its encoding objective."}
+{"type":"break"}
+{"type":"text","text":"[DRAFT.md](DRAFT.md) gives the derivation and complete implicit representation."}
+{"type":"text","text":"All occurrence constraints at the same source start share a multiplier."}
+{"type":"text","text":"This restricts the dual family while preserving the full primal substring"}
+{"type":"text","text":"space. For q >= 0 and D = 1,000,000, the certificate is"}
+{"type":"break"}
+{"type":"text","text":"    ceil((sum exact relaxed path numerators - top-256 word weights)/D)."}
+{"type":"break"}
+{"type":"text","text":"A compressed suffix-array interval/depth group stores all words sharing the"}
+{"type":"text","text":"same occurrence-start set, with exact multiplicity after bans. Top-256 selection"}
+{"type":"text","text":"counts multiplicities, including many alternative lengths in a one-owner"}
+{"type":"field","key":"group. This can make the start-tied bound weak","space":" ","value":"a nonpositive result is"}
+{"type":"text","text":"inconclusive about primal reachability, even when no actual dictionary reaches"}
+{"type":"text","text":"10%. A future length-binned/group-sensitive dual is outside this run."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed search and witness procedure"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Start every multiplier at zero. Each iteration quantizes lambda by floor to"}
+{"type":"text","text":"  nonnegative Python integers q, computes the exact heap-DP certificate, and"}
+{"type":"text","text":"  retains the strictly best numerator; ties retain the earlier iterate."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Use the exact minimizing path's start indicator minus the selected words'"}
+{"type":"text","text":"  occurrence counts as the dual ascent supergradient. Group selections are"}
+{"type":"text","text":"  ordered by decreasing weight then deterministic group ID. Path ties choose"}
+{"type":"text","text":"  the smallest endpoint. Selected multiplicities use suffix-rank range adds."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Theta starts at 1 and halves after 30 iterations without a strict improvement."}
+{"type":"text","text":"  The projected step from q/D is theta*(upper - current bound)/squared gradient"}
+{"type":"text","text":"  norm. The feasible seed or a strictly improved generated dictionary supplies"}
+{"type":"text","text":"  the upper bound. Reject nonfinite/negative multipliers. No random restarts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every 25 iterations, including iteration zero, try two dictionaries from"}
+{"type":"text","text":"  selected groups: the shortest allowed depths and the longest allowed depths."}
+{"type":"text","text":"  Within each group, use increasing or decreasing depth, respectively, skipping"}
+{"type":"text","text":"  exact bans. Each contains at most 256 distinct words. Evaluate the inherited"}
+{"type":"text","text":"  exact min-F encoder with its fewest-selection/entry-ID tie rules. Incomplete"}
+{"type":"text","text":"  coverage is an infeasible attempt; no uncharged repair is added."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Retain seed, best feasible, and best generated dictionaries. Stop at 2,000"}
+{"type":"text","text":"  completed iterations, at the first iteration boundary after 1,200 seconds of"}
+{"type":"text","text":"  ascent, zero gradient norm, or equality of integer lower and feasible upper"}
+{"type":"text","text":"  bounds. Zero norm is labeled `restricted_dual_stationary`; only bound/upper"}
+{"type":"text","text":"  equality is labeled `exact_primal_optimum_certificate`. The hard whole-job"}
+{"type":"text","text":"  cap below also covers an expensive last iteration."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Before accepting a worker result, independently validate suffix order/LCP,"}
+{"type":"text","text":"  all interval/depth groups, full distinct-word count, every exact ban and"}
+{"type":"text","text":"  top-256 multiplicity. Independently replay integer paths using a segment"}
+{"type":"text","text":"  tree and compare the exact numerator. No floating-point tolerance is evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Resources and failure behavior"}
+{"type":"break"}
+{"type":"field","key":"Two queued workers","space":" ","value":"R on core 0, naming on core 1; OMP_NUM_THREADS=1 and"}
+{"type":"text","text":"OPENBLAS_NUM_THREADS=1. Each worker has an 8 GiB address-space limit. The"}
+{"type":"text","text":"`supervise.py` deadline is 2,400 seconds from job start and covers metadata and"}
+{"type":"text","text":"private hash checks, worker loading, bans, suffix construction, all ascent,"}
+{"type":"text","text":"independent replay, exact packet/cost output and final aggregation. Each worker"}
+{"type":"text","text":"also receives that same absolute deadline and an alarm. The supervisor kills"}
+{"type":"text","text":"both worker process groups, including parser descendants, on any failure."}
+{"type":"text","text":"Python optimized mode and PYTHONOPTIMIZE are explicitly rejected."}
+{"type":"break"}
+{"type":"text","text":"Memory failure, timeout, process error, missing coverage or certificate mismatch"}
+{"type":"text","text":"leaves a failure record. No implicit group or ban is clipped and no partial"}
+{"type":"text","text":"worker result is promoted as a completed whole-job certificate. All artifacts"}
+{"type":"text","text":"remain private under the selected fresh output directory."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Recorded outputs and independent report requirements"}
+{"type":"break"}
+{"type":"field","key":"Private artifacts","space":" ","value":"traces, q JSON and hash, exact bound accounting, group/word"}
+{"type":"text","text":"counts, source identities, seed/best/generated vocabularies and encoded packets,"}
+{"type":"text","text":"per-program costs, complete dictionary/packet/decoder storage, entry length and"}
+{"type":"text","text":"one-owner counts, runtime and retained failure records. No source strings,"}
+{"type":"text","text":"vocabulary entries, packet sequences or multipliers enter public evidence."}
+{"type":"break"}
+{"type":"text","text":"An independent report must reload the pinned fit-only sources, rebuild the"}
+{"type":"text","text":"implicit index and exact bans, verify the q hash, replay the integer certificate,"}
+{"type":"text","text":"and independently decode/recount every reported witness packet and cost. It"}
+{"type":"text","text":"must check exact source hashes against the pinned qualification receipt and"}
+{"type":"text","text":"require the supervisor's complete result. M1 semantic reuse is unassessed:"}
+{"type":"text","text":"near-whole/one-owner chunks passing exact bans are relaxation witnesses only."}
+{"type":"text","text":"Source bodies cannot be disguised as helpers to claim a milestone."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Registered predictions and acceptance checks"}
+{"type":"break"}
+{"type":"text","text":"Predictions, recorded before any corpus query:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Both arms finish at least one independently replayed certificate within the"}
+{"type":"text","text":"   hard resource caps, without materializing the quadratic distinct-word pool."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"At least one arm has a positive integer lower bound. This is a low-confidence"}
+{"type":"text","text":"   scope-extension hypothesis; the start-tied multiplier restriction may make"}
+{"type":"text","text":"   both bounds nonpositive despite the positive shared-pool item 28 results."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Neither arm's generated dictionary reaches F <= 0. Any counterexample must"}
+{"type":"text","text":"   be reported with exact decode/cost evidence and an explicit unresolved"}
+{"type":"text","text":"   semantic reuse audit, not suppressed or called M1-qualified."}
+{"type":"break"}
+{"type":"text","text":"Acceptance requires full-pool partition proof, exact integer replay, fit-only"}
+{"type":"text","text":"source identity, explicit complete/failure status, all witness costs, and an"}
+{"type":"text","text":"honest prediction verdict. No prediction is required to hold for a valid run."}
+{"type":"text","text":"A positive bound applies only to the named fixed 300-source population and"}
+{"type":"text","text":"its full-substring class; it does not close M1 on 500, other rewrites/subsets,"}
+{"type":"text","text":"quantile gates, human fluency, autonomous solving, or publication rights."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Synthetic checks and provenance"}
+{"type":"break"}
+{"type":"field","key":"Eleven tests pass under system Python before freeze","space":" ","value":"180 randomized full-pool"}
+{"type":"text","text":"and old explicit-dual comparisons, 40 exhaustive tiny dictionary searches,"}
+{"type":"text","text":"repetition/prefix/duplicate suffixes, exact bans, one-owner/near-whole words,"}
+{"type":"text","text":"large integers, corruption rejection, bounded optimizer checks, and actual"}
+{"type":"text","text":"worker process timeout/failure checks. The tests open no research corpus."}
+{"type":"text","text":"The same eleven focused tests also pass under the pinned Python runtime."}
+{"type":"break"}
+{"type":"text","text":"`make_contract.py` inherits existing private-file identities without opening"}
+{"type":"text","text":"private files, hashes only code/docs/runtime metadata, and records this freeze."}
+{"type":"text","text":"Component intent is preserved; no component boundary or owner gate changes."}

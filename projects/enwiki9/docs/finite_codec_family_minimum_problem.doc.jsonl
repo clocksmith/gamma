@@ -1,0 +1,64 @@
+{"type":"document","version":1,"sha256":"b58fdab2998bd8edc99af9d391982fb71f2acbaf3ce2b9ae913820cbd083832e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"FCFM-1: Finite Codec-Family Minimum"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Given"}
+{"type":"break"}
+{"type":"text","text":"Let `X` be a finite byte string and let"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Theta = (theta_1, ..., theta_m)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"be a finite totally ordered list of codec descriptions. For every `theta`:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`E_theta` is a deterministic encoder;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"`D_theta` is a deterministic decoder;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"`c(theta)` is a nonnegative counted fixed cost;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"`r(theta)` is a nonnegative resource vector;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"every operation has finite exact semantics."}
+{"type":"break"}
+{"type":"text","text":"An admissible description satisfies"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"D_theta(E_theta(X)) = X."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Define"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"L(theta) = |E_theta(X)| + c(theta)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Resource vectors are ordered by a supplied total preorder `<=_R`. Codec"}
+{"type":"text","text":"descriptions have a canonical finite serialization."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Construct a finite algorithm that returns an admissible `theta*` minimizing"}
+{"type":"text","text":"   `L(theta)` over all of `Theta`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Among equal-length minimizers, require minimum resource rank and then the"}
+{"type":"text","text":"   lexicographically first canonical serialization. Prove uniqueness."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Construct a certificate containing the hash of `X`, the ordered family,"}
+{"type":"text","text":"   every encoded length and hash, every decoded hash, and the selected member."}
+{"type":"text","text":"   Give a deterministic verifier."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Prove that the verifier establishes global, not local, optimality over the"}
+{"type":"text","text":"   declared family."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Suppose every admissible member decodes to an identical finite source"}
+{"type":"text","text":"   closure and all selected builds reproduce fixed executable and model hashes."}
+{"type":"text","text":"   Prove exact codec-function transfer."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Derive the exact counted package difference between two members when their"}
+{"type":"text","text":"   non-container fixed costs agree."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"State precisely what the result does not prove about codec descriptions"}
+{"type":"text","text":"   outside `Theta`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen enwiki9 instance"}
+{"type":"break"}
+{"type":"text","text":"`X` is the canonical 819,200-byte Compact5 NNCP source tar. `Theta` is the"}
+{"type":"text","text":"finite XZ family serialized by"}
+{"type":"text","text":"`tools/finite_xz_family_minimum.py`. All members use one x86 filter followed by"}
+{"type":"text","text":"one LZMA2 filter. The objective is compressed payload length, then declared"}
+{"type":"text","text":"dictionary bytes, then canonical parameter text."}
+{"type":"break"}
+{"type":"text","text":"The theorem receives no Hutter score credit by itself. Native archive,"}
+{"type":"text","text":"roundtrip, determinism, runtime, memory, and complete package accounting remain"}
+{"type":"text","text":"mandatory."}

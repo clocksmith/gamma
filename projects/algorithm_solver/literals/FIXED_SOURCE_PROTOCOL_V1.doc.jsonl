@@ -1,0 +1,65 @@
+{"type":"document","version":1,"sha256":"e4ca7f8c5a6db1e365da684f47fed4a2993478b2c138f544d6123fd586264cb2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Fixed canonical source comparison v1 (proposed)"}
+{"type":"break"}
+{"type":"text","text":"**Status:** run once as [fixed-source-v1](fixed-source-v1/FREEZE.md). Its frozen rules and [results](fixed-source-v1/RESULTS.md) are the record of that run."}
+{"type":"break"}
+{"type":"text","text":"Freeze the manifest, policy, metrics, baseline implementations and analysis plan"}
+{"type":"text","text":"before execution. This is a protocol, not a run or an approved promotion gate."}
+{"type":"text","text":"It asks how compactly fixed source can be represented, not whether it transfers to"}
+{"type":"text","text":"unseen source, how well a model solves new problems, or how quickly a person enters it."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Hypotheses"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Given the same maximum entry count, entry length and stored dictionary"}
+{"type":"text","text":"   bytes, structured reusable literals lower aggregate emissions on this fixed"}
+{"type":"text","text":"   canonical corpus relative to the strongest matched BPE/frequency baseline,"}
+{"type":"text","text":"   while preserving exact reconstruction of all programs."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"For matched JavaScript/Python tasks, one shared literal dictionary can beat"}
+{"type":"text","text":"   two language-specific dictionaries on the same objective under an equal"}
+{"type":"text","text":"   **total** entry/byte budget. Shared vocabulary is an empirical question, not a"}
+{"type":"text","text":"   premise. Report each language as well as the pooled result."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs, arms and measurements"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Pin a manifest with one immutable canonical byte sequence per task and language,"}
+{"type":"text","text":"  source hash and provenance. Build and measure every codebook on this same"}
+{"type":"text","text":"  complete paired corpus. This is an in-sample optimization; do not open a holdout."}
+{"type":"text","text":"  No rewrites, macro expansion, injected wrappers, or raw escape. Every selection"}
+{"type":"text","text":"  expands to exactly its stored bytes. Alternate source versions are a separate"}
+{"type":"text","text":"  experiment."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Freeze a grid of at-most entry slots `K`, max UTF-8 entry length `L`, and"}
+{"type":"text","text":"  at-most dictionary bytes `B`, before evaluation. Charge the actual serialized"}
+{"type":"text","text":"  dictionaries including framing. Measure literal payload emissions, emitted"}
+{"type":"text","text":"  bits, complete packet bytes (framing and padding included) and total source"}
+{"type":"text","text":"  bytes, separately. For separate dictionaries, charge both bodies and routing"}
+{"type":"text","text":"  metadata and optimize allocation within the combined budget. Use the same"}
+{"type":"text","text":"  output framing and declared selector-width policy across each contrast."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Build strong document/occurrence-frequency dictionaries and BPE from the same"}
+{"type":"text","text":"  fixed corpus. Compare BPE with its ordinary merge encode and, separately, exact"}
+{"type":"text","text":"  shortest parsing of the **same** learned codebook. For the vocabulary-design"}
+{"type":"text","text":"  comparison use the same exact parser for all codebooks. Document codebook"}
+{"type":"text","text":"  construction and the shared tie-breaker; do not give the candidate a stronger"}
+{"type":"text","text":"  parser or a hidden fallback unavailable to its baseline."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Measure singleton-only `[1,1]`, mixed `[1,L]`, and strict non-singleton"}
+{"type":"text","text":"  `[2,L]` independently where feasible. Enforce the corresponding length rule"}
+{"type":"text","text":"  during both candidate generation and verification. Freeze any cross-document"}
+{"type":"text","text":"  witness/whole-program restriction and apply it consistently; if ordinary BPE"}
+{"type":"text","text":"  does not obey it, report the unconstrained BPE arm separately with a matched"}
+{"type":"text","text":"  constraint-compliant control. Do not infer the non-singleton result from the"}
+{"type":"text","text":"  older `greedyDP` arm."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Independently decode every counted result and compare raw output bytes against"}
+{"type":"text","text":"  its pinned hash. Compare aggregate emissions only between arms covering 100%"}
+{"type":"text","text":"  of the frozen corpus. For incomplete arms report missing IDs and explicitly"}
+{"type":"text","text":"  labeled matched-support diagnostics, not apparent wins from dropped cases."}
+{"type":"text","text":"  List bounds separately from verified optima; report per-program differences,"}
+{"type":"text","text":"  not a generalization estimate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Changes and stop rules"}
+{"type":"break"}
+{"type":"text","text":"Tune candidate search, dictionary generation and budget allocation within this"}
+{"type":"text","text":"fixed policy and comparable work limits; record seeds, runs and exact output"}
+{"type":"text","text":"identities. If results motivate changing the corpus, eligibility, accounting,"}
+{"type":"text","text":"metric, constraints or acceptance bar, record a new version before running it."}
+{"type":"text","text":"Use the same corpus again for a labeled in-sample policy variant if appropriate."}
+{"type":"text","text":"Preserve original manifests, code revisions, receipts, and null findings. Do not"}
+{"type":"text","text":"reuse an old result under the new policy or read a preserved holdout."}

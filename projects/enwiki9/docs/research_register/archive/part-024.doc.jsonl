@@ -1,0 +1,774 @@
+{"type":"document","version":1,"sha256":"c56e8559ca3b68b98f8a648261f34b232265f449e1614263fce5fb908eac510d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Research Register Archive 024"}
+{"type":"break"}
+{"type":"text","text":"[Register index](../README.md) | [Current register](../../research_register.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-24 - FOSSIL-MATCH targets exact history beyond FXCM's 16 MiB ring"}
+{"type":"break"}
+{"type":"text","text":"`fxcm_fossil_match_q0_v1` is a new zero-credit information-source design, not"}
+{"type":"text","text":"a checkpoint or optimizer variant. The frozen FXCM match model stores absolute"}
+{"type":"text","text":"32-bit candidate positions, but `bufr(position)` always resolves through"}
+{"type":"text","text":"`buffer[position & 0x00ffffff]`. Once a position is more than `16,777,216`"}
+{"type":"text","text":"transformed bytes old, the model reads the current ring alias rather than the"}
+{"type":"text","text":"original decoded byte. This proves an information gap in the implementation;"}
+{"type":"text","text":"it does not prove that enwik9 contains useful far repetitions."}
+{"type":"break"}
+{"type":"text","text":"FOSSIL-MATCH keeps the exact already-decoded transformed prefix in an"}
+{"type":"text","text":"append-only file-backed history and a fixed `2^24` table of 8-byte records."}
+{"type":"text","text":"Before byte `i`, it hashes and exactly verifies the preceding 16 decoded bytes,"}
+{"type":"text","text":"requires a continuation distance above 16 MiB, and predicts only the byte at a"}
+{"type":"text","text":"strictly earlier verified continuation. It scores before inserting the current"}
+{"type":"text","text":"truth. Encoder and decoder therefore have identical information and update"}
+{"type":"text","text":"order without transmitting offsets or commands."}
+{"type":"break"}
+{"type":"text","text":"The first eventual scan freezes K/D/R/S/N. K performs all bookkeeping with"}
+{"type":"text","text":"prediction disabled. D reads exact far history. S reads D's identical absolute"}
+{"type":"text","text":"position through the parent's 16 MiB alias, isolating exact addressability."}
+{"type":"text","text":"R supplies deterministic random bytes and N negates D. The full transformed"}
+{"type":"text","text":"population must repeat exactly, every chronological third and multiple distance"}
+{"type":"text","text":"buckets must be positive, D must beat every matched control, and incremental"}
+{"type":"text","text":"process-tree memory is capped at `262,144 KiB`. The target-scale impossibility"}
+{"type":"text","text":"screen requires at least `254,953` active bytes because one active byte has at"}
+{"type":"text","text":"most 16 bytes of optimistic leverage under the parent's count floor."}
+{"type":"break"}
+{"type":"text","text":"Passing would authorize only exact retained-parent surprisal tracing at the"}
+{"type":"text","text":"sealed opportunities. A native P/K/D finite archive, exact inverse, package,"}
+{"type":"text","text":"memory, runtime, and distant transfer remain mandatory. A prospectively frozen"}
+{"type":"text","text":"[`adaptive experiment`](../../../operations/adaptive/experiments/fxcm_fossil_match_q0_v1.json)"}
+{"type":"text","text":"and dependency-gated proposal now bind the design to Gamma's workflow. The"}
+{"type":"text","text":"proposal was rejected before implementation after an independent static audit"}
+{"type":"text","text":"found that its resource and transition proof surface was underfrozen. No"}
+{"type":"text","text":"scanner, source, candidate revision, scan, or receipt exists, so v1 has zero"}
+{"type":"text","text":"compression and score credit. See the"}
+{"type":"text","text":"[`design contract`](../../../operations/planning/fxcm_fossil_match_q0_v1.json)."}
+{"type":"break"}
+{"type":"text","text":"Correction-only `fxcm_fossil_match_q0_v2` retains the same information source"}
+{"type":"text","text":"but closes those static defects before source exists. It freezes a modulo-"}
+{"type":"text","text":"`2^64` 16-byte polynomial hash, the exact `2^24` record layout and sentinel,"}
+{"type":"text","text":"unconditional post-score replacement, no continuation state, the parent's"}
+{"type":"text","text":"pre-insertion ring-alias control, SplitMix and negated controls, and six"}
+{"type":"text","text":"inclusive distance buckets. The scanner must route every nonsequential byte"}
+{"type":"text","text":"read through an `index < current_position` accessor."}
+{"type":"break"}
+{"type":"text","text":"v2 also replaces a weak global transfer check. D must now beat the maximum of"}
+{"type":"text","text":"S/R/N separately in every chronological third and in at least two distance"}
+{"type":"text","text":"buckets. Its resource gate includes process-tree RSS, fresh cgroup-v2 peak,"}
+{"type":"text","text":"sampled file-cache residency, max/OOM/OOM-kill events, and scratch; even a"}
+{"type":"text","text":"standalone pass can authorize only donor-surprise tracing. Native integration"}
+{"type":"text","text":"still requires a fresh joint parent-plus-specialist cgroup, process-tree,"}
+{"type":"text","text":"archive, inverse, runtime, and package replay. The v2"}
+{"type":"text","text":"[`design`](../../../operations/planning/fxcm_fossil_match_q0_v2.json),"}
+{"type":"text","text":"[`experiment`](../../../operations/adaptive/experiments/fxcm_fossil_match_q0_v2.json),"}
+{"type":"text","text":"and dependency-gated proposal receive zero credit. Candidate development found"}
+{"type":"field","key":"a real provenance defect before source materialization","space":" ","value":"the proposal's frozen"}
+{"type":"text","text":"superseded-v1 qualification-policy digest does not match the retained v1 file."}
+{"type":"text","text":"Claim/develop therefore failed closed. The rejection transition then exposed a"}
+{"type":"field","key":"workflow atomicity defect","space":" ","value":"it wrote `state=rejected` before recursive evidence"}
+{"type":"text","text":"validation failed, leaving the quarantined exact bytes under the `proposed/`"}
+{"type":"text","text":"path. v2 remains unclaimable and unexecuted; its path is retained because v3"}
+{"type":"text","text":"hash-binds the failure artifact. The shared adaptive controller is active for"}
+{"type":"text","text":"qm8, so its transition implementation is not edited under that process."}
+{"type":"break"}
+{"type":"text","text":"Correction-only `fxcm_fossil_match_q0_v3` changes no scientific transition,"}
+{"type":"text","text":"control, bucket, threshold, or resource ceiling. It replaces only the stale"}
+{"type":"text","text":"activation binding with source-bound q1 qualification policy v4 and adds the"}
+{"type":"text","text":"missing executable proof closure. The native candidate now contains an exact"}
+{"type":"text","text":"C++ scanner, zero-credit interface, and strict local scan schema. Its semantic"}
+{"type":"text","text":"state is exactly `150,994,944` bytes: `2^24` eight-byte table records plus the"}
+{"type":"text","text":"parent-equivalent `2^24`-byte ring. Every random historical read goes through"}
+{"type":"text","text":"one `PastBytes(begin,size,current)` guard, whose requested terminal offset must"}
+{"type":"text","text":"not exceed `current`; prediction and all D/S/R/N scoring precede table, ring,"}
+{"type":"text","text":"and rolling-hash mutation."}
+{"type":"break"}
+{"type":"text","text":"The scanner emits chronological-third and six-distance-bucket control tables,"}
+{"type":"text","text":"terminal table/ring hashes, an exact opportunity digest, a terminal rolling-"}
+{"type":"text","text":"hash recomputation, and duplicate treatment/K transition digests constructed"}
+{"type":"text","text":"without any control outcome. The sealed native candidate tree is"}
+{"type":"text","text":"`bff0b35e7ce18439839bf7291d096f602908d455018bd6643122d7bbc899ed39`."}
+{"type":"text","text":"Clang syntax validation initially exposed a toolchain environment failure:"}
+{"type":"text","text":"the sealed driver could not find `libLLVM-17.so.1`. The execution plan now"}
+{"type":"text","text":"binds the regular resolved Clang binary, canonical `--driver-mode=g++`, the"}
+{"type":"text","text":"exact loader library and `LD_LIBRARY_PATH`, rather than treating that failure"}
+{"type":"text","text":"as an algorithm result."}
+{"type":"break"}
+{"type":"text","text":"The source-bound runner and independent verifier re-open a positive v2-format"}
+{"type":"text","text":"q1 receipt under exact policy v4, rerun the policy-bound parent verifier before"}
+{"type":"text","text":"lease acquisition, hash the complete transformed population, compile from the"}
+{"type":"text","text":"sealed candidate, and launch two fresh scanner processes. Each process is"}
+{"type":"text","text":"single-CPU and bounded at `196,608 KiB` process-tree RSS, `760,000,000` bytes"}
+{"type":"text","text":"cgroup memory including file cache, and `100,000,000` scratch bytes. The runner"}
+{"type":"text","text":"samples cgroup file residency independently, requires zero max/OOM/OOM-kill"}
+{"type":"text","text":"events and cleanup, and emits an exact output manifest. The verifier"}
+{"type":"text","text":"reconstructs compiler, guard, taskset, cgroup, scan, lease, measurements,"}
+{"type":"text","text":"gates, and verdict from retained artifacts."}
+{"type":"break"}
+{"type":"text","text":"Only static JSON-schema validation, Python AST parsing, policy/hash closure,"}
+{"type":"text","text":"candidate-revision sealing, and C++ syntax compilation have run. No transformed"}
+{"type":"text","text":"population scan or finite archive has run because qm8 still owns the exclusive"}
+{"type":"text","text":"full-1G lease and q1 is not qualified. v3 therefore has zero compression,"}
+{"type":"text","text":"authorship-score, and objective credit. See the"}
+{"type":"text","text":"[`scientific design`](../../../operations/planning/fxcm_fossil_match_q0_v3.json),"}
+{"type":"text","text":"[`execution plan`](../../../operations/planning/fxcm_fossil_match_q0_v3_execution.json),"}
+{"type":"text","text":"and [`experiment`](../../../operations/adaptive/experiments/fxcm_fossil_match_q0_v3.json)."}
+{"type":"break"}
+{"type":"text","text":"An independent post-materialization audit was reconciled against the current"}
+{"type":"text","text":"revisions rather than the superseded drafts it inspected. Its q1 objection"}
+{"type":"text","text":"applies to the authority-revoked v1 qualification receipt and verifier, which"}
+{"type":"text","text":"accepted caller-supplied full-stream digests and a persistent-state boolean."}
+{"type":"field","key":"Policy v4 instead binds the v2 artifact router and verifier","space":" ","value":"the verifier"}
+{"type":"text","text":"reopens every retained artifact, reruns both soft-pressure arm verifiers, the"}
+{"type":"text","text":"full probability/state verifier, and the Geekbench-5-bound runtime verifier,"}
+{"type":"text","text":"and requires the recomputed objects to equal the supplied verifications. Thus"}
+{"type":"text","text":"the old v1 weakness is real historical evidence but is not a present v4 proof"}
+{"type":"text","text":"path. Runtime remains a required future measured artifact, not an inferred qm8"}
+{"type":"text","text":"property."}
+{"type":"break"}
+{"type":"text","text":"The same audit's FOSSIL-MATCH objections were already the reason v1 was"}
+{"type":"field","key":"rejected and are explicit v3 predicates","space":" ","value":"cgroup peak includes file cache and"}
+{"type":"text","text":"must stay at or below `760,000,000` bytes with zero max/OOM/OOM-kill events; D"}
+{"type":"text","text":"must beat S/R/N in every chronological third; and the hash constants,"}
+{"type":"text","text":"index/tag split, sentinel, replacement order, no-continuation rule, alias"}
+{"type":"text","text":"off-by-one, and distance buckets are frozen in the interface and sealed source."}
+{"type":"text","text":"This reconciliation adds no run evidence. It confirms only that v3 tests the"}
+{"type":"text","text":"intended causal mechanism under the corrected proof surface."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-24 - WIKI-PDA v1 is causally rejected and v2 closes the proof surface"}
+{"type":"break"}
+{"type":"text","text":"The dormant `wiki_pda_structural_replay_q0_v1` scanner was rejected by static"}
+{"type":"text","text":"inspection before any transformed-population run. Its transition-table lookup"}
+{"type":"text","text":"is selected only after the current opening `L` truth has entered parser state,"}
+{"type":"text","text":"but its offline scoring loop then credits transition target offset zero. That"}
+{"type":"text","text":"position predicts the already observed `L`, so v1 can receive one free correct"}
+{"type":"text","text":"byte per predicted event. The source also initializes its declared FNV-1a"}
+{"type":"text","text":"digest with `1469598103934665603` rather than the standard 64-bit FNV-1a offset"}
+{"type":"text","text":"`14695981039346656037`. Its ad hoc runner does not source-bind the compiler,"}
+{"type":"text","text":"candidate, q1 authority, resource guard, managed lease, result file set, or an"}
+{"type":"text","text":"independent decision verifier. These are proof defects, not measured negative"}
+{"type":"text","text":"compression evidence. v1 remains unexecuted and has zero credit."}
+{"type":"break"}
+{"type":"text","text":"Correction-only `wiki_pda_structural_replay_ceiling_q0_v2` changes causal"}
+{"type":"text","text":"scoring and proof closure while retaining the scientific mechanism and frozen"}
+{"type":"field","key":"scale","space":" ","value":"16-byte names, depth 16, 1,024 direct-mapped unanimous transition"}
+{"type":"text","text":"records, poisoned conflicts, exact closing-name replay, and the `4,079,243`"}
+{"type":"text","text":"correct-byte threshold. The scanner consumes `L` before lookup but forbids T"}
+{"type":"text","text":"credit until relative offset one. C cannot activate until decoded `L/slash`"}
+{"type":"text","text":"and relative offset two. For each current byte, D/R/S/N are selected and"}
+{"type":"text","text":"scored from state through the previous byte before truth changes parser,"}
+{"type":"text","text":"table, stack, or digests. R, cyclically rotated S, and negated N use every and"}
+{"type":"text","text":"only D's active positions; T has deterministic overlap priority over C."}
+{"type":"break"}
+{"type":"text","text":"The scanner emits C/T attribution, D/R/S/N counts in three exact transformed"}
+{"type":"text","text":"coordinate thirds, dedicated forbidden-early counters, standard FNV-1a input,"}
+{"type":"text","text":"opportunity, table, stack, and terminal-state digests, and duplicate K/D"}
+{"type":"text","text":"transition digests. The prospective gate requires two byte-identical complete"}
+{"type":"text","text":"receipts, D correct bytes at least `4,079,243`, D strictly above max(R,S,N) in"}
+{"type":"text","text":"every third, zero early-credit counters, causal identity, and both resource"}
+{"type":"text","text":"guards passing at `65,536 KiB` process-tree and VmHWM, `256,000,000` cgroup"}
+{"type":"text","text":"bytes including cache, `100,000,000` scratch bytes, one CPU, and zero"}
+{"type":"text","text":"max/OOM/OOM-kill events."}
+{"type":"break"}
+{"type":"text","text":"The native candidate is sealed at tree"}
+{"type":"text","text":"`8f674767ceb8f452f24f2167460f89519957652624340ef3ecdcd1dfa2302419`."}
+{"type":"text","text":"Its five counted candidate files total `30,596` bytes, below the prospective"}
+{"type":"text","text":"`65,536`-byte ceiling. The execution plan binds that revision, scanner,"}
+{"type":"text","text":"interface, local receipt schema, runner, independent verifier, shared"}
+{"type":"text","text":"content-addressed proof helper, five result schemas, q1 policy-v4 verifier,"}
+{"type":"text","text":"managed lease, v3 resource guard, resolved Clang toolchain and loader, taskset,"}
+{"type":"text","text":"and exact `587,138,826`-byte transformed population. Static schema, AST,"}
+{"type":"text","text":"candidate-revision, plan-binding, and C++ syntax checks pass."}
+{"type":"break"}
+{"type":"text","text":"No corpus hash, scanner process, executable link, result root, or receipt was"}
+{"type":"text","text":"created. qm8 still owns the exclusive full-1G lane and q1 has not produced the"}
+{"type":"text","text":"required positive v2 qualification. This candidate is therefore a frozen"}
+{"type":"text","text":"zero-credit causal ceiling only. A future pass authorizes retained-parent"}
+{"type":"text","text":"donor-surprise tracing; it cannot authorize a WIKI-PDA archive, package,"}
+{"type":"text","text":"inverse, prize score, or Gamma score credit without a fresh native replay. See"}
+{"type":"text","text":"the [`design`](../../../operations/planning/wiki_pda_structural_replay_ceiling_q0_v2.json),"}
+{"type":"text","text":"[`experiment`](../../../operations/adaptive/experiments/wiki_pda_structural_replay_ceiling_q0_v2.json),"}
+{"type":"text","text":"and [`execution plan`](../../../operations/planning/wiki_pda_structural_replay_ceiling_q0_v2_execution.json)."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"2026-08-24 - WIKI-PDA v2 receives a correction-only q1-v3 authority successor"}
+{"type":"break"}
+{"type":"text","text":"The frozen WIKI-PDA v2 scanner did not change, but its first execution plan"}
+{"type":"text","text":"became stale when q1 policy v6 revoked all policy-v4/v2-verifier successor"}
+{"type":"text","text":"paths. `wiki_pda_structural_replay_ceiling_q0_v2_execution_v2` corrects only"}
+{"type":"text","text":"that parent-authority axis. It retains candidate tree"}
+{"type":"text","text":"`8f674767ceb8f452f24f2167460f89519957652624340ef3ecdcd1dfa2302419`,"}
+{"type":"text","text":"scanner"}
+{"type":"text","text":"`3e9aebfa0b32aa57fc23eb41b91bfc6dde737ff0428fbe28a7fa1ac52af4b82f`,"}
+{"type":"text","text":"the exact `587,138,826`-byte population, all D/R/S/N definitions, the"}
+{"type":"text","text":"`4,079,243`-correct-byte threshold, chronological-third predicates, and every"}
+{"type":"text","text":"resource ceiling."}
+{"type":"break"}
+{"type":"text","text":"The successor requires a future active q1 policy revision at least 7, a"}
+{"type":"text","text":"schema-valid q1-v3 authority router, an exact stored v3 verification, a fresh"}
+{"type":"text","text":"independent v3 re-verification, and an absent full-1G lease and lock. Its"}
+{"type":"text","text":"decision and independent verifier bind both the active policy and the v6"}
+{"type":"text","text":"design policy. The old policy-v4 execution plan remains stale and has no"}
+{"type":"text","text":"execution authority."}
+{"type":"break"}
+{"type":"text","text":"AST, Draft 2020-12 schema, exact 32-artifact plan-binding, candidate-tree,"}
+{"type":"text","text":"scanner-hash, and diff checks pass. No population scan, compilation, result"}
+{"type":"text","text":"root, or receipt was created because qm8 owns the live full-1G namespace and"}
+{"type":"text","text":"q1-v3 authority does not yet exist. This remains the same zero-credit causal"}
+{"type":"text","text":"ceiling, not a new algorithm and not Hutter evidence. See the"}
+{"type":"text","text":"[`authority review`](../../../operations/planning/wiki_pda_structural_replay_ceiling_q0_v2_authority_v3_review.md)"}
+{"type":"text","text":"and [`execution successor`](../../../operations/planning/wiki_pda_structural_replay_ceiling_q0_v2_execution_v2.json)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-24 - WIKI-LOOM freezes semantic virtual time as a dormant new source"}
+{"type":"break"}
+{"type":"text","text":"An exclusion audit rejected three superficially creative routes before any new"}
+{"type":"text","text":"source was written. Whole-page semantic permutation repeats exact negative"}
+{"type":"text","text":"article-order, geometry, revision-order, and GEPA evidence. Entity/template"}
+{"type":"text","text":"retrieval repeats terminal WIKIBACK, WIKIFORWARD, WIKIGRAPH, TESSERA, SRSTC,"}
+{"type":"text","text":"typed Skip-CTS, and FRACTAL slot-trie neighborhoods. Explicit far-history"}
+{"type":"text","text":"macros repeat paid copy/ledger failures. Those mechanisms remain retired at"}
+{"type":"text","text":"their measured boundaries."}
+{"type":"break"}
+{"type":"text","text":"`wiki_loom_shared_state_lstm_q0_v1` instead changes the time coordinate of an"}
+{"type":"text","text":"auxiliary recurrent expert. The raw byte stream and authoritative q1 parent"}
+{"type":"text","text":"remain untouched. Once the opaque post-WRT parser has completely decoded a"}
+{"type":"text","text":"template name and explicit field key or positional index, it selects one of"}
+{"type":"text","text":"`4,096` direct-mapped hidden/cell slots. The selected state advances only on"}
+{"type":"text","text":"bytes in that template-field value. When the same descriptor returns later,"}
+{"type":"text","text":"the expert therefore resumes a virtual field-local trajectory even though"}
+{"type":"text","text":"unrelated bytes and pages were interleaved in the real stream."}
+{"type":"break"}
+{"type":"text","text":"The auxiliary transition reads the current parent ByteMixer recurrent"}
+{"type":"field","key":"parameters but is no-train","space":" ","value":"it cannot write parent weights, optimizer,"}
+{"type":"text","text":"deferred updates, recurrent state, mixers, contexts, SSE, preprocessing, or"}
+{"type":"text","text":"coder state. It is not a full-CMIX checkpoint, fork, rejoin, page permutation,"}
+{"type":"text","text":"copy command, or new model asset. Its new information is the decoder-derived"}
+{"type":"text","text":"projection of history onto a structural subsequence. A fingerprint miss sleeps"}
+{"type":"text","text":"for the entire field, then initializes the slot; a hit must have `128` prior"}
+{"type":"text","text":"bytes at field entry. One global SAFE-MIX posterior combines the awake expert"}
+{"type":"text","text":"with P and neither updates nor resets while sleeping."}
+{"type":"break"}
+{"type":"text","text":"The prospective native arms are P/K/D/M/G/S/R/N. K must be byte-identical to"}
+{"type":"text","text":"P while exercising all mechanism bookkeeping. G uses one unpartitioned"}
+{"type":"text","text":"auxiliary state; S uses the previous completed field descriptor; R uses causal"}
+{"type":"text","text":"ordinal-random routing; N complements the aligned byte distribution. The"}
+{"type":"text","text":"opening-10M gate requires exact finite archives and inverses, deterministic M"}
+{"type":"text","text":"repeat, positive M gain in every third, at least `50,000` net bytes after"}
+{"type":"text","text":"incremental source/framing, and at least `10,000` byte-equivalent raw-D margin"}
+{"type":"text","text":"over every matched control. One miss retires the frozen slot, warmth, route,"}
+{"type":"text","text":"state, and mixture realization without a sweep."}
+{"type":"break"}
+{"type":"text","text":"The [`design`](../../../operations/planning/wiki_loom_shared_state_lstm_q0_v1.json),"}
+{"type":"text","text":"[`Mechanism IR`](../../../operations/planning/wiki_loom_shared_state_lstm_q0_v1.mechanism-ir.json),"}
+{"type":"text","text":"[`experiment`](../../../operations/adaptive/experiments/wiki_loom_shared_state_lstm_q0_v1.json),"}
+{"type":"text","text":"and dependency-dormant proposal are schema-valid and hash-bound. No source,"}
+{"type":"text","text":"compiled causal closure, run, probability, archive, inverse, saving, or score"}
+{"type":"text","text":"exists. Router revision 4 authorizes a source audit only after q1 qualifies,"}
+{"type":"text","text":"CMIX adaptation/open NNCP/WIKI-PDA terminalize subscale, and the already-frozen"}
+{"type":"text","text":"WIKI-SCHEMA and FOSSIL-MATCH routes are terminally classified. WIKI-LOOM"}
+{"type":"text","text":"therefore has zero credit and does not delay the current q1, WIKI-PDA,"}
+{"type":"text","text":"WIKI-SCHEMA, FOSSIL-MATCH, or MIDAS order."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-23 - WIKI-SCHEMA-VM replaces checkpointing as the primary new information-source proposal"}
+{"type":"break"}
+{"type":"text","text":"SAFE-FORK is classified as checkpoint/fork/rejoin infrastructure, not a novel"}
+{"type":"text","text":"compression algorithm. It may later contain an independently valuable causal"}
+{"type":"text","text":"expert, but checkpointing CMIX does not itself address the `3,513,707`-byte"}
+{"type":"text","text":"counted-score debt and receives no scientific priority on that basis."}
+{"type":"break"}
+{"type":"text","text":"The new zero-credit proposal is `wiki_schema_vm_ceiling_q0_v1`: a bounded"}
+{"type":"text","text":"online virtual machine over opaque post-WRT bytes. It parses `PP`/`RR` template"}
+{"type":"text","text":"invocations, conditions on the decoded template name, prior field key, and"}
+{"type":"text","text":"field index, and learns deterministic next-key-plus-equals programs from"}
+{"type":"text","text":"completed prior invocations. No rule identifier, value, dictionary decoding,"}
+{"type":"text","text":"raw-corpus oracle, or future delimiter is transmitted or consulted."}
+{"type":"break"}
+{"type":"text","text":"A pre-measurement audit found that the first source draft updated its program"}
+{"type":"text","text":"table at key completion, which would allow later fields to learn from the same"}
+{"type":"text","text":"still-open invocation. The sealed implementation instead stages at most 64"}
+{"type":"text","text":"state/target programs per template and commits them in source order only when"}
+{"type":"text","text":"that invocation closes. Staging overflow discards that invocation's complete"}
+{"type":"text","text":"staged learning set. Its `32,768 x 4` fixed table retains two deterministic"}
+{"type":"text","text":"Space-Saving candidates per state; parser depth, atom lengths, collision"}
+{"type":"text","text":"policy, replacement order, storage, and controls are all frozen."}
+{"type":"break"}
+{"type":"text","text":"Treatment D predicts only at causally selected field boundaries and stops at"}
+{"type":"text","text":"its first mismatch. R substitutes deterministic SplitMix bytes at the exact D"}
+{"type":"text","text":"positions. S uses the immediately preceding completed template-name state at"}
+{"type":"text","text":"the matched prior-key/index coordinate and target length. K is the same"}
+{"type":"text","text":"parse/lookup/learn state machine with prediction disabled. Two fresh processes"}
+{"type":"text","text":"must emit byte-identical receipts."}
+{"type":"break"}
+{"type":"text","text":"The initial sealed candidate tree was `3d110ac4...680c5`; strict C++17 syntax"}
+{"type":"text","text":"validation and all registered JSON schemas passed. Its prospective rule was"}
+{"type":"text","text":"`4,079,243` correct D bytes, with every chronological third positive and D"}
+{"type":"text","text":"strictly above R and S. That number was a hypothesis, not a result. No scan or"}
+{"type":"text","text":"decision receipt exists. The runner fails closed unless it receives a"}
+{"type":"text","text":"fully positive, independently verified q1 qualification with runtime and"}
+{"type":"text","text":"package closure, process-tree peak at most `9,000,000 KiB`, and a released"}
+{"type":"text","text":"full-1G lease. See the"}
+{"type":"text","text":"[`execution contract`](../../../operations/planning/wiki_schema_vm_ceiling_q0_v1.json),"}
+{"type":"text","text":"[`experiment`](../../../operations/adaptive/experiments/wiki_schema_vm_ceiling_q0_v1.json),"}
+{"type":"text","text":"and"}
+{"type":"text","text":"[`interface`](../../../programs/wiki_schema_vm_ceiling_q0_v1/interface-contract.json)."}
+{"type":"break"}
+{"type":"text","text":"A later read-only proof audit confirmed the byte-order causality: each active"}
+{"type":"text","text":"prediction is scored before the current byte mutates parser or table state,"}
+{"type":"text","text":"programs are close-committed from earlier invocations, and a mismatch terminates"}
+{"type":"text","text":"the opportunity before any successor byte is counted. It also found that the"}
+{"type":"text","text":"first runner merely observed a free `exclusive_full1g` lease and therefore had"}
+{"type":"text","text":"a check-to-launch race. Planning revision 2 corrects only that execution"}
+{"type":"field","key":"boundary","space":" ","value":"the unchanged candidate tree now runs under an atomically acquired"}
+{"type":"text","text":"managed lease whose evidence and transition chain are required outputs. The"}
+{"type":"text","text":"output manifest additionally compares the complete pre-manifest directory to"}
+{"type":"text","text":"the frozen filename set, so unlisted files prevent closure. The same audit"}
+{"type":"text","text":"found that the plan's former generic `$schema` label did not validate its actual"}
+{"type":"text","text":"shape. Revision 2 replaces it with a dedicated strict schema, and the runner"}
+{"type":"text","text":"now validates that plan plus every transitive source, schema, compiler, lease,"}
+{"type":"text","text":"population, command, and output binding before acquisition. This is static"}
+{"type":"text","text":"harness evidence only; the scanner remains unexecuted and receives zero credit."}
+{"type":"break"}
+{"type":"text","text":"The same audit rejected the initial correct-byte rule as futility authority."}
+{"type":"text","text":"CMIX discretizes every bit probability to at least `1/65,536`; consequently an"}
+{"type":"text","text":"active byte has up to `8 * 16 = 128` bits, or 16 bytes, of optimistic parent"}
+{"type":"text","text":"log-loss leverage. A byte that misses D can also share a correct leading-bit"}
+{"type":"text","text":"prefix. Therefore `4,079,243` correct bytes are neither a necessary condition"}
+{"type":"text","text":"for target-scale gain nor an arithmetic-code ceiling. The corrected unmeasured"}
+{"type":"text","text":"revision `0e08910e...ba958a` preserves the scanner implementation and instead"}
+{"type":"text","text":"requires at least `ceil(4,079,243 / 16) = 254,953` active opportunity bytes,"}
+{"type":"text","text":"positive correct bytes in every third, and strict wins over R and S. It reports"}
+{"type":"text","text":"the old one-byte-per-correct screen only as a diagnostic. Passing authorizes an"}
+{"type":"text","text":"exact retained-parent donor-surprise trace; only that trace can determine the"}
+{"type":"text","text":"available parent log-loss, and only a native finite archive can establish gain."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-23 - cmix-obias Arm B terminalizes as an OOM/resource failure"}
+{"type":"break"}
+{"type":"text","text":"The source-built full-1G Arm A remains an exact host-bound external baseline."}
+{"type":"text","text":"Its `108,022,224`-byte archive and `107,730,531`-byte payload decode to the"}
+{"type":"text","text":"canonical `1,000,000,000` bytes with SHA-256"}
+{"type":"text","text":"`159b8535...744bc`. Charging the independently reproduced `491,483`-byte"}
+{"type":"text","text":"program package gives a counted total of `108,513,707` bytes. This is an"}
+{"type":"text","text":"external-candidate measurement, not Gamma-authored score credit."}
+{"type":"break"}
+{"type":"text","text":"Arm B completed encoding and reproduced Arm A's archive and payload"}
+{"type":"text","text":"byte-for-byte, but it did not complete inversion. Its decode log stops at"}
+{"type":"text","text":"`39.07%` at the same host event where the kernel OOM snapshot contains the"}
+{"type":"text","text":"wrapper and `archive9` decoder and the enclosing tmux scope failed with"}
+{"type":"text","text":"`oom-kill`. The preserved strict-memory observation records"}
+{"type":"text","text":"`VmHWM=10,425,744 KiB`, exceeding the decimal `9,765,625 KiB` limit by"}
+{"type":"text","text":"`660,119 KiB`; the independent tmpfs-aware receipt is also a resource failure."}
+{"type":"text","text":"The incomplete scratch tree remains unchanged in `/dev/shm` as evidence."}
+{"type":"break"}
+{"type":"text","text":"Recovery-only terminalization archived both stale runtime sidecars before"}
+{"type":"text","text":"removing them from the live lease namespace. The independent verification"}
+{"type":"text","text":"rehashed every retained archive, payload, log, sidecar snapshot, and OOM log;"}
+{"type":"text","text":"all 18 checks pass. The terminal A/B audit consequently records"}
+{"type":"text","text":"`correctness_pass=false` and `strict_resource_pass=false`: the pair proves"}
+{"type":"text","text":"repeat encode identity on this host, but not a second exact inverse or a"}
+{"type":"text","text":"resource-qualified deterministic full-1G package. Arm B receives zero score"}
+{"type":"text","text":"and authorship credit and must never be resumed or rerun. Evidence:"}
+{"type":"text","text":"[`Arm A`](../../../results/cmix_obias_source_full1g_roundtrip_a_qm0_v1/decision.json),"}
+{"type":"text","text":"[`Arm B terminal receipt`](../../../results/cmix_obias_source_full1g_roundtrip_b_qm0_v1/oom-terminal-receipt.json),"}
+{"type":"text","text":"[`independent verification`](../../../results/cmix_obias_source_full1g_roundtrip_b_qm0_v1/oom-terminal-verification.json),"}
+{"type":"text","text":"and [`A/B audit`](../../../results/cmix_obias_source_full1g_ab_terminal_audit_v2/decision.json)."}
+{"type":"break"}
+{"type":"text","text":"The unique authorized successor is the correction-only file-backed"}
+{"type":"text","text":"memory-safe parent. It must first prove output identity and process-tree plus"}
+{"type":"text","text":"file-backed residency compliance at the smallest frozen gate. No midpoint,"}
+{"type":"text","text":"mixture, or structural mechanism may inherit compression credit from this"}
+{"type":"text","text":"resource correction."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-23 - q1 file-backed parent passes reset scopes and cumulative 1M"}
+{"type":"break"}
+{"type":"text","text":"The q1 correction now has a clean, content-addressed qm7 build lineage. Two"}
+{"type":"text","text":"release builds are byte-identical with SHA-256 `610edd6a...5a8808`; two harness"}
+{"type":"text","text":"builds are byte-identical with SHA-256 `8fc7b519...b65f`. All 17 compiler"}
+{"type":"text","text":"controls and the isolated allocator positive fixture plus all 15 allocator"}
+{"type":"text","text":"negative controls pass. The packaged shared allocator event descriptor is not"}
+{"type":"field","key":"used as a lifecycle sequence","space":" ","value":"package creation launches helper CMIX processes"}
+{"type":"text","text":"that inherit the descriptor, so its stream contains three concatenated"}
+{"type":"text","text":"lifecycles. Lifecycle authority remains the isolated fixture and controls,"}
+{"type":"text","text":"while each codec arm must leave its backing directory empty."}
+{"type":"break"}
+{"type":"text","text":"The corrected v2 reset-scope receipt passes opening, middle, and tail 250KB"}
+{"type":"text","text":"cold-start populations. Parent and q1 have identical post-head integer"}
+{"type":"text","text":"probabilities, complete residual and byte traces, payloads, and decoded output"}
+{"type":"text","text":"within every scope. The aggregate scoped probability hash is"}
+{"type":"text","text":"`cc232442...11afe9`. Opening restores the exact 250,000 raw bytes. The"}
+{"type":"text","text":"specialized preprocessor restores 249,871 bytes for the middle fragment and"}
+{"type":"text","text":"249,350 for the tail fragment; those two populations therefore require exact"}
+{"type":"text","text":"parent/q1 decoded-output identity rather than the invalid claim that an"}
+{"type":"text","text":"arbitrary interior fragment is a standalone raw round trip. All 12 guards"}
+{"type":"text","text":"pass, with worst sampled tree RSS `8,351,304 KiB`, and q1 backing cleanup is"}
+{"type":"text","text":"exact. See the"}
+{"type":"text","text":"[`scope receipt`](../../../results/cmix_obias_memory_safe_parent_filebacked_q1_qualification_qm7_v1/06_scope_identity/fixed-reset-scopes/scope-identity-receipt.json)."}
+{"type":"break"}
+{"type":"text","text":"The cumulative opening-1M successor also passes. Both arms emit the same"}
+{"type":"text","text":"`172,605`-byte payload (`a723ca62...d70db7`), the same exact probability stream"}
+{"type":"text","text":"(`d34a8d4b...5458d`), and byte-identical complete traces; both restore the"}
+{"type":"text","text":"canonical 1,000,000-byte prefix with SHA-256 `369b6889...52cad`. Its four"}
+{"type":"text","text":"guards pass at worst sampled tree RSS `8,388,568 KiB`, worst sampled scratch"}
+{"type":"text","text":"`20,991,792,710` bytes, and one allowed CPU. See the"}
+{"type":"text","text":"[`cumulative receipt`](../../../results/cmix_obias_memory_safe_parent_filebacked_q1_qualification_qm7_v1/07_cumulative_identity_1m/cumulative-identity-receipt.json)."}
+{"type":"break"}
+{"type":"text","text":"These are exact parent-preservation and resource-feasibility results, not a"}
+{"type":"text","text":"compression improvement. q1 remains unqualified for full-stream authority,"}
+{"type":"text","text":"Gamma compression credit, or score credit. The next bounded gate is the"}
+{"type":"text","text":"frozen opening-prefix and distant cold-reset 10M transfer pair; the latter is"}
+{"type":"text","text":"explicitly not a byte-zero persistent-state claim."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-23 - q1 passes 10M transfer, then exposes a cgroup-cache full-1G failure"}
+{"type":"break"}
+{"type":"text","text":"The opening and distant cold-reset 10M transfer phase passes. Opening q1 emits"}
+{"type":"text","text":"the same `1,599,341`-byte payload as its qualified parent and restores the"}
+{"type":"text","text":"canonical opening 10M bytes. The distant scope emits the same `459,091`-byte"}
+{"type":"text","text":"payload and decoded stream as its parent. Both scopes have exact post-head"}
+{"type":"text","text":"integer-probability identity; worst sampled tree RSS is `8,503,092 KiB`, worst"}
+{"type":"text","text":"scratch is about `23.5 GB`, every guard passes, and the independent verifier"}
+{"type":"text","text":"rehashes both populations and receipts. This remains bounded reset/transfer"}
+{"type":"text","text":"evidence and does not establish the byte-zero persistent full-1G trajectory."}
+{"type":"break"}
+{"type":"text","text":"Candidate-owned full Arm A `cmix_filebacked_fxcm_full_a_qm7_v2` then failed at"}
+{"type":"text","text":"a new phase boundary. The two package-helper compressions completed and the"}
+{"type":"text","text":"real transformed-payload compressor reached pretraining `0.39%`, but its"}
+{"type":"text","text":"cgroup hit the effective page-rounded hard cap of `9,999,998,976` bytes and"}
+{"type":"text","text":"recorded `537` `memory.events.max` events. The guard terminated the tree with"}
+{"type":"text","text":"SIGTERM. There was no OOM kill, process-tree RSS itself peaked at only"}
+{"type":"text","text":"`7,395,300 KiB`, no encode-stage receipt was written, decode never started,"}
+{"type":"text","text":"and all output, inverse, qualification, and score claims correctly remain"}
+{"type":"text","text":"false. The scratch tree is preserved. All independent failure-verifier checks"}
+{"type":"text","text":"pass; see the"}
+{"type":"text","text":"[`terminal receipt`](../../../results/cmix_filebacked_fxcm_full_a_qm7_v2/full-roundtrip-receipt.json),"}
+{"type":"text","text":"[`verification`](../../../results/cmix_filebacked_fxcm_full_a_qm7_v2/full-failure-verification.json),"}
+{"type":"text","text":"and"}
+{"type":"text","text":"[`reflection`](../../../operations/adaptive/reflections/20260823T213424Z_653b446c89.json)."}
+{"type":"break"}
+{"type":"text","text":"The single correction-only successor is"}
+{"type":"text","text":"`cmix_filebacked_fxcm_full_a_qm8_v1`. It leaves the q1 binary, package bytes,"}
+{"type":"text","text":"model, coder, preprocessing, corpus, accounting, and 10,000,000,000-byte hard"}
+{"type":"text","text":"cap unchanged. A bound wrapper instead sets cgroup `memory.high` to a"}
+{"type":"text","text":"page-rounded `8,999,997,440` bytes so Linux initiates cache reclaim before the"}
+{"type":"text","text":"hard cap, then restores the prior value. The wrapper preflight passes and is"}
+{"type":"text","text":"schema-validated. Adaptive job `20260823T215147Z_7827ad9bc5` is the only"}
+{"type":"text","text":"authorized full-1G execution for this correction. It receives zero score"}
+{"type":"text","text":"credit unless a later exact package receipt independently closes every prize"}
+{"type":"text","text":"gate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-23 - phase-11 audit preserves post-head evidence and finds a dead residency hook"}
+{"type":"break"}
+{"type":"text","text":"A harder read-only audit corrected a false concern before it could mutate the"}
+{"type":"text","text":"qualification route. The source closure's stock `KH_TRACE` call is pre-head,"}
+{"type":"text","text":"but the retained qm7 identity populations did not execute that source"}
+{"type":"text","text":"unchanged. Their content-addressed diagnostic build applies"}
+{"type":"text","text":"`exact-integer-probability-trace.patch` (`09c87e09...71e`), which moves"}
+{"type":"text","text":"`KhWriteRes` after `KhBitLstm32Head::Adjust` and immediately before the"}
+{"type":"text","text":"arithmetic range split. The materialized build confirms that placement, and"}
+{"type":"text","text":"its receipt explicitly binds the patch and post-head contract. The opening and"}
+{"type":"text","text":"distant 10M probability hashes `d6512550...4e97a` and"}
+{"type":"text","text":"`4ab13c5d...ec59` therefore remain valid exact coder-probability evidence."}
+{"type":"break"}
+{"type":"text","text":"The same audit found a real resource-observer defect. q1 defines"}
+{"type":"text","text":"`FXCM::ByteUpdate()` to invoke the 1,048,576-modeled-byte pageout cadence, but"}
+{"type":"text","text":"`Predictor::Perceive()` never calls `fxcm_model_.ByteUpdate()`. Source-wide"}
+{"type":"text","text":"call-site inspection finds only the method definition. Thus qm8 exercises the"}
+{"type":"text","text":"constructor's initial `PageOutAll` plus kernel reclaim under `memory.high`, not"}
+{"type":"text","text":"the declared periodic hook. This does not change predictor arithmetic or"}
+{"type":"text","text":"invalidate the live run, but its resource receipt must be interpreted under"}
+{"type":"text","text":"that actual mechanism. Repairing the hook inside qm8 is forbidden; any repair"}
+{"type":"text","text":"would be a new correction-only candidate."}
+{"type":"break"}
+{"type":"text","text":"The unbound phase-11 successor is recorded only as a draft at"}
+{"type":"text","text":"[`cmix_filebacked_fxcm_full_probability_state_identity_q0_v1`](../../../operations/planning/cmix_filebacked_fxcm_full_probability_state_identity_q0_v1.json)."}
+{"type":"text","text":"It replaces the infeasible full `KH_TRACE` with an online post-head uint16"}
+{"type":"text","text":"SHA-256 stream calibrated against both retained 10M digests, coder-state"}
+{"type":"text","text":"checkpoints, and source-ordered semantic hashes of every large allocation that"}
+{"type":"text","text":"the q1 mutation can affect. It has no execution authority until exact,"}
+{"type":"text","text":"independently verified full A/B roundtrips release the full-1G lease."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-16 - The layer-19 output projection is open in both directions"}
+{"type":"break"}
+{"type":"text","text":"A same-run production probe sealed the tensor immediately after"}
+{"type":"text","text":"`concat_head` and before `w_o_19`, its input adjoint, and the initial"}
+{"type":"text","text":"`w_o_19` matrix over all 64 states and 32 streams. Both complete source"}
+{"type":"text","text":"populations were byte-identical, every non-probe fixture file was unchanged,"}
+{"type":"text","text":"and the retained matrix-gradient identity held. The source job completed the"}
+{"type":"text","text":"science but named an undeclared pre-cleanup decision artifact; its receipt-only"}
+{"type":"text","text":"successor rehashed both 256-file probe populations, published the three durable"}
+{"type":"text","text":"BF16 artifacts, and removed the transient capture trees. See the valid"}
+{"type":"text","text":"[`decision`](../../../results/nncp_libnc_top_w_o_input_adjoint_64_q0_retry_v1/decision.json),"}
+{"type":"text","text":"[`execution receipt`](../../../results/nncp_libnc_top_w_o_input_adjoint_64_q0_retry_v1/execution.json),"}
+{"type":"text","text":"[`guard`](../../../results/nncp_libnc_top_w_o_input_adjoint_64_q0_retry_v1/guard.json),"}
+{"type":"text","text":"and"}
+{"type":"text","text":"[`reflection`](../../../operations/adaptive/reflections/20260816T162351Z_97a6519638.json)."}
+{"type":"break"}
+{"type":"text","text":"The open matrix-gradient attribution first reproduced a prospectively fixed"}
+{"type":"text","text":"128-row slice, then expanded the same chronological kernel across all"}
+{"type":"text","text":"1,048,576 `w_o_19` weights. Each state accumulates its 32-stream dot from"}
+{"type":"text","text":"zero with sequential AVX2 FMAs, adds the decoded prior BF16 gradient after the"}
+{"type":"text","text":"dot, and rounds once to BF16. The full treatment is exact; its sign-negated"}
+{"type":"text","text":"control differs everywhere. See the full"}
+{"type":"text","text":"[`decision`](../../../results/nncp_open_w_o_gradient_full_post_add_64_q0_v1/decision.json),"}
+{"type":"text","text":"[`execution receipt`](../../../results/nncp_open_w_o_gradient_full_post_add_64_q0_v1/execution.json),"}
+{"type":"text","text":"[`guard`](../../../results/nncp_open_w_o_gradient_full_post_add_64_q0_v1/guard.json),"}
+{"type":"text","text":"and"}
+{"type":"text","text":"[`reflection`](../../../operations/adaptive/reflections/20260816T163533Z_7a29124cd9.json)."}
+{"type":"break"}
+{"type":"text","text":"The complete transpose then transferred the independently attributed"}
+{"type":"text","text":"128-feature panel schedule to `w_o_19`. Eight ordered panels reproduce every"}
+{"type":"text","text":"one of the 2,097,152 source input-adjoint words exactly across two replays. A"}
+{"type":"text","text":"single unblocked 1,024-feature chain differs in 285 words and the sign-negated"}
+{"type":"text","text":"control differs everywhere. The evaluator has no LibNC, GGML, CUDA, OpenMP,"}
+{"type":"text","text":"BLAS, or other forbidden dynamic dependency. See the"}
+{"type":"text","text":"[`decision`](../../../results/nncp_open_w_o_input_adjoint_block128_64_q0_v1/decision.json),"}
+{"type":"text","text":"[`execution receipt`](../../../results/nncp_open_w_o_input_adjoint_block128_64_q0_v1/execution.json),"}
+{"type":"text","text":"[`guard`](../../../results/nncp_open_w_o_input_adjoint_block128_64_q0_v1/guard.json),"}
+{"type":"text","text":"and"}
+{"type":"text","text":"[`reflection`](../../../operations/adaptive/reflections/20260816T164348Z_ff5718724e.json)."}
+{"type":"break"}
+{"type":"text","text":"Finally, the already exact 32-stream open forward exposed its existing"}
+{"type":"text","text":"layer-19 merged-attention value without changing arithmetic. Two full"}
+{"type":"text","text":"populations retained zero mismatch across all 640 layer-input checkpoints and"}
+{"type":"text","text":"equal aggregate hashes. State-major assembly reproduces all 2,097,152 source"}
+{"type":"text","text":"pre-`w_o` words exactly; the prospectively frozen stream-major control differs"}
+{"type":"text","text":"in 2,088,943 words. The expensive run first failed before science because its"}
+{"type":"text","text":"fixture parent was absent. Its retry completed every predicate but used a"}
+{"type":"text","text":"decision label outside the result schema. A receipt-only successor freshly"}
+{"type":"text","text":"rechecked the source tensor, replay receipts, control, artifact copy, and"}
+{"type":"text","text":"original resource envelope, then emitted a contract-valid result. See its"}
+{"type":"text","text":"[`decision`](../../../results/nncp_open_top_w_o_input_forward_64_q0_retry_v2/decision.json),"}
+{"type":"text","text":"[`execution receipt`](../../../results/nncp_open_top_w_o_input_forward_64_q0_retry_v2/execution.json),"}
+{"type":"text","text":"[`guard`](../../../results/nncp_open_top_w_o_input_forward_64_q0_retry_v2/guard.json),"}
+{"type":"text","text":"and"}
+{"type":"text","text":"[`reflection`](../../../operations/adaptive/reflections/20260816T171305Z_fdae41e74c.json)."}
+{"type":"break"}
+{"type":"text","text":"This closes the layer-19 output projection's forward value, parameter"}
+{"type":"text","text":"gradient, and input adjoint. It remains zero-credit teacher-removal evidence:"}
+{"type":"text","text":"the forward binds a pinned static GGML source archive and sealed fixture, and"}
+{"type":"text","text":"none of these results proves a compact predictor, recursive adaptation,"}
+{"type":"text","text":"compression gain, transfer, package closure, or a Hutter score. The next live"}
+{"type":"text","text":"boundary is the eight-head value-attention product and `concat_head` backward."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-16 - The layer-19 pre-FF total adjoint is open and exact"}
+{"type":"break"}
+{"type":"text","text":"The residual-join investigation found an evidence-lineage error rather than a"}
+{"type":"text","text":"new arithmetic rule. A production same-run probe captured the pre-FF input,"}
+{"type":"text","text":"total adjoint, RMSNorm branch adjoint, and direct residual adjoint in one graph"}
+{"type":"text","text":"over the complete retained population. Both source captures were complete,"}
+{"type":"text","text":"byte-identical, fixture-preserving, and within the decimal-memory and scratch"}
+{"type":"text","text":"limits. The total and branch reproduced their independently sealed source"}
+{"type":"text","text":"artifacts exactly. The direct differed from the older"}
+{"type":"text","text":"`final_norm_backward` artifact in eight BF16 words, but reproduced the already"}
+{"type":"text","text":"promoted streaming-dot final-RMSNorm residual in every word. Adding the"}
+{"type":"text","text":"same-run branch and direct in F32 and rounding once to BF16 reproduced every"}
+{"type":"text","text":"source total word; the negated control remained live. See the terminal"}
+{"type":"text","text":"[`decision`](../../../results/nncp_libnc_pre_ff_same_run_contributions_64_q0_retry_v3/decision.json),"}
+{"type":"text","text":"[`execution receipt`](../../../results/nncp_libnc_pre_ff_same_run_contributions_64_q0_retry_v3/execution.json),"}
+{"type":"text","text":"[`guard`](../../../results/nncp_libnc_pre_ff_same_run_contributions_64_q0_retry_v3/guard.json),"}
+{"type":"text","text":"and"}
+{"type":"text","text":"[`reflection`](../../../operations/adaptive/reflections/20260816T155008Z_4831e25438.json)."}
+{"type":"break"}
+{"type":"text","text":"This supersedes the earlier interpretation of the three-word total mismatch."}
+{"type":"text","text":"Five of the eight corrected direct words did not cross the final BF16 sum"}
+{"type":"text","text":"boundary; three did. The generic shared-BF16 merge experiments were therefore"}
+{"type":"text","text":"driven by a stale direct input and do not establish special merge behavior."}
+{"type":"text","text":"Raw F32 branch joins, coordinate repair, and special residual accumulation are"}
+{"type":"text","text":"not needed. Historical receipts remain unchanged."}
+{"type":"break"}
+{"type":"text","text":"The first source job completed both large captures but failed at finalization"}
+{"type":"text","text":"because it imported the comparator from the wrong module. Its manifest-only"}
+{"type":"text","text":"retry completed every scientific comparison, staged durable artifacts, and"}
+{"type":"text","text":"removed the transient capture trees before schema validation rejected an"}
+{"type":"text","text":"extra `id` in the result's experiment reference. A receipt-only immutable"}
+{"type":"text","text":"successor rebound those staged artifacts and published the valid result. The"}
+{"type":"text","text":"two implementation failures and their reflections remain part of the audit"}
+{"type":"text","text":"trail; no teacher rerun was used to repair either finalization error."}
+{"type":"break"}
+{"type":"text","text":"Finally,"}
+{"type":"text","text":"`nncp_open_top_pre_ff_total_adjoint_64_q0_retry_v1` replaced only the stale"}
+{"type":"text","text":"direct input with the promotion-backed streaming-dot artifact. Two"}
+{"type":"text","text":"teacher-free full-population compositions replay byte-for-byte and reproduce"}
+{"type":"text","text":"the complete sealed source total with zero error. The small executable has no"}
+{"type":"text","text":"LibNC, GGML, BLAS, OpenMP, or CUDA dependency. See its"}
+{"type":"text","text":"[`decision`](../../../results/nncp_open_top_pre_ff_total_adjoint_64_q0_retry_v1/decision.json),"}
+{"type":"text","text":"[`execution receipt`](../../../results/nncp_open_top_pre_ff_total_adjoint_64_q0_retry_v1/execution.json),"}
+{"type":"text","text":"[`guard`](../../../results/nncp_open_top_pre_ff_total_adjoint_64_q0_retry_v1/guard.json),"}
+{"type":"text","text":"and terminal"}
+{"type":"text","text":"[`reflection`](../../../operations/adaptive/reflections/20260816T155508Z_53d5388d2c.json)."}
+{"type":"break"}
+{"type":"text","text":"This closes the open backward boundary through the layer-19 FF block and its"}
+{"type":"text","text":"pre-FF normalization/residual join. It remains zero-credit teacher-removal"}
+{"type":"text","text":"evidence and proves no attention backward, recursive update, compression"}
+{"type":"text","text":"gain, transfer, package, or Hutter result. The next frozen boundary is the"}
+{"type":"field","key":"layer-19 attention output projection","space":" ","value":"the pre-`w_o_19` value tensor, its input"}
+{"type":"text","text":"adjoint, the retained `w_o_19` gradient, and the transpose residual."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-16 - The complete top FF1 backward is open through its input adjoint"}
+{"type":"break"}
+{"type":"text","text":"Three prospectively frozen experiments resolved the remaining `ff1_19`"}
+{"type":"text","text":"matrix-gradient boundary. The source attribution first replayed 64"}
+{"type":"text","text":"chronological graph states over a fixed 128-output by 1,024-input slice. Its"}
+{"type":"text","text":"LibNC treatment matched the retained gradient exactly, while a flat"}
+{"type":"text","text":"whole-population product missed 101,753 words and reverse state order missed"}
+{"type":"text","text":"110,634. This established that matrix gradients, like bias gradients, retain"}
+{"type":"text","text":"BF16 materialization at every graph-state boundary. See the"}
+{"type":"text","text":"[`decision`](../../../results/nncp_libnc_ff1_weight_slice_schedule_64_q0_v1/decision.json),"}
+{"type":"text","text":"[`execution receipt`](../../../results/nncp_libnc_ff1_weight_slice_schedule_64_q0_v1/execution.json),"}
+{"type":"text","text":"[`guard`](../../../results/nncp_libnc_ff1_weight_slice_schedule_64_q0_v1/guard.json),"}
+{"type":"text","text":"and terminal"}
+{"type":"text","text":"[`reflection`](../../../operations/adaptive/reflections/20260816T114029Z_4b8fd50e01.json)."}
+{"type":"break"}
+{"type":"text","text":"The first open arithmetic grid then refuted its frozen prior-initialized FMA"}
+{"type":"field","key":"hypothesis","space":" ","value":"that cell and the nonfused cell each missed 43 of 131,072 words."}
+{"type":"text","text":"The prospectively declared post-dot cell was exact. Its immutable successor"}
+{"type":"text","text":"confirmed the localized contract over the entire slice and two replays:"}
+{"type":"text","text":"accumulate each 32-stream dot from zero with sequential AVX2 FMAs, add the"}
+{"type":"text","text":"decoded prior BF16 gradient after the dot, then round-to-nearest-even BF16"}
+{"type":"text","text":"once per state. It also reproduced the independent reverse-state and"}
+{"type":"text","text":"sign-negated oracles exactly while retaining both 43-word failures. See the"}
+{"type":"text","text":"grid"}
+{"type":"text","text":"[`decision`](../../../results/nncp_open_ff1_weight_slice_kernel_grid_64_q0_v1/decision.json)"}
+{"type":"text","text":"and"}
+{"type":"text","text":"[`reflection`](../../../operations/adaptive/reflections/20260816T115801Z_99a2e7695e.json),"}
+{"type":"text","text":"then the immutable successor"}
+{"type":"text","text":"[`decision`](../../../results/nncp_open_ff1_weight_slice_post_add_64_q0_v1/decision.json),"}
+{"type":"text","text":"[`execution receipt`](../../../results/nncp_open_ff1_weight_slice_post_add_64_q0_v1/execution.json),"}
+{"type":"text","text":"[`guard`](../../../results/nncp_open_ff1_weight_slice_post_add_64_q0_v1/guard.json),"}
+{"type":"text","text":"and"}
+{"type":"text","text":"[`reflection`](../../../operations/adaptive/reflections/20260816T120602Z_ec1474d292.json)."}
+{"type":"break"}
+{"type":"text","text":"Finally,"}
+{"type":"text","text":"`nncp_open_profile_top_ff1_gradient_post_add_64_q0_v1` expanded that uniform"}
+{"type":"text","text":"kernel to the complete 1,024-input by 6,144-output matrix without changing"}
+{"type":"text","text":"arithmetic. Both full 6,291,456-word projections replayed byte-for-byte. Every"}
+{"type":"text","text":"one of 48 prospectively fixed 128-row partitions, the inherited parent slice,"}
+{"type":"text","text":"and the retained production gradient matched exactly. The generated gradient"}
+{"type":"text","text":"also reproduces the retained artifact SHA-256. The executable has no LibNC,"}
+{"type":"text","text":"GGML, BLAS, OpenMP, or CUDA dependency and passed the decimal-memory,"}
+{"type":"text","text":"temporary-disk, source-closure, and cleanup guards. See the"}
+{"type":"text","text":"[`decision`](../../../results/nncp_open_profile_top_ff1_gradient_post_add_64_q0_v1/decision.json),"}
+{"type":"text","text":"[`execution receipt`](../../../results/nncp_open_profile_top_ff1_gradient_post_add_64_q0_v1/execution.json),"}
+{"type":"text","text":"[`guard`](../../../results/nncp_open_profile_top_ff1_gradient_post_add_64_q0_v1/guard.json),"}
+{"type":"text","text":"and terminal"}
+{"type":"text","text":"[`reflection`](../../../operations/adaptive/reflections/20260816T121133Z_b2c70f9ec5.json)."}
+{"type":"break"}
+{"type":"text","text":"The next source probe attached a marked zero tensor immediately before the"}
+{"type":"text","text":"production `ff1_19` matmul and sealed two complete input and input-adjoint"}
+{"type":"text","text":"populations. Its raw science was sound but its first gate retried: the reused"}
+{"type":"text","text":"fixture helper excluded only the historical `top_ff2_` namespace and counted"}
+{"type":"text","text":"all 256 declared `top_ff1_` probe files in each capture as fixture mutations."}
+{"type":"text","text":"An immutable manifest-only correction did not rerun the teacher. It proved"}
+{"type":"text","text":"that all 512 stale mismatches were exactly the enumerated probe paths and that"}
+{"type":"text","text":"every non-probe fixture payload remained identical. The corrected oracle"}
+{"type":"text","text":"retains two byte-identical 2,097,152-word adjoints, exact source/open FF1 input"}
+{"type":"text","text":"identity, and a verbatim 6,291,456-word initial BF16 matrix. See the original"}
+{"type":"text","text":"[`decision`](../../../results/nncp_libnc_top_ff1_input_adjoint_64_q0_v1/decision.json)"}
+{"type":"text","text":"and"}
+{"type":"text","text":"[`reflection`](../../../operations/adaptive/reflections/20260816T121911Z_d066eaf1cf.json),"}
+{"type":"text","text":"then the corrected"}
+{"type":"text","text":"[`decision`](../../../results/nncp_libnc_top_ff1_input_adjoint_64_q0_retry_v1/decision.json),"}
+{"type":"text","text":"[`execution receipt`](../../../results/nncp_libnc_top_ff1_input_adjoint_64_q0_retry_v1/execution.json),"}
+{"type":"text","text":"[`guard`](../../../results/nncp_libnc_top_ff1_input_adjoint_64_q0_retry_v1/guard.json),"}
+{"type":"text","text":"and"}
+{"type":"text","text":"[`reflection`](../../../operations/adaptive/reflections/20260816T123446Z_5cbfc56c6d.json)."}
+{"type":"break"}
+{"type":"text","text":"Finally, `nncp_open_top_ff1_input_adjoint_block128_64_q0_v1` transferred the"}
+{"type":"text","text":"already attributed LibNC matmul-driver schedule from FF2 to the wider FF1"}
+{"type":"text","text":"transpose. Forty-eight ordered 128-feature panels reproduced every source"}
+{"type":"text","text":"input-adjoint word exactly across two full replays. A one-panel unbroken"}
+{"type":"text","text":"6,144-feature reduction differed in 1,256 words, proving that the panel"}
+{"type":"text","text":"boundary remains operationally live. The generated open artifact reproduces"}
+{"type":"text","text":"the source-oracle digest and the executable has no LibNC, GGML, BLAS, OpenMP,"}
+{"type":"text","text":"or CUDA dependency. See the"}
+{"type":"text","text":"[`decision`](../../../results/nncp_open_top_ff1_input_adjoint_block128_64_q0_v1/decision.json),"}
+{"type":"text","text":"[`execution receipt`](../../../results/nncp_open_top_ff1_input_adjoint_block128_64_q0_v1/execution.json),"}
+{"type":"text","text":"[`guard`](../../../results/nncp_open_top_ff1_input_adjoint_block128_64_q0_v1/guard.json),"}
+{"type":"text","text":"and terminal"}
+{"type":"text","text":"[`reflection`](../../../operations/adaptive/reflections/20260816T123635Z_f1f6615808.json)."}
+{"type":"break"}
+{"type":"text","text":"This retires LibNC for both top-FF1 parameter gradients and the complete FF1"}
+{"type":"text","text":"input-adjoint projection. It remains zero-credit teacher-removal evidence: no"}
+{"type":"text","text":"compression, transfer, package, or Hutter improvement follows. The next live"}
+{"type":"text","text":"top-layer boundary is the layer-19 pre-FF normalization backward, including"}
+{"type":"text","text":"`ln_g_39`, `ln_b_39`, its input adjoint, and the direct FF residual branch."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-16 - The top FF1 bias gradient is fully open and exact"}
+{"type":"break"}
+{"type":"text","text":"The complete top-layer backward chain now has an open exact projection through"}
+{"type":"text","text":"`ff_bias1_19`. Candidate"}
+{"type":"text","text":"`nncp_open_profile_top_ff1_bias_gradient_avx2_64_q0_v1` combined the promoted"}
+{"type":"text","text":"128-feature-panel FF2 transpose with the attributed AVX2 bounded-exp GELU"}
+{"type":"text","text":"backward. Both complete populations replayed byte-for-byte. All 6,291,456"}
+{"type":"text","text":"FF2-input residual words, all 6,291,456 gate-branch words, and all 6,291,456"}
+{"type":"text","text":"value-branch words matched their independent source captures exactly. The"}
+{"type":"text","text":"remaining flat bias projection still differed in 4,708 of 6,144 words, with"}
+{"type":"text","text":"maximum absolute error `1.52587890625e-05`, localizing the discrepancy after"}
+{"type":"text","text":"the elementwise FF1-output adjoint. See the"}
+{"type":"text","text":"[`decision`](../../../results/nncp_open_profile_top_ff1_bias_gradient_avx2_64_q0_v1/decision.json),"}
+{"type":"text","text":"[`execution receipt`](../../../results/nncp_open_profile_top_ff1_bias_gradient_avx2_64_q0_v1/execution.json),"}
+{"type":"text","text":"and"}
+{"type":"text","text":"[`guard`](../../../results/nncp_open_profile_top_ff1_bias_gradient_avx2_64_q0_v1/guard.json)."}
+{"type":"break"}
+{"type":"text","text":"Static `nc_backward` attribution showed that each broadcast-bias parameter"}
+{"type":"text","text":"node invokes `nc_reduce_sum(existing_gradient, state_gradient, 1)`. Candidate"}
+{"type":"text","text":"`nncp_libnc_ff1_bias_state_reduce_64_q0_retry_v1` therefore replayed the 64"}
+{"type":"text","text":"chronological `[6144, 32]` state panels instead of flattening all 2,048"}
+{"type":"text","text":"samples. The source operation reproduced every retained word exactly; the"}
+{"type":"text","text":"flat control retained 4,708 mismatches and the reverse-state control retained"}
+{"type":"text","text":"5,099. See its"}
+{"type":"text","text":"[`decision`](../../../results/nncp_libnc_ff1_bias_state_reduce_64_q0_retry_v1/decision.json),"}
+{"type":"text","text":"[`execution receipt`](../../../results/nncp_libnc_ff1_bias_state_reduce_64_q0_retry_v1/execution.json),"}
+{"type":"text","text":"[`guard`](../../../results/nncp_libnc_ff1_bias_state_reduce_64_q0_retry_v1/guard.json),"}
+{"type":"text","text":"and terminal"}
+{"type":"text","text":"[`reflection`](../../../operations/adaptive/reflections/20260816T111831Z_64dcc1173e.json)."}
+{"type":"break"}
+{"type":"text","text":"The immutable LibNC-free successor"}
+{"type":"text","text":"`nncp_open_ff1_bias_state_reduce_64_q0_v1` then implemented the attributed"}
+{"type":"field","key":"contract directly","space":" ","value":"decode the prior BF16 gradient, add streams 0 through 31"}
+{"type":"text","text":"sequentially in float32, and round-to-nearest-even BF16 once after each state."}
+{"type":"text","text":"Two complete executions were byte-identical and matched all 6,144 independent"}
+{"type":"text","text":"LibNC oracle words with zero error. The flat, reverse-order, and sign-negated"}
+{"type":"text","text":"controls remained live; the executable had no LibNC, GGML, BLAS, or OpenMP"}
+{"type":"text","text":"dependency. See the"}
+{"type":"text","text":"[`decision`](../../../results/nncp_open_ff1_bias_state_reduce_64_q0_v1/decision.json),"}
+{"type":"text","text":"[`execution receipt`](../../../results/nncp_open_ff1_bias_state_reduce_64_q0_v1/execution.json),"}
+{"type":"text","text":"[`guard`](../../../results/nncp_open_ff1_bias_state_reduce_64_q0_v1/guard.json), and"}
+{"type":"text","text":"terminal"}
+{"type":"text","text":"[`reflection`](../../../operations/adaptive/reflections/20260816T112548Z_7841e2cc5b.json)."}
+{"type":"break"}
+{"type":"text","text":"This retires both flattened bias accumulation and LibNC as an FF1-bias"}
+{"type":"field","key":"dependency. It remains zero-credit teacher-removal evidence","space":" ","value":"no compression,"}
+{"type":"text","text":"transfer, package, or Hutter result follows. The next unproven top-layer"}
+{"type":"text","text":"parameter boundary is the `ff1_19` matrix gradient. Its gate must preserve the"}
+{"type":"text","text":"same chronological graph-state accumulation rather than borrowing a flat"}
+{"type":"text","text":"whole-population reducer."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-16 - The exact FF2 transpose uses ordered 128-feature panels"}
+{"type":"break"}
+{"type":"text","text":"Two prospectively frozen arithmetic attributions resolved the 775-word"}
+{"type":"text","text":"source/open FF2-input-adjoint boundary. The first mapped SIMD lanes to"}
+{"type":"text","text":"adjacent output features and accumulated each lane through one unbroken"}
+{"type":"text","text":"1,024-feature FMA stream. It was valid but worse: 929 of 6,291,456 source"}
+{"type":"text","text":"BF16 words differed, with maximum absolute error"}
+{"type":"text","text":"`2.9802322387695312e-08`. This retires the unblocked lane stream and shows"}
+{"type":"text","text":"that identifying the inner kernel alone is insufficient. See its"}
+{"type":"text","text":"[`decision`](../../../results/nncp_libnc_ff2_transpose_lane_order_64_q0_v1/decision.json)"}
+{"type":"text","text":"and terminal"}
+{"type":"text","text":"[`reflection`](../../../operations/adaptive/reflections/20260816T093214Z_c6950a77d0.json)."}
+{"type":"break"}
+{"type":"text","text":"Static dispatch attribution then exposed the missing driver boundary: the"}
+{"type":"text","text":"1,024-feature reduction is executed as eight ordered 128-feature panels. The"}
+{"type":"text","text":"second candidate preserved adjacent-feature lanes, reset each lane"}
+{"type":"text","text":"accumulator at every panel, and added each completed panel to the prior"}
+{"type":"text","text":"output. Two complete executions replay byte-for-byte and reproduce every one"}
+{"type":"text","text":"of the 6,291,456 independent source-adjoint words with zero error. The"}
+{"type":"text","text":"horizontal and unblocked controls retain their distinct 775-word and"}
+{"type":"text","text":"929-word mismatch populations, so the panel boundary is live. Parameter and"}
+{"type":"text","text":"LibNC digests, strict outputs, source closure, memory, scratch, and cleanup"}
+{"type":"text","text":"guards pass. See the"}
+{"type":"text","text":"[`decision`](../../../results/nncp_libnc_ff2_transpose_block128_64_q0_v1/decision.json),"}
+{"type":"text","text":"[`execution receipt`](../../../results/nncp_libnc_ff2_transpose_block128_64_q0_v1/execution.json),"}
+{"type":"text","text":"[`guard`](../../../results/nncp_libnc_ff2_transpose_block128_64_q0_v1/guard.json),"}
+{"type":"text","text":"and terminal"}
+{"type":"text","text":"[`reflection`](../../../operations/adaptive/reflections/20260816T093907Z_7f51e2d346.json)."}
+{"type":"break"}
+{"type":"field","key":"This authorizes one uniform open FF2-transpose implementation","space":" ","value":"adjacent"}
+{"type":"text","text":"output-feature SIMD lanes, ordered 128-feature reduction panels, one panel"}
+{"type":"text","text":"combination before the next panel, and one final BF16 conversion. It remains"}
+{"type":"text","text":"zero-credit teacher-removal evidence and proves no GEGLU, FF1, recursive"}
+{"type":"text","text":"update, compression improvement, transfer, package, or Hutter result."}

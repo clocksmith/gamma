@@ -1,0 +1,43 @@
+{"type":"document","version":1,"sha256":"81aa64c2bec218cea4ca3525f40a17c01dfc7e127c6d21125f8ae67ce8dd5c27","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC output matmul backward parity"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_v33_libnc_output_matmul_backward_parity_v1`"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen zero-credit implementation-parity diagnostic."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Does LibNC's reproducible F32 `nc_matmul` backward reduction use a numerical"}
+{"type":"text","text":"contract absent from the PyTorch bound-miniature replay, explaining the first"}
+{"type":"text","text":"material gradient divergence immediately behind the exact output layer?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen fixture"}
+{"type":"break"}
+{"type":"text","text":"The direct LibNC probe evaluates one `256 x 32` by `32 x 4` multiplication,"}
+{"type":"text","text":"matching the bound output projection. Left, right, and nonuniform upstream"}
+{"type":"text","text":"tensors are deterministic modular F32 values. Each upstream column has an"}
+{"type":"text","text":"explicit zero-sum construction to exercise the cancellation present in a"}
+{"type":"text","text":"softmax cross-entropy gradient."}
+{"type":"break"}
+{"type":"text","text":"The probe records the complete forward tensor and both complete input-gradient"}
+{"type":"text","text":"tensors. It runs twice and requires an identical aggregate SHA-256."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen comparisons"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"PyTorch native F32 matrix multiplication and autograd."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Scalar F32 accumulation over the shared dimension in ascending order."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Scalar F32 accumulation over the shared dimension in descending order."}
+{"type":"break"}
+{"type":"text","text":"All three compare forward, left-gradient, and right-gradient tensors against"}
+{"type":"text","text":"the direct LibNC bytes with one absolute threshold of `2e-6`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision"}
+{"type":"break"}
+{"type":"text","text":"A unique non-PyTorch match authorizes one bound-miniature replay changing only"}
+{"type":"text","text":"the output-projection matrix-multiply backward. A PyTorch match, no match, a"}
+{"type":"text","text":"nonunique match, or nondeterministic LibNC output retires this reduction as the"}
+{"type":"text","text":"cause. No dimensions, fixture values, tolerances, BLAS libraries, or reduction"}
+{"type":"text","text":"widths are swept."}
+{"type":"break"}
+{"type":"text","text":"This diagnostic has zero score and forecast credit. The planning forecast"}
+{"type":"text","text":"remains `109,389,323` bytes and the verified full-1G score remains unknown."}

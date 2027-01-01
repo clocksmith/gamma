@@ -1,0 +1,18 @@
+{"type":"document","version":1,"sha256":"8ed411efaca4233131b80c39093f5ed149d35a84d234e125cc0adab334bdad4a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Prelaunch amendment1: Python newline offsets"}
+{"type":"break"}
+{"type":"text","text":"2026-10-23, before any corpus run. Claude review of fe5ed5ba4 found that"}
+{"type":"text","text":"str.splitlines also treats vertical tab, form feed and several ASCII record"}
+{"type":"text","text":"separators as newlines. Python does not treat these as source line boundaries"}
+{"type":"text","text":"inside comments, so AST line/column offsets could address the wrong Name span"}
+{"type":"text","text":"and abort an arm. Both graph extraction and structural validation now compute"}
+{"type":"text","text":"line starts using only CRLF, CR and LF, matching Python source newlines."}
+{"type":"text","text":"An unexpected span assertion during graph extraction retains the original as"}
+{"type":"text","text":"unsupported(scope_mapping_assert), with its reason in the ordinary trace."}
+{"type":"break"}
+{"type":"text","text":"One regression test checks all15 combinations of the five comment control"}
+{"type":"text","text":"characters with LF/CR/CRLF, verifies exact local spans and structural validation,"}
+{"type":"text","text":"and executes original/renamed programs for matching outputs. The existing28tests"}
+{"type":"text","text":"remain. No corpus probe or candidate cost informed this fix. Population, search,"}
+{"type":"text","text":"source policy, budgets, promotion and charging stay unchanged. The contract pins"}
+{"type":"text","text":"this amendment and changed graph/test bytes; the original FREEZE remains intact."}

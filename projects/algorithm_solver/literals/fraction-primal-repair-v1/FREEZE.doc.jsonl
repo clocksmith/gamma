@@ -1,0 +1,79 @@
+{"type":"document","version":1,"sha256":"e2d9d3f72d788221ade3abf72be0198ce0b0616e8ce1533a65bb81ca712f53e6","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item 40 prelaunch freeze for review"}
+{"type":"break"}
+{"type":"text","text":"The [design](DRAFT.md) fixes the population, candidate construction, objective,"}
+{"type":"text","text":"proof, model limits and interpretation. The [contract](contract.json) is bound"}
+{"type":"text","text":"to the independently recorded item 35 public evidence at `a0f43fc3b`, using"}
+{"type":"text","text":"only public metadata. This is ready for root and Claude review; approval and"}
+{"type":"text","text":"resource scheduling remain required before launch. No private source/q/result"}
+{"type":"text","text":"probe was performed or is authorized during preparation."}
+{"type":"break"}
+{"type":"field","key":"Run scope","space":" ","value":"fixed 300 fit programs for each R/naming source cohort, no"}
+{"type":"text","text":"validation, no source rewriting or execution. Capacity 256 includes every"}
+{"type":"text","text":"singleton. A protected measured seed plus the two item 35 top-weight endpoint"}
+{"type":"text","text":"realizations enters a pool of at most 2,048 words; deterministic relaxed-path"}
+{"type":"text","text":"ranking fills its remaining slots. Exact bans remain, one-owner/near-whole"}
+{"type":"text","text":"strings are admitted only as a clearly labeled relaxation. No M1 promotion."}
+{"type":"break"}
+{"type":"text","text":"Warm/cold share the exact full sparse matrix, objective, capacity, bounds and"}
+{"type":"text","text":"candidate order, which are hashed before and after each solve. R runs warm then"}
+{"type":"text","text":"cold; naming cold then warm. Each receives 600 solver seconds, one thread and"}
+{"type":"text","text":"the same random seed 400. Warm provides the verified minimum-F seed point;"}
+{"type":"text","text":"cold provides none. A feasible output must independently decode all 300"}
+{"type":"text","text":"sources and pass exact objective rescoring; warm nonregression is mandatory."}
+{"type":"text","text":"No result is silently replaced by a fallback. Cold feasibility is recorded."}
+{"type":"break"}
+{"type":"text","text":"Cores 14/15 for R/naming respectively, queued until available, with 8 GiB"}
+{"type":"text","text":"address-space cap per worker, 2,400 seconds per"}
+{"type":"text","text":"cohort including preflight/construction/replay, and 2,500 seconds for the outer"}
+{"type":"text","text":"job including both workers. OMP/OPENBLAS/MKL thread counts are all 1. Guards"}
+{"type":"text","text":"cover all phases; the parent separately enforces each worker's deadline even"}
+{"type":"text","text":"inside native solver calls. Failure kills complete worker process groups. Construction"}
+{"type":"field","key":"limits","space":" ","value":"2 million candidate characters, 20 million trie transitions and one"}
+{"type":"text","text":"million occurrence arcs. Breaches are failures, never truncation."}
+{"type":"break"}
+{"type":"text","text":"The existing item 26 HiGHS adapter is reused unchanged. Only the recorded item"}
+{"type":"text","text":"35 full-substring certificate is an independently checked exact lower bound"}
+{"type":"text","text":"for that full class. HiGHS floating dual bounds and optimal statuses concern"}
+{"type":"text","text":"the restricted proposed pool and remain numerical solver evidence. They do not"}
+{"type":"text","text":"establish full-class exclusion of a 10% character fraction. Exact witness"}
+{"type":"text","text":"coverage, F/C/N, framing, Finish, dictionary/decoder bytes, per-entry support"}
+{"type":"text","text":"and one-owner/near-whole diagnostics are independently replayed. Item 23's"}
+{"type":"text","text":"failure remains recorded; source correctness relies only on the pinned item"}
+{"type":"text","text":"13 exact source-hash passing receipt, with no fresh execution claimed."}
+{"type":"break"}
+{"type":"text","text":"Public outputs are hashes, numeric counts, fixed enums, costs and interpretation."}
+{"type":"text","text":"Sources, q, candidate strings, dictionaries and packets stay private. The"}
+{"type":"text","text":"reporter is separate and unpinned, with synthetic corruption/failure checks."}
+{"type":"text","text":"Replay checks HiGHS optimal-status consistency, solver time within measured"}
+{"type":"text","text":"call time plus a 0.05-second independent-timer tolerance, and total solver-call"}
+{"type":"text","text":"plus model-build time within cohort elapsed time. A replay failure overwrites"}
+{"type":"text","text":"both evidence and any previous successful README with explicit no-verdict output."}
+{"type":"text","text":"All execution changes must precede root freeze and Claude approval."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Prior evidence and predictions"}
+{"type":"break"}
+{"type":"text","text":"Item 35 recorded bounds -27,266/-28,259 and 86/86 infeasible rounded proposals"}
+{"type":"text","text":"across R/naming. Its final selected multiplicity in bins 9/10 is zero in both"}
+{"type":"text","text":"cohorts, with 256 positive-weight selected entries and no ambiguous cutoff."}
+{"type":"text","text":"This supports testing coverage repair, not a causal claim about long bins."}
+{"type":"field","key":"The original predictions remain","space":" ","value":"warm preserves full coverage and seed F or"}
+{"type":"text","text":"fails explicitly; cold may fail to find coverage within the same budget; no"}
+{"type":"text","text":"nonpositive F witness is predicted. Both warm and cold outcomes are retained."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Verification and launch boundary"}
+{"type":"break"}
+{"type":"field","key":"Ten focused synthetic tests passed","space":" ","value":"exhaustive tiny dictionary/path optima,"}
+{"type":"text","text":"matched warm/cold solves, negative-cost DAG behavior, optional-character"}
+{"type":"text","text":"coverage, all incumbent rows/objectives, construction limits, zero-time warm"}
+{"type":"text","text":"starts, deterministic verified pool extraction, two invented 300-program"}
+{"type":"text","text":"report bundles with corruption/failure checks, and parent-enforced worker"}
+{"type":"text","text":"termination. These establish implementation checks, not corpus qualification."}
+{"type":"break"}
+{"type":"text","text":"Root owns approval, launch, and recording. After review, the frozen executable"}
+{"type":"text","text":"is `supervise.py --work <authorized-work-root> --output <fresh-private-run>`"}
+{"type":"text","text":"under the pinned Python, with `OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=1`."}
+{"type":"text","text":"After completion, `report.py --run <same-private-run> --work <authorized-work-root>`"}
+{"type":"text","text":"replays evidence independently. No retries, resume, or post-result pool edits"}
+{"type":"text","text":"are authorized. The inherited exact qualification receipt is item 13; no new"}
+{"type":"text","text":"source execution occurs. No private artifact is copied into the repository."}

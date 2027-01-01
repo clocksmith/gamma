@@ -1,0 +1,56 @@
+{"type":"document","version":1,"sha256":"2a685061504b130d712a57753656bb2196abc6bc71d7acda7f096ba737a7d742","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"English EWT word tagging splits"}
+{"type":"break"}
+{"type":"text","text":"The source is the local Universal Dependencies English Web Treebank training file"}
+{"type":"text","text":"`~/deco-scratch/iw12-service-stage/voice_sources/en_ewt-ud-train.conllu`."}
+{"type":"text","text":"The SHA256 of the unmodified bytes is"}
+{"type":"text","text":"`fa6b2c9fc048273ee52f9609bcdc5880df366b6b72847e01a353259ea78c2a37`."}
+{"type":"text","text":"The original run used CPython 3.13.2 with Unicode 15.1.0 and the standard library."}
+{"type":"break"}
+{"type":"text","text":"Each item uses every FORM in sentence order. The key contains the corresponding"}
+{"type":"text","text":"UPOS values, including punctuation. Documents follow the most recent"}
+{"type":"text","text":"`# newdoc id`. Reject any sentence with a range or empty node and retain"}
+{"type":"text","text":"11 through 20 integer rows. Count duplicates over the full source before"}
+{"type":"text","text":"filtering. Reject every occurrence if either the source sentence text or"}
+{"type":"text","text":"the space-joined integer FORMs occurs more than once in its respective"}
+{"type":"text","text":"normalized collection. Normalization uses Unicode NFKC, case folding and"}
+{"type":"text","text":"whitespace collapse. The supplied forms remain unchanged."}
+{"type":"break"}
+{"type":"text","text":"The author generated 32 random bytes with Python's secrets.token_bytes and"}
+{"type":"text","text":"committed their SHA256 before selection. HMAC-SHA256 keyed by these bytes"}
+{"type":"text","text":"ranks document IDs and zero-based source sentence ordinals. Different domain"}
+{"type":"text","text":"strings separate each split, the document and sentence selections, and"}
+{"type":"text","text":"opaque item IDs. Select 200 reserve, 64 validation and 80 development"}
+{"type":"text","text":"documents in that order, drawing one sentence per document and removing"}
+{"type":"text","text":"those documents from later draws. Draw 256 sentences without replacement"}
+{"type":"text","text":"from the remaining documents for training. No tag influences sampling."}
+{"type":"text","text":"The generator checks disjointness, uniqueness, lengths and UPOS validity."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Verification and reproduction"}
+{"type":"break"}
+{"type":"text","text":"Keep the seed and reserve files private until release. The raw seed is"}
+{"type":"text","text":"`private/seed.bin`. Its SHA256 commitment is in `seed-commitment.sha256`."}
+{"type":"text","text":"To verify the existing private copy, run the following from its directory."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"umask 077"}
+{"type":"code","text":"python3 -B make_words.py verify"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"After seed release, place unmodified copies of `make_words.py`,"}
+{"type":"text","text":"`REPRODUCE.md` and `seed-commitment.sha256` in an otherwise empty"}
+{"type":"text","text":"directory of mode 0700. In that directory, run the commands below with"}
+{"type":"text","text":"the actual paths to the released binary seed and pinned source."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"umask 077"}
+{"type":"code","text":"chmod 600 make_words.py REPRODUCE.md seed-commitment.sha256"}
+{"type":"code","text":"mkdir -m 700 private"}
+{"type":"code","text":"install -m 600 /path/to/released-seed.bin private/seed.bin"}
+{"type":"code","text":"python3 -B make_words.py build --source /path/to/en_ewt-ud-train.conllu"}
+{"type":"code","text":"python3 -B make_words.py verify --source /path/to/en_ewt-ud-train.conllu"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Compare the printed SHA256 of the generated `SHA256SUMS` file with the"}
+{"type":"text","text":"independently recorded digest. Build refuses to overwrite existing outputs."}
+{"type":"text","text":"Verification recomputes the outputs in memory and checks for byte equality."}

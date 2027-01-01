@@ -1,0 +1,208 @@
+{"type":"document","version":1,"sha256":"e06737325fd27a7df7b3cb580ea1dd82c2d2a43bc53de11a93bcaf81aae3aea7","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"ACS-PROVER Independent Mathematical Problem Bank"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"`PROBLEM BANK - NOT A PRECOMMITTED EXAMINATION`"}
+{"type":"field","key":"Version","space":" ","value":"`ACS-PROVER-BANK-1`"}
+{"type":"break"}
+{"type":"text","text":"The constructions and solutions motivating this bank predate this formal"}
+{"type":"text","text":"specification. It is a theorem-library and expert-review artifact, not a"}
+{"type":"text","text":"priority claim, candidate examination, or sealed challenge."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Instructions"}
+{"type":"break"}
+{"type":"text","text":"The four problems are independent. Each supplies all of its own definitions."}
+{"type":"text","text":"A complete solution to any one problem is an independent submission."}
+{"type":"break"}
+{"type":"text","text":"Every algorithm must be finite and deterministic. Every canonical object uses"}
+{"type":"text","text":"the explicit input orders. Complexity claims count only the operations named"}
+{"type":"text","text":"in the problem. No compressor, dataset, benchmark, or application is part of"}
+{"type":"text","text":"the mathematics."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Problem A: Exact Optimization on a Bounded-Treewidth Design Graph"}
+{"type":"break"}
+{"type":"text","text":"Let \\(X_1,\\ldots,X_m\\) be nonempty finite totally ordered domains with"}
+{"type":"text","text":"\\(|X_i|\\le q\\). Let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"C(x)=c_0+\\sum_{\\alpha\\in F}\\phi_\\alpha(x_{S_\\alpha}),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where each finite table"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\phi_\\alpha:\\prod_{i\\in S_\\alpha}X_i\\to\\mathbb Z\\cup\\{+\\infty\\}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"assigns \\(+\\infty\\) to illegal local assignments."}
+{"type":"break"}
+{"type":"text","text":"The input supplies a rooted nice tree decomposition of the primal graph, with"}
+{"type":"text","text":"empty root and leaves, fixed node and child orders, width \\(w\\), and the usual"}
+{"type":"text","text":"leaf, introduce, forget, and join nodes. Assign each factor to the unique node"}
+{"type":"text","text":"nearest the root whose bag contains its complete scope."}
+{"type":"break"}
+{"type":"text","text":"Prove all of the following."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The assigned node exists and is unique."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Construct exact min-sum tables for all four node types."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Prove that the empty-root value equals \\(\\min_x C(x)-c_0\\)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Recover the lexicographically first global minimizer."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Give a locally checkable certificate containing factor locations, local"}
+{"type":"text","text":"   tables, dynamic tables, minimizing choices, and witness backpointers."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Give exact table-entry, candidate-inspection, addition, and comparison"}
+{"type":"text","text":"   counts in terms of bag-domain products and factor-table sizes, followed by"}
+{"type":"text","text":"   bounds in \\(q,w\\), and the number of bags."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"If factor values change without changing scopes, prove that recomputing"}
+{"type":"text","text":"   exactly the ancestor closure of their assigned bags is sufficient. Give an"}
+{"type":"text","text":"   exact operation count for this batch update and prove that every table"}
+{"type":"text","text":"   outside that closure remains valid."}
+{"type":"break"}
+{"type":"text","text":"The theorem proves optimality only inside the supplied finite factorization."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Problem B: Canonical Rank Coding of Paths in an Ambiguity DAG"}
+{"type":"break"}
+{"type":"text","text":"Let \\(G=(V,E)\\) be a finite directed acyclic multigraph. The input supplies:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a start vertex \\(s\\);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"terminal vertices \\(T\\), each of which is a sink;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a total order on vertex identifiers;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a total order on the outgoing edges of every nonterminal vertex."}
+{"type":"break"}
+{"type":"text","text":"Traversal stops upon reaching a terminal. Every maximal path reachable from"}
+{"type":"text","text":"\\(s\\) must end in \\(T\\). Parallel edges are distinct paths."}
+{"type":"break"}
+{"type":"text","text":"For \\(v\\in V\\), let \\(N(v)\\) be the number of terminal paths beginning at"}
+{"type":"text","text":"\\(v\\). Prove all of the following."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Prove the terminal-path recurrence and construct every \\(N(v)\\) in the"}
+{"type":"text","text":"   lexicographically first reverse topological order."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Construct mutually inverse lexicographic `rank` and `unrank` maps between"}
+{"type":"text","text":"   terminal paths from \\(s\\) and \\(\\{0,\\ldots,N(s)-1\\}\\)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Prove that injective fixed-length binary tags require and suffice with"}
+{"type":"text","text":"   exactly \\(\\lceil\\log_2N(s)\\rceil\\) bits in the worst case."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Treat \\(N(s)=0\\) as invalid and \\(N(s)=1\\) as a zero-bit tag."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"For independent path sets of sizes \\(N_1,\\ldots,N_r>0\\), construct the"}
+{"type":"text","text":"   mixed-radix bijection with"}
+{"type":"text","text":"   \\(\\{0,\\ldots,\\prod_iN_i-1\\}\\), and prove that joint rounding can be"}
+{"type":"text","text":"   strictly shorter than separately rounding every \\(\\log_2N_i\\)."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Give a canonical structural serialization."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Give exact counts of arbitrary-precision additions, subtractions,"}
+{"type":"text","text":"   comparisons, multiplications, and Euclidean `divmod` operations for the"}
+{"type":"text","text":"   stated sequential rank, unrank, and mixed-radix algorithms."}
+{"type":"break"}
+{"type":"text","text":"The fixed-length theorem makes no expected-length or general prefix-code"}
+{"type":"text","text":"optimality claim."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Problem C: Weighted Transformation Monoids and Exact Replacement"}
+{"type":"break"}
+{"type":"text","text":"Let \\(S\\ne\\varnothing\\) and \\(A\\) be finite sets with fixed orders. Let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\delta:S\\times A\\to S,\\qquad"}
+{"type":"text","text":"\\omega:S\\times A\\to\\mathbb Z_{\\ge0}^d"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"be deterministic. For \\(u\\in A^*\\), define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\Sigma_u=(f_u,g_u),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where \\(f_u(s)\\) is the terminal state and \\(g_u(s)\\) is the accumulated"}
+{"type":"text","text":"cost vector from initial state \\(s\\)."}
+{"type":"break"}
+{"type":"text","text":"Prove all of the following."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"For summaries \\((f,g)\\) and \\((h,k)\\), prove that sequential composition is"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   (f,g)\\star(h,k)"}
+{"type":"text","text":"   ="}
+{"type":"text","text":"   (h\\circ f,\\ s\\mapsto g(s)+k(f(s)))."}
+{"type":"text","text":"   \\]"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Prove associativity, identify the identity, and prove"}
+{"type":"text","text":"   \\(\\Sigma_{uv}=\\Sigma_u\\star\\Sigma_v\\)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"For a finalization map"}
+{"type":"text","text":"   \\(\\tau:S\\to\\mathbb Z_{\\ge0}^d\\), prove the exact completed-cost formula."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Prove the contextual replacement theorem:"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\Sigma_u=\\Sigma_v"}
+{"type":"text","text":"   \\Longrightarrow"}
+{"type":"text","text":"   \\Sigma_{puq}=\\Sigma_{pvq}"}
+{"type":"text","text":"   \\]"}
+{"type":"text","text":"   for every \\(p,q\\in A^*\\)."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Build the canonical power-of-two padded balanced summary tree for \\(n\\)"}
+{"type":"text","text":"   fixed blocks. Give exact composition counts for construction, point"}
+{"type":"text","text":"   replacement, and replacement of a fixed interval by the same number of"}
+{"type":"text","text":"   blocks."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Give exact per-composition table-operation counts in \\(|S|\\) and \\(d\\)."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Prove by counterexample that collapsing distinct true states can invalidate"}
+{"type":"text","text":"   contextual replacement."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"State precisely what survives algebraically when \\(S\\) is infinite and"}
+{"type":"text","text":"   what finite serialization and operation claims fail."}
+{"type":"break"}
+{"type":"text","text":"Summary equality guarantees the same final state and modeled accumulated cost."}
+{"type":"text","text":"It does not guarantee an identical emitted symbol string unless that string is"}
+{"type":"text","text":"itself included in the exact monoid value. Insertions and deletions are outside"}
+{"type":"text","text":"the fixed-shape tree theorem."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Problem D: Optimal Weighted Evaluation-Tree Scheduling"}
+{"type":"break"}
+{"type":"text","text":"Let \\(T\\) be a finite rooted tree with fixed child identifiers. Every node"}
+{"type":"text","text":"\\(v\\) has output size \\(o_v\\ge0\\). A leaf has an intrinsic peak"}
+{"type":"text","text":"\\(M_v\\ge o_v\\). An internal node has local additional requirement"}
+{"type":"text","text":"\\(s_v\\ge o_v\\)."}
+{"type":"break"}
+{"type":"text","text":"An admissible schedule evaluates each child subtree completely and atomically,"}
+{"type":"text","text":"retains completed child outputs, never recomputes a child, never interleaves"}
+{"type":"text","text":"two child evaluations, and executes the parent only after every child output"}
+{"type":"text","text":"exists."}
+{"type":"break"}
+{"type":"text","text":"For child order \\(\\pi\\), define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"P_v(\\pi)="}
+{"type":"text","text":"\\max\\left\\{"}
+{"type":"text","text":"\\max_j\\left["}
+{"type":"text","text":"\\sum_{i<j}o_{c_{\\pi(i)}}+M_{c_{\\pi(j)}}"}
+{"type":"text","text":"\\right],"}
+{"type":"text","text":"\\sum_i o_{c_i}+s_v"}
+{"type":"text","text":"\\right\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Prove all of the following."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"A complete adjacent-exchange argument shows that an optimal order sorts"}
+{"type":"text","text":"   children by nonincreasing \\(M_c-o_c\\)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Ties resolved by child identifier produce a canonical optimum."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Recursive use of this order gives the minimum abstract peak for every"}
+{"type":"text","text":"   subtree among all admissible schedules."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Construct the canonical global schedule and a local certificate containing"}
+{"type":"text","text":"   each output size, subtree peak, child order, running prefix, and local peak."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Give an exact direct verifier and exact arithmetic/comparison counts,"}
+{"type":"text","text":"   explicitly excluding permutation checking, identifier validation, parsing,"}
+{"type":"text","text":"   and certificate serialization."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Treat leaves, unary nodes, zero outputs, and zero local requirements."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Give an equality or strict-separation family showing that reversing unequal"}
+{"type":"text","text":"   keys can increase peak memory."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"Explain why shared-subexpression DAGs, recomputation, and interleaving are"}
+{"type":"text","text":"   not covered."}
+{"type":"break"}
+{"type":"text","text":"The result concerns the abstract execution model, not allocator overhead or"}
+{"type":"text","text":"measured process memory."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Provenance and completion"}
+{"type":"break"}
+{"type":"text","text":"The four problems are mathematically independent even if their resulting"}
+{"type":"text","text":"modules are later composed by an application."}
+{"type":"break"}
+{"type":"text","text":"Existing constructive manuscripts may be used to audit this bank, but the bank"}
+{"type":"text","text":"must not be represented as an examination solved after precommitment."}

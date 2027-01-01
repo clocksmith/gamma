@@ -1,0 +1,54 @@
+{"type":"document","version":1,"sha256":"4bc26367b6ac94b045c6286baaf6ed4363c103cf41e82be7dae95ccc9909d1f2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP addressless cache-32 symbol marginal"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_symbol_cache32_marginal_qm0_v1`."}
+{"type":"break"}
+{"type":"field","key":"Epistemic tier","space":" ","value":"same-symbol-domain causal arithmetic shadow. It receives zero"}
+{"type":"text","text":"Hutter score because its faithful probabilities come from a receipt-bound"}
+{"type":"text","text":"teacher trace rather than an eligible decoder-built backend."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Mechanism"}
+{"type":"break"}
+{"type":"text","text":"For every exact NNCP symbol, retain the preceding 32 decoded symbols from the"}
+{"type":"text","text":"same native stream. Treat their empirical distribution as a latent cache"}
+{"type":"text","text":"expert and marginalize it with the faithful parent distribution using fixed"}
+{"type":"text","text":"prior masses `16:1`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"P(symbol) = 16/17 * P_parent(symbol) + 1/17 * P_cache32(symbol)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The mixture is evaluated conditionally down the existing balanced symbol tree."}
+{"type":"text","text":"After each decoded branch, base and cache masses update by Bayes' rule and"}
+{"type":"text","text":"cache candidates incompatible with the decoded prefix disappear. Thus a novel"}
+{"type":"text","text":"symbol pays only the single symbol-level prior penalty; it does not pay the"}
+{"type":"text","text":"penalty again at every branch. No source identity, distance, length, selector,"}
+{"type":"text","text":"or cache contents are transmitted."}
+{"type":"break"}
+{"type":"text","text":"The capacity-matched control uses the preceding 32 symbols from stream"}
+{"type":"text","text":"`(stream + 17) mod 32`, excluding the current position. Those symbols are also"}
+{"type":"text","text":"decoder-visible and use the identical prior and arithmetic code."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen gate"}
+{"type":"break"}
+{"type":"text","text":"Run on the exact faithful/full-midpoint `262,144`-symbol population. Encode a"}
+{"type":"text","text":"same-coder faithful payload, the genuine cache payload twice, and the"}
+{"type":"text","text":"cross-stream control. Decode the genuine cache payload and reproduce every"}
+{"type":"text","text":"symbol. Original-coordinate thirds use independent terminated shadow coders"}
+{"type":"text","text":"while all model state continues causally across the full population."}
+{"type":"break"}
+{"type":"text","text":"Promotion within the teacher lane requires:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"actual candidate gain versus faithful       >= 4,000 bytes"}
+{"type":"code","text":"candidate gain in every chronological third  > 0 bytes"}
+{"type":"code","text":"candidate margin over cross-stream control  >= 1,000 bytes"}
+{"type":"code","text":"candidate repeat payload                     byte-identical"}
+{"type":"code","text":"candidate arithmetic decode                  exact"}
+{"type":"code","text":"compressed source                           <= 65,536 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A miss retires this exact cache window, prior, source geometry, and"}
+{"type":"text","text":"symbol-level marginal without parameter sweeps. A pass still cannot inherit"}
+{"type":"text","text":"NNCP score or eligibility; it only authorizes porting the measured coordinate"}
+{"type":"text","text":"to a complete open same-object backend."}

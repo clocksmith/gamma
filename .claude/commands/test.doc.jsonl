@@ -1,0 +1,45 @@
+{"type":"document","version":1,"sha256":"3dba159b18da90cdea23d05e140271bf52f2dbbacd74c441c2d3406e15081d6c","eol":"\n"}
+{"type":"startMetadata"}
+{"type":"metadata","key":"description","space":" ","value":"Run focused tests, or the full suite explicitly"}
+{"type":"metadata","key":"allowed-tools","space":" ","value":"Bash"}
+{"type":"metadata","key":"argument-hint","space":" ","value":"[scope: smoke|all|meld|blending|latency|bridges|FILE]"}
+{"type":"endMetadata"}
+{"type":"break"}
+{"type":"text","text":"Run tests based on scope:"}
+{"type":"break"}
+{"type":"text","text":"If `$ARGUMENTS` is empty or \"smoke\", run the existing CI smoke group:"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 -m pytest -q tests/test_engine_interface.py tests/test_engine_factory.py tests/test_game.py tests/test_ui_components.py"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For a known changed area, prefer its matching scope or test file below."}
+{"type":"break"}
+{"type":"text","text":"If `$ARGUMENTS` is \"all\" (explicit full-suite request):"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 -m pytest tests/ -v"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"If `$ARGUMENTS` is \"meld\":"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 -m pytest tests/test_mind_meld*.py tests/test_blending.py tests/test_bridges.py -v"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"If `$ARGUMENTS` is \"blending\":"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 -m pytest tests/test_blending.py -v"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"If `$ARGUMENTS` is \"latency\":"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 -m pytest tests/test_kv_cache_latency.py -v"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"If `$ARGUMENTS` is \"bridges\":"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 -m pytest tests/test_bridges.py -v"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Otherwise treat `$ARGUMENTS` as a specific test path:"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 -m pytest $ARGUMENTS -v"}
+{"type":"endCode","marker":"```"}

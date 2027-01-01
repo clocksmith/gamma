@@ -2,7 +2,7 @@
 
 The two-person replacement for the cumulative permission rule **passed its development screen**. Inkling was asked whether the recorded decision for a named applicant disagreed with the majority of three votes. Every report appeared twice. Only the queried name changed. Exactly one person warranted a discrepancy flag.
 
-[Contract](PLAN.md) · [Reports and facts](notes.txt) · [Scores, time and tokens](TABLES.md) · [Independent count](count.py) · [Reproduce](REPLAY.md)
+[Contract](PLAN.doc.jsonl) · [Reports and facts](notes.txt) · [Scores, time and tokens](TABLES.doc.jsonl) · [Independent count](count.py) · [Reproduce](REPLAY.doc.jsonl)
 
 | Decision procedure | Right /32 | Both right /16 |
 |---|---:|---:|

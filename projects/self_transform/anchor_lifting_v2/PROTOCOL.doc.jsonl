@@ -1,0 +1,75 @@
+{"type":"document","version":1,"sha256":"6627e49d956de612e99bb7a1ffa7bf055db0cb603c0d63cf871826c3825afb2b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Checkpoint anchors, CPU v2"}
+{"type":"break"}
+{"type":"text","text":"New study. The v1 artifacts stay pinned at af6baec781. A CPU comparison is"}
+{"type":"text","text":"authorized. No Jupiter, GPU, model download, paper edit or paid service."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Qualification before opening cases"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Reproduce v1's -25 and -166 margins. Using support only to select polarity,"}
+{"type":"text","text":"   recover +64 and +156 with at most 512 bytes and exact rollback. Draw a"}
+{"type":"text","text":"   fresh 64-bit seed after freezing. Require all 16 sparse, 16 Walsh and 16"}
+{"type":"text","text":"   mixed 16×16 controls to correct a separate random probe and restore bytes."}
+{"type":"text","text":"   These are planted dictionary tests with the desired edit supplied."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Verify the Qwen3.5-0.8B text manifest, tokenizer and 18 shards. Test two"}
+{"type":"text","text":"   overlapping edits to MLP down weights at physical layers 22 and 23. Use"}
+{"type":"text","text":"   normalized activation keys from before the corresponding down projection."}
+{"type":"text","text":"   Only unmodified output rows and the final RMS gain supply the other factor."}
+{"type":"text","text":"   No downstream hidden state or gradient is required. Apply descending,"}
+{"type":"text","text":"   unwind ascending. Rebuild remaining edits from base after any removal."}
+{"type":"text","text":"   Require A, B, AB and base to differ on each matrix, AB=BA, AB−A=B,"}
+{"type":"text","text":"   BA−B=A and both final per-matrix hashes equal base, including row scales."}
+{"type":"text","text":"   Do not interpret this as constant-time independent unload."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Independent single screen"}
+{"type":"break"}
+{"type":"text","text":"The independent author froze cases and generator before access. The independent"}
+{"type":"text","text":"scorer froze [criteria](criteria.md) and tests. No method changes after opening."}
+{"type":"text","text":"The two skills are pair formatting and inclusive last-byte arithmetic. Four"}
+{"type":"text","text":"supports each. Each arm answers all 48 fresh prompts including retention."}
+{"type":"text","text":"Exact first line, greedy unrestricted vocabulary, append one ASCII space after"}
+{"type":"text","text":"Answer:, stop at a newline, EOS or six tokens. Log caps. ICL prepends four"}
+{"type":"text","text":"complete demonstrations. No query answer enters fitting, decoding or selection."}
+{"type":"break"}
+{"type":"text","text":"Scored programs edit only layer 23, with layers 22 and 23 on the same int16"}
+{"type":"text","text":"row lattice for all arms (peak/16384 in FP32). Also generate the original"}
+{"type":"text","text":"dequantized base separately. Cache activations only up to the last down"}
+{"type":"text","text":"projection for identical prefixes. The implementation stores dense evaluation"}
+{"type":"text","text":"copies and reuses prefixes to reduce CPU time. It measures accuracy and"}
+{"type":"text","text":"reconstruction, not a memory or decode-speed win. CPU reference only, no"}
+{"type":"text","text":"claim of token parity with a different runtime."}
+{"type":"break"}
+{"type":"text","text":"For each learned arm use the same four support prefills. Compare base and"}
+{"type":"text","text":"both signs of one Frobenius-0.12 direction on each support, 12 sequence NLL"}
+{"type":"text","text":"evaluations total. Minimize mean per-example mean target NLL including LF."}
+{"type":"text","text":"Ties favor base then positive. The two counterfactuals per example reuse"}
+{"type":"text","text":"the exact upstream computation. No backprop. Select each support's highest"}
+{"type":"text","text":"NLL target position and strongest alternative from base logits. Capture the"}
+{"type":"text","text":"key at the **preceding** position, before the target is seen. Include the"}
+{"type":"text","text":"whole teacher-forcing input in the recipe to reproduce shape and rounding."}
+{"type":"text","text":"Activations are causally masked. No differences of divergent traces."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Anchor sums unit output contrasts (scaled by frozen gamma) times unit keys."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Seed draws the same number of independent Gaussian factor pairs, fixed seed"}
+{"type":"text","text":"  1789368711 plus layer. Coordinate restricts the anchor to its top 48 entries."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Reset LoRA uses a fresh rank-one SVD of the support map via thin QR. Its"}
+{"type":"text","text":"  factors stay FP32. This is a forward-only matched reset adapter, not Adam."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"ICL and unchanged base need no sign search. Count prompt lengths separately."}
+{"type":"text","text":"  All controls see at most the same four supports. Allocation is matched by"}
+{"type":"text","text":"  score calls and recipe byte ceiling for the four fitted arms. It does not"}
+{"type":"text","text":"  equate FLOPs, working RAM or ICL token counts."}
+{"type":"break"}
+{"type":"text","text":"The common recipe uses 40 header bytes (version/mode/sign/sites/count and"}
+{"type":"text","text":"32-byte model fingerprint), then two bytes per anchor for length and position"}
+{"type":"text","text":"plus 18 bits per input token and each of two output IDs, padded to whole"}
+{"type":"text","text":"bytes per anchor. A 32-byte SHA-256 closes the packet. Drop trailing anchors"}
+{"type":"text","text":"if over 512 bytes, still score all four supports. The fixed decoder, model,"}
+{"type":"text","text":"tokenizer, Python library versions and numerical runtime are shared. The"}
+{"type":"text","text":"seed arm carries the same records for accounting even though a seeded decoder"}
+{"type":"text","text":"could omit them. Verify the selected effective matrix hash after reconstruction."}
+{"type":"text","text":"Report LoRA resident bytes separately. No hidden learned basis."}
+{"type":"break"}
+{"type":"text","text":"Use the independent gate unchanged. Require also no original-vs-lattice"}
+{"type":"text","text":"base decision changes for promotion. Failure ends this version before a"}
+{"type":"text","text":"proposer fork. A pass permits an independently confirmed shift study, never"}
+{"type":"text","text":"a general transfer claim by itself. No tuning or replacing tasks after access."}

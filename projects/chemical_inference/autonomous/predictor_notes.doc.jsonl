@@ -1,0 +1,180 @@
+{"type":"document","version":1,"sha256":"beb60683c8aeffd6fc8bf6e0285bf8ae4b7d0900986f4bbe3e7936d0298f53b9","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"First-round Qwen support and draft comparison"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Development result"}
+{"type":"break"}
+{"type":"text","text":"With 64 candidates per slot, position-specific supports lift the prefill-only"}
+{"type":"text","text":"ceiling to at least ten committed tokens on 7 of the 16 prose and code rows in"}
+{"type":"text","text":"leave-one-out `train.json`. The single learned shared list gives the same"}
+{"type":"text","text":"ceiling on every row at that width. Both learned drafts, including the"}
+{"type":"text","text":"rank-16 transition variant, commit at most five tokens on every row. These are"}
+{"type":"text","text":"shared-checkout development results on saved greedy continuations."}
+{"type":"break"}
+{"type":"text","text":"The ceiling grants the correct order of every in-support token up to the"}
+{"type":"text","text":"first miss. Count the target correction or the bonus once and exclude the"}
+{"type":"text","text":"already emitted anchor. A ceiling of ten therefore requires nine supported"}
+{"type":"text","text":"draft IDs in sequence. Exact draft counts use the same rule and require"}
+{"type":"text","text":"token equality. The width-32 and width-64 results below refer to the"}
+{"type":"text","text":"candidate count, with draft lengths K = 32 and K = 64 tested at both widths."}
+{"type":"text","text":"Each group has the same threshold count at both draft lengths."}
+{"type":"break"}
+{"type":"columns","cells":[" Leave-one-out method "," Candidates per slot "," Prose reaching ten of 8 "," Code reaching ten of 8 "," Pattern reaching ten of 4 "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" Prefill ceiling "," 32 or 64 "," 0 "," 0 "," 0 "]}
+{"type":"row","cells":[" Prefill plus every prompt ID ceiling "," 32 or 64 prefill IDs, plus prompt IDs "," 2 "," 0 "," 2 "]}
+{"type":"row","cells":[" Position ceiling "," 32 "," 2 "," 4 "," 3 "]}
+{"type":"row","cells":[" Shared learned ceiling "," 32 "," 3 "," 3 "," 4 "]}
+{"type":"row","cells":[" Position ceiling, direct prompt copy disabled "," 32 "," 0 "," 2 "," 1 "]}
+{"type":"row","cells":[" Position ceiling "," 64 "," 3 "," 4 "," 4 "]}
+{"type":"row","cells":[" Shared learned ceiling "," 64 "," 3 "," 4 "," 4 "]}
+{"type":"row","cells":[" Position ceiling, direct prompt copy disabled "," 64 "," 1 "," 3 "," 2 "]}
+{"type":"row","cells":[" Uncapped available IDs ceiling "," Uncapped "," 4 "," 5 "," 4 "]}
+{"type":"row","cells":[" Exact prompt lookup draft "," One path "," 1 "," 0 "," 2 "]}
+{"type":"row","cells":[" Exact unary and rank-16 drafts "," One path each "," 0 "," 0 "," 0 "]}
+{"type":"break"}
+{"type":"text","text":"`train.json` contains 20 traces. One prose continuation ends after seven"}
+{"type":"text","text":"post-anchor tokens. Its observed ceiling is six at width 64, where the"}
+{"type":"text","text":"first missing ID is observed. The report retains the row, labels its short"}
+{"type":"text","text":"reference and caps credit at the observed length. Nine of the 16 prose and"}
+{"type":"text","text":"code rows have an uncapped ceiling of ten or more. Seven of the 16 encounter"}
+{"type":"text","text":"an absent ID before nine draft tokens even when given the full union of"}
+{"type":"text","text":"training output, visible prompt and prefill IDs, and the anchor."}
+{"type":"break"}
+{"type":"text","text":"On the earlier eight `traces.json` rows, the position and shared learned"}
+{"type":"text","text":"ceilings match exactly at both widths and draft lengths. All six prose and"}
+{"type":"text","text":"code rows are bounded by missing IDs in that full union. At width 64 the two"}
+{"type":"text","text":"pattern ceilings reach K + 1 with copying and fall to four and one with"}
+{"type":"text","text":"direct copying disabled. Prompt lookup commits K + 1 on the repeat and"}
+{"type":"text","text":"one on counting. The coupled draft raises the repeat from four to six"}
+{"type":"text","text":"committed tokens, below the prompt-only comparator. In the 20-row replay,"}
+{"type":"text","text":"coupling changes the committed count on one case, from one to two on a"}
+{"type":"text","text":"prose continuation. It ties the unary control elsewhere. The synthetic"}
+{"type":"text","text":"control also checks that coupling can resolve an inconsistent unary pair."}
+{"type":"break"}
+{"type":"text","text":"The data support broader learned candidate coverage. At width 64 the shared"}
+{"type":"text","text":"list attains that coverage with one table. At width 32 the position-specific"}
+{"type":"text","text":"list gains one code case at the ten-token threshold and loses one prose and"}
+{"type":"text","text":"one pattern case. Candidate reordering cannot extend the prefixes"}
+{"type":"text","text":"blocked by absent IDs. The single-path results show the separate cost of"}
+{"type":"text","text":"choosing the correct order from the covered candidates."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Independent scorer on disjoint development prompts"}
+{"type":"break"}
+{"type":"text","text":"6C scored the frozen predictor on ten additional prompts using all 20"}
+{"type":"text","text":"training examples. At K = 64 and support cap 64, its"}
+{"type":"text","text":"[`report.json`](report.json) has the following totals. These counts exclude"}
+{"type":"text","text":"the one correction or bonus per case. The scorer and data were pinned in"}
+{"type":"text","text":"manifest `c0e2fd532b67416b9964a26c6ec6cb0a859b0ec39439f31e93f14c5fb6116686`"}
+{"type":"text","text":"with shared-checkout development status."}
+{"type":"break"}
+{"type":"columns","cells":[" Method "," Oracle draft prefix total "," Accepted draft prefix total "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "]}
+{"type":"row","cells":[" Shared prefill "," 8 "," 0 "]}
+{"type":"row","cells":[" Position-specific unary "," 303 "," 18 "]}
+{"type":"row","cells":[" Position with direct prompt copy disabled "," 185 "," 20 "]}
+{"type":"row","cells":[" Position with rank-16 transitions "," 303 "," 21 "]}
+{"type":"row","cells":[" Position ranks filtered by the shared learned set "," 362 "," 18 "]}
+{"type":"row","cells":[" Shared learned set with lookup "," 362 "," 66 "]}
+{"type":"row","cells":[" Prompt lookup only "," 65 "," 65 "]}
+{"type":"break"}
+{"type":"text","text":"Position ranks gain 14 accepted code tokens over prompt lookup. The same"}
+{"type":"text","text":"position scores retain those 14 inside one shared learned set. On the"}
+{"type":"text","text":"two pattern traces, prompt lookup accepts 65 tokens and the low-rank"}
+{"type":"text","text":"variant accepts zero. Coupling adds three accepted tokens on one prose"}
+{"type":"text","text":"trace. Direct prompt copying adds 118 tokens of oracle coverage while"}
+{"type":"text","text":"reducing accepted draft tokens by two. At support cap 32, the position"}
+{"type":"text","text":"tables gain three oracle tokens over the shared set at each draft length."}
+{"type":"text","text":"That gain leaves the accepted total unchanged. The results support stopping"}
+{"type":"text","text":"tuning of the tested position-specific palette and coupling. The shared set"}
+{"type":"text","text":"retains the position ranking's accepted code tokens at both caps and has"}
+{"type":"text","text":"higher coverage at cap 64."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictor and comparators"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[`predict`](predictions.py) uses squared neighbor affinity from observed"}
+{"type":"text","text":"  prompt and top-32 ID overlap and an exact anchor match. Each slot adds the"}
+{"type":"text","text":"  exact-offset and adjacent-offset counts to a weighted output unigram and"}
+{"type":"text","text":"  small prefill and prompt priors. It excludes reference rows with the same"}
+{"type":"text","text":"  input IDs as the query. Rankings break ties by ascending token ID and"}
+{"type":"text","text":"  narrower support lists are prefixes of wider ones."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`predict_shared` uses the same neighbor affinity, unigram and prompt"}
+{"type":"text","text":"  evidence with one shared support. It uses prompt lookup frequencies as a"}
+{"type":"text","text":"  document-wide prior. The same per-slot cap applies in both arms."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`predict_without_copy` removes explicit prompt and prompt-lookup votes. It"}
+{"type":"text","text":"  retains prompt IDs as conditioning features, so a prompt ID may still be"}
+{"type":"text","text":"  proposed from prefill or training outputs."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`lookup` repeatedly matches the longest suffix of observed context, up"}
+{"type":"text","text":"  to 16 IDs, to occurrences with a successor in the original prompt. The"}
+{"type":"text","text":"  most frequent successor wins and ties go to the earliest occurrence."}
+{"type":"text","text":"  The anchor seeds the query and emitted tokens may extend its suffix."}
+{"type":"text","text":"  Lookup abstains once no suffix can be extended. It needs no training data."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`draft_conditional` uses the exact `predict` support lattice and its unary"}
+{"type":"text","text":"  weights. It learns a sparse next-token distribution per hashed predecessor"}
+{"type":"text","text":"  bucket from adjacent training output IDs, including the transition out of"}
+{"type":"text","text":"  each training anchor. Pair scores are smoothed log lift over the corpus"}
+{"type":"text","text":"  unigram. The predecessor one-hot vector gives at most 16 factors, with"}
+{"type":"text","text":"  278–315 nonzero counts across the 20 folds. A CPU max-sum decoder picks one"}
+{"type":"text","text":"  path. At coupling zero, it uses the exact unary top-1 path on the same"}
+{"type":"text","text":"  lattice. The implementation allocates no dense vocabulary-pair array."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Cost ledger for this replay"}
+{"type":"break"}
+{"type":"text","text":"The raw query includes two 32-bit lengths and 18 bits each for the prompt"}
+{"type":"text","text":"IDs, anchor and ranked prefill IDs, including the repeated anchor at rank"}
+{"type":"text","text":"one. This is 1,450–2,008 bits per training query and 1,468–1,864 per pilot"}
+{"type":"text","text":"query. The widths derive from the pilot runtime's 248,320 logit slots. There"}
+{"type":"text","text":"is no raw text or prefill probability payload. Prompt lookup requires only"}
+{"type":"text","text":"the input length, input IDs and anchor in this representation."}
+{"type":"break"}
+{"type":"columns","cells":[" K "," Support cap "," Position table bits "," Shared table bits "]}
+{"type":"alignment","cells":[" ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" 32 "," 32 "," 18,624 "," 582 "]}
+{"type":"row","cells":[" 32 "," 64 "," 37,088 "," 1,159 "]}
+{"type":"row","cells":[" 64 "," 32 "," 37,248 "," 582 "]}
+{"type":"row","cells":[" 64 "," 64 "," 74,176 "," 1,159 "]}
+{"type":"break"}
+{"type":"text","text":"Table bits assume one 18-bit ID per table entry plus a 6- or 7-bit count"}
+{"type":"text","text":"per list and a preset K and cap. The tables fill the cap on both datasets."}
+{"type":"text","text":"If silicon constructs and loads the position tables, charge the table"}
+{"type":"text","text":"payload and construction on each query. The shared table can be loaded"}
+{"type":"text","text":"once for all positions. If the substrate constructs its own tables from"}
+{"type":"text","text":"the raw query, charge the raw payload, resident data and per-query ranking"}
+{"type":"text","text":"work there. These are two alternative input placements. The table payload"}
+{"type":"text","text":"covers IDs only. Unary or transition weights on a physical interface would"}
+{"type":"text","text":"require additional precision and transport accounting. For a single full"}
+{"type":"text","text":"draft, return up to 18K bits of raw IDs and charge K + 1 target positions"}
+{"type":"text","text":"for full-width verification. This replay measures first-round output only."}
+{"type":"break"}
+{"type":"text","text":"The supplied training corpus is resident during scoring, and the predictor"}
+{"type":"text","text":"forms query-dependent statistics in scratch space. The packed projection"}
+{"type":"text","text":"is 12,032 bytes for all 20 training rows and 11,328–11,676 bytes per"}
+{"type":"text","text":"leave-one-out fold. It uses"}
+{"type":"text","text":"one 32-bit row count and, per row, three 32-bit lengths, a 32-bit anchor and"}
+{"type":"text","text":"32 bits per input, prefill or output ID. The actual `train.json` file is"}
+{"type":"text","text":"16,328 bytes and its parsed row objects deep-size to 100,059 bytes in the"}
+{"type":"text","text":"Orin Python process. These counts exclude Python code and query scratch."}
+{"type":"text","text":"At K = 64 and cap 64, median process CPU time over five calls per fold was"}
+{"type":"text","text":"0.193 ms for prompt lookup, 0.679 ms for shared support, 6.475 ms for"}
+{"type":"text","text":"position support and 55.203 ms for the rank-16 decode, including its unary"}
+{"type":"text","text":"construction. The timings exclude data loading, Qwen prefill and target"}
+{"type":"text","text":"verification. Whole-system latency, power, physical retention and useful"}
+{"type":"text","text":"answers per dollar remain unmeasured."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reproduce"}
+{"type":"break"}
+{"type":"text","text":"From `projects/chemical_inference` on Orin, using the provisioned Python 3.12"}
+{"type":"text","text":"and a single CPU thread:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1"}
+{"type":"code","text":"PYTHON_BIN=~/.local/share/uv/python/cpython-3.12-linux-aarch64-gnu/bin/python3.12"}
+{"type":"code","text":"\"$PYTHON_BIN\" -B -m unittest discover -s autonomous -p test_predictions.py"}
+{"type":"code","text":"\"$PYTHON_BIN\" -B autonomous/test_predictions.py --report traces.json"}
+{"type":"code","text":"\"$PYTHON_BIN\" -B autonomous/test_predictions.py --report train.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The report emits all groups and rows at both candidate caps and draft lengths."}
+{"type":"text","text":"Input SHA-256 digests are `a3263fa0de018a91e5965c9db807a36024d5c648c51050008b9856e88a7ccec9`"}
+{"type":"text","text":"for `traces.json` and `6622e1f8b6f133a690668519010c3b0d6e1908822666ae9ece3b83dfd61aa205`"}
+{"type":"text","text":"for `train.json`. The frozen predictor SHA-256 is"}
+{"type":"text","text":"`6f51a9a626a58b71bbb20d3a2365b26aaf5f78811d85069850fabef30028e88d`."}

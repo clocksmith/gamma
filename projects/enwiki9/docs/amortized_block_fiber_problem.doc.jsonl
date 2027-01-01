@@ -1,0 +1,35 @@
+{"type":"document","version":1,"sha256":"f9aacf37a133a3ca8815c76fefd69daa9c89be48d61e3f920bbde6ec02de3e16","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"BF-1: Amortized Prior-Block Fibers"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Problem"}
+{"type":"break"}
+{"type":"text","text":"Partition a word into \\(B\\) aligned blocks of fixed length \\(L\\), plus a"}
+{"type":"text","text":"literal tail. Blocks with equal contents form disjoint equivalence classes."}
+{"type":"text","text":"For a class \\(C=\\{i_0<i_1<\\cdots<i_{m-1}\\}\\), retain \\(i_0\\) literally and"}
+{"type":"text","text":"permit any subset \\(T\\subseteq C\\setminus\\{i_0\\}\\) to be copied from \\(i_0\\)."}
+{"type":"break"}
+{"type":"text","text":"The class descriptor costs \\(d\\) bits. A selected set of size \\(k\\) is ranked"}
+{"type":"text","text":"as a \\(k\\)-subset of the \\(B-1\\) nonsource block slots and costs"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"R(k)=\\left\\lceil\\log_2{B-1\\choose k}\\right\\rceil"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"bits. Target block \\(i\\) has baseline cost \\(c_i\\). Prove:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Equal-content classes uniquely partition the aligned blocks."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"For fixed \\(k\\), the maximum-saving target set consists of the \\(k\\)"}
+{"type":"text","text":"   largest \\(c_i\\) in the class, with smaller block index breaking ties."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Scanning \\(k=1,\\ldots,m-1\\) and comparing"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\sum_{i\\in T_k}c_i-d-R(k)"}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"text","text":"   with zero gives the exact inclusion-minimal optimum for that class."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Class optima combine independently because their target blocks are"}
+{"type":"text","text":"   disjoint."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"The selected class descriptors, target ranks, residual literal blocks,"}
+{"type":"text","text":"   and literal tail reconstruct the original word exactly in one pass."}
+{"type":"break"}
+{"type":"text","text":"Give finite construction and complexity bounds."}

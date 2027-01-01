@@ -1,0 +1,76 @@
+{"type":"document","version":1,"sha256":"756ceade0b175d26ca7a9b48503773fe752cecfd3e169f25630a2809794d0b9d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Replaying optimization on the original decision tables"}
+{"type":"break"}
+{"type":"text","text":"Each row traces the same eight fitting items. Loss is mean binary cross-entropy. Step zero is after initialization. No checkpoint selection is allowed."}
+{"type":"break"}
+{"type":"columns","cells":[" Task "," Setting "," Initial "," Step 3 "," Step 25 "," Items / 8 "," Ordered / 4 "," Complete / 4 "," Fit "]}
+{"type":"alignment","cells":["---","---","---:","---:","---:","---:","---:","---:","---"]}
+{"type":"row","cells":[" intake "," continued "," 1.27112 "," 0.69070 "," 0.34897 "," 7 "," 4 "," 3 "," pass "]}
+{"type":"row","cells":[" intake "," schedule "," 1.27112 "," 0.84322 "," 0.69440 "," 4 "," 2 "," 0 "," fail "]}
+{"type":"row","cells":[" intake "," svd "," 12.76778 "," 3.36105 "," 0.69541 "," 3 "," 1 "," 0 "," fail "]}
+{"type":"row","cells":[" intake "," both "," 12.76778 "," 0.69633 "," 0.69287 "," 4 "," 3 "," 0 "," fail "]}
+{"type":"row","cells":[" appeal "," continued "," 2.38328 "," 1.40453 "," 0.67522 "," 4 "," 4 "," 0 "," fail "]}
+{"type":"row","cells":[" appeal "," schedule "," 2.38328 "," 0.70945 "," 0.69358 "," 4 "," 1 "," 0 "," fail "]}
+{"type":"row","cells":[" appeal "," svd "," 3.63262 "," 0.76134 "," 0.69380 "," 4 "," 2 "," 0 "," fail "]}
+{"type":"row","cells":[" appeal "," both "," 3.63262 "," 0.69452 "," 0.69465 "," 4 "," 3 "," 0 "," fail "]}
+{"type":"row","cells":[" release "," continued "," 1.42772 "," 0.77836 "," 0.58312 "," 7 "," 4 "," 3 "," fail "]}
+{"type":"row","cells":[" release "," schedule "," 1.42772 "," 0.72002 "," 0.59089 "," 5 "," 4 "," 1 "," fail "]}
+{"type":"row","cells":[" release "," svd "," 8.06564 "," 1.04152 "," 0.68762 "," 4 "," 4 "," 0 "," fail "]}
+{"type":"row","cells":[" release "," both "," 8.06564 "," 0.69488 "," 0.69284 "," 4 "," 4 "," 0 "," fail "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What changes under the same number of updates?"}
+{"type":"break"}
+{"type":"text","text":"Cells give differences in endpoint loss. Negative values favor the first setting. Changing the schedule also changes regularization. Changing the initializer also changes the initial displacement."}
+{"type":"break"}
+{"type":"columns","cells":[" Setting minus reference "," Intake "," Appeal "," Release "]}
+{"type":"alignment","cells":["---","---:","---:","---:"]}
+{"type":"row","cells":[" svd minus continued "," +0.34644 "," +0.01857 "," +0.10450 "]}
+{"type":"row","cells":[" both minus schedule "," -0.00153 "," +0.00107 "," +0.10195 "]}
+{"type":"row","cells":[" schedule minus continued "," +0.34543 "," +0.01836 "," +0.00777 "]}
+{"type":"row","cells":[" both minus svd "," -0.00254 "," +0.00085 "," +0.00522 "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Known validation decisions"}
+{"type":"break"}
+{"type":"text","text":"Cells give correct items / correctly ordered pairs / complete pairs. The denominators are 16 / 8 / 8 per stream and 64 / 32 / 32 overall. The last column gives the sum of four separate increasing threshold ceilings with all validation labels known."}
+{"type":"break"}
+{"type":"columns","cells":[" Method "," Intake "," Appeal "," Release "," Joint "," All "," Ceiling "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:","---:","---:"]}
+{"type":"row","cells":[" base "," 8 / 5 / 0 "," 8 / 4 / 0 "," 8 / 4 / 0 "," 8 / 4 / 0 "," 32 / 17 / 0 "," 12 "]}
+{"type":"row","cells":[" icl4 "," 8 / 6 / 0 "," 8 / 5 / 0 "," 10 / 6 / 2 "," 9 / 7 / 1 "," 35 / 24 / 3 "," 14 "]}
+{"type":"row","cells":[" icl8 "," 9 / 6 / 1 "," 8 / 4 / 0 "," 9 / 4 / 2 "," 8 / 3 / 1 "," 34 / 17 / 4 "," 10 "]}
+{"type":"row","cells":[" rank4 "," 8 / 6 / 0 "," 8 / 5 / 0 "," 7 / 4 / 0 "," 10 / 4 / 2 "," 33 / 19 / 2 "," 12 "]}
+{"type":"row","cells":[" continued "," 10 / 6 / 2 "," 5 / 2 / 1 "," 10 / 6 / 2 "," 8 / 5 / 0 "," 33 / 19 / 5 "," 10 "]}
+{"type":"row","cells":[" schedule "," 8 / 4 / 0 "," 8 / 4 / 0 "," 10 / 7 / 3 "," 8 / 5 / 0 "," 34 / 20 / 3 "," 13 "]}
+{"type":"row","cells":[" svd "," 7 / 4 / 0 "," 8 / 3 / 0 "," 9 / 6 / 1 "," 8 / 4 / 0 "," 32 / 17 / 1 "," 10 "]}
+{"type":"row","cells":[" both "," 8 / 6 / 0 "," 8 / 4 / 0 "," 8 / 4 / 0 "," 8 / 4 / 0 "," 32 / 18 / 0 "," 10 "]}
+{"type":"break"}
+{"type":"text","text":"The external rule engine solved all 64 historical cases. The prompts include an explicit decision list. The earlier rank4 row uses three updates. Every extended fit uses 25."}
+{"type":"break"}
+{"type":"columns","cells":[" Setting "," Three fits qualify "," Transfer criterion "," Corrected vs rank4 "," Lost vs rank4 "," Fit time (s) "," Validation (s) "]}
+{"type":"alignment","cells":["---","---","---","---:","---:","---:","---:"]}
+{"type":"row","cells":[" continued "," no "," no "," 22 "," 22 "," 1140.71 "," 43.41 "]}
+{"type":"row","cells":[" schedule "," no "," no "," 4 "," 3 "," 1119.63 "," 44.08 "]}
+{"type":"row","cells":[" svd "," no "," no "," 3 "," 4 "," 1184.71 "," 43.80 "]}
+{"type":"row","cells":[" both "," no "," no "," 1 "," 2 "," 1186.86 "," 43.36 "]}
+{"type":"break"}
+{"type":"text","text":"The model process took 4763.31 s including loading and recorded 27.37 GiB peak RSS, including mapped weights."}
+{"type":"text","text":"Time charges the gradient and SVD to each arm that uses them, though the trace computes them once per task. Fitting includes initialization of trainable factors, updates, final fitting rescore and writing factors. Per-arm fitting excludes shared tokenization, initial random draws and loading. Validation includes adapter loading and inference with previously packed inputs. This is a single sequential CPU run."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Every changed answer"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"continued versus base corrected validation-appeal-15, validation-appeal-5, validation-intake+appeal-1, validation-intake+appeal-11, validation-intake+appeal-13, validation-intake+appeal-14, validation-intake+appeal-2, validation-intake+appeal-5, validation-intake+appeal-6, validation-intake+appeal-9, validation-intake-0, validation-intake-11, validation-intake-13, validation-intake-15, validation-intake-2, validation-intake-5, validation-intake-8, validation-release-0, validation-release-10, validation-release-12, validation-release-14, validation-release-5, validation-release-6, validation-release-9"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"continued versus base lost validation-appeal-12, validation-appeal-14, validation-appeal-3, validation-appeal-7, validation-appeal-9, validation-intake+appeal-0, validation-intake+appeal-10, validation-intake+appeal-12, validation-intake+appeal-15, validation-intake+appeal-3, validation-intake+appeal-4, validation-intake+appeal-7, validation-intake+appeal-8, validation-intake-1, validation-intake-10, validation-intake-14, validation-intake-4, validation-intake-9, validation-release-1, validation-release-11, validation-release-13, validation-release-15, validation-release-7"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"continued versus rank4 corrected validation-appeal-15, validation-appeal-5, validation-intake+appeal-1, validation-intake+appeal-13, validation-intake+appeal-2, validation-intake+appeal-5, validation-intake+appeal-6, validation-intake+appeal-9, validation-intake-0, validation-intake-11, validation-intake-13, validation-intake-15, validation-intake-2, validation-intake-5, validation-intake-8, validation-release-0, validation-release-10, validation-release-12, validation-release-14, validation-release-5, validation-release-6, validation-release-9"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"continued versus rank4 lost validation-appeal-12, validation-appeal-14, validation-appeal-3, validation-appeal-7, validation-appeal-9, validation-intake+appeal-0, validation-intake+appeal-10, validation-intake+appeal-12, validation-intake+appeal-15, validation-intake+appeal-3, validation-intake+appeal-4, validation-intake+appeal-7, validation-intake+appeal-8, validation-intake-1, validation-intake-10, validation-intake-14, validation-intake-4, validation-intake-9, validation-release-11, validation-release-13, validation-release-15, validation-release-7"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"schedule versus base corrected validation-release-5, validation-release-6, validation-release-9"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"schedule versus base lost validation-release-15"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"schedule versus rank4 corrected validation-release-1, validation-release-5, validation-release-6, validation-release-9"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"schedule versus rank4 lost validation-intake+appeal-11, validation-intake+appeal-14, validation-release-15"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"svd versus base corrected validation-release-0, validation-release-14, validation-release-5"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"svd versus base lost validation-intake-7, validation-release-1, validation-release-4"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"svd versus rank4 corrected validation-release-0, validation-release-14, validation-release-5"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"svd versus rank4 lost validation-intake+appeal-11, validation-intake+appeal-14, validation-intake-7, validation-release-4"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"both versus base corrected none"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"both versus base lost none"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"both versus rank4 corrected validation-release-1"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"both versus rank4 lost validation-intake+appeal-11, validation-intake+appeal-14"}

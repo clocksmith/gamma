@@ -1,0 +1,99 @@
+{"type":"document","version":1,"sha256":"79189b1d163d20ffa278401910c12a4c180c904bf22f756c69b9d9486ab06364","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Decoded-State Affine Quantizer"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Status"}
+{"type":"break"}
+{"type":"text","text":"`DSAQ-1` is an independent finite-mathematics problem. Its solution licenses a"}
+{"type":"text","text":"decoder-synchronized recurrent probability student. It does not establish that"}
+{"type":"text","text":"such a student compresses any corpus."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Definitions"}
+{"type":"break"}
+{"type":"text","text":"Fix integers"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"T\\ge 2,\\qquad r\\ge 1,\\qquad Q\\ge 1,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"a finite node set \\(N\\), and positive integer shifts"}
+{"type":"text","text":"\\(a_1,\\ldots,a_r\\). An event consists of a decoder-visible node \\(n_t\\in N\\)"}
+{"type":"text","text":"and an outcome \\(b_t\\in\\{0,1\\}\\). Write"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"u_t=T(1-b_t)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For every node and scale maintain an integer state"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"z_{n,j,t}\\in\\{0,\\ldots,T\\},"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and maintain global states \\(g_{j,t}\\) in the same set. Initially every state"}
+{"type":"text","text":"is \\(\\lfloor T/2\\rfloor\\). Before event \\(t\\), define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"x_t="}
+{"type":"text","text":"\\left("}
+{"type":"text","text":"z_{n_t,1,t}-T/2,\\ldots,z_{n_t,r,t}-T/2,"}
+{"type":"text","text":"g_{1,t}-T/2,\\ldots,g_{r,t}-T/2"}
+{"type":"text","text":"\\right)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"After \\(b_t\\) is decoded, update only the active node states and all global"}
+{"type":"text","text":"states by"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"v\\leftarrow"}
+{"type":"text","text":"\\operatorname{clip}_{[0,T]}"}
+{"type":"text","text":"\\left(v+\\operatorname{RN}\\left(\\frac{u_t-v}{2^{a_j}}\\right)\\right),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where \\(\\operatorname{RN}\\) rounds to the nearest integer with half-integer"}
+{"type":"text","text":"ties away from zero."}
+{"type":"break"}
+{"type":"text","text":"For an integer intercept \\(c_n\\), integer weights \\(w_i\\), and"}
+{"type":"text","text":"\\(d=2r\\), define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\widehat q_t="}
+{"type":"text","text":"\\operatorname{clip}_{[1,T-1]}"}
+{"type":"text","text":"\\left("}
+{"type":"text","text":"c_{n_t}+"}
+{"type":"text","text":"\\operatorname{RN}\\left(\\frac{\\sum_{i=1}^{d}w_i x_{t,i}}{Q}\\right)"}
+{"type":"text","text":"\\right)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The event probability of zero is \\(\\widehat q_t/T\\)."}
+{"type":"break"}
+{"type":"text","text":"For a finite training sequence with rational targets \\(y_t\\in[0,T]\\), define"}
+{"type":"text","text":"centered targets \\(y'_t=y_t-T/2\\). For \\(\\lambda,\\mu>0\\), consider"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"J(a,\\beta)="}
+{"type":"text","text":"\\sum_t"}
+{"type":"text","text":"\\left(y'_t-a_{n_t}-\\beta^\\top x_t\\right)^2"}
+{"type":"text","text":"+\\lambda\\|\\beta\\|_2^2"}
+{"type":"text","text":"+\\mu\\sum_{n\\in N}a_n^2."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Prove that encoder and decoder states remain identical before every event"}
+{"type":"text","text":"   when they start identically and process the same event nodes and decoded"}
+{"type":"text","text":"   outcomes."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Prove that the mechanism is a finite-state causal predictor and give an"}
+{"type":"text","text":"   upper bound on its state count."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Prove that \\(J\\) has a unique minimizer. Derive a \\(d\\)-dimensional Schur"}
+{"type":"text","text":"   complement system that avoids solving simultaneously for all node"}
+{"type":"text","text":"   intercepts."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Prove that rational inputs and rational positive"}
+{"type":"text","text":"   \\(\\lambda,\\mu\\) produce rational minimizing coefficients."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Quantize each intercept to the nearest integer and each \\(\\beta_i\\) to"}
+{"type":"text","text":"   \\(w_i/Q\\). Bound the resulting pre-clipping probability-unit error."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"If both original and quantized predictions lie in"}
+{"type":"text","text":"   \\([\\alpha,T-\\alpha]\\), bound the cumulative binary log-loss change."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Give a canonical finite serialization and state precisely what additional"}
+{"type":"text","text":"   evidence is required before this construction can affect a counted"}
+{"type":"text","text":"   compression score."}
+{"type":"break"}

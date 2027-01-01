@@ -1,0 +1,139 @@
+{"type":"document","version":1,"sha256":"3e051037f3533238f151365c2f877d7c1b3a8668efbbe85586a869c6a79a48af","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"tail-search-v1: syntax-cost search with alphabet and occurrence ablations"}
+{"type":"break"}
+{"type":"text","text":"Board item 3, goals 2a/2b. Sources stay fixed; this changes conventional"}
+{"type":"text","text":"vocabulary search, not decoder semantics or the M1 rules."}
+{"type":"text","text":"[Item A](../cost-decomposition-v1/README.md) measured syntax at 50.2% of L-R-256"}
+{"type":"text","text":"selection cost and identifiers at 48.2% of its single-character tail. Syntax"}
+{"type":"text","text":"fragments may include identifier bytes; exact decoding and every selected byte"}
+{"type":"text","text":"remain charged. Neither A's optimistic oracles nor local search termination"}
+{"type":"text","text":"establish attainable search headroom."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed inputs and exposure"}
+{"type":"break"}
+{"type":"text","text":"The exact R dev-fit 300 / dev-val 100 and starting L-R-128/256 dictionaries are"}
+{"type":"text","text":"inherited by hash from cost-decomposition-v1. The final held-out 100 and protected"}
+{"type":"text","text":"66 remain closed. Historical dev-val measurements, including A, are development"}
+{"type":"text","text":"feedback; no fresh generalization claim is made."}
+{"type":"break"}
+{"type":"text","text":"Only the 300 allowlisted fit sources enter candidate mining, alphabet choice or"}
+{"type":"text","text":"search. The worker writes a final dictionary and `fit-seal.json` before it opens"}
+{"type":"text","text":"any validation source. Then it parses the 100 unchanged validation programs,"}
+{"type":"text","text":"without a refit or source repair. Unencodable programs stay in the denominator."}
+{"type":"text","text":"Do not call any historical all-500 loader or restart the old 80-problem search."}
+{"type":"break"}
+{"type":"text","text":"**Pre-freeze audit:** all 300 fit sources parse, have supported `solve` entries,"}
+{"type":"text","text":"and contain 89 distinct characters. Thus an observed-character alphabet can"}
+{"type":"text","text":"reclaim seven of the current 96 reserved entries. Neither starting dictionary"}
+{"type":"text","text":"contains a complete solve definition or body in fit. This audit measured no"}
+{"type":"text","text":"candidate dictionary or validation outcome. Six synthetic mechanism checks pass."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Eight arms, two controlled factors"}
+{"type":"break"}
+{"type":"text","text":"At each width (128/7 and 256/8), start from the same pinned L-R dictionary:"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Mandatory alphabet "," Proposal policy "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" control "," Existing 96 characters "," Existing chosen-parse spans "]}
+{"type":"row","cells":[" alphabet "," The 89 characters actually observed in fit "," Existing chosen-parse spans "]}
+{"type":"row","cells":[" positions "," Existing 96 characters "," Half existing spans, half all-position short fragments "]}
+{"type":"row","cells":[" joint "," The 89 observed fit characters "," Half spans, half all-position short fragments "]}
+{"type":"break"}
+{"type":"text","text":"Reclaimed alphabets preserve the relative order of remaining characters."}
+{"type":"text","text":"Observed fit characters remain mandatory. No free escape, side dictionary,"}
+{"type":"text","text":"per-program dictionary, source substitution or variable-width ID is introduced."}
+{"type":"text","text":"Underfilled dictionaries still charge their declared 7/8-bit width."}
+{"type":"break"}
+{"type":"text","text":"Search uses the existing matched80-v3 refill/local-search implementation with"}
+{"type":"text","text":"exact add/delete/swap/paired-move costs and unchanged canonical segmentation."}
+{"type":"text","text":"Changing a mandatory alphabet is an explicitly isolated policy factor. Each arm"}
+{"type":"text","text":"has 60,000 exact dictionary trials and a 900-second safety cap, including mining"}
+{"type":"text","text":"in the timed search phase. Early local termination is reported as local only."}
+{"type":"text","text":"The incumbent cannot worsen on fit; validation may worsen."}
+{"type":"break"}
+{"type":"text","text":"All arms first refill any free slots (24-entry shortlist), then use the same"}
+{"type":"field","key":"neighborhood","space":" ","value":"96 addition candidates, 500 swaps, 16 pair additions, eight pair"}
+{"type":"text","text":"removals, 150 paired moves. No random kicks or learned ranker."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"All-position proposer"}
+{"type":"break"}
+{"type":"text","text":"Mine every fit substring of lengths 2 through 24 that contains at least one"}
+{"type":"text","text":"syntax-labelled byte. Keep only strings witnessed in at least two distinct"}
+{"type":"text","text":"fit programs. For each length range 2–4, 5–8, 9–16 and 17–24, retain at most"}
+{"type":"text","text":"1,024 by summed occurrence count times `(length - 1)`; ties use length/text."}
+{"type":"text","text":"The resulting at-most-4,096-string pool is fixed for that arm. Pool and"}
+{"type":"text","text":"occurrence mining time is charged. These are bounded proposals, not an"}
+{"type":"text","text":"exhaustive dictionary optimizer."}
+{"type":"break"}
+{"type":"text","text":"In each round, distribute each currently selected token's unit charge uniformly"}
+{"type":"text","text":"across its bytes. Score a proposed occurrence as positive fractional cost minus"}
+{"type":"text","text":"one, only when it intersects a current single-character syntax selection."}
+{"type":"text","text":"Sum these heuristic scores (overlap may overcount); round to nine decimals for"}
+{"type":"text","text":"deterministic ranking. Use half the shortlist for existing span proposals,"}
+{"type":"text","text":"then ranked short fragments, then unused old proposals if there is room."}
+{"type":"text","text":"This ranker can propose fragments beginning/ending inside current parse tokens."}
+{"type":"text","text":"**Only exact whole-source resegmentation decides whether to accept a move.**"}
+{"type":"text","text":"Scores are neither lower bounds nor realized savings."}
+{"type":"break"}
+{"type":"text","text":"Exclude exact complete source, solve definition, solve body (with or without"}
+{"type":"text","text":"braces) from all newly proposed entries. A final audit against fit and validation"}
+{"type":"text","text":"rejects a candidate containing any such entry; validation never repairs it."}
+{"type":"text","text":"This is a concrete whole-solution exclusion, not a BITS macro-classification claim."}
+{"type":"text","text":"All source strings, vocabulary entries, sequences and traces remain private."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Measurement and checks"}
+{"type":"break"}
+{"type":"text","text":"Every encoded source must decode independently through the canonical codec to"}
+{"type":"text","text":"its pinned hash. Source semantics are unchanged, so prior qualification is"}
+{"type":"text","text":"reused; no fresh source execution or unseen solving is claimed. No source"}
+{"type":"text","text":"rewrites or sandbox campaign are needed for this fixed-source comparison."}
+{"type":"break"}
+{"type":"field","key":"Report per arm and split","space":" ","value":"coverage with all failures, total/median/p90/p95/worst"}
+{"type":"text","text":"selections and complete actions, <=32/96 counts, single-character fraction,"}
+{"type":"text","text":"syntax/identifier/literal attribution, dictionary bytes, packet headers/padding,"}
+{"type":"text","text":"complete package bytes, trial count, stop reason and measured wall time. Finish"}
+{"type":"text","text":"costs one action per encoded program; navigation/correction costs are zero."}
+{"type":"text","text":"The 41-byte headers and fixed-width payload are encoded by the canonical codec."}
+{"type":"text","text":"Full interpreter/runtime storage is unmeasured and does not disappear into zero."}
+{"type":"break"}
+{"type":"text","text":"Paired validation comparisons use all 100 IDs and the frozen baseline. A failed"}
+{"type":"text","text":"encoding is a regression and blocks readiness. Record worse/same/better counts,"}
+{"type":"text","text":"not just averages. Separately compare each policy against the matched searched"}
+{"type":"text","text":"control to distinguish baseline continuation from the proposed factors."}
+{"type":"break"}
+{"type":"field","key":"Before launch","space":" ","value":"Python compilation/import and six synthetic tests; retain A's"}
+{"type":"text","text":"37 passing judge/lane checks (no judge or lane code changes in this stage)."}
+{"type":"text","text":"Commit/push this freeze and contract, ask Claude to review, and wait for reply"}
+{"type":"text","text":"or PLAN's documented 30-minute timeout. Four search workers, no sandbox workers;"}
+{"type":"text","text":"4 GiB per-process address-space cap, 2,400-second overall wall cap. Check host"}
+{"type":"text","text":"load and BOARD first; preserve all partial outputs/failures."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions and readiness (unchanged M1 gates remain separate)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"T1: matched control cannot worsen fit and changes validation total by <1%"}
+{"type":"text","text":"  from the pinned baseline at both widths."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"T2: alphabet alone lowers validation actions by at least 3% at 128 and at"}
+{"type":"text","text":"  least 1% at 256; seven additional slots should matter more at the smaller cap."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"T3: positions improves fit at at least one width, but by less than 5%."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"T4: joint has fewer validation actions than either single factor at 256."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"T5: every arm encodes/decodes all 400 programs, with no whole-solution entries."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"T6: no arm satisfies all M1 cost indicators on dev-val; this is not the 500"}
+{"type":"text","text":"  qualification even if the indicators happen to pass."}
+{"type":"break"}
+{"type":"text","text":"A candidate is development-ready for a separately proposed confirmation only if,"}
+{"type":"text","text":"against the pinned L-R baseline at its width, all of these hold:"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"100/100 validation programs decode, and whole-solution audit is clean."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Total actions fall at least 5%; median and p90 actions both fall."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"At least 60 programs improve and at most 25 worsen."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Single-character fraction does not increase and dictionary-plus-packet bytes"}
+{"type":"text","text":"   stay within 105% of baseline."}
+{"type":"break"}
+{"type":"text","text":"Pick the ready arm with least validation actions, then least package bytes,"}
+{"type":"text","text":"then lexical arm name. Reporting each factorial contrast remains mandatory."}
+{"type":"text","text":"Readiness authorizes no final-held-out opening, source publication, BITS deploy,"}
+{"type":"text","text":"training, human study or M1 claim. A negative result is recorded, then board"}
+{"type":"text","text":"item 4 proceeds with a new source-rewrite freeze. Any later scorer proposal"}
+{"type":"text","text":"still needs demonstrated conventional-search benefit and owner approval."}
+{"type":"break"}
+{"type":"field","key":"Component intent preserved","space":" ","value":"algorithm_solver literal research, with no new"}
+{"type":"text","text":"production boundary, catalog/ledger/claim write or autonomous generation route."}

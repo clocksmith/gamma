@@ -1,8 +1,8 @@
 # Bounded compact substring search
 
-Owner: [Algorithm Solver charter](../../CATSCAN.md). This fixed-source development
+Owner: [Algorithm Solver charter](../../CATSCAN.doc.jsonl). This fixed-source development
 experiment is **negative**, not M1 qualification. It executes no candidate source.
-[Predeclared policy](FREEZE.md) and [aggregate results](results-summary.json) retain
+[Predeclared policy](FREEZE.doc.jsonl) and [aggregate results](results-summary.json) retain
 the exact scope, budgets and evidence identities; private source/dictionary/packet
 artifacts remain outside the repository.
 

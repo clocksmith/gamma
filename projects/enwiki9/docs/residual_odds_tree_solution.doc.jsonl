@@ -1,0 +1,69 @@
+{"type":"document","version":1,"sha256":"764a226916031b4313d3a3d76b848856262a296a42b00714201e467d634e53f7","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution to Independent Problem RC-1"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"`COMPLETE INTERNAL SOLUTION`"}
+{"type":"break"}
+{"type":"text","text":"For a depth-\\(D\\) vertex, the only legal pruning of its subtree selects that"}
+{"type":"text","text":"vertex, so its optimum is \\(L(v)\\)."}
+{"type":"break"}
+{"type":"text","text":"At a shallower vertex, every pruning has exactly one of two forms:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"select \\(v\\) as a leaf; or"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"split at \\(v\\) and independently prune both child subtrees."}
+{"type":"break"}
+{"type":"text","text":"The first cost is \\(L(v)\\). The second is"}
+{"type":"text","text":"\\(b_S+F(v0)+F(v1)\\). This proves the recurrence by induction from depth \\(D\\)"}
+{"type":"text","text":"to the root."}
+{"type":"break"}
+{"type":"text","text":"At a leaf candidate, select the least action attaining the minimum. At an"}
+{"type":"text","text":"internal recurrence tie, select the leaf alternative. Induction makes every"}
+{"type":"text","text":"subtree choice unique, hence the root construction is canonical."}
+{"type":"break"}
+{"type":"text","text":"A certificate stores, for every retained node, whether it is a leaf or split;"}
+{"type":"text","text":"each leaf also stores its action and claimed cost. A postorder verifier"}
+{"type":"text","text":"recomputes all \\(M\\) action costs at leaves and both recurrence alternatives at"}
+{"type":"text","text":"splits. It checks coverage implicitly by requiring two children after every"}
+{"type":"text","text":"split and no children after a leaf. The work is \\(O(|\\mathcal T_D|M)\\)."}
+{"type":"break"}
+{"type":"text","text":"For stability, fix any pruning \\(P\\). Its selected action loss changes in"}
+{"type":"text","text":"absolute value by at most the sum of \\(\\eta_v\\) over its leaves. Therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"|\\operatorname{OPT}(C)-\\operatorname{OPT}(C')|"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\max_P\\sum_{v\\in P}\\eta_v."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"In particular, if all \\(\\eta_v\\le\\eta\\), every pruning has at most \\(2^D\\)"}
+{"type":"text","text":"leaves, so the difference is at most \\(2^D\\eta\\)."}
+{"type":"break"}
+{"type":"text","text":"For odds correction, direct differentiation gives"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{\\partial T_\\lambda(p)}{\\partial p}"}
+{"type":"text","text":"=\\frac{\\lambda}{(1-p+\\lambda p)^2}>0,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{\\partial T_\\lambda(p)}{\\partial\\lambda}"}
+{"type":"text","text":"=\\frac{p(1-p)}{(1-p+\\lambda p)^2}>0."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The endpoint limits are zero and one. Since correction multiplies odds,"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{T_\\lambda(p)}{1-T_\\lambda(p)}"}
+{"type":"text","text":"=\\lambda\\frac p{1-p},"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and applying \\(\\mu\\) then \\(\\lambda\\) multiplies by \\(\\lambda\\mu\\). Thus"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"T_\\lambda(T_\\mu(p))=T_{\\lambda\\mu}(p)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Finally, the selected leaf at time \\(t\\) is a deterministic function of"}
+{"type":"text","text":"symbols before \\(t\\). Its action and the frozen tree are shared. The current"}
+{"type":"text","text":"baseline probability is decoder-visible, so both sides compute the same"}
+{"type":"text","text":"\\(T_\\lambda(p_t)\\) before observing \\(y_t\\). After coding, both update the"}
+{"type":"text","text":"modal-error history identically. Induction proves causal deterministic replay."}

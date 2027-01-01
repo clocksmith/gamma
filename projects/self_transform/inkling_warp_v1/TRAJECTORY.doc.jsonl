@@ -1,0 +1,42 @@
+{"type":"document","version":1,"sha256":"f6a73d4adf0b271bf2fa70568e6baccc458ed50484c31659ea8f9b20a0a1446b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Inkling trajectory decision rule"}
+{"type":"break"}
+{"type":"text","text":"Freeze before any Inkling trajectory generation. Earlier projection scores"}
+{"type":"text","text":"on the two Reploid tasks are already known. Reusing these 24+8 prompts per"}
+{"type":"text","text":"task can screen a method only. The tasks are related. No blind result,"}
+{"type":"text","text":"independent-skill claim or promotion from this replay."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Descriptive bar for every family on this replay, including the earlier"}
+{"type":"text","text":"  families retrospectively: recover at least half of trained LoRA's net"}
+{"type":"text","text":"  exact-answer gain on **each** task (10/24 strict and 10/24 tensor), with"}
+{"type":"text","text":"  no previously correct unrelated answer broken on either and exact FP16"}
+{"type":"text","text":"  restoration. Require a fresh independent confirmation before any win."}
+{"type":"text","text":"  If this gate fails, stop. No policy evolution. This bar postdates plane"}
+{"type":"text","text":"  and spectral results, so it cannot be a prospective test of those arms."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"The adjacent rotation, LoRA-aligned plane and two-term spectral curve"}
+{"type":"text","text":"  minimize weight error within their respective fixed families up to"}
+{"type":"text","text":"  coefficient rounding. Expert scale changes have disjoint parameter"}
+{"type":"text","text":"  support from attention-only LoRA. Their squared error is exactly target"}
+{"type":"text","text":"  energy plus edit energy. The closest fit is identity, scored by the base."}
+{"type":"text","text":"  Drop expert scale search. Defer the separate expert intervention in"}
+{"type":"text","text":"  EXPERT.md. No claim that fitting a matrix maximizes generated accuracy."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Use the first four training examples per task. Record their native"}
+{"type":"text","text":"  teacher-forced keys immediately before the attention output projections"}
+{"type":"text","text":"  at physical layers 22 and 23. Use the first token, highest-loss interior"}
+{"type":"text","text":"  token and closing token. The contrast is wanted minus strongest other"}
+{"type":"text","text":"  unembedding row scaled by the final RMS gain and the immediate coefficient"}
+{"type":"text","text":"  of that layer's post-attention convolution, including its residual."}
+{"type":"text","text":"  Normalize both directions per position and sum the twelve outer products"}
+{"type":"text","text":"  per layer. Normalize to joint unit Frobenius norm. This uses a proxy"}
+{"type":"text","text":"  through later operations. It is not a full Jacobian."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Score only 0, ±0.25, ±1, ±4 joint norms on full-target mean training"}
+{"type":"text","text":"  NLL, in that order, breaking ties by first occurrence. Reset state and run"}
+{"type":"text","text":"  the full model at each setting. Round edited FP32 values to runtime FP16."}
+{"type":"text","text":"  Replay the winning program without using saved keys and verify exact"}
+{"type":"text","text":"  hashes. Count the compressed demonstration text, edit code, layer IDs,"}
+{"type":"text","text":"  scalar, fingerprint and integrity trailer. Require at most 512 bytes."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Use exactly the pinned evaluation inputs, base, resident LoRA, chat"}
+{"type":"text","text":"  template, greedy decoding and strict consumer. Report fixes and breaks,"}
+{"type":"text","text":"  per-case generations, target losses and restoration. Restoring cached"}
+{"type":"text","text":"  original FP16 bytes is a snapshot, not a mathematical inverse. Count it."}
+{"type":"text","text":"  No training, external calls or new weights."}

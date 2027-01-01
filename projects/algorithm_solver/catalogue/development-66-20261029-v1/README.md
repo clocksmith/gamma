@@ -74,7 +74,7 @@ and catalogue serving admission. A passing serialized wrapper is not proof of th
 
 ## Native-ABI split (2026-11-02)
 
-[NATIVE-ABI-CONTRACT-v1.md](NATIVE-ABI-CONTRACT-v1.md) records the design rules
+[NATIVE-ABI-CONTRACT-v1.md](NATIVE-ABI-CONTRACT-v1.doc.jsonl) records the design rules
 and the applied guards. `run-case.cjs` now calls `candidate.solve` when it exists,
 so object-footer modules such as the qualified `875.js` load unchanged. 156, 280 and 286
 separate a pure `solve` from an in-place native entry, and 340 pins code-point
@@ -103,7 +103,7 @@ proof or qualification.
 
 ## Small-sample canonicalization projection (Task 1.2)
 
-[CANONICALIZATION-PROJECTION-v1.md](CANONICALIZATION-PROJECTION-v1.md) and
+[CANONICALIZATION-PROJECTION-v1.md](CANONICALIZATION-PROJECTION-v1.doc.jsonl) and
 `runs/canonicalization-9-20261102/results.json` compare `raw`, `formatted`
 (AST-normalized formatting) and `compact_palette` (AST-aware capture-safe local
 binding renaming to `a, b, c, ...` plus compact token emission) across 9 problems
@@ -117,7 +117,7 @@ python3 projects/algorithm_solver/catalogue/development-66-20261029-v1/measure_c
 
 ## Independent qualification eligibility & dry-run plan (Task 1.3)
 
-[QUALIFICATION-DRY-RUN-PLAN-v1.md](QUALIFICATION-DRY-RUN-PLAN-v1.md) and
+[QUALIFICATION-DRY-RUN-PLAN-v1.md](QUALIFICATION-DRY-RUN-PLAN-v1.doc.jsonl) and
 [QUALIFICATION-ELIGIBILITY-v1.json](QUALIFICATION-ELIGIBILITY-v1.json) inventory
 all 66 problems (132 candidate sources) against `ALL4081-STATUS-v4.json`,
 `ADMITTED-SIX-SERVICE-v1.json` and `findings/library-answer-audit-v2/inventory.jsonl`,

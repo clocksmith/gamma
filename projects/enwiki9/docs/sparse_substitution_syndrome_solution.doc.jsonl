@@ -1,0 +1,42 @@
+{"type":"document","version":1,"sha256":"905aa05efe2e40f4907f6443f59868fa806d7f5932e3e059085f641b8ef18672","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution to Independent Problem SS-1"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"`COMPLETE INTERNAL SOLUTION`"}
+{"type":"break"}
+{"type":"text","text":"At any position \\(i\\) with \\(a_i\\ne b_i\\), a script that contains no"}
+{"type":"text","text":"instruction at \\(i\\) leaves symbol \\(a_i\\) unchanged and cannot produce"}
+{"type":"text","text":"\\(b_i\\). Thus every mismatch position requires an instruction."}
+{"type":"break"}
+{"type":"text","text":"The script"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\{(i,b_i):a_i\\ne b_i\\}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"changes every mismatch to its target value and leaves every match untouched."}
+{"type":"text","text":"It is valid and has one instruction per mismatch. The lower bound above proves"}
+{"type":"text","text":"minimum cardinality \\(d_H(a,b)\\). Since a valid minimum script cannot contain"}
+{"type":"text","text":"an instruction at a matching position or a second instruction at any position,"}
+{"type":"text","text":"its position-value pairs are forced. Increasing position order makes the"}
+{"type":"text","text":"representation canonical."}
+{"type":"break"}
+{"type":"text","text":"For prototype \\(a_j\\), the minimum cost is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"d_j+c\\,d_H(a_j,b)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Taking the least value over the finite family gives the global prototype"}
+{"type":"text","text":"optimum; the supplied order resolves ties."}
+{"type":"break"}
+{"type":"text","text":"When target blocks have independent framing and disjoint payloads, every"}
+{"type":"text","text":"choice changes only its own block cost. The total objective is separable, so"}
+{"type":"text","text":"choosing the cheapest legal representation independently in each block is"}
+{"type":"text","text":"globally optimal."}
+{"type":"break"}
+{"type":"text","text":"A certificate lists the chosen prototype and increasing mismatch pairs for"}
+{"type":"text","text":"each selected block. The verifier compares all \\(L\\) prototype and target"}
+{"type":"text","text":"positions, checks that the listed support is exactly the mismatch support,"}
+{"type":"text","text":"checks every replacement value, and recomputes all candidate costs. Direct"}
+{"type":"text","text":"verification costs \\(mL\\) symbol comparisons plus one pass over the selected"}
+{"type":"text","text":"script."}

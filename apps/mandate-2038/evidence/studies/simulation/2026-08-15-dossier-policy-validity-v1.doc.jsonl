@@ -1,0 +1,61 @@
+{"type":"document","version":1,"sha256":"8e8dda04023aa1b1666838504b031caef841b4141f0e4b18c71d68f01889446c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Dossier policy validity screen"}
+{"type":"break"}
+{"type":"text","text":"**Date:** 2026-08-15  "}
+{"type":"text","text":"**Status:** measurement correction retained; game balance still outside bounds  "}
+{"type":"text","text":"**Game / rules:** `0.14.2` / `0.8.0-rc.3-test`  "}
+{"type":"text","text":"**Source commit:** `c882e12187921c9f4e1b5aaba050a7f14e6fbbeb`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Did deterministic Dossier choices measure declared strategy, or did exact ties"}
+{"type":"text","text":"and missing support/payment context make Commit and Hedge arbitrary?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Method"}
+{"type":"break"}
+{"type":"text","text":"The before and after screens use the same seed,"}
+{"type":"text","text":"`nineteen-hex-greedy-tie-screen-v1`, 1,000 four-player games, the Balanced,"}
+{"type":"text","text":"Capability, Infrastructure, and Market profiles, rotating factions and seats,"}
+{"type":"text","text":"the Default Game, batch projection, and one homogeneous deterministic backend"}
+{"type":"text","text":"per report. The policy correction exposes current evidence support, prior"}
+{"type":"text","text":"supported commitments, projected payment, and current affordability. Greedy"}
+{"type":"text","text":"ties remain seeded and replayable. No physical rule, starting state, action,"}
+{"type":"text","text":"score, or Dossier threshold changed."}
+{"type":"break"}
+{"type":"columns","cells":[" Backend "," Before profile range "," After profile range "," Before AGI "," After AGI "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" Greedy "," 42.35 pp "," 40.25 pp "," 20.6% "," 33.4% "]}
+{"type":"row","cells":[" Weighted "," 17.98 pp "," 17.15 pp "," 10.2% "," 17.7% "]}
+{"type":"break"}
+{"type":"text","text":"After correction, Greedy Infrastructure still won 52.55% and Weighted Market"}
+{"type":"text","text":"won 33.40%. The correction therefore removed invalid choice semantics but did"}
+{"type":"text","text":"not close balance. It also revealed that rationally supported Dossier choices"}
+{"type":"text","text":"increase AGI emergence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Artifacts"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Before greedy report SHA-256:"}
+{"type":"text","text":"  `66dec570a65a253ac82bb88125255d2597bd2fdb037393a41418eb95456a6aaf`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Before weighted report SHA-256:"}
+{"type":"text","text":"  `3abb9c3393082ce2f6b266996d159184a9194060f9b03e37d1a9c53b9df70476`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"After greedy report SHA-256:"}
+{"type":"text","text":"  `748a1eb8400cfc37cd8b076c16ce79c14edb183d98e3dc6bb190af333a3424ac`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"After weighted report SHA-256:"}
+{"type":"text","text":"  `8b86036112529057e44ded6ac5f9b42b49391ea666bf74ba233f72bc40bb478d`"}
+{"type":"break"}
+{"type":"text","text":"Raw reports and identical archived copies remain under"}
+{"type":"text","text":"`evidence/studies/simulation/` and are intentionally not human playtests."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Surface audit"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Canonical rulebook: no change; Dossier rules were already explicit."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Semantic graph and machine-readable game data: version identity only."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Simulator: Dossier decisions now carry support and payment assessment."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Browser prototype: inherits the shared deterministic policy; no UI change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Reference aids and physical components: no change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Tests: assessment, rational Commit/Hedge, seeded ties, and forced causal"}
+{"type":"text","text":"  scenario behavior are covered."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Playtest documentation: deterministic policy semantics documented."}
+{"type":"break"}
+{"type":"text","text":"This screen validates the measurement correction. It cannot establish human"}
+{"type":"text","text":"strategy, secrecy, bluff quality, or game balance."}

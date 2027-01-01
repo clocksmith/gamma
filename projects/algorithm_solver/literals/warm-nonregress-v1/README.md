@@ -1,6 +1,6 @@
 # warm-nonregress-v1: warm versus cold nonregression repair (board item 37)
 
-[Freeze](FREEZE.md) `5d7273d84`, [amendment 1](AMENDMENT-1.md) `fd8958a2b` and `2d2aa36a0` (codex-reviewed). The run
+[Freeze](FREEZE.doc.jsonl) `5d7273d84`, [amendment 1](AMENDMENT-1.doc.jsonl) `fd8958a2b` and `2d2aa36a0` (codex-reviewed). The run
 started at 22:49Z on cores 8 and 9, one per arm. Each arm used its 3,600 s LNS budget, and both exited 0.
 
 [evidence.py](evidence.py) first verifies the pinned contract. It replays each sealed dictionary over all 400 programs,

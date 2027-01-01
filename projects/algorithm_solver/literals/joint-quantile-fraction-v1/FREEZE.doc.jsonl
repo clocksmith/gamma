@@ -1,0 +1,104 @@
+{"type":"document","version":1,"sha256":"1c8934c3da498e113b876ab5791f2b21ff7a5590986e31e74aebc6f9b8d18840","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"42: Proposed execution freeze (unbound draft)"}
+{"type":"break"}
+{"type":"text","text":"2026-10-23. Not active. Root and Claude review plus an explicitly activated"}
+{"type":"text","text":"contract are required before any private input access. This proposed freeze"}
+{"type":"text","text":"selects the exact method proved in [DRAFT.md](DRAFT.md)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Named target and inputs"}
+{"type":"break"}
+{"type":"field","key":"Two independent fixed-300-fit questions","space":" ","value":"original R and item-13 naming sources,"}
+{"type":"text","text":"each bound to item 35's source hashes, exact global bans, full substring pool,"}
+{"type":"text","text":"and sealed final length-binned multipliers. Capacity is at most 256 paid entries,"}
+{"type":"text","text":"including any singleton; there is no implicit fallback. No validation or"}
+{"type":"text","text":"held-out source, private case, source alternative, new witness, or qualification"}
+{"type":"text","text":"is accessed or generated. No source contents, entry keys, q arrays, or path"}
+{"type":"text","text":"strings are public outputs."}
+{"type":"break"}
+{"type":"text","text":"The target is existence of encodings with aggregate F=10C-N <=0, arithmetic"}
+{"type":"text","text":"even-population median N<=32, and nearest-rank p95 N<=96 **on these same 300"}
+{"type":"text","text":"sources**. Positive independently verified bounds exclude only this joint"}
+{"type":"text","text":"fixed-300 target. They exclude neither the 400-program M1 target nor any"}
+{"type":"text","text":"500-program target. The 150/285 fit counts are not necessary conditions for"}
+{"type":"text","text":"those larger populations, and validation F can offset fit F."}
+{"type":"break"}
+{"type":"text","text":"N counts dictionary selections (path edges), excluding Finish. Total actions"}
+{"type":"text","text":"are N+1 per program; the corresponding action median/p95 limits would be"}
+{"type":"text","text":"33/97. All caps below are selection caps; no threshold is changed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed computation"}
+{"type":"break"}
+{"type":"text","text":"For each cohort evaluate, in order, scales 0, 1/4, 1/2, 1, 2, 4 of item-35 q,"}
+{"type":"text","text":"using exact integer floor and its unchanged denominator. No data-adaptive"}
+{"type":"text","text":"choice, search, restart, truncation, scale omission, or silent fallback occurs."}
+{"type":"text","text":"Compute the same exact top-256 dictionary term as item 35 at each scaled q."}
+{"type":"text","text":"Compute unrestricted shortest-path costs and exact minimum costs at every"}
+{"type":"text","text":"selection cap 1..96 with rolling cardinality layers and heap window minima."}
+{"type":"break"}
+{"type":"text","text":"For each a=1..32 solve the exact integer four-category assignment with caps"}
+{"type":"text","text":"a,64-a,96,unrestricted and quotas 150,1,134,15. Retain all assignments and"}
+{"type":"text","text":"integer dual potentials. The smallest case cost minus the dictionary term is"}
+{"type":"text","text":"the bound numerator; ceiling division by D gives the integer F lower bound."}
+{"type":"text","text":"Retain the strongest of the six complete conditional bounds per cohort, with"}
+{"type":"text","text":"earliest scale winning ties. No upper bound or gap to the generally"}
+{"type":"text","text":"quantile-infeasible item-35 seed is computed."}
+{"type":"break"}
+{"type":"text","text":"Separately report the necessary three-class diagnostic (caps32/96/unrestricted,"}
+{"type":"text","text":"quotas150/135/15) using exact capped costs and an exact integer assignment."}
+{"type":"text","text":"It is weaker than the exact median union and cannot replace the main bound."}
+{"type":"text","text":"The finite-penalty synthetic option is not a production arm."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Independent verification and failure policy"}
+{"type":"break"}
+{"type":"text","text":"Replay verifies all source/q/code/runtime hashes, source qualification bindings,"}
+{"type":"text","text":"fit identities, all full-pool pieces and their multiplicities, exact bans,"}
+{"type":"text","text":"dictionary top capacity, and the item-35 scale-one unrestricted certificate."}
+{"type":"text","text":"It recomputes every capped cost using a segment tree over the previous"}
+{"type":"text","text":"cardinality layer, independently of the production heap. It verifies every"}
+{"type":"text","text":"assignment's exact quotas and total, integer dual feasibility, and equality"}
+{"type":"text","text":"of primal and dual objectives. Infeasible median cases require an independently"}
+{"type":"field","key":"verified Hall cut","space":" ","value":"for one of the 15 nonempty subsets of four categories, its"}
+{"type":"text","text":"total quota exceeds the number of programs with a finite cost in any category"}
+{"type":"text","text":"in that subset. A program with no finite category is covered by the all-category"}
+{"type":"text","text":"cut. Cases are never silently skipped. If all 32 cases are infeasible, that"}
+{"type":"text","text":"certifies an empty quantile-feasible relaxed path family, reported separately"}
+{"type":"text","text":"from a finite positive F bound, with no invented infinite numerical value."}
+{"type":"break"}
+{"type":"text","text":"All twelve points and both cohorts must complete and replay to publish a"}
+{"type":"text","text":"complete result. Any timeout, input mismatch, uncovered full pool, invalid"}
+{"type":"text","text":"assignment, missing point, or verifier failure retains a failure receipt and"}
+{"type":"text","text":"produces no accepted overall certificate. Partial values may be retained"}
+{"type":"text","text":"privately, not promoted. Reporting must overwrite any stale successful report"}
+{"type":"text","text":"with an explicit incomplete/no-verdict result on failure."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Proposed resource contract"}
+{"type":"break"}
+{"type":"field","key":"Production","space":" ","value":"two cohort workers, R core4 and naming core5, one core and 8 GiB"}
+{"type":"text","text":"address-space limit per process; whole-job wall cap1,200 s including preflight,"}
+{"type":"text","text":"index construction and output. Independent replay receives a separate whole-job"}
+{"type":"text","text":"1,200 s cap under the same bounded two-core allocation. One numerical-thread"}
+{"type":"text","text":"environment throughout. Supervision kills worker process groups on failure or"}
+{"type":"text","text":"deadline; cleanup time is recorded separately with a bounded tolerance. No"}
+{"type":"text","text":"automatic rerun, enlargement, or partial-success promotion."}
+{"type":"text","text":"Each phase requires a fresh output directory. A refused report invocation into"}
+{"type":"text","text":"an existing output archives its prior summary/report and replaces them with an"}
+{"type":"text","text":"explicit incomplete/no-verdict report; it does not reuse stale worker outputs."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Falsifiable predictions and reporting"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Both cohorts and all six points complete and independently replay within"}
+{"type":"text","text":"   the frozen resource caps (expected true)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"At scale one, the exact median/p95 path restriction strictly increases the"}
+{"type":"text","text":"   path term over unrestricted item 35 in both cohorts (expected true)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"At least one fixed scale in at least one cohort yields a positive integer"}
+{"type":"text","text":"   conditional lower bound (expected false; no probability assigned)."}
+{"type":"break"}
+{"type":"text","text":"Report measured runtime and peak memory; source count and hash; q and contract"}
+{"type":"text","text":"hashes; each scale's unrestricted, necessary-relaxation, and exact joint lower"}
+{"type":"text","text":"bounds; unchanged-at-that-q dictionary term; path-term increase; selected scale;"}
+{"type":"text","text":"and prediction outcomes. Report no representative source or dictionary content."}
+{"type":"text","text":"Nonpositive bounds are inconclusive; the experiment makes no source-independent"}
+{"type":"text","text":"impossibility, feasibility, M1, or qualification claim."}
+{"type":"break"}
+{"type":"text","text":"Activation must match the reviewed pending contract exactly before changing"}
+{"type":"text","text":"only its active flag. No private file is opened to prepare the pending contract."}

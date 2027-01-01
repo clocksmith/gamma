@@ -6,7 +6,7 @@ is not cleared.** This audit grants no rights and changes no publication,
 qualification, deployment or protected-evaluation gate.
 
 The exact cohort is the [published hash list](../guides-joint80-8-v2/published-8-v1-sources.json)
-used by [the bridge freeze](../bits80-bridge-v1/FREEZE.md).
+used by [the bridge freeze](../bits80-bridge-v1/FREEZE.doc.jsonl).
 All 80 hashes match the compact rows in the
 [scale manifest](../scale-v2/generated/manifest.json), with an original-source
 hash chain for every ID. The [per-ID audit](audit.json) contains metadata only:

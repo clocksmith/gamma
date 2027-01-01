@@ -1,6 +1,6 @@
 # widenbhd-v1: larger nonregression neighbourhoods from item 43 (board item 55)
 
-[Freeze](FREEZE.md) `3041ad392`, [amendment 1](AMENDMENT-1.md) `65eb9c750` and `3c08b7165` (codex-approved). The run
+[Freeze](FREEZE.doc.jsonl) `3041ad392`, [amendment 1](AMENDMENT-1.doc.jsonl) `65eb9c750` and `3c08b7165` (codex-approved). The run
 started at 02:03Z on cores 10 and 11, one per arm. Each arm used its 3,000 s LNS budget, and both exited 0.
 
 [evidence.py](evidence.py):

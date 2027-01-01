@@ -1,0 +1,46 @@
+{"type":"document","version":1,"sha256":"c1cbf93f5c33bc8e8de8d02e7bb65b1f16eadb3a2696c91093ce085e2aab52ef","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP Zero-Table Zipf Output Bias QM0"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen 65,536-symbol constructive child; zero score credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Does NNCP's symbol ID contain enough decoder-visible frequency geometry to"}
+{"type":"text","text":"replace its uniform initial output prior without transmitting a frequency"}
+{"type":"text","text":"table?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen mechanism"}
+{"type":"break"}
+{"type":"text","text":"After the faithful deterministic parameter initialization, set the existing"}
+{"type":"text","text":"trainable output bias to:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"bias[i] = -0.435 * ln(i + 1)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The exponent is frozen from the full receipt-bound symbol population. The"}
+{"type":"text","text":"candidate adds no parameter or table. Input embeddings, output embeddings,"}
+{"type":"text","text":"Transformer weights, optimizer, online updates, memory, arithmetic alphabet,"}
+{"type":"text","text":"and inverse remain unchanged. The ordinary Adam update continues training the"}
+{"type":"text","text":"existing bias after every native 64-symbol segment."}
+{"type":"break"}
+{"type":"text","text":"The static full-population oracle saves 6,925,664 bytes versus a uniform prior;"}
+{"type":"text","text":"the same law saves 1,764 ideal bytes versus uniform on the first 65,536"}
+{"type":"text","text":"symbols. Those figures do not compare against the trained NNCP trajectory and"}
+{"type":"text","text":"grant no score credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gate"}
+{"type":"break"}
+{"type":"text","text":"Compare against the receipt-bound faithful 96,142-byte archive over exactly"}
+{"type":"text","text":"65,536 symbols. Require two encoders and one decoder to reproduce identical"}
+{"type":"text","text":"archives, branch frequencies, symbols, losses, and complete states; require the"}
+{"type":"text","text":"official NNCP inverse; and require allocated and reserved device memory below"}
+{"type":"text","text":"decimal 10 GB."}
+{"type":"break"}
+{"type":"text","text":"Promotion additionally requires at least 800 actual archive bytes and positive"}
+{"type":"text","text":"aligned ideal branch gain in every true corpus-chronological third. Compressed"}
+{"type":"text","text":"incremental diagnostic source must not exceed 65,536 bytes."}
+{"type":"break"}
+{"type":"text","text":"A miss retires alpha 0.435 and rank-law initialization without exponent,"}
+{"type":"text","text":"offset, piecewise-law, or frequency-table sweeps. This gate cannot inherit"}
+{"type":"text","text":"NNCP's published score and makes no full-corpus forecast."}

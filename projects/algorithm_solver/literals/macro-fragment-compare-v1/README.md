@@ -1,7 +1,7 @@
 # Matched counted fragments and AST source macros
 
-The [contract](CONTRACT.md) was reviewed by the owner before execution. The
-[results](RESULTS.md) report both languages at 64, 128 and 256 entries, with
+The [contract](CONTRACT.doc.jsonl) was reviewed by the owner before execution. The
+[results](RESULTS.doc.jsonl) report both languages at 64, 128 and 256 entries, with
 operands, spelling, framing and full population denominators retained.
 
 `codec.py` owns prefix encoding and independent decoding. `shapes.py` and

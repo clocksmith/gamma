@@ -1,0 +1,58 @@
+{"type":"document","version":1,"sha256":"661d08a5ba03fd480359239e5a621b52ba0d2e2f48c360a20f7fab8f4a9ce609","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC internal forward trajectory"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_v33_libnc_internal_forward_trajectory_v1`"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen zero-credit implementation-localization diagnostic."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Purpose"}
+{"type":"break"}
+{"type":"text","text":"Near-identical output probabilities coexist with large internal gradient"}
+{"type":"text","text":"differences. RMSNorm can conceal radial differences in its input, so output"}
+{"type":"text","text":"probability parity alone does not prove that the hidden trajectory is the same."}
+{"type":"break"}
+{"type":"text","text":"This gate recompiles the receipt-bound `nncp.c` with its existing `DUMP_HASH`"}
+{"type":"text","text":"sites enabled and interposes only `nc_dump_tensor_hash` to serialize the labeled"}
+{"type":"text","text":"tensor argument. It does not change the graph, tensor values, model, optimizer,"}
+{"type":"text","text":"or archive code."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Identity contract"}
+{"type":"break"}
+{"type":"text","text":"The exact reconstructed command must reproduce both bound artifacts:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"archive SHA-256  8dd5482e51e5c85b92aab8e0ca9dffc8fc7d3458a2bfd2d669c2e9b1330646da"}
+{"type":"code","text":"trace SHA-256    cde241e346ea4b1bc2d62822f1b5645c1d5f204a155293def4915b6c1715fef4"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Two complete instrumented executions must also produce identical labeled"}
+{"type":"text","text":"tensor files. Any identity or repeat failure is infrastructure-invalid."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Compared trajectory"}
+{"type":"break"}
+{"type":"text","text":"For each of four decoder states, compare complete F32 tensors at the seven"}
+{"type":"text","text":"existing source labels:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"attn_out_bl"}
+{"type":"code","text":"attn_out"}
+{"type":"code","text":"ff1_out"}
+{"type":"code","text":"ff2_in"}
+{"type":"code","text":"ff_out_bl"}
+{"type":"code","text":"ff_out"}
+{"type":"code","text":"output"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Report maximum and mean absolute error, both L2 norms, their ratio, the best"}
+{"type":"text","text":"scalar mapping from the PyTorch tensor to LibNC, and the residual after that"}
+{"type":"text","text":"scalar. The first source-ordered tensor above `2e-6` is the only authorized"}
+{"type":"text","text":"forward localization."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision"}
+{"type":"break"}
+{"type":"text","text":"An exact, repeated, source-bound capture with a first divergence authorizes"}
+{"type":"text","text":"one child correcting only that forward contract. If every tensor is within"}
+{"type":"text","text":"`2e-6`, do not change another forward primitive; return to direct backward"}
+{"type":"text","text":"intermediate evidence. No score or forecast credit is available from this"}
+{"type":"text","text":"diagnostic. The planning forecast remains `109,389,323` bytes and the verified"}
+{"type":"text","text":"full-1G score remains unknown."}

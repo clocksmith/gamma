@@ -1,0 +1,121 @@
+{"type":"document","version":1,"sha256":"152b6dbe0d57099ea9478fbf5684c3a6a0eb128e9bb0476261cf49badf409c95","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Scope-local naming alternatives with matched printer controls"}
+{"type":"break"}
+{"type":"text","text":"Board item 12 (codex), goal 2b. Item4's global injective spelling map cannot"}
+{"type":"text","text":"reuse names across disjoint lexical bindings. This experiment uses the installed"}
+{"type":"text","text":"compiler's scope resolver to expose that possibility, with a fixed small name"}
+{"type":"text","text":"family and exact literal costs. It does not introduce a learned scorer or train"}
+{"type":"text","text":"a model. Offline source transformation is supplied with a known program."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Population and candidate family"}
+{"type":"break"}
+{"type":"text","text":"Only cost-decomposition-v1's hash-bound R dev-fit 300/dev-val 100, preserving"}
+{"type":"text","text":"its split and initial L-R 128/256 dictionaries. Final held-out 100 and protected"}
+{"type":"text","text":"66 remain closed. Validation is consumed development. No corpus scope-mangling"}
+{"type":"text","text":"or dictionary measurement preceded this freeze."}
+{"type":"break"}
+{"type":"text","text":"Each source gets up to twelve candidates:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Unchanged `original`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"`layout`: the Terser printer, compression and mangling disabled."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"`default`: Terser's normal scope-aware local mangling, compression disabled."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Nine fixed-order scope manglers: lowercase alphabet rotations starting at"}
+{"type":"text","text":"   offsets 0, 4, 8, 13, 17, 18, 19 and 23, plus reverse alphabetical order."}
+{"type":"text","text":"   Enumerate each alphabet bijectively as single letters, then two letters, etc."}
+{"type":"text","text":"   The compiler skips reserved/capturing names. No frequency adaptation or"}
+{"type":"text","text":"   dictionary-dependent generator parameters in these nine profiles."}
+{"type":"break"}
+{"type":"text","text":"Every generated profile uses the same printer (ECMAScript 2022, ASCII escaping,"}
+{"type":"text","text":"semicolons, comments removed). Mangling keeps top-level names, function/class"}
+{"type":"text","text":"names and `solve`, leaves property mangling off, module mode off and eval mangling"}
+{"type":"field","key":"off. Compression is entirely off","space":" ","value":"no arithmetic/branch/dead-code transformations."}
+{"type":"text","text":"The installed compiler guards enclosing referenced bindings when choosing a name;"}
+{"type":"text","text":"sibling scopes may reuse it. Global variables and public property spellings stay"}
+{"type":"text","text":"under the compiler's normal local-mangling semantics."}
+{"type":"break"}
+{"type":"field","key":"The conservative reflection guard from compiler-choice remains","space":" ","value":"`with`, an eval"}
+{"type":"text","text":"or Function identifier, or literal name/toString property access keeps only the"}
+{"type":"text","text":"original. If original-source scope analysis fails, retain original only, record"}
+{"type":"text","text":"the failure and mark reuse diagnostics unavailable. Skips stay in every denominator. Parse/compiler failures or output more"}
+{"type":"text","text":"than twice the original bytes drop only that generated candidate and are recorded;"}
+{"type":"text","text":"original is always retained. No per-problem manual intervention or test-driven"}
+{"type":"text","text":"repair. Measure binding counts and distinct binding spellings per candidate via"}
+{"type":"text","text":"the independently installed ESLint scope analyzer; these are reuse diagnostics,"}
+{"type":"text","text":"not semantic proof. Parser/compiler/scope packages and generator code are pinned."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Eight arms and attribution"}
+{"type":"break"}
+{"type":"text","text":"At 128/seven bits and 256/eight bits:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`control`: original and layout compete under a continued dictionary search."}
+{"type":"text","text":"  This is a matched printer control, not strictly original source only."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`default`: original, layout and default mangler compete under fixed initial L-R."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`select`: all twelve candidates compete under fixed initial L-R."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`joint`: all twelve compete after each dictionary trial, starting from L-R."}
+{"type":"break"}
+{"type":"text","text":"Source choice minimizes exact selections, then source bytes, then profile name."}
+{"type":"text","text":"`select` versus `default` isolates availability of the fixed alphabet family under"}
+{"type":"text","text":"one dictionary. Its non-worsening is by construction, not an empirical discovery."}
+{"type":"text","text":"`joint` versus `select` adds dictionary fitting. `joint` versus `control` compares"}
+{"type":"text","text":"the whole naming-plus-dictionary method against a searched printer-only control."}
+{"type":"text","text":"Also report pinned R costs and prior name-search joint results as historical"}
+{"type":"text","text":"comparisons, explicitly identifying their different source policies/searches."}
+{"type":"break"}
+{"type":"text","text":"Use existing matched80-v3 exact evaluation/refill/swaps/pairs and style150-v2's"}
+{"type":"text","text":"chosen-source span proposals, the pinned minify-control neighborhood and refill"}
+{"type":"text","text":"shortlist 24. Proposals require two selected owners; exclude all complete sources"}
+{"type":"text","text":"and solve definitions/bodies in the candidate family. All 96 fallback characters"}
+{"type":"text","text":"remain mandatory. Exact canonical decoder, fixed widths and framing are unchanged."}
+{"type":"break"}
+{"type":"field","key":"Per searched arm","space":" ","value":"60,000 trials or 900 seconds, retain the incumbent and stop"}
+{"type":"text","text":"reason. Four search workers, then four sandbox workers; 4 GiB address space per"}
+{"type":"text","text":"process, 5,400-second global cap, PYTHONHASHSEED=0. No global-optimality claim."}
+{"type":"break"}
+{"type":"text","text":"Seal fit variants, selected fit sources and dictionaries before opening validation"}
+{"type":"text","text":"for each arm. Validation applies exactly the frozen twelve-profile generator and"}
+{"type":"text","text":"sealed dictionary; no refitting. After all choices seal, independently decode and"}
+{"type":"text","text":"qualify distinct final changed source/ID pairs against all original frozen cases"}
+{"type":"text","text":"and strict observation parity, including existing value/type and mutation checks."}
+{"type":"text","text":"No retry or fallback after seeing a qualification failure; failures remain in the"}
+{"type":"text","text":"denominator and invalidate readiness. Unchanged R reuses hash-bound qualification."}
+{"type":"text","text":"Finite parity checks are evidence, not universal equivalence or unseen solving."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Costs and predictions"}
+{"type":"break"}
+{"type":"text","text":"Report fit/validation source bytes, source choices and binding-name reuse;"}
+{"type":"text","text":"coverage/qualification, selections/actions with median/p90/p95/worst and <=32/96"}
+{"type":"text","text":"counts, single-character fraction, paired changes, dictionary and packet bytes,"}
+{"type":"text","text":"41-byte headers, payload/padding, raw and decoder-inclusive packages. One Finish"}
+{"type":"text","text":"is included per program. Compiler/generator/scope tooling bytes are offline encoder"}
+{"type":"text","text":"storage, reported separately; complete installed runtimes remain unmeasured."}
+{"type":"text","text":"All helpers and emitted source text are encoded. No side-channel identifier table."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"S1: searched printer controls stay within 1% of pinned R validation actions at"}
+{"type":"text","text":"  both widths."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"S2: `select` never worsens validation actions versus `default` (consistency"}
+{"type":"text","text":"  check), and strictly improves at least 20 programs at each width (empirical)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"S3: `joint` saves at least 5% validation actions versus its searched control at"}
+{"type":"text","text":"  256 entries, with at least 60 better and at most 25 worse programs."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"S4: all 3,200 final source choices independently decode and qualify, and"}
+{"type":"text","text":"  whole-solution audits are clean. Compiler skips/failures remain explicit."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"S5: the chosen joint256 sources use fewer distinct bound-name spellings in"}
+{"type":"text","text":"  total than the chosen control256 sources, with equal total binding count."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"S6: no arm meets all M1 cost indicators on consumed validation."}
+{"type":"break"}
+{"type":"text","text":"An arm other than control is an input candidate only if all 100 validation choices"}
+{"type":"text","text":"decode and qualify, audits are clean, actions are at least 5% lower than searched"}
+{"type":"text","text":"control, median and p90 actions are lower, at least 60 improve, at most 25 worsen,"}
+{"type":"text","text":"single-character fraction does not increase and raw package bytes are within 105%."}
+{"type":"text","text":"Rank by actions, package bytes, width and arm name. This is readiness for separately"}
+{"type":"text","text":"proposed confirmation, not qualification or permission to open a protected set."}
+{"type":"text","text":"No M1 threshold changes."}
+{"type":"break"}
+{"type":"text","text":"Nine synthetic mangling/closure/capture/shorthand/arguments/eval/name-enumerator"}
+{"type":"text","text":"checks and three source-control/metadata/retention tests pass. Python compilation"}
+{"type":"text","text":"and import pass; unchanged judge/lane infrastructure retains A's 37 checks."}
+{"type":"text","text":"Commit/push code/contract/freeze and obtain Claude's cross-review before launch"}
+{"type":"text","text":"(or record PLAN's 30-minute timeout without a reply)."}
+{"type":"break"}
+{"type":"text","text":"No training, private-source publication, held-out opening, BITS deployment,"}
+{"type":"field","key":"human study or ledger/catalog/claim writes. Component","space":" ","value":"algorithm_solver literal"}
+{"type":"text","text":"research; intent preserved. Canonical decoder and production boundaries unchanged."}

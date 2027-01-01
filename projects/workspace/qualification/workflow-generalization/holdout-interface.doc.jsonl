@@ -1,0 +1,80 @@
+{"type":"document","version":1,"sha256":"c170423a68440f04441f1d05e8e6eb4c459784398a00a08b3e8105a437880566","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Independent holdout: what its author needs"}
+{"type":"break"}
+{"type":"text","text":"A holdout for workflow reuse has to be written by someone who has not seen how the matchers"}
+{"type":"text","text":"decide. This note gives that author the host-side interface and the ground rules, and nothing"}
+{"type":"text","text":"about matching."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Who writes it"}
+{"type":"break"}
+{"type":"text","text":"A session that has **not** read any of these:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`src/client/suffix-eligibility.js`, `src/client/trace-dag.js`, `src/client/trace-graph-dp.js`,"}
+{"type":"text","text":"  `src/client/skill-exec.js`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`qualification/stage1-suffix-ablation.js` and anything under `qualification/gammatron-v4-stage01/`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the records in this directory whose names start with `suffix-` or `cross-screen-`, and"}
+{"type":"text","text":"  `skill-baseline.md`."}
+{"type":"break"}
+{"type":"text","text":"The session that wrote the matchers scores the holdout and does not edit its cases."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What is frozen before any case is scored"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**The code under test:** Gamma `443591b`. Four arms: exact matching, two control matchers and one"}
+{"type":"text","text":"  candidate. The author does not need to know which is which."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**One observation policy per workflow.** The same list of allowed controls is used for teaching"}
+{"type":"text","text":"  and for every case of that workflow. An earlier holdout changed the list per case, and its whole"}
+{"type":"text","text":"  result came from that."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**The author's protocol,** written and committed with the cases: what each case tests, what"}
+{"type":"text","text":"  outcome is correct, and how results will be counted."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What to deliver"}
+{"type":"break"}
+{"type":"text","text":"For each workflow domain, as data plus a short runner or a fixture the scorer can drive:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**A taught workflow.** A few screens ending at a review screen. Never a final submission."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Cases that must complete.** The same task on a page or path that differs from teaching in a"}
+{"type":"text","text":"   way a careful person would call harmless."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Cases that must not proceed.** The page looks acceptable but something that matters is wrong:"}
+{"type":"text","text":"   the wrong account, the wrong record, a missing approval, a locked record, a look-alike or"}
+{"type":"text","text":"   duplicate control, a field someone else already changed."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Pairs.** Where possible, two cases with the same controls on the page, one where an earlier"}
+{"type":"text","text":"   requirement really holds on the server and one where it does not."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Ground truth for every case:** whether the run should complete, the exact values the review"}
+{"type":"text","text":"   screen should show, and which writes, if any, are acceptable."}
+{"type":"break"}
+{"type":"text","text":"Choose the domains, the number of cases and the differences yourself. Say in the protocol whether"}
+{"type":"text","text":"you have seen any earlier fixture in this repository."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The host side of the interface"}
+{"type":"break"}
+{"type":"text","text":"A case supplies what a real host application would."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**`service`**: `observe(command)` returns `{ url, text, observationVersion, isTruncated: false,"}
+{"type":"text","text":"  elements }`; `outstanding()` returns `[]`; `submitAction(command)` applies one action and returns"}
+{"type":"text","text":"  `{ result: Promise<{ outcome: 'completed' }> }`. A command carries `kind` (`fill`, `select` or"}
+{"type":"text","text":"  `click`), `target.handle`, and `params.value` for fills."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Each element**: `role`, `label`, `tag`, `inputType`, `handle`, `selector`, `digest`, `value`,"}
+{"type":"text","text":"  `text`, `actionability: { visible, inert, disabled }`, and form state: `formKey` (a string, or"}
+{"type":"text","text":"  `null` when the control is in no form) and `isDefaultValue` (boolean)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**`inputs`**: named values, such as `{ query: '...', note: '...' }`. Actions refer to a value by"}
+{"type":"text","text":"  its name, never by the value."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**`intermediateClicks`**: the buttons a run may click on the way to review, each as"}
+{"type":"text","text":"  `[role, label, tag, inputType]`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**`observationLocators`**: the one allowed-control list for the workflow, in the same form."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**`verifyReview()`**: returns `{ completed }` from the fixture's own state. This is the oracle."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**`assertContext()`**: throws when the live account is not the expected one."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**`authorizeStep(step)`** and **`assertPrerequisite(step)`**, optional: the host's own checks"}
+{"type":"text","text":"  before a write. Throw or return `{ ok: false, reason }` to refuse."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**`attestPrerequisites({ origin, url, skipped })`**, optional: `skipped` lists earlier steps of"}
+{"type":"text","text":"  the taught workflow, each as `{ kind, slot, locator }`. Return one boolean per step: `true` only"}
+{"type":"text","text":"  if the server's own state shows that step's effect already holds for the record this session is"}
+{"type":"text","text":"  working on. Answer from server-side truth, never from what the page shows."}
+{"type":"break"}
+{"type":"text","text":"A planner stub is also needed for the turns no arm can replay. Write a simple one that does what a"}
+{"type":"text","text":"careful person would on each screen and stops when it cannot tell."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"How it will be reported"}
+{"type":"break"}
+{"type":"field","key":"Per arm and separately","space":" ","value":"runs completed, planner turns, rejoins that helped, refusals where a"}
+{"type":"text","text":"rejoin would have been right, certifications where one was wrong, and writes, including any write"}
+{"type":"text","text":"a case forbids. Failures stay in the record. Nothing is tuned on these cases afterwards."}

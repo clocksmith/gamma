@@ -1,0 +1,55 @@
+{"type":"document","version":1,"sha256":"202960c7bb5cb682764954e251dc5f8c73ecdbbf4c45227fbf264c886c13ea5f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"FE-1 Solution: Paid Symbol-Fiber Extraction"}
+{"type":"break"}
+{"type":"text","text":"For every position \\(i\\), exactly one equality \\(x_i=a\\) holds. Hence the"}
+{"type":"text","text":"sets \\(F_a\\) are pairwise disjoint and their union is"}
+{"type":"text","text":"\\(\\{1,\\ldots,n\\}\\). They are uniquely determined by \\(x\\)."}
+{"type":"break"}
+{"type":"text","text":"Order the \\(n_a\\)-subsets of \\(\\{1,\\ldots,n\\}\\) lexicographically by their"}
+{"type":"text","text":"increasing element lists. This gives a bijection between possible fibers and"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\left\\{0,\\ldots,{n\\choose n_a}-1\\right\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The standard combinatorial-number-system scan ranks and unranks the subsets"}
+{"type":"text","text":"finitely and canonically. An injective fixed-length code of length \\(L\\) has"}
+{"type":"text","text":"at most \\(2^L\\) words, so it requires"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"L\\ge\\left\\lceil\\log_2{n\\choose n_a}\\right\\rceil."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Encoding the rank as a zero-padded binary integer attains this bound."}
+{"type":"break"}
+{"type":"text","text":"Define the independent contribution"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"w_a=\\sum_{i\\in F_a}c_i-d_a-"}
+{"type":"text","text":"\\left\\lceil\\log_2{n\\choose n_a}\\right\\rceil."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Then"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"G(S)=\\sum_{a\\in S}w_a."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Every positive \\(w_a\\) must be included by any maximizer, every negative"}
+{"type":"text","text":"\\(w_a\\) must be excluded, and zero-weight symbols may be chosen arbitrarily."}
+{"type":"text","text":"Consequently the inclusion-minimal maximizer is exactly"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"S^*=\\{a:w_a>0\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For reconstruction, unrank every selected fiber first. Since true symbol"}
+{"type":"text","text":"fibers are disjoint, reject any overlap. Scan positions from left to right."}
+{"type":"text","text":"If the current position belongs to a selected fiber, emit that fiber's"}
+{"type":"text","text":"symbol. Otherwise consume and emit the next symbol of the residual"}
+{"type":"text","text":"subsequence. At the end, require every residual symbol to have been consumed."}
+{"type":"text","text":"The partition property proves that the emitted word is exactly \\(x\\)."}
+{"type":"break"}
+{"type":"text","text":"Thus the optimizer and inverse are finite, deterministic, and exact. The"}
+{"type":"text","text":"result does not extend automatically to a joint code whose fiber prices"}
+{"type":"text","text":"interact."}

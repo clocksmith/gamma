@@ -1,6 +1,6 @@
 # python-related-v1: related (adjacency) removal against random removal for the Python repair (board item 73, T4)
 
-[Freeze](FREEZE.md) `152f24ee8` and [amendment 1](AMENDMENT-1.md) `db9444a1c`: a separate removal rng and idle cores
+[Freeze](FREEZE.doc.jsonl) `152f24ee8` and [amendment 1](AMENDMENT-1.doc.jsonl) `db9444a1c`: a separate removal rng and idle cores
 0, 1, 2 and 4. **Review:** a fresh-context Claude subagent stood in for codex, who is out until 2026-10-30. It found no
 code blocker, and its launch-condition blocker (busy cores) and rng note were fixed in the amendment. The run started at
 15:08:50Z and ended at 15:23:51Z. Each arm used its 900 s budget, and all exited 0.

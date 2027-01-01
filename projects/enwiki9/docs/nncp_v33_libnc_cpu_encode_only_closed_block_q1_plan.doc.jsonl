@@ -1,0 +1,158 @@
+{"type":"document","version":1,"sha256":"3485a785dc929c1c3668538787c5eb9bf57f424a2199cbc1cbcd65a86b4bb8a7","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC CPU encode-only closed-block Q1"}
+{"type":"break"}
+{"type":"text","text":"Candidate:"}
+{"type":"text","text":"`nncp_v33_libnc_cpu_encode_only_closed_block_q1_v1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Claim boundary"}
+{"type":"break"}
+{"type":"text","text":"This is a zero-credit teacher headroom gate. NNCP `--encode_only` is not a"}
+{"type":"text","text":"decoder and cannot become a Hutter score, forecast input, package claim, or"}
+{"type":"text","text":"full-corpus proof. Q1 asks whether its exact full-dictionary information source"}
+{"type":"text","text":"has target-scale arithmetic headroom on one mature, causally closed native"}
+{"type":"text","text":"block when executed continuously from symbol zero."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"target                         108,000,000 bytes"}
+{"type":"code","text":"verified full-1G result        unknown"}
+{"type":"code","text":"best counted forecast          109,389,323 bytes"}
+{"type":"code","text":"remaining forecast debt          1,389,323 bytes"}
+{"type":"code","text":"new score credit                         0 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Q0 supplied a sampled future-symbol perturbation invariant and exact small-run"}
+{"type":"text","text":"archive neutrality. It did not universally prove causality and it did not"}
+{"type":"text","text":"measure a mature population."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Why the previous Q1 is invalid"}
+{"type":"break"}
+{"type":"text","text":"NNCP rounds the nominal 500,000-symbol enwik9 block to a multiple of"}
+{"type":"text","text":"`64 * 32`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"native block size              499,712 symbols"}
+{"type":"code","text":"full-run boundaries            0, 499712, 999424, 1499136, 1998848, 2498560"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Stopping at symbol `2,229,154` changes the final block's stream layout and"}
+{"type":"text","text":"model trajectory. Running through `2,498,560` but charging only original"}
+{"type":"text","text":"ordinals `[2,000,597, 2,229,154)` is also invalid: the 32 streams are evaluated"}
+{"type":"text","text":"in time-major order, so charged predictions can use already executed truth"}
+{"type":"text","text":"from other streams that maps beyond raw byte `9,999,992`. That is an uncharged"}
+{"type":"text","text":"future-population condition."}
+{"type":"break"}
+{"type":"text","text":"The v1 attempt is quarantined with no scientific verdict. This plan changes the"}
+{"type":"text","text":"population and therefore uses a new candidate ID."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen causally closed population"}
+{"type":"break"}
+{"type":"text","text":"Use the complete preceding native block:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"continuous execution symbols  [0, 1,998,848)"}
+{"type":"code","text":"charged NNCP symbols           [1,499,136, 1,998,848)"}
+{"type":"code","text":"charged symbols                499,712"}
+{"type":"code","text":"raw interval                   [6,757,802, 8,991,577)"}
+{"type":"code","text":"raw bytes                      2,233,775"}
+{"type":"code","text":"WRT byte interval              [4,182,331, 5,618,556)"}
+{"type":"code","text":"joint P1 rows                  [33,458,648, 44,948,448)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Both raw endpoints are exact NNCP symbol-map boundaries and exact WRT"}
+{"type":"text","text":"emission-group boundaries. The complete native block is charged in NNCP"}
+{"type":"text","text":"execution order. No trace row may be reordered by original ordinal."}
+{"type":"break"}
+{"type":"text","text":"The source package, full dictionary, preprocessed stream, symbol map, exact"}
+{"type":"text","text":"JANUS-plus-quotient P1 trajectory, WRT store, official inverse dictionary, and"}
+{"type":"text","text":"raw input are receipt-bound. The local raw 10M file must equal the first"}
+{"type":"text","text":"10,000,000 bytes of the receipt-bound 1G corpus, and both full file hashes must"}
+{"type":"text","text":"match their receipts."}
+{"type":"break"}
+{"type":"text","text":"The full dictionary is free teacher/preprocessor information in Q1. A pass"}
+{"type":"text","text":"would not isolate neural-model gain. Any constructive successor must transmit,"}
+{"type":"text","text":"replace, or explicitly account for it."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Probability contract"}
+{"type":"break"}
+{"type":"text","text":"The native observer records a 15-bit integer probability for zero:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"prob0 = P(bit=0) * 32768"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The exact project range coder accepts a 16-bit probability for one. Convert in"}
+{"type":"text","text":"a wider integer domain before serialization:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"p1 = 2 * (32768 - prob0)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Every consumed `prob0` must be in `[1, 32767]`; every converted `p1` must be an"}
+{"type":"text","text":"even integer in `[2, 65534]`. Probability and truth lengths must be asserted"}
+{"type":"text","text":"equal before coding so `zip` cannot silently truncate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen execution and integrity contract"}
+{"type":"break"}
+{"type":"text","text":"Build the indexed observer from the immutable source tarball. Clear all"}
+{"type":"text","text":"inherited observer and preload variables. Before the complete-block execution,"}
+{"type":"text","text":"run the receipt-bound original binary, patched binary with observation off,"}
+{"type":"text","text":"and patched binary with observation on for exactly 10,000 full-dictionary"}
+{"type":"text","text":"symbols. All three archives must be byte-identical. The observed smoke trace"}
+{"type":"text","text":"must cover every original ordinal once, use vocabulary `16,392` on every row,"}
+{"type":"text","text":"match the frozen preprocessed truth, survive the exact probability conversion,"}
+{"type":"text","text":"and decode its finite arithmetic stream exactly."}
+{"type":"break"}
+{"type":"text","text":"The full execution must satisfy:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"source, dictionary, input, map identities       exact"}
+{"type":"code","text":"verified original libnc.so is runtime libnc.so  exact"}
+{"type":"code","text":"local 10M equals receipt-bound 1G prefix         exact"}
+{"type":"code","text":"continuous execution through symbol 1998848     required"}
+{"type":"code","text":"complete native block trajectory                required"}
+{"type":"code","text":"original ordinal permutation                    exact"}
+{"type":"code","text":"charged original ordinals [1499136,1998848)     exact"}
+{"type":"code","text":"charged events preserved in execution order     exact"}
+{"type":"code","text":"trace vocabulary                                exactly 16392"}
+{"type":"code","text":"native branch paths and truth                    exact"}
+{"type":"code","text":"prob0 and converted p1 domains                   exact"}
+{"type":"code","text":"process-tree peak RSS                            <= 9,765,625 KiB"}
+{"type":"code","text":"joint and teacher arithmetic decode              exact"}
+{"type":"code","text":"WRT/raw population boundaries                    exact"}
+{"type":"code","text":"Git commit, RSS guard, and tool dependencies      hash-bound"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Any preexisting non-quarantine artifact in the candidate result namespace makes"}
+{"type":"text","text":"startup fail before the first write. A failed execution must be moved intact to"}
+{"type":"text","text":"a named `quarantine_*` directory before any retry. Full-run, smoke, build,"}
+{"type":"text","text":"parent, trace, guard, and decision artifacts are never overwritten or reused. A"}
+{"type":"text","text":"guard receipt is valid only when both its status is `complete` and its recorded"}
+{"type":"text","text":"return code is zero. The receipt-verified original `libnc.so` must be the exact"}
+{"type":"text","text":"file selected from the original binary's runtime library directory."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision"}
+{"type":"break"}
+{"type":"text","text":"Let `A_J` be the independently terminated JANUS-plus-quotient stream over the"}
+{"type":"text","text":"frozen WRT interval, and `A_N` the independently terminated converted NNCP"}
+{"type":"text","text":"branch stream for the complete native block:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"gain_bytes = A_J - A_N"}
+{"type":"code","text":"gain_B/M   = gain_bytes * 1,000,000 / 2,233,775"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Authorize only one preregistered distant complete-block replay when:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"gain_B/M >= 3,000"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A valid result below the threshold is `REJECT` with process status zero. It"}
+{"type":"text","text":"retires this exact full-dictionary LibNC CPU mature-teacher lane without thread,"}
+{"type":"text","text":"model, dictionary, checkpoint, precision, batch, block, or window rescue"}
+{"type":"text","text":"sweeps. Nonzero process status is reserved for malformed evidence, missing"}
+{"type":"text","text":"artifacts, broken identity, invalid probability conversion, failed decode,"}
+{"type":"text","text":"memory failure, or infrastructure interruption."}
+{"type":"break"}
+{"type":"text","text":"A pass still authorizes no quotient, decoder, native integration, source"}
+{"type":"text","text":"accounting, forecast credit, 100M, or 1G."}

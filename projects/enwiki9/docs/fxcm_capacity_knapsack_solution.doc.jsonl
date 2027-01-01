@@ -1,0 +1,78 @@
+{"type":"document","version":1,"sha256":"3684f7b9a7b2696200a114855e9e088735aa7a01c1d9f7577cad332249804e0b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution to MV-2: Exact Capacity Allocation"}
+{"type":"break"}
+{"type":"text","text":"For \\(k=0,\\ldots,n\\), define \\(F_k(r)\\) as the minimum penalty attainable"}
+{"type":"text","text":"using tables \\(0,\\ldots,k-1\\) with exact total allocation \\(r\\). Initialize"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"F_0(0)=0,\\qquad F_0(r)=+\\infty\\quad(r\\ne0)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The exact recurrence is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"F_{k+1}(r)="}
+{"type":"text","text":"\\min_{\\substack{d\\in D_k\\\\R_k(d)\\le r}}"}
+{"type":"text","text":"\\left(F_k(r-R_k(d))+L_k(d)\\right)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Store, on ties, the predecessor producing the lexicographically first divisor"}
+{"type":"text","text":"prefix. The optimum is the least finite \\(F_n(r)\\) over \\(r\\le B\\), again"}
+{"type":"text","text":"breaking ties lexicographically. Induction on \\(k\\) proves that every legal"}
+{"type":"text","text":"prefix occurs in exactly one recurrence branch and every branch is legal."}
+{"type":"text","text":"The construction is finite because all domains and the reachable allocation"}
+{"type":"text","text":"set are finite."}
+{"type":"break"}
+{"type":"text","text":"A state \\((r,l)\\) is dominated when another state \\((r',l')\\) has"}
+{"type":"text","text":"\\(r'\\le r\\) and \\(l'\\le l\\), with at least one strict inequality. A dominated"}
+{"type":"text","text":"state cannot improve any extension because all later allocations and penalties"}
+{"type":"text","text":"are added componentwise. Deleting dominated states therefore preserves every"}
+{"type":"text","text":"optimum. Replacing \\(L_i\\) by \\(\\overline L_i\\) gives the exact separable"}
+{"type":"text","text":"worst-case solution for interval penalties."}
+{"type":"break"}
+{"type":"text","text":"For binary divisors, enumerate subsets in lexicographic order or apply the same"}
+{"type":"text","text":"recurrence with choices `full` and `half`. Restrict terminal states to savings"}
+{"type":"text","text":"at least \\(S\\); the first minimum-penalty terminal witness is exact. If"}
+{"type":"text","text":"penalties have not been measured, the recurrence still certifies allocation"}
+{"type":"text","text":"feasibility but makes no compression claim."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"FXCM calculation"}
+{"type":"break"}
+{"type":"text","text":"`ContextMap2::Init` doubles each nominal \\(m_i\\), then allocates 128-byte cells"}
+{"type":"text","text":"plus a fixed 16,384-byte alignment allowance. Halving an index therefore saves"}
+{"type":"text","text":"exactly its nominal \\(m_i\\)."}
+{"type":"break"}
+{"type":"text","text":"The additional subset has nominal sizes:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\begin{array}{c|rrrrrrrrrrr}"}
+{"type":"text","text":"i&5&7&8&9&10&11&12&14&15&16&17\\\\"}
+{"type":"text","text":"\\hline"}
+{"type":"text","text":"m_i\\text{ (MiB)}"}
+{"type":"text","text":"&128&32&64&128&128&128&128&32&2&8&32."}
+{"type":"text","text":"\\end{array}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Their sum is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"128+32+64+4(128)+32+2+8+32=810\\text{ MiB},"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"or exactly"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"810\\cdot2^{20}=849,346,560\\text{ bytes}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Since"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"849,346,560>737,487,872,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"the subset exceeds the required allocation reduction by 111,858,688 bytes."}
+{"type":"text","text":"Including the reference index-13 cut, total saving against all-full capacity is"}
+{"type":"text","text":"\\(1,066\\) MiB. This proves allocation feasibility only. Exact archive,"}
+{"type":"text","text":"roundtrip, determinism, resident memory, and runtime remain execution"}
+{"type":"text","text":"obligations."}

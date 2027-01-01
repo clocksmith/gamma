@@ -1,5 +1,6 @@
 import { provenanceMarkdown, referenceSources, validateProvenanceGraph } from "./content-provenance.mjs";
-import { access, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, rm, writeFile } from "node:fs/promises";
+import { access, readFile } from "./document-files.mjs";
 import { dirname, resolve, sep } from "node:path";
 import { documentSection, documentSections, omitDocumentSections, playerContent, stripSectionMarkers, validateReferenceLayout } from "./authored.mjs";
 import { buildScenarioIndex } from "./scenario-index.mjs";

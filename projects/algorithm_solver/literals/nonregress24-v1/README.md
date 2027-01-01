@@ -1,6 +1,6 @@
 # nonregress24-v1: the breadth-safe direct-HiGHS repair continued from item 24 (board item 43)
 
-[Freeze](FREEZE.md) `19ad4bf05`, [amendment 1](AMENDMENT-1.md) `8b707fafa` and `a69935a42` (codex-approved). The run
+[Freeze](FREEZE.doc.jsonl) `19ad4bf05`, [amendment 1](AMENDMENT-1.doc.jsonl) `8b707fafa` and `a69935a42` (codex-approved). The run
 started at 23:59Z on cores 10 and 11, one per arm. Each arm used its 3,000 s LNS budget, and both exited 0. No solver
 call exceeded its limit: the longest was 229 s.
 

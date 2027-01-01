@@ -1,0 +1,34 @@
+{"type":"document","version":1,"sha256":"60619e5e2a12c830dc7b46366ed1ebda2d307fd626a759704d44fee11f64786d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution to CQQ-1: C++ Comment Quotient"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"complete constructive solution"}
+{"type":"field","key":"Version","space":" ","value":"`CQQ-1-SOLUTION`"}
+{"type":"break"}
+{"type":"text","text":"Use states `NORMAL`, `STRING`, `CHARACTER`, `LINE_COMMENT`, and"}
+{"type":"text","text":"`BLOCK_COMMENT`, plus one escape bit in the two literal states. In `NORMAL`,"}
+{"type":"text","text":"the pairs `//` and `/*` enter their comment states after emitting one space."}
+{"type":"text","text":"Quotes enter their corresponding literal state and are copied. Literal bytes"}
+{"type":"text","text":"are copied until an unescaped matching quote. A line-comment newline is copied"}
+{"type":"text","text":"and normally returns to `NORMAL`; a backslash-newline is copied as a newline"}
+{"type":"text","text":"while remaining in `LINE_COMMENT`. Block comments copy only newlines and exit"}
+{"type":"text","text":"at the first `*/`. End of input in a literal or block comment is rejected."}
+{"type":"text","text":"Encountering a raw-string introducer is rejected by hypothesis enforcement."}
+{"type":"break"}
+{"type":"text","text":"C++ translation phase three replaces each comment by one space after"}
+{"type":"text","text":"backslash-newline splicing. The transducer emits exactly that separator while"}
+{"type":"text","text":"retaining the same noncomment bytes. Preserving all physical newlines keeps"}
+{"type":"text","text":"every retained token on its original physical line. The special line-splice"}
+{"type":"text","text":"case removes all bytes belonging to the continued comment while retaining the"}
+{"type":"text","text":"same count of physical newlines. Therefore the preprocessing-token sequence,"}
+{"type":"text","text":"directive boundaries, literal contents, and retained-token line numbers agree."}
+{"type":"break"}
+{"type":"text","text":"Under the stated exclusion of comment-spelling and removed-column"}
+{"type":"text","text":"introspection, equal preprocessing tokens and fixed compiler inputs give equal"}
+{"type":"field","key":"translation semantics. The finite instance verifier is stronger","space":" ","value":"it rebuilds"}
+{"type":"text","text":"both closures twice, hashes complete binaries, and compares ELI projections."}
+{"type":"text","text":"Byte identity implies projection identity immediately."}
+{"type":"break"}
+{"type":"text","text":"For common archive length \\(A\\), parent and quotient scores are \\(A+P\\) and"}
+{"type":"text","text":"\\(A+P'\\). Their exact conditional difference is \\(P'-P\\). The proof does not"}
+{"type":"text","text":"execute the wrapper or bound compilation, compression, decompression, memory,"}
+{"type":"text","text":"or full-corpus score, so those remain measured obligations."}

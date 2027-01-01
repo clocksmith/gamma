@@ -1,0 +1,68 @@
+{"type":"document","version":1,"sha256":"052c47a2dec99168e3ab52899c464c9bc495ec93b29f261d8cc4806769f0e4db","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Research Register Archive - part 036"}
+{"type":"break"}
+{"type":"text","text":"[Current register](../../research_register.md) | [Register index](../README.md) | [Archive index](README.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-09-05 - Parallel build deduplication and standalone open MIDAS"}
+{"type":"break"}
+{"type":"text","text":"`lib/native_fixture_build_cache.py` now reuses unchanged C++ builds under a"}
+{"type":"text","text":"compiler/toolchain, flag, environment and transitive source/header identity."}
+{"type":"text","text":"Per-key locking prevents duplicate compilation; corrupt entries are quarantined"}
+{"type":"text","text":"and rebuilt. Stricter inherited resource ceilings are preserved. Sixteen cache"}
+{"type":"text","text":"tests pass, including the inherited-file-limit failure found during integration."}
+{"type":"text","text":"This is a local build cache, not a hermetic package or resource certificate."}
+{"type":"break"}
+{"type":"text","text":"`tools/midas_open_codec_v1.py` exposes bounded build, inventory, encode and decode"}
+{"type":"text","text":"commands through a new C++ driver using the unchanged incremental predictor."}
+{"type":"text","text":"Output directories publish without overwrite only after coding and validation."}
+{"type":"text","text":"FIFO, symlink, corrupted-input, stale-build, no-overwrite and interrupted-operation"}
+{"type":"text","text":"checks pass. Inventory reports local source and resolved runtime bytes separately"}
+{"type":"text","text":"and leaves complete-package qualification explicitly unknown."}
+{"type":"break"}
+{"type":"text","text":"Seventeen combined MIDAS tests pass, for 33 tests with the parallel cache suite."}
+{"type":"text","text":"The standalone driver retains all original 65-byte P/K/F/S archive known answers."}
+{"type":"text","text":"On 1,024 synthetic bytes, incremental and reference F produce the same 1,043-byte"}
+{"type":"text","text":"archive and model/optimizer projection after 32 updates. Independent decoding"}
+{"type":"text","text":"after source removal and deterministic re-encoding reproduce exact bytes and"}
+{"type":"text","text":"same-arm final-state witnesses. The archive is larger than raw; no compression"}
+{"type":"text","text":"gain, corpus result, package qualification or objective credit is claimed."}
+{"type":"break"}
+{"type":"field","key":"Evidence","space":" ","value":"`operations/evidence/20260905_parallel_native_cache_standalone_midas_unit.json`."}
+{"type":"field","key":"Usage","space":" ","value":"`docs/midas_open_codec_v1.md`. One complete older record moved to archive"}
+{"type":"text","text":"part 028 with link targets preserved, keeping this register within its line cap."}
+{"type":"text","text":"Neither implementation lane waited for HORIZON; its process, observer and partial"}
+{"type":"text","text":"scientific output remained untouched. The other agent's FX2 work was preserved."}
+{"type":"text","text":"A corpus successor still needs frozen architecture, population, control, package"}
+{"type":"text","text":"and composite resource budgets before launch."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-09-05 - Incremental open MIDAS preserves the retained reference"}
+{"type":"break"}
+{"type":"text","text":"`lib/midas_open_profile_incremental_fixture.hpp` adds a separate cached-forward"}
+{"type":"text","text":"implementation of the fixed one-layer integration fixture. The original parent"}
+{"type":"text","text":"and sealed neural kernels remain unchanged. Its translation unit includes the"}
+{"type":"text","text":"original forward source instead of linking it twice, preserving the arithmetic"}
+{"type":"text","text":"helpers. Future zero-symbol K/V placeholders and the full masked softmax row are"}
+{"type":"text","text":"retained; the reference exponential floor does not make masked weights zero."}
+{"type":"text","text":"Every parameter update invalidates the cache and replays the causal prefix."}
+{"type":"break"}
+{"type":"text","text":"Nine regression tests pass. On 65- and 129-byte synthetic populations, all"}
+{"type":"text","text":"P/K/F/S F32 rows, Q16 probabilities and finite archives match the reference."}
+{"type":"text","text":"Model, optimizer, detached memory and discarded K-shadow states also match."}
+{"type":"text","text":"Encoder/decoder checkpoints include the complete incremental cache, including"}
+{"type":"text","text":"pending predictions at every bit offset around midpoint and segment boundaries."}
+{"type":"text","text":"Cross-decoding, deterministic repeats, partial-segment inverses and corrupted"}
+{"type":"text","text":"cache rejection pass. No corpus data or teacher state enters these tests."}
+{"type":"break"}
+{"type":"text","text":"The paired 129-byte F diagnostic records reference encode/decode CPU of"}
+{"type":"text","text":"0.243620/0.229980 seconds versus incremental 0.034700/0.034990 seconds, with"}
+{"type":"text","text":"13,996 KiB cumulative process peak RSS. Initialization, full updates and cache"}
+{"type":"text","text":"resets are included. This is shared-host diagnostic evidence, not qualification."}
+{"type":"text","text":"The synthetic F/S archives are 170 bytes versus P/K's 169; no gain is claimed."}
+{"type":"break"}
+{"type":"field","key":"Evidence","space":" ","value":"`operations/evidence/20260905_midas_incremental_profile_identity_unit.json`."}
+{"type":"text","text":"The receipt distinguishes implementation validation from budget exhaustion and"}
+{"type":"text","text":"retains exact finite bytes, source bindings and sanitizer outcomes. This adds no"}
+{"type":"text","text":"compression, package, resource-qualification or full-corpus score credit. Before"}
+{"type":"text","text":"a corpus successor, coordinate the compact-parent owner and freeze the chosen"}
+{"type":"text","text":"architecture, population, package, memory and kernel/runtime budgets. HORIZON"}
+{"type":"text","text":"and the other agent's FX2 work remain unchanged by this implementation."}

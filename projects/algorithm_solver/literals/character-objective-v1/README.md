@@ -1,6 +1,6 @@
 # Character-aware dictionary objectives
 
-[Freeze](FREEZE.md) pushed as `bc14c1331`; [trial-cap amendment](AMENDMENT-1.md) pushed as `5860ab34d`; [review/run receipt](REVIEW.md), [evidence](evidence/results.json). Private source, dictionary, sequence and trace artifacts remain private.
+[Freeze](FREEZE.doc.jsonl) pushed as `bc14c1331`; [trial-cap amendment](AMENDMENT-1.doc.jsonl) pushed as `5860ab34d`; [review/run receipt](REVIEW.doc.jsonl), [evidence](evidence/results.json). Private source, dictionary, sequence and trace artifacts remain private.
 
 Ready pair selected by the frozen ranking: **['seed', 'canonical']**. This is consumed-development readiness against original R/L-R256, not independent confirmation or M1. All sources are fixed to item13 scope_joint256; its selection itself used dev-val outcomes.
 

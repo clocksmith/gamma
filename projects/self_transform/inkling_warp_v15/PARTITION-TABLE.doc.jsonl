@@ -1,0 +1,23 @@
+{"type":"document","version":1,"sha256":"eecbad4e63fe25d7213e645d01db8a9ab51e0960f77baad6f2cce4d3e0433867","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Serving a full prompt with half the experts on each side"}
+{"type":"break"}
+{"type":"text","text":"Calibration base. Active expert bytes per side 7,835,222,016. Staging 125,411,328 B."}
+{"type":"text","text":"Peak tracked GPU buffers 13,512,629,600 B. Largest sampled process RSS 8,735,031,296 B."}
+{"type":"text","text":"Load through pipeline creation 51.920 s including the first expert audit. Both audits together 13.776 s."}
+{"type":"break"}
+{"type":"text","text":"All 64 factual traces and the three restored prefix histories matched their respective references."}
+{"type":"break"}
+{"type":"columns","cells":[" Method "," Native /16 "," Changed texts vs full "," Output tokens "," Upload GB "," GB at six "," Saving % "," Saving per tail input % "," Route IDs MB "," Post-first upload B "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:","---:","---:","---:","---:","---:"]}
+{"type":"row","cells":[" timed "," 16 "," 1 "," 676 "," 84.749 "," 279.995 "," 69.73 "," 69.96 "," 3.118 "," 0 "]}
+{"type":"row","cells":[" fresh "," 16 "," 3 "," 680 "," 85.006 "," 285.274 "," 70.20 "," 70.02 "," 3.118 "," 0 "]}
+{"type":"row","cells":[" shots "," 16 "," 0 "," 656 "," 112.558 "," 286.881 "," 60.76 "," 60.76 "," 3.118 "," 0 "]}
+{"type":"break"}
+{"type":"columns","cells":[" Method "," Wall s per 16 "," Six s per 16 "," Median / p90 / worst ms "," First ms "," Tail ms "," Peer ms "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:","---:","---:"]}
+{"type":"row","cells":[" timed "," 127.816 "," 169.862 "," 7890.37 / 9613.43 / 9858.56 "," 1962.75 "," 6025.20 "," 0.000 "]}
+{"type":"row","cells":[" fresh "," 128.999 "," 172.238 "," 8068.56 / 9698.14 / 9974.23 "," 2005.88 "," 6056.18 "," 0.000 "]}
+{"type":"row","cells":[" shots "," 129.767 "," 170.214 "," 8181.54 / 9543.17 / 10130.87 "," 2216.62 "," 5893.30 "," 0.000 "]}
+{"type":"break"}
+{"type":"text","text":"Different sessions. Totals count 16 requests averaged across two orders. No inference on speed."}
+{"type":"text","text":"Shared bank passes the quality and 20% traffic screen."}

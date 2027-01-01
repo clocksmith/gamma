@@ -14,7 +14,7 @@ Use the existing A2 manifest to select 64 fit and 64 disjoint spent development 
 
 Report signed complete-byte differences for both mechanistic controls and the selected libraries. Record a positive development result for the purchase hypothesis only if the hierarchical library beats both baselines on complete bytes, buys a distinct macro, and its extra purchases reduce the dev payload. Record the measured direction and size even when the hypothesis fails. One-time dictionary and probability tables count once for the whole batch. Treat size crossovers computed from assumed rates as illustrations.
 
-This experiment uses previously inspected inputs. The separate [frozen depth-one study](../a2-recursive-frames-v1/PREREGISTRATION_DEPTH1.md) has its own input contract and decision.
+This experiment uses previously inspected inputs. The separate [frozen depth-one study](../a2-recursive-frames-v1/PREREGISTRATION_DEPTH1.doc.jsonl) has its own input contract and decision.
 
 ## Development result
 

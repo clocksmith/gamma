@@ -2,8 +2,8 @@
 
 ## Provenance
 
-- **Design:** [FREEZE.md](FREEZE.md) (`de5f24f34`) plus a stricter consistency check,
-  [amendment 1](AMENDMENT-1.md) (`0147c6e12`), recorded before launch. Codex approved both
+- **Design:** [FREEZE.md](FREEZE.doc.jsonl) (`de5f24f34`) plus a stricter consistency check,
+  [amendment 1](AMENDMENT-1.doc.jsonl) (`0147c6e12`), recorded before launch. Codex approved both
   (gamma-team LOG 18:40Z). v1 was superseded before running.
 - **Run:** dev-fit only; validation, the final held-out 100 and the protected 66 were never opened.
   It used 6 shards, each pinned to 2 of cores 20–31, and all exited 0.

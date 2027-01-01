@@ -1,0 +1,166 @@
+{"type":"document","version":1,"sha256":"297941dbd2fc785bad9218d040dfe82d55185889c6a4ddcaf98707ce9e976908","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item 57: cap each owner's charge by a nonoverlapping path schedule"}
+{"type":"break"}
+{"type":"text","text":"2026-10-24 UTC. Mathematical design and invented supplied-input checks only."}
+{"type":"text","text":"No corpus input, binding, timing campaign, runner, pending contract or launch."}
+{"type":"text","text":"This follows [item 53](../potential-tightening-v1/DRAFT-NEXT.md) at its fixed"}
+{"type":"text","text":"integer penalties and unchanged suffix potentials. It does not change any"}
+{"type":"text","text":"item 50/53 file or make an empirical claim about either cohort."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed quantities and scope"}
+{"type":"break"}
+{"type":"text","text":"Keep all allowed exact substring occurrences, the global source/body bans,"}
+{"type":"text","text":"original distinct-source ownership, denominator D, fixed nonnegative occurrence"}
+{"type":"text","text":"penalties q53, suffix distances d, and summed path minimum L unchanged. A"}
+{"type":"text","text":"singleton remains a paid entry, classified by actual distinct-source support."}
+{"type":"text","text":"Let B be capacity (eventually 256) and k the at-most one-owner-entry budget."}
+{"type":"text","text":"Every source must be segmented completely; no uncounted fallback characters."}
+{"type":"text","text":"The objective is F = 10C - N, with base cost 9 for a singleton and -1 for a"}
+{"type":"text","text":"longer occurrence. The full allowed DAG uses edge cost D*base + q53."}
+{"type":"break"}
+{"type":"text","text":"An entry with no occurrence can be omitted without affecting paths or penalties;"}
+{"type":"text","text":"keeping it only consumes capacity. All sets below consist of occurring entries."}
+{"type":"text","text":"A shared entry occurs in at least two distinct source IDs. A one-owner entry"}
+{"type":"text","text":"occurs in exactly one, regardless of repeated or overlapping occurrences."}
+{"type":"break"}
+{"type":"text","text":"This construction caps the **path's used penalties**, not a dictionary's sum of"}
+{"type":"text","text":"all occurrence weights. The latter can exceed the new cap. Do not describe the"}
+{"type":"text","text":"new charge as an upper bound on that activation sum. Shared occurrence sums"}
+{"type":"text","text":"remain the unchanged item 53 upper bound; a joint shared-plus-one-owner path cap"}
+{"type":"text","text":"is outside item 57. Coverage quotas from item 56 are unnecessary here."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Per-owner bound"}
+{"type":"break"}
+{"type":"text","text":"For owner p and its one-owner entry e, define w_e as the sum of q53 over every"}
+{"type":"text","text":"occurrence of e. Sort its entry weights in descending order with deterministic"}
+{"type":"text","text":"entry-identity ties. A_p(j) is the sum of the first j weights, A_p(0)=0."}
+{"type":"break"}
+{"type":"text","text":"Let R_p be the maximum total q53 weight of a nonoverlapping set of **all** allowed"}
+{"type":"text","text":"one-owner occurrences in p. Intervals are half-open; touching intervals are"}
+{"type":"text","text":"compatible. Free skips are permitted in this auxiliary scheduling problem, so"}
+{"type":"text","text":"R_p is not required to encode or cover the source. No dictionary-capacity or"}
+{"type":"text","text":"entry-count constraint is imposed on this schedule. These relaxations are"}
+{"type":"text","text":"intentional upper bounds, never a witness or free decoding fallback."}
+{"type":"break"}
+{"type":"text","text":"If a dictionary contains j_p one-owner entries belonging to p, the one-owner"}
+{"type":"text","text":"penalties on any actual complete path are bounded by both:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"A_p(j_p): every used occurrence belongs to those selected entries, all q are"}
+{"type":"text","text":"  nonnegative, and their total occurrence weights are no larger than the top j_p."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"R_p: the path's used one-owner occurrences form a nonoverlapping schedule."}
+{"type":"break"}
+{"type":"text","text":"Consequently their sum is at most f_p(j_p) = min(A_p(j_p), R_p). This holds for"}
+{"type":"text","text":"**every** encoding path, not only minimum-F, minimum-N, or canonical paths."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact relaxed allocation"}
+{"type":"break"}
+{"type":"text","text":"A_p has nonnegative, nonincreasing increments. Capping at R_p preserves this:"}
+{"type":"text","text":"increments before crossing R_p are unchanged, the crossing increment is between"}
+{"type":"text","text":"zero and its original increment, and later increments are zero. Thus f_p is"}
+{"type":"text","text":"discrete concave and nondecreasing."}
+{"type":"break"}
+{"type":"text","text":"Let U(j) be the maximum sum_p f_p(j_p) subject to integer j_p>=0,"}
+{"type":"text","text":"sum_p j_p=j, and each owner having enough distinct entries. Form every owner's"}
+{"type":"text","text":"marginal sequence f_p(t)-f_p(t-1). Taking the largest j marginals gives U(j)"}
+{"type":"field","key":"exactly","space":" ","value":"the sum of any feasible prefix selection is at most the unrestricted"}
+{"type":"text","text":"largest-j sum, and a deterministic sort by descending marginal, then owner ID,"}
+{"type":"text","text":"then rank makes that selection prefix-closed. The upper bound is therefore"}
+{"type":"text","text":"attained by an allocation in this relaxed numerical problem. This is not a"}
+{"type":"text","text":"claim that an actual dictionary/path attains all selected owner caps together."}
+{"type":"text","text":"A heap containing the next marginal of each owner implements the same ordering."}
+{"type":"text","text":"Zero marginals and tied caps remain in the finite sequence; tie rules preserve"}
+{"type":"text","text":"prefixes. Owners with no one-owner entries contribute nothing."}
+{"type":"break"}
+{"type":"text","text":"Let H(s) be the unchanged prefix sum of the largest s shared-entry weights,"}
+{"type":"text","text":"clamped to the number of shared entries. The new charge at support budget k is"}
+{"type":"break"}
+{"type":"text","text":"    T57(k) = max_{0 <= j <= min(k,B,m_one)} [U(j) + H(B-j)]."}
+{"type":"break"}
+{"type":"text","text":"Use fewer one-owner slots on equal maximizing charges, as in item 53. The relaxed"}
+{"type":"text","text":"owner allocation is exact for this formula, but the formula itself is a safe"}
+{"type":"text","text":"upper bound on actual path penalties, not a primal optimum."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Weak duality and dominance"}
+{"type":"break"}
+{"type":"text","text":"For a covering dictionary of size at most B and at most k one-owner entries,"}
+{"type":"text","text":"let j_p count its entries per owner and j=sum j_p. Its actual path penalties Q"}
+{"type":"text","text":"are bounded by sum_p f_p(j_p) plus the shared top-prefix at B-j, hence Q<=T57(k)."}
+{"type":"text","text":"The unrestricted fixed-q full DAG minimum satisfies L<=D*F+Q for those paths."}
+{"type":"text","text":"Therefore"}
+{"type":"break"}
+{"type":"text","text":"    D*F >= L-T57(k),       F >= ceil((L-T57(k))/D)."}
+{"type":"break"}
+{"type":"field","key":"Negative base costs cause no issue","space":" ","value":"all edges advance in an acyclic source DAG."}
+{"type":"text","text":"Only the multipliers, not the base costs, require nonnegativity."}
+{"type":"break"}
+{"type":"text","text":"For any allocation, sum_p f_p(j_p)<=sum_p A_p(j_p). Maximizing the right side"}
+{"type":"text","text":"over owners gives the ordinary top-j prefix of all one-owner entry weights."}
+{"type":"text","text":"Thus T57(k)<=T53(k) at every k, with identical L and D. Numerators and their"}
+{"type":"text","text":"integer ceilings cannot worsen. A positive lower bound excludes F<=0 only in"}
+{"type":"text","text":"the fixed-source/support class; it does not prove the class contains a covering"}
+{"type":"text","text":"dictionary. A nonpositive result does not bound the optimum over other q/d."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Top-B sufficiency, and what cannot be truncated"}
+{"type":"break"}
+{"type":"text","text":"Every relevant j_p<=j<=B. The top B entry weights **per owner**, with all ties"}
+{"type":"text","text":"resolved deterministically, therefore determine every needed A_p(j_p). The top"}
+{"type":"text","text":"B shared entries likewise suffice. Entry counts below B must remain known;"}
+{"type":"text","text":"missing entries cannot be replaced by invented zero-valued entries."}
+{"type":"break"}
+{"type":"text","text":"R_p is different. It must use every allowed one-owner occurrence, or an exact"}
+{"type":"text","text":"implicit calculation proved equivalent. Truncating its schedule to occurrences"}
+{"type":"text","text":"of only the owner's top B entries is unsound: a lower-weight entry can supply a"}
+{"type":"text","text":"compatible interval and raise R_p. On source `aaaa`, the tests give each `aaa`"}
+{"type":"text","text":"occurrence penalty 10, each `a` occurrence penalty 4, and `aa` penalty zero."}
+{"type":"text","text":"The top1 entry `aaa` has weight 20 but restricted schedule cap 10. The omitted"}
+{"type":"text","text":"entry `a` has weight 16 and alone covers the source with penalty 16 at B=1."}
+{"type":"text","text":"The full R_p=16 is required; the truncated cap 10 is not an upper bound on this"}
+{"type":"text","text":"actual allowed path's one-owner penalty."}
+{"type":"text","text":"Likewise, an inherited global top256 list does not determine the top256 **per"}
+{"type":"text","text":"owner**, and neither list determines R_p. Full old/new allowed-entry provenance"}
+{"type":"text","text":"and exact bans would still need reconstruction in any later implementation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Algorithms and limits of this prototype"}
+{"type":"break"}
+{"type":"text","text":"For explicit occurrences, compute R_p by weighted interval scheduling:"}
+{"type":"break"}
+{"type":"text","text":"    r[0]=0"}
+{"type":"text","text":"    r[t]=max(r[t-1], max_{one-owner (i,t)} r[i]+q(i,t))."}
+{"type":"break"}
+{"type":"text","text":"With occurrences bucketed by endpoint, this uses O(n_p+E_p) work and O(n_p+E_p)"}
+{"type":"text","text":"storage including buckets, or O(n_p) auxiliary storage with an ordered stream."}
+{"type":"text","text":"Free skip r[t-1] is essential. It is unrelated to the negative-cost shortest-path"}
+{"type":"text","text":"recurrence used to reconstruct L. Per-owner bounded top lists require"}
+{"type":"text","text":"O(E + M log B) aggregation work after entry identity/ownership is available;"}
+{"type":"text","text":"full entry weights require either streaming each entry's occurrences or explicit"}
+{"type":"text","text":"weight storage. Keep at most min(B,m_p) weights per owner, rather than B global"}
+{"type":"text","text":"weights. Allocation needs O(P+B log P) heap work and O(PB) capped-prefix storage"}
+{"type":"text","text":"in a straightforward implementation. Combining all k=0..B by direct scanning"}
+{"type":"text","text":"costs O(B squared), negligible in the proof but still counted."}
+{"type":"break"}
+{"type":"text","text":"These are **explicit-graph** bounds, not a demonstrated scalable full-substring"}
+{"type":"text","text":"method. The full occurrence set can be quadratic in source length and explicit"}
+{"type":"text","text":"substring bytes cubic. The supplied [proof.py](proof.py) intentionally materializes"}
+{"type":"text","text":"all allowed substring strings and a complete q mapping for tiny inputs; it also"}
+{"type":"text","text":"rescans edges per source. It is an exhaustive oracle, not a production adapter."}
+{"type":"text","text":"A future implementation must derive exact R_p over the full allowed graph,"}
+{"type":"text","text":"including exclusions and old/new edges, within a separately approved envelope."}
+{"type":"text","text":"No runtime extrapolation, corpus feasibility, implicit shortcut or resource"}
+{"type":"text","text":"claim is made here."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Development evidence and interpretation"}
+{"type":"break"}
+{"type":"text","text":"[Tests](test_proof.py) independently enumerate tiny dictionaries, every complete"}
+{"type":"text","text":"encoding path, nonoverlapping interval subsets, and integer owner allocations."}
+{"type":"text","text":"They compare charges, fixed-q path minima, exact ceilings, and the weak-duality"}
+{"type":"text","text":"inequality for all covering cases. Cases include cross-entry overlap with strict"}
+{"type":"text","text":"gain at actual q53 potentials, repeated one-owner occurrences, nonoverlap with no"}
+{"type":"text","text":"gain, shared singletons, zero weights, capacity zero, excess capacity, ties,"}
+{"type":"text","text":"missing/negative/bool penalties, and optimized-Python rejection."}
+{"type":"break"}
+{"type":"text","text":"No multiplier search, potential update, dictionary witness, source execution,"}
+{"type":"text","text":"qualification, corpus measurement, independent MIP, M1, semantic reuse, canonical"}
+{"type":"text","text":"action, publication-readiness or promotion claim follows. Gamma intent and the"}
+{"type":"text","text":"existing component boundaries are preserved. The next step is review of this"}
+{"type":"text","text":"proof and an explicit full-graph algorithm proposal; no corpus runner is part of"}
+{"type":"text","text":"this task."}

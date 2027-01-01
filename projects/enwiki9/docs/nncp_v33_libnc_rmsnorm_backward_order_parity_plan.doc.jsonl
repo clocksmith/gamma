@@ -1,0 +1,28 @@
+{"type":"document","version":1,"sha256":"3f6c761228d02165490b9bfb7bfba91c334ff932fba72c270b76fc7460e70ee8","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC RMSNorm backward operation-order parity"}
+{"type":"break"}
+{"type":"text","text":"Candidate and proposal:"}
+{"type":"text","text":"`nncp_v33_libnc_rmsnorm_backward_order_parity_v1`."}
+{"type":"break"}
+{"type":"text","text":"The direct RMSNorm gate matched every forward value exactly but left a"}
+{"type":"text","text":"`6.103515625e-05` maximum input-gradient error under ordinary PyTorch"}
+{"type":"text","text":"autograd. A read-only localization showed that the mathematically equivalent"}
+{"type":"text","text":"backward order"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"inverse = rsqrt(mean(x*x) + eps)"}
+{"type":"code","text":"y       = x * inverse"}
+{"type":"code","text":"dx      = inverse * (g - y * mean(g*y))"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"matches the 40 direct LibNC gradients to one F32 ULP."}
+{"type":"break"}
+{"type":"text","text":"Freeze three backward implementations over the same direct, repeated LibNC"}
+{"type":"field","key":"probe","space":" ","value":"ordinary PyTorch autograd, the output-based LibNC order above, and a"}
+{"type":"text","text":"divided closed form. Require a unique output-order match within `1e-7` for both"}
+{"type":"text","text":"values and gradients. A pass authorizes exactly one bound miniature full"}
+{"type":"text","text":"update combining the already measured tanh GELU with this custom RMSNorm"}
+{"type":"text","text":"backward. A miss retires the operation-order hypothesis without epsilon,"}
+{"type":"text","text":"shape, grid, or threshold sweeps."}
+{"type":"break"}
+{"type":"text","text":"This diagnostic has zero score and forecast credit."}

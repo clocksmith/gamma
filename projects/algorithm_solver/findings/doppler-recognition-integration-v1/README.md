@@ -3,7 +3,7 @@
 Component: Gamma algorithm recognition, goals 1a/1b. Intent preserved. Doppler
 owns GPU execution; Gamma owns retrieval, source approval and public judging.
 No Doppler runtime/kernel changes, model downloads, protected scoring or UI
-deployment. [Run guide](../../doppler-recognition.md).
+deployment. [Run guide](../../doppler-recognition.doc.jsonl).
 
 The new retained worker executes real Qwen embedding and reranker models through
 Doppler's Node WebGPU API. Input hashes, response IDs, token identity, vector

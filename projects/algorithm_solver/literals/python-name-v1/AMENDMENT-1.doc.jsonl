@@ -1,0 +1,13 @@
+{"type":"document","version":1,"sha256":"79cc5fe3466dbf08bcf3f49e3fbcb644a400434f426ad414ebbca2c6ff31e23f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Pre-launch loader correction, 2026-10-23"}
+{"type":"break"}
+{"type":"text","text":"The freeze requires non-ASCII source to remain unchanged. Before any run,"}
+{"type":"text","text":"reviewing the loader found `decode('ascii')` would instead abort before the"}
+{"type":"text","text":"rewrite policy could preserve it. Decode UTF-8 and keep the existing no-rename"}
+{"type":"text","text":"guard; an unencodable validation program is retained as a coverage failure."}
+{"type":"text","text":"Fix entry-body extraction to respect AST UTF-8 byte positions too."}
+{"type":"break"}
+{"type":"text","text":"One added synthetic Unicode body-span check passes (11 tests total). No corpus"}
+{"type":"text","text":"measurement, source selection, partition, search budget, prediction or readiness"}
+{"type":"text","text":"rule changed. The 27 fit sources audited before the freeze were all ASCII."}
+{"type":"text","text":"Updated code hashes and this note are pushed before launch and sent for review."}

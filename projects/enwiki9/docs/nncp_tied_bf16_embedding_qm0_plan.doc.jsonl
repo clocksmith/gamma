@@ -1,0 +1,38 @@
+{"type":"document","version":1,"sha256":"6bfc11d4a7660fe71932d86cc716d8a1610e35c1cc4689bb9d40296f8dcd2d25","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP Tied BF16 Symbol Embedding QM0"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen 65,536-symbol constructive child; zero score credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Does coupling the geometry used to read and predict NNCP symbols improve the"}
+{"type":"text","text":"online model while reducing memory?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen representation"}
+{"type":"break"}
+{"type":"text","text":"The faithful model has a float32 `16,392 x 1,024` input embedding and an"}
+{"type":"text","text":"independent bfloat16 output embedding. The candidate creates one bfloat16"}
+{"type":"text","text":"`Parameter` from the faithfully initialized input matrix and assigns that exact"}
+{"type":"text","text":"object to both model fields. Parameter enumeration and Adam see it once."}
+{"type":"break"}
+{"type":"text","text":"This removes 67,141,632 parameter bytes before gradient and optimizer-state"}
+{"type":"text","text":"effects. It adds no table, symbol, metadata, or model blob. Transformer blocks,"}
+{"type":"text","text":"output bias, optimizer hyperparameters, updates, memory, arithmetic alphabet,"}
+{"type":"text","text":"and official inverse remain unchanged. BF16 input lookup is part of the frozen"}
+{"type":"text","text":"mechanism."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gate"}
+{"type":"break"}
+{"type":"text","text":"Compare against the receipt-bound faithful 96,142-byte archive over exactly"}
+{"type":"text","text":"65,536 symbols. Require two encoders and one decoder to reproduce identical"}
+{"type":"text","text":"archives, branch frequencies, symbols, losses, and complete states; require the"}
+{"type":"text","text":"official NNCP inverse; and require allocated and reserved device memory below"}
+{"type":"text","text":"decimal 10 GB."}
+{"type":"break"}
+{"type":"text","text":"Promotion additionally requires at least 800 actual archive bytes and positive"}
+{"type":"text","text":"aligned ideal branch gain in every true corpus-chronological third. Compressed"}
+{"type":"text","text":"incremental diagnostic source must not exceed 65,536 bytes."}
+{"type":"break"}
+{"type":"text","text":"A miss retires this exact tied-BF16 representation without dtype, partial-"}
+{"type":"text","text":"tying, scale, or projection sweeps. This gate cannot inherit NNCP's published"}
+{"type":"text","text":"score and makes no full-corpus forecast."}

@@ -1,0 +1,92 @@
+{"type":"document","version":1,"sha256":"b585ca8f1180d6086f4852a6b70883ec054d5b3f45b0a9f5561f11d78d08fb24","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"FLP-1 Constructive Solution"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Convexity and gradient"}
+{"type":"break"}
+{"type":"text","text":"For one row, measured in bits,"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\ell_t(w)"}
+{"type":"text","text":"=\\log_2\\sum_a2^{z_t(a)}"}
+{"type":"text","text":"-\\sum_a r_t(a)z_t(a)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The first term is log-sum-exp of affine functions and is convex. The"}
+{"type":"text","text":"second is affine, so their sum and the full objective are convex."}
+{"type":"text","text":"Differentiation gives"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{\\partial L}{\\partial w_{f,a}}"}
+{"type":"text","text":"=\\sum_{t:f\\in F_t}\\left(p_t(a)-r_t(a)\\right)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Thus a fixed sequential gradient schedule is finite and deterministic"}
+{"type":"text","text":"once row order, learning rate, epoch count, initialization, and floating"}
+{"type":"text","text":"implementation are frozen. The resulting real weights are an offline"}
+{"type":"text","text":"model-construction artifact; the decoder receives only quantized"}
+{"type":"text","text":"integers."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Quantization bound"}
+{"type":"break"}
+{"type":"text","text":"If at most \\(m\\) features are active and every active coefficient"}
+{"type":"text","text":"changes by at most \\(\\eta\\), then every logit changes by at most"}
+{"type":"text","text":"\\(\\epsilon=m\\eta\\). For any vector perturbation bounded by"}
+{"type":"text","text":"\\(\\epsilon\\) in maximum norm,"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\left|"}
+{"type":"text","text":"\\log_2\\sum_a2^{z_a+\\Delta_a}"}
+{"type":"text","text":"-\\log_2\\sum_a2^{z_a}"}
+{"type":"text","text":"\\right|\\le\\epsilon."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The target-weighted linear term changes by at most \\(\\epsilon\\), since"}
+{"type":"text","text":"the target weights sum to one. Therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\ell_t(\\widehat w)-\\ell_t(w)\\le2m\\eta."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"This is a representation bound, not a claim that the chosen features"}
+{"type":"text","text":"capture the teacher."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact integer prediction"}
+{"type":"break"}
+{"type":"text","text":"Serialize an integer approximation to \\(2^{-r/s}\\) for"}
+{"type":"text","text":"\\(r=0,\\ldots,s-1\\), where \\(s\\) is the logit scale. Subtract the maximum"}
+{"type":"text","text":"integer logit. For a nonpositive difference \\(-qs-r\\), compute a"}
+{"type":"text","text":"positive score by right-shifting the serialized fractional value by"}
+{"type":"text","text":"\\(q\\), with saturation at one."}
+{"type":"break"}
+{"type":"text","text":"Reserve one arithmetic count for every symbol. Allocate the remaining"}
+{"type":"text","text":"\\(M-V\\) counts in proportion to the positive scores using integer"}
+{"type":"text","text":"division. Assign leftover counts by decreasing integer remainder and"}
+{"type":"text","text":"then increasing symbol identifier. The resulting table is positive,"}
+{"type":"text","text":"sums exactly to \\(M\\), and is canonical."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Causality and roundtrip"}
+{"type":"break"}
+{"type":"text","text":"The feature identifiers use only the decoded prefix. Assume encoder and"}
+{"type":"text","text":"decoder histories agree before time \\(t\\). They activate the same tables,"}
+{"type":"text","text":"sum the same int8 values, use the same serialized exponential constants,"}
+{"type":"text","text":"and construct the same cumulative counts. Arithmetic inversion recovers"}
+{"type":"text","text":"\\(x_t\\); appending it preserves equal histories. Induction proves exact"}
+{"type":"text","text":"reconstruction."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Accounting"}
+{"type":"break"}
+{"type":"text","text":"Serialize the feature specification, logit scale, probability total,"}
+{"type":"text","text":"dyadic exponential constants, and all signed int8 tables. Conservatively"}
+{"type":"text","text":"include the lag seed used by a standalone holdout archive."}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"S_{\\rm student}"}
+{"type":"text","text":"=|{\\rm compressed\\ model}|"}
+{"type":"text","text":"+|{\\rm seed\\ and\\ framing}|"}
+{"type":"text","text":"+|{\\rm arithmetic\\ payload}|."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The soft and hard models differ only in their training targets. Teacher"}
+{"type":"text","text":"ideal bits and unshipped real weights receive zero score credit. Native"}
+{"type":"text","text":"full-corpus score and resource evidence remain mandatory."}
+{"type":"break"}

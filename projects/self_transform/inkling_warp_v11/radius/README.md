@@ -1,8 +1,8 @@
 # A limit on pure phase changes in the original weight pairs
 
-**A four-bit rank-eight approximation was closer to the merged adapters than any continuous rotation of the same adjacent pairs, on all nine releases.** It was also closer than our bound for a single integer Q14 rotation on **five** of them. The stronger [integer test](PLAN.md) required all nine and did not pass. On four releases that calculation leaves the integer question open.
+**A four-bit rank-eight approximation was closer to the merged adapters than any continuous rotation of the same adjacent pairs, on all nine releases.** It was also closer than our bound for a single integer Q14 rotation on **five** of them. The stronger [integer test](PLAN.doc.jsonl) required all nine and did not pass. On four releases that calculation leaves the integer question open.
 
-[Proof](BOUND.md) · [All measurements and exceptions](TABLES.md) · [Independent score](judge.py) · [Reproduction](REPLAY.md)
+[Proof](BOUND.doc.jsonl) · [All measurements and exceptions](TABLES.doc.jsonl) · [Independent score](judge.py) · [Reproduction](REPLAY.doc.jsonl)
 
 ## What the angle cannot do
 

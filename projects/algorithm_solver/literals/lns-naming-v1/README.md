@@ -1,6 +1,6 @@
 # Exact dictionary repairs with per-binding naming
 
-[Freeze](FREEZE.md); [review/run receipt](REVIEW.md); [evidence](evidence/results.json). Private sources, dictionaries, packets, cases and repair traces remain private.
+[Freeze](FREEZE.doc.jsonl); [review/run receipt](REVIEW.doc.jsonl); [evidence](evidence/results.json). Private sources, dictionaries, packets, cases and repair traces remain private.
 
 Selected incremental successor: **none**. This is adaptive consumed-development evidence, not independent confirmation, autonomous assembly or M1 qualification.
 

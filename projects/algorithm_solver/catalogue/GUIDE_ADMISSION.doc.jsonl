@@ -1,0 +1,199 @@
+{"type":"document","version":1,"sha256":"b8b08c82e9a398d8594394c240603851284065c4df44b32fab9428c0b1d70723","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Source-to-guide admission and joint vocabulary work"}
+{"type":"break"}
+{"type":"text","text":"Owner direction, 2026-10-26. This is the prospective operating contract for the"}
+{"type":"text","text":"new candidate-creation work. Historical populations, verdicts and dictionaries"}
+{"type":"text","text":"remain immutable controls. No new corpus or evaluation split is frozen yet."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inventory before freezing"}
+{"type":"break"}
+{"type":"text","text":"`guide_admission.py` projects the existing pinned catalogue, externally verified"}
+{"type":"text","text":"receipt bundle, source-access policy and scoped source census. It retains every"}
+{"type":"text","text":"problem and both language slots. Canonical variants and imported source references"}
+{"type":"field","key":"stay distinct","space":" ","value":"the census is neither an admission ledger nor an exhaustive inventory"}
+{"type":"text","text":"of all implementations. The authoring registry remains"}
+{"type":"text","text":"`algsolve/authoring_variants.py`; it supplies variant identities and provenance,"}
+{"type":"text","text":"not qualification. Additional variants must be joined to their own exact evidence."}
+{"type":"break"}
+{"type":"text","text":"The current command is an inventory, **not a completed admission queue or corpus"}
+{"type":"text","text":"freeze**. Each row records source/interface/test/runtime/effect hashes, receipt"}
+{"type":"text","text":"binding status, permission, aliases, known historical development exposure and"}
+{"type":"text","text":"explicit unresolved transitions. Unknown exposure never means fresh. Missing"}
+{"type":"text","text":"adapter/license joins mean *not joined*, not evidence that no such record exists."}
+{"type":"text","text":"No null field can satisfy admission, and no candidate import becomes a guide."}
+{"type":"break"}
+{"type":"text","text":"The optional source check delegates to the existing `KnownSpecService` gate:"}
+{"type":"text","text":"only authorized qualified slots are materialized, with exact source identity and"}
+{"type":"text","text":"per-open protection checks. It does not execute candidates, read cases, assess"}
+{"type":"text","text":"browser compatibility or rerun the independent receipt verifier."}
+{"type":"break"}
+{"type":"text","text":"Run from the Gamma root under a process-group supervisor with memory and wall"}
+{"type":"text","text":"limits:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":".venv/bin/python -m projects.algorithm_solver.catalogue.guide_admission \\"}
+{"type":"code","text":"  --config /absolute/private/inventory-config.json \\"}
+{"type":"code","text":"  --config-sha256 OPERATOR_PINNED_SHA256 \\"}
+{"type":"code","text":"  --verify-sources --output /absolute/private/new-snapshot"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The JSON config requires `service` and `source_census`, each an absolute"}
+{"type":"text","text":"`path` and SHA-256 descriptor. Service uses the existing v2 configuration."}
+{"type":"text","text":"Optional `authoring_catalog`, `source_evidence` and `historical_guides` use the"}
+{"type":"text","text":"same pinned-descriptor form and extend this inventory, not a second registry."}
+{"type":"text","text":"No input source/reference paths from the census are followed. Omit"}
+{"type":"text","text":"`--verify-sources` for metadata-only inspection. The private output directory"}
+{"type":"text","text":"must not exist; it receives `queue.json`, aggregate `summary.json` and detached"}
+{"type":"text","text":"`SHA256SUMS`. Do not commit private per-ID membership or source locators."}
+{"type":"text","text":"The snapshot binds input and implementation hashes; it does not certify freshness."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Exact-source evidence reconciliation"}
+{"type":"break"}
+{"type":"text","text":"`authoring_catalog` is the existing `algsolve/authoring_variants.py` output."}
+{"type":"text","text":"The inventory calls that owner's `query`, preserves every supplied variant ID,"}
+{"type":"text","text":"provenance and `unknown` qualification, and links an existing canonical receipt"}
+{"type":"text","text":"only when both source and problem-contract hashes match. A different implementation"}
+{"type":"text","text":"of the same problem does not inherit qualification. No matching supplied record"}
+{"type":"text","text":"means only that this catalogue has no matching record, not that no variant exists."}
+{"type":"break"}
+{"type":"text","text":"`source_evidence` is a list of metadata records with `problem_id`, `language`,"}
+{"type":"text","text":"`kind` (`license`, `browser_adapter` or `host_api`), `bindings`, and an `evidence`"}
+{"type":"text","text":"object containing the existing evidence or its references. `bindings` must contain"}
+{"type":"field","key":"all six exact catalogue bindings","space":" ","value":"`source_sha256`, `problem_contract_sha256`,"}
+{"type":"text","text":"`interface_sha256`, `runtime_sha256`, `tests_sha256` and `effects_sha256`."}
+{"type":"text","text":"Only permitted, qualified canonical slots with all six matching hashes receive a"}
+{"type":"text","text":"join. Mismatches remain explicit, with the supplied record retained for inspection."}
+{"type":"text","text":"The inventory never follows an evidence path or interprets an arbitrary `passed`"}
+{"type":"text","text":"flag as acceptance. Joined metadata changes the blocker from *not joined* to"}
+{"type":"text","text":"*acceptance not established*; the applicable existing verifier still owns acceptance."}
+{"type":"text","text":"Original numeric, mutation, identity and complexity obligations stay in their"}
+{"type":"text","text":"exact contract/semantics and qualification records. No rewrite or new correctness"}
+{"type":"text","text":"claim is made by associating these records."}
+{"type":"break"}
+{"type":"text","text":"`historical_guides` is a list with `problem_id`, `language`, `source_sha256`,"}
+{"type":"text","text":"`profile_id` and an `evidence` object. These records occupy a separate historical"}
+{"type":"text","text":"list. Their source match is reported, but their evidence is never transplanted"}
+{"type":"text","text":"onto a canonical source, nor does canonical qualification retroactively qualify"}
+{"type":"text","text":"a guide. Unknown historical evidence is not relabeled as absent or fresh."}
+{"type":"break"}
+{"type":"text","text":"These optional joins are metadata-only and retain all problems and both languages."}
+{"type":"text","text":"They do not clear publication, admission, split, grouping or exposure gates."}
+{"type":"text","text":"Each reconciliation produces a new inventory value; a previously reconciled"}
+{"type":"text","text":"snapshot is not an accumulator for additional evidence. No optional input changes"}
+{"type":"text","text":"the behavior or source-read scope of `--verify-sources`."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Preserving historical fitting authority"}
+{"type":"break"}
+{"type":"text","text":"The prospective admission gates do not retroactively revoke an existing exposed"}
+{"type":"text","text":"development fit. `reconcile_development_replay` joins the existing hash-pinned"}
+{"type":"text","text":"cost-decomposition and name-search contracts to current canonical receipts and"}
+{"type":"text","text":"the verified exact numeric alias map. The original complete `dev_fit`/`dev_val`"}
+{"type":"text","text":"partition, language and exact source commitments are preserved. Byte-identical"}
+{"type":"text","text":"JavaScript fit members need no invented authoring sidecar or replacement variant"}
+{"type":"text","text":"ID. Current receipt contract/semantics bindings remain their existing evidence;"}
+{"type":"text","text":"the join creates no qualification. A changed implementation or Python source"}
+{"type":"text","text":"does not inherit that exact JavaScript grant."}
+{"type":"break"}
+{"type":"text","text":"Canonical problems group both language identities. Known aliases and the existing"}
+{"type":"text","text":"recognition owner's roman-suffix sibling links identify cross-membership groups;"}
+{"type":"text","text":"those fit members are excluded, never reassigned. Full near-duplicate closure"}
+{"type":"text","text":"remains unknown. This narrow development replay does not assign a new corpus"}
+{"type":"text","text":"split or claim fresh independent family confirmation. All 100 consumed validation"}
+{"type":"text","text":"members remain excluded from fitting. The private replay report retains the full"}
+{"type":"text","text":"historical population, known conflicts, current hashes and exclusions. Source"}
+{"type":"text","text":"materialization still uses the existing per-open gate. No publication, browser"}
+{"type":"text","text":"admission or protected access follows from this linkage."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Corpus and evidence requirements"}
+{"type":"break"}
+{"type":"text","text":"Before assigning a split, join exact source, interface, adapter, tests, provenance,"}
+{"type":"text","text":"license and permission records; verify deterministic behavior and applicable host"}
+{"type":"text","text":"API constraints. Preserve the specification, mutation/identity, numeric and"}
+{"type":"text","text":"complexity obligations. Bounded checks are bounded evidence, never proofs."}
+{"type":"break"}
+{"type":"text","text":"Group each canonical problem, both languages, aliases and near-duplicate variants."}
+{"type":"text","text":"Unknown grouping is a blocker, not permission to assign independently. Record"}
+{"type":"text","text":"prior fitting/curation exposure. Existing protected populations remain protected."}
+{"type":"text","text":"Resolve catalogue family/difficulty/batch metadata before a deterministic grouped"}
+{"type":"text","text":"assignment. Keep manifests immutable, with detached checksums and exposure history"}
+{"type":"text","text":"across versions. No new seed, label or variant ID restores consumed evaluation data."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Candidate creation and comparison"}
+{"type":"break"}
+{"type":"text","text":"Preserve original sources. Identify explicit qualified alternatives through the"}
+{"type":"text","text":"authoring registry. Prefer conventional names, consistent formatting and shared"}
+{"type":"text","text":"programming idioms; unsafe renaming, coercion/control-flow changes and uncharged"}
+{"type":"text","text":"helpers are forbidden. Alternate qualified source choice, literal selection and"}
+{"type":"text","text":"exact segmentation instead of only refitting a fixed source corpus."}
+{"type":"break"}
+{"type":"field","key":"Keep two pools separate","space":" ","value":"human-oriented coherent exact strings and compression-only"}
+{"type":"text","text":"arbitrary fragments. Label assistant-authored seeds as such. Syntax analysis may"}
+{"type":"text","text":"propose recurring structure, but eligible literals emit exactly their stored text."}
+{"type":"text","text":"Parameters, helper insertion, macros and editor actions require separate declared"}
+{"type":"text","text":"representations and full cost accounting. Complete answers cannot hide in entries."}
+{"type":"break"}
+{"type":"text","text":"Compare seed-only, machine-only and combined pools under identical budgets at"}
+{"type":"text","text":"16, 32, 64, 128 and 256 entries. Retain minimum-cost segmentation paths and declared"}
+{"type":"text","text":"tie-breaking. Unmatched text is uncovered. Report coverage, regressions, median/p95"}
+{"type":"text","text":"selections, absolute singleton bits and their percentage, encoded bits, storage,"}
+{"type":"text","text":"operands/helpers/constants and readability separately by width and language."}
+{"type":"text","text":"Padding to dilute singleton share is forbidden. Preserve the original compact-library"}
+{"type":"field","key":"population and gates","space":" ","value":"median at most 32, p95 at most 96, at most 10% singleton bits."}
+{"type":"text","text":"Smaller exploratory vocabularies may have explicit partial coverage; limited search"}
+{"type":"text","text":"failure proves no general impossibility."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Confirmation and publishing"}
+{"type":"break"}
+{"type":"text","text":"Freeze candidates before independently authorized confirmation. Once confirmation"}
+{"type":"text","text":"informs tuning, retain it as consumed development evidence. Exact reconstruction,"}
+{"type":"text","text":"behavioral acceptance, compression and human use are separate outcomes."}
+{"type":"break"}
+{"type":"text","text":"Counterbalance interfaces on matched unfamiliar tasks; measure completion time,"}
+{"type":"text","text":"errors, lookups, corrections and delayed retention. Distinguish guided playback"}
+{"type":"text","text":"from independent composition. Human studies require real participants; simulated"}
+{"type":"text","text":"users or assistant judgments cannot establish fluency. Publish uncertainty and"}
+{"type":"text","text":"negative results. Promote only demonstrated benefits through Gamma's selected"}
+{"type":"text","text":"package and 256one's browser validation/publishing pipeline, preserving old IDs."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Current result and next concrete joins"}
+{"type":"break"}
+{"type":"text","text":"The [inventory summary](guide-admission-v1/summary.json) checks metadata bindings"}
+{"type":"text","text":"and canonical source bytes. It does not assign splits or qualify new guides."}
+{"type":"text","text":"The next work is source-specific license/adapter evidence, additional variants,"}
+{"type":"text","text":"historical exposure and near-duplicate grouping. Then freeze the admitted corpus,"}
+{"type":"text","text":"create idiom candidates, compare them, and validate a selected browser package."}
+{"type":"break"}
+{"type":"text","text":"The current 150 JavaScript BITS guides are different source variants from this"}
+{"type":"field","key":"canonical catalogue","space":" ","value":"121 have a qualified canonical counterpart with different"}
+{"type":"text","text":"bytes; 29 have no qualified canonical slot in this snapshot. None is an exact"}
+{"type":"text","text":"canonical source match. This does not revoke their separate historical guide"}
+{"type":"text","text":"evidence; it means that evidence cannot be transplanted onto canonical sources."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact development admission checkpoint (2026-10-27)"}
+{"type":"break"}
+{"type":"text","text":"`development_admission.py` is a downstream stage; inventory generation remains"}
+{"type":"text","text":"read-only. A pinned config contains `inventory`, `service`, and `license_evidence`"}
+{"type":"text","text":"path/SHA256 descriptors. The stage reopens only authorized, already-qualified"}
+{"type":"text","text":"sources through the existing service, checks all six bindings and the receipt,"}
+{"type":"text","text":"verifies exact source and applicable repository license Git bytes, and runs"}
+{"type":"text","text":"parse-only conservative host-policy checks. It writes a new snapshot, assigns no"}
+{"type":"text","text":"splits and creates no new qualification. Python browser execution is not required"}
+{"type":"text","text":"for this development-source stage; browser admission remains separate."}
+{"type":"break"}
+{"type":"text","text":"The existing authoring owner now accepts complete canonical contract payloads"}
+{"type":"text","text":"through `from_canonical_contracts`, retaining actual contract/source provenance"}
+{"type":"text","text":"and unknown authoring qualification. Missing historical contract payloads remain"}
+{"type":"text","text":"unresolved. No synthetic semantics sidecar or replacement receipt is generated."}
+{"type":"break"}
+{"type":"text","text":"The [aggregate checkpoint](guide-admission-v1/development-stage-summary.json)"}
+{"type":"text","text":"records 527 JavaScript and 487 Python admitted source slots (487 pairs) from the"}
+{"type":"text","text":"943-pair active catalogue. This is not dictionary coverage or a new fitting freeze."}
+{"type":"text","text":"Source licenses do not grant publication of the private recovery payloads."}
+{"type":"text","text":"Exposure and reviewed near-duplicate groups still need reconciliation."}
+{"type":"break"}
+{"type":"text","text":"`browser_replay_evidence.py` verifies pinned replay bundles, unchanged source"}
+{"type":"text","text":"bindings and complete contiguous case batches before adding scoped adapter"}
+{"type":"text","text":"observations. The retained 397 JavaScript programs passed 42,303 return/mutation"}
+{"type":"text","text":"cases. These observations establish neither independent correctness qualification"}
+{"type":"text","text":"nor identity/alias acceptance, and admit zero new browser guides. Historical"}
+{"type":"text","text":"guide records and their original source identities remain intact."}

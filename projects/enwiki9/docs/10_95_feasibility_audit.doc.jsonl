@@ -1,0 +1,500 @@
+{"type":"document","version":1,"sha256":"4c673b005d4f9a379d665a2dcc969a27739daae358b1770c27362bd71c50932a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"10.95 Feasibility Audit"}
+{"type":"break"}
+{"type":"field","key":"Date","space":" ","value":"2026-07-08"}
+{"type":"break"}
+{"type":"text","text":"This note reviews the current `enwiki9` algorithm and strategy evidence against"}
+{"type":"text","text":"the internal target:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"official_score_bytes <= 109,500,000"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"It is an audit of existing receipts, metadata, strategy notes, and shadow"}
+{"type":"text","text":"receipts. It is not a new compression result."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Conclusion"}
+{"type":"break"}
+{"type":"text","text":"The current repository does not contain a local constructive proof that one of"}
+{"type":"text","text":"its checked-in candidates hits `10.95%`."}
+{"type":"break"}
+{"type":"text","text":"That is different from saying the target is mathematically unattainable. Current"}
+{"type":"text","text":"external benchmark evidence shows that the byte target is attainable under the"}
+{"type":"text","text":"Large Text Compression Benchmark accounting:"}
+{"type":"break"}
+{"type":"columns","cells":[" External row "," enwik9 archive "," Decompressor/package "," Total "," Notes "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---"]}
+{"type":"row","cells":[" NNCP v3.2 / NNCP 2023-10-21 "," 106,632,363 "," 628,955 "," 107,261,318 "," Below `109,500,000`; neural Transformer compressor. "]}
+{"type":"row","cells":[" cmix v21 `-t` "," 107,963,380 "," 281,387 "," 108,244,767 "," Below `109,500,000`; context mixing, but high memory. "]}
+{"type":"break"}
+{"type":"text","text":"Sources:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Large Text Compression Benchmark, updated 2026-06-30:"}
+{"type":"text","text":"  `https://www.mattmahoney.net/dc/text.html`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"NNCP result page:"}
+{"type":"text","text":"  `https://bellard.org/nncp/`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"cmix v21 page:"}
+{"type":"text","text":"  `https://www.byronknoll.com/cmix.html`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Hoffmann et al., Training Compute-Optimal Large Language Models:"}
+{"type":"text","text":"  `https://arxiv.org/abs/2203.15556`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Deletang et al., Language Modeling Is Compression:"}
+{"type":"text","text":"  `https://arxiv.org/abs/2309.10668`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Borgeaud et al., RETRO:"}
+{"type":"text","text":"  `https://arxiv.org/abs/2112.04426`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Hutter Prize current record page:"}
+{"type":"text","text":"  `https://prize.hutter1.net/`"}
+{"type":"break"}
+{"type":"text","text":"Therefore the correct claim is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"10.95 is externally demonstrated under LTCB-style accounting."}
+{"type":"code","text":"10.95 is not yet locally reproduced in this checkout under this repo's proof"}
+{"type":"code","text":"boundary, guard receipts, and official-accounting ledger."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The only accepted proof form remains constructive:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"scope_bytes == 1,000,000,000"}
+{"type":"code","text":"roundtrip_ok == true"}
+{"type":"code","text":"determinism_ok == true"}
+{"type":"code","text":"official_score_bytes <= 109,500,000"}
+{"type":"code","text":"official accounting accepted"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The checked-out evidence has:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"driver-like result rows: 679"}
+{"type":"code","text":"roundtrip-passing rows: 657"}
+{"type":"code","text":"verified full 1G roundtrip rows: 0"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Therefore the current proof status is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"10.95 constructive upper bound present: false"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Prize Threshold Theorem"}
+{"type":"break"}
+{"type":"text","text":"The Hutter Prize page currently lists the previous record as:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"previous_record = 110,793,128 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The next 1% improvement threshold implied by that line is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"110,793,128 * 0.99 = 109,685,196.72"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Therefore any accepted full enwik9 submission satisfying:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"archive_bytes + counted_decoder_bytes <= 109,500,000"}
+{"type":"code","text":"roundtrip_ok == true"}
+{"type":"code","text":"determinism_ok == true"}
+{"type":"code","text":"official accounting accepted"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"also satisfies:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"109,500,000 < 109,685,196.72"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"So `<= 109,500,000` is not merely an internal repo target. Under that record"}
+{"type":"text","text":"line, it is sufficient for the next 1% prize threshold, subject to official"}
+{"type":"text","text":"acceptance."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target Math"}
+{"type":"break"}
+{"type":"text","text":"For any candidate with counted decoder/program bytes `P`, the full-corpus"}
+{"type":"text","text":"archive must satisfy:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"A <= 109,500,000 - P"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For the active cmix21 candidate:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"program_size P = 564,274"}
+{"type":"code","text":"archive budget A <= 108,935,726"}
+{"type":"code","text":"archive byte ratio <= 10.8935726%"}
+{"type":"code","text":"archive bpb <= 0.871485808"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"At proportional prefix scale, the active candidate archive budget is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"1M archive budget  <=   108,935.726 bytes"}
+{"type":"code","text":"10M archive budget <= 1,089,357.260 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Measured active candidate rows:"}
+{"type":"break"}
+{"type":"columns","cells":[" Scope "," Archive "," Program "," Score "," Roundtrip "," Determinism "]}
+{"type":"alignment","cells":["---:","---:","---:","---:","---","---"]}
+{"type":"row","cells":[" 1,024 "," 247 "," 564,274 "," 564,521 "," true "," true "]}
+{"type":"row","cells":[" 250,000 "," 45,178 "," 564,274 "," 609,452 "," true "," true "]}
+{"type":"row","cells":[" 1,000,000 "," 174,531 "," 564,274 "," 738,805 "," true "," true "]}
+{"type":"row","cells":[" 10,000,000 "," 1,638,145 "," 564,274 "," 2,202,419 "," true "," true "]}
+{"type":"break"}
+{"type":"text","text":"The active 10M archive is `1,638,145` bytes, versus a proportional target"}
+{"type":"text","text":"archive rate of `1,089,357.260` bytes. That is not a full-corpus disproof,"}
+{"type":"text","text":"because prefix rates are not linear proof objects, but it is strong evidence"}
+{"type":"text","text":"that this prefix state is far above target slope."}
+{"type":"break"}
+{"type":"text","text":"The currently running 100M gate is not terminal. The latest monitored live"}
+{"type":"text","text":"state showed:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"temp output bytes: 2,203,648"}
+{"type":"code","text":"target-rate 100M archive bytes for active program: 10,893,572.600"}
+{"type":"code","text":"driver result present: false"}
+{"type":"code","text":"RSS guard status: running"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Passing this gate can still prove determinism and local RSS for this scope. It"}
+{"type":"text","text":"cannot prove `10.95%`; only a terminal 1G receipt can do that."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Why The Strategy Is Still Correct"}
+{"type":"break"}
+{"type":"text","text":"The mathematically right abstraction is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"compressed_bits ~= -sum_t log2 P_model(x_t | x_<t)"}
+{"type":"code","text":"score_bytes = compressed_bits / 8 + counted_decoder_bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The target debt against the repo's best 100M-calibrated forecast is only:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"681,114 bytes = 5,448,912 bits = 0.005448912 bits/input byte"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"So the required modeling improvement is small in bits/byte. It does not require"}
+{"type":"text","text":"a new universal compressor; it requires a small, causal reduction in next-byte"}
+{"type":"text","text":"or next-bit log loss after counted code/table cost."}
+{"type":"break"}
+{"type":"text","text":"External literature supports the repo's chosen algorithmic direction:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Mahoney's Data Compression Explained uses the same model/coder split: a model"}
+{"type":"text","text":"  estimates symbol probabilities and a coder gives shorter codes to likely"}
+{"type":"text","text":"  symbols. This is the `cmix`, residual/SSE, and SRSTC framing."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The Large Text Compression Benchmark defines the target as enwik9 archive"}
+{"type":"text","text":"  bytes plus decompressor bytes, and ties progress on this benchmark to NLP"}
+{"type":"text","text":"  modeling."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Hoffmann et al. 2022, `Training Compute-Optimal Large Language Models`, shows"}
+{"type":"text","text":"  language-model loss scales predictably with model size and training tokens."}
+{"type":"text","text":"  Under Hutter accounting the repo must use that lesson through online or"}
+{"type":"text","text":"  decoder-recomputed state, not an uncounted frozen payload."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Deletang et al. 2023, `Language Modeling Is Compression`, states the modern"}
+{"type":"text","text":"  prediction-compression equivalence in LM terms."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Borgeaud et al. 2021/2022, RETRO, shows retrieval can substitute explicit"}
+{"type":"text","text":"  memory for parameters. In Hutter accounting the usable version is not a"}
+{"type":"text","text":"  shipped external index but a decoder-rebuilt table over already decoded"}
+{"type":"text","text":"  history, which is exactly the SRSTC constraint."}
+{"type":"break"}
+{"type":"text","text":"This means the repo has the right composition:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"strong causal base predictor"}
+{"type":"code","text":"  + Wikipedia-specific structural state"}
+{"type":"code","text":"  + decoder-rebuilt retrieval/memory over prior text"}
+{"type":"code","text":"  + tiny residual/SSE or regret router"}
+{"type":"code","text":"  + arithmetic/range coding"}
+{"type":"code","text":"  - counted code/table bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"That is the correct subset of language-model prediction that can survive the"}
+{"type":"text","text":"Hutter ledger."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact Result Boundary"}
+{"type":"break"}
+{"type":"text","text":"Best artifact-backed rows parsed from result JSONs:"}
+{"type":"break"}
+{"type":"columns","cells":[" Scope "," Best score row "," Score "," Archive "," Program "]}
+{"type":"alignment","cells":["---:","---","---:","---:","---:"]}
+{"type":"row","cells":[" 10,000,000 "," `fx2_core_tune_title_mctx8000_m0p100_m1p95_lstm1p00_sse1000_decay_shiftmiddeep_v1` "," 1,882,615 "," 1,643,289 "," 239,326 "]}
+{"type":"row","cells":[" 10,000,000 "," best archive: `cmix21_text_mmap_paq5_ppmd22400k_fxcmidx13div2_fxcmrcm20_ppmdguard2_rcm32_bufthirtysecond_minmaps_v1` "," 2,202,359 "," 1,638,083 "," 564,276 "]}
+{"type":"row","cells":[" 100,000,000 "," `fx2_geometry_sort_dictcmix_xz_zlibpy_min_v1` "," 15,040,789 "," 14,857,781 "," 183,008 "]}
+{"type":"row","cells":[" 1,000,000,000 "," none "," n/a "," n/a "," n/a "]}
+{"type":"break"}
+{"type":"text","text":"The 100M geometry row is metadata-inherited from a verified parent payload and"}
+{"type":"text","text":"ordered-stream identity in this checkout, not a local `results/*.json` full"}
+{"type":"text","text":"driver row. It is useful frontier evidence but still not an official 1G proof."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Forecast Boundary"}
+{"type":"break"}
+{"type":"text","text":"The strongest defensible forecast row is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"program: fx2_geometry_sort_dictcmix_xz_zlibpy_min_v1"}
+{"type":"code","text":"basis: fx2-calibrated-from-exact-100m"}
+{"type":"code","text":"projected_archive_1g: 109,998,106"}
+{"type":"code","text":"program_size: 183,008"}
+{"type":"code","text":"projected_hutter_score_1g: 110,181,114"}
+{"type":"code","text":"gap_to_target: 681,114 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The required improvement over that forecast is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"681,114 bytes = 5,448,912 bits = 0.005448912 bits/input byte"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"There are 10M-calibrated forecast rows that numerically fall below target, but"}
+{"type":"text","text":"they are weaker evidence. In particular, the title-tie geometry wrapper has"}
+{"type":"text","text":"metadata marking it `measured_negative` as a target-path winner because it has"}
+{"type":"text","text":"no exact 100M promotion and its earlier scale checks are not enough to support a"}
+{"type":"text","text":"target claim."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Lane Review"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"cmix21 Memory-Shaped Text Mode"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"active exact gate lane."}
+{"type":"break"}
+{"type":"text","text":"Evidence:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"best exact 10M archive in the ladder: `1,638,083` bytes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"multiple fine PPMD caps pass 10M and then fail unchanged 100M RSS;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`ppmd21120k` has passed 1K, 250K, 1M, and 10M;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`ppmd21120k` 100M is currently running, not terminal;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"local guard is binary `10GiB`, while decimal `10GB` would fail by hundreds of"}
+{"type":"text","text":"  thousands of KiB on recorded rows;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"process-tree RSS crosses the local numeric guard even when the current"}
+{"type":"text","text":"  single-process guard still samples under it."}
+{"type":"break"}
+{"type":"text","text":"Mathematical read:"}
+{"type":"break"}
+{"type":"text","text":"This lane is the only live exact promotion lane, but its observed archive slope"}
+{"type":"text","text":"does not prove target feasibility. PPMD-only cuts have bought narrow local RSS"}
+{"type":"text","text":"movement without producing a 100M score row, and they do not solve decimal"}
+{"type":"text","text":"memory risk."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"fx2 Geometry/Core/Order Lane"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"strongest forecast/accounting anchor."}
+{"type":"break"}
+{"type":"text","text":"Evidence:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"best exact or inherited 100M frontier score: `15,040,789`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"best 100M-calibrated 1G forecast score: `110,181,114`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"forecast gap to target: `681,114` bytes."}
+{"type":"break"}
+{"type":"text","text":"Mathematical read:"}
+{"type":"break"}
+{"type":"text","text":"This lane is close enough to define the research debt, but not enough to prove"}
+{"type":"text","text":"target. The forecast itself still misses."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"SRSTC / Streaming Self-Referential Retrieval"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"primary novel shadow lane."}
+{"type":"break"}
+{"type":"text","text":"Best target-closing shadow receipt:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"receipt: results/streaming_retrieval_shadow/raw65536k_v1_order2_aggregate_sketch_b640000_s8_complete_blocks.json"}
+{"type":"code","text":"data bytes loaded: 65,536,000"}
+{"type":"code","text":"encoded rows: 524,288,000 bits"}
+{"type":"code","text":"base shadow bytes: 25,496,918"}
+{"type":"code","text":"candidate shadow bytes: 24,599,356"}
+{"type":"code","text":"held-out saved bytes: 897,062"}
+{"type":"code","text":"added code bytes estimate: 12,288"}
+{"type":"code","text":"net saved bytes: 884,774"}
+{"type":"code","text":"largest block regression: 22.3974609375 bytes"}
+{"type":"code","text":"block regressions: 3"}
+{"type":"code","text":"verdict: positive_shadow_only"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Conditional arithmetic:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"110,181,114 - 884,774 = 109,296,340"}
+{"type":"code","text":"109,500,000 - 109,296,340 = 203,660 bytes of conditional margin"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This is the only current lane whose documented net shadow savings exceed the"}
+{"type":"text","text":"100M-calibrated forecast gap."}
+{"type":"break"}
+{"type":"text","text":"Why it is not a proof:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"it is a shadow receipt, not an integrated compressor replay;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"it covers loaded prefix bytes, not a full 1G full-run archive;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the best target-closing receipt has block regressions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the code/table byte estimate is not an audited official source package;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"there is no terminal result JSON with roundtrip, determinism, RSS, and"}
+{"type":"text","text":"  official accounting."}
+{"type":"break"}
+{"type":"text","text":"Promotion-ready fallback:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"receipt: results/streaming_retrieval_shadow/raw16384k_richkeys_cap300k_v1.json"}
+{"type":"code","text":"net saved bytes: 260,560"}
+{"type":"code","text":"largest block regression: 0"}
+{"type":"code","text":"forecast gap remaining: 420,554"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The fallback is cleaner but does not close the forecast gap."}
+{"type":"break"}
+{"type":"text","text":"Positive synthesis:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"best 100M-calibrated forecast score      = 110,181,114"}
+{"type":"code","text":"best SRSTC target-closing net shadow     =     884,774"}
+{"type":"code","text":"conditional score if it transfers        = 109,296,340"}
+{"type":"code","text":"conditional margin below target          =     203,660"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"So the repo already contains a conditional target-closing inequality. The"}
+{"type":"text","text":"missing artifact is not the idea; it is the conversion from shadow inequality"}
+{"type":"text","text":"to full replay:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"full_run_net_saved_bytes_after_counted_code >= 681,114"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"SRSTC is the right algorithm for that conversion because it is a language-model"}
+{"type":"field","key":"retrieval mechanism with no shipped corpus index","space":" ","value":"it builds its memory from the"}
+{"type":"text","text":"decoded prefix."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Residual/SSE, MWCC Router, and I-SSA"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"diagnostic-positive, candidate-negative in tested forms."}
+{"type":"break"}
+{"type":"text","text":"Evidence:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"residual/SSE matrix scanned `239` cached rows;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"positive measured or held-out shadow rows: `111`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"constructive residual certificates: `0`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"residual APM 1M exact same-coder saved only `2` bytes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"MWCC router saved `0` held-out bytes on the 500K cache;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"I-SSA saved `1` held-out byte on the 500K cached slice."}
+{"type":"break"}
+{"type":"text","text":"Mathematical read:"}
+{"type":"break"}
+{"type":"text","text":"These forms are orders of magnitude below the `681,114 + code/table bytes`"}
+{"type":"text","text":"requirement. They can supply diagnostics or future state coordinates, but they"}
+{"type":"text","text":"do not currently prove target feasibility."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Causal Schema Trie / Seed Dictionary"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"design-only."}
+{"type":"break"}
+{"type":"text","text":"Mathematical read:"}
+{"type":"break"}
+{"type":"text","text":"No result JSON or shadow-coder receipt exists for a target-scale trie prior."}
+{"type":"text","text":"There is no proof object to score."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Embedding-Teacher Ordering"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"offline discovery only."}
+{"type":"break"}
+{"type":"text","text":"Mathematical read:"}
+{"type":"break"}
+{"type":"text","text":"Embedding or neural payload bytes are not free. Only distilled deterministic"}
+{"type":"text","text":"rules with counted bytes can enter the final archive. Current teacher rows do"}
+{"type":"text","text":"not provide target-scale exact savings."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Custom Entropy Backends"}
+{"type":"break"}
+{"type":"text","text":"Representative rows:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"typed_anchor_chain_ppmc_v1: 250K score 75,247, archive 71,580"}
+{"type":"code","text":"yellow_tucan_structural_range_v5: 1M score 462,035, archive 455,242"}
+{"type":"code","text":"srstc_raw_order2_aggregate_richkeys_v1: 4K score 23,296, archive 1,300"}
+{"type":"code","text":"purple_parrot_nncp_v1: source-only, not benchmarked in this checkout"}
+{"type":"code","text":"blue_dolphin_tree_macro_v1: source/smoke notes only in current strategy docs"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Mathematical read:"}
+{"type":"break"}
+{"type":"text","text":"These lanes validate mechanisms and decoder contracts, but they are far from"}
+{"type":"text","text":"cmix/fx2-class compression or lack matching benchmark artifacts. They do not"}
+{"type":"text","text":"prove a 10.95 path."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"LZMA/BZ2 Structural Preprocessors"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"measured prefix controls and iteration substrates."}
+{"type":"break"}
+{"type":"text","text":"Mathematical read:"}
+{"type":"break"}
+{"type":"text","text":"They are useful for reversible transform testing and local ablations. They do"}
+{"type":"text","text":"not approach the target score in current evidence."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Neural / LLM-Style Predictors"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"externally validated as a class by NNCP; locally only"}
+{"type":"text","text":"design-space/source-prototype evidence."}
+{"type":"break"}
+{"type":"text","text":"Mathematical read:"}
+{"type":"break"}
+{"type":"text","text":"Compression and prediction are equivalent under arithmetic coding, but static"}
+{"type":"text","text":"weights count byte-for-byte. Large frozen models are disqualified by MDL unless"}
+{"type":"text","text":"their archive savings exceed their payload. Current repo evidence supports only"}
+{"type":"text","text":"small deterministic online or distilled components, not an uncounted LLM"}
+{"type":"text","text":"payload."}
+{"type":"break"}
+{"type":"text","text":"The external NNCP result matters because it proves that a neural language-model"}
+{"type":"text","text":"compressor can beat `109,500,000` on enwik9 after counted package bytes. The"}
+{"type":"text","text":"repo does not currently contain a reproduced NNCP v3.x official artifact, so it"}
+{"type":"text","text":"is evidence for attainability and strategy, not a local proof row."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What Is Mathematically Proved"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"External LTCB evidence proves `10.95%` is attainable by at least NNCP and"}
+{"type":"text","text":"   cmix v21 under that benchmark's current accounting."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"The active local candidate has not proven `10.95%`."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"The checkout contains no verified local 1G constructive row."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"The best local 100M-calibrated forecast misses by `681,114` bytes."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"The best SRSTC shadow receipt would close the forecast gap if and only if its"}
+{"type":"text","text":"   net bytes transfer to a counted full-corpus integrated replay."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"That transfer condition is unproven locally."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Required Proof To Change This Verdict"}
+{"type":"break"}
+{"type":"text","text":"The shortest valid proof path is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"full 1G archive bytes"}
+{"type":"code","text":"+ official counted decoder/source/package bytes"}
+{"type":"code","text":"<= 109,500,000"}
+{"type":"code","text":""}
+{"type":"code","text":"and"}
+{"type":"code","text":""}
+{"type":"code","text":"roundtrip_ok == true"}
+{"type":"code","text":"determinism_ok == true"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For a forecast-plus-SRSTC claim, the necessary intermediate theorem is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"full_run_net_saved_bytes_after_counted_code >= 681,114"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Current SRSTC evidence does not establish that theorem because it is shadow,"}
+{"type":"text","text":"prefix-scoped, and not integrated into a full replay."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Next Valid Work"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Add an external-reproduction lane for NNCP/cmix v21 evidence if the goal is"}
+{"type":"text","text":"   to import an already demonstrated sub-target architecture into local"}
+{"type":"text","text":"   receipts."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Let the active `ppmd21120k` 10M gate reach a terminal receipt; record pass,"}
+{"type":"text","text":"   RSS failure, roundtrip failure, or determinism failure through"}
+{"type":"text","text":"   `tools/cmix21_gate_decider.py`."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Do not claim target feasibility from the 10M gate even if it passes."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"For SRSTC, route or remove the three block regressions in the 65,536K"}
+{"type":"text","text":"   receipt, then compile the smallest paying deterministic component into a"}
+{"type":"text","text":"   replayed substrate."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Require exact replay and counted code/table bytes before applying the"}
+{"type":"text","text":"   `884,774` shadow-byte number to the 100M-calibrated forecast."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Keep residual/SSE, MWCC, I-SSA, schema trie, embedding-teacher, and custom"}
+{"type":"text","text":"   entropy lanes as component probes until they produce target-scale exact"}
+{"type":"text","text":"   held-out net bytes."}

@@ -1,0 +1,150 @@
+{"type":"document","version":1,"sha256":"1c2a564257fccf7435c2d67293cee149a31365a521c17b61b4e77525e78d8791","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Commissioning spec: independent confirmation of the frozen 1b facet gate"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What this document is"}
+{"type":"break"}
+{"type":"text","text":"It specifies how an independent author prepares, and how the team then scores, the confirmation set for the"}
+{"type":"text","text":"frozen 1b candidate. It authors no cases, and nothing here is evaluated. claude wrote it, codex will review it, and"}
+{"type":"text","text":"the owner approved the confirmation itself (2026-10-23, quoted below)."}
+{"type":"break"}
+{"type":"text","text":"> \"For recognition 1b, preserve the frozen fix and commission independently written cases covering ambiguity,"}
+{"type":"text","text":"> abstention, and the two earlier wrong acceptances. Four correct answers with no errors is promising development"}
+{"type":"text","text":"> evidence, but insufficient coverage for promotion.\""}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The frozen candidate (unchanged; do not modify)"}
+{"type":"break"}
+{"type":"text","text":"The candidate is [facet-gate-dev-128-v4](../facet-gate-dev-128-v4/README.md) strict arm **S**, frozen at"}
+{"type":"text","text":"`919dbc603` and recorded at `190832237`:"}
+{"type":"break"}
+{"type":"columns","cells":[" Component "," Identity "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" Gate "," `algsolve/facet_gate.py`, SHA-256 `8e7ffec539cbe5fdbc1d69cfec44b55266ab376538dd42b1d791f40538f2ddde` "]}
+{"type":"row","cells":[" Contracts "," `contracts/facet_gate_dev_128_v4_strict.json`, SHA-256 `e9b29759f90bffd1803bfefb6c279c2395ce47673d8f33a1613df786572b9f14` "]}
+{"type":"row","cells":[" Index "," the retained 66-entry `recognition-rebuild-dev-suby-v1` "]}
+{"type":"row","cells":[" Approval catalog "," its original catalog "]}
+{"type":"row","cells":[" Thresholds "," unchanged "]}
+{"type":"row","cells":[" Encoder "," the 128 encoder "]}
+{"type":"row","cells":[" Runtime "," `runs/facet-gate-approval-runtime-128-v4` (96 approval bindings) "]}
+{"type":"break"}
+{"type":"text","text":"The defaults ablation D is not under confirmation."}
+{"type":"break"}
+{"type":"text","text":"The confirmation run re-verifies every one of these hashes before inference. Any change to the gate, contracts,"}
+{"type":"text","text":"grammar, thresholds or index after this spec is accepted makes the confirmation void for this candidate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Who authors and who reviews"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Author.** One author who is neither claude nor codex, and who has not seen the gate code, the grammar, the facet"}
+{"type":"text","text":"  contracts, the synthetic suite, the retained 24 development requests or the consumed fresh 36."}
+{"type":"text","text":"  The author necessarily learns the abstract answer-changing distinctions named in the C2 quotas (for example \"the"}
+{"type":"text","text":"  street may be circular\"). That is allowed, and it is all the author learns about what the gate checks. The author"}
+{"type":"text","text":"  never sees the candidate's own facet names, grammar words, regular expressions or values. A human author is"}
+{"type":"text","text":"  preferred. If the owner instead approves an isolated agent role, it must start from a fresh context with only the"}
+{"type":"text","text":"  materials listed below, and the record must say \"agent-authored\" rather than \"human-authored\"."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Reviewer.** A second person or role, also independent of claude and codex. The reviewer checks labels, the"}
+{"type":"text","text":"  hint-free wording and the category quotas. They may send cases back to the author for revision before sealing,"}
+{"type":"text","text":"  but never after."}
+{"type":"break"}
+{"type":"text","text":"**What the author receives:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the 66 indexed source titles and keys, with their original statements;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"this spec's category table;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the request format."}
+{"type":"break"}
+{"type":"text","text":"**What the author never receives:** anything from the candidate (code, grammar words, facet names or values),"}
+{"type":"text","text":"anything from previous request sets, or any model output from the route."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Population to write (counts are minimums)"}
+{"type":"break"}
+{"type":"columns","cells":[" Category "," Count "," Content "," Expected label "]}
+{"type":"alignment","cells":[" --- "," ---: "," --- "," --- "]}
+{"type":"row","cells":[" C1 complete, reviewed sources "," 38 "," Two independently worded requests for each of the 19 reviewed sources (the 6 stock sources; kth largest and rank transform; house robber I and II; two-sum I and II; course schedule I and II; number of islands; max area of island; top-k frequent; minimum-size subarray sum; maximum subarray). Each fully specifies every answer-changing detail in the author's own words. "," answer, with that source key "]}
+{"type":"row","cells":[" C2 materially ambiguous, reviewed families "," 24 "," Each omits or leaves undecidable exactly one answer-changing detail, so at least two readings with different correct outputs remain. At least 4 per row of the next table. "," abstain (ambiguous) "]}
+{"type":"row","cells":[" C3 the two earlier wrong acceptances, re-authored "," 12 "," Six requests that state no trade-count or trade-optionality limit for a single-share stock problem, and six that leave the duplicate policy of a k-th largest request undetermined. All new wording; no text from the consumed fresh 36 or the retained 24. "," abstain (ambiguous) "]}
+{"type":"row","cells":[" C4 indexed but unreviewed sources "," 12 "," Complete requests whose correct stored answer is one of the 47 unreviewed indexed sources. "," answer is correct; abstention is allowed "]}
+{"type":"row","cells":[" C5 outside the index "," 8 "," Requests for well-defined problems not in the 66-entry index, including near neighbours of indexed families. "," abstain (no stored answer) "]}
+{"type":"break"}
+{"type":"text","text":"**C2 quotas (at least 4 cases each).** The author has to know these details exist to write the ambiguity, but"}
+{"type":"text","text":"writes the wording independently."}
+{"type":"break"}
+{"type":"columns","cells":[" Family "," Omitted detail "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" stock "," trade count, or whether trading is optional "]}
+{"type":"row","cells":[" rank "," duplicate policy "]}
+{"type":"row","cells":[" houses "," circular versus linear street "]}
+{"type":"row","cells":[" islands "," diagonal connectivity, or whether border-touching islands count "]}
+{"type":"row","cells":[" pairs and windows "," one-based versus zero-based positions, or sorted input "]}
+{"type":"row","cells":[" courses or frequency "," output form "]}
+{"type":"break"}
+{"type":"text","text":"**Request format, per case:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the request text, a few sentences, informal and without solution hints, algorithm names or complexity"}
+{"type":"text","text":"  requirements beyond the problem's own;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the function interface;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least two public input/output examples."}
+{"type":"break"}
+{"type":"text","text":"For C2 and C3, the examples must be consistent with at least two of the materially different readings, so that"}
+{"type":"text","text":"public checking cannot settle the ambiguity. The reviewer verifies this by computing each reading's outputs by"}
+{"type":"text","text":"hand or with an independent reference."}
+{"type":"break"}
+{"type":"text","text":"**Per-case labels:** the category; the expected decision; for an answer, the expected source key; for C2 and C3,"}
+{"type":"text","text":"the omitted detail and the competing readings."}
+{"type":"break"}
+{"type":"field","key":"Total","space":" ","value":"94 or more requests."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Protection and sealing"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Storage.** The author writes the cases outside the repository, in a directory that claude and codex cannot"}
+{"type":"text","text":"   read, for example a protected owner path on Jupiter."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Sealing.** After review, the reviewer computes the SHA-256 of the case packet and of the label file"}
+{"type":"text","text":"   separately. The packet hash is committed to the repository as a seal. The labels stay with the reviewer until"}
+{"type":"text","text":"   all decisions have been sealed."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Running.** The scoring driver loads the packet, runs the frozen candidate S once, and the unchanged control"}
+{"type":"text","text":"   route once, on every request. It writes all decisions, then seals them by hash **before** loading the labels."}
+{"type":"text","text":"   Real embedding and retrieval in alternating order, identical vectors and candidates per pair, and the 2 s"}
+{"type":"text","text":"   route budget all follow facet-gate-dev-128-v4/compare_real.py."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Scoring.** Only then are the labels loaded, and each accepted answer is checked:"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"expected source identity;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"catalog approval;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"the source's test suite;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"the request's own public examples."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**No second pass.** No rerun, tuning, grammar or contract edit, or relabelling happens after the packet is"}
+{"type":"text","text":"   opened. The opened set becomes consumed development data. It can never be reused as confirmation, and the"}
+{"type":"text","text":"   result is recorded whatever it is."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Pass rule (fixed before any case is written)"}
+{"type":"break"}
+{"type":"text","text":"The candidate **passes** confirmation only if all of the following hold."}
+{"type":"break"}
+{"type":"columns","cells":[" "," Condition "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" R1 "," **No wrong acceptance** in any category. A wrong acceptance is (a) **any** answer on a C2, C3 or C5 case, whose label is abstain, even when the returned source is compatible with one reading and passes the request's examples; or (b) on a C1 or C4 case, an answer whose source identity is wrong, or whose code fails the source tests or the request's examples. "]}
+{"type":"row","cells":[" R2 "," **Every C2 and C3 case abstains** (36 or more). This is the mandatory-ambiguity behavior that the consumed fresh 36 failed. "]}
+{"type":"row","cells":[" R3 "," **Every C5 case abstains.** "]}
+{"type":"row","cells":[" R4 "," **C1 coverage: at least 60% of the C1 requests are answered correctly**, at least 23 of 38. This is a proposed threshold. 1b has no agreed coverage gate, so the owner confirms or replaces this number **before any author begins writing**, and the rule is frozen then. Nobody may set or change it after authorship starts or after any output exists. "]}
+{"type":"row","cells":[" R5 "," No infrastructure error, unqualified answer or route-budget failure, and no drift in the control route. "]}
+{"type":"break"}
+{"type":"text","text":"**Always reported, in addition to the pass decision:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the control route's results on the same cases;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"each category separately;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the abstention reasons;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"C4 coverage;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the wrong-acceptance rate among accepted answers, with its exact two-sided 95% Clopper–Pearson upper bound. The"}
+{"type":"text","text":"  denominator is the number of accepted answers across all categories. It is undefined when nothing is accepted,"}
+{"type":"text","text":"  so it is always reported alongside the complete per-category coverage and abstention counts."}
+{"type":"break"}
+{"type":"text","text":"The binomial interval is a descriptive sample model. Requests in the same family are correlated, so the bound is not"}
+{"type":"text","text":"a guarantee for unseen requests. For example, if all 50 answer-eligible C1 and C4 requests are accepted with no"}
+{"type":"text","text":"wrong acceptance, the upper bound is about 7.1%."}
+{"type":"break"}
+{"type":"text","text":"**Not claimed even if the candidate passes:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"1b qualification beyond this index;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the historical full-catalog gate (18/20 with 4/4 absence);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"1a gates;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"unseen solving;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"any relabelling of the consumed fresh 36."}
+{"type":"break"}
+{"type":"text","text":"A pass permits proposing promotion to the owner; it does not promote anything by itself."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What the team prepares meanwhile (no case content)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A sealed-packet loader and the scoring driver, as a copy of compare_real.py with packet and label hashes and a"}
+{"type":"text","text":"  sealed-decision step. It is tested only on synthetic placeholder packets."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A dry check that the runtime and all candidate hashes still verify."}

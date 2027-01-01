@@ -4,7 +4,7 @@ Status: CPU reference and prospective runtime integration. No model run, fresh
 quality result, latency improvement or RSI is established. Local physical operator
 and reference-shader qualification passed; see the receipts below.
 Historical protocols, runtimes, exposed tasks and result records are unchanged.
-Parent contract: [request-specific reconfiguration](../CATSCAN.md).
+Parent contract: [request-specific reconfiguration](../CATSCAN.doc.jsonl).
 
 ## What is implemented
 

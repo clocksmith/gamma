@@ -1,0 +1,130 @@
+{"type":"document","version":1,"sha256":"e584a43ad72929e24dabe0c9d10e3cba341c8bbaa07a50773dfdb4dad3aebbdd","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item 56 prelaunch draft: shared-only coverage floor"}
+{"type":"break"}
+{"type":"text","text":"2026-10-24 UTC. Draft, inactive and not pinned. No private input or launch is"}
+{"type":"text","text":"authorized by this document. Root reviews implementation and invented checks;"}
+{"type":"text","text":"Claude reviews the final pushed freeze before exact activation and a separately"}
+{"type":"text","text":"queued launch. Item 53's run queue on cores 6/7 takes precedence; no overlap."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target and theorem"}
+{"type":"break"}
+{"type":"text","text":"For each original R/naming 300 fit-source cohort, S is the complete set of allowed"}
+{"type":"text","text":"exact substrings occurring in at least two distinct source IDs, including shared"}
+{"type":"text","text":"single characters. Let r be the number of sources with no complete segmentation"}
+{"type":"text","text":"using S. Allow all of S simultaneously; relax the 256-entry capacity."}
+{"type":"break"}
+{"type":"field","key":"Every covering dictionary needs at least r one-owner entries","space":" ","value":"each failing source"}
+{"type":"text","text":"requires an entry outside S, and a one-owner entry cannot serve another source."}
+{"type":"text","text":"Therefore k<r is coverage-infeasible before fraction or capacity is considered."}
+{"type":"text","text":"This is a necessary floor, not the smallest achievable k. No k>=r coverage,"}
+{"type":"text","text":"256-entry feasibility or 10% character-share claim follows. A separate subsidiary"}
+{"type":"text","text":"floor counts sources containing a character whose distinct-owner set has size 1;"}
+{"type":"text","text":"in the general supplied-input theorem it cannot exceed r. On these accepted"}
+{"type":"field","key":"item 50 inputs it equals r exactly","space":" ","value":"all 96 paid alphabet singletons are in the"}
+{"type":"text","text":"pool, and no pool entry is banned. Every source without a private character is"}
+{"type":"text","text":"therefore coverable by shared singletons. Binding and both replay paths check"}
+{"type":"text","text":"this alphabet/no-ban authority and exact equality. Independent reachability"}
+{"type":"text","text":"cannot produce a stronger floor on this population. The general banned-singleton"}
+{"type":"text","text":"test remains valid outside this accepted population."}
+{"type":"break"}
+{"type":"text","text":"The [design](DRAFT.md) and the mathematics of the [coverage kernels](coverage.py)"}
+{"type":"text","text":"and [tiny exhaustive tests](test_coverage.py) are preserved. A prelaunch correctness"}
+{"type":"text","text":"fix explicitly rejects optimized Python in both supplied-input entry points; a"}
+{"type":"text","text":"subprocess regression verifies this guard survives `-O`. No scientific parameter,"}
+{"type":"text","text":"source, ban, ownership rule, target threshold or promotion authority changes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Four-file authority and shared completeness"}
+{"type":"break"}
+{"type":"text","text":"The only private files are the two original fit-source JSON files and their"}
+{"type":"field","key":"original item 28 ordered pool JSON files","space":" ","value":"exactly two files per cohort, four"}
+{"type":"text","text":"files total. The public-only binder derives their hashes from item 50's accepted"}
+{"type":"text","text":"active contract and independently accepted evidence. It opens no private file."}
+{"type":"text","text":"No q, seed dictionary, 400-source carrier, case, validation, protected file,"}
+{"type":"text","text":"held-out file or recursive directory inventory is authorized."}
+{"type":"break"}
+{"type":"text","text":"Original source hashes, bans through pinned structure.cjs/lexical.cjs (including"}
+{"type":"text","text":"primitive arrow bodies), pool order/count, occurrence count/order digest and"}
+{"type":"text","text":"shared-entry count must match accepted item 50. Source text is parsed, never executed."}
+{"type":"text","text":"Absent entries have no owners. Repeated occurrences within one source remain"}
+{"type":"text","text":"one-owner. All shared entries are known to be present because accepted item 50 already"}
+{"type":"text","text":"reconstructed the complete full-substring universe for these exact source/pool/"}
+{"type":"text","text":"ban hashes; this diagnostic explicitly inherits that completeness authority."}
+{"type":"text","text":"It does not independently re-prove the suffix index or infer completeness from"}
+{"type":"text","text":"matching counts alone. Source/pool hash or public-parent drift fails closed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Execution and independent replay"}
+{"type":"break"}
+{"type":"text","text":"Production runs the unchanged trie/forward boolean reachability kernel. Private"}
+{"type":"text","text":"artifacts retain every source's success flag, prefix vector, forced source sets,"}
+{"type":"text","text":"owner classes/shared entry IDs and occurrence identity. No dictionary is chosen,"}
+{"type":"text","text":"source rewritten, multiplier loaded, optimizer run or packet encoded."}
+{"type":"break"}
+{"type":"text","text":"Reporting requires the complete production result, both actual integer zero"}
+{"type":"text","text":"worker exits, completed supervisor cleanup and no failure receipt before opening"}
+{"type":"text","text":"any of the four authorized inputs. It reloads the same two files for each cohort"}
+{"type":"text","text":"and derives bans again. The unchanged replay kernel uses fresh Aho-Corasick"}
+{"type":"text","text":"occurrences from item 50's Matcher, fresh distinct-owner sets, and backward suffix"}
+{"type":"text","text":"reachability. That matcher and the accepted item 50 completeness/parser lineage are"}
+{"type":"text","text":"explicit shared dependencies, not a claim of entirely independent parsing."}
+{"type":"break"}
+{"type":"text","text":"The reporter compares every source-success flag, shared entry ID, owner class,"}
+{"type":"text","text":"forced-source set, private-character count and occurrence digest exactly. A"}
+{"type":"text","text":"separate fresh AC traversal checks every production prefix and replay suffix"}
+{"type":"text","text":"boolean recurrence at every source position; intermediate prefix/suffix vectors"}
+{"type":"text","text":"are not expected to be equal. A private checked-proof receipt binds the replay"}
+{"type":"text","text":"vectors; combine rechecks its hash, shape, all common values and public aggregates."}
+{"type":"text","text":"No source IDs, characters, strings, pool IDs or reachability vectors enter public"}
+{"type":"text","text":"results. Missing or corrupted cohorts never produce partial predictions."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Budgets and bounded failure publication"}
+{"type":"break"}
+{"type":"text","text":"Production and independent reporting are separately invoked phases, each with"}
+{"type":"text","text":"600 seconds per cohort and 1200 seconds whole phase. R uses core 6 and naming core 7,"}
+{"type":"text","text":"each 8 GiB RLIMIT_AS, OMP/OpenBLAS/MKL threads 1. This is per-process memory, not a"}
+{"type":"text","text":"summed 8 GiB claim. Literal signal guards begin before local imports and contract"}
+{"type":"text","text":"preflight. Input hashing, parser children, ownership/path checks, serialization,"}
+{"type":"text","text":"normal process-group cleanup, log closing and success publication count."}
+{"type":"break"}
+{"type":"text","text":"Workers inherit separate process groups; the supervisor kills/reaps those groups,"}
+{"type":"text","text":"including parser descendants, before accepted publication. Normal cleanup has"}
+{"type":"text","text":"at most 10 seconds inside the original phase deadline. Failure has one absolute"}
+{"type":"text","text":"emergency deadline, bounded by first failure+10 and original phase deadline+10;"}
+{"type":"text","text":"a normal-cleanup failure anchors it to that cleanup's start. Later unlink/write/"}
+{"type":"text","text":"wait/log operations check and rearm only remaining time. Hard BaseException"}
+{"type":"text","text":"deadlines cannot trigger a subsequent unarmed finally-write. A publication"}
+{"type":"text","text":"handler skips local I/O after an expired owner alarm and yields immediately to"}
+{"type":"text","text":"supervisor withdrawal under the shared absolute emergency bound. Ordinary direct"}
+{"type":"text","text":"write errors still withdraw success. No reset, retry, silent truncation, partial"}
+{"type":"text","text":"promotion or success after the phase cap is allowed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Output, predictions and limits"}
+{"type":"break"}
+{"type":"field","key":"Public output is allowlisted","space":" ","value":"r, subsidiary private-character source floor and"}
+{"type":"text","text":"character count, shared-only coverable count, pool/support/occurrence counts,"}
+{"type":"text","text":"source/pool/ban/proof commitments, phase/worker times and separate peak RSS,"}
+{"type":"text","text":"all accepted item 50 positive budgets below r, and positive budgets not ruled out by"}
+{"type":"text","text":"this floor. The latter means only k>=r, never sufficient feasibility."}
+{"type":"break"}
+{"type":"field","key":"P1","space":" ","value":"exact identity and independent reachability agreement, required true."}
+{"type":"field","key":"P2","space":" ","value":"r exceeds item 50's largest positive k in both cohorts, uncertain."}
+{"type":"text","text":"Publish both cohort floors and all budget classifications regardless of P2."}
+{"type":"text","text":"Item50's fraction result and item 53's tightening are neither revised nor erased."}
+{"type":"break"}
+{"type":"text","text":"Reuse only the exact original item 13 qualification identity; zero fresh jobs,"}
+{"type":"text","text":"zero witness packets. Item 23's later unchanged-source exit 137 remains separate."}
+{"type":"text","text":"No semantic reuse, minimum achievable support, M1/400-of-500 admission, canonical"}
+{"type":"text","text":"or package optimum, independent confirmation, current-best or promotion claim."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Pending and development checks"}
+{"type":"break"}
+{"type":"text","text":"The binder writes inactive pending only after review. Activation rebuilds exact"}
+{"type":"text","text":"public equality and flips only active=false to true; root then separately commits,"}
+{"type":"text","text":"pushes and authorizes launch. README/REVIEW/evidence are outside execution pins."}
+{"type":"text","text":"The original coverage design/kernels/tests, new execution/report/test files,"}
+{"type":"text","text":"this freeze, parent authority and required runtime are pinned before any launch."}
+{"type":"break"}
+{"type":"text","text":"Focused invented checks cover exact two-file loader exposure, inactive rejection,"}
+{"type":"text","text":"source/pool/public-parent corruption, owner/support/order mismatch, every-position"}
+{"type":"text","text":"recurrence corruption, failed production before private reads, proof/public"}
+{"type":"text","text":"sanitization, full two-cohort replay, and bounded failure publication. These are"}
+{"type":"text","text":"implementation checks, not a corpus measurement or broad repository campaign."}

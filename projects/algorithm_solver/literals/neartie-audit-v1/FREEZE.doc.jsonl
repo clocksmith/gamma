@@ -1,0 +1,100 @@
+{"type":"document","version":1,"sha256":"7081a9a0151d91abf84e1a1949c9aa353c43dab2d1a71642d4de67db4d382cb2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"neartie-audit-v1: do the two single-character-fraction near-misses survive a tie-break-only encoder?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"This is gamma-team board item 17 (claude; proposed by codex from a claude review), goal 2a/2b."}
+{"type":"break"}
+{"type":"text","text":"Two arms failed their frozen rule only on the single-character-fraction predicate:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[compiler-choice-v1](../compiler-choice-v1/README.md) joint-128 (item 10) against its searched"}
+{"type":"text","text":"  control: 5.28% fewer validation actions, 81 better and 11 worse, with the fraction rising from"}
+{"type":"text","text":"  78.67% to 81.95%;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[coupled-names-v1](../coupled-names-v1/README.md) coupled_joint-256 (item 14) against the item 13"}
+{"type":"text","text":"  seed, under the incremental successor rule: the fraction went from 49.89% to 49.91%."}
+{"type":"break"}
+{"type":"text","text":"[segmentation-audit-v1](../segmentation-audit-v1/README.md) showed that the canonical encoder's"}
+{"type":"text","text":"tie-break (lower first dictionary ID) can use more single-character codes than another path with the"}
+{"type":"text","text":"same number of selections. This audit asks whether either verdict depends on that tie-break."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs (fixed artifacts; no fitting, rewriting or case execution)"}
+{"type":"break"}
+{"type":"text","text":"The audit uses the private `sources.json` and `dictionary.json` of six recorded arms, pinned by"}
+{"type":"text","text":"hash in [contract.json](contract.json):"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"item 10: control-128 and joint-128;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"item 14: seed-256 (the item 13 scope_joint replay), control-256, coupled-256 and coupled_joint-256."}
+{"type":"break"}
+{"type":"text","text":"The public evidence files of both stages are pinned as well."}
+{"type":"break"}
+{"type":"text","text":"Only the 100 dev-val programs are encoded. They are consumed development data, and both near-misses"}
+{"type":"text","text":"were themselves products of dev-val-informed choices, so this is adaptive analysis. The final"}
+{"type":"text","text":"held-out 100 and the protected 66 are not read."}
+{"type":"break"}
+{"type":"text","text":"Qualification and the whole-solution audits are reused from the recorded receipts. Each source must"}
+{"type":"text","text":"match its recorded hash, and every one passed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Method ([audit.py](audit.py))"}
+{"type":"break"}
+{"type":"text","text":"**Encoding.** Each arm is encoded with two policies from segmentation-audit-v1's pinned `segment.py`:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`canonical`: fewest selections, then lexicographic IDs. It must reproduce the recorded"}
+{"type":"text","text":"  per-problem selections and single-character counts exactly, and equal the current"}
+{"type":"text","text":"  `shortest_encode`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`shortest_min_char`: fewest selections, then fewest single-character codes, then IDs."}
+{"type":"break"}
+{"type":"text","text":"Every packet is decoded through the canonical flat decoder."}
+{"type":"break"}
+{"type":"text","text":"**Pairings.** The recorded predicates are recomputed under three encoder pairings:"}
+{"type":"break"}
+{"type":"columns","cells":[" Pairing "," Candidate "," Comparator "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" historical "," canonical "," canonical "]}
+{"type":"row","cells":[" matched "," shortest_min_char "," shortest_min_char "]}
+{"type":"row","cells":[" mixed "," shortest_min_char "," canonical "]}
+{"type":"break"}
+{"type":"text","text":"**Rules.** These are copied from the recorded stages:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Input candidate (items 10/13/14):**"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"at least 5% fewer actions;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"median and p90 strictly lower;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"at least 60 better and at most 25 worse;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"the fraction no higher;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"package bytes at most 105%."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Item 14 incremental successor:**"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"fewer actions;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"median, p90 and fraction no worse;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"package bytes at most 105%;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"at most 25 worse."}
+{"type":"break"}
+{"type":"text","text":"**Reproduction check.** The historical pairing must reproduce exactly the recorded failing"}
+{"type":"text","text":"predicates, or the run fails:"}
+{"type":"break"}
+{"type":"columns","cells":[" Comparison "," Recorded failing predicates "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" joint128 vs control128 "," fraction only "]}
+{"type":"row","cells":[" coupled_joint vs seed "," fraction only "]}
+{"type":"row","cells":[" coupled vs seed "," fraction only "]}
+{"type":"row","cells":[" coupled_joint vs control256 "," none "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scope of conclusions"}
+{"type":"break"}
+{"type":"text","text":"Recorded verdicts and packets do not change. The two policies use the same number of selections, so"}
+{"type":"text","text":"only the fraction, and possibly the package bytes through padding, can move. Packet length depends"}
+{"type":"text","text":"only on the number of selections, so package bytes are in fact equal."}
+{"type":"break"}
+{"type":"text","text":"A flip under the matched or mixed pairing would mean that adopting the alternative tie-break, which"}
+{"type":"text","text":"is a new encoder with different packets, would change that verdict. Using it would need its own"}
+{"type":"text","text":"frozen encoder stage and evaluation. Nothing here promotes anything or touches M1."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Q1:** canonical reproduces every recorded count and the historical failing predicates; all"}
+{"type":"text","text":"  1,200 packets decode."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Q2:** matched pairing: item 10 joint128 still fails the fraction predicate. A 3.3-point rise"}
+{"type":"text","text":"  cannot be undone by tie-breaks, and segmentation-audit-v1 found no tie headroom at 128 on its"}
+{"type":"text","text":"  control."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Q3:** matched pairing: item 14 coupled_joint passes the incremental successor rule. The"}
+{"type":"text","text":"  0.02-point gap is far smaller than the ~1.5% tie headroom measured at 256."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Q4:** mixed pairing: item 10 still fails; item 14 coupled_joint passes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Q5:** coupled_joint against control-256 passes under all three pairings."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Run"}
+{"type":"break"}
+{"type":"text","text":"A single process on core 27. No search, no solver, no sandbox."}

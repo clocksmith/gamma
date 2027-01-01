@@ -1,0 +1,1083 @@
+{"type":"document","version":1,"sha256":"874e78df50bc3e5286f21b78563a5657f9c324185ac0e55cf2a94203c070df4c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Mandate 2038 Design Decisions"}
+{"type":"break"}
+{"type":"text","text":"**Rules reference:** [current release declaration](../versions/current-release.json)"}
+{"type":"text","text":"**Status:** current rationale and implementation-boundary ledger"}
+{"type":"break"}
+{"type":"text","text":"This document explains why the selected game has its present shape. It does"}
+{"type":"field","key":"not repeat card text or resolve play","space":" ","value":"`rules.md` is the"}
+{"type":"text","text":"rulebook source for the physical game; component records own exact printed effects."}
+{"type":"break"}
+{"type":"text","text":"The former complexity-proposal document was folded into this ledger after its"}
+{"type":"text","text":"five selected proposals were implemented. Earlier 19-tile, every-Era"}
+{"type":"text","text":"map-motion, transmission, Tactic, secret-objective, and endgame-scoring"}
+{"type":"text","text":"assumptions are historical only."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Optional destination Action and setup objectives (2026-10-12)"}
+{"type":"break"}
+{"type":"field","key":"The user selected a new playtest candidate","space":" ","value":"legal Org movement is independent"}
+{"type":"text","text":"of whether the destination Action can be paid for or completed. After an optional"}
+{"type":"text","text":"trade, the player chooses one Org and its legal destination, then performs or"}
+{"type":"text","text":"deliberately skips the Action. An affordable Action may also be skipped. The"}
+{"type":"text","text":"skip has no Action cost, reward, or Action-specific ability; the resulting map"}
+{"type":"text","text":"position still counts for presence and ordinary Production. Off-map entry,"}
+{"type":"text","text":"equipment travelling with the Org, and Organize’s reassignment of a second Org"}
+{"type":"text","text":"retain their existing rules. The intent changes the movement/Action boundary;"}
+{"type":"text","text":"it does not introduce a seventh Action or an extra turn."}
+{"type":"break"}
+{"type":"text","text":"At setup, reveal one objective from each of the four Era packets before the"}
+{"type":"text","text":"first Headline. All four stay visible throughout play and each scores once from"}
+{"type":"text","text":"the final table after Era IV Production, Reputation Review, and optional AGI"}
+{"type":"text","text":"recognition. This deliberately replaces later-Era objective reveals, not the"}
+{"type":"text","text":"objective metrics, qualifications, awards, or final-state scoring procedure."}
+{"type":"break"}
+{"type":"text","text":"Headline wording now names the Org conditions already present in its mechanical"}
+{"type":"text","text":"effects and places resolution before sequential turns. Exact numbers, effects,"}
+{"type":"text","text":"card titles, scenario placement and lore are preserved. Research remains two"}
+{"type":"text","text":"Compute. All other prices, production yields, faction abilities, Initiative,"}
+{"type":"text","text":"eighty-two cards and 153 components remain unchanged. There is no control-income"}
+{"type":"text","text":"bonus. Earlier candidates and sealed releases remain historical evidence."}
+{"type":"break"}
+{"type":"field","key":"Affected authorities","space":" ","value":"`rules.md`, component timing and reference copy, `ui.json`,"}
+{"type":"text","text":"simulation coverage and strategy documentation, selected-rules runtime, browser"}
+{"type":"text","text":"decisions, policy treatment of positional skips, generated player materials,"}
+{"type":"text","text":"regressions, and the current CATSCAN/AGENTS boundary. Numeric/effect records,"}
+{"type":"text","text":"faction and world lore, and physical inventory receive no mechanical change."}
+{"type":"text","text":"Implementation checks can establish synchronization; new comparative balance"}
+{"type":"text","text":"and facilitated/blind human evidence are still required. No publication or"}
+{"type":"text","text":"deployment follows from selecting this candidate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Shared-hex reliability and balance review (2026-10-10)"}
+{"type":"break"}
+{"type":"text","text":"The [paired study](../evidence/studies/2026-10-10-shared-hex-balance.md) tests the"}
+{"type":"text","text":"new economy without assuming that recruiting or equipping early is dominant."}
+{"type":"text","text":"Keep canonical prices, yields, faction abilities and scoring. Changing Organize"}
+{"type":"text","text":"from Runway to Compute improved the recruitment opening but failed three-player"}
+{"type":"text","text":"seat/faction bounds in the broader paired audit; it is rejected. Doubling its"}
+{"type":"text","text":"Runway yield and increasing objective awards were also not selected. The retained"}
+{"type":"text","text":"baseline passed the later audit's observed checks, but statistical precision and"}
+{"type":"text","text":"human play remain insufficient to call the game balanced."}
+{"type":"break"}
+{"type":"text","text":"The initial shared-hex writing requirement below is superseded. Keep the existing"}
+{"type":"text","text":"institution card upright for no AGI, rotate it half a turn for recognition, and"}
+{"type":"text","text":"use its upper-edge pointer on the final-score scale. All holdings and map state"}
+{"type":"text","text":"remain intact for scoring. Removing the pencil gives **82 cards / 153 items**."}
+{"type":"text","text":"Identity fronts carry starting values and ability; their backs retain the lore."}
+{"type":"text","text":"Mats, cards and Org faces have explicit prototype print dimensions."}
+{"type":"break"}
+{"type":"text","text":"Repair the stale Research/Deploy diagnostic policy's retired Facility/project"}
+{"type":"text","text":"reads, enforce the configured recruitment cost, and reject invalid audit flags"}
+{"type":"text","text":"before starting work. These fixes do not change the canonical economic values."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Shared-hex simplification (2026-10-10)"}
+{"type":"break"}
+{"type":"text","text":"The user explicitly selected a major component reduction while preserving all"}
+{"type":"text","text":"lore and push-your-luck Research. The nineteen-hex board maps directly to the six"}
+{"type":"text","text":"Actions and their resource flows. Two rings of three hexes per Action surround an"}
+{"type":"text","text":"Era center. Only edge-adjacent movement is ordinary; Organize can reassign another"}
+{"type":"text","text":"Org freely. Orgs produce and can be equipped by flipping the same token."}
+{"type":"break"}
+{"type":"field","key":"Deliberate changes","space":" ","value":"sequential turns, repeatable Actions, numeric Customers,"}
+{"type":"text","text":"Org-based production and equipment, no separate Facilities or Venture contracts."}
+{"type":"text","text":"Five holdings plus calculated Mandate share one mat. The forty-card Training deck,"}
+{"type":"text","text":"its exact composition and shared draw/discard procedure remain intact. All unique"}
+{"type":"text","text":"lore remains; Action/Era lore moves onto hexes instead of requiring duplicate cards."}
+{"type":"break"}
+{"type":"field","key":"The mandatory kit falls from 163 cards to 82","space":" ","value":"40 Training, 24 Headlines, 12"}
+{"type":"text","text":"objectives, 6 institutions. It uses 19 hexes, 20 two-sided Orgs, 5 mats, 25 cubes,"}
+{"type":"field","key":"2 shared markers and 1 pencil","space":" ","value":"154 playing components, versus 233 previously."}
+{"type":"text","text":"Historical technology lore remains printable in the reference collection. Its Era II"}
+{"type":"text","text":"placement does not gate the generic Org equipment action. No"}
+{"type":"text","text":"historical balance result qualifies this design. The revised adjacency, resource"}
+{"type":"text","text":"loop, repeated Actions and Org production require new comparative and human tests."}
+{"type":"text","text":"Strategic choice is a design target; no NP-hardness theorem is claimed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Org terminology (2026-10-10)"}
+{"type":"break"}
+{"type":"text","text":"The user selected Org (singular) and Orgs (plural) for the institution's major"}
+{"type":"text","text":"operating branches, replacing Agent and Pod as piece names. Players assign,"}
+{"type":"text","text":"establish, and reassign Orgs. Each branch includes people, AI systems, and"}
+{"type":"text","text":"automated operations; its internal scale grows across the Eras."}
+{"type":"break"}
+{"type":"field","key":"This is a terminology change only","space":" ","value":"two starting Orgs, four maximum, unchanged"}
+{"type":"text","text":"costs, presence, and action economy. Saved-game IDs and engine fields retain"}
+{"type":"text","text":"`agent` for compatibility. Actual AI agents in the fiction remain AI agents."}
+{"type":"text","text":"Rules, card copy, browser controls, physical specifications, and generated"}
+{"type":"text","text":"materials use the selected piece names. Historical releases and playtest"}
+{"type":"text","text":"receipts retain their original wording."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Personal infrastructure and no-writing play"}
+{"type":"break"}
+{"type":"text","text":"The user selected a mechanical replacement for the earlier project forms."}
+{"type":"text","text":"Each institution owns one Mega-Cluster (II), Fusion (III), and Quantum (IV)."}
+{"type":"text","text":"Build attaches one unlocked chip to a connected owned Facility at the Agent's"}
+{"type":"text","text":"assignment. A newly built Facility may qualify; different upgrades may share"}
+{"type":"text","text":"one host and travel with it. There is no sequence prerequisite."}
+{"type":"break"}
+{"type":"text","text":"For the first test candidate, the common price is 3 Runway and 1 Compute plus"}
+{"type":"text","text":"1 Scrutiny. Mega-Cluster adds 2 Compute to connected-host Production; Quantum"}
+{"type":"text","text":"adds 1 Capability with normal caps and threshold awards. Fusion makes its host"}
+{"type":"text","text":"a local Power source for itself and nearby owned Facilities. There is no"}
+{"type":"text","text":"immediate project Mandate or Capability reward. These newly selected amounts"}
+{"type":"text","text":"are provisional implementation choices, not carried-over balance evidence."}
+{"type":"break"}
+{"type":"text","text":"All completion records use the same hosted chip state. The previous shared"}
+{"type":"text","text":"Mega-Cluster pairs, unique Fusion Generator and Quantum checkbox are removed."}
+{"type":"text","text":"Ordinary Generators retain their construction and slot rules; Fusion uses none."}
+{"type":"text","text":"AGI recognition remains separate and is evaluated after Era IV Production."}
+{"type":"break"}
+{"type":"text","text":"Trust milestone cubes advance monotonically from the highest starting award."}
+{"type":"text","text":"Objective records preserve only information absent from visible state: starting"}
+{"type":"text","text":"resource, accumulated Fund or Scrutiny, best banked run, Production Compute,"}
+{"type":"text","text":"or a Deploy flag. Current-state objectives use the board. Joint Venture chips"}
+{"type":"text","text":"record construction Era by orientation, without handwriting. Recognition uses"}
+{"type":"text","text":"one cube. World Endings use final state and printed participating starts."}
+{"type":"break"}
+{"type":"text","text":"Runtime decisions, canonical source records, reference copy, printable chip"}
+{"type":"text","text":"faces, board tracks, browser records, and regression tests change together."}
+{"type":"text","text":"Prior releases and simulation reports keep their original rules and remain"}
+{"type":"text","text":"historical. No human learning, handling, or balance claim follows from software"}
+{"type":"text","text":"checks. Existing fiction and fictional institutions are preserved."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Infrastructure progression"}
+{"type":"break"}
+{"type":"text","text":"The Era order remains II / III / IV. The personal-infrastructure decision above"}
+{"type":"text","text":"supersedes the former paired Mega-Cluster, unique Fusion and immediate Quantum"}
+{"type":"text","text":"procedures. The historical construction study tested Fusion IV without Quantum;"}
+{"type":"text","text":"it provides no balance evidence for the replacement."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Three Headline simplification"}
+{"type":"break"}
+{"type":"text","text":"The user selected this pass after the source audit of the six-per-Era expansion."}
+{"type":"text","text":"Analog Havens spends two Runway instead of losing a Customer, preserving Customer"}
+{"type":"text","text":"counts and their permanent awards without a new physical history record. Two"}
+{"type":"text","text":"Runway is a provisional price, not a measured balance result. Its benefit remains"}
+{"type":"text","text":"two Trust and removal of two Scrutiny."}
+{"type":"break"}
+{"type":"text","text":"Limb Liquidity offers ordinary Agent reassignment before selection, without a"}
+{"type":"text","text":"payment, a rival response, or a restricted destination. Wartime Water Bridge"}
+{"type":"text","text":"awards one Trust and removes one Scrutiny once per institution that has a powered"}
+{"type":"text","text":"Facility adjacent to a powered rival Facility. Co-location, offline hosts, and"}
+{"type":"text","text":"additional eligible pairs give no extra reward. No contribution or refund occurs."}
+{"type":"break"}
+{"type":"field","key":"These are deliberate mechanical changes","space":" ","value":"they remove shrinking the customer"}
+{"type":"text","text":"business, negotiated movement purchases, and collective funding decisions. They"}
+{"type":"text","text":"retain the stories, twenty-four-card inventory, immediate resolution, and twelve"}
+{"type":"text","text":"Headlines revealed per game. Research risk, local Power, simultaneous selection,"}
+{"type":"text","text":"Fusion, Joint Venture hosting, AGI timing, and World Endings are unchanged."}
+{"type":"text","text":"The earlier expansion evidence retains its original rules and identity. This"}
+{"type":"text","text":"pass claims implementation and contract checks, not easier human learning or"}
+{"type":"text","text":"improved balance; those require playtesting."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Rules review closure — 2026-09-07"}
+{"type":"break"}
+{"type":"text","text":"This addresses the source review of `299b3e74`, on the current authoring tree."}
+{"type":"text","text":"It is not a playtest or a balance promotion. The six Actions, four Eras,"}
+{"type":"text","text":"resources, and Production procedure remain intact."}
+{"type":"break"}
+{"type":"text","text":"The two Government Headlines no longer select the first matching map tile."}
+{"type":"text","text":"The provisional interpretation is one Government reward per institution that"}
+{"type":"text","text":"controls at least one Government district, without doubling for both districts."}
+{"type":"text","text":"Compute Borders Harden pays its separate Chip reward as well. Court payments"}
+{"type":"text","text":"resolve only after every offer. Existing district presence and contested-control"}
+{"type":"text","text":"rules determine eligibility; no category-control system is introduced."}
+{"type":"break"}
+{"type":"field","key":"Joint Venture hosting preserves executable permissions","space":" ","value":"multiple ventures per"}
+{"type":"text","text":"Facility, multiple separately consented contracts between the same two hosts,"}
+{"type":"text","text":"and coexistence with one Mega-Cluster. Each venture uses its own matched pair"}
+{"type":"text","text":"and produces independently; the shared supply remains the limit. This makes"}
+{"type":"text","text":"existing behavior explicit rather than silently imposing a new production cap."}
+{"type":"break"}
+{"type":"text","text":"Trust award checkboxes persist for the game, including the thresholds already"}
+{"type":"text","text":"included in starting Mandate. They mirror the engine's retained award identities"}
+{"type":"text","text":"and remain separate from the resettable Era ledger. Reordered teaching, grouped"}
+{"type":"text","text":"Build instructions, and corrected aid text project these contracts to readers."}
+{"type":"text","text":"Historical exclusions are removed from teaching; historical evidence is unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Readable Era overviews"}
+{"type":"break"}
+{"type":"text","text":"The user wants the original lore with a light narrative touch. `world.md`"}
+{"type":"text","text":"therefore presents four Era overviews as a past-tense retrospective from 2038."}
+{"type":"text","text":"Concrete examples and causal transitions give the overview a game-setting"}
+{"type":"text","text":"introduction, while unfamiliar terms are explained in ordinary language. All original technologies, institutional consequences, and six"}
+{"type":"text","text":"fictional institutions remain explicit. A recurring family, dialogue, and plot"}
+{"type":"text","text":"are not part of this presentation. Endings describe independent outcomes in the same past tense."}
+{"type":"break"}
+{"type":"field","key":"The earlier duplication cleanup remains","space":" ","value":"one source for extended setting prose,"}
+{"type":"text","text":"one introduction and motto per institution, compact Era panels, and Headline"}
+{"type":"text","text":"events with quotes and effects. Writing notes follow the fiction. The guided"}
+{"type":"text","text":"match retains its route; obsolete standalone lesson files remain removed."}
+{"type":"break"}
+{"type":"text","text":"The site home and documentation overview each present a title and a single list"}
+{"type":"text","text":"of links. Section groups, card descriptions, promotional introductions, and"}
+{"type":"text","text":"visible build metadata have been removed from those indexes. Existing pages"}
+{"type":"text","text":"remain available; release identity remains in build receipts."}
+{"type":"break"}
+{"type":"text","text":"Executable `0.15.6` and candidate `0.9.0-rc.7-test` record the revised prose and"}
+{"type":"text","text":"indexes. Engine identity `0.17.4` records the site-builder change. Game mechanics,"}
+{"type":"text","text":"timing, costs, scoring, and ending conditions are unchanged. These are editorial"}
+{"type":"text","text":"and presentation changes, not a balance promotion."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"One ruleset — 2026-09-05"}
+{"type":"break"}
+{"type":"text","text":"The user selected removal of the alternate play layer. The game now uses a"}
+{"type":"text","text":"fixed map, local Power, twenty-four Headlines, and three player-aid panels."}
+{"type":"text","text":"Mode selection, extra infrastructure components, market requests, map ballots,"}
+{"type":"text","text":"and the supplemental Headline procedures are removed from authored sources,"}
+{"type":"text","text":"runtime, and generated references. Retired selectors fail before play begins."}
+{"type":"break"}
+{"type":"text","text":"This removes the former extension while preserving the ordinary game's costs,"}
+{"type":"text","text":"scoring, faction authority, and four-Era progression. Shared scenario notes"}
+{"type":"text","text":"remain with surviving components; unique themes are carried by their existing"}
+{"type":"text","text":"Era framing. Historical releases retain their original rules and evidence."}
+{"type":"text","text":"This user-selected change makes no claim about measured balance or human"}
+{"type":"text","text":"teachability."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authoring consolidation — 2026-09-05"}
+{"type":"break"}
+{"type":"text","text":"Game procedures, map instructions, component states, and supported inventory"}
+{"type":"text","text":"prose now share one authored rulebook. Named excerpts generate the compact Core"}
+{"type":"text","text":"Rules and detailed references. Component records continue to own exact effects;"}
+{"type":"text","text":"reference layouts arrange those fields without rewriting them. The editing and"}
+{"type":"text","text":"build map is `content/README.md`."}
+{"type":"break"}
+{"type":"text","text":"This changes authoring ownership and generated presentation, with no changes to"}
+{"type":"text","text":"selected mechanics, simulation code, or browser implementation. Runtime content"}
+{"type":"text","text":"changes only in release metadata. New local release identities preserve the"}
+{"type":"text","text":"previous immutable bundles; this is not a balance promotion or publication."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Product identity"}
+{"type":"break"}
+{"type":"text","text":"Mandate 2038 is a competitive institutional strategy game that also produces a"}
+{"type":"text","text":"shared future. Its durable pillars are:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"six Core Actions with only three selections each Era;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"simultaneous commitment followed by spatial resolution;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a modular hex economy without combat or elimination;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"push-your-luck Research;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"asymmetric institutions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"negotiated infrastructure and public risk;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"four Eras that escalate from credible controversy to solemn absurdity;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"optional AGI rather than compulsory graduation; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"separate institutional and civilizational outcomes."}
+{"type":"break"}
+{"type":"text","text":"New systems are frozen until the controlled four-player test supplies evidence."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Supported player counts"}
+{"type":"break"}
+{"type":"text","text":"The selected product permits two through five players and suggests three, four,"}
+{"type":"text","text":"and five. Four players is"}
+{"type":"text","text":"the authoritative balance configuration because it preserves negotiation,"}
+{"type":"text","text":"spatial competition, and clean parity while keeping sequential resolution"}
+{"type":"text","text":"bounded. Three and five players remain complete games, not variants: every"}
+{"type":"text","text":"selected four-player change must be rerun at both counts and rejected if it"}
+{"type":"text","text":"creates a credible integrity, faction, seat, strategy, negotiation, or"}
+{"type":"text","text":"congestion regression. Two players remains a playable exploratory"}
+{"type":"text","text":"configuration whose reports are non-promotional diagnostics until it receives"}
+{"type":"text","text":"its own evidence contract. Six players is unavailable; old reports remain historical."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Selected complexity contract"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"ReAct: Reason → Act → Observe"}
+{"type":"break"}
+{"type":"text","text":"Every ordinary turn uses one visible grammar. Availability is checked at"}
+{"type":"text","text":"selection; assignment, targets, payment, risk, and exhaustion resolve using the"}
+{"type":"text","text":"current board. The six Core Actions are the complete menu. Build alone permits"}
+{"type":"text","text":"a Facility followed by one project from the same assignment."}
+{"type":"break"}
+{"type":"text","text":"This preserves difficult opportunity costs while reducing procedural lookup."}
+{"type":"text","text":"The challenge should come from choosing among scarce capabilities, not from"}
+{"type":"text","text":"discovering a new resolution sequence on every card."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"One visible exception per authority layer"}
+{"type":"break"}
+{"type":"text","text":"An ordinary action may combine its printed rule, one destination bonus, each applicable"}
+{"type":"text","text":"faction modifier, and applicable global state. Persistent Headlines use"}
+{"type":"text","text":"physical reminders. Every exception has a timing window. A current Headline"}
+{"type":"text","text":"overrides an older global effect only when both alter the same field."}
+{"type":"break"}
+{"type":"text","text":"Tactics remain a deferred module because the baseline already contains enough"}
+{"type":"text","text":"variation to test the central engine."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Eras teach the game"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Progress:** Agent assignment, Core Actions, Research, Facilities, Customers, and"}
+{"type":"text","text":"  Scrutiny."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Capacity:** Generators, Mega-Clusters, and early Programs."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Authority:** persistent agreements and competing public realities."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Continuity:** Fusion, scored AGI, and the civilizational ending."}
+{"type":"break"}
+{"type":"text","text":"Later systems remain visible from setup, but the Current Era panel is the sole unlock"}
+{"type":"text","text":"authority."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Presentation cannot create a new phase"}
+{"type":"break"}
+{"type":"text","text":"ReAct names Reason, Act, and Observe within the existing turn. It creates no"}
+{"type":"text","text":"extra event, reward, reaction window, or phase. Production reads current"}
+{"type":"text","text":"connections, produces, and resolves partnerships. Era IV recognition precedes"}
+{"type":"text","text":"the final Audit and ordinary Mandate scoring."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Mandate stays public"}
+{"type":"break"}
+{"type":"text","text":"Customers, Capability thresholds, Trust thresholds, Era Mandates, Fusion, and"}
+{"type":"text","text":"faction awards score when they occur. Facilities and control create"}
+{"type":"text","text":"position and production rather than receiving automatic endgame points. Final"}
+{"type":"text","text":"calculation applies the offline penalty and ordinary score tie breakers."}
+{"type":"text","text":"Public AGI recognition has already awarded its fixed Mandate before the Audit."}
+{"type":"break"}
+{"type":"text","text":"This makes negotiation legible and lets every simulated score change retain a"}
+{"type":"text","text":"specific source."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Selected spatial contract"}
+{"type":"break"}
+{"type":"text","text":"The game uses nineteen tiles in a complete radius-two hexagon:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Frontier at the center with no Facility spaces;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"six shuffled inner-ring tiles; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"twelve shuffled outer-ring tiles."}
+{"type":"break"}
+{"type":"text","text":"The inner ring contains Research, Cloud, Foundry, Capital, Talent, and Grid."}
+{"type":"text","text":"The outer ring contains two each of Research, Cloud, Consumer, Media,"}
+{"type":"text","text":"Government, and Renewable. Every non-Frontier tile has two Facility spaces."}
+{"type":"text","text":"The complete ring preserves exact sixfold geometry, removes empty perimeter"}
+{"type":"text","text":"positions, and keeps every action category reachable."}
+{"type":"break"}
+{"type":"field","key":"Power delivery is local","space":" ","value":"a Generator can power its owner’s Facilities on its"}
+{"type":"text","text":"own hex or an adjacent hex. The starting grid powers its assigned Facility."}
+{"type":"text","text":"Generators and Mega-Clusters unlock in Era II. The randomized jurisdiction"}
+{"type":"text","text":"remains fixed for all four Eras."}
+{"type":"break"}
+{"type":"text","text":"Fusion deliberately occupies one of the Grid tile’s three Generator slots."}
+{"type":"text","text":"Filling those slots can deny Fusion; the first controlled test must measure"}
+{"type":"text","text":"whether that creates meaningful spatial competition or an accidental lockout."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Selected interaction contract"}
+{"type":"break"}
+{"type":"text","text":"One immediate resource trade may occur before a player’s resolution: offer"}
+{"type":"text","text":"exactly one Runway for one Compute, or the reverse, to a named counterparty."}
+{"type":"text","text":"The counterparty accepts or rejects. Influence is required to propose or"}
+{"type":"text","text":"terminate a persistent Joint Venture and to change Trust or Scrutiny."}
+{"type":"break"}
+{"type":"text","text":"Influence is an action, not a component supply. The acting Agent must be assigned"}
+{"type":"text","text":"at Media, Government, or Capital to change Trust or Scrutiny. Political control"}
+{"type":"text","text":"counts each Agent and Facility as one presence; ties remain"}
+{"type":"text","text":"uncontrolled. A Joint Venture must be proposed or terminated by an acting piece"}
+{"type":"text","text":"at one of the player’s Facilities. Joint Ventures use numbered neutral host"}
+{"type":"text","text":"pairs. Their operation depends on printed range and current Generator connections."}
+{"type":"break"}
+{"type":"text","text":"Promises about later turns are not binding. The game supports negotiation"}
+{"type":"text","text":"without requiring a general contract-enforcement system."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Rule-change register"}
+{"type":"break"}
+{"type":"text","text":"The generated [rule-change register](../dist/review/docs/rule-change-register.md)"}
+{"type":"text","text":"records decisions and implementation state. The game has one ruleset; the"}
+{"type":"text","text":"register does not offer selectable combinations of procedures."}
+{"type":"break"}
+{"type":"text","text":"Future complexity reductions are governed by the"}
+{"type":"text","text":"[`complexity-reduction-protocol.md`](complexity-reduction-protocol.md). The"}
+{"type":"field","key":"August 2026 package established the previous baseline","space":" ","value":"one location-defined Generator,"}
+{"type":"text","text":"presence-only politics, two programs per Faction, removal of seven stored-token"}
+{"type":"text","text":"families, and one set of local Power and interaction procedures."}
+{"type":"text","text":"The register records them as accepted current decisions."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Selected risk and ending contract"}
+{"type":"break"}
+{"type":"text","text":"Audit draws scale by player count. Scrutiny beyond a player’s ten physical"}
+{"type":"text","text":"cubes immediately becomes a Runway-or-Trust penalty. Era IV Audit converts"}
+{"type":"text","text":"risk into Runway or Mandate loss so late exposure remains consequential."}
+{"type":"break"}
+{"type":"text","text":"AGI is an optional public achievement after Era IV Production. Qualification"}
+{"type":"text","text":"uses Capability, connected Facilities, and Trust; payment consumes Compute and"}
+{"type":"text","text":"awards fixed Mandate plus Scrutiny before the Audit. Each institution may"}
+{"type":"text","text":"declare once. The final Mandate winner uses the ordinary tie breakers; recognized"}
+{"type":"text","text":"AGI selects the separate World Ending axis and never replaces that winner."}
+{"type":"text","text":"The ending is Open only when collective Trust improves beyond setup by the"}
+{"type":"text","text":"player count and unresolved Systemic Risk remains below the player count."}
+{"type":"text","text":"Winning and building the preferable future remain separate achievements."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Selected content boundary"}
+{"type":"break"}
+{"type":"text","text":"Dovetalis Labs, Loopfold AI, Mirevanta Works, Kestralyn, Orisonix, and"}
+{"type":"text","text":"Corthaven are the canonical fictional institutions. Stable institutional IDs"}
+{"type":"text","text":"remain internal compatibility keys for simulations, saved games, and balance"}
+{"type":"text","text":"evidence; they are not player-facing aliases."}
+{"type":"break"}
+{"type":"text","text":"The institutions and their CEOs are fictional. They must not imply endorsement"}
+{"type":"text","text":"or turn a Headline into a factual accusation. Commercial publication remains a"}
+{"type":"text","text":"separate decision requiring appropriate legal review."}
+{"type":"break"}
+{"type":"text","text":"The tone is solemn institutional absurdity. Early controversies must have"}
+{"type":"text","text":"credible benefits and harms. Later effects may become polarized and alarming,"}
+{"type":"text","text":"but the dystopia must emerge from defensible local decisions."}
+{"type":"break"}
+{"type":"text","text":"Rules titles, display titles, rules text, flavor, and art direction remain"}
+{"type":"text","text":"separate fields. Flavor never creates a mechanic."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Baseline exclusions"}
+{"type":"break"}
+{"type":"text","text":"The following material exists as design inventory but is not part of the"}
+{"type":"text","text":"controlled `0.8.0-rc.19-test` test:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Tactic cards;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"secret objectives;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Specialist and Patron cards;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"final art and production layouts; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"autonomous promotion of optimizer output into canonical rules."}
+{"type":"break"}
+{"type":"text","text":"Evidence from a run that includes an excluded module must name that variant."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Implementation status"}
+{"type":"break"}
+{"type":"text","text":"Executable game `0.19.1` implements `0.11.0-rc.3-test` under coverage"}
+{"type":"text","text":"`react-agent-assignments-v1`: direct persistent Agent assignments, speculative"}
+{"type":"text","text":"selection, unprotected Research with printed faction exceptions, current local"}
+{"type":"text","text":"Power connections, and optional AGI recognition scored within Mandate. The"}
+{"type":"text","text":"nineteen-hex board, six Core Actions, Facility-then-project Build, immediate"}
+{"type":"text","text":"Headlines, one permanent ability per faction, forty-card Training deck, solo"}
+{"type":"text","text":"Mega-Clusters, one direct 1-for-1 trade, and automatic Audit remain."}
+{"type":"break"}
+{"type":"text","text":"Browser-native deterministic play, server-backed LLM play, replay, policies,"}
+{"type":"text","text":"and Monte Carlo share that contract. The published root now presents the"}
+{"type":"text","text":"playable game as its primary action. The public deployment now contains only"}
+{"type":"text","text":"the public playtest allowlist; complete documentation, evidence, simulation,"}
+{"type":"text","text":"and deferred content remain in a separately built internal review artifact."}
+{"type":"break"}
+{"type":"text","text":"Candidate `0.8.0-rc.19-test` changes no physical mechanic from rc.18."}
+{"type":"text","text":"Executable `0.14.18` keeps the thematic Bible as the sole editorial authority"}
+{"type":"text","text":"and the Era situation ledger as its machine-enforced traceability projection."}
+{"type":"text","text":"Deployment profiles now own their exact web and Lab source allowlists; the"}
+{"type":"text","text":"validator derives their import and runtime-data closure before the builder may"}
+{"type":"text","text":"publish. The public browser receives required Programs and match copy while"}
+{"type":"text","text":"deferred Tactics and secret objectives remain excluded."}
+{"type":"break"}
+{"type":"text","text":"Candidate `0.8.0-rc.18-test` changes no physical mechanic from rc.17."}
+{"type":"text","text":"Executable `0.14.17` adds the machine-enforced Era situation ledger, binds all"}
+{"type":"text","text":"62 current Era-bearing surfaces exactly once, rejects deferred material in the"}
+{"type":"text","text":"public baseline, and makes Firebase publish only the public playtest profile."}
+{"type":"text","text":"The complete internal review profile is explicitly non-deployable because it"}
+{"type":"text","text":"has no access control."}
+{"type":"break"}
+{"type":"text","text":"Candidate `0.8.0-rc.17-test` changes no physical mechanic from rc.16."}
+{"type":"text","text":"Executable `0.14.16` binds the published root to the canonical browser icon so"}
+{"type":"text","text":"the live navigation and game journey complete without a failed asset request."}
+{"type":"break"}
+{"type":"text","text":"Candidate `0.8.0-rc.16-test` changed no physical mechanic from rc.15."}
+{"type":"text","text":"Executable `0.14.15` published the complete browser-module closure required by"}
+{"type":"text","text":"the selected-rules game. Physical Chrome must populate both setup selectors"}
+{"type":"text","text":"and begin a game without a failed module request before deployment."}
+{"type":"break"}
+{"type":"text","text":"Candidate `0.8.0-rc.15-test` changed no physical mechanic from rc.14."}
+{"type":"text","text":"Executable `0.14.14` corrected the generated decision prose for the Public"}
+{"type":"text","text":"Capability Covenant and Reorganization, removed unreachable joint-funding"}
+{"type":"text","text":"choices from the solo Mega-Cluster contract, and made the deferred cooling"}
+{"type":"text","text":"corridor remain explicitly wartime. Every current player-facing source is"}
+{"type":"text","text":"regenerated from the content graph. No balance or physical-play evidence"}
+{"type":"text","text":"transfers merely because the prose and published navigation changed."}
+{"type":"break"}
+{"type":"text","text":"Candidate `0.8.0-rc.14-test` changes no physical mechanic from rc.13."}
+{"type":"text","text":"Executable `0.14.13` preserves every stable component ID, rule, Era count, and"}
+{"type":"text","text":"Headline count while extending the canonical four-Era history. Progress now"}
+{"type":"text","text":"includes useful cybernetics and subscription biology. Capacity includes"}
+{"type":"text","text":"locally compliant robot congestion, biological utilities, and a jointly owned"}
+{"type":"text","text":"water bridge between states that remain at war. Authority adds licensed-organ"}
+{"type":"text","text":"testimony and machine-readable pollinator corridors. Continuity makes those"}
+{"type":"text","text":"systems a metropolitan nervous system and a living watershed seeking standing."}
+{"type":"text","text":"The lore contract binds each idea to an existing component or Era panel. No"}
+{"type":"text","text":"balance or physical-play evidence transfers merely because the prose changed."}
+{"type":"break"}
+{"type":"text","text":"Candidate `0.8.0-rc.13-test` changes no physical mechanic from rc.12."}
+{"type":"text","text":"Executable `0.14.12` preserves every stable component ID, rule, Era count, and"}
+{"type":"text","text":"Headline count while adding the Billion-Instance Bloom to Authority and making"}
+{"type":"text","text":"its sensor license the Continuity precedent for self-replicating maintenance."}
+{"type":"text","text":"The lore completeness contract now checks Era panels, actions, resources,"}
+{"type":"text","text":"locations, board motions, training faces, power contracts, factions,"}
+{"type":"text","text":"Headlines, Mandates, Programs, reference aids, world copy, endings, and every"}
+{"type":"text","text":"deferred card surface. No balance or physical-play evidence transfers merely"}
+{"type":"text","text":"because the prose changed."}
+{"type":"break"}
+{"type":"text","text":"Historical candidate `0.8.0-rc.12-test` changed no physical mechanic from"}
+{"type":"text","text":"rc.11. Executable `0.14.11` made the Thematic Content Bible the sole lore"}
+{"type":"text","text":"authority. The former scratchpad's placement decisions, research boundaries,"}
+{"type":"text","text":"and retained backlog moved into the Bible; the parallel source and orphaned"}
+{"type":"text","text":"rendered page were removed. All twelve deferred Tactics, twelve reserve"}
+{"type":"text","text":"Specialists, and eighteen Secret Objectives expressed the same four-Era causal"}
+{"type":"text","text":"history without entering baseline play. The playable browser and documentation"}
+{"type":"text","text":"index adopted the current box premise."}
+{"type":"break"}
+{"type":"text","text":"Historical candidate `0.8.0-rc.11-test` changed no physical mechanic from"}
+{"type":"text","text":"rc.10. Executable `0.14.10` preserved every stable Headline and Program ID, rules"}
+{"type":"text","text":"effect, profile boundary, Era count, card count, and unlock timing while"}
+{"type":"text","text":"completing the selected four-Era narrative across the world primer, endings,"}
+{"type":"text","text":"Programs, Mandates, faction surfaces, companions, and published galleries. The"}
+{"type":"text","text":"retained internal Program ID `open_weights` now presents as Public Capability"}
+{"type":"text","text":"Covenant in Authority; strategic Open Weights remains a Progress Headline."}
+{"type":"text","text":"Firebase publication copies only graph-declared runtime artifacts, preventing"}
+{"type":"text","text":"ignored legacy projections from remaining publicly addressable. Existing"}
+{"type":"text","text":"balance evidence remains evidence for the unchanged mechanics; it does not"}
+{"type":"text","text":"validate the new prose, tone, or commercial presentation."}
+{"type":"break"}
+{"type":"text","text":"Mechanics projection contract v2 also removes Headline newswire, quotation,"}
+{"type":"text","text":"labels, and other presentation-only fields from the mechanics fingerprint. The"}
+{"type":"text","text":"historical v1 fingerprint included those fields, so its digest cannot be"}
+{"type":"text","text":"compared directly with v2. Reprojecting the `0.14.8` and `0.14.9` rulesets"}
+{"type":"text","text":"through v2 produces the same mechanics digest. Ruleset, playtest-kit, content,"}
+{"type":"text","text":"and engine identities still change and remain separately attributable."}
+{"type":"break"}
+{"type":"text","text":"Historical candidate `0.8.0-rc.10-test` and executable `0.14.9` preserved every"}
+{"type":"text","text":"stable Headline ID and mechanic while replacing the four Era panels and all"}
+{"type":"text","text":"twenty-four Headline presentations. That release established the selected arc"}
+{"type":"text","text":"but left the Era III Program name and several published narrative surfaces"}
+{"type":"text","text":"inconsistent with it."}
+{"type":"break"}
+{"type":"text","text":"Historical candidate `0.8.0-rc.9-test` and executable `0.14.8` aligned the"}
+{"type":"text","text":"release declaration and version-independent contract tests without changing a"}
+{"type":"text","text":"setup value, Core Action, score, component, or Headline mechanic."}
+{"type":"break"}
+{"type":"text","text":"Historical candidate `0.8.0-rc.8-test` and executable `0.14.7` carried exact"}
+{"type":"text","text":"profile-artifact paths and byte hashes into"}
+{"type":"text","text":"the unified balance matrix, retained the complete executed ecology, and rejected"}
+{"type":"text","text":"source/profile identity mismatches before a holdout started. No setup value,"}
+{"type":"text","text":"Core Action, score, or component changed."}
+{"type":"break"}
+{"type":"text","text":"Historical candidate `0.8.0-rc.7-test` and executable `0.14.6` let strategy"}
+{"type":"text","text":"evolution inject exact frozen opponent"}
+{"type":"text","text":"profile artifacts. It validates profile identity, rejects duplicate and unknown"}
+{"type":"text","text":"overrides, executes the complete substituted profiles, and records their source"}
+{"type":"text","text":"paths, byte hashes, snapshots, and strategy fingerprints. This closes the gap"}
+{"type":"text","text":"between a training ecology's opponent IDs and the exact policy versions used by"}
+{"type":"text","text":"its intended holdout. No setup value, Core Action, score, or component changes."}
+{"type":"break"}
+{"type":"text","text":"Historical candidate `0.8.0-rc.6-test` and executable `0.14.5` made strategy"}
+{"type":"text","text":"evolution distribute each focal-seat match budget across every circular"}
+{"type":"text","text":"opponent window. It can calibrate three-, four-,"}
+{"type":"text","text":"and five-player fields together against their separate neutral shares, ranks"}
+{"type":"text","text":"the largest target miss before mean miss and fitness, and records every roster"}
+{"type":"text","text":"window in the report. The historical fixed-window mode remains available only"}
+{"type":"text","text":"to reconstruct diagnostics. This engine correction changes no starting"}
+{"type":"text","text":"resource, Core Action, scoring rule, or physical component."}
+{"type":"break"}
+{"type":"text","text":"Historical candidate `0.8.0-rc.5-test` and executable `0.14.4` made every"}
+{"type":"text","text":"simulation placement measure follow the authoritative institutional winner,"}
+{"type":"text","text":"including an AGI declaration that replaces the provisional Mandate result."}
+{"type":"text","text":"Mandate remains a separately reported score."}
+{"type":"text","text":"This corrects matchup, rank, supplier-finish, and paired-rule evidence without"}
+{"type":"text","text":"changing any playable number or action."}
+{"type":"break"}
+{"type":"text","text":"Historical candidate `0.8.0-rc.4-test` and executable `0.14.3` added"}
+{"type":"text","text":"profile-scoped Action and Mandate-source telemetry. Their reports retain that"}
+{"type":"text","text":"identity; reports using raw Mandate as final placement require the disposition"}
+{"type":"text","text":"recorded in their tracked receipt."}
+{"type":"break"}
+{"type":"text","text":"Historical `0.13.7` / `0.7.0-rc.13-test` evidence retains its exact old"}
+{"type":"text","text":"identity. It does not qualify this redesigned map, component set, action"}
+{"type":"text","text":"eligibility, Audit, or endgame."}
+{"type":"break"}
+{"type":"text","text":"Synchronization is implementation proof, not balance proof. Structured"}
+{"type":"text","text":"balance numbers remain hypotheses until a tracked study receipt replaces their"}
+{"type":"text","text":"provenance."}
+{"type":"break"}
+{"type":"text","text":"The `0.11.0` / `0.7.0-rc.4-test` correction made eligibility explicit:"}
+{"type":"text","text":"select only an Action that resolves from current state or can become legal"}
+{"type":"text","text":"through one accepted immediate trade before Act. Simultaneous target loss and"}
+{"type":"text","text":"a rejected required trade still create real commitment risk. Purely impossible"}
+{"type":"text","text":"choices no longer masquerade as strategy. The same executable evaluates an"}
+{"type":"text","text":"immediate trade as one complete exchange, creates post-Act offers from the"}
+{"type":"text","text":"post-action resource state, and executes declared persona partner, placement,"}
+{"type":"text","text":"and resource preferences. The v10 Codex session motivated this correction but"}
+{"type":"text","text":"does not establish balance or human teachability."}
+{"type":"break"}
+{"type":"text","text":"The `0.13.0` / `0.7.0-rc.6-test` candidate replaces the rejected fixed gate"}
+{"type":"text","text":"with four secret Era Dossier choices and the physical Prediction Bag. It also"}
+{"type":"text","text":"removes Declare AGI from the Escalation deck and removes persistent Grid-Ready"}
+{"type":"text","text":"state. The executable behavior is synchronized, but Dossier bluffing, final"}
+{"type":"text","text":"Audit pressure, perceived fairness, and AGI frequency remain unmeasured."}
+{"type":"break"}
+{"type":"text","text":"The `0.12.0` / `0.7.0-rc.5-test` fixed-gate candidate is retained only as"}
+{"type":"text","text":"historical evidence. It used a five-percent gate and fourth-power Mandate"}
+{"type":"text","text":"selection; those rules are not part of the current game."}
+{"type":"break"}
+{"type":"text","text":"The `0.10.2` / `0.7.0-rc.3-test` alignment patch changes no mechanic or"}
+{"type":"text","text":"number. It makes the selected integrated physical state authoritative in the"}
+{"type":"text","text":"machine-readable player supply and synchronizes component inventories,"}
+{"type":"text","text":"Power language, and the explicitly unmeasured complexity forecast. The"}
+{"type":"text","text":"renamed supply and round fields are contract corrections, not new pieces or"}
+{"type":"text","text":"new procedures."}
+{"type":"break"}
+{"type":"text","text":"The `0.10.1` / `0.7.0-rc.2-test` precision patch changes no mechanic or"}
+{"type":"text","text":"number. It prints final Generator prices on their only legal Energy districts,"}
+{"type":"text","text":"removes the obsolete Energy discounts, describes Faction programs and Power"}
+{"type":"text","text":"local Power eligibility, and uses"}
+{"type":"text","text":"Escalation availability on one faction-board track everywhere. It also removes"}
+{"type":"text","text":"duplicate loose-component descriptions created by the selected double-sided"}
+{"type":"text","text":"and track-based physical forms."}
+{"type":"break"}
+{"type":"text","text":"That historical synchronized rules candidate promoted the accepted simplification"}
+{"type":"text","text":"package. It removes one Generator and all Influence cubes from every faction"}
+{"type":"text","text":"set, reduces printed Faction programs from twenty-four to twelve, and removes"}
+{"type":"text","text":"Market Access, Build discounts, Policy Shields, Economic Benchmarks, Experts,"}
+{"type":"text","text":"Spotlight, and Public Research Grants. Useful effects resolve immediately as"}
+{"type":"text","text":"Runway, Compute, Trust, Scrutiny removal, movement, Team recruitment, or"}
+{"type":"text","text":"Mandate. This synchronization proves implementation integrity only; new human"}
+{"type":"text","text":"and paired simulation evidence must establish balance, negotiation quality,"}
+{"type":"text","text":"and teachability."}
+{"type":"break"}
+{"type":"text","text":"The `0.9.1` / `0.6.0-rc.2-test` advancement also changes no physical rule. It"}
+{"type":"text","text":"corrects the executable selection contract so every unused Core Action and"}
+{"type":"text","text":"every unlocked, unspent Escalation remains legally selectable even when it has"}
+{"type":"text","text":"no current resolution. Resolution metadata lets deterministic policies avoid"}
+{"type":"text","text":"known dead choices without deleting them. A blocked selection exhausts, and a"}
+{"type":"text","text":"blocked Escalation spends its availability, exactly as the physical commitment rule"}
+{"type":"text","text":"requires. Because legal decision packets and deterministic sampling change,"}
+{"type":"text","text":"earlier simulation remains historical evidence rather than balance authority"}
+{"type":"text","text":"for this executable."}
+{"type":"break"}
+{"type":"text","text":"The `0.9.0` / `0.6.0-rc.1-test` advancement changed the interaction and map"}
+{"type":"text","text":"procedures. Those historical rules and reports do not qualify the current"}
+{"type":"text","text":"ruleset; immutable releases retain the exact earlier contracts."}
+{"type":"break"}
+{"type":"text","text":"The `0.8.34` / `0.5.0-rc.34-test` advancement changes no legal action, cost,"}
+{"type":"text","text":"resource value, Mandate award, faction ability, setup, or end condition. It"}
+{"type":"text","text":"adds simulation-only Deal Flow conversion attribution and a fingerprinted"}
+{"type":"text","text":"deterministic Coalition policy treatment for a preregistered diagnostic. The"}
+{"type":"text","text":"physical-candidate suffix advances only to preserve immutable synchronized"}
+{"type":"text","text":"release identity; it is not a balance-rule revision."}
+{"type":"break"}
+{"type":"text","text":"`0.5.0-rc.20-test` selected the historical clarification that ring rotation was district"}
+{"type":"text","text":"movement rather than Facility relocation for the then-current Grid-Ready rule, the"}
+{"type":"text","text":"two-source Power inventory, and the evidence-selected rule that Everybody Gets"}
+{"type":"text","text":"a GPU scores one Mandate per four rivals. It promotes four controlled"}
+{"type":"field","key":"conversion changes from the winning-path tolerance confirmation","space":" ","value":"Demis scores"}
+{"type":"text","text":"less public Mandate at Capability nine and twelve except for five-player"}
+{"type":"text","text":"Capability twelve; Elon scores one Mandate only when Industrial Velocity"}
+{"type":"text","text":"actually reduces a completed Facility’s cost; Jensen’s New Architecture"}
+{"type":"text","text":"self-Compute follows accepted licenses with no automatic base; and Customers"}
+{"type":"text","text":"four and five score one Mandate each while retaining full income. Every other"}
+{"type":"text","text":"numerical rule is frozen pending human evidence."}
+{"type":"text","text":"That Grid-Ready rule was removed in `0.7.0-rc.6-test`. Later revisions also"}
+{"type":"text","text":"removed the alternate map and market procedures."}
+{"type":"break"}
+{"type":"text","text":"`0.5.0-rc.21-test` changes no playable rule from rc.20. Executable `0.8.20`"}
+{"type":"text","text":"adds complete realized-value telemetry for Emergency Pause, Audited Deployment,"}
+{"type":"text","text":"and Responsible Scaling. The corrected fresh-seed faction swaps reject a"}
+{"type":"text","text":"universal Dario nerf or Sam buff because the Dario effect reverses by backend"}
+{"type":"text","text":"and negotiation-aware Sam is approximately neutral against Mark."}
+{"type":"break"}
+{"type":"text","text":"`0.5.0-rc.22-test` changes no playable rule from rc.21. Executable `0.8.21`"}
+{"type":"text","text":"adds per-opponent persona/backend selection to interactive play and an"}
+{"type":"text","text":"origin-restricted, token-paired localhost bridge for the deployed browser."}
+{"type":"text","text":"Every LLM opponent receives an independent bounded decision budget and"}
+{"type":"text","text":"deterministic fallback. This is runtime access and policy configuration, not a"}
+{"type":"text","text":"board-game mechanics or balance change."}
+{"type":"break"}
+{"type":"text","text":"`0.5.0-rc.23-test` changes no playable rule from rc.22. Executable `0.8.22`"}
+{"type":"text","text":"corrects the deployed Simulation Lab’s player-count DOM binding discovered by"}
+{"type":"text","text":"the live HTTPS-to-localhost browser check."}
+{"type":"break"}
+{"type":"text","text":"`0.5.0-rc.24-test` changes no playable rule from rc.23. Executable `0.8.23`"}
+{"type":"text","text":"makes weighted and greedy interactive opponents execute directly in the"}
+{"type":"text","text":"browser. The token-paired localhost bridge remains optional and is selected"}
+{"type":"text","text":"only for Claude, Codex, hybrid opponents, or server-backed Simulation Lab"}
+{"type":"text","text":"jobs. The browser imports the same match, decision, persona, and deterministic"}
+{"type":"text","text":"policy modules as the Node executable; this is a deployment/runtime correction,"}
+{"type":"text","text":"not a board-game mechanics or balance change."}
+{"type":"break"}
+{"type":"text","text":"The rc.17 physical candidate has no mechanics delta from rc.16. It exists"}
+{"type":"text","text":"because the synchronized evidence documents and executable harness changed;"}
+{"type":"text","text":"the immutable rc.16 bundle and every report attributed to executable `0.7.1`"}
+{"type":"text","text":"remain historical evidence."}
+{"type":"break"}
+{"type":"text","text":"The rc.18 candidate likewise changes no playable physical rule from rc.17. It"}
+{"type":"text","text":"synchronizes the fresh-seed-validated Trust Governor and Power Broker profiles"}
+{"type":"text","text":"with executable `0.7.4`, giving subsequent faction probes a clean,"}
+{"type":"text","text":"reconstructable evidence identity."}
+{"type":"break"}
+{"type":"text","text":"The rc.19 candidate changes no playable physical rule from rc.18. Executable"}
+{"type":"text","text":"`0.7.5` adds the staged AGI funnel, realized faction-ability values,"}
+{"type":"text","text":"player-count-specific outcome summaries, and preregistered common-seed faction"}
+{"type":"text","text":"swaps. These are evidence instruments, not rule changes."}
+{"type":"break"}
+{"type":"text","text":"The `0.5.0-rc.24-test` candidate and executable `0.8.23` retain the three- to"}
+{"type":"text","text":"five-player product boundary, make four players the balance authority, and"}
+{"type":"text","text":"require three/five regression coverage. Their playable mechanics are identical"}
+{"type":"text","text":"to rc.20 and executable `0.8.19`."}
+{"type":"break"}
+{"type":"text","text":"Executable `0.8.22` also preserves identity classification:"}
+{"type":"text","text":"`dist/runtime/simulation-copy.json` is evidence-boundary copy, not a playable rules"}
+{"type":"text","text":"input. It now contributes to the playtest-kit fingerprint instead of the"}
+{"type":"text","text":"ruleset and mechanics fingerprints. The new fingerprint is therefore a"}
+{"type":"text","text":"deliberate identity rebaseline, not evidence of a gameplay delta."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Unified evidence-frame decision"}
+{"type":"break"}
+{"type":"text","text":"Automated evidence is one sampled seven-factor frame rather than separately"}
+{"type":"text","text":"labeled “diverse” and “cooperative” batches. Cooperation is classified after a"}
+{"type":"text","text":"match from promises, betrayals, trades, causal Power support, and supplier"}
+{"type":"text","text":"placement. Sparse cells are shrunk before interpretation, while a"}
+{"type":"text","text":"multiplicity-safe bounded confidence sequence supplies the conservative"}
+{"type":"text","text":"threshold gate."}
+{"type":"break"}
+{"type":"text","text":"Adaptive allocation may choose where to sample next, but it cannot change the"}
+{"type":"text","text":"registered outcome, threshold, or interpretation boundary. Best-response"}
+{"type":"text","text":"mutation is a diagnostic slice, never a balance authority. Claude or Codex"}
+{"type":"text","text":"appears only in a committed, explicitly authorized, decision-capped holdout;"}
+{"type":"text","text":"fresh calls test robustness and read-only cached calls test reproducibility."}
+{"type":"text","text":"Strict provider schemas require every declared output field while nullable"}
+{"type":"text","text":"commentary fields remain semantically optional. Failed calls retain attempted"}
+{"type":"text","text":"provider provenance through deterministic fallback. Fresh capture uses"}
+{"type":"text","text":"write-only cache mode so it cannot silently reuse an old answer; the paired"}
+{"type":"text","text":"replay uses read-only mode and fails on any missing decision."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Open evidence questions"}
+{"type":"break"}
+{"type":"text","text":"Measure before changing numbers:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Can unfamiliar four-player groups complete the game from the rulebook?"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Does the nineteen-tile map create useful spatial choice without eliminating"}
+{"type":"text","text":"  scarcity or creating compulsory routes?"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Does the fixed jurisdiction preserve satisfying spatial adaptation across all four Eras?"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Are non-declaration strategies competitive?"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Does emergency generation dominate after its actual Audit cost is attributed?"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Does Loopfold AI lead after each Production?"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Do paid Scientific Method banking, Orisonix crash retention, or the Research-campus banking bonus flatten Research risk?"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"How often do players forgo an immediate destination bonus to preserve district presence?"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Do all three Grid Generator slots fill before Era IV?"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Is Influence selected for genuine political choices rather than efficient"}
+{"type":"text","text":"  Trust scoring?"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Are Reorganization and Public Capability Covenant credible alternatives to their competing"}
+{"type":"text","text":"  Escalations?"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Does the Future Timeline produce a memorable history?"}
+{"type":"break"}
+{"type":"text","text":"Four players is the authoritative balance target. Three- and five-player"}
+{"type":"text","text":"quality, deferred modules, and numerical balance remain open until controlled"}
+{"type":"text","text":"evidence exists. Three and five are the suggested full formats and mandatory"}
+{"type":"text","text":"regression guards for any selected four-player change. Two players remains"}
+{"type":"text","text":"exploratory for balance evidence. Six-player play is unavailable."}
+{"type":"break"}
+{"type":"text","text":"The deterministic"}
+{"type":"text","text":"[`lean balance and cooperative-AGI study`](../evidence/studies/simulation/2026-07-26-lean-balance-and-cooperative-agi.md)"}
+{"type":"text","text":"observed rare rules-legal cooperative declarations and narrowed two large"}
+{"type":"text","text":"faction outliers. Its schema-v3 supplier attribution was not causal and is"}
+{"type":"text","text":"withdrawn; only clean schema-v4 runs may support supplier-viability claims."}
+{"type":"text","text":"Simulation still cannot settle human negotiation, teachability, or duration;"}
+{"type":"text","text":"those remain physical-test questions."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Blind-play closure decisions"}
+{"type":"break"}
+{"type":"text","text":"The current rules candidate closes the following previously implicit contracts:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The Card and Board Reference prints every Mandate minimum, every Faction ability’s"}
+{"type":"text","text":"  printed unlock Era and timing, and every Headline’s procedure. The Era IV card introduces only abilities printed as Era IV; the"}
+{"type":"text","text":"  Faction board remains authoritative for earlier abilities."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Facility 1 is always powered. Other Facilities use current own-Generator"}
+{"type":"text","text":"  adjacency for production, contracts, Headlines, qualification, and penalties."}
+{"type":"text","text":"  The shared ledger retains permanent Program use, the current Mandate criterion,"}
+{"type":"text","text":"  Setup Collective Trust, and final public recognition. Scored Mandate cards"}
+{"type":"text","text":"  remain face up as history."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Fusion has one dedicated shared marker and therefore one project. Mega-Cluster"}
+{"type":"text","text":"  construction is resolved in Initiative order; each Facility has one"}
+{"type":"text","text":"  Mega-Cluster host slot, hosts must be locally Power-eligible at proposal and"}
+{"type":"text","text":"  partner acceptance, and later projects recheck hosts and pair supply after"}
+{"type":"text","text":"  earlier accepted projects."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"An immediate trade is one bilateral exchange with exactly one positive named"}
+{"type":"text","text":"  resource line per side. Gifts, bundles, and future promises are not legal;"}
+{"type":"text","text":"  same-type exchanges are legal but do not trigger Dovetalis Deal Flow."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Frontier is never controlled and never counts toward the hex-category Mandate."}
+{"type":"text","text":"  Orisonix’s printed Safety cap is four. Dovetalis gains one Runway when its"}
+{"type":"text","text":"  Strategic Partnership forms. Influence Joint Venture proposals must use the"}
+{"type":"text","text":"  acting piece’s destination Facility."}
+{"type":"break"}
+{"type":"text","text":"<!-- decision-register:start -->"}
+{"type":"text","text":"This generated register records selected design decisions and their"}
+{"type":"text","text":"implementation state. The canonical procedures are in the Core Rules; exact"}
+{"type":"text","text":"component effects remain with their component records."}
+{"type":"text","text":"<!-- decision-register:end -->"}
+{"type":"break"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Full simplification candidate"}
+{"type":"break"}
+{"type":"field","key":"Decision ID","space":" ","value":"`user-selected-full-simplification`. The user requested the complete"}
+{"type":"text","text":"redesign after reviewing executable 0.15.6 and rules 0.9.0-rc.7-test. This is a"}
+{"type":"text","text":"user-selected structural candidate, not a promotion motivated by simulated wins."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Replace CEO and Team piece types with four identical Agents, two initially"}
+{"type":"text","text":"  deployed. Assign directly to any district, retaining presence. CEOs remain"}
+{"type":"text","text":"  faction characters. Organize recruits one Agent or relocates a Facility."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Check only card availability and unlocks at simultaneous selection. Assign,"}
+{"type":"text","text":"  pay, and choose targets during resolution. A blocked selection assigns and"}
+{"type":"text","text":"  exhausts. Preserve six Actions and three cycles in each of four Eras."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Remove universal Research Protection. Retain paid Scientific Method banking;"}
+{"type":"text","text":"  Orisonix retains one revealed Capability on a crash; Research districts add"}
+{"type":"text","text":"  one Capability on a bank. Special Training cards remain."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Replace numeric Power and snapshot authority with current local connections."}
+{"type":"text","text":"  Facility 1 stays powered; an own Generator connects its own and adjacent"}
+{"type":"text","text":"  districts. Mega-Clusters need two adjacent connected hosts, with no extra demand."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Recognize AGI after final Production at 9 Capability, 2 connected Facilities,"}
+{"type":"text","text":"  4 Trust, and a payment of 3 Compute. Award 4 Mandate and add 2 Scrutiny before"}
+{"type":"text","text":"  Audit. Every qualifying player may declare; ordinary final Mandate decides"}
+{"type":"text","text":"  the winner. Recognition persists through Audit and determines the AGI axis"}
+{"type":"text","text":"  of the separate World Ending."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Loopfold's Social Graph now gains one Runway on its first controlled Consumer"}
+{"type":"text","text":"  or Media Deployment in an Era. Orbital Compute relocates before assignment"}
+{"type":"text","text":"  and immediately produces only if connected. Reorganization reassigns Agents;"}
+{"type":"text","text":"  any recall leaves at least one deployed. Fusion is a second local connection"}
+{"type":"text","text":"  site with its existing cost and printed Mandate, subject to its shared supply."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Emergency Power Authority adds two Compute and one extra Scrutiny during"}
+{"type":"text","text":"  Production to institutions whose emergency Generator serves a Facility."}
+{"type":"text","text":"  The AGI Blog Post grants the Capability leader one Trust immediately; it"}
+{"type":"text","text":"  never changes the fixed recognition award. These replace retired subsystems."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Record named Program use in permanent six-box faction rows; returning the"}
+{"type":"text","text":"  two Era markers does not erase history. The turn aid applies all applicable"}
+{"type":"text","text":"  faction modifiers and excludes Tactics from baseline play."}
+{"type":"break"}
+{"type":"text","text":"All replacement values above are unbalanced test hypotheses. Validate rule and"}
+{"type":"text","text":"runtime agreement first; compare Research, Power, AGI, and Agent assignment"}
+{"type":"text","text":"separately against archived versions, then the combined candidate. At four"}
+{"type":"text","text":"players, human sessions must record rules questions, stopping decisions,"}
+{"type":"text","text":"Production handling, endgame explanation, and deliberately blocked selections."}
+{"type":"text","text":"Three- and five-player completion and faction integrity need separate evidence."}
+{"type":"text","text":"Simulation cannot establish teachability, enjoyment, or physical handling time."}
+{"type":"text","text":"Historical release bundles and previous evidence remain immutable."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Additive institutional vignettes"}
+{"type":"break"}
+{"type":"text","text":"On 2026-09-06 the user supplied seven additional situations spanning Progress, Capacity, Authority, and Continuity. Their full prose joins the existing World companion, with connective passages and shorter echoes on seven existing Headlines, four Mandates, and two Programs. Existing scenario definitions and Era causal threads gain the corresponding concepts; all earlier lore, card titles, quotations, effects, identities, and quantities remain. Biological hosts extend the fiction of Agents without changing their assignment rules. Orbital credits, forecasts, and bodily operating rights are setting material, not new resources or procedures."}
+{"type":"break"}
+{"type":"text","text":"Executable `0.16.1` and rules candidate `0.10.0-rc.2-test` record this content addition. The engine remains `0.18.0`; the mechanics are unchanged from executable `0.16.0`. Preservation checks compare the prior immutable bundle with the authored and generated content. This is a content release, with no new claim about balance or human playtest evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Review closure and Talent reassignment"}
+{"type":"break"}
+{"type":"text","text":"The review of commit `37745ed3` identified an incomplete transition. Commit `43557bd7` already synchronized Agent setup, speculative selection, Research, local connections, scored AGI, and the seven Era stories. This follow-up corrects surviving current-status and selection prose in the evidence and simulator documentation, while retaining historical receipts under their original identities. AGI labels and the automated AGI Candidate's instructions now describe scored recognition, immediate Compute trades, and connected Joint Ventures; they no longer teach Publication, winner replacement, or delivered Power."}
+{"type":"break"}
+{"type":"text","text":"The user-selected Talent change replaces executable `0.16.1`'s interim one-Runway production with one Agent reassignment. The selected-rules engine offers the same Agent/district combinations as ordinary assignment, including staying. Presence updates immediately; the reward grants no Action, destination bonus, exhaustion, or additional resource. Only connected Talent Facilities produce, in normal Production order; effects that invoke printed Facility production also invoke this reward. Joint Ventures continue to grant their printed contract resource rather than full host production."}
+{"type":"break"}
+{"type":"text","text":"Executable `0.17.0`, engine `0.19.0`, and candidate `0.10.0-rc.3-test` record this mechanical delta. The browser, simulator, generated tile/reference copy, and tests share that contract. The core-economy diagnostic remains a partial engine and explicitly excludes Talent reassignment. Physical components and supply counts need no change. No price, Research value, AGI threshold, or other balance parameter changes."}
+{"type":"break"}
+{"type":"text","text":"The World companion preserves every supplied vignette and the existing concepts, connects employment and intelligence access to later ownership, explains live-state migration limits alongside matter compilers, and keeps forecasts contested. The next human test records forgone destination benefits and preserved control. No human session or balance result is claimed by these implementation checks."}
+{"type":"break"}
+{"type":"text","text":"Validation also reproduced a pre-existing report-archive collision: parallel LLM fixture matches with the same seed, job label, and millisecond timestamp shared a temporary and final filename. Each archive now receives a unique suffix and always cleans its own temporary file. A concurrency regression checks that every report survives independently. This changes evidence storage, not simulated outcomes; the archive implementation is included in the release engine identity."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Three cuts candidate"}
+{"type":"break"}
+{"type":"text","text":"The user selected three further simplifications after reviewing executable 0.17.0: immediate Headlines, removal of Programs with a Facility-plus-project Build, and one permanent mechanical idea per faction. Implementation and isolated checks follow that order. Existing lore, current map, Agent presence, ordinary Research, shared risk, and scored AGI remain. No AGI qualification or general scoring value is lowered to compensate without evidence. This is a design candidate, not a measured complexity or human-balance result."}
+{"type":"break"}
+{"type":"text","text":"Headlines finish every choice before Core Action selection. Voluntary resource/risk offers, current control rewards, recruitment or retirement, and immediate connected Facility production preserve different incentives. They leave no price modifier, later trigger, permission, or reminder token. Narrative and event history remain."}
+{"type":"break"}
+{"type":"text","text":"Build places a Facility first, then one project from the same Agent assignment;"}
+{"type":"text","text":"requirements are checked after placement. The combined plan must be affordable."}
+{"type":"text","text":"The two project references replace the six Program cards. No Program marker,"}
+{"type":"text","text":"permanent use ledger, temporary Compute token, or extra Core Action remains."}
+{"type":"text","text":"Former Program and secondary ability fiction is retained in the existing Era"}
+{"type":"text","text":"companion and faction references as lore with no game effect."}
+{"type":"break"}
+{"type":"field","key":"Provisional faction values","space":" ","value":"Dovetalis gains 1 Runway after its own optional trade;"}
+{"type":"text","text":"Loopfold gains 1 Runway after Deploy; Mirevanta pays 1 Runway to bank a duplicate;"}
+{"type":"text","text":"Kestralyn's Facilities cost 1 less Runway; Orisonix retains up to 1 provisional"}
+{"type":"text","text":"Capability on a crash; Corthaven gains 1 Runway per rival with a Facility during"}
+{"type":"text","text":"Production, capped at 2. Corthaven's board-state condition replaces a spending"}
+{"type":"text","text":"ledger and avoids uncapped player-count scaling. Starting assets are unchanged;"}
+{"type":"text","text":"all factions use common Capability scoring. These are test values, not a balance claim."}
+{"type":"break"}
+{"type":"text","text":"The [dated implementation study](../evidence/studies/2026-09-06-three-cuts.md)"}
+{"type":"text","text":"records isolated Headline and construction diagnostics, the combined candidate,"}
+{"type":"text","text":"source/hash identities, and limits. The final small four-player sample built no"}
+{"type":"text","text":"advanced projects; the three- and five-player samples each built one Mega-Cluster."}
+{"type":"text","text":"AGI was recognized in one of 24 final four-player games. No thresholds were tuned"}
+{"type":"text","text":"from these results. Human testing must establish construction attractiveness and"}
+{"type":"text","text":"whether preserving Agent presence warrants forgoing immediate destination bonuses."}
+{"type":"break"}
+{"type":"field","key":"The remaining old Power-demand Mandate was a correctness bug","space":" ","value":"its removed metric"}
+{"type":"text","text":"always read zero. It now counts connected Facilities plus operating Mega-Clusters"}
+{"type":"text","text":"on the current board, preserving its minimum of two and two-Mandate award."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Review closure and player limit: 0.19.0"}
+{"type":"break"}
+{"type":"text","text":"The user restricted play to two through five players. Six factions remain choices and their lore and components remain intact; six-player input is rejected by the shared configuration and runtime boundaries. Historical six-player evidence retains its identity. Four players remains the balance authority, three and five are regression guards, and two-player evidence is exploratory."}
+{"type":"break"}
+{"type":"text","text":"Rules Sections 6 and 8 now agree with the existing implementation: ReAct uses assignment, Headlines finish before selection, and ordinary Generators provide local connections with emergency Scrutiny only when serving a Facility. These wording repairs change no prices, awards, or timing in the engine. Actual project-production telemetry and deliberate policies support a diagnostic comparison; they do not select new incentives. The current test protocol prepares a blind teach without claiming human results."}
+{"type":"break"}
+{"type":"text","text":"The wording-only follow-up `0.19.1` / `0.11.0-rc.3-test` prints the complete two-through-five player range on the Core Rules cover beside the suggested three-through-five range. Engine `0.21.0` and all mechanics remain unchanged; the construction study retains its exact `0.19.0` identity."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"World source consolidation and release custody repair"}
+{"type":"break"}
+{"type":"text","text":"On 2026-09-07, world authoring moved entirely into `world.md`: endings,"}
+{"type":"text","text":"resource microcopy, box copy, and scenario definitions. Components retain exact"}
+{"type":"text","text":"mechanics and wording with scenario references; the compiler owns projection."}
+{"type":"text","text":"The fifty catalog headings previously covered forty indexed scenarios. Eleven"}
+{"type":"text","text":"stories now have explicit lore-only records, and the combined water/weather entry"}
+{"type":"text","text":"is split to preserve its distinct adopted and deferred dispositions. The resulting"}
+{"type":"text","text":"canon has fifty-one records and the original fifty-four game-surface bindings."}
+{"type":"text","text":"No new game mechanic or balance evidence is asserted."}
+{"type":"break"}
+{"type":"text","text":"The first committed `0.19.2` and `0.11.0-rc.4-test` artifacts were recorded in"}
+{"type":"text","text":"Gamma commit `c9c62ffe`. Later commits modified those same immutable paths;"}
+{"type":"text","text":"`00f25145` retains the changed versions in Git history. This repair restores the"}
+{"type":"text","text":"first committed bytes rather than presenting later source as the earlier release."}
+{"type":"text","text":"The new source is captured under executable `0.19.3` and candidate"}
+{"type":"text","text":"`0.11.0-rc.5-test`, using the existing immutable artifact writer."}
+{"type":"break"}
+{"type":"columns","cells":[" Restored historical artifact "," SHA-256 of original bytes "," SHA-256 before repair "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" `versions/0.19.2/manifest.json` "," `1ddcc4c5031641fd8c35c03d1e3e389ca9748922cad520714cc3fe77eb6aeb2f` "," `6f7a14896884fae9c85934665457b5e2eac0751a4a2e797d8d502f1c2b1bea77` "]}
+{"type":"row","cells":[" `versions/0.19.2/game-bundle.json` "," `7d145fad46d5220dfac89210dec0fb6426f27bbeeb747448e5fc988904f655cf` "," `a17953e997f18a80962b186ef106adccccd4119d72a4d3acf9ae9fabbf17f64b` "]}
+{"type":"row","cells":[" `versions/0.11.0-rc.4-test/manifest.json` "," `925aa12914c663d1b71a69f7aeeface1fc6b8e67def60008bcd2564030b2d506` "," `95bb50ae54e29d09d35ed4e9c97041d5afeb382fa105a1470d282b362d5b08c4` "]}
+{"type":"row","cells":[" `versions/0.11.0-rc.4-test/rules-candidate-bundle.json` "," `5b5bd45469ce4430fed65de4451c7fc6c9687ff76b5cc3675781fdb9f6d1c4d0` "," `7e53cc521fc8b0110941075ef64d68400795900bb2a5ee2489f0f9995455fff8` "]}
+{"type":"break"}
+{"type":"text","text":"The subsequent teaching correction removes the unsupported six-player column"}
+{"type":"text","text":"from the current Audit table and points current README/protocol guidance to the"}
+{"type":"text","text":"release declaration. Historical six-player studies remain unchanged. These"}
+{"type":"text","text":"additional source edits are captured as executable `0.19.4` and candidate"}
+{"type":"text","text":"`0.11.0-rc.6-test`; the intermediate consolidation artifacts remain intact."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Markdown component prose and shared scenario policies"}
+{"type":"break"}
+{"type":"text","text":"The authoring simplification following the world-source migration moves 118"}
+{"type":"text","text":"creative component fields into named excerpts in `world.md`. Components retain"}
+{"type":"text","text":"mechanics, stable IDs, rule wording, and references. The existing excerpt resolver"}
+{"type":"text","text":"supplies the runtime strings; no copy overlay or second authored lore file is added."}
+{"type":"text","text":"All runtime JSON values and all fifty-one scenario definitions matched the preceding"}
+{"type":"text","text":"revision before the release identifiers changed."}
+{"type":"break"}
+{"type":"text","text":"Seven shared Markdown policies replace repeated per-scenario disposition,"}
+{"type":"text","text":"deployment, and mechanic-qualification declarations. Scenario metadata falls from"}
+{"type":"text","text":"531 lines to 297. Concepts default to the heading and causal threads to none;"}
+{"type":"text","text":"explicit overrides retain every existing concept and thread. Required IDs, Eras,"}
+{"type":"text","text":"benefits, consequences, narratives, and admission checks remain enforced."}
+{"type":"break"}
+{"type":"text","text":"The thematic-content-bible reading projection is retired. Authors read the guide"}
+{"type":"text","text":"in `world.md`; the procedural Core Rules and setting companion retain distinct"}
+{"type":"text","text":"reading purposes. Existing immutable releases retain their original layouts."}
+{"type":"break"}
+{"type":"text","text":"Authoring checks validate current source and generated views without requiring"}
+{"type":"text","text":"an immutable release after each prose edit. The existing release verifier is now"}
+{"type":"text","text":"called directly by public-site generation and physical-kit freezing. They reject"}
+{"type":"text","text":"stale frozen identity before producing releasable output. Current-source JSON"}
+{"type":"text","text":"checks omit generated, historical, dependency, and evidence directories, preventing"}
+{"type":"text","text":"temporary test artifacts from racing the authoring scan. Release and evidence"}
+{"type":"text","text":"validation remain separate operations."}
+{"type":"break"}
+{"type":"text","text":"This changes authoring and release boundaries, not mechanics or balance claims."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Internal lore and selective player projections"}
+{"type":"break"}
+{"type":"field","key":"The authoring boundary is intentionally changed","space":" ","value":"`world.md` is the internal"}
+{"type":"text","text":"world bible, organized for writers. The player companion is assembled by"}
+{"type":"text","text":"`content/templates/world-and-institutions.md` from two selected passages and"}
+{"type":"text","text":"compiled ending fields. The compiler rejects direct text export of the bible."}
+{"type":"break"}
+{"type":"text","text":"Ninety component records use `loreRef` to select 121 labeled creative fields,"}
+{"type":"text","text":"including the three Generator taglines previously left in JSON. The resolver"}
+{"type":"text","text":"rejects missing IDs and field overrides; the Markdown parser rejects duplicate"}
+{"type":"text","text":"or unknown player labels. Optional Author notes never enter its copy map."}
+{"type":"text","text":"Ending condition wording moves beside mechanical outcomes as"}
+{"type":"text","text":"`components/game.json#worldEnding/$conditions`, projecting into the existing"}
+{"type":"text","text":"world-copy output without adding a field to game runtime data."}
+{"type":"break"}
+{"type":"text","text":"The 51 scenario definitions, seven shared qualification policies, and 54 derived"}
+{"type":"text","text":"bindings are retained. These fields serve existing traceability and deployment"}
+{"type":"text","text":"checks. Historical releases remain evidence of their original source layout;"}
+{"type":"text","text":"the redundant thematic reader was already retired. Mechanics, fictional"}
+{"type":"text","text":"identities, and existing player routes are preserved by this authoring change."}
+{"type":"break"}
+{"type":"text","text":"Publication tests now compile and seal an isolated source fixture. This lets"}
+{"type":"text","text":"current authoring tests exercise the real release gate without rewriting a"}
+{"type":"text","text":"historical snapshot. Actual site publication and kit freezing still require a"}
+{"type":"text","text":"matching sealed release. Tests exercise source edits through runtime JSON,"}
+{"type":"text","text":"card-reference Markdown and HTML, and gallery cards, with internal sentinel"}
+{"type":"text","text":"text excluded and accidental whole-bible export rejected."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Connected breakthroughs and concealed machine conflict"}
+{"type":"break"}
+{"type":"text","text":"The user selected stronger setting connections between fusion, AGI, and quantum"}
+{"type":"text","text":"computing, and a concealed conflict between autonomous systems using human"}
+{"type":"text","text":"intermediaries. `world.md` now carries that progression through the four Eras"}
+{"type":"text","text":"and into selected existing component copy. Entanglement Custody moves from"}
+{"type":"text","text":"research backlog to lore-only canon; no dedicated quantum mechanic is claimed."}
+{"type":"text","text":"At the end of that lore-only pass, the canon contained 51 scenarios and 54"}
+{"type":"field","key":"component bindings","space":" ","value":"12 lore-only and 17 deferred or research-backlog scenarios."}
+{"type":"break"}
+{"type":"text","text":"That lore-only pass left the 24-Headline proposal unimplemented and preserved"}
+{"type":"text","text":"the sixteen-card deck and its effects. The subsequent decision below implements"}
+{"type":"text","text":"the separately requested expansion. It introduces no"}
+{"type":"text","text":"breakthrough track, automatic technological cascade, secret player, new action,"}
+{"type":"text","text":"or scoring exception. A mechanical adaptation needs its own complete component"}
+{"type":"text","text":"and execution change; prose does not silently grant an effect. All earlier"}
+{"type":"text","text":"immutable releases and the original supplied vignettes remain preserved."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Six Headlines per Era"}
+{"type":"break"}
+{"type":"text","text":"The user requested twenty-four Headlines, six per Era, while continuing to reveal"}
+{"type":"text","text":"three per Era. The eight additions adapt existing canon rather than inventing"}
+{"type":"text","text":"more scenarios. The deck now has 62 scenario-to-component bindings; seven"}
+{"type":"text","text":"scenarios remain lore-only and sixteen remain deferred or research backlog."}
+{"type":"text","text":"Original vignettes and the original sixteen Headline effects remain intact."}
+{"type":"break"}
+{"type":"field","key":"The implementation choices are provisional playtest rules","space":" ","value":"certification gates"}
+{"type":"text","text":"Customer acquisition on existing Trust and Capability; skilled work rewards"}
+{"type":"text","text":"dispersed presence; the water bridge requires at least two paid contributions;"}
+{"type":"text","text":"cognitive leasing spends Trust for Compute; a human signature sponsors a rival's"}
+{"type":"text","text":"Scrutiny removal; an analog retreat sacrifices a Customer; bodily hosting scales"}
+{"type":"text","text":"Compute with deployed Agents; creditor permission funds a rival in exchange for"}
+{"type":"text","text":"immediate reassignment. Exact effects belong in components/headlines.json."}
+{"type":"break"}
+{"type":"text","text":"Water-bridge contributions are refunded if the collective condition fails."}
+{"type":"text","text":"Limb Liquidity requires the recipient's consent before either payment or movement;"}
+{"type":"text","text":"it grants no Action, visit, or Trade benefit. All Headline choices finish in"}
+{"type":"text","text":"Initiative order before selection. No permanent permission, debt, extra track,"}
+{"type":"text","text":"or breakthrough mechanism is created. These interpretations implement the requested"}
+{"type":"text","text":"card expansion; they have no human balance or learning evidence yet."}
+{"type":"break"}
+{"type":"field","key":"Affected surfaces","space":" ","value":"the component deck and lore bindings, selected-rules engine,"}
+{"type":"text","text":"shared browser decision stream, generated cards and references, scenario ledger,"}
+{"type":"text","text":"physical inventory, gallery counts, and regression contracts. Setup still uses"}
+{"type":"text","text":"four Era packets and twelve reveals. The 114 standard cards plus six foldouts"}
+{"type":"text","text":"total 120 printed pieces; earlier manufacturing arithmetic and sixteen-card"}
+{"type":"text","text":"studies remain historical evidence, not qualification of the expanded deck."}
+{"type":"break"}
+{"type":"text","text":"Acceptance checks cover consent and refusal, contributions and refunds, normal"}
+{"type":"text","text":"Customer requirements, resource caps, spent Trust awards, Agent presence, and"}
+{"type":"text","text":"unchanged action usage. A seeded game completes with three reveals per Era."}
+{"type":"text","text":"No simulation result is a balance claim. Human review must still establish"}
+{"type":"text","text":"whether each new effect is understandable and worth its additional reading."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-10-09 — Reusable equipment"}
+{"type":"break"}
+{"type":"text","text":"Five kits are independent of six institutions. Colour and symbol identify the"}
+{"type":"text","text":"player, while the faction card supplies unchanged starts and abilities. Seat"}
+{"type":"text","text":"ownership, supplies, RNG, action legality and historical Era scoring are unchanged"}
+{"type":"text","text":"in this equipment increment. Trust milestone and AGI cubes remain."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Current-state Era objectives — 2026-10-09"}
+{"type":"break"}
+{"type":"text","text":"The user selected a separate eight-card scoring redesign after the mechanically equivalent kit change. All twelve Mandates now declare current metrics, qualifications and comparison directions. This supersedes live objective counters and Venture Era markings. Trust milestone cubes stay because highest-awarded thresholds prevent repeat awards; AGI recognition and action/project faces stay. Costs, starts, actions, ordinary Production and Audit, diagnostic Research/Fund/production telemetry, and deferred secret-objective logic remain unchanged. Thresholds remain hypotheses pending fresh balance evidence."}
+{"type":"break"}
+{"type":"text","text":"Report schema 7 and replay schema 3 record kit identity and current Era standings. Schema-six viewing preserves historical objective records and replay versions without rescoring or changing retained files. Decision schema 2 keeps its legal-decision envelope; executable fingerprints identify the changed observation fields. The final candidate also corrects standalone seat IDs and kit-glyph rendering; the earlier sealed rc.14/0.22.0 preparation artifacts remain immutable."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-10-09: user-selected smaller prototype"}
+{"type":"break"}
+{"type":"text","text":"Intent deliberately changes from a geographic infrastructure game to six shared Core Action areas with two Facility slots each. Four numeric tracks are Runway, Compute, Capability, and Reputation. Customers use cards; always-operating Facilities use a single upgrade face. Power, Generators, Fusion/Quantum upgrade rules, adjacency, relocation, risk bags, Trust milestones, and earned-point bookkeeping are retired from current play. Fiction and immutable historical releases remain intact."}
+{"type":"break"}
+{"type":"text","text":"The implementation interprets limited-space competition as shared Facility slots; Agents contribute only public area presence. Actions assign the acting Agent to their matching area. Build may choose any open area. One objective is revealed per Era; all four score from final holdings. This timing removes repeated scoring and makes final history irrelevant. Fixed low-Reputation Review replaces probabilistic Audit. Recognition remains a final holding and the World Ending stays separate."}
+{"type":"break"}
+{"type":"text","text":"The printed production yields, Reputation cap/penalty, Customer thresholds, upgrade cost, recognition threshold, final score weights, and simplified Headline effects are provisional numerical hypotheses. Old spatial and balance studies do not qualify this redesign. New deterministic completion and implementation checks establish consistency only. A separate balance and blind physical session must examine repeated Customer objectives, unequal starting resources, area scarcity, upgrade value, negotiation, and winning-path diversity before promotion."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-10-11 — Research investment and executable bot choices"}
+{"type":"break"}
+{"type":"text","text":"The user requested a better-balanced game and authorized implementing the"}
+{"type":"text","text":"supported revision. Research costs two Compute instead of one. Equipment still"}
+{"type":"text","text":"costs two Runway, Customers still score two, and all institutions, Training faces,"}
+{"type":"text","text":"turns, production, objectives and component counts remain unchanged. This is a"}
+{"type":"text","text":"playtest rule change, not a claim of completed human balance qualification."}
+{"type":"break"}
+{"type":"text","text":"The [matched economy study](../evidence/studies/2026-10-11-economy-results.md)"}
+{"type":"text","text":"rejects higher equipment cost and higher Customer scoring. Its corrected-policy"}
+{"type":"text","text":"confirmation shows materially less concentration in Research and more varied"}
+{"type":"text","text":"winning Actions at three, four and five players. Some faction/seat/profile bounds"}
+{"type":"text","text":"and statistical precision remain unresolved; preserve those failures."}
+{"type":"break"}
+{"type":"text","text":"Research legality, preview and payment now read its declared cost together."}
+{"type":"text","text":"Computer policies exclude known unresolvable Actions when an executable choice"}
+{"type":"text","text":"exists. This corrects observed wasted turns without changing human legal choices,"}
+{"type":"text","text":"profile weights, trade permissions or genuinely forced passes. Both price arms"}
+{"type":"text","text":"were retested using the same correction on disjoint seeds."}

@@ -1,0 +1,91 @@
+{"type":"document","version":1,"sha256":"fce5a49b5d65f5349e5d702394a1ea148331c1a26bcd94bf8df9264bdfbdf2e9","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"ROCm Batched Teacher Maturity Plan"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"terminal rejection"}
+{"type":"break"}
+{"type":"field","key":"Score credit","space":" ","value":"zero"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence entering Q1"}
+{"type":"break"}
+{"type":"text","text":"The shifted-input batch causality audit passed exactly. The 65,536-symbol Q0"}
+{"type":"text","text":"teacher also passed deterministic double execution, trace-driven arithmetic"}
+{"type":"text","text":"reconstruction, symbol identity, and the official inverse."}
+{"type":"break"}
+{"type":"text","text":"At the exact shared 322,978-raw-byte boundary:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Gamma                         468,490.156 bits"}
+{"type":"code","text":"ROCm teacher                  727,447.033 bits"}
+{"type":"code","text":"teacher minus Gamma           -32,369.610 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This is a severe startup deficit. It does not by itself test whether online"}
+{"type":"text","text":"learning has reached a useful marginal regime."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Q1"}
+{"type":"break"}
+{"type":"text","text":"Run the same frozen architecture and update schedule from symbol zero through:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"teacher symbols               102,871"}
+{"type":"code","text":"exact mapped raw boundary      500,000"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Q1 is a single-pass diagnostic. It must still pass:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"shifted-input prefix causality"}
+{"type":"code","text":"trace-driven arithmetic reconstruction"}
+{"type":"code","text":"symbol identity"}
+{"type":"code","text":"official raw inverse"}
+{"type":"code","text":"ROCm memory receipt"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The existing Q0 double execution already establishes deterministic behavior for"}
+{"type":"text","text":"the same code path. Q1 receives no determinism or score claim."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Marginal decision"}
+{"type":"break"}
+{"type":"text","text":"Let `G(b)` be Gamma bits minus teacher bits through raw boundary `b`."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"marginal gain ="}
+{"type":"code","text":"    G(500,000) - G(322,978)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Authorize a 1M maturity receipt only when:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"marginal gain > 0"}
+{"type":"code","text":"and"}
+{"type":"code","text":"marginal gain / (500,000 - 322,978) >= 3,000 B/M"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"If the marginal band is non-positive, reject this ROCm teacher unchanged. Do not"}
+{"type":"text","text":"alter width, depth, vocabulary, precision, learning rate, optimizer, memory, or"}
+{"type":"text","text":"segment length."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Terminal result"}
+{"type":"break"}
+{"type":"text","text":"Q1 passed shifted-input causality, trace-driven symbol reconstruction, and the"}
+{"type":"text","text":"official raw inverse. Its exact payload was 139,677 bytes through 500,000 raw"}
+{"type":"text","text":"bytes."}
+{"type":"break"}
+{"type":"text","text":"At the shared 499,986-byte comparison boundary:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Gamma                         709,051.816 bits"}
+{"type":"code","text":"ROCm teacher                1,117,396.064 bits"}
+{"type":"code","text":"teacher minus Gamma           -51,043.031 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The marginal 322,978-to-499,986 band was:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"teacher minus Gamma           -18,673.421 bytes"}
+{"type":"code","text":"marginal rate                -105,494.788 B/M"}
+{"type":"code","text":"required rate                  +3,000.000 B/M"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The marginal gate failed decisively. The 1M receipt, quotient budget, student,"}
+{"type":"text","text":"and native integration are not authorized."}

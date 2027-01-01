@@ -1,0 +1,136 @@
+{"type":"document","version":1,"sha256":"658254f4337ffb82117aedc809f4f1d60dea9e8d41f7fb41261b1710d9a173b2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item71: price entries using certified nonoverlapping use counts"}
+{"type":"break"}
+{"type":"text","text":"The proof target is a stronger upper bound on occurrence penalties Q for the"}
+{"type":"text","text":"same fixed sources, allowed entries, nonnegative integer q, denominator D,"}
+{"type":"text","text":"capacity B and valid relaxed path value L. The certificate premise remains"}
+{"type":"text","text":"D*(10C-N) >= L-Q for every covering segmentation. Finish is excluded. The"}
+{"type":"text","text":"supplied tiny oracle derives L from the complete allowed-graph shortest paths"}
+{"type":"text","text":"with arc cost D*(9 for singletons, -1 otherwise)+q; it never invents L."}
+{"type":"break"}
+{"type":"text","text":"Items63/66 divide an entry price by all occurrences, including overlapping"}
+{"type":"text","text":"ones. A complete source segmentation cannot use overlapping occurrences of"}
+{"type":"text","text":"the same entry. This draft replaces that divisor with a certified upper bound"}
+{"type":"text","text":"on how many occurrences can jointly appear. It changes no source, entry ban,"}
+{"type":"text","text":"paid character rule, q, potential or frozen ancestor implementation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Multiplicity and removal lemma"}
+{"type":"break"}
+{"type":"text","text":"For each allowed nonempty exact entry e and source p, let m_ep be its count"}
+{"type":"text","text":"of all allowed occurrences, N_p the source length and ell_e the entry length."}
+{"type":"text","text":"Set n_ep=min(m_ep,floor(N_p/ell_e)), and n_e=sum_p n_ep. An entry with no"}
+{"type":"text","text":"occurrence is irrelevant and is never divided by. Every present entry has"}
+{"type":"text","text":"1 <= n_e <= m_e=sum_p m_ep. For a one-owner entry, the sum has one term."}
+{"type":"break"}
+{"type":"text","text":"A complete segmentation uses e at most m_ep times and its disjoint intervals"}
+{"type":"text","text":"occupy ell_e characters each, so it uses e at most n_ep times in source p."}
+{"type":"text","text":"Thus across all sources it uses e at most n_e times. The same argument works"}
+{"type":"text","text":"for any nonoverlapping subset of occurrence intervals; coverage is unnecessary"}
+{"type":"text","text":"for the removal lemma itself. Count zero-q occurrences too. Distinct source"}
+{"type":"text","text":"IDs count separately even when their strings are equal."}
+{"type":"break"}
+{"type":"text","text":"For nonnegative integer price lambda define"}
+{"type":"text","text":"r_a(lambda)=max(q_a-floor(lambda/n_e),0) on an occurrence a of e. Each used"}
+{"type":"text","text":"occurrence loses at most floor(lambda/n_e), hence all uses of selected entry e"}
+{"type":"text","text":"lose at most n_e*floor(lambda/n_e) <= lambda. Unused dictionary entries remove"}
+{"type":"text","text":"nothing. Paid singleton entries obey the same rule; they have n_ep=m_ep."}
+{"type":"break"}
+{"type":"text","text":"More generally, any independently certified positive upper bound u_e on the"}
+{"type":"text","text":"joint nonoverlapping usage can replace n_e. Exact maximum packing counts are"}
+{"type":"text","text":"valid but are not the algorithm specified here. Arbitrarily reducing a count,"}
+{"type":"text","text":"using a single source's count for a shared entry, or taking a minimum across"}
+{"type":"text","text":"sources is invalid. This chosen n sums source bounds; any alternative must"}
+{"type":"text","text":"bound total usage across every source. A looser bound from total supporting"}
+{"type":"text","text":"source length can also be valid."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Owner and global certificates"}
+{"type":"break"}
+{"type":"text","text":"For owner entries only, let R_p(lambda) be the maximum residual weight of"}
+{"type":"text","text":"nonoverlapping allowed owner occurrences in p, with free skips. A dictionary"}
+{"type":"text","text":"using t_p distinct owner entries in p has Q_owner,p <= lambda*t_p+R_p(lambda)."}
+{"type":"text","text":"Use exactly63's finite envelope"}
+{"type":"text","text":"f_p(t)=min(A_p(t), min_lambda(lambda*t+R_p(lambda))), including lambda0."}
+{"type":"text","text":"A_p(t) is the unchanged top-weight prefix of actual owner entries. These are"}
+{"type":"text","text":"concave nondecreasing prefixes, f_p(0)=0, with finite real slots including zero"}
+{"type":"text","text":"marginals. Since n_e<=m_e, every residual and each R_p weakly decreases at the"}
+{"type":"text","text":"same price, so f_new<=f63 pointwise. Lambda0 still gives the unchanged57"}
+{"type":"text","text":"owner schedule cap. The unchanged shared prefix H is taken at B-j for actual"}
+{"type":"text","text":"owner count j; exact concave marginal allocation and max over j<=k give a"}
+{"type":"text","text":"bound at least as strong as63."}
+{"type":"break"}
+{"type":"field","key":"The68 required-owner restriction also applies","space":" ","value":"each source that cannot be"}
+{"type":"text","text":"covered using shared entries alone must reserve one real owner slot, even if"}
+{"type":"text","text":"its value is zero. Allocate the remaining finite marginals and maximize over"}
+{"type":"text","text":"r<=j<=k, using H(B-j) at the same j. This dominates68 pointwise. Budgets k<r"}
+{"type":"text","text":"are empty and all numeric fields are null; r>B makes all rows null. No finite"}
+{"type":"text","text":"prefix is padded. Defined rows are not a general claim that the class is"}
+{"type":"text","text":"nonempty; explicit examples below supply covering dictionaries."}
+{"type":"break"}
+{"type":"text","text":"For all entries, let R_all,p(lambda) be the maximum all-entry residual schedule"}
+{"type":"text","text":"weight, with free skips. Any dictionary of at most B entries has"}
+{"type":"text","text":"Q <= G_lambda=lambda*B+sum_p R_all,p(lambda). Minimize over the same fixed"}
+{"type":"text","text":"finite price family. The new G is no greater than66's G at every same price"}
+{"type":"text","text":"and in its minimum. Combine with a valid owner/required-owner charge by taking"}
+{"type":"text","text":"the minimum only when source/bans/q/L/D/B and all entry identities agree."}
+{"type":"text","text":"This global minimum does not invent an allocation split or imply universal"}
+{"type":"text","text":"domination by the standalone global cap of the owner bound."}
+{"type":"break"}
+{"type":"text","text":"Signed rounding is ceil((L-charge)/D), including negative numerators."}
+{"type":"text","text":"B=0 can describe an empty covering class for nonempty sources; numerical"}
+{"type":"text","text":"relaxation rows do not supply a witness. The explicit required-owner empty"}
+{"type":"text","text":"flags remain separate from general coverage feasibility."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed tiny examples to verify independently"}
+{"type":"break"}
+{"type":"text","text":"Use D=1 and the unchanged illustrative family [0]+[2**r for r in range(14)]."}
+{"type":"text","text":"These are supplied general-q examples, not reconstructed corpus q53."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Owner example: p='aaaaX', s='Xa', ban both complete source strings. Give"}
+{"type":"text","text":"   every 'aa' occurrence q=10, 'aX' q=15 and all other allowed occurrences0."}
+{"type":"text","text":"   B=3,k=1. For 'aa', m=3 and n=min(3,floor(5/2))=2; for 'aX', both counts1."}
+{"type":"text","text":"   Old priced owner charge24 becomes20. The allowed covering dictionary"}
+{"type":"text","text":"   {'a','X','aa'} has one owner entry. The relaxed path construction gives"}
+{"type":"text","text":"   L=26, so the bound improves2 to6. Exact complete-path enumeration must"}
+{"type":"text","text":"   verify the bound; no attainment is asserted."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Global example: two distinct source IDs both 'aaaabaaaab', whole string"}
+{"type":"text","text":"   banned. Give 'aa' q=10, 'b' q=5 and other allowed occurrences0, B=1."}
+{"type":"text","text":"   Across both sources m_aa=12 and n_aa=10; m_b=n_b=4. Old global minimum92"}
+{"type":"text","text":"   at lambda16 becomes88 at lambda32; the zero-price cap is100. The57 charge"}
+{"type":"text","text":"   is120, so the explicit minimum improves too. {'aaaab'} covers both sources"}
+{"type":"text","text":"   with one shared entry. The relaxed path value is L=-8, so bounds improve"}
+{"type":"text","text":"   -100 to-96. No positive-bound or attainment claim is made."}
+{"type":"break"}
+{"type":"text","text":"Tests must verify these numbers independently and enumerate tiny dictionaries"}
+{"type":"text","text":"and complete joint paths to check actual D*(10C-N), not only compare two"}
+{"type":"text","text":"implementations of the same formula. Check owner/global/required dominance,"}
+{"type":"text","text":"all price caps and nonoverlap usage counts, zero-q arcs, singleton entries,"}
+{"type":"text","text":"shared repeated strings, bans, fixed-grid ties, finite zero slots, B0/r>B,"}
+{"type":"text","text":"negative ceilings, malformed inputs and optimized-Python refusal."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Prospective scalable boundary, not an execution protocol"}
+{"type":"break"}
+{"type":"text","text":"This theorem's implementation enumerates tiny supplied graphs only. A later"}
+{"type":"text","text":"scalable design must reconstruct n from original allowed occurrence geometry,"}
+{"type":"text","text":"retain count commitments and independently verify every residual recurrence."}
+{"type":"text","text":"The owner divisor depends on entry length even within a constant-support"}
+{"type":"text","text":"suffix group. Existing multiplicity-only caches and group-level arithmetic"}
+{"type":"text","text":"cannot be reused without changing their keys and proving equivalence."}
+{"type":"break"}
+{"type":"text","text":"For one-owner entries, min(group_occurrence_count,N_owner//length) can be"}
+{"type":"text","text":"computed in the existing length loop. For shared entries, all allowed shared"}
+{"type":"text","text":"strings are already in the verified original pool, so sparse per-source"}
+{"type":"text","text":"counts can accumulate sum_p min(m_ep,N_p//length) by entry identity. Global"}
+{"type":"text","text":"support width alone does not recover that sum. Independent per-source"}
+{"type":"text","text":"matching/counting must agree with the production geometry. Exact greedy"}
+{"type":"text","text":"packing is potentially stronger but is a different declared algorithm. The"}
+{"type":"field","key":"conservative count can be loose","space":" ","value":"for e=a^ell in a^(2ell-1)b^((ell-1)^2),"}
+{"type":"text","text":"N=ell^2 and m=n=ell but only one occurrence fits without overlap. A source"}
+{"type":"text","text":"position order is needed for exact greedy packing; suffix-array order is not"}
+{"type":"text","text":"that order."}
+{"type":"break"}
+{"type":"text","text":"Any scalable implementation needs a separate reviewed design, invented"}
+{"type":"text","text":"measurement and frozen contract before original inputs. This draft provides"}
+{"type":"text","text":"no runtime forecast, price-grid adequacy, optimality, corpus gain, full256"}
+{"type":"text","text":"exclusion, dictionary improvement, qualification or M1 claim. A nonpositive"}
+{"type":"text","text":"certificate gives no witness. Component intent and admission/publication"}
+{"type":"text","text":"boundaries are preserved; private sources, cases and dictionaries stay private."}

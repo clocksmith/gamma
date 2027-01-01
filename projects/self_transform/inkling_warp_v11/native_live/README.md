@@ -2,7 +2,7 @@
 
 One resident Inkling 2 Mini ran all 48 block applications through 120 modified attention matrices. During each of two deployments the installed binary16 weights were the only numerical source for recovering both the starting weights and the published [rank-32 AntiLoop adapter](https://huggingface.co/Chris0105/Inkling-2-Mini-AntiLoop-LoRA/tree/a530cd43104fd80b6759d48cd582a4430c3810ee). A separately started reader recovered all **34,996,224 adapter bytes** and restored all **1,245,708,288 starting matrix bytes**. Every expected site digest matched. The final replay recovered both starting logit digests. The precision of the starting arrays was already reduced by conversion from BF16.
 
-[Complete tables and timing](TABLES.md) · [Decision before deployment](PLAN.md) · [Verification](REPLAY.md) · [Machine verdict](observed/verdict.json)
+[Complete tables and timing](TABLES.doc.jsonl) · [Decision before deployment](PLAN.doc.jsonl) · [Verification](REPLAY.doc.jsonl) · [Machine verdict](observed/verdict.json)
 
 ## What the two encoders preserved
 

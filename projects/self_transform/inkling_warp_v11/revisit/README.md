@@ -2,7 +2,7 @@
 
 On the 64 public decision-list cases, continuing the original three-site rank-four LoRA fit from three to 25 steps left **33 correct**. On exactly the same items, 22 errors became correct and 22 correct answers became wrong. Both models put 19 of 32 pairs in the correct order. Complete pairs rose from two to five. The original two complete pairs on the combined policy both disappeared.
 
-[All measurements and changed IDs](TABLES.md) · [Frozen design](PLAN.md) · [Independent verdict](verdict.json) · [Reproduction](REPLAY.md) · [Loss decomposition](../attribution/)
+[All measurements and changed IDs](TABLES.doc.jsonl) · [Frozen design](PLAN.doc.jsonl) · [Independent verdict](verdict.json) · [Reproduction](REPLAY.doc.jsonl) · [Loss decomposition](../attribution/)
 
 ## What the test isolates
 

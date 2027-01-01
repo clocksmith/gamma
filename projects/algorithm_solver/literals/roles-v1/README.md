@@ -1,6 +1,6 @@
 # roles-v1: declare identifiers once, reference them by role (dev-val, not promoted)
 
-Frozen design: [FREEZE.md](FREEZE.md) and [contract.json](contract.json) (commit `bf3e133b8`,
+Frozen design: [FREEZE.md](FREEZE.doc.jsonl) and [contract.json](contract.json) (commit `bf3e133b8`,
 pushed before the run started). Public evidence: [evidence/results.json](evidence/results.json),
 written by [evidence.py](evidence.py). It holds per-arm aggregates, action categories, per-problem
 action counts, the paired comparisons, the frozen tests and the execution summary. Sources,
@@ -109,7 +109,7 @@ against L-R.
   - Declaring the original names gives back about half of that saving.
 - Role binding pays only where programs keep their own long names. That makes it a candidate for
   human entry of programs as people write them, which is a human-study question
-  ([HUMAN_STUDY.md](HUMAN_STUDY.md)). It is not a candidate for the solver track on rewritten
+  ([HUMAN_STUDY.md](HUMAN_STUDY.doc.jsonl)). It is not a candidate for the solver track on rewritten
   sources.
 - M1 is not moved: dev-val median 64.5 and p95 212 against 32 and 96.
 - No scorer: there is no search headroom to rank.

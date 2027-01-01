@@ -1,0 +1,16 @@
+{"type":"document","version":1,"sha256":"781f6b28c627bddc9c286ac7fa2373cbde576a7fb57b809d07a34e271f7468d6","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Dated note, 2026-10-23: v2 superseded before any run"}
+{"type":"break"}
+{"type":"text","text":"[FREEZE.md](FREEZE.md) is unchanged, and none of its runs executed: nothing under"}
+{"type":"text","text":"`runs/facet-gate-real-dev-128-v2`. Codex's review (gamma-team LOG, 17:38Z) found two false"}
+{"type":"text","text":"acceptances in the strict arm, both in trade semantics:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"\"exactly one transaction ... even if it loses money\" was accepted for the at-most-one source;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"\"multiple trades, at most three transactions\" was accepted as an unlimited count."}
+{"type":"break"}
+{"type":"text","text":"The review also asked for readiness to fail closed on drift, unqualified answers, infrastructure"}
+{"type":"text","text":"errors and budget failures."}
+{"type":"break"}
+{"type":"text","text":"The successor is [facet-gate-dev-128-v3](../facet-gate-dev-128-v3/FREEZE.md). It separates the"}
+{"type":"text","text":"trade-count bound from zero-trade optionality, drops `repeatedly`/`multiple` as unlimited"}
+{"type":"text","text":"evidence, and adds fail-closed readiness. The v2 files stay in history at `dca349353`."}
+{"type":"text","text":"`algsolve/facet_gate.py` has since changed, so v2's pinned hashes refer to that commit."}

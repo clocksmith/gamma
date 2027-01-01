@@ -2,7 +2,7 @@
 
 We rotated **pairs of rank components** in published Inkling 2 Mini adapters. In exact arithmetic this preserves the full update. The goal was to change which quantized coefficients the trainer could find. The resulting program still installs by addition on a Q16 grid. Across all nine releases, the fitted phase produced less error than every alternative on **three**. Random angles won on four and continuing the original fitting process won on two. None of the seven publisher groups met the prespecified 1% improvement against the best alternative for each release.
 
-[Complete table](TABLES.md) · [Plan](PLAN.md) · [Derivation](MATH.md) · [Verification](REPLAY.md) · [Source limitations](../peft_check/USE.md)
+[Complete table](TABLES.doc.jsonl) · [Plan](PLAN.doc.jsonl) · [Derivation](MATH.doc.jsonl) · [Verification](REPLAY.doc.jsonl) · [Source limitations](../peft_check/USE.doc.jsonl)
 
 ## What survived training
 

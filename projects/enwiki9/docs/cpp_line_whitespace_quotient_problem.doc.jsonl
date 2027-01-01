@@ -1,0 +1,97 @@
+{"type":"document","version":1,"sha256":"62d3578c7a7528a6d85dac3573424516c675b65872827087b73d0c266b7d4fc1","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"LPWQ-1: The Line-Preserving C++ Whitespace Quotient"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Status"}
+{"type":"break"}
+{"type":"text","text":"This is an independent finite source-equivalence problem. Its public theorem"}
+{"type":"text","text":"does not assume compression gain. The frozen enwiki9 transfer must separately"}
+{"type":"text","text":"prove package reduction and exact build identity."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Given"}
+{"type":"break"}
+{"type":"text","text":"Let `S` be a finite ordered collection of byte strings representing C or C++"}
+{"type":"text","text":"source files. Each file satisfies all of the following:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Comments outside literals have already been replaced by whitespace."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Raw string literals do not occur."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"The trigraph `??/` does not occur."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Every preprocessing directive logical line is decidable from its first"}
+{"type":"text","text":"   physical line and its backslash-newline continuations."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Ordinary backslash-newline continuation groups are finite."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Ordinary string and character literals are well formed."}
+{"type":"break"}
+{"type":"text","text":"Call a physical line protected when it belongs to either a preprocessing"}
+{"type":"text","text":"directive continuation group or an ordinary backslash-newline continuation"}
+{"type":"text","text":"group."}
+{"type":"break"}
+{"type":"text","text":"For each unprotected physical line, define `W` as follows:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Preserve every byte inside string and character literals."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Preserve every non-horizontal-whitespace byte outside literals."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Replace each maximal internal run from `{space, tab, vertical-tab,"}
+{"type":"text","text":"   form-feed}` outside literals by one ASCII space."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Delete leading and trailing horizontal whitespace outside literals."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Preserve the physical newline exactly."}
+{"type":"break"}
+{"type":"text","text":"Protected physical lines are copied byte-for-byte."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Q1. Totality and idempotence"}
+{"type":"break"}
+{"type":"text","text":"Prove that `W` is a deterministic total function on the stated domain and"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"W(W(S)) = W(S)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Q2. Translation preservation"}
+{"type":"break"}
+{"type":"text","text":"Prove that each source file and its image under `W` have:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"the same physical-line count;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"identical protected logical-line groups;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"identical literal contents;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"the same preprocessing-token sequence after C/C++ translation phases"}
+{"type":"text","text":"   one through three;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"identical `__LINE__` values at corresponding tokens;"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"identical results for macro argument stringification."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Q3. Archive construction"}
+{"type":"break"}
+{"type":"text","text":"Given a canonical ordered USTAR closure, construct the canonical transformed"}
+{"type":"text","text":"USTAR closure by replacing only eligible member payloads with their `W`"}
+{"type":"text","text":"images. Prove that member order, names, metadata, and all ineligible payloads"}
+{"type":"text","text":"are preserved, and that the construction has a deterministic inverse"}
+{"type":"text","text":"certificate consisting of the original closure hash and exact build output"}
+{"type":"text","text":"hashes."}
+{"type":"break"}
+{"type":"text","text":"The map need not reconstruct original source whitespace. It must reconstruct"}
+{"type":"text","text":"the same frozen runtime artifact."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Q4. Codec transfer"}
+{"type":"break"}
+{"type":"text","text":"Let two source-building codec packages have identical wrappers, build flags,"}
+{"type":"text","text":"compiler environment, runtime executable bytes, and dictionary bytes. Prove"}
+{"type":"text","text":"that they define the same compression and decompression functions."}
+{"type":"break"}
+{"type":"text","text":"If their counted package sizes are `P` and `P'`, prove that for every input"}
+{"type":"text","text":"whose archive is produced successfully,"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"score' - score = P' - P."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"State precisely which conclusions fail without deterministic build identity."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Acceptance"}
+{"type":"break"}
+{"type":"text","text":"A complete solution proves Q1 through Q4. A frozen transfer instance also"}
+{"type":"text","text":"requires:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"exact transformed payload bytes and SHA-256;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"two independent clean builds;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"exact identity with the parent executable and dictionary;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"complete wrapper and payload accounting;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"a native exact roundtrip gate before score credit."}
+{"type":"break"}

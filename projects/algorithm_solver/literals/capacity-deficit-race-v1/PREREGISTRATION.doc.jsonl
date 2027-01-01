@@ -1,0 +1,131 @@
+{"type":"document","version":1,"sha256":"579788756c917df8887798369ffff17deae9e881f69dea284ef9d9fd95e5e387","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Pre-registration: the deficit hierarchy on unseen code"}
+{"type":"break"}
+{"type":"text","text":"Committed on 2026-11-22 (UTC) by `claude-bits-1`, before any rank, bound, dictionary or baseline call was"}
+{"type":"text","text":"computed on either set. The selection script reads files, sizes and names only. `race.py` was tried on three"}
+{"type":"text","text":"corpora this project had already seen (P01, P03 and P06 of `capacity-lagrangian-race-v1`) and on nothing else."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Set A.** On small families of sibling files, how often is the block rank below the alphabet, and when"}
+{"type":"text","text":"   it is, does the deficit hierarchy (`capacity-deficit-v1`, levels 0 and 1) find the exact minimum"}
+{"type":"text","text":"   dictionary? How does it compare with the shortest-path Lagrangian baseline?"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Set B.** On whole directories of hundreds of files, is one entry per character still optimal, how long"}
+{"type":"text","text":"   does the rank computation take, and can the baseline certify the same bound at that size?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Sources"}
+{"type":"break"}
+{"type":"text","text":"Ten public packages at exact versions, listed with licences in both instance files: the CPython 3.14.2"}
+{"type":"text","text":"standard library and the npm packages three 0.186.0, rxjs 7.8.2, lodash 4.18.1, @babel/runtime 7.28.4,"}
+{"type":"text","text":"ajv 8.18.0, eslint 9.39.2, zod 3.25.76, caniuse-lite 1.0.30001810 and date-fns 2.30.0. None of these files"}
+{"type":"text","text":"was used by this project before, except that four CPython packages (asyncio, multiprocessing, sqlite3,"}
+{"type":"text","text":"unittest) were, and are excluded from set A."}
+{"type":"break"}
+{"type":"text","text":"All 277 CPython files were compared with the tag `v3.14.2` upstream and match. Two files that the installer"}
+{"type":"text","text":"or the build adds (`sitecustomize.py`, `_sysconfigdata__darwin_darwin.py`) are not in the tag and were"}
+{"type":"text","text":"excluded by name; that changed the selection once, before anything was computed. The npm files are as"}
+{"type":"text","text":"installed and were not compared with the registry."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Set A: 24 sibling-file families (`instances-a.json`, texts included)"}
+{"type":"break"}
+{"type":"text","text":"`select_instances.py`, seed `capacity-deficit-race-v1/2026-11-22`. Per source, the directories holding at"}
+{"type":"text","text":"least six files of the source's extension between 300 and 4,000 bytes are shuffled; a family is 3, 4 or 6"}
+{"type":"text","text":"files that are consecutive in name order inside one directory. Families never share a file. Six families"}
+{"type":"text","text":"come from CPython, five from three, four from rxjs, two each from lodash, @babel/runtime, ajv and eslint,"}
+{"type":"field","key":"and one from zod. Sizes","space":" ","value":"2.5 KB to 17.7 KB; alphabets 58 to 87 characters."}
+{"type":"break"}
+{"type":"text","text":"SHA-256 `89b020c6ee4a39fb547021db20af13a3a12be06f17a094455a7e67eb6a9a0ecc`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Set B: 8 directories (`instances-b.json`, paths and SHA-256 only)"}
+{"type":"break"}
+{"type":"text","text":"Every file of the extension between 200 and 60,000 bytes under the subtree, files as programs. The eight"}
+{"type":"text","text":"subtrees were named by hand from file counts and byte totals alone."}
+{"type":"break"}
+{"type":"columns","cells":[" Id "," Subtree "," Files "," Bytes "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "," ---: "]}
+{"type":"row","cells":[" B1 "," three `src/` "," 704 "," 4,010,901 "]}
+{"type":"row","cells":[" B2 "," eslint `lib/` "," 382 "," 2,469,238 "]}
+{"type":"row","cells":[" B3 "," caniuse-lite `data/` (generated data, not hand-written code) "," 828 "," 1,435,465 "]}
+{"type":"row","cells":[" B4 "," date-fns `esm/locale/` "," 520 "," 1,050,439 "]}
+{"type":"row","cells":[" B5 "," rxjs `src/` "," 236 "," 812,325 "]}
+{"type":"row","cells":[" B6 "," CPython `encodings/` "," 123 "," 1,421,180 "]}
+{"type":"row","cells":[" B7 "," CPython top-level modules "," 127 "," 2,172,898 "]}
+{"type":"row","cells":[" B8 "," lodash, all "," 610 "," 612,064 "]}
+{"type":"break"}
+{"type":"text","text":"SHA-256 `7e9941e3d085d29c8830cf27412f0efdd655253fe3f629527d2d1b9ce474a9a4`. Sets A and B overlap in files;"}
+{"type":"text","text":"they answer different questions."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Rule"}
+{"type":"break"}
+{"type":"text","text":"Witness rule, threshold 2: single characters, and longer substrings of at most 160 UTF-8 bytes that occur in"}
+{"type":"text","text":"at least two files; no whole file."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms on set A"}
+{"type":"break"}
+{"type":"text","text":"Each call is its own process with a 600-second wall limit. Three families run at a time, so times are"}
+{"type":"text","text":"comparable between arms but are not clean single-process timings."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," What runs "," Counts as exact when "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" Rank "," Forced cuts and block rank "," the rank equals the alphabet "]}
+{"type":"row","cells":[" Hierarchy "," `capacity-deficit-v1/deficit.py`, `analyze(programs, 'W2')`, default limits, as committed at Gamma `47061f70` "," its lower bound equals the size of a dictionary it built, replayed by the capped checker of `capacity-boundary-v1` "]}
+{"type":"row","cells":[" Baseline "," `capacity-lagrangian-race-v1/canzar_lagrangian.py` as frozen there. It is given the block rank and asked budgets in ascending order from it, jumping to its own certified bound, until it returns a dictionary or stops refuting; 600 seconds in total "," its refutations reach the budget at which it returns a dictionary that is rebuilt and replayed "]}
+{"type":"break"}
+{"type":"text","text":"The hierarchy and the baseline run only where the rank is below the alphabet. If the hierarchy times out it"}
+{"type":"text","text":"is rerun at level 0 only and scored on that. The second implementation of the level-0 test"}
+{"type":"text","text":"(`capacity-kernel-audit-v1/independent_kernel.py`) runs alongside as a cross-check, not as an arm."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms on set B"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Rank.** Forced cuts and block rank in two prime fields, on the whole directory and on seeded random"}
+{"type":"text","text":"  subsets of 4, 16, 64 and 256 files."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Baseline.** On each subset in ascending size and then the whole directory, it is asked to refute one"}
+{"type":"text","text":"  entry fewer than the block rank, which is always a true refutation. 300 seconds inside the method, 420"}
+{"type":"text","text":"  seconds wall, 8 GB of memory; the run for a directory stops at the first size it does not refute. Two"}
+{"type":"text","text":"  directories run at a time."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Hierarchy.** Only on a directory whose rank is below its alphabet; 600 seconds."}
+{"type":"break"}
+{"type":"text","text":"The baseline is one Python implementation written in this project, not the authors' code. A faster"}
+{"type":"text","text":"implementation would move the sizes it reaches, so set B reports a measured scaling curve for this"}
+{"type":"text","text":"implementation and nothing more general."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"How answers are checked"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Block ranks on set A are recomputed by `capacity-boundary-v1/evaluate.py`. Set B ranks can be recomputed"}
+{"type":"text","text":"  from the pinned packages with `race.py --source ...`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every dictionary is replayed with the capped checker."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A level-0 refutation is compared with the second implementation. A level-1 refutation rests on one"}
+{"type":"text","text":"  implementation and on the exhaustive audit in `capacity-deficit-v1`; it is flagged as such."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A baseline refutation is checked by the baseline's own exact-fraction verifier, not independently."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"If one arm's lower bound exceeds another arm's replayed dictionary, that is a failure and work stops."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"text","text":"Set A:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**A1.** The block rank is below the alphabet in at least 8 of the 24 families."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**A2.** Among those, the hierarchy is exact on at least 80%."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**A3.** Among those, level 0 alone is exact on at least 60%."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**A4.** Level 1 settles at least one family that level 0 does not."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**A5.** The baseline is exact on every family where the hierarchy is exact: no gain in what can be settled"}
+{"type":"text","text":"  at this size."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**A6.** The hierarchy is exact on every family where the baseline is exact."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**A7.** On families both settle, the hierarchy is faster at the median."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**A8.** No arm contradicts another, and level 0 agrees with its second implementation everywhere."}
+{"type":"break"}
+{"type":"text","text":"Set B:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B-1.** The block rank equals the alphabet in at least 6 of the 8 directories. The two I think most likely"}
+{"type":"text","text":"  to fall short are CPython `encodings/` and caniuse-lite `data/`, which are generated from templates."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B-2.** The rank of each whole directory is computed in under 10 seconds."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B-3.** The baseline refutes within its limits on no whole directory, and on no subset of more than 64"}
+{"type":"text","text":"  files."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What was known when this was written"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"On the 35 corpora already seen, the hierarchy is exact on 33, level 0 alone on 31; 13 of the 35 have a"}
+{"type":"text","text":"  rank below the alphabet. The baseline settled all 34 queries of the three-arm race, and on the two open"}
+{"type":"text","text":"  corpora (PY-3, B04) it does not close the gap either."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"On five large directories from this project's own repositories (exploratory), the rank equalled the"}
+{"type":"text","text":"  alphabet every time, and already for two files in a shuffled order."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Nothing here costs money. No model is called."}

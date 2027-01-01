@@ -1,0 +1,58 @@
+{"type":"document","version":1,"sha256":"6f5ad63fdc1f7c9981e828d4e012ae875ce82bc43cdf93115c43796332d64f24","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Jupiter compute supplement (declared before results)"}
+{"type":"break"}
+{"type":"text","text":"Owner request, 2026-10-22: give the six-bit jobs more compute on Jupiter. This addendum"}
+{"type":"text","text":"is committed while the frozen Mars run (`run-v1`) is still running and before the two"}
+{"type":"text","text":"canonical A results or the compact C/U result have been seen. It changes nothing in"}
+{"type":"text","text":"[FREEZE.md](FREEZE.md): `run-v1` on Mars stays the frozen, primary record, and this"}
+{"type":"text","text":"supplement reports separately as `run-jupiter-v1`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What stays the same"}
+{"type":"break"}
+{"type":"text","text":"The rules (W, U), cohorts, models, certificates, codecs, scoring and predictions of"}
+{"type":"text","text":"[FREEZE.md](FREEZE.md). [run_jupiter.py](run_jupiter.py) calls the unchanged"}
+{"type":"text","text":"`run.run_job()` and refuses to start if `contract.json`, `model.py`, `run.py`,"}
+{"type":"text","text":"`verify.py` or this file changed, or if scipy and numpy differ from the pinned versions."}
+{"type":"text","text":"[verify.py](verify.py) checks both runs the same way."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What changes: compute only"}
+{"type":"break"}
+{"type":"columns","cells":[" "," Mars run-v1 (frozen) "," Jupiter run-jupiter-v1 "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" Host "," Mars, macOS, 8 cores, 24 GB "," Jupiter, Linux, 32 cores, 122 GB "]}
+{"type":"row","cells":[" Python / scipy / numpy "," 3.14.2 / 1.18.0 / 2.4.3 "," 3.14.4 / 1.18.0 / 2.4.3 (venv) "]}
+{"type":"row","cells":[" LP limit "," 1,800 s "," 7,200 s "]}
+{"type":"row","cells":[" MILP limit (A, B phase 1, C) "," 3,600 s "," 14,400 s "]}
+{"type":"row","cells":[" B phase 2 limit "," 1,800 s "," 14,400 s "]}
+{"type":"row","cells":[" Jobs at a time "," 4 "," 4 "]}
+{"type":"break"}
+{"type":"field","key":"HiGHS threads","space":" ","value":"scipy 1.18.0's `milp` and `linprog` expose no thread option, so each"}
+{"type":"text","text":"solve runs exactly as on Mars. Extra compute comes from longer limits, not threads, and"}
+{"type":"text","text":"the four jobs run side by side."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Targets"}
+{"type":"break"}
+{"type":"text","text":"Every job whose Mars result is unresolved, plus both canonical A jobs:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`b-u-compact`: its Mars phase 2 hit the 1,800 s limit without a solution."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`c-u-compact`: not yet finished on Mars; included without seeing its result."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`a-u-canonical`, `a-w-canonical`: not yet finished on Mars; included without seeing"}
+{"type":"text","text":"  their results."}
+{"type":"break"}
+{"type":"text","text":"`a-u-compact`, `a-w-compact`, `b-w-compact` and `c-w-compact` finished on Mars with"}
+{"type":"text","text":"zero gap and are not rerun."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reporting"}
+{"type":"break"}
+{"type":"text","text":"Results are reported side by side with `run-v1`, each verdict naming the run it comes"}
+{"type":"text","text":"from. Where Jupiter resolves a job that Mars left open, the Mars entry is kept as the"}
+{"type":"text","text":"frozen record and the Jupiter entry is marked as the compute supplement. A job that"}
+{"type":"text","text":"reaches a Jupiter limit is reported with its bound and gap, as on Mars."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reproduce (Jupiter)"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 -m venv ~/.venvs/sixbit && ~/.venvs/sixbit/bin/pip install scipy==1.18.0 numpy==2.4.3"}
+{"type":"code","text":"~/.venvs/sixbit/bin/python -B run_jupiter.py --output run-jupiter-v1"}
+{"type":"code","text":"python3 -B verify.py run-jupiter-v1"}
+{"type":"endCode","marker":"```"}

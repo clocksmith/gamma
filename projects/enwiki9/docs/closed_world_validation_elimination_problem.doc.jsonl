@@ -1,0 +1,47 @@
+{"type":"document","version":1,"sha256":"30668becf19246b54197f74de02654a17e3e3e9e4f6ad782f7cafb3d72292978","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Closed-World Validation Elimination"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Status"}
+{"type":"break"}
+{"type":"text","text":"`CWVE-1` is an independent finite-program problem. It concerns validation of"}
+{"type":"text","text":"an immutable internal package object, not validation of external input bytes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Definitions"}
+{"type":"break"}
+{"type":"text","text":"Let a deterministic wrapper \\(W\\) contain an immutable byte object \\(A\\) whose"}
+{"type":"text","text":"bytes and hash are part of the counted package. Before using \\(A\\), the wrapper"}
+{"type":"text","text":"evaluates pure predicates"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"P_1(A),\\ldots,P_k(A)"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and aborts if any predicate is false. Assume every predicate is total, has no"}
+{"type":"text","text":"side effects, and evaluates true on the unique packaged object \\(A\\)."}
+{"type":"break"}
+{"type":"text","text":"Let \\(W'\\) be obtained by deleting those predicate evaluations and false"}
+{"type":"text","text":"branches while preserving the successful-path operations and their order."}
+{"type":"text","text":"External corpus input, archive input, arithmetic checks, and output checks are"}
+{"type":"text","text":"outside the removable predicate set."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Define the closed-world state relation between \\(W\\) and \\(W'\\)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Prove a trace bisimulation on the unique package object \\(A\\)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Extend the proof to bounds and path-safety checks when a finite certificate"}
+{"type":"text","text":"   proves every checked relation on \\(A\\)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"State why the theorem does not license removing checks on external input or"}
+{"type":"text","text":"   mutable package objects."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Give a finite validation-elimination certificate."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Derive exact package-score transfer when all successful-path outputs and"}
+{"type":"text","text":"   every other package byte agree."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"State the native evidence still required for a compression candidate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen intended instance"}
+{"type":"break"}
+{"type":"text","text":"The internal object is the exact `269455`-byte migrated FCF/BPDQ B2 closure."}
+{"type":"text","text":"The removable checks cover its FCF magic, bounds, unique safe member paths,"}
+{"type":"text","text":"trailing position, BPDQ header, record nonemptiness, and prefix lengths. The"}
+{"type":"text","text":"source closure remains immutable and hash-bound. Corpus and archive bytes"}
+{"type":"text","text":"remain external and are not trusted by this theorem."}
+{"type":"break"}

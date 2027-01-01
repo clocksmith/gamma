@@ -1,0 +1,33 @@
+{"type":"document","version":1,"sha256":"9856dc16231efb1a267d5d25f6fb94fc51a85089cc0e51da59e6034fa32655f3","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Exact magnitude and shared-sign packing"}
+{"type":"break"}
+{"type":"text","text":"Owner `root_explore` tests one exact representation against the adaptive FX2"}
+{"type":"text","text":"model packer. [Frozen synthetic contract](../operations/adaptive/experiments/fx2_weight_sign_magnitude_v1.json)."}
+{"type":"text","text":"The decoder reconstructs each signed weight from magnitude and a shared sign"}
+{"type":"text","text":"distribution. No trained parameter changes and no approximate inference occur."}
+{"type":"break"}
+{"type":"text","text":"The new assumption is that sign statistics can be shared across magnitudes"}
+{"type":"text","text":"within a tensor. This can reduce statistical overhead, or lose when sign and"}
+{"type":"text","text":"magnitude are dependent. Existing neighbor and width-carry losses remain intact."}
+{"type":"text","text":"Magnitude/sign trees use the unchanged Q11 range coder at depths three and one."}
+{"type":"text","text":"Zero has no sign. Both count rows update only after a complete weight and reset"}
+{"type":"text","text":"per tensor. Their initial joint prior is uniform before probability rounding;"}
+{"type":"text","text":"the different tree does not promise rounded-probability identity with the parent."}
+{"type":"break"}
+{"type":"text","text":"The source adapter authenticates its parent and emits a distinct header, format"}
+{"type":"text","text":"magic and inverse. All metadata and non-INT4 bytes follow the unchanged format."}
+{"type":"text","text":"Separate P/K/D processes must reconstruct the original container and repeat it."}
+{"type":"text","text":"State witnesses contain every pre-weight magnitude/sign count and total, encoded"}
+{"type":"text","text":"as twelve little-endian uint32 values followed by the exact offset weight symbol."}
+{"type":"text","text":"Use tracing for original-input D encode or D-input restore. D-input D-output"}
+{"type":"text","text":"would concatenate both directions and is not a framed comparison trace."}
+{"type":"text","text":"K follows new bookkeeping source but emits the exact P archive; optimized-away"}
+{"type":"text","text":"work is not measured or claimed as a runtime control. D encoder/decoder state"}
+{"type":"text","text":"agreement is the authoritative count-synchronization check."}
+{"type":"break"}
+{"type":"text","text":"The prospective execution manifest extends the frozen contract with the complete"}
+{"type":"text","text":"phase-helper import closure and independent exact Q11-vector fixtures. Verify"}
+{"type":"text","text":"the union before and after execution. Synthetic correctness permits preparing"}
+{"type":"text","text":"one separately published complete-model comparison; it gives no trained-model,"}
+{"type":"text","text":"archive, integrated-package or full-corpus score credit. A comparison executable"}
+{"type":"text","text":"is not an estimate of the native loader's added bytes."}

@@ -1,6 +1,6 @@
 # Dictionary-guided coupled names
 
-[Freeze](FREEZE.md) pushed as `29442036f`; [review and run receipt](REVIEW.md). [Evidence](evidence/results.json) contains sanitized metadata only. Private sources, dictionaries, mappings, traces and cases remain private.
+[Freeze](FREEZE.doc.jsonl) pushed as `29442036f`; [review and run receipt](REVIEW.doc.jsonl). [Evidence](evidence/results.json) contains sanitized metadata only. Private sources, dictionaries, mappings, traces and cases remain private.
 
 Selected incremental successor: **none**. Readiness is consumed-development input evidence, not M1 or independent confirmation. This is offline optimization supplied with a known source; it does not establish autonomous composition.
 

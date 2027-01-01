@@ -1,0 +1,48 @@
+{"type":"document","version":1,"sha256":"442fc32e5921fbd8924742746f980a52e937eb35ce46936a6e22ebf81ad432e1","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"WGSL Writer v1 Zero-Shot Diagnostic Result"}
+{"type":"break"}
+{"type":"text","text":"Doppler now has a qualified complete-shader verifier, but neither tested model"}
+{"type":"text","text":"initialization is a verified WGSL writer."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Matched Result"}
+{"type":"break"}
+{"type":"columns","cells":[" Initialization "," Response contract "," Compile "," Semantic "," Token-cap hits "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:"]}
+{"type":"row","cells":[" Qwen 3.5 9B F16 base "," 0/3 "," 0/3 "," 0/3 "," 3/3 "]}
+{"type":"row","cells":[" V13 seed-29 repair adapter "," 0/3 "," 0/3 "," 0/3 "," 0/3 "]}
+{"type":"break"}
+{"type":"text","text":"Both candidates received byte-identical prompts and generation settings, ran"}
+{"type":"text","text":"once, and were evaluated without retries or output filtering. Neither produced"}
+{"type":"text","text":"an exact reference shader."}
+{"type":"break"}
+{"type":"text","text":"The base model prefixed its outputs with a non-WGSL output-format envelope,"}
+{"type":"text","text":"omitted the required `WORKGROUP_SIZE` override, reached the 768-token cap on all"}
+{"type":"text","text":"three tasks, and failed compilation with an unexpected token."}
+{"type":"break"}
+{"type":"text","text":"The repair adapter produced shorter, shader-shaped outputs and did not hit the"}
+{"type":"text","text":"token cap. All three still omitted the required override and declared storage"}
+{"type":"text","text":"resources with `var<read>` or `var<read_write>`. Chromium rejected `read` as an"}
+{"type":"text","text":"address space before dispatch."}
+{"type":"break"}
+{"type":"text","text":"The adapter therefore improved output length and surface shape but gained zero"}
+{"type":"text","text":"response-contract, compilation, or semantic passes. The frozen primary metric"}
+{"type":"text","text":"shows no repair-to-writer transfer."}
+{"type":"break"}
+{"type":"text","text":"Canonical result receipt:"}
+{"type":"text","text":"`wgsl-writer-v1-diagnostic-result-2026-07-14.json`, SHA-256"}
+{"type":"text","text":"`16fbd260763e9f3704cacc4b547599504dd98d5007d5d41ce1446576b620b94b`,"}
+{"type":"text","text":"internal receipt hash"}
+{"type":"text","text":"`2784912ee9810c1e82ef3f89ee03638ff59a466327aa7e62d5853fecce68c85c`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Boundary and Next Step"}
+{"type":"break"}
+{"type":"text","text":"This is a three-task visible zero-shot diagnostic, not an estimate of general"}
+{"type":"text","text":"writer quality. It selects no candidate and has no confirmation, promotion, or"}
+{"type":"text","text":"product authority."}
+{"type":"break"}
+{"type":"text","text":"Do not tune either model against these visible mechanics tasks. The next writer"}
+{"type":"text","text":"campaign needs a separate corpus of complete-shader specification/interface"}
+{"type":"text","text":"pairs, followed by disjoint calibration, checkpoint-selection,"}
+{"type":"text","text":"seed-confirmation, and one-use promotion populations. V13 seed 29 may remain an"}
+{"type":"text","text":"initialization control, but its repair evidence cannot substitute for writer"}
+{"type":"text","text":"training or writer evaluation."}

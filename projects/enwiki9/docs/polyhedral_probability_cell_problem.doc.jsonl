@@ -1,0 +1,65 @@
+{"type":"document","version":1,"sha256":"9b4e587675e990fc71e6a33f0f82c98b1c197f378e5d096faf7a70ce47bbbc6f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"PPC-1: Polyhedral Probability-Cell Transfer"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Given"}
+{"type":"break"}
+{"type":"text","text":"Let `Sigma` be a finite alphabet. A deterministic arithmetic coder has state"}
+{"type":"text","text":"`c_t`, integer frequency input `f_t` from a finite set `F`, symbol input"}
+{"type":"text","text":"`x_t`, deterministic transition"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"(emitted_bytes, c_{t+1}) = A(c_t, f_t, x_t),"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"and deterministic finalizer `Z`."}
+{"type":"break"}
+{"type":"text","text":"Let"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Q : R^d -> F"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"be a deterministic probability quantizer. For every `f in F`, its cell is"}
+{"type":"text","text":"given by a finite rational polyhedron with explicitly strict or non-strict"}
+{"type":"text","text":"faces:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"C_f = {z : a_j . z < b_j for j in S_f,"}
+{"type":"code","text":"             a_j . z <= b_j for j in N_f}."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A teacher predictor `T` and a decoder-recomputable student predictor `S`"}
+{"type":"text","text":"consume the already decoded prefix. For each target prefix `x_{<t}`, a rational"}
+{"type":"text","text":"axis-aligned box"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"B_t = product_i [l_{t,i}, u_{t,i}]"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"is certified to contain `S(x_{<t})`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Give an exact rational test for `B_t subset C_f`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Prove that the test is necessary and sufficient for containment of a box"}
+{"type":"text","text":"   in the supplied half-space presentation."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"If `T(x_{<t}) in C_{f_t}` and `B_t subset C_{f_t}` for every target"}
+{"type":"text","text":"   position, prove teacher and student encoders emit identical archives."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Prove that the student decoder reconstructs the target from the teacher"}
+{"type":"text","text":"   archive, even though the teacher is absent at decode time."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Include coder finalization and prove byte-for-byte archive equality."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Construct a finite certificate and deterministic verifier using only exact"}
+{"type":"text","text":"   integer arithmetic."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Distinguish a corpus-specific prefix certificate from a universal"}
+{"type":"text","text":"   all-input equivalence proof."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"State the additional evidence required to transfer an under-target teacher"}
+{"type":"text","text":"   into a Hutter-eligible CPU implementation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen transfer target"}
+{"type":"break"}
+{"type":"text","text":"The intended instance is a same-domain Compact5 NNCP student. Teacher and"}
+{"type":"text","text":"student operate on the exact reversible NNCP symbol stream. The final student"}
+{"type":"text","text":"must be deterministic, decoder-visible, self-contained, CPU-only, and"}
+{"type":"text","text":"resource-eligible. Until a real teacher trace, compiled student, cell"}
+{"type":"text","text":"certificate, native archive, and full score receipt exist, PPC-1 has zero"}
+{"type":"text","text":"compression credit."}

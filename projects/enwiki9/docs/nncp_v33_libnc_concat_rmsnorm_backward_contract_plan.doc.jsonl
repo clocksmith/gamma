@@ -1,0 +1,55 @@
+{"type":"document","version":1,"sha256":"79e9db428915f4b0dad0e53ef2be3bd18f2dc161d5b0293390ae24db7e993ffc","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC concat-RMSNorm backward contract"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_v33_libnc_concat_rmsnorm_backward_contract_v1`"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen analytic source-parity gate; zero score and forecast credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Derived rule"}
+{"type":"break"}
+{"type":"text","text":"The source-captured post-FF2 adjoint differs from the matched RMSNorm adjoint"}
+{"type":"text","text":"by one nearly constant feature offset per decoder state. Without fitting, the"}
+{"type":"text","text":"offset is exactly the missing centered-gradient term from the final RMSNorm"}
+{"type":"text","text":"nodes combined below `nc_concat_optimization`."}
+{"type":"break"}
+{"type":"text","text":"Let:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"inverse = rsqrt(mean(x*x) + 1e-5)"}
+{"type":"code","text":"y       = x * inverse"}
+{"type":"code","text":"g       = adjoint arriving at y"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The ordinary direct LibNC RMSNorm gate established:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"dx = inverse * (g - y * mean(g*y))"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The concat-root analytic contract is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"dx = inverse * (g - mean(g) - y * mean(g*y))"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Only the final RMSNorm node in each of the four output roots uses this rule."}
+{"type":"text","text":"Earlier RMSNorms retain the already proved direct LibNC operation order."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gate"}
+{"type":"break"}
+{"type":"text","text":"The captured adjoint is read only as validation truth. It is never substituted"}
+{"type":"text","text":"into backward. The analytic formula must independently reproduce:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"captured residual-join adjoint       within 2e-6, zero sign mismatches"}
+{"type":"code","text":"all 18 source named gradients        within 2e-6, zero sign mismatches"}
+{"type":"code","text":"teacher forward probabilities        within 2e-6"}
+{"type":"code","text":"all source final tensors             within 2e-5 after one update"}
+{"type":"code","text":"forward probabilities vs baseline   byte-identical"}
+{"type":"code","text":"gradient and update replays          byte-identical"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A pass converts the receipt-specific observation into a causal rule valid for"}
+{"type":"text","text":"arbitrary current inputs and decoded truth. It authorizes one native"}
+{"type":"text","text":"source-bound multi-update receipt, not a compression score or forecast change."}
+{"type":"text","text":"No formula coefficient or normalization variant is swept after a miss."}

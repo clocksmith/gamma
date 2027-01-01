@@ -1,0 +1,74 @@
+{"type":"document","version":1,"sha256":"a74e8ad0329135d8a0f39489320bb91fc0199bddd5a016c946a62a256f660bdd","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Results: three arms on twelve public projects"}
+{"type":"break"}
+{"type":"text","text":"Run on 2026-11-22 (UTC) by `claude-bits-1` with `three_arm.py` and the pre-registration as committed at"}
+{"type":"text","text":"Gamma `51a3d650`. Corpora and baseline were frozen earlier by another session (`SHA256SUMS-PUBLIC`)."}
+{"type":"break"}
+{"type":"text","text":"**On outside code the kernel changes the answer on 3 of 34 queries, in 2 of 12 projects, and none of them"}
+{"type":"text","text":"at 64 entries. The baseline settles all 34. No arm contradicts another.**"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Settled queries"}
+{"type":"break"}
+{"type":"columns","cells":[" Budget asked "," Queries "," Rank alone "," Rank + kernel "," Baseline "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" The rank bound "," 12 "," 10 "," 12 "," 12 "]}
+{"type":"row","cells":[" One above it "," 12 "," 10 "," 11 "," 12 "]}
+{"type":"row","cells":[" 64 entries "," 12 "," 12 "," 12 "," 12 "]}
+{"type":"row","cells":[" **Distinct queries** "," **34** "," **30** "," **33** "," **34** "]}
+{"type":"break"}
+{"type":"text","text":"Two budgets coincide on two projects (P05, P09), so 34 queries are distinct."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The twelve projects, by what settles their minimum"}
+{"type":"break"}
+{"type":"columns","cells":[" Group "," Projects "," Count "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "]}
+{"type":"row","cells":[" Block rank equals the alphabet; rank alone is exact "," P02, P04 to P12 "," 10 "]}
+{"type":"row","cells":[" The kernel builds a smaller dictionary that attains rank "," P01 (GGML headers): 63 characters, minimum 59 "," 1 "]}
+{"type":"row","cells":[" The kernel rules rank out; another method supplies the matching dictionary "," P03 (Cairo headers): 75 characters, rank 72, minimum 73 "," 1 "]}
+{"type":"row","cells":[" A \"+1\" that does not close the gap "," none "," 0 "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The four queries rank alone leaves open"}
+{"type":"break"}
+{"type":"columns","cells":[" Query "," Rank + kernel "," Baseline "," Which baseline routine "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" P01 at 59 "," fits, 0.19 s "," fits, 0.17 s "," shortest-path primal, pruned "]}
+{"type":"row","cells":[" P01 at 60 "," fits, 0.19 s "," fits, 0.17 s "," shortest-path primal "]}
+{"type":"row","cells":[" P03 at 72 "," does not fit (+1), 0.88 s "," does not fit, 12.4 s "," shortest-path certificate, 138 iterations "]}
+{"type":"row","cells":[" P03 at 73 "," **unresolved** "," fits, 24.3 s "," restricted integer-program fallback "]}
+{"type":"break"}
+{"type":"text","text":"The baseline's three \"fits\" answers above were rebuilt and replayed here. The kernel's dictionary for P01"}
+{"type":"text","text":"replays. The kernel's \"+1\" on P03 agrees with the baseline's certificate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Time"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Rejections at 64 entries (9 projects):** block rank 0.04 to 0.46 s; baseline 0.4 to 33 s."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**The 12 queries where the alphabet exceeds the budget:** the baseline takes 26 times as long as"}
+{"type":"text","text":"  rank + kernel at the median (0.9 to 595 times)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**All 33 queries both settle:** the baseline is faster at the median (ratio 0.64). Twenty-one of those"}
+{"type":"text","text":"  queries are settled by the alphabet alone, where the baseline answers in 0.02 s and the rank arms, as"}
+{"type":"text","text":"  written, still compute a rank first."}
+{"type":"break"}
+{"type":"text","text":"Single runs on one laptop with other work running."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"columns","cells":[" Prediction "," Outcome "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" T1. No arm contradicts another "," held "]}
+{"type":"row","cells":[" T2. At the rank bound, rank + kernel settles at least 9 of 12; rank alone only where rank equals the alphabet "," held: 12 and 10 "]}
+{"type":"row","cells":[" T3. The kernel builds a dictionary below the alphabet on at least 3 projects "," **wrong**: 1 "]}
+{"type":"row","cells":[" T4. At 64, rank alone settles at least 9; the kernel changes at most 2 "," held: 12 and 0 "]}
+{"type":"row","cells":[" T5. The baseline settles no more than rank + kernel "," **wrong**: 34 against 33 "]}
+{"type":"row","cells":[" T6. On queries both settle, rank + kernel is at least 10 times faster at the median "," **wrong** as written (0.64); it holds only on the non-trivial subset (26) "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What this shows and what it does not"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Outside this project's own repositories, shared fragments rarely help: 10 of 12 projects need one entry"}
+{"type":"text","text":"  per character."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The kernel's value here is two projects: one exact construction and one exact rejection. Block rank"}
+{"type":"text","text":"  supplies every 64-entry answer."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The baseline is a shortest-path Lagrangian reimplementation with a restricted integer-program fallback."}
+{"type":"text","text":"  It is not Canzar et al.'s original branch and bound. It was the only arm to settle every query, and the"}
+{"type":"text","text":"  fallback was needed once."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The kernel's \"+1\" and the baseline's certificates are not re-certified independently here."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Twelve projects of three to five files. Entries only; nothing about presses."}

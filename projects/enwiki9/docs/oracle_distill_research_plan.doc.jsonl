@@ -1,0 +1,225 @@
+{"type":"document","version":1,"sha256":"52ee3be03ef63144e9ecd35dc738fd497ccaa78ad0eb26b07e5d7a1b34bb6284","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"ORACLE-DISTILL: NNCP Residual Integer Compilation"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"CURRENT CAUSAL TEACHER-QUOTIENT REALIZATION REJECTED / ZERO SCORE CREDIT"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target"}
+{"type":"break"}
+{"type":"text","text":"The selected Gamma planning forecast is 109,524,268 bytes. The design target is"}
+{"type":"text","text":"108,000,000 bytes, leaving 1,524,268 bytes of debt."}
+{"type":"break"}
+{"type":"text","text":"Official NNCP v3.3 reports:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"archive: 106,632,363 bytes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"program: 628,955 bytes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"total: 107,261,318 bytes."}
+{"type":"break"}
+{"type":"text","text":"Relative to the selected Gamma forecast, the reported total-score gap is"}
+{"type":"text","text":"2,262,950 bytes. A 256KB student retaining 80 percent of that gap would have"}
+{"type":"text","text":"only a narrow path to the target. That is the explicit research threshold, not"}
+{"type":"text","text":"evidence that such a student exists."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"External source binding"}
+{"type":"break"}
+{"type":"text","text":"Official artifact:"}
+{"type":"break"}
+{"type":"text","text":"`https://www.bellard.org/nncp/nncp-2024-06-05.tar.gz`"}
+{"type":"break"}
+{"type":"text","text":"Downloaded artifact SHA-256:"}
+{"type":"break"}
+{"type":"text","text":"`7b4be2a5871186b82cd5f1c6137a8f6fed0d0c6b2bb281793db1f0be65831119`"}
+{"type":"break"}
+{"type":"text","text":"The source is MIT licensed. It builds on this machine using the supplied"}
+{"type":"text","text":"`libnc.so`. No NVIDIA runtime is installed. The official documentation says"}
+{"type":"text","text":"CPU execution is supported but a GPU is required for acceptable speed with"}
+{"type":"text","text":"large models. Therefore the reported under-target result is teacher evidence,"}
+{"type":"text","text":"not an eligible reproduced Gamma result."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gate 0: exact symbol/raw binding"}
+{"type":"break"}
+{"type":"text","text":"The reported enwik9 profile uses a reversible dictionary preprocessor and"}
+{"type":"text","text":"16-bit model symbols. The first gate must prove:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact preprocessor encode/decode roundtrip;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"each teacher symbol equals the corresponding preprocessed symbol;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"symbol raw intervals are ordered, gapless, and nonoverlapping;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"page boundaries are explicitly measured against symbol boundaries;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the official tarball, observation patch, binary, dictionary, transformed"}
+{"type":"text","text":"  symbols, map, input, and output are hashed."}
+{"type":"break"}
+{"type":"text","text":"The observation patch is:"}
+{"type":"break"}
+{"type":"text","text":"`patches/nncp_symbol_raw_map_v1.patch`"}
+{"type":"break"}
+{"type":"text","text":"The verifier is:"}
+{"type":"break"}
+{"type":"text","text":"`tools/verify_nncp_symbol_map.py`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gate 1: teacher probability trace"}
+{"type":"break"}
+{"type":"text","text":"Instrument the single official pre-coder distribution site immediately before"}
+{"type":"text","text":"`write_sym`. Record:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"model symbol index;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact true symbol;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"normalized teacher distribution or a lossless sufficient representation;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"stream index and block position;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact arithmetic-coder bit count before and after the symbol;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the Gate-0 raw interval."}
+{"type":"break"}
+{"type":"text","text":"The trace must reproduce the uninstrumented NNCP archive byte-for-byte on a"}
+{"type":"text","text":"bounded scope. Teacher evidence remains zero-credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gate 2: representation compatibility"}
+{"type":"break"}
+{"type":"text","text":"NNCP does not use Gamma's causal WRT bit order. Its preprocessor changes the"}
+{"type":"text","text":"alphabet, and its model divides blocks across multiple streams. The gap map"}
+{"type":"text","text":"must therefore separate:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"gain from reversible representation;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"gain from stream ordering;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"gain from the learned predictor;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"gain that is expressible from decoder-visible Gamma features."}
+{"type":"break"}
+{"type":"text","text":"Do not subtract the reported NNCP-Gamma score gap from Gamma. Do not train a"}
+{"type":"text","text":"student until the expressible residual is measured."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gate 3: bounded integer student"}
+{"type":"break"}
+{"type":"text","text":"Only after alignment and compatibility pass, test frozen students at:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"64KB;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"128KB;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"256KB."}
+{"type":"break"}
+{"type":"text","text":"Permitted first representations:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"quantized oblivious decision trees;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"sparse factorization machine;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"tiny tensor-train residual table."}
+{"type":"break"}
+{"type":"text","text":"Promotion requires at least 80 percent retention of the measured aligned"}
+{"type":"text","text":"teacher gap, 30,000 gross and 23,000 net bytes on canonical 10M, at least 2,000"}
+{"type":"text","text":"bytes per million on offset-500M, deterministic exact replay, and eligible"}
+{"type":"text","text":"memory/runtime."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Kill conditions"}
+{"type":"break"}
+{"type":"text","text":"Reject the route if:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"symbol/raw/page alignment is not exact;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the advantage depends on unavailable stream reordering or teacher state;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"decoder-visible Gamma features cannot predict the advantage;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"every bounded student retains less than 80 percent after exact accounting."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Claim boundary"}
+{"type":"break"}
+{"type":"text","text":"NNCP's published result, symbol map, teacher traces, gap maps, and student"}
+{"type":"text","text":"shadows receive zero score credit until a counted native Gamma codec produces"}
+{"type":"text","text":"an exact archive, roundtrip, deterministic replay, package receipt, memory"}
+{"type":"text","text":"receipt, and runtime receipt."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gate 0 and bounded Gate 1 receipts"}
+{"type":"break"}
+{"type":"text","text":"Gate 0 passed:"}
+{"type":"break"}
+{"type":"text","text":"`results/nncp_symbol_raw_map_opening_1m_v1/receipt.json`"}
+{"type":"break"}
+{"type":"text","text":"The official preprocessor produced 753,198 symbols for the opening 1M. Its map"}
+{"type":"text","text":"is exact, gapless, nonoverlapping, and reconstructs the raw input. All 171"}
+{"type":"text","text":"complete page starts and ends occur on exact symbol boundaries. There are"}
+{"type":"text","text":"12,755 zero-output symbols and 177,637 multi-byte symbols; the maximum raw span"}
+{"type":"text","text":"is six bytes."}
+{"type":"break"}
+{"type":"text","text":"The bounded Gate 1 trace passed archive neutrality:"}
+{"type":"break"}
+{"type":"text","text":"`results/nncp_teacher_trace_smoke_v1/receipt.json`"}
+{"type":"break"}
+{"type":"text","text":"Trace-off and trace-on archives are byte-identical at 9,246 bytes. The trace"}
+{"type":"text","text":"contains 10,000 unique symbols with continuous coder counts and finite true"}
+{"type":"text","text":"probabilities. The guarded adjacent pair used 5,782,588 KiB peak tree RSS."}
+{"type":"break"}
+{"type":"text","text":"The compatibility result is adverse but not yet a terminal proof. NNCP used 32"}
+{"type":"text","text":"streams; 9,999 of 10,000 execution rows differed from original symbol order,"}
+{"type":"text","text":"with maximum displacement 9,672 symbols. The model updates after interleaved"}
+{"type":"text","text":"multi-stream outcomes, so its mature prediction state is not automatically"}
+{"type":"text","text":"reconstructible by a raw-order causal Gamma residual."}
+{"type":"break"}
+{"type":"text","text":"The mean true-symbol log loss at this bounded startup scope was 6.781875 bits."}
+{"type":"text","text":"This scope does not demonstrate NNCP's published mature advantage and cannot"}
+{"type":"text","text":"support a student."}
+{"type":"break"}
+{"type":"field","key":"Next gate","space":" ","value":"separate representation and stream-order gain from predictor gain."}
+{"type":"text","text":"Do not launch an unchanged 1M CPU teacher run. A larger aligned teacher trace"}
+{"type":"text","text":"requires either an eligible causal single-stream control or external"}
+{"type":"text","text":"accelerated evidence with the exact patches and hashes bound here."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Bounded single-stream causal control"}
+{"type":"break"}
+{"type":"text","text":"Receipt:"}
+{"type":"break"}
+{"type":"text","text":"`results/nncp_teacher_causal_smoke_v1/decision.json`"}
+{"type":"break"}
+{"type":"text","text":"Using the same official `enwik9` profile and 10,000-symbol limit, changing only"}
+{"type":"text","text":"batch size from 32 to 1 reduced the archive from 9,246 to 6,945 bytes. Reported"}
+{"type":"text","text":"rate improved from 7.397 to 5.556 bits per teacher symbol. This shows that the"}
+{"type":"text","text":"causal single-stream teacher is compression-positive at startup; stream"}
+{"type":"text","text":"reordering is not required for this bounded gain."}
+{"type":"break"}
+{"type":"text","text":"The control is runtime-hostile. The batch-1 encode took 1,927.1691 seconds,"}
+{"type":"text","text":"versus a 279.797-second mean for each encode in the adjacent batch-32 pair, a"}
+{"type":"text","text":"6.887-times ratio. Tree RSS fell from 5,782,588 KiB to 1,857,532 KiB."}
+{"type":"break"}
+{"type":"field","key":"Decision","space":" ","value":"preserve batch-1 as offline distillation evidence only. Do not ship"}
+{"type":"text","text":"NNCP, launch an unchanged larger CPU teacher, or claim the 2,301-byte bounded"}
+{"type":"text","text":"control difference as Gamma gain. The next valid step requires an accelerated,"}
+{"type":"text","text":"hash-bound causal teacher trace or a much smaller causal teacher whose residual"}
+{"type":"text","text":"can be compiled into a counted integer student."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Full-distribution causal trace and quotient decision"}
+{"type":"break"}
+{"type":"text","text":"The true-symbol-only trace was insufficient for constructive distillation"}
+{"type":"text","text":"because it did not define probabilities for alternative symbols. The"}
+{"type":"text","text":"observation contract was upgraded to record all 336 normalized probabilities"}
+{"type":"text","text":"before coding each true symbol:"}
+{"type":"break"}
+{"type":"text","text":"`patches/nncp_teacher_distribution_trace_v2.patch`"}
+{"type":"break"}
+{"type":"text","text":"The exact batch-1, 10,000-symbol trace is:"}
+{"type":"break"}
+{"type":"text","text":"`results/nncp_teacher_causal_trace_10k_v1/receipt.json`"}
+{"type":"break"}
+{"type":"text","text":"Trace-off and trace-on archives are both exactly 6,945 bytes with identical"}
+{"type":"text","text":"SHA-256. The trace contains 10,000 sequential single-stream rows, all"}
+{"type":"text","text":"distributions are positive and normalized, maximum normalization error is"}
+{"type":"text","text":"`2.796e-7`, peak tree RSS is 1,857,536 KiB, and trace-on elapsed time is"}
+{"type":"text","text":"1,905.8052 seconds. This is valid teacher evidence and zero score credit."}
+{"type":"break"}
+{"type":"text","text":"The exact common-boundary comparison is:"}
+{"type":"break"}
+{"type":"text","text":"`results/nncp_gamma_gap_map_10k_v1/decision.json`"}
+{"type":"break"}
+{"type":"text","text":"At the shared 13,310-raw-byte boundary, Gamma costs 22,661.711 bits while the"}
+{"type":"text","text":"teacher true-symbol log loss is 49,408.720 bits. The causal NNCP teacher is"}
+{"type":"text","text":"therefore 26,747.009 bits, or 3,343.376 bytes, worse on this startup"}
+{"type":"text","text":"population. No student can improve Gamma by imitating this teacher here."}
+{"type":"break"}
+{"type":"text","text":"The fixed-budget quotient screen is:"}
+{"type":"break"}
+{"type":"text","text":"`results/nncp_predictive_quotient_10k_v1/decision.json`"}
+{"type":"break"}
+{"type":"text","text":"The 64KB quotient is the best of the predeclared budgets and retains only"}
+{"type":"text","text":"29.242 percent of the teacher-over-unigram holdout gap. The 128KB and 256KB"}
+{"type":"text","text":"budgets retain 29.215 percent because only 126 prior-symbol contexts occur in"}
+{"type":"text","text":"training. Every budget fails the required 80 percent retention and its package"}
+{"type":"text","text":"dominates the bounded payload."}
+{"type":"break"}
+{"type":"text","text":"Combined decision:"}
+{"type":"break"}
+{"type":"text","text":"`results/oracle_distill_teacher_quotient_10k_v1/decision.json`"}
+{"type":"break"}
+{"type":"text","text":"Reject the current official-NNCP CPU startup teacher-quotient realization. Do"}
+{"type":"text","text":"not integrate it, enlarge the unchanged CPU run, or claim the teacher's"}
+{"type":"text","text":"published full-corpus score as Gamma headroom. A materially different successor"}
+{"type":"text","text":"requires an accelerated mature causal full-distribution trace or another"}
+{"type":"text","text":"under-target teacher with an exact decoder-compatible representation."}

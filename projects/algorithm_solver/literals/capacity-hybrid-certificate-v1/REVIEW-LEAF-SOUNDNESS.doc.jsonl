@@ -1,0 +1,78 @@
+{"type":"document","version":1,"sha256":"f295917b22dc115797c8b384776b5d7947fd9d16e1131c4b6633b915a901923d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Review of the leaf-soundness argument (2026-11-26)"}
+{"type":"break"}
+{"type":"field","key":"Reviewer","space":" ","value":"the BITS lane owner, who did not write `PREREGISTRATION.md`. It is a reading of"}
+{"type":"text","text":"\"Leaf soundness\" (lines 63 to 170) against `../capacity-ladder-v1/THEOREM.md`. Nothing was run, and"}
+{"type":"text","text":"`PREREGISTRATION.md` is unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Verdict"}
+{"type":"break"}
+{"type":"text","text":"The argument is sound as written. The r + 4 ceiling is derived correctly. The O1 candidate (packing"}
+{"type":"text","text":"inequalities) is also sound, which was the one step the author marked as unreviewed. Details follow,"}
+{"type":"text","text":"with three points the implementation must get right."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Step by step"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Lemma 1 (budgeted tree).** At the root, |D| ≤ r + J gives dim Φ(D) ≤ J by the defect-space"}
+{"type":"text","text":"  theorem, so D ∈ C_T(0, J). In the step, D covers the uncoverable occurrence o with some e ∈ D. By"}
+{"type":"text","text":"  uncoverability φ(e) ∉ Φ, so Φ + ⟨φ(e)⟩ ⊆ Φ(D) and dim Φ(D) ≤ dim(Φ + ⟨φ(e)⟩) + (j − 1). The child"}
+{"type":"text","text":"  receives the same D, so |D| ≤ T is preserved. Sound. The children range over every eligible e"}
+{"type":"text","text":"  through o, not only those in some D, as Theorem 2 requires."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Lemma 2 (potentials).** A parse of block b is a chain 0 = i_0 < … < i_k = |b|. Its steps are"}
+{"type":"text","text":"  occurrences at distinct (b, i), so each is counted once in its entry's charge. Π_b telescopes and is"}
+{"type":"text","text":"  at most the sum of positive parts. Charges are non-negative, so Σ_{t∈D} c_t ≤ S_{|D|} ≤ S_T for"}
+{"type":"text","text":"  D ⊆ P with |D| ≤ T. Sound for any integer potentials. Blocks are distinct, and Π sums over distinct"}
+{"type":"text","text":"  blocks too, so a repeated block is neither double-counted nor missed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Lemma 3.** Immediate from Lemma 2, given the premise C_T(Φ, j) ⊆ {D ⊆ P}."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**L0.** Φ ⊆ Φ(D) and dim Φ(D) ≤ dim Φ force Φ(D) = Φ, so every entry of D maps into Φ. Sound."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**L1.** e covers o, φ(e) ∉ Φ, and dim Φ(D) ≤ dim Φ + 1 force Φ(D) = Φ + ⟨φ(e)⟩. Hence"}
+{"type":"text","text":"  D ⊆ E(Φ + ⟨φ(e)⟩) for that e, and D lies in the union. Sound."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Lg.** P = E is trivially sound. The leaf's test does not depend on its node, so it closes anywhere"}
+{"type":"text","text":"  exactly when it closes at the root. \"Then arm 1 already proves the bound\" therefore needs arm 1 to"}
+{"type":"text","text":"  use the same potentials and the same sorted-sum test S_T. Line 282 says it does. If arm 1 ever used"}
+{"type":"text","text":"  the ratio Π / max c instead, an Lg leaf could beat it, and P1 to P10 would mislabel that win."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Terminal stuck check.** At spare 1, if every child Φ + ⟨φ(e)⟩ has an uncoverable occurrence,"}
+{"type":"text","text":"  each child satisfies N(·, 0) by item 1 of Theorem 2. Sound."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**The ceiling.** Non-Lg leaves sit only at spare 0 or 1, and branching stops at depth 2 (line 288)."}
+{"type":"text","text":"  So J − 2 ≤ 1, J ≤ 3 and the bound is at most r + 4. This ceiling comes from the depth-2 cap together"}
+{"type":"text","text":"  with O1 being open. It is not a limit of the theorem. If O1 is discharged, the cap still has to be"}
+{"type":"text","text":"  lifted to pass r + 4."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"O1: the packing candidate is sound"}
+{"type":"break"}
+{"type":"field","key":"Claim","space":" ","value":"let S ⊆ E \\ E(Φ) have images in F_p^d / Φ that are (k + 1)-wise linearly independent, meaning"}
+{"type":"text","text":"any k + 1 of them are independent. Then every D in C_T(Φ, k) has |D ∩ S| ≤ k."}
+{"type":"break"}
+{"type":"text","text":"Proof. Φ ⊆ Φ(D) and dim Φ(D) ≤ dim Φ + k give dim(Φ(D)/Φ) ≤ k. The images of D ∩ S lie in"}
+{"type":"text","text":"Φ(D)/Φ. If |D ∩ S| ≥ k + 1, any k + 1 of them are independent there and span dimension k + 1 > k, a"}
+{"type":"text","text":"contradiction. ∎"}
+{"type":"break"}
+{"type":"field","key":"Using it in a leaf","space":" ","value":"with P = E and side constraints |D ∩ S_i| ≤ k, Lemma 3 holds with S_T replaced by"}
+{"type":"text","text":"the largest Σ c_t over D ⊆ E with |D| ≤ T and every |D ∩ S_i| ≤ k. Any upper bound on that maximum"}
+{"type":"text","text":"is sound. For one S, or for disjoint ones, it is the sorted sum with at most k taken from each S_i."}
+{"type":"text","text":"Overlapping S_i need a relaxation, for example keeping only one family. That makes spare ≥ 2 leaves"}
+{"type":"text","text":"possible in principle. Whether they ever close is empirical and belongs in a separate registration,"}
+{"type":"text","text":"as O1 says. Checking (k + 1)-wise independence costs one rank test for each (k + 1)-subset. A"}
+{"type":"field","key":"sufficient check that costs less","space":" ","value":"the images are columns of a matrix whose every k + 1 columns are"}
+{"type":"text","text":"independent. For k = 1 that only means pairwise non-parallel."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What the implementation must get right (on top of O2 to O4)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**E exactly.** Lemma 3's premise and L1's union are only as good as the verifier's own enumeration"}
+{"type":"text","text":"   of E: single characters, plus strings of at most 160 bytes in at least two texts that are not a"}
+{"type":"text","text":"   whole text. Charges must be recomputed for every t ∈ P, not read from the certificate, because an"}
+{"type":"text","text":"   omitted high-charge entry makes S_T too small and the bound unsound. On families of 3 to 6 files of"}
+{"type":"text","text":"   at most 4,000 bytes this is a few million candidates. The capped checker's megabyte problem does"}
+{"type":"text","text":"   not arise."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**One T everywhere** (O2), and the unbudgeted `capacity-ladder-v1/check_certificate.py` must not be"}
+{"type":"text","text":"   reused for hybrid certificates. It accepts trees without a budget, which is right only for pure"}
+{"type":"text","text":"   trees."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**The positive control** (line 323) should include the ss case from line 136, a dictionary holding"}
+{"type":"text","text":"   s and ss. That is the concrete way the tempting reading fails, so the audit must contain an instance"}
+{"type":"text","text":"   where it changes the answer."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Status"}
+{"type":"break"}
+{"type":"text","text":"The hybrid run stays paused until the owner says otherwise. This review discharges no kill rule and"}
+{"type":"text","text":"changes no forecast. It confirms that writing `hybrid.py` and `verify_hybrid.py` would rest on a sound"}
+{"type":"text","text":"argument, and that O1 has a sound candidate for a later registration."}

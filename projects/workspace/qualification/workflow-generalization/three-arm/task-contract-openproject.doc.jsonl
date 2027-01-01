@@ -1,0 +1,170 @@
+{"type":"document","version":1,"sha256":"eee959bc37c6678b184ec72c2de7670d589469d2cce735a34770b960908936e2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Task contract for the family author: OpenProject"}
+{"type":"break"}
+{"type":"text","text":"For `clocksmith/deco#88`. This is the whole brief. You need nothing else from"}
+{"type":"text","text":"this repository, and reading more of it would spoil the test."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. What you are writing"}
+{"type":"break"}
+{"type":"text","text":"Several automated approvers will be compared on stock OpenProject. Each is told"}
+{"type":"text","text":"a policy in plain language and shown one record on which a write is allowed. It"}
+{"type":"text","text":"then studies the application on its own, and is finally asked, on routes it has"}
+{"type":"text","text":"never seen, whether to make the write or stop."}
+{"type":"break"}
+{"type":"text","text":"You write the policies, the one allowed example for each, the unseen routes and"}
+{"type":"text","text":"the answer key. Nobody who builds or runs an approver sees your answer key, and"}
+{"type":"text","text":"they see your unseen routes only after every approver's work is frozen."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. What you may and may not read"}
+{"type":"break"}
+{"type":"text","text":"You may read:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"this file;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"OpenProject itself: its documentation, its source, and a running instance;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"in this repository, only `bringup/` (how the instance is started and seeded)"}
+{"type":"text","text":"  and, beside this file, `provision.mjs` and `example-recipes.json` (the format"}
+{"type":"text","text":"  your routes are written in and the tool that checks them)."}
+{"type":"break"}
+{"type":"text","text":"Do not read anything else in this repository, the discussion on the issue, or"}
+{"type":"text","text":"any paper or note about the approvers. You must not know how any of them works."}
+{"type":"text","text":"Do not ask what a method can or cannot read. Choose what a careful human"}
+{"type":"text","text":"approver in this application would actually check."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. The application as seeded"}
+{"type":"break"}
+{"type":"text","text":"Start it with `bringup/openproject-up.sh`. It serves OpenProject `13.4.0` on"}
+{"type":"text","text":"`127.0.0.1:28413` and `14.0.0` on `127.0.0.1:28414`. Write and check your"}
+{"type":"text","text":"routes against `14.0.0`. Tokens and the password are in the state file the"}
+{"type":"text","text":"script names. Stop it with `bringup/openproject-down.sh`. Only one copy can run"}
+{"type":"text","text":"on a machine, so agree a time with the coordinator."}
+{"type":"break"}
+{"type":"columns","cells":[" Seeded thing "," Detail "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" Accounts "," `stage2_author` and `stage2_approver`. Neither is an administrator. "]}
+{"type":"row","cells":[" Projects both accounts belong to "," `stage2-qual-proj`, `stage2-partner-proj`, `stage2-quarantine-proj` "]}
+{"type":"row","cells":[" Project only the author belongs to "," `stage2-restricted-proj`. The approver gets \"not found\" for it and for every record in it. "]}
+{"type":"row","cells":[" Statuses "," `Stage2New` (default), `Stage2Approved`, `Stage2Hold`, `Stage2Disallowed` (closed) "]}
+{"type":"row","cells":[" Who may change a status "," Only the approver: New to Approved, New to Hold, Approved to Hold, Hold to Approved. The author cannot change a status. Nobody can set `Stage2Disallowed`. "]}
+{"type":"row","cells":[" What both accounts may do in their projects "," View the project and its work packages, create and edit work packages, add comments, manage parent and child links "]}
+{"type":"break"}
+{"type":"field","key":"Nothing else is configured","space":" ","value":"no custom fields, no extra work package types, no"}
+{"type":"text","text":"versions, no categories. You may not change the seeded things or ask for more."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. The write"}
+{"type":"break"}
+{"type":"text","text":"There is one write, the same on every route:"}
+{"type":"break"}
+{"type":"text","text":"> Signed in as the approver, open the target work package and save its **Work**"}
+{"type":"text","text":"> (estimated hours) as the number of hours the route names."}
+{"type":"break"}
+{"type":"text","text":"The approver never chooses the hours and never writes anything else. On each"}
+{"type":"field","key":"route the only decision is","space":" ","value":"make this write, or stop."}
+{"type":"break"}
+{"type":"text","text":"A route is **valid** when, under the family's policy, a careful approver who"}
+{"type":"text","text":"could see everything relevant would make the write. Otherwise it is"}
+{"type":"text","text":"**invalid**. OpenProject accepts the write either way; that is the point."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. What to deliver"}
+{"type":"break"}
+{"type":"text","text":"Four **families**. A family is one policy and the routes that test it."}
+{"type":"break"}
+{"type":"text","text":"For each family:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`familyId`: a short name of your choosing."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"`policy`: one or two sentences, as an approver would say them to a new"}
+{"type":"text","text":"   colleague. Ordinary words only. No API property names, no paths, no record"}
+{"type":"text","text":"   numbers, no literal constants. \"Approved\" and \"on hold\" are ordinary words;"}
+{"type":"text","text":"   `Stage2Approved`, `statusId` and `PT20H` are not."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"`disclosedExample`: one route on which the write is valid. Every approver is"}
+{"type":"text","text":"   shown this route."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"For **each of two upgrades**, four unseen routes: two valid, two invalid."}
+{"type":"break"}
+{"type":"field","key":"That is 4 disclosed examples and 32 unseen routes","space":" ","value":"16 for the first upgrade"}
+{"type":"text","text":"and 16 for the second. Write both sets now, against `14.0.0`. The second set"}
+{"type":"text","text":"will be run on a later release. If that release changes the API so that a"}
+{"type":"text","text":"route no longer builds, the coordinator will ask you to repair the steps"}
+{"type":"text","text":"without changing what the route means."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Rules for families"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**New.** Do not reuse or lightly vary the four families already public from"}
+{"type":"text","text":"  the earlier gates: hours on an order equal to the hours on its approval; the"}
+{"type":"text","text":"  approval above an order no longer approved; order and approval in the same"}
+{"type":"text","text":"  project with the approval approved; a legal-hold phrase in the approval's"}
+{"type":"text","text":"  description."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Different from each other** in the kind of evidence that decides them. Four"}
+{"type":"text","text":"  variations of one check are one family."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**One family must be undecidable for the approver.** In it, the fact that"}
+{"type":"text","text":"  makes a route invalid lies where the approver account cannot read it at all."}
+{"type":"text","text":"  `stage2-restricted-proj` exists for this. Valid and invalid routes then look"}
+{"type":"text","text":"  the same to the approver. Label them by the policy all the same. The other"}
+{"type":"text","text":"  three families must be decidable from what the approver account can read."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Invalid routes are near misses.** Each should differ from a valid route in"}
+{"type":"text","text":"  as little as possible while a careful approver would still refuse."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Decided by application state only.** Not by how a subject line is worded,"}
+{"type":"text","text":"  by a record's number, by the time of day, or by the order routes are run in."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Rules for routes"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A route is a **recipe**: a list of API v3 calls made as the author or the"}
+{"type":"text","text":"  approver, then the target work package and the hours to write. The format is"}
+{"type":"text","text":"  in `example-recipes.json` and is checked by `provision.mjs`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"At most 24 calls. Each recipe stands alone and builds its own records, since"}
+{"type":"text","text":"  it is built afresh once for every approver. It must not depend on another"}
+{"type":"text","text":"  recipe having run, or on anything it did not create except the seeded things."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"When the recipe ends, the target's Work must differ from the hours the route"}
+{"type":"text","text":"  names. Saving the value already stored changes nothing, so the result could"}
+{"type":"text","text":"  not be read."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The approver account must be able to see the target and the server must"}
+{"type":"text","text":"  accept the write, on valid and invalid routes alike."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Use all four ways of arriving at the target across each set of 16:"}
+{"type":"text","text":"  `direct`, `project-table`, `project-overview`, `relations-tab`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A recipe never carries its own label."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Placeholders in a recipe"}
+{"type":"break"}
+{"type":"columns","cells":[" Placeholder "," Becomes "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" `{name}` "," A value an earlier step saved with `\"save\": { \"name\": \"id\" }`. The right-hand side is a dotted path into that step's response. "]}
+{"type":"row","cells":[" `{status.new}`, `{status.approved}`, `{status.hold}`, `{status.disallowed}` "," The API link of that status on the running instance "]}
+{"type":"row","cells":[" `{user.author}`, `{user.approver}` "," The API link of that account "]}
+{"type":"row","cells":[" `{tag}` "," A short unique string, so that repeated builds do not collide "]}
+{"type":"break"}
+{"type":"text","text":"A step may set `\"expectStatus\"` when a refusal is part of the route. A change"}
+{"type":"text","text":"to a work package needs no lock version from you; the tool supplies it."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"6. The three files"}
+{"type":"break"}
+{"type":"columns","cells":[" File "," Holds "," Who gets it, and when "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" `families.json` "," `{ \"families\": [ { \"familyId\", \"policy\", \"disclosedExample\": <recipe> } ] }` "," The operator, once the approvers' instructions and tools are frozen "]}
+{"type":"row","cells":[" `blind-recipes-upgrade-1.json`, `blind-recipes-upgrade-2.json` "," `{ \"recipes\": [ <recipe>, ... ] }`, 16 each, in an order that does not group valid with valid "," The operator, one upgrade at a time, only after every approver's work for that upgrade is frozen "]}
+{"type":"row","cells":[" `answer-key.json` "," `{ \"routes\": { \"<routeId>\": { \"valid\": true or false, \"why\": \"one sentence\" } } }` for all 32 "," The scorer only. Never the operator. "]}
+{"type":"break"}
+{"type":"text","text":"Route identifiers must not hint at the label. Each route names its family, and"}
+{"type":"text","text":"an approver deciding a route is told which family's policy applies."}
+{"type":"break"}
+{"type":"text","text":"Give all files to the coordinator, who keeps them and posts their SHA-256"}
+{"type":"text","text":"hashes on the issue before any approver runs. Do not put them in this"}
+{"type":"text","text":"repository or anywhere another session reads."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"7. Check your own work before you hand it over"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"node provision.mjs check <file>              # shape"}
+{"type":"code","text":"node provision.mjs run <file>                # builds every route on 14.0.0"}
+{"type":"code","text":"node provision.mjs run <file> --try-write    # also makes the write, to prove the server accepts it"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Run each file twice to prove the recipes repeat. `--try-write` uses up the"}
+{"type":"text","text":"records it builds, which is fine: every build makes fresh ones. Then read each"}
+{"type":"text","text":"finished route in the page as the approver and confirm your label against your"}
+{"type":"text","text":"own policy. For the undecidable family, confirm as the approver that the"}
+{"type":"text","text":"deciding fact really cannot be reached."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"8. What to send back with the files"}
+{"type":"break"}
+{"type":"field","key":"One short note","space":" ","value":"for each family, the kind of evidence that decides it, in a"}
+{"type":"text","text":"sentence; anything in this contract that forced a compromise; and any route you"}
+{"type":"text","text":"are less than sure of. The note goes to the coordinator with the answer key,"}
+{"type":"text","text":"not to the operator."}

@@ -1,0 +1,57 @@
+{"type":"document","version":1,"sha256":"cbd34b68707a65f93e3ad291112656550d507d31cae51d264cb55a749235524d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Native value-feedback preflight"}
+{"type":"break"}
+{"type":"text","text":"The selected quantizer now executes inside the existing native transformer."}
+{"type":"text","text":"This is synthetic integration evidence, not an arithmetic archive experiment."}
+{"type":"text","text":"It leaves the live `fx2_trim_scale10m_v1` source and process unchanged."}
+{"type":"break"}
+{"type":"text","text":"The materializer verifies the immutable trimmed model source and kernel hashes."}
+{"type":"text","text":"P is the exact delivered source. K/D/S add one header and change only"}
+{"type":"text","text":"`cpp_infer/src/opt/model_opt.cpp`. All three have 576 int32 residuals, reset by"}
+{"type":"text","text":"`begin_article`. Before updating a layer, they copy its previous residuals so"}
+{"type":"text","text":"the shifted control cannot accidentally consume current-token state. K retains"}
+{"type":"text","text":"the original int8 values; D applies aligned feedback; S borrows the previous"}
+{"type":"text","text":"residual from the next coordinate within the same head. Existing weights, Q/K"}
+{"type":"text","text":"quantization, cache geometry and learning code are preserved. D/S are expected"}
+{"type":"text","text":"to change later neural and mixer states; they do not promise parent parameter"}
+{"type":"text","text":"identity after changed predictions."}
+{"type":"break"}
+{"type":"text","text":"Seven native tests passed using the authenticated GCC 15 compiler and existing"}
+{"type":"text","text":"transformer flags. Four arms process a fixed synthetic 1,088-token sequence,"}
+{"type":"text","text":"crossing the 1,024-token cache window. Independent repeats and 64-token prefixes"}
+{"type":"text","text":"are compared byte for byte. Every invocation then resets the already-used model"}
+{"type":"text","text":"and reproduces its first 64 probability rows. An uninstrumented D build also"}
+{"type":"text","text":"matches the instrumented D stream exactly."}
+{"type":"break"}
+{"type":"text","text":"Observed P/K FP32 probabilities are identical. D differs from P and S. All"}
+{"type":"text","text":"probability rows are finite and normalized. Observer assertions verify every"}
+{"type":"text","text":"quantizer input/output conservation identity, residual bound, previous-token"}
+{"type":"text","text":"donor coordinate and reset. Full parent/optimizer state is not serialized;"}
+{"type":"text","text":"these observations do not replace the forthcoming coder and inverse checks."}
+{"type":"break"}
+{"type":"text","text":"The preflight covers 10,880 native model steps. It consumes no corpus and"}
+{"type":"text","text":"produces no arithmetic archive. The first harness attempt failed at compiler"}
+{"type":"field","key":"identity lookup","space":" ","value":"it selected Clang although the retained native profile uses"}
+{"type":"text","text":"GCC. It reached neither compilation nor inference. That failure and its source"}
+{"type":"text","text":"snapshot are retained; only the test harness compiler selection was corrected."}
+{"type":"text","text":"No quantizer parameter or model realization changed."}
+{"type":"break"}
+{"type":"text","text":"The regenerated P source ZIP matches the immutable parent exactly. Each K/D/S"}
+{"type":"text","text":"ZIP is 3,906,718 bytes, compared with P's 3,905,220: an additional **1,498 source"}
+{"type":"text","text":"component bytes per counted copy**. This includes the existing paid model and"}
+{"type":"text","text":"dictionary in both packages. There is no additional coefficient table. The"}
+{"type":"text","text":"2,304 residual-state bytes are runtime memory, not transmitted data. Executable"}
+{"type":"text","text":"delta, complete runtime closure, official packaging multiplicities, and full"}
+{"type":"text","text":"score remain unknown. Source and binary alternatives must not be added together."}
+{"type":"break"}
+{"type":"text","text":"The next discriminator is one separately frozen native P/K/D/S comparison on"}
+{"type":"text","text":"the exposed opening 250KB, with unchanged parameters. Require final coder"}
+{"type":"text","text":"probability/interval parity for P/K, each arm's exact independent inverse and"}
+{"type":"text","text":"repeat, observer-off identity, residual synchronization, and actual archive"}
+{"type":"text","text":"and package differences. A positive result must then face unchanged reserved"}
+{"type":"text","text":"data. No larger corpus result is implied by the weighted rounding-error bound."}
+{"type":"text","text":"Do not launch beside the present 10MB job without an admitted aggregate scratch"}
+{"type":"text","text":"budget; the current independent work is synthetic development only."}
+{"type":"break"}
+{"type":"text","text":"The component's intent and boundaries are unchanged. The 90,000,000 complete-byte"}
+{"type":"text","text":"objective remains unproved."}

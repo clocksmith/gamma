@@ -2,7 +2,7 @@
 
 On Jupiter, all nine edits restored their original 14,155,776-byte FP16 matrices with no recovery stream. These are three attention output projections, each edited separately with the three archived rank-four LoRAs from the [earlier decision-list study](../../inkling_warp_v10/README.md). Of 63,700,992 weight applications, 58,729,237 changed. The worst relative error in the intended weight change was 7.574%, inside the 10% bound. An independent calculation reproduced all nine merged FP16 hashes. This is a file-level check. We have no answer-quality or switching-speed result here.
 
-[Measurements](TABLES.md) · [Initial hypothesis](PLAN.md) · [Correction](FIX.md) · [Stronger comparison](SIDECAR.md) · [Reproduction](REPLAY.md)
+[Measurements](TABLES.doc.jsonl) · [Initial hypothesis](PLAN.doc.jsonl) · [Correction](FIX.doc.jsonl) · [Stronger comparison](SIDECAR.doc.jsonl) · [Reproduction](REPLAY.doc.jsonl)
 
 ## Why this works on these bytes
 

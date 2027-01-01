@@ -1,6 +1,6 @@
 # M1 admission: the path to a frozen 500-problem population
 
-Owner-approved on 2026-10-22 ([MILESTONES.md](../MILESTONES.md#owner-decision-2026-10-22)).
+Owner-approved on 2026-10-22 ([MILESTONES.md](../MILESTONES.doc.jsonl#owner-decision-2026-10-22)).
 This stage lists the 363 metadata-eligible JavaScript problems, qualifies the 213 beyond
 the current 150 in the literal harness, and plans the 137 newly written problems that
 complete 500. The protected 66-problem reservation stays closed. No M1 threshold changes.

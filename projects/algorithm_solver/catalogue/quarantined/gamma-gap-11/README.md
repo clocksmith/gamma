@@ -6,7 +6,7 @@ files pass syntax checks. The [manifest](manifest.json) records the source
 identities and the scoped owner approval to finish this source-only import.
 
 The [assignment](delivery/gamma-gap-11-assignment.json) and
-[handoff](delivery/gamma-gap-11-handoff.md) are retained byte-for-byte as supplier
+[handoff](delivery/gamma-gap-11-handoff.doc.jsonl) are retained byte-for-byte as supplier
 provenance. Their original classifications and execution claims describe that
 delivery, not the current import or canonical admission authority.
 

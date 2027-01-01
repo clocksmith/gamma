@@ -1,0 +1,57 @@
+{"type":"document","version":1,"sha256":"dcc76039f1a08ecc98666703fa4bbffbc46cf1cbba6d6f2ef57e5264048c6e03","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Rational-Odds Lookup Quantizer"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Status"}
+{"type":"break"}
+{"type":"text","text":"`ROLQ-1` is an independent finite-mathematics problem. It converts bounded"}
+{"type":"text","text":"integer scores into exact positive binary frequencies without floating-point"}
+{"type":"text","text":"execution in the encoder or decoder."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Definitions"}
+{"type":"break"}
+{"type":"text","text":"Fix integers"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"T\\ge2,\\qquad R\\ge1,\\qquad K\\ge0,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and write"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\rho=\\frac{R+1}{R}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For \\(0\\le k\\le K\\), define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"q_k="}
+{"type":"text","text":"\\operatorname{clip}_{[1,T-1]}"}
+{"type":"text","text":"\\operatorname{RN}\\left("}
+{"type":"text","text":"T\\frac{(R+1)^k}{(R+1)^k+R^k}"}
+{"type":"text","text":"\\right),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where nearest-integer ties are resolved away from zero. Define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"q_{-k}=T-q_k"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and saturate scores outside \\([-K,K]\\) to the nearest endpoint."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Prove that \\(q_k\\) is nondecreasing in \\(k\\), that"}
+{"type":"text","text":"   \\(q_{-k}=T-q_k\\), and that every output is a positive frequency less"}
+{"type":"text","text":"   than \\(T\\)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Give a canonical finite construction using integer powers, integer"}
+{"type":"text","text":"   division, and the stated tie rule only."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Compare \\(q_k/T\\) with the logistic function"}
+{"type":"text","text":"   \\(\\sigma(k/R)\\). Derive a uniform approximation bound using"}
+{"type":"text","text":"   bounds on \\(\\log(1+1/R)\\)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Bound the binary log-loss change caused by a probability-frequency error"}
+{"type":"text","text":"   when all compared frequencies lie in \\([\\alpha,T-\\alpha]\\)."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Prove exact encoder/decoder agreement when both consume the serialized"}
+{"type":"text","text":"   lookup table and the same integer score sequence."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Give the exact raw table size and state the compression-transfer boundary."}
+{"type":"break"}

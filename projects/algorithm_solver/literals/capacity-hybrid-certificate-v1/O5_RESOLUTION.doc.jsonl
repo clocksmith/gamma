@@ -1,0 +1,71 @@
+{"type":"document","version":1,"sha256":"e8a2c24d4b504209d76a17d7b2f1419d1626a6c29bf6ab829c49f8569432b565","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Obligation O5 Resolution: SciPy / HiGHS Checkable Proof Capability"}
+{"type":"break"}
+{"type":"field","key":"Date","space":" ","value":"2026-11-28 (UTC)"}
+{"type":"field","key":"Status","space":" ","value":"**SETTLED** (before any fresh-panel selection or execution)"}
+{"type":"field","key":"Reproducer","space":" ","value":"[`probe_o5_highs.py`](probe_o5_highs.py)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question (O5)"}
+{"type":"break"}
+{"type":"text","text":"Does the HiGHS MIP solver bundled with SciPy (`scipy.optimize.milp`) export a retained,"}
+{"type":"text","text":"independently checkable proof of MIP infeasibility or MIP dual bounds (for example VIPR or"}
+{"type":"text","text":"VeriPB), or only an uncertified solver status and scalar bound?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Empirical Finding"}
+{"type":"break"}
+{"type":"text","text":"Probed directly on two pinned local runtimes with `probe_o5_highs.py`:"}
+{"type":"break"}
+{"type":"columns","cells":[" Runtime "," Python "," SciPy "," NumPy "," Bundled HiGHS "," `milp` supported options "," Binary option scan (`vipr`, `veripb`, `proof`, `certif`) "," Checkable MIP proof export "," Root LP duals (`linprog`) "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "," --- "," --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" System Python "," 3.14.2 "," 1.18.0 "," 2.4.3 "," 1.12.0 (`4f96ee8`) "," `disp`, `mip_rel_gap`, `node_limit`, `presolve`, `time_limit` "," 0 hits in `_highs_options.cpython-314-darwin.so` "," **No** "," **Yes** (`ineqlin.marginals`, `eqlin.marginals`) "]}
+{"type":"row","cells":[" Repo `.venv` "," 3.14.2 "," 1.17.0 "," 2.4.1 "," 1.8.0 (`222cce7`) "," `disp`, `mip_rel_gap`, `node_limit`, `presolve`, `time_limit` "," 0 hits in `_highs_options.cpython-314-darwin.so` "," **No** "," **Yes** (`ineqlin.marginals`, `eqlin.marginals`) "]}
+{"type":"break"}
+{"type":"text","text":"On the integer-infeasible probe (`2x = 1`, `x in {0, 1}`), `scipy.optimize.milp` returns only"}
+{"type":"text","text":"the eight fields `['fun', 'message', 'mip_dual_bound', 'mip_gap', 'mip_node_count', 'status',"}
+{"type":"text","text":"'success', 'x']` with `status = 2`, `mip_dual_bound = None`, and no proof object. On the"}
+{"type":"text","text":"integrality-gap probe (`min x + y` s.t. `x + y >= 1.5`, `x, y in {0, 1}`), it returns scalar"}
+{"type":"text","text":"`fun = 2.0`, `mip_dual_bound = 2.0`, and no branch-and-bound or cutting-plane proof."}
+{"type":"break"}
+{"type":"text","text":"By contrast, `scipy.optimize.linprog(..., method=\"highs\")` returns LP dual marginals"}
+{"type":"text","text":"(`eqlin.marginals`, `ineqlin.marginals`), which can be rounded to exact integer potentials and"}
+{"type":"text","text":"verified independently by Lemma 2 (zero floating-point trust)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Binding Evidence Policy"}
+{"type":"break"}
+{"type":"text","text":"Three evidence classes are strictly separated in every arm, receipt, and summary table:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Feasible dictionary (certified upper bound):** any dictionary `D` accepted by the"}
+{"type":"text","text":"   independent replay checker and capped rule checker."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Checkable relaxation bound (certified lower bound):** exact integer potentials verified"}
+{"type":"text","text":"   independently by Lemma 2 (for example, the root LP dual of HiGHS or a Lagrangian dual),"}
+{"type":"text","text":"   block rank `r`, or a disjoint-position packing witness."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Integer infeasibility / branch-and-bound proof (certified lower bound):** a retained"}
+{"type":"text","text":"   proof artifact verified by a separate checker (for example, `bits-defect-tree/v1` or"}
+{"type":"text","text":"   `bits-hybrid-certificate/v1`). A solver's `INFEASIBLE` status or scalar `mip_dual_bound`"}
+{"type":"text","text":"   is **not** a checkable proof."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Consequence for Comparison Design"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Keep O5 separate from the Rung 2 predictor.** O5 settles only whether the pinned MILP stack"}
+{"type":"text","text":"  exports an independently checkable infeasibility proof. The two-ply defect-subspace probe is"}
+{"type":"text","text":"  a separate Rung 2 decision rule predicting whether spending time on defect/hybrid trees is"}
+{"type":"text","text":"  worth its cost."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**HiGHS MIP is kept as a strong performance baseline**, never removed or handicapped."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Two intervals per arm on every corpus:**"}
+{"type":"item","indent":"  ","marker":"1.","space":" ","text":"**Certified interval `[certified_lb, certified_ub]`**: `certified_lb` advances **only**"}
+{"type":"text","text":"     from independently checkable evidence (block rank `r`, explicit disjoint-position packing"}
+{"type":"text","text":"     witness, Lemma-2-verified integer potentials from root LP or Lagrangian dual, or"}
+{"type":"text","text":"     independently verified `bits-defect-tree/v1` / `bits-hybrid-certificate/v1` certificates)."}
+{"type":"text","text":"     `certified_ub` advances **only** from independently replayed dictionaries."}
+{"type":"item","indent":"  ","marker":"2.","space":" ","text":"**Solver-reported interval `[solver_lb, certified_ub]`**: may include HiGHS scalar"}
+{"type":"text","text":"     `mip_dual_bound` or uncertified `INFEASIBLE` (`NO`) status. A solver-reported `NO` may"}
+{"type":"text","text":"     guide that arm's internal search, **but must never advance `certified_lb` or turn"}
+{"type":"text","text":"     neighboring budgets into certified wins**."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Separate clocks and certificate metrics:** proof generation and serialization are billed"}
+{"type":"text","text":"  under the corpus wall-clock budget; independent verification wall time, certificate byte size,"}
+{"type":"text","text":"  and node count are reported separately so a cheap-to-find proof that is expensive to verify"}
+{"type":"text","text":"  is never conflated with a cheap-to-verify certificate."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every scoreboard reports **independently certified verdicts** and **solver-reported verdicts**"}
+{"type":"text","text":"  in **separate columns**. No method may be claimed to beat HiGHS at solving merely because it"}
+{"type":"text","text":"  exported a checkable certificate where HiGHS returned an uncertified `INFEASIBLE` or optimal"}
+{"type":"text","text":"  MIP status."}

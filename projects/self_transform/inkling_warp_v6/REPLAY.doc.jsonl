@@ -1,0 +1,53 @@
+{"type":"document","version":1,"sha256":"37246de90c0569668cab91d99803839826d7ebee54f276e7c1c1c034128c376c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Decision fork replay"}
+{"type":"break"}
+{"type":"text","text":"Run `bash verify.sh` here in a full Gamma checkout. It needs Python 3.10+"}
+{"type":"text","text":"with NumPy, Node and shasum. It rebuilds all learned programs in a temporary"}
+{"type":"text","text":"folder with no query key, checks plans and adapter coefficients, recomputes"}
+{"type":"text","text":"predictions, reruns the separate scorer and checks the device logs. This"}
+{"type":"text","text":"does not independently remeasure GPU timing."}
+{"type":"break"}
+{"type":"text","text":"To recollect GPU data, use an idle reserved device, the approved local"}
+{"type":"text","text":"checkpoint, a disposable copy of the"}
+{"type":"text","text":"[v4 runtime](../inkling_warp_v4/REPLAY.md) with the v5 stream instrumentation"}
+{"type":"text","text":"(v5 instrument.py and cache.py) and the v6 instrument.py applied once."}
+{"type":"text","text":"Check the manifest hashes, including the model manifest pin in header.inc."}
+{"type":"text","text":"Node v22.22.1 on Jupiter used server/native-gpu-host.js with SHA-256"}
+{"type":"text","text":"`e61761ab61619a3961af69d403c240b15db61c37edfa8ab2daea22885a858dcc`."}
+{"type":"text","text":"Stage run.mjs, run.sha256, run.sh, exchange.wgsl, examples.json and"}
+{"type":"text","text":"support.json in that private runtime. Use unused file names. Set MODEL and"}
+{"type":"text","text":"WATCH_GPU_PID as in v4. A running provider must stay idle for the entire"}
+{"type":"text","text":"run. Never stage the test key. The entry check swaps every coordinate"}
+{"type":"text","text":"on a separate smoke question and verifies exact logits after reversal."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Run `bash run.sh base base.jsonl`, then `bash run.sh prompt prompt.jsonl`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Copy base.jsonl, examples.json and support.json to a clean CPU directory"}
+{"type":"text","text":"   with fit.py. Set OPENBLAS_NUM_THREADS, OMP_NUM_THREADS and"}
+{"type":"text","text":"   VECLIB_MAXIMUM_THREADS to 1. Run `python3 fit.py`. Copy only plans.json"}
+{"type":"text","text":"   back to the device."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Run `bash run.sh check check.jsonl`. Transfer prompt.jsonl and check.jsonl"}
+{"type":"text","text":"   to the CPU directory with run.mjs, assemble.py and reach.py. Run"}
+{"type":"text","text":"   `python3 assemble.py` and `python3 reach.py > reach.json`."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Freeze predictions before scoring. Run"}
+{"type":"text","text":"   `python3 score.py examples.json gold.json answers.jsonl > score.json`"}
+{"type":"text","text":"   on the scorer host and `python3 audit.py > audit.json`."}
+{"type":"break"}
+{"type":"text","text":"Every stage resets request state. The four-shot arm measures independent"}
+{"type":"text","text":"fresh prefills. No claim about prefix-cache speed follows. The 24 GiB"}
+{"type":"text","text":"limit is a configuration, not a measured peak. GPU times include waiting"}
+{"type":"text","text":"for completion. Fitting and other host work are reported separately."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Runtime pin detail"}
+{"type":"break"}
+{"type":"text","text":"The first four-example process yielded during loading to live provider"}
+{"type":"text","text":"activity. It produced no scored prompts. Preserve its single open record"}
+{"type":"text","text":"as interrupted.jsonl. The completed replacement starts from item one."}
+{"type":"text","text":"The original run.sha256 contains one line with a single space before"}
+{"type":"text","text":"the logits path. GNU sha256sum skipped that line. We checked the live"}
+{"type":"text","text":"module separately against the frozen hook hash and recorded it with the"}
+{"type":"text","text":"native GPU host in runtime-extra.sha256. Use"}
+{"type":"text","text":"`sha256sum -c --strict runtime-extra.sha256` before launching a repeat."}
+{"type":"text","text":"This is a retrospective module check for the first run, not proof of"}
+{"type":"text","text":"continuous software identity. The decoder did not read the test key"}
+{"type":"text","text":"during GPU inference. Only the four current support labels"}
+{"type":"text","text":"enter the example prompt."}

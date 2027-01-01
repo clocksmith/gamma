@@ -14,7 +14,7 @@ counts. Each component keeps its mechanics, stable ID, and prose together in
 `tactics-rules.md` is the generated-source rule document for the Tactics
 module; it remains excluded from game.
 
-[`single-generator-default.md`](single-generator-default.md) preserves the
+[`single-generator-default.md`](single-generator-default.doc.jsonl) preserves the
 historical pre-promotion candidate and its paired comparison configuration.
 Current play takes the promoted rule directly from canonical game data.
 

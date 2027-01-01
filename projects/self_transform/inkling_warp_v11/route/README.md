@@ -2,11 +2,11 @@
 
 Inkling 2 Mini routed **994 of 1,024 requests correctly** after a reversible edit to its final output rows. The [sign edit](../bithead/README.md) got 983. The best trained rank-eight LoRA got 828. A classifier outside the model matched 994 at the same 18,496-byte packet size. Unrestricted ridge got 998.
 
-[Interactive comparison](readout.html) · [Scores of all 27 methods](TABLES.md) · [Locked question](PLAN.md) · [Scorer](joint_score.py) · [Reproduce](REPLAY.md)
+[Interactive comparison](readout.html) · [Scores of all 27 methods](TABLES.doc.jsonl) · [Locked question](PLAN.doc.jsonl) · [Scorer](joint_score.py) · [Reproduce](REPLAY.doc.jsonl)
 
 ## What changed?
 
-Each request goes to one of 64 destinations. We taught the assignment using 512 [CLINC150](../bithead/SOURCE.md) training requests, with another 256 for selecting one of four settings per family. The assessment uses different requests from the public development split. We fixed the method before either readout experiment had any assessment scores. Both processes locked their choices before computing assessment features. All 29 corresponding input batches had identical hidden-state digests. The second run also repeated the full 1,024 requests with the edit installed and reproduced every score. This tests supervised routing, with no independent confirmation or claim of improved fact extraction.
+Each request goes to one of 64 destinations. We taught the assignment using 512 [CLINC150](../bithead/SOURCE.doc.jsonl) training requests, with another 256 for selecting one of four settings per family. The assessment uses different requests from the public development split. We fixed the method before either readout experiment had any assessment scores. Both processes locked their choices before computing assessment features. All 29 corresponding input batches had identical hidden-state digests. The second run also repeated the full 1,024 requests with the edit installed and reproduced every score. This tests supervised routing, with no independent confirmation or claim of improved fact extraction.
 
 FQ01 reinterprets the same 147,456 BF16 words as signed integers and adds an eight-coordinate code to each block. It accounts for the [residual that retains the original words](../fold/README.md) while fitting. Subtracting the code and reversing the permutation restores the original BF16 bytes. No original weight array is required for undo. The program, decoder and scale convention are required. Giving these to an external scorer reproduced FQ01 exactly.
 

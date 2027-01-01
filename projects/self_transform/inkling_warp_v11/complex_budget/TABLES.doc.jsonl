@@ -1,0 +1,98 @@
+{"type":"document","version":1,"sha256":"30f19eaf27fa3ac0e96cff492ab7bae91a140229186994f21b3b3f5584fe6bb2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"How accurately do the programs reconstruct a public adapter update?"}
+{"type":"break"}
+{"type":"text","text":"Each entry gives the mean relative Frobenius error on the learned update after executing the actual program. Lower is better. Each site has nine adapters. All packets are 21,760 bytes at each site. Layer 11 was reserved for transfer. The adapters themselves occur in all three columns."}
+{"type":"break"}
+{"type":"columns","cells":[" Decoder and realization "," Layer 17 "," Layer 23 "," Layer 11 "]}
+{"type":"alignment","cells":["---","---:","---:","---:"]}
+{"type":"row","cells":[" Rank 8 at four bits "," 40.4509% "," 31.2522% "," 45.8834% "]}
+{"type":"row","cells":[" Rank 4 at eight bits "," 47.1669% "," 33.0512% "," 54.0646% "]}
+{"type":"row","cells":[" Adaptive uniform "," 37.3984% "," 27.1813% "," 42.5796% "]}
+{"type":"row","cells":[" Adaptive scalar "," 35.2536% "," 25.0086% "," 40.3315% "]}
+{"type":"row","cells":[" Vector "," 34.8962% "," 24.7945% "," 39.9397% "]}
+{"type":"row","cells":[" Vector + field turn "," 34.7533% "," 24.6471% "," 39.8331% "]}
+{"type":"row","cells":[" Vector + live turn "," 35.1061% "," 24.9997% "," 40.1679% "]}
+{"type":"row","cells":[" Phase alphabet "," 34.6482% "," 24.7243% "," 39.6941% "]}
+{"type":"row","cells":[" Phase + field turn "," 34.5320% "," 24.5776% "," 39.5917% "]}
+{"type":"row","cells":[" Phase + live turn "," 34.8789% "," 24.9303% "," 39.9108% "]}
+{"type":"break"}
+{"type":"text","text":"The [decision rule](DECISION.md) chose **Phase + field turn** using 17 and 23 only. On layer 11, 1/7 publisher groups achieved at least 1% relative improvement against the best eligible control on each matrix. Geometric test passed **no**. In the paired realization check, the live lift beat field-only translation in 0/7 groups. Test for rotating the original weights passed **no**."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Transfer by publisher"}
+{"type":"break"}
+{"type":"text","text":"Positive means less error. The first column uses the selected alphabet against the strongest non-phase-alphabet control for each target. The second compares live to field-only for the same turned phase packet. Ratios are geometrically averaged within publisher."}
+{"type":"break"}
+{"type":"columns","cells":[" Publisher "," Alphabet improvement "," Live improvement "]}
+{"type":"alignment","cells":["---","---:","---:"]}
+{"type":"row","cells":[" sergiogmn "," +0.851% "," -0.381% "]}
+{"type":"row","cells":[" AtomicChat "," +1.312% "," -0.909% "]}
+{"type":"row","cells":[" harness-hub "," +0.566% "," -0.934% "]}
+{"type":"row","cells":[" Chris0105 "," +0.791% "," -1.769% "]}
+{"type":"row","cells":[" Asilarkness "," +0.498% "," -0.149% "]}
+{"type":"row","cells":[" nielsr "," +0.361% "," -0.814% "]}
+{"type":"row","cells":[" Episte "," +0.846% "," -0.343% "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Every matrix"}
+{"type":"break"}
+{"type":"text","text":"Phase uses counts individual left or right factors using a concentric or twisted alphabet. The rates count bits per real coefficient, allocated in order of singular value. Trailing omitted terms are suppressed. Turned heads counts nonzero head angles in the turned phase packet. Each adapter link includes the fits, per-sweep losses, individual hashes and timings."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Layer 17"}
+{"type":"break"}
+{"type":"columns","cells":[" Source "," Best control "," Control "," Chosen "," Phase uses "," Rates "," Turned heads "]}
+{"type":"alignment","cells":["---","---","---:","---:","---:","---","---:"]}
+{"type":"row","cells":[" [sergiogmn](measured/17/01.json) "," Vector + field turn "," 15.0079% "," 14.8210% "," 12/26 "," 6433332221111 "," 22 "]}
+{"type":"row","cells":[" [AtomicChat](measured/17/02.json) "," Vector + field turn "," 17.9040% "," 17.7712% "," 8/26 "," 6443322221111 "," 22 "]}
+{"type":"row","cells":[" [harness-hub pi](measured/17/03.json) "," Vector + field turn "," 41.5508% "," 41.4109% "," 7/30 "," 533322222221111 "," 20 "]}
+{"type":"row","cells":[" [harness-hub codex](measured/17/04.json) "," Vector + field turn "," 44.3412% "," 44.0023% "," 11/32 "," 4333222222211111 "," 21 "]}
+{"type":"row","cells":[" [harness-hub opencode](measured/17/05.json) "," Vector + field turn "," 49.0867% "," 48.7539% "," 13/30 "," 433332222221111 "," 21 "]}
+{"type":"row","cells":[" [Chris0105](measured/17/06.json) "," Vector + field turn "," 27.4506% "," 27.2802% "," 10/24 "," 644332222211 "," 19 "]}
+{"type":"row","cells":[" [Asilarkness](measured/17/07.json) "," Vector + field turn "," 48.8834% "," 48.5601% "," 9/32 "," 4333222222211111 "," 19 "]}
+{"type":"row","cells":[" [nielsr](measured/17/08.json) "," Vector + field turn "," 52.6901% "," 52.4980% "," 11/30 "," 433332222221111 "," 24 "]}
+{"type":"row","cells":[" [Episte](measured/17/09.json) "," Vector + field turn "," 15.8648% "," 15.6899% "," 11/24 "," 643333222211 "," 20 "]}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Layer 23"}
+{"type":"break"}
+{"type":"columns","cells":[" Source "," Best control "," Control "," Chosen "," Phase uses "," Rates "," Turned heads "]}
+{"type":"alignment","cells":["---","---","---:","---:","---:","---","---:"]}
+{"type":"row","cells":[" [sergiogmn](measured/23/01.json) "," Vector + field turn "," 6.0633% "," 6.0311% "," 8/22 "," 65433322211 "," 22 "]}
+{"type":"row","cells":[" [AtomicChat](measured/23/02.json) "," Vector + field turn "," 10.4529% "," 10.3493% "," 6/24 "," 653332222211 "," 20 "]}
+{"type":"row","cells":[" [harness-hub pi](measured/23/03.json) "," Vector + field turn "," 31.2506% "," 31.1804% "," 11/30 "," 633222222221111 "," 19 "]}
+{"type":"row","cells":[" [harness-hub codex](measured/23/04.json) "," Vector + field turn "," 36.4549% "," 36.3598% "," 9/30 "," 633222222221111 "," 21 "]}
+{"type":"row","cells":[" [harness-hub opencode](measured/23/05.json) "," Vector + field turn "," 31.8276% "," 31.7896% "," 12/26 "," 6333222222221 "," 19 "]}
+{"type":"row","cells":[" [Chris0105](measured/23/06.json) "," Vector + field turn "," 21.7942% "," 21.6345% "," 12/24 "," 633333322211 "," 22 "]}
+{"type":"row","cells":[" [Asilarkness](measured/23/07.json) "," Vector + field turn "," 19.3895% "," 19.4281% "," 5/30 "," 633222222221111 "," 24 "]}
+{"type":"row","cells":[" [nielsr](measured/23/08.json) "," Vector + field turn "," 51.8971% "," 51.8504% "," 7/32 "," 5332222222211111 "," 23 "]}
+{"type":"row","cells":[" [Episte](measured/23/09.json) "," Vector + field turn "," 12.6938% "," 12.5750% "," 5/18 "," 655443221 "," 23 "]}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Layer 11"}
+{"type":"break"}
+{"type":"columns","cells":[" Source "," Best control "," Control "," Chosen "," Phase uses "," Rates "," Turned heads "]}
+{"type":"alignment","cells":["---","---","---:","---:","---:","---","---:"]}
+{"type":"row","cells":[" [sergiogmn](measured/11/01.json) "," Vector + field turn "," 16.4657% "," 16.3256% "," 9/26 "," 6433322222111 "," 19 "]}
+{"type":"row","cells":[" [AtomicChat](measured/11/02.json) "," Vector + field turn "," 17.5884% "," 17.3578% "," 10/26 "," 6433322222111 "," 22 "]}
+{"type":"row","cells":[" [harness-hub pi](measured/11/03.json) "," Vector + field turn "," 49.9926% "," 49.6841% "," 10/32 "," 4333322222111111 "," 18 "]}
+{"type":"row","cells":[" [harness-hub codex](measured/11/04.json) "," Vector + field turn "," 53.4041% "," 53.1348% "," 10/30 "," 433332222221111 "," 21 "]}
+{"type":"row","cells":[" [harness-hub opencode](measured/11/05.json) "," Vector + field turn "," 55.9968% "," 55.6734% "," 9/32 "," 3333222222221111 "," 21 "]}
+{"type":"row","cells":[" [Chris0105](measured/11/06.json) "," Vector + field turn "," 32.1700% "," 31.9156% "," 12/26 "," 6333332222111 "," 19 "]}
+{"type":"row","cells":[" [Asilarkness](measured/11/07.json) "," Vector + field turn "," 55.2614% "," 54.9860% "," 14/30 "," 333332222222111 "," 21 "]}
+{"type":"row","cells":[" [nielsr](measured/11/08.json) "," Vector + field turn "," 58.8923% "," 58.6798% "," 11/30 "," 433332222221111 "," 21 "]}
+{"type":"row","cells":[" [Episte](measured/11/09.json) "," Vector + field turn "," 18.7270% "," 18.5685% "," 11/22 "," 64433322221 "," 17 "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Costs on the host reference"}
+{"type":"break"}
+{"type":"text","text":"Median seconds over 27 projections. All fitting families share a table of starting responses. Live rows reuse the corresponding field fits. Application includes evaluation against a dense target. Reversal decodes the same packet, checks all intermediates, commits and checks the restored digest. Each pass covers one matrix. A single pass per projection gives no latency bound."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Fit after common work "," Apply and measure "," Undo "," Expanded factors (max B) "," Alphabets (B) "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:","---:"]}
+{"type":"row","cells":[" Rank 8 at four bits "," 0.0026 "," 0.0649 "," 0.0425 "," 344,064 "," 0 "]}
+{"type":"row","cells":[" Rank 4 at eight bits "," 0.0017 "," 0.0645 "," 0.0421 "," 172,032 "," 0 "]}
+{"type":"row","cells":[" Adaptive uniform "," 0.0446 "," 0.0657 "," 0.0432 "," 645,120 "," 484 "]}
+{"type":"row","cells":[" Adaptive scalar "," 0.0933 "," 0.0655 "," 0.0430 "," 602,112 "," 1,476 "]}
+{"type":"row","cells":[" Vector "," 0.1443 "," 0.0657 "," 0.0432 "," 688,128 "," 12,916 "]}
+{"type":"row","cells":[" Vector + field turn "," 0.1673 "," 0.0656 "," 0.0434 "," 688,128 "," 12,916 "]}
+{"type":"row","cells":[" Vector + live turn "," shared "," 0.1378 "," 0.1154 "," 688,128 "," 12,916 "]}
+{"type":"row","cells":[" Phase alphabet "," 0.2337 "," 0.0657 "," 0.0432 "," 688,128 "," 18,356 "]}
+{"type":"row","cells":[" Phase + field turn "," 0.2712 "," 0.0659 "," 0.0434 "," 688,128 "," 18,356 "]}
+{"type":"row","cells":[" Phase + live turn "," shared "," 0.1378 "," 0.1153 "," 688,128 "," 18,356 "]}
+{"type":"break"}
+{"type":"text","text":"Median initial SVD and reference preparation 0.0436 s. Preparing candidate responses for all adaptive families together took 0.5857 s. 270 exact inverse checks. Elapsed time in the fitting process including the pinned source reads was 421.01 s. Its high-water RSS was 887,881,728 bytes on macOS. The reference intentionally keeps inputs to measure errors. No saved clean matrix enters the inverse."}

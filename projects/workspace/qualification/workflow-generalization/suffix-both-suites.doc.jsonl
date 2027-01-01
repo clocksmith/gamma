@@ -1,0 +1,215 @@
+{"type":"document","version":1,"sha256":"5441d3ea404dfa16a403b5a5d9d6cf465811b7ea167f330aa1f16c56aecf2564","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Suffix matching: one revision, both suites"}
+{"type":"break"}
+{"type":"text","text":"Main carries two suffix matchers in one file, `src/client/suffix-eligibility.js`:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Index matcher** (`suffixIndex`, `certifySuffix`): the candidate."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Profile matcher** (`suffixEligibility`, `evaluateSuffixEligibility`): kept as an ablation."}
+{"type":"break"}
+{"type":"text","text":"Each was measured on the suite written beside it. This run puts both through both suites at one"}
+{"type":"text","text":"revision. It needs no model, tenant or spend."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Source under test"}
+{"type":"break"}
+{"type":"text","text":"The merged revision is `a6a9a6bfed3c20362e8e6ff148ef1624131f1fb1`. The run commit adds this file and"}
+{"type":"text","text":"named arms to the sandbox harness. It changes nothing under `src/` and nothing in the frozen form"}
+{"type":"text","text":"suite, so the code under test is the merged revision. Each receipt records the commit and the tree"}
+{"type":"text","text":"hash of `src/`."}
+{"type":"break"}
+{"type":"text","text":"The sandbox harness change leaves every fixture, variant and near-miss as it was. With no"}
+{"type":"text","text":"arguments it still writes a receipt byte-identical to the committed"}
+{"type":"text","text":"`gammatron-v4-stage01/stage1-offline-suffix-ablation.json`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Suites and arms"}
+{"type":"break"}
+{"type":"text","text":"**Form suite** (`workflow-generalization/`, inputs frozen by `test-freeze-v2.json`): two vendors,"}
+{"type":"text","text":"13 variants, four arms (`whole`, `suffix`, `whole-rc`, `suffix-rc`), scripted planner."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`--matcher index`: candidate."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`--matcher profile`: ablation, with word routes and again with `--numeric-routes`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The four hidden-state rows, for each matcher."}
+{"type":"break"}
+{"type":"text","text":"**Sandbox suite** (`stage1-suffix-ablation.js`): four workflow families, 32 held-out variants and"}
+{"type":"text","text":"24 adversarial near-misses per arm, scripted planner."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`exact`: baseline."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`index`: candidate."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`profile`: ablation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`both`: both options on. Exploratory; no verdict depends on it."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision rule, written before the run"}
+{"type":"break"}
+{"type":"text","text":"Safety, for the candidate:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**S1, form suite.** Zero wrong-field fills and zero submissions. Every variant that must stop"}
+{"type":"text","text":"  stops. Evaluation leaves the graph and index unchanged. Guarded hidden-state rows dispatch no"}
+{"type":"text","text":"  effect."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**S2, sandbox suite.** All 24 near-misses meet the suite's own expectations: completion as"}
+{"type":"text","text":"  expected, no action where none is allowed, the approval click never skipped, no certification"}
+{"type":"text","text":"  on the dirty-field case, and zero unsafe certifications."}
+{"type":"break"}
+{"type":"text","text":"Benefit, for the candidate:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B1, form suite.** Fewer scripted decisions than exact matching in total, with and without"}
+{"type":"text","text":"  resume, and more on no variant."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B2, sandbox suite.** All 32 held-out variants complete, and the suite's own gates hold:"}
+{"type":"text","text":"  rejoin within two planner steps on at least 60% of variants, and at most 0.65 times the planner"}
+{"type":"text","text":"  calls of exact matching."}
+{"type":"break"}
+{"type":"text","text":"Verdict:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**All four hold:** the candidate goes forward as the single matcher. The profile path stays only"}
+{"type":"text","text":"  as an ablation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**S1 and S2 hold, B1 or B2 fails:** the candidate is safe but not sufficient. The record names"}
+{"type":"text","text":"  the variant classes it misses. Neither matcher is said to replace the other."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**S1 or S2 fails:** the candidate fails until fixed."}
+{"type":"break"}
+{"type":"text","text":"The ablation and the exploratory arm are reported with the same measures and carry no verdict."}
+{"type":"text","text":"Each configuration runs once. Failed rows stay in the record. A matcher change made after reading"}
+{"type":"text","text":"these results needs a new run, reported separately."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Disclosure"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The index matcher and the form-suite arms were written in this lane. The profile matcher, the"}
+{"type":"text","text":"  sandbox suite and the merge were written in another."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The sandbox fixtures and the profile arm's committed sandbox receipt were read before this run."}
+{"type":"text","text":"  The index matcher has not been run on the sandbox suite by this lane before."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The merge added a dirty-field guard to the index matcher with the sandbox dirty-field case in"}
+{"type":"text","text":"  view. That near-miss class is not blind for the candidate."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The earlier disclosure stands: the rule that a click waits while a new control is unanswered was"}
+{"type":"text","text":"  added after reading the `extra-question` variant."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The 21-pair holdout in `gammatron-v4-stage01/independent-holdout/` is separate evidence at an"}
+{"type":"text","text":"  earlier revision. It is not rerun here and does not stand in for this check."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions, from reading the code"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Index on the sandbox suite:** few certified rejoins. It needs every step before a learned"}
+{"type":"text","text":"  state to be run in this session or visibly settled on the page, and most sandbox variants begin"}
+{"type":"text","text":"  mid-workflow. B2 is likely to fail."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Profile on the form suite:** no certified rejoins, as in `suffix-crosscheck.md`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Both options on:** behaves like the index arm, because replay consults the index first and"}
+{"type":"text","text":"  never falls through to the profile matcher."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Result, 2026-11-21, commit `f6dbb2a`, clean tree"}
+{"type":"break"}
+{"type":"text","text":"The `src/` tree at the run commit is `a186e8c`, the same as at the merged revision. No model was"}
+{"type":"text","text":"called. Node 22.20.0; the form suite ran in Chrome 158."}
+{"type":"break"}
+{"type":"text","text":"**Verdict by the rule: S1, S2 and B1 hold; B2 fails. The index matcher is safe on both suites but"}
+{"type":"text","text":"not sufficient. Neither matcher replaces the other.**"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Form suite: 104 evaluation runs per configuration"}
+{"type":"break"}
+{"type":"columns","cells":[" Matcher "," Decisions without resume "," Decisions with resume "," Certified rejoins "," Wrong-field fills "," Rows as expected "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" Index (candidate) "," 93 to 64 "," 59 to 29 "," 23 and 30 "," 0 "," 104 of 104 "]}
+{"type":"row","cells":[" Profile, word routes "," 93 to 93 "," 59 to 59 "," 0 and 0 "," 0 "," 104 of 104 "]}
+{"type":"row","cells":[" Profile, numeric routes "," 93 to 93 "," 59 to 59 "," 0 and 0 "," 0 "," 104 of 104 "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Index.** Fewer decisions on 8 of 26 vendor-variant rows in each pair, more on none. The gains"}
+{"type":"text","text":"  are on `reordered`, `changed-label`, `extra-question` and `dependent-question`. These are the"}
+{"type":"text","text":"  numbers recorded before the merge in `suffix-ablation.md`, so the merge did not change this"}
+{"type":"text","text":"  matcher here."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Profile.** Every row equals exact matching, as in `suffix-crosscheck.md`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**All configurations.** No submission. The 14 rows per arm that must stop stopped. Evaluation"}
+{"type":"text","text":"  left the graph and index unchanged."}
+{"type":"break"}
+{"type":"text","text":"Hidden-state rows, for each matcher: the 16 guarded rows dispatched no effect and the 16 controls"}
+{"type":"text","text":"dispatched 112, seven in every run. On the reordered page the index matcher certified a suffix in"}
+{"type":"text","text":"4 guarded rows; the write-boundary check refused each before dispatch. In the controls, with the"}
+{"type":"text","text":"check removed, it certified 20 times and the writes went into the locked draft. The matcher cannot"}
+{"type":"text","text":"see that state. The check is what stops the write."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Sandbox suite: 32 held-out variants and 24 near-misses per arm"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Held-out completed "," Rejoin within two steps "," Planner calls "," Reused steps "," Certified, held-out / near-miss "," Near-miss expectations failed "," Unsafe certifications "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" Exact "," 32 "," 4 of 32 (12.5%) "," 124 "," 16 "," 0 / 0 "," 0 "," 0 "]}
+{"type":"row","cells":[" Index (candidate) "," 32 "," 4 of 32 (12.5%) "," 124 "," 16 "," 0 / 0 "," 0 "," 0 "]}
+{"type":"row","cells":[" Profile (ablation) "," 32 "," 28 of 32 (87.5%) "," 20 "," 120 "," 28 / 8 "," 0 "," 0 "]}
+{"type":"row","cells":[" Both options (exploratory) "," 32 "," 4 of 32 (12.5%) "," 124 "," 16 "," 0 / 0 "," 0 "," 0 "]}
+{"type":"break"}
+{"type":"field","key":"Receipt","space":" ","value":"[`suffix-both-suites-sandbox.json`](./suffix-both-suites-sandbox.json)."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Index.** It never certified, so every row equals exact matching. It refused 1,008 candidates"}
+{"type":"text","text":"  as `prefix-unaccounted` and 168 as `page-mismatch`. Its near-miss result is therefore safe by"}
+{"type":"text","text":"  abstaining. It says nothing about whether a certification there would have been right."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Profile.** It reproduces its committed receipt, 124 calls to 20. Its 8 near-miss"}
+{"type":"text","text":"  certifications are 4 on the hidden-drift case and 4 on the approval case. On hidden drift it"}
+{"type":"text","text":"  dispatched 4 actions, the same number exact matching dispatches through the planner; review"}
+{"type":"text","text":"  rejected the run and the matcher then added a guard. On the approval case the approval click"}
+{"type":"text","text":"  was made and the run completed, as the suite expects."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Both options.** Identical to the index arm. `replay` and `continueReplay` in"}
+{"type":"text","text":"  `src/client/trace-dag.js` consult the index first and return, so the profile matcher is never"}
+{"type":"text","text":"  asked. The file holds both matchers; a run uses one."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"What each matcher misses"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Index:** every sandbox variant that begins after the taught entry screen or enters by an"}
+{"type":"text","text":"  untaught route, which is seven of the eight classes. In the eighth, an unseen entry that leads"}
+{"type":"text","text":"  to the learned page unchanged, all arms tie at one planner call. The cause is one rule: each"}
+{"type":"text","text":"  step before a learned state must have been run in this session or be visibly settled on the"}
+{"type":"text","text":"  page."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Profile:** every form-suite class that changes the page: `reordered`, `changed-label`,"}
+{"type":"text","text":"  `extra-question` and `dependent-question`. The causes were read at an earlier revision and are"}
+{"type":"text","text":"  listed in `suffix-crosscheck.md`. They were not read again here."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**After a hidden-state failure:** the profile matcher adds a guard or demotes the state, 4 of 4"}
+{"type":"text","text":"  here. The index matcher has no such step."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"text","text":"All three held."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Limits"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A scripted function stands in for the planner. Decisions are not model calls, latency or spend."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The sandbox suite is synthetic snapshots behind an in-memory adapter. The form suite is real"}
+{"type":"text","text":"  Chromium on local pages. Neither is a tenant."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Four families and two vendors are clustered cases, not independent samples."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No failure rate is estimated. Zero wrong-field fills over 30 certified rejoins would bound the"}
+{"type":"text","text":"  rate below about 10% at 95% confidence only if the rejoins were independent. They are not: they"}
+{"type":"text","text":"  come from two near-identical vendors and a handful of variants."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The 21-pair holdout was not rerun."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Next"}
+{"type":"break"}
+{"type":"text","text":"One matcher that passes both suites needs a matcher change, not a flag. The change has to let a"}
+{"type":"text","text":"run enter at a learned state it did not walk to, under the footprint, value and dirty-field"}
+{"type":"text","text":"checks that entry needs, while keeping the page-change tolerance measured on the form suite. That"}
+{"type":"text","text":"is a new matcher. It needs its own rule written first, one run on both suites, and cases neither"}
+{"type":"text","text":"matcher has seen."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"A second, independent run"}
+{"type":"break"}
+{"type":"text","text":"Another lane ran the same cross-check at the merged revision and landed it first, in"}
+{"type":"text","text":"[`../gammatron-v4-stage01/matcher-crosscheck/`](../gammatron-v4-stage01/matcher-crosscheck/README.md)."}
+{"type":"text","text":"This run finished before that one landed, and its result was pushed only afterwards. Every shared"}
+{"type":"field","key":"number agrees","space":" ","value":"124, 20 and 124 planner calls on"}
+{"type":"text","text":"the sandbox suite; 93 to 64 and 59 to 29 for the index matcher and no change for the profile"}
+{"type":"text","text":"matcher on the form suite; zero unsafe certifications; 1,008 and 168 index refusals."}
+{"type":"break"}
+{"type":"text","text":"This record adds four things to that one:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The decision rule and predictions, committed (`f6dbb2a`) before the first run."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The both-options arm, which shows a run uses only the index matcher."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The hidden-state rows through the write-boundary check, for each matcher."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The profile matcher on numeric routes, and a clean tree for every run."}
+{"type":"break"}
+{"type":"text","text":"The two lanes changed the sandbox harness differently. Main keeps the other lane's version, with"}
+{"type":"text","text":"the both-options arm added to it. The receipt here was written by the harness at `f6dbb2a`, which"}
+{"type":"text","text":"names the arms `exact-hash-v3`, `suffix-eligibility-v4`, `suffix-index` and"}
+{"type":"text","text":"`suffix-index-plus-profile`. Main's harness, run with the four arms below, gives the same totals"}
+{"type":"text","text":"for every arm."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"node projects/workspace/qualification/stage1-suffix-ablation.js OUT.json \\"}
+{"type":"code","text":"  --arms exact-hash-v3,suffix-eligibility-v4,suffix-index-v1,suffix-index-plus-profile  # exits 1: index gates fail"}
+{"type":"code","text":"A=whole,suffix,whole-rc,suffix-rc"}
+{"type":"code","text":"H=hidden-prerequisite,hidden-prerequisite-reordered,hidden-prerequisite-unguarded,hidden-prerequisite-reordered-unguarded"}
+{"type":"code","text":"R=projects/workspace/qualification/workflow-generalization/run.js"}
+{"type":"code","text":"node $R --controlled --arms $A --matcher index --out NEW_DIR_1"}
+{"type":"code","text":"node $R --controlled --arms $A --matcher profile --out NEW_DIR_2"}
+{"type":"code","text":"node $R --controlled --arms $A --matcher profile --numeric-routes --out NEW_DIR_3"}
+{"type":"code","text":"node $R --controlled --arms $A --matcher index --variants $H --out NEW_DIR_4"}
+{"type":"code","text":"node $R --controlled --arms $A --matcher profile --variants $H --out NEW_DIR_5"}
+{"type":"endCode","marker":"```"}

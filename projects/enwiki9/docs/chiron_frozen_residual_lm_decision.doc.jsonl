@@ -1,0 +1,77 @@
+{"type":"document","version":1,"sha256":"4c36bd8c50b44b1e5a4fbd4d063e7f7cf4489abb2d9b6a1e81c806968cd22a97","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CHIRON Frozen Residual LM Q0 Decision"}
+{"type":"break"}
+{"type":"field","key":"Verdict","space":" ","value":"REJECT"}
+{"type":"break"}
+{"type":"field","key":"Score credit","space":" ","value":"0 bytes"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`chiron_frozen_residual_lm_q0_v1`"}
+{"type":"break"}
+{"type":"field","key":"Job","space":" ","value":"`20260728T185712Z_43dab2487d`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Binding"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"p1 SHA-256"}
+{"type":"code","text":"a37c80c4167ef0c26bc3b8884de93c0a12224e8113e00ad1e33bfaf3fad1b898"}
+{"type":"code","text":""}
+{"type":"code","text":"WRT SHA-256"}
+{"type":"code","text":"1e209c7d19a22af5ce6a1de3bab1fc636669f40686aebd88bbe9dc8e5411e583"}
+{"type":"code","text":""}
+{"type":"code","text":"WRT bytes                  600,742"}
+{"type":"code","text":"complete scored WRT bytes  600,576"}
+{"type":"code","text":"parent payload expected    173,859"}
+{"type":"code","text":"parent payload replayed    173,859"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The exact parent trace replay passed before training or candidate scoring."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed construction"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"causal reset block          256 WRT bytes"}
+{"type":"code","text":"embedding width              64"}
+{"type":"code","text":"GRU hidden width             96"}
+{"type":"code","text":"GRU layers                    2"}
+{"type":"code","text":"binary-prefix outputs       255"}
+{"type":"code","text":"parameters              143,711"}
+{"type":"code","text":"epochs                        8"}
+{"type":"code","text":"quantization            int8 per tensor, dequantized for oracle execution"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The chronological split used 1,642 training blocks, 351 development blocks,"}
+{"type":"text","text":"and 353 holdout blocks. No holdout-dependent architecture choice was made."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact decision"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"                              baseline  candidate  gain"}
+{"type":"code","text":"development                     25,593     25,602    -9"}
+{"type":"code","text":"holdout                         23,417     23,424    -7"}
+{"type":"code","text":"holdout node-bias control       23,417     23,478   -61"}
+{"type":"code","text":"holdout circular-shift null     23,417     23,463   -46"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"gross holdout rate              -46.534 B/M"}
+{"type":"code","text":"int8 tensor certificate         141,601 bytes"}
+{"type":"code","text":"compressed oracle source          5,455 bytes"}
+{"type":"code","text":"provisional package             147,056 bytes"}
+{"type":"code","text":"package amortization            147.056 B/M"}
+{"type":"code","text":"net holdout rate               -193.590 B/M"}
+{"type":"code","text":"required gross rate            3,000.000 B/M"}
+{"type":"code","text":"required net rate              2,100.000 B/M"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"CHIRON beat the two negative controls but did not beat the parent. Its"}
+{"type":"text","text":"development loss also worsened after the first epoch, while training loss kept"}
+{"type":"text","text":"falling, showing direct overfit rather than hidden transferable headroom."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Consequence"}
+{"type":"break"}
+{"type":"text","text":"Reject compact frozen recurrent endpoint correction trained directly on"}
+{"type":"text","text":"opening-trace residuals at this information scale. Do not reopen it through"}
+{"type":"text","text":"width, depth, block length, precision, optimizer, or epoch changes."}
+{"type":"break"}
+{"type":"text","text":"This result does not authorize a deterministic integer decoder, native"}
+{"type":"text","text":"integration, distant transfer, forecast movement, or score credit."}

@@ -1,6 +1,6 @@
 # M1 cost decomposition and optimistic bound
 
-[Frozen design](FREEZE.md), pushed in `2523d591c` before measurement. [Evidence](evidence/results.json) contains only IDs, hashes, counts and aggregates. Sources, dictionaries and sequences remain private.
+[Frozen design](FREEZE.doc.jsonl), pushed in `2523d591c` before measurement. [Evidence](evidence/results.json) contains only IDs, hashes, counts and aggregates. Sources, dictionaries and sequences remain private.
 
 The largest remaining category is **syntax**. On L-R-256 dev-val it accounts for 4488.85/8948 byte-fraction-attributed selections (50.2%). These are descriptive attributions; deleting a category would require resegmentation and can change correctness.
 
@@ -61,7 +61,7 @@ One Finish adds one to each action bound. Payload uses 7/8 bits per selection; p
 
 Six synthetic tests passed, including exhaustive tiny-dictionary lower-bound ordering, suffix-oracle comparison against brute force, mixed-span conservation and allowlisted loading. Python compilation passed. The existing judge/lane tests passed **37/37** using the existing `.venv_rocm` pytest runtime; no dependency was installed. The measurement itself uses system Python and Node, with one worker.
 
-Measured analysis wall time: 0.742 seconds. Review and launch receipts are recorded in [REVIEW.md](REVIEW.md).
+Measured analysis wall time: 0.742 seconds. Review and launch receipts are recorded in [REVIEW.md](REVIEW.doc.jsonl).
 
 Next: board item 3 is claimed for a matched conventional dictionary experiment targeting the syntax tail, retaining the existing fit/validation separation, exact charging and baseline. A bound gap alone is not evidence that stronger search or a learned scorer will find a gain. No training is authorized.
 

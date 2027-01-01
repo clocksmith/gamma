@@ -1,6 +1,6 @@
 # scale500-v1: vocabulary search at scale on the frozen 500
 
-Frozen design: [FREEZE.md](FREEZE.md) and [contract.json](contract.json) (commit `2a6d77b80`,
+Frozen design: [FREEZE.md](FREEZE.doc.jsonl) and [contract.json](contract.json) (commit `2a6d77b80`,
 before any of the 350 rewrites was written and before any arm ran). Public evidence:
 [evidence/results.json](evidence/results.json), written by [evidence.py](evidence.py). It holds
 per-arm aggregates, per-cohort and held-out M1 metrics, per-problem counts, dictionary and
@@ -113,5 +113,5 @@ pool. More search does not move it (ILS adds less than 1%). The remaining gap wo
 different representation, not more trials on this one.
 
 Not claimed: M1, autonomous assembly, unseen solving, or a BITS profile. A BITS candidate
-would need [BITS_PROMOTION.md](../BITS_PROMOTION.md) on its own 500-problem primitive slot,
+would need [BITS_PROMOTION.md](../BITS_PROMOTION.doc.jsonl) on its own 500-problem primitive slot,
 with a guide package and a deploy receipt.

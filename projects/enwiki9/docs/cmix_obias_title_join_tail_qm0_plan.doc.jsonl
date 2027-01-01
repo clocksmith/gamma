@@ -1,0 +1,145 @@
+{"type":"document","version":1,"sha256":"09a18d381294e860a35154f996597bc44c0dd4cc86f48cc0008e656ff79776a2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"cmix-obias Side-Free Title-Join Tail Qm0"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen zero-credit external-parent representation screen"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`cmix_obias_title_join_tail_qm0_v1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Can the `payload_lex` regime-1 metadata blocks be placed in a compression-"}
+{"type":"text","text":"useful order and restored without the transmitted `R1ORD3` permutation?"}
+{"type":"break"}
+{"type":"text","text":"The decoder has already reconstructed the complete post-WRT stream before the"}
+{"type":"text","text":"PHDA9 inverse. The main portion contains every page body and exact page title."}
+{"type":"text","text":"The tail contains one metadata block per complete page. A title-join codec can"}
+{"type":"text","text":"therefore sort the metadata blocks by the exact associated title, then attach"}
+{"type":"text","text":"the sorted blocks to the body slots obtained by sorting those already decoded"}
+{"type":"text","text":"titles by the same bytewise order. No per-occurrence permutation is sent."}
+{"type":"break"}
+{"type":"text","text":"This is not a retry of the retired unchanged `payload_lex` transfer. That"}
+{"type":"text","text":"experiment retained the public payload-key sort and paid a `679,489`-byte raw"}
+{"type":"text","text":"side permutation. Qm0 changes the reversible representation by replacing the"}
+{"type":"text","text":"side permutation with a decoder-visible exact join key."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen evidence and parent"}
+{"type":"break"}
+{"type":"text","text":"The construction uses the retained, receipt-bound full-corpus artifacts from"}
+{"type":"text","text":"`cmix_lex_payload_transfer_v1_retry2`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"original_ready.bin       586,459,321 bytes"}
+{"type":"code","text":"SHA-256                   cb466004e5d76000ba7d44a1a4a47245c203f4e8fbb62ffca7799692c966ff4f"}
+{"type":"code","text":""}
+{"type":"code","text":"transformed_ready.bin    587,138,826 bytes"}
+{"type":"code","text":"SHA-256                   7826ff63dedd526c119dda08e6e044be8fa8f6e89a55f3d6b1f3447cdfc5c1ce"}
+{"type":"code","text":""}
+{"type":"code","text":"R1ORD3 side                  679,489 bytes"}
+{"type":"code","text":"SHA-256                   98bae9de75b13b0a4f66f33cd24f1c45b145237eb4f99b363c9cb4e6ef918d95"}
+{"type":"code","text":""}
+{"type":"code","text":"public encoded side contribution 346,948 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The scoring model is the exact `cmix-obias` raw executable and head at donor"}
+{"type":"text","text":"commit `51488a0c1228dbeab7c1be837fc90ceaed351728`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"raw executable           159,704 bytes"}
+{"type":"code","text":"SHA-256                   24f52d24e5ff5027fa76ea75864a76b7d627917f75df14c64091f1f37b519ec0"}
+{"type":"code","text":""}
+{"type":"code","text":"head                       23,002 bytes"}
+{"type":"code","text":"SHA-256                   35cd24fed87c3409994abf5573b5697be19ea03b5ece0928b69b1cdc4f3b6078"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This external parent receives no Gamma forecast credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact association proof"}
+{"type":"break"}
+{"type":"text","text":"Parse the exact public `.main_reordered` page stream and the untransformed"}
+{"type":"text","text":"regime-1 metadata blocks. Require:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"complete pages                     243,425"}
+{"type":"code","text":"metadata blocks                    243,425"}
+{"type":"code","text":"exact titles unique                243,425"}
+{"type":"code","text":"missing title or revision ID       0"}
+{"type":"code","text":"block/page revision-ID mismatch    0"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The first `D86a` integer in metadata block `i` must equal the first revision"}
+{"type":"text","text":"ID in reordered page `i`. This binds every block to exactly one page before"}
+{"type":"text","text":"any title order is evaluated."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms"}
+{"type":"break"}
+{"type":"text","text":"All arms contain the same regime-1 bytes and omit the public side blob during"}
+{"type":"text","text":"the slice comparison."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"O0  original metadata-block order"}
+{"type":"code","text":"P0  public payload-key block order"}
+{"type":"code","text":"T0  exact associated-title byte order"}
+{"type":"code","text":"TR  titles rotated forward by 37 page positions before ordering"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"`TR` is reversible and decoder-visible: the decoder obtains the page-title"}
+{"type":"text","text":"vector from the reconstructed body sequence, applies the same fixed rotation,"}
+{"type":"text","text":"and sorts by the resulting keys. It preserves the title distribution and"}
+{"type":"text","text":"capacity while destroying the correct block/title association."}
+{"type":"break"}
+{"type":"text","text":"For P0, independently rebuild the public payload-key order from the original"}
+{"type":"text","text":"blocks and require byte identity with the retained transformed regime. For T0"}
+{"type":"text","text":"and TR, independently undo the order and require byte identity with O0."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact reset-state screen"}
+{"type":"break"}
+{"type":"text","text":"Use the same three 250,000-byte regime-1 slices as the earlier public transfer"}
+{"type":"field","key":"gate","space":" ","value":"start, midpoint, and end. Compress and decode every O0, P0, T0, and TR"}
+{"type":"text","text":"slice with the exact cmix-obias executable in no-preprocess mode and the exact"}
+{"type":"text","text":"head. Require exact restored bytes and the strict decimal-10GB memory guard."}
+{"type":"break"}
+{"type":"text","text":"The first T0 pass authorizes a repeated T0 encode only if all economic and"}
+{"type":"text","text":"control gates pass. The repeat must be byte-identical."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Economics and decision"}
+{"type":"break"}
+{"type":"text","text":"The public full score is external evidence only:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"cmix-obias reported total          108,492,825"}
+{"type":"code","text":"standing target                    108,000,000"}
+{"type":"code","text":"external-parent debt                   492,825"}
+{"type":"code","text":"public encoded side contribution      346,948"}
+{"type":"code","text":"maximum frozen order-asset ceiling     166,903"}
+{"type":"code","text":"joint optimistic ceiling               513,851"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The order-asset ceiling is not an achieved saving and is not added to any"}
+{"type":"text","text":"score. It only explains why preserving P0-level tail economics while removing"}
+{"type":"text","text":"the side is target-bearing enough to justify a native successor."}
+{"type":"break"}
+{"type":"text","text":"Authorize one paid full-state source child only when all conditions hold:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"all bound artifact hashes                     exact"}
+{"type":"code","text":"page/block revision alignment                 exact"}
+{"type":"code","text":"titles unique                                 exact"}
+{"type":"code","text":"P0 rebuilt regime identity                    exact"}
+{"type":"code","text":"T0 and TR inverse                             exact"}
+{"type":"code","text":"all slice arithmetic decodes                  exact"}
+{"type":"code","text":"all memory guards                             pass"}
+{"type":"code","text":"T0 aggregate bytes                            <= P0 aggregate bytes"}
+{"type":"code","text":"T0 no worse than O0                           on every slice"}
+{"type":"code","text":"T0 aggregate bytes                            < TR aggregate bytes"}
+{"type":"code","text":"conditional T0 repeat                         byte-identical"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A pass authorizes only a source-level implementation and one exact native"}
+{"type":"text","text":"full-state accounting gate. It does not authorize forecast movement, 100M, or"}
+{"type":"text","text":"1G compression."}
+{"type":"break"}
+{"type":"text","text":"A miss retires this exact title join, bytewise title order, 37-position"}
+{"type":"text","text":"specificity control, regime, and reset-state screen. Do not sweep title"}
+{"type":"text","text":"normalization, rotations, hash widths, slice positions, or block boundaries."}
+{"type":"text","text":"A materially different body-derived join key requires a new lower-bound"}
+{"type":"text","text":"certificate."}

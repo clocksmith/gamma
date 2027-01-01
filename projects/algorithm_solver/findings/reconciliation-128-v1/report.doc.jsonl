@@ -1,0 +1,42 @@
+{"type":"document","version":1,"sha256":"d8d05551502a7577b15d7a2cc39cba89fdc98e3a3f174c2b8cb6ee195ea7c327","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Matched typed-composer development comparison"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`4621bbb95ad87d5db4d2251bd58c2bf6fde8005242550f359befa6157e650749`."}
+{"type":"break"}
+{"type":"field","key":"Disposition","space":" ","value":"**rejected_or_incomplete; protected_scoring_closed**."}
+{"type":"break"}
+{"type":"columns","cells":[" Partition "," Route "," Cases "," Valid "," Accepted correct "," Wrong accepted "," Abstained "," Total p50 / p95 (s) "]}
+{"type":"alignment","cells":["---","---","---:","---:","---:","---:","---:","---:"]}
+{"type":"row","cells":[" development_fit "," raw "," 10 "," 8 "," 4 "," 0 "," 6 "," 1.0917 / 1.9746 "]}
+{"type":"row","cells":[" development_fit "," constrained "," 10 "," 9 "," 4 "," 0 "," 6 "," 1.1146 / 1.9762 "]}
+{"type":"row","cells":[" development_fit "," nearest_training_graph "," 10 "," 10 "," 8 "," 0 "," 2 "," 1.1057 / 1.9718 "]}
+{"type":"row","cells":[" development_audit "," raw "," 8 "," 0 "," 0 "," 0 "," 8 "," 0.7131 / 0.9694 "]}
+{"type":"row","cells":[" development_audit "," constrained "," 8 "," 0 "," 0 "," 0 "," 8 "," 0.8837 / 1.0939 "]}
+{"type":"row","cells":[" development_audit "," nearest_training_graph "," 8 "," 4 "," 0 "," 0 "," 8 "," 0.7273 / 0.9882 "]}
+{"type":"break"}
+{"type":"text","text":"Correction outcomes (useful / harmful / unchanged / neutral / unknown):"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"development_fit: 0 / 0 / 9 / 1 / 0"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"development_audit: 0 / 0 / 8 / 0 / 0"}
+{"type":"break"}
+{"type":"text","text":"Selection checks:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"nonempty_partitions: pass"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"correctness_gain: fail"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"no_harm: pass"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"wrong_acceptances: pass"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"validity: pass"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"abstention: pass"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"latency: pass"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"fit_preserved: pass"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"infrastructure: pass"}
+{"type":"break"}
+{"type":"text","text":"Reproduce on the qualified Linux host with the sealed dependencies and original assets:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"PYTHONPATH=projects/algorithm_solver .venv/bin/python -m algsolve.synth.compare_typed --name NEW-UNUSED-RUN"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The runner refuses changed checkpoints or codecs. `candidate.json` pins the complete source, dependency, data and configuration identity. `captures.jsonl` retains raw predictions and logits. `decisions.jsonl` fixes every route response before independent scoring; `scores.jsonl` adds separate execution verdicts. `summary.json` retains artifact hashes and phase setup costs. Each completed route score is retained under `scoring/`. Resume an interrupted scoring stage with the same `--name` and `--resume-scoring`; changed candidates, decisions or scoring identities are rejected."}
+{"type":"break"}
+{"type":"text","text":"No protected cases or fresh 2b variants were scored. This report does not authorize the autonomous loop."}

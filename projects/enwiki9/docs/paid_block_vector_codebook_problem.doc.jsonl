@@ -1,0 +1,127 @@
+{"type":"document","version":1,"sha256":"18137d6576751fb890617af8810df4df5d20d392c9a3870af4d882b09900d5cd","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Paid Block Vector Codebooks"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"independent finite mathematics problem"}
+{"type":"break"}
+{"type":"text","text":"All integers and finite sets below are part of the input. The problem does not"}
+{"type":"text","text":"refer to a corpus, compressor, or programming language."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Data"}
+{"type":"break"}
+{"type":"text","text":"Let \\(Q\\ge 2\\), let \\(Y=\\{0,1\\}\\), and let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"x=((p_t,b_t,y_t))_{t=1}^n"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"p_t\\in\\{1,\\ldots,Q-1\\},\\qquad b_t\\in\\{1,\\ldots,B\\},\\qquad y_t\\in Y."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The pair \\((p_t,b_t)\\) is visible before \\(y_t\\). Partition the indices into"}
+{"type":"text","text":"consecutive nonempty blocks \\(I_1,\\ldots,I_J\\)."}
+{"type":"break"}
+{"type":"text","text":"Let \\(R=\\{r_1,\\ldots,r_M\\}\\) be a finite ordered family of maps"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"r_m:\\{1,\\ldots,Q-1\\}\\to\\{1,\\ldots,Q-1\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"A correction word is a vector \\(c\\in\\{1,\\ldots,M\\}^B\\). Its corrected"}
+{"type":"text","text":"probability at time \\(t\\) is \\(r_{c_{b_t}}(p_t)\\)."}
+{"type":"break"}
+{"type":"text","text":"Let \\(K\\ge1\\). A codebook is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"C=(c_1,\\ldots,c_K)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For each block \\(I_j\\), a label \\(z_j\\in\\{1,\\ldots,K\\}\\) is transmitted before"}
+{"type":"text","text":"any corrected probability in that block is used. Labels have fixed length"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"h=\\lceil\\log_2K\\rceil"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"bits. The complete label stream is placed before one globally continuous"}
+{"type":"text","text":"payload, so its exact byte length is \\(\\lceil Jh/8\\rceil\\)."}
+{"type":"break"}
+{"type":"text","text":"Fix a deterministic finite-state binary coder"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\mathcal A=(S,s_0,U,F)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Here \\(S\\) is finite, \\(s_0\\in S\\), \\(U(s,q,y)\\) returns a successor state and"}
+{"type":"text","text":"a finite output bit string, and \\(F(s)\\) returns a final output bit string."}
+{"type":"text","text":"For a probability sequence \\(q_1,\\ldots,q_n\\), define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"L_{\\mathcal A}(q,y)"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"as the exact number of bits emitted by the successive \\(U\\) calls and \\(F\\)."}
+{"type":"break"}
+{"type":"text","text":"The codebook is serialized by fixed-width correction indices and costs"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"D(C)=KB\\lceil\\log_2M\\rceil"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"bits. An externally supplied implementation charge is \\(D_0\\ge0\\) bits."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"P1. Exact legality and reconstruction"}
+{"type":"break"}
+{"type":"text","text":"Give a finite archive construction containing:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"the serialized codebook;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"the fixed-width label stream;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"the globally continuous \\(\\mathcal A\\) payload."}
+{"type":"break"}
+{"type":"text","text":"Prove that the decoder reconstructs \\(y_1,\\ldots,y_n\\) exactly whenever"}
+{"type":"text","text":"\\((p_t,b_t)\\) is decoder-visible before \\(y_t\\)."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"P2. Exact accounting"}
+{"type":"break"}
+{"type":"text","text":"For fixed \\(C\\) and labels \\(z=(z_1,\\ldots,z_J)\\), prove that the complete"}
+{"type":"text","text":"counted length is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"D_0+D(C)+8\\left\\lceil\\frac{Jh}{8}\\right\\rceil+"}
+{"type":"text","text":"L_{\\mathcal A}(q(C,z),y)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"State and prove the exact necessary-and-sufficient inequality for beating the"}
+{"type":"text","text":"uncorrected payload \\(L_{\\mathcal A}(p,y)\\)."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"P3. Finite global optimization"}
+{"type":"break"}
+{"type":"text","text":"Prove that a globally optimal pair \\((C,z)\\) exists. Give a deterministic"}
+{"type":"text","text":"finite construction with a complete tie rule. No efficiency claim is"}
+{"type":"text","text":"required."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"P4. Additive surrogate"}
+{"type":"break"}
+{"type":"text","text":"Let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\ell(q,y)=-y\\log_2(q/Q)-(1-y)\\log_2(1-q/Q)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For fixed \\(C\\), prove that labels minimizing total surrogate loss are selected"}
+{"type":"text","text":"independently by block. For a fixed nonempty set of blocks assigned to one"}
+{"type":"text","text":"codeword, prove that every coordinate of the loss-minimizing codeword is"}
+{"type":"text","text":"selected independently."}
+{"type":"break"}
+{"type":"text","text":"Give the exact formulas and specify the behavior for an unused bucket."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"P5. Claim boundary"}
+{"type":"break"}
+{"type":"text","text":"Prove that surrogate optimization alone cannot establish an exact payload"}
+{"type":"text","text":"improvement for an arbitrary finite-state coder. State the exact replay"}
+{"type":"text","text":"condition required before a construction receives counted credit."}
+{"type":"break"}

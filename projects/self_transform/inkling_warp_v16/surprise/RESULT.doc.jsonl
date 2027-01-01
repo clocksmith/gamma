@@ -1,0 +1,65 @@
+{"type":"document","version":1,"sha256":"344b619db4a52a9f003b82fe9e44e80175fecf8ace489baddd45a95c8448f320","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Keeping mistakes and new answers halved the size of the histories"}
+{"type":"break"}
+{"type":"text","text":"**Inkling kept 134 of 320 owner examples. Stored history buffers fell 48.8%. It got one more later request right and two fewer across the full session.** The [frozen comparison](PLAN.md) required at least as many complete requests correct over the entire session. This selection rule missed that requirement. Keep the full history as the reference. This is open development."}
+{"type":"break"}
+{"type":"text","text":"[Full record](selective-full.zip) · [Two-job rehearsal](selective-practice.zip) · [Paired counts](difference.json) · [Reference implementation](../resident/RESULT.md) · [Source and checks](BUILD.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What moved"}
+{"type":"break"}
+{"type":"text","text":"One private Reploid worker on Jupiter used Inkling 2 Mini and the same 3,000-token conversation for all twenty jobs. The owner provided two decisions after each of the first 320 requests. Inkling stored 80 mistakes and the first 80 examples of an answer pair for its job. The sets overlap on 26 requests. Individual jobs kept four to twelve examples. Right answers that repeated a known pair were left out of the next prompt."}
+{"type":"break"}
+{"type":"columns","cells":[" Method "," First 320, answered before feedback "," Next 160 "," All 480 "," Later first question "," Later second question "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:","---:"]}
+{"type":"row","cells":[" All examples "," 243 "," 128 "," 371 "," 136 "," 151 "]}
+{"type":"row","cells":[" Selective history "," 240 "," 129 "," 369 "," 137 "," 150 "]}
+{"type":"row","cells":[" All examples with two learned corrections "," 241 "," 132 "," 373 "," 136 "," 155 "]}
+{"type":"row","cells":[" Selective history with two learned corrections "," 237 "," 123 "," 360 "," 133 "," 148 "]}
+{"type":"break"}
+{"type":"text","text":"Both questions must be right on the same request. Against all examples, selective history fixed ten earlier requests and spoiled thirteen. On later requests it fixed ten and spoiled nine. Six jobs improved, three declined and eleven tied. The optional correction files used observations from every feedback turn, even when the example was dropped. With these corrections, replacing the complete history fixed six and spoiled fifteen later requests. A correction learned on the evolving history can hurt the final decisions. No corrected answer influenced which examples entered the history."}
+{"type":"break"}
+{"type":"text","text":"[First examples alone](../notes/SHORT.md) got 117 later requests right, [retrieval](../RETRIEVE.md) got 120 and [code](../RULES-RESULT.md) got 110. [Qwen 35B with the examples](../giant/RESULT.md) got 116 and answered faster. The [retrospective code fallback](../consult/FALLBACK.md) reached 141 after trying ten cutoffs. None of these comparisons establishes generalization to new owners or new tasks."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Cost of one twenty-job session"}
+{"type":"break"}
+{"type":"columns","cells":[" Component "," All examples "," Selective "]}
+{"type":"alignment","cells":["---","---:","---:"]}
+{"type":"row","cells":[" History buffers after feedback "," 2,983,371,580 B "," 1,527,668,628 B "]}
+{"type":"row","cells":[" Peak history buffers "," 2,991,068,936 B "," 1,538,397,520 B "]}
+{"type":"row","cells":[" Example files on disk "," 35,027 B "," 17,285 B "]}
+{"type":"row","cells":[" Optional corrections on disk "," 297,600 B "," 297,600 B "]}
+{"type":"row","cells":[" Peak tracked device allocation "," 21.24 GB "," 21.24 GB "]}
+{"type":"row","cells":[" Peak sampled worker RSS "," 3.82 GB "," 2.45 GB "]}
+{"type":"row","cells":[" Startup including first audit "," 49.39 s "," 48.41 s "]}
+{"type":"row","cells":[" Read chat and role "," 63.32 s "," 63.09 s "]}
+{"type":"row","cells":[" Answer and learn from the first 320 "," 638.16 s "," 531.63 s "]}
+{"type":"row","cells":[" Largest extra learning time for one job "," 12.45 s "," 10.05 s "]}
+{"type":"row","cells":[" Next 160 requests "," 200.26 s "," 197.76 s "]}
+{"type":"row","cells":[" Median later request "," 1.231 s "," 1.213 s "]}
+{"type":"row","cells":[" Twenty repeats "," 25.12 s "," 24.86 s "]}
+{"type":"row","cells":[" Rebuild and check one deleted job "," 20.28 s "," 15.30 s "]}
+{"type":"row","cells":[" Restore conversation and check facts "," 1.90 s "," 1.91 s "]}
+{"type":"row","cells":[" Whole worker including checks and release "," 1,009.36 s "," 893.74 s "]}
+{"type":"break"}
+{"type":"text","text":"The biggest time difference came from processing fewer demonstrations during learning. These are two full runs, one per method. They do not establish a repeatable speed ratio. Both measured the optional corrections alongside the original answers. Memory counters overlap on unified memory. The history saving concerns retained buffers. The same checkpoint and expert pool were still required. The text examples and learned observations remain private data."}
+{"type":"break"}
+{"type":"text","text":"Every repeated job reproduced its scores, observations and route order on the same device. Restoring the first job from its retained examples recovered its history. The original conversation, both fact probes and expert bank passed the recovery checks. The script included no new accepted turns in that chat. The [growing chat experiment](../chat/RESULT.md) is separate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Regime audit"}
+{"type":"break"}
+{"type":"text","text":"The [written guides](../notes/RESULT.md) and this rule each operated across twenty jobs with sixteen feedback turns apiece. Each reduced active memory and missed a quality condition. With all examples and private corrections, 28 of 160 later requests remain wrong. Neither experiment hit a file-size constraint. Dropping information before the next question changes the model's evidence even when all prior examples were classified correctly. The optional correction did worse on the shorter evidence. Stop selecting shorter histories on these outcomes. The equal-count control was conditional on passing all three primary requirements. It did not run."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Recount"}
+{"type":"break"}
+{"type":"text","text":"Run from the parent directory using a fresh destination for each output. Use the [build checks](BUILD.md) for full observation verification. The public archive omits raw states."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"shasum -a 256 -c -s surprise/RESULT.sha256"}
+{"type":"code","text":"python3 -B rebuild_open.py open-data"}
+{"type":"code","text":"python3 -B records.py open surprise/selective-full.zip selective-run"}
+{"type":"code","text":"python3 -B surprise/validate.py receipts selective-run --truth open-data/truth.json --out checked.json"}
+{"type":"code","text":"cmp checked.json selective-run/audit.json"}
+{"type":"code","text":"python3 -B surprise/test-contrast.py resident/direct-history.zip open-data/truth.json"}
+{"type":"code","text":"python3 -B surprise/contrast.py resident/direct-history.zip surprise/selective-full.zip open-data/truth.json contrast.json"}
+{"type":"code","text":"cmp contrast.json surprise/difference.json"}
+{"type":"endCode","marker":"```"}

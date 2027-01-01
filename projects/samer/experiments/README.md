@@ -26,7 +26,7 @@ python projects/samer/experiments/validate_experiment_register.py
 ```
 
 See the [SAME-R overview](../README.md) for swappable approaches and matched
-evaluation, and the [trial-stage specification](../SPEC.md#trial-stages) for
+evaluation, and the [trial-stage specification](../SPEC.doc.jsonl#trial-stages) for
 detailed stages and their mapping to the register's coarse statuses. See
-[`docs/VERIFIER_GUIDED_LEARNING.md`](../../../docs/VERIFIER_GUIDED_LEARNING.md)
+[`docs/VERIFIER_GUIDED_LEARNING.md`](../../../docs/VERIFIER_GUIDED_LEARNING.doc.jsonl)
 for optimizer, reward, and RLVR terminology.

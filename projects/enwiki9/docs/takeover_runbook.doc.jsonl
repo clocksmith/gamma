@@ -1,0 +1,73 @@
+{"type":"document","version":1,"sha256":"55b6b54eaeb2978aae04e2b0864d2b7a033e2260bfecf2c80220cdaf0dfc4c78","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"enwiki9 Takeover Runbook"}
+{"type":"break"}
+{"type":"text","text":"This runbook is a retained operator snapshot. Its numeric targets, commands,"}
+{"type":"text","text":"decision boundary, and “current” labels below are historical; they do not"}
+{"type":"text","text":"establish present ownership or launch authority."}
+{"type":"break"}
+{"type":"text","text":"For an active handoff, follow [AGENTS.md](../AGENTS.md) and the"}
+{"type":"text","text":"[command manual](../ADAPTIVE_WORKFLOW.md#start-and-find-records)."}
+{"type":"text","text":"The [active objective](../contracts/research/v2/objective-contract.json) owns the"}
+{"type":"text","text":"target. The [generated status](status_receipt.md) reports a named host and"}
+{"type":"text","text":"timestamp; inspect actual process identities before treating a job as live."}
+{"type":"text","text":"Use the [ledger](../ledger/README.md) to retrieve canonical records and evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Establish Current State"}
+{"type":"break"}
+{"type":"text","text":"From the Gamma repository root:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/enwiki9_lab.py status"}
+{"type":"code","text":"sed -n '1,240p' projects/enwiki9/docs/status_receipt.md"}
+{"type":"code","text":"pgrep -af 'enwiki9_lab|candidate_triage|run_with_rss_guard|projects/enwiki9/lib/driver.py|cmix21'"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Read `candidate_inventory.json` for lifecycle state,"}
+{"type":"text","text":"`results/run_ledger.jsonl` for exact run history, and"}
+{"type":"text","text":"`docs/hutter_frontier.json` for the source-bound forecast frontier. A persisted"}
+{"type":"text","text":"queue or guard receipt is not live without an owning process."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Proof Objective"}
+{"type":"break"}
+{"type":"text","text":"The only winning receipt has all three properties:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"score <= 108,000,000 bytes"}
+{"type":"code","text":"scope_bytes == 1,000,000,000"}
+{"type":"code","text":"roundtrip_ok == true"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Prefix results, forecasts, teachers, oracles, and shadows have zero proof"}
+{"type":"text","text":"credit. Account for program, model, table, framing, finalization, archive,"}
+{"type":"text","text":"memory, runtime, roundtrip, and deterministic replay before promotion."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Continue Work"}
+{"type":"break"}
+{"type":"text","text":"Use `tools/enwiki9_lab.py` and `ADAPTIVE_WORKFLOW.md`. Claim a unique proposal,"}
+{"type":"text","text":"materialize a new candidate, queue the smallest missing exact gate, and record"}
+{"type":"text","text":"the terminal conclusion in `docs/research_register.md`. Never edit a measured"}
+{"type":"text","text":"or running candidate."}
+{"type":"break"}
+{"type":"text","text":"All 10M, 100M, and 1G work must use unique job and output paths. Inspect process"}
+{"type":"text","text":"ownership before launch. After terminal work, run:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/enwiki9_lab.py refresh"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Atlas-Clockwork material is not distributable unless:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/atlas_clockwork_seal.py verify --require-bound"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"returns `VALID_BOUND`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Current Decision Boundary"}
+{"type":"break"}
+{"type":"text","text":"The verified full-1G score is unknown. The source-bound planning forecast is"}
+{"type":"text","text":"`109,389,323`, which is `4,389,323` bytes above the design target and is not a"}
+{"type":"text","text":"proof. Route D timestamp-envelope Q0 is terminal negative. Route C is blocked"}
+{"type":"text","text":"until an independently reproducible under-target full-corpus teacher exists"}
+{"type":"text","text":"with complete eligibility evidence. The generated status receipt supersedes"}
+{"type":"text","text":"these statements whenever newer exact artifacts land."}

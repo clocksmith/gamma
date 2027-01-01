@@ -12,4 +12,4 @@ The two runs shared one model with the original weights. On the 32 predeclared c
 
 The independent grader can credit a visible explanation or a different permitted action. An explanation need not be true and an action need not accomplish the larger task. No code or action ran. This bounded, static comparison cannot reproduce the publisher's full claim or certify useful behavior over several turns. We retain this negative result and keep the separately reserved action benchmark closed.
 
-[Fixed rule](PLAN.md) · [Exact input and limits](DETAILS.md) · [Per-history scores](TABLES.md) · [Events](record.jsonl) · [Independent recheck](audit_turns.py) · [Reproduction](REPLAY.md)
+[Fixed rule](PLAN.doc.jsonl) · [Exact input and limits](DETAILS.doc.jsonl) · [Per-history scores](TABLES.doc.jsonl) · [Events](record.jsonl) · [Independent recheck](audit_turns.py) · [Reproduction](REPLAY.doc.jsonl)

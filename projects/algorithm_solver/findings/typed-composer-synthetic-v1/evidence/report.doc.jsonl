@@ -1,0 +1,41 @@
+{"type":"document","version":1,"sha256":"ab00e6d47f715ecc13534e17dd4603f3ec56ced546b2ac7bcbc68e0a1e554736","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Synthetic typed-composer fault diagnostic"}
+{"type":"break"}
+{"type":"text","text":"Authored fixtures only. This is not the frozen model comparison, a solver qualification,"}
+{"type":"text","text":"a native-judge result, or protected/unseen scoring."}
+{"type":"break"}
+{"type":"columns","cells":[" Injected axis "," Cases "," Raw valid "," Corrected valid "," Raw fixture pass "," Corrected fixture pass "," Useful "," Harmful "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:","---:","---:","---:"]}
+{"type":"row","cells":[" all "," 14 "," 4 "," 13 "," 2 "," 11 "," 9 "," 0 "]}
+{"type":"row","cells":[" control "," 2 "," 2 "," 2 "," 2 "," 2 "," 0 "," 0 "]}
+{"type":"row","cells":[" structural "," 4 "," 0 "," 3 "," 0 "," 3 "," 3 "," 0 "]}
+{"type":"row","cells":[" binding "," 4 "," 1 "," 4 "," 0 "," 3 "," 3 "," 0 "]}
+{"type":"row","cells":[" operation "," 3 "," 1 "," 3 "," 0 "," 2 "," 2 "," 0 "]}
+{"type":"row","cells":[" combined "," 1 "," 0 "," 1 "," 0 "," 1 "," 1 "," 0 "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Per-case results"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"control-addition: already_valid; 0 edits; 0 candidates; unchanged."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"control-scope: already_valid; 0 edits; 0 candidates; unchanged."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"structure-root-cycle: schema_repaired; 1 edits; 1 candidates; useful_on_authored_checks."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"structure-sibling-cycle: schema_repaired; 1 edits; 1 candidates; useful_on_authored_checks."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"structure-missing-root-children: schema_repaired; 1 edits; 1 candidates; useful_on_authored_checks."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"structure-interior-empty: correction_budget; 0 edits; 100 candidates; unchanged."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"binding-unknown: schema_repaired; 1 edits; 1 candidates; useful_on_authored_checks."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"binding-escaped-branch-local: schema_repaired; 1 edits; 1 candidates; useful_on_authored_checks."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"binding-wrong-type: schema_repaired; 1 edits; 1 candidates; useful_on_authored_checks."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"binding-valid-but-wrong: already_valid; 0 edits; 0 candidates; unchanged."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"operation-wrong-arity: schema_repaired; 1 edits; 1 candidates; useful_on_authored_checks."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"operation-wrong-result-type: schema_repaired; 1 edits; 1 candidates; useful_on_authored_checks."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"operation-valid-but-wrong: already_valid; 0 edits; 0 candidates; unchanged."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"combined-structure-binding: schema_repaired; 2 edits; 3 candidates; useful_on_authored_checks."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Limits"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Fourteen designed perturbations of two authored fixtures, not 14 independent problems."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Injected axis labels do not measure the distribution of actual predictor errors."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No checkpoint, embedding or frozen development corpus was reconstructed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Authored expectation checks are neither unseen scoring nor native sandbox qualification."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Valid-but-wrong graphs must remain unchanged; schema repair is not semantic algorithm repair."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Correction/validation time excludes model, embedding, source assembly and native public checking."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Wall-clock limits may stop work earlier on another machine; retain that outcome without retuning."}

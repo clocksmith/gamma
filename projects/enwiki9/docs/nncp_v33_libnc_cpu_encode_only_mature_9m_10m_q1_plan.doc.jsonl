@@ -1,0 +1,121 @@
+{"type":"document","version":1,"sha256":"33394be9f7342342b004866dd8e1c8fc4844f1f556d6782eda3de96df247ca65","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC CPU encode-only mature 9M-10M Q1"}
+{"type":"break"}
+{"type":"text","text":"Candidate:"}
+{"type":"text","text":"`nncp_v33_libnc_cpu_encode_only_mature_9m_10m_q1_v1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Claim boundary"}
+{"type":"break"}
+{"type":"text","text":"This is a zero-credit teacher headroom gate. The upstream `--encode_only`"}
+{"type":"text","text":"archive is not decodable and cannot become a Hutter score, forecast input, or"}
+{"type":"text","text":"package claim. Q1 asks only whether the exact NNCP information source has"}
+{"type":"text","text":"target-scale arithmetic headroom on a mature population when run continuously"}
+{"type":"text","text":"from symbol zero with the full frozen dictionary."}
+{"type":"break"}
+{"type":"text","text":"The canonical score boundary remains:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"target                         108,000,000 bytes"}
+{"type":"code","text":"verified full-1G result        unknown"}
+{"type":"code","text":"best counted forecast          109,389,323 bytes"}
+{"type":"code","text":"remaining forecast debt          1,389,323 bytes"}
+{"type":"code","text":"new score credit                         0 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authorized population"}
+{"type":"break"}
+{"type":"text","text":"Q0 authorizes one execution through the frozen mature window in"}
+{"type":"text","text":"`results/nncp_full_symbol_map_v1/window_manifest.json`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"window                         mature_9m_10m"}
+{"type":"code","text":"raw interval                   [9,000,000, 9,999,992)"}
+{"type":"code","text":"raw bytes                      999,992"}
+{"type":"code","text":"NNCP symbol interval           [2,000,597, 2,229,154)"}
+{"type":"code","text":"execution prefix               [0, 2,229,154)"}
+{"type":"code","text":"frozen vocabulary              16,392 symbols"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The teacher may use only the frozen NNCP v3.3 source package, dictionary,"}
+{"type":"text","text":"preprocessed symbol stream, and completed causal prefix. It must execute from"}
+{"type":"text","text":"symbol zero. No warm-start state, reset window, alternate dictionary, model,"}
+{"type":"text","text":"thread count, batch layout, precision, or checkpoint is permitted."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Same-population parent"}
+{"type":"break"}
+{"type":"text","text":"The comparison parent is the exact exported JANUS-plus-quotient joint P1"}
+{"type":"text","text":"trajectory. The WRT inverse must place both raw boundaries on exact completed"}
+{"type":"text","text":"emission-group boundaries. The corresponding bit prefixes are terminated and"}
+{"type":"text","text":"decoded independently:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"raw 9,000,000                 WRT byte 5,622,906"}
+{"type":"code","text":"raw 9,999,992                 WRT byte 6,251,844"}
+{"type":"code","text":"joint bit interval            [44,983,248, 50,014,752)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The parent window charge is an actually terminated arithmetic stream containing"}
+{"type":"text","text":"only the joint-P1 truth bits in that exact WRT interval. The teacher charge is"}
+{"type":"text","text":"an actually terminated stream containing only NNCP branch decisions whose"}
+{"type":"text","text":"frozen original symbol ordinals fall in the exact NNCP interval. Both use the"}
+{"type":"text","text":"same finite range coder and both are decoded exactly. Neither lane may use"}
+{"type":"text","text":"log-loss estimates or prefix-size subtraction."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Observer and integrity contract"}
+{"type":"break"}
+{"type":"text","text":"Build the consumed-branch observer from the immutable source tarball. Before"}
+{"type":"text","text":"the mature execution, run a 10,000-symbol full-dictionary smoke with the"}
+{"type":"text","text":"receipt-bound original binary, the patched binary with observation disabled,"}
+{"type":"text","text":"and the patched binary with observation enabled. All three archives must be"}
+{"type":"text","text":"byte-identical. The observed smoke trace must contain legal nonzero integer"}
+{"type":"text","text":"probabilities, an exact permutation of original symbol ordinals, and an exact"}
+{"type":"text","text":"finite subset-stream decode."}
+{"type":"break"}
+{"type":"text","text":"The mature execution then runs once with observation enabled through symbol"}
+{"type":"text","text":"`2,229,154`. Its observer records the original preprocessed ordinal attached to"}
+{"type":"text","text":"every branch path. It must satisfy:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"source, dictionary, input, map identities       exact"}
+{"type":"code","text":"Q0 authorization                                PASS"}
+{"type":"code","text":"continuous execution from symbol zero           required"}
+{"type":"code","text":"small observer neutrality                       exact"}
+{"type":"code","text":"original ordinal permutation                   exact"}
+{"type":"code","text":"selected ordinals [2,000,597, 2,229,154)       exact"}
+{"type":"code","text":"consumed branch paths                           exact"}
+{"type":"code","text":"integer probabilities                           1..32767"}
+{"type":"code","text":"trace structure and counts                      exact"}
+{"type":"code","text":"process-tree peak RSS                           <= 9,765,625 KiB"}
+{"type":"code","text":"joint and teacher window arithmetic decode      exact"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The teacher archive itself remains non-decodable; `roundtrip_ok` is therefore"}
+{"type":"text","text":"not asserted. Q0 already established causal full-distribution semantics and a"}
+{"type":"text","text":"future-symbol perturbation invariant for this encode-only execution schedule."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision"}
+{"type":"break"}
+{"type":"text","text":"Let `A_J` be the exact joint-parent window stream and `A_N` the exact native"}
+{"type":"text","text":"teacher window stream across the identical `999,992` raw bytes:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"gain_bytes = A_J - A_N"}
+{"type":"code","text":"gain_B/M   = gain_bytes * 1,000,000 / 999,992"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Authorize only the frozen `49M-50M` continuation when:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"gain_B/M >= 3,000"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A valid result below the threshold is `REJECT` with process status zero. It"}
+{"type":"text","text":"retires this full-dictionary LibNC CPU encode-only mature-teacher lane without"}
+{"type":"text","text":"thread, model, dictionary, checkpoint, precision, batch, observer, or window"}
+{"type":"text","text":"rescue sweeps. A nonzero process status is reserved for malformed evidence,"}
+{"type":"text","text":"missing artifacts, broken identity, invalid probabilities, failed arithmetic"}
+{"type":"text","text":"decode, memory failure, or infrastructure interruption."}
+{"type":"break"}
+{"type":"text","text":"A pass does not authorize a quotient, native integration, source accounting,"}
+{"type":"text","text":"forecast credit, 100M, or 1G. It authorizes only one continuous execution to"}
+{"type":"text","text":"the already frozen `49M-50M` window."}

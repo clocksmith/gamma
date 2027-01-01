@@ -1,0 +1,43 @@
+{"type":"document","version":1,"sha256":"36073cee64c1c1d87c996eb617432d5cfc3608e406e978cc276f8e9129b9d2e9","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution to Independent Problem ED-1"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"`COMPLETE INTERNAL SOLUTION`"}
+{"type":"break"}
+{"type":"text","text":"A weight-\\(e\\) mask is determined by choosing its \\(e\\) one-positions from"}
+{"type":"text","text":"\\(n\\) positions, giving \\(\\binom ne\\) possibilities."}
+{"type":"break"}
+{"type":"text","text":"Order those masks lexicographically. Rank is their zero-based position in that"}
+{"type":"text","text":"order, and unrank selects the mask at a supplied position. This is immediately"}
+{"type":"text","text":"a bijection. Any fixed \\(L\\)-bit injective representation has at most \\(2^L\\)"}
+{"type":"text","text":"values, so"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"L\\ge\\left\\lceil\\log_2\\binom ne\\right\\rceil."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Conversely, the rank fits in exactly that many bits."}
+{"type":"break"}
+{"type":"text","text":"For a constructive rank algorithm, scan positions left to right while"}
+{"type":"text","text":"maintaining remaining length \\(r\\) and remaining ones \\(w\\). If the current"}
+{"type":"text","text":"bit is one, add"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\binom{r-1}{w}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"for all masks having zero at this position, then decrement \\(w\\). Decrement"}
+{"type":"text","text":"\\(r\\) after either bit. Unranking compares the rank with the same binomial"}
+{"type":"field","key":"count","space":" ","value":"choose zero below it, otherwise choose one and subtract it. Induction on"}
+{"type":"text","text":"remaining positions proves the algorithms are inverse."}
+{"type":"break"}
+{"type":"text","text":"Different contexts partition occurrence positions. For any selected context,"}
+{"type":"text","text":"its omitted literal cost, entry cost, and mask cost depend on no other context."}
+{"type":"text","text":"The ideal objective is therefore a sum of independent benefits. Including"}
+{"type":"text","text":"exactly positive-benefit entries is globally optimal; excluding zero-benefit"}
+{"type":"text","text":"entries is the canonical tie rule."}
+{"type":"break"}
+{"type":"text","text":"During decoding, the context is known from prior reconstructed symbols. The"}
+{"type":"text","text":"next mask bit is therefore associated with the same occurrence at encoder and"}
+{"type":"text","text":"decoder. A prototype bit emits the stored symbol without a literal; an"}
+{"type":"text","text":"exception consumes the literal. Induction on sequence position proves exact"}
+{"type":"text","text":"causal reconstruction."}

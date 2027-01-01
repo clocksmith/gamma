@@ -1,0 +1,81 @@
+{"type":"document","version":1,"sha256":"337bab780ef2bf8b3a6862771925f65ebb75305ba6fe698cc049f85fad87231f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Known-problem lookup with approved references"}
+{"type":"break"}
+{"type":"text","text":"Use [the qualification report](findings/known-lookup-release-v2/README.md) for the"}
+{"type":"text","text":"current release decision, library coverage and recognition results. Recognition"}
+{"type":"text","text":"qualification failed; these instructions expose the bounded source-approved"}
+{"type":"text","text":"service and do not claim a qualified paraphrase release. A source"}
+{"type":"text","text":"approval catalog is not, by itself, a passed recognition release gate."}
+{"type":"break"}
+{"type":"text","text":"Gamma owns lookup and its Linux checking sandbox. The optional editor is"}
+{"type":"text","text":"[256.one/labs/two-button/](https://256.one/labs/two-button/). It retrieves a"}
+{"type":"text","text":"candidate only when requested and inserts code only after a separate click."}
+{"type":"text","text":"The current output language is Python. ASCII, Python and JavaScript input"}
+{"type":"text","text":"encodings remain separate from solving."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Run on the provisioned judge host"}
+{"type":"break"}
+{"type":"text","text":"From `gamma/projects/algorithm_solver`, with the existing corpus, embeddings,"}
+{"type":"text","text":"dependencies and Linux sandbox installed:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"../../.venv_rocm/bin/python -m algsolve.editor_bridge \\"}
+{"type":"code","text":"  --approved-library findings/known-lookup-release-v2/approved-library.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"If the browser runs on another computer, forward the bridge's loopback port:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"ssh -N -L 127.0.0.1:8875:127.0.0.1:8875 user@judge-host"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Open the editor, choose Connect Gamma, and confirm the local pairing window."}
+{"type":"text","text":"Select a challenge or apply your complete statement, signature and public"}
+{"type":"text","text":"examples. Request a stored solution, inspect the matched identity and evidence,"}
+{"type":"text","text":"then choose Insert if appropriate. Editing the problem invalidates an earlier"}
+{"type":"text","text":"answer. Cancellation releases the running job."}
+{"type":"break"}
+{"type":"text","text":"For a JSON request using the [existing Problem format](editor-protocol.md):"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"../../.venv_rocm/bin/python -m algsolve.answer query.json --index corpus \\"}
+{"type":"code","text":"  --approved-library findings/known-lookup-release-v2/approved-library.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"There is no generated fallback in this mode. It requires the exact library"}
+{"type":"text","text":"membership and approved source hashes. Missing data, changed source, missing"}
+{"type":"text","text":"examples, unavailable sandbox, failed examples and unresolved identity produce"}
+{"type":"text","text":"an error or abstention, never an approved substitute."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What an answer establishes"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`source.qualification` binds the stored reference to its original independent"}
+{"type":"text","text":"  tests, provenance and approval catalog. Unsupported entries remain candidates"}
+{"type":"text","text":"  so excluding one cannot silently redirect a query to an approved sibling."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`match` records exact statement/interface recognition or calibrated retrieval."}
+{"type":"text","text":"  Close sibling versions can remain unresolved. Examples alone do not establish"}
+{"type":"text","text":"  identity."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`example_passed` describes the caller's public examples. The query's"}
+{"type":"text","text":"  `independent_tests_passed` remains null: private evaluation checks are not used"}
+{"type":"text","text":"  by the service."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No automatic insertion occurs. Candidate attribution, approval details and"}
+{"type":"text","text":"  public-check failures remain inspectable in the editor."}
+{"type":"break"}
+{"type":"text","text":"Exact indexed statements with their interface bypass the encoder. Other requests"}
+{"type":"text","text":"use the existing Qwen3 embedding model on CPU, without downloads or reranking."}
+{"type":"text","text":"The Python API can retain its context; bridge jobs remain disposable for bounded"}
+{"type":"text","text":"cancellation, so a paraphrase request can pay model startup again. Report those"}
+{"type":"text","text":"costs separately from warm request time. This interface does not claim every"}
+{"type":"text","text":"LeetCode interface, arbitrary descriptions or unfamiliar composition."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reproduce qualification"}
+{"type":"break"}
+{"type":"text","text":"The report links the frozen source qualification, source approval catalog,"}
+{"type":"text","text":"complete gated-path check and independently authored recognition opening."}
+{"type":"text","text":"Their contracts bind code and data hashes. Re-running the existing independent"}
+{"type":"text","text":"set is regression work after its first opening, not fresh evidence. Protected"}
+{"type":"text","text":"composition tasks and the remaining description queries stay outside this work."}
+{"type":"break"}
+{"type":"text","text":"No setup command here installs dependencies, downloads weights, republishes the"}
+{"type":"text","text":"corpus or exposes a public execution service. Existing source-license notices"}
+{"type":"text","text":"remain attached to personal research views and returned answers."}

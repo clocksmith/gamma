@@ -1,0 +1,56 @@
+{"type":"document","version":1,"sha256":"0d186840b444bf85dfd249d31333302cf49d26b3e8072c5e6b9e6e6a172b2dba","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"PCMF-1 Solution: Paid Conditional Multinomial Fibers"}
+{"type":"break"}
+{"type":"text","text":"Each position has exactly one deterministic context, so the occurrence sets"}
+{"type":"text","text":"\\(I_c\\) are disjoint and cover all positions."}
+{"type":"break"}
+{"type":"text","text":"For a fixed context, choose positions for each symbol in sequence. The"}
+{"type":"text","text":"telescoping product of binomial coefficients is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"M_c=\\frac{N_c!}{\\prod_a n_{c,a}!}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"In the without-replacement model, symbol \\(a\\) contributes successive"}
+{"type":"text","text":"numerators \\(n_{c,a},n_{c,a}-1,\\ldots,1\\), while all symbols share"}
+{"type":"text","text":"denominators \\(N_c,N_c-1,\\ldots,1\\). The probability of the complete"}
+{"type":"text","text":"subsequence is therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{\\prod_a n_{c,a}!}{N_c!}=\\frac1{M_c}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"At a binary-tree node, subtree-count ratios telescope along the path to the"}
+{"type":"text","text":"chosen leaf. Its leaf probability is exactly the remaining symbol count over"}
+{"type":"text","text":"the remaining context total. The complete sequence probability is unchanged."}
+{"type":"break"}
+{"type":"text","text":"Write"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"w_c=P_c-d_c-\\log_2M_c."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Apart from the one shared frame, selected contexts affect disjoint occurrence"}
+{"type":"text","text":"sets and have independent descriptions and type streams. Every positive"}
+{"type":"text","text":"\\(w_c\\) increases the objective, every negative value decreases it, and zero"}
+{"type":"text","text":"values are excluded by the inclusion-minimal tie rule. Thus the only"}
+{"type":"text","text":"nonempty candidate is \\(U_+=\\{c:w_c>0\\}\\). Select it exactly when"}
+{"type":"text","text":"\\(\\sum_{c\\in U_+}w_c>h\\); otherwise select the empty family. Context order"}
+{"type":"text","text":"breaks any remaining serialization tie."}
+{"type":"break"}
+{"type":"text","text":"A certificate lists every context count vector, parent cost, description"}
+{"type":"text","text":"price, type-class cost, contribution, selected bit, and the final sum. A"}
+{"type":"text","text":"direct verifier scans the sequence once to reconstruct counts and costs, then"}
+{"type":"text","text":"checks all context arithmetic. With \\(|A|\\) alphabet symbols, construction"}
+{"type":"text","text":"uses \\(O(n+|C||A|)\\) time and \\(O(|C||A|)\\) count storage."}
+{"type":"break"}
+{"type":"text","text":"During decoding, the context before the current symbol is a function only of"}
+{"type":"text","text":"the already reconstructed prefix. The decoder therefore knows whether to use"}
+{"type":"text","text":"the parent or the selected context model. Both branches reconstruct one"}
+{"type":"text","text":"symbol, which is then supplied to the parent update. Induction on position"}
+{"type":"text","text":"proves equal contexts, code choices, predictor states, and output at encoder"}
+{"type":"text","text":"and decoder."}
+{"type":"break"}
+{"type":"text","text":"The type-class identity is real-valued. A finite coder rounds each branch"}
+{"type":"text","text":"ratio, emits renormalization bytes, and finalizes one or more streams. Exact"}
+{"type":"text","text":"archive size and roundtrip must be established by integer replay."}

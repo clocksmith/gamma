@@ -1,0 +1,328 @@
+{"type":"document","version":1,"sha256":"8f0c444aaef9b8a5469f8aaab35042de65bed5a7a71da1cf5ce3b5a10542010b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Verifier-Guided Learning"}
+{"type":"break"}
+{"type":"text","text":"Verifier-guided learning is the cross-domain research frame for improving a"}
+{"type":"text","text":"model with machine-generated experience while keeping every promotion claim"}
+{"type":"text","text":"attached to executable or adjudicated evidence. It includes prompt search,"}
+{"type":"text","text":"data curation, supervised fine-tuning, preference optimization, minimum-risk"}
+{"type":"text","text":"training, reinforcement learning with verifiable rewards (RLVR), and"}
+{"type":"text","text":"on-policy distillation. These methods are related, but they are not"}
+{"type":"text","text":"interchangeable."}
+{"type":"break"}
+{"type":"text","text":"The repository ownership split is:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Gamma owns the method taxonomy, experiment design, and cross-repository"}
+{"type":"text","text":"  experiment register."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Doppler owns browser/WebGPU training execution, verifier receipts, adapter"}
+{"type":"text","text":"  deltas, and promotion gates."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Valera/Columbo owns legal-document labels, adjudication, product policy, and"}
+{"type":"text","text":"  the boundary between machine scores and human authority."}
+{"type":"break"}
+{"type":"text","text":"The checked-in register is"}
+{"type":"text","text":"[`projects/samer/experiments/experiment-register.jsonl`](../projects/samer/experiments/experiment-register.jsonl)."}
+{"type":"text","text":"It stores pointers and claim boundaries, not copied result bundles."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Industry Names"}
+{"type":"break"}
+{"type":"text","text":"There is no single standard name for the entire prompt-search, simulation,"}
+{"type":"text","text":"curation, and training loop. Use the name that identifies the mechanism:"}
+{"type":"break"}
+{"type":"columns","cells":[" Mechanism "," Preferred name "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" Search over instructions written in language "," automatic prompt optimization "]}
+{"type":"row","cells":[" Iterative reflective prompt evolution with instance-level Pareto selection "," GEPA "]}
+{"type":"row","cells":[" Generate tasks and responses, execute them, retain passing rows, then tune "," execution-grounded synthetic data or verifier-filtered self-training "]}
+{"type":"row","cells":[" Train on completions produced under two different prompts "," prompt-conditioned sequence-level distillation "]}
+{"type":"row","cells":[" Optimize a policy with programmatic pass/fail or numeric rewards "," reinforcement learning with verifiable rewards (RLVR) "]}
+{"type":"row","cells":[" The complete repeated loop "," verifier-guided self-improvement or an execution-grounded data flywheel "]}
+{"type":"break"}
+{"type":"text","text":"[`SAME-R`](../projects/samer/README.md) is Gamma's implementation-neutral outer"}
+{"type":"text","text":"method for running swappable approaches under matched evaluation and"}
+{"type":"text","text":"replication. `Hybrid distillation` is one teacher-assisted inner approach. RLVR"}
+{"type":"text","text":"is another possible inner approach; neither is a synonym for SAME-R."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scientific Chain"}
+{"type":"break"}
+{"type":"text","text":"The central causal hypothesis is:"}
+{"type":"break"}
+{"type":"text","text":"> A machine-selected prompt changes a frozen teacher's outputs, and those"}
+{"type":"text","text":"> changed outputs produce a better student under a fixed training recipe."}
+{"type":"break"}
+{"type":"text","text":"That statement contains separate tests:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Automatic prompt optimization changes a policy written in language."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"A frozen teacher produces different outputs under that policy."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Data selection or training transfers the difference into student weights."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"A sealed domain evaluation shows that the student capability improved."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Experiment infrastructure preserves lineage and blocks unsupported"}
+{"type":"text","text":"   promotion claims."}
+{"type":"break"}
+{"type":"text","text":"A result at one step does not establish the full chain. A better prompt does"}
+{"type":"text","text":"not prove a better student. Nonzero gradients do not prove a better task"}
+{"type":"text","text":"policy. Lower completion loss does not prove a held-out capability gain."}
+{"type":"break"}
+{"type":"text","text":"For reference protocol `j` and training seed `s`, record two paired effects:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"teacher_effect[j] = score(teacher_optimized, labels[j])"}
+{"type":"code","text":"                  - score(teacher_expert, labels[j])"}
+{"type":"code","text":""}
+{"type":"code","text":"student_effect[j, s] = score(student_optimized[s], labels[j])"}
+{"type":"code","text":"                     - score(student_expert[s], labels[j])"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Interpret them separately:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Positive teacher and student effects support transfer into the weights."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A positive teacher effect with equivalent students means training erased the"}
+{"type":"text","text":"  prompt advantage."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A near-zero teacher effect means there is no generalizing prompt advantage"}
+{"type":"text","text":"  to transfer."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Different signs across reference protocols leave the conclusion"}
+{"type":"text","text":"  protocol-dependent."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Experiment Register Statuses"}
+{"type":"break"}
+{"type":"text","text":"The cross-repository experiment register uses one of these coarse statuses:"}
+{"type":"break"}
+{"type":"columns","cells":[" State "," Meaning "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" `proposed` "," The hypothesis and contracts are written; execution evidence is absent. "]}
+{"type":"row","cells":[" `harness_ready` "," Dataset, evaluator, and receipt paths execute; no learning claim is made. "]}
+{"type":"row","cells":[" `mechanics_proven` "," Expected steps, nonzero gradients, parameter changes, and declared loss checks pass. "]}
+{"type":"row","cells":[" `capability_proven` "," A frozen held-out task metric improves under the declared comparison. "]}
+{"type":"row","cells":[" `promoted` "," Capability evidence and every product/release gate pass. "]}
+{"type":"row","cells":[" `rejected` "," The declared lane ran and missed its gate. "]}
+{"type":"row","cells":[" `blocked` "," A named prerequisite or policy gate prevents promotion. "]}
+{"type":"break"}
+{"type":"text","text":"Promotion must move through these states. It must never infer"}
+{"type":"text","text":"`capability_proven` from `mechanics_proven`."}
+{"type":"break"}
+{"type":"text","text":"SAME-R trial ledgers may record more detailed stages such as"}
+{"type":"text","text":"`teacher_qualified`, `transfer_observed`, `control_confirmed`, and"}
+{"type":"text","text":"`seed_confirmed`. The canonical SAME-R project defines their mapping to this"}
+{"type":"text","text":"enforced register enum."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Method Taxonomy"}
+{"type":"break"}
+{"type":"columns","cells":[" Method "," Training signal "," Best fit "," Required control "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" Data-centric SFT "," selected target tokens "," trusted demonstrations and narrow data edits "," unchanged recipe plus random prune/replace controls "]}
+{"type":"row","cells":[" Rejection sampling "," verifier retains passing samples "," code, WGSL, schemas, exact constraints "," acceptance-rate and diversity receipts "]}
+{"type":"row","cells":[" DPO "," chosen/rejected response pairs "," adjudicated or reliably ranked alternatives "," frozen pair construction and reference policy "]}
+{"type":"row","cells":[" Minimum-risk training "," expected task loss over sampled candidates "," translation and other reference-scored sequence tasks "," fixed candidate sampler and metric "]}
+{"type":"row","cells":[" GRPO-style RLVR "," group-relative advantages from verifiers "," executable outputs with dense enough reward "," hidden verifier split and SFT/rejection baselines "]}
+{"type":"row","cells":[" Process supervision "," scores intermediate steps or tool actions "," debugging and multi-stage workflows "," outcome-only comparison and trace integrity "]}
+{"type":"row","cells":[" Rule-based AI feedback "," model critique constrained by explicit rules "," policy shaping where exact outcome reward is incomplete "," rule versioning and human audit "]}
+{"type":"row","cells":[" Active learning "," disagreement or uncertainty selects labels "," expensive legal or domain adjudication "," random-acquisition baseline "]}
+{"type":"row","cells":[" Adversarial self-play "," generator creates counterexamples for a solver "," verifier gaps and boundary failures "," frozen regression suite and novelty checks "]}
+{"type":"row","cells":[" On-policy distillation "," promoted teacher labels current policy rollouts "," capability transfer after the student distribution moves "," teacher-version and validation-high receipts "]}
+{"type":"break"}
+{"type":"text","text":"Candidate methods should isolate one new mechanism against the current best"}
+{"type":"text","text":"lane. Combining prompt mutation, new data, a new optimizer, and a new reward in"}
+{"type":"text","text":"one comparison makes the cause uninterpretable."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"GEPA Naming Contract"}
+{"type":"break"}
+{"type":"text","text":"GEPA means Genetic-Pareto prompt optimization. An artifact may use `gepa` as a"}
+{"type":"text","text":"method identifier only when the run records:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"candidate execution trajectories and evaluator feedback;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"reflection-driven mutations across iterations;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"instance-level Pareto selection that preserves complementary candidates;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"candidate acceptance and frontier updates; and"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"any system-aware merge operation used by the run."}
+{"type":"break"}
+{"type":"text","text":"A single reflection call that proposes several prompts is"}
+{"type":"text","text":"`reflective_prompt_mutation`. Repeating independent one-call searches remains"}
+{"type":"text","text":"controlled reflective mutation unless it implements the iterative Pareto"}
+{"type":"text","text":"algorithm. A data importer may preserve a GEPA frontier, but importing one does"}
+{"type":"text","text":"not mean the importing repository ran GEPA."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reward Contract"}
+{"type":"break"}
+{"type":"text","text":"Represent reward as a vector before reducing it to an optimizer scalar:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"reward = {"}
+{"type":"code","text":"  contract_pass,"}
+{"type":"code","text":"  execution_pass,"}
+{"type":"code","text":"  task_score,"}
+{"type":"code","text":"  safety_pass,"}
+{"type":"code","text":"  policy_pass,"}
+{"type":"code","text":"  novelty_score,"}
+{"type":"code","text":"  judge_score,"}
+{"type":"code","text":"  human_status"}
+{"type":"code","text":"}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Each component declares one evidence type:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`deterministic`: programmatic validation, exact comparison, compilation,"}
+{"type":"text","text":"  tests, schema checks, or hash checks;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`learned_metric`: a versioned model-based metric such as a translation"}
+{"type":"text","text":"  quality estimator;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`ai_judge`: a versioned model prompt and decoding contract;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`human_adjudicated`: a recorded reviewer decision under a declared rubric."}
+{"type":"break"}
+{"type":"text","text":"Use lexicographic gates. Contract, safety, and policy failures block a sample"}
+{"type":"text","text":"before any scalar score can compensate for them. Keep the raw reward vector,"}
+{"type":"text","text":"verifier versions, stdout/stderr or browser traces, and reduction formula in"}
+{"type":"text","text":"the receipt."}
+{"type":"break"}
+{"type":"text","text":"Protect against reward hacking:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"keep promotion verifiers hidden from generation and training;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"separate public diagnostics from sealed evaluation;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"version every rule, judge prompt, model, and toolchain;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"include counterexamples that pass superficial format checks;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"inspect score disagreement and high-reward failures;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"forbid the same model/provider family from being the only generator,"}
+{"type":"text","text":"  selector, and evaluator when cross-family checks are available;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"retain losing lanes and invalidated receipts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Domain Programs"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"WGSL and code"}
+{"type":"break"}
+{"type":"text","text":"The strongest reward components are executable:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"structured output and allowed-diff validation;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"WGSL parse or shader-module creation;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"pipeline creation and dispatch without validation errors;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"output comparison against a CPU oracle;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"finite values, bounds, alignment, and buffer-layout invariants;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"property and metamorphic tests over shapes and workgroup sizes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"hidden repair tasks and policy-violation checks."}
+{"type":"break"}
+{"type":"field","key":"The first candidate is verifier-filtered SFT","space":" ","value":"sample repairs, retain those that"}
+{"type":"text","text":"pass the qualification harness, and train on the accepted pairs. Compare it"}
+{"type":"text","text":"with rejection sampling at inference and with a GRPO-style RLVR lane only after"}
+{"type":"text","text":"the rollout runtime can preserve policy log-probabilities, reward vectors, and"}
+{"type":"text","text":"hidden-verifier receipts. SelfCodeAlign is relevant here because it generates"}
+{"type":"text","text":"coding tasks and responses, validates them in a sandbox, and selects passing"}
+{"type":"text","text":"examples for instruction tuning."}
+{"type":"break"}
+{"type":"text","text":"Doppler WGSL V10 now has a primary Qwen 3.5 9B SFT result. Its Radeon verifier"}
+{"type":"text","text":"accepted 2,714 compiler-reproducing replacement tasks from 345 kernels, split"}
+{"type":"text","text":"by kernel family with no overlap. Gamma trained the seed-11 rank-32 adapter and"}
+{"type":"text","text":"Doppler compared 2,392 base samples with 2,392 adapted samples on 299 public"}
+{"type":"text","text":"tasks under the same sampler and verifier runtime. Pass@1 rose from 8.36% to"}
+{"type":"text","text":"88.29%; the external Zero-TVM subgroup rose from 9.73% to 71.68%. This is"}
+{"type":"text","text":"narrow capability evidence for compiler repair, not RLVR or semantic kernel"}
+{"type":"text","text":"correctness."}
+{"type":"break"}
+{"type":"text","text":"V11 derived both optimizer lanes only from the separate 285-task diagnostic"}
+{"type":"text","text":"split. Twelve groups supplied 96 nonzero-advantage samples, of which 11 groups"}
+{"type":"text","text":"had constructive verifier variance and one varied only on exact-reference"}
+{"type":"text","text":"match. One clipped GRPO-with-KL update raised public pass@1 from 88.29% to"}
+{"type":"text","text":"94.98%, with 20 paired wins and zero losses. Zero-TVM pass@1 rose from 71.68%"}
+{"type":"text","text":"to 86.73%. The matched 400-step DPO lane overfit 11 pairs and regressed to"}
+{"type":"text","text":"36.79%, so it is rejected. This is a one-seed public compiler-repair RLVR"}
+{"type":"text","text":"result. Promotion still requires the remaining seeds, data controls, and"}
+{"type":"text","text":"sealed dispatch, oracle, numerical, metamorphic, and regression suite."}
+{"type":"break"}
+{"type":"text","text":"WGSL reward variance is classified before making an RLVR claim. Constructive"}
+{"type":"text","text":"variance changes contract or compiler outcome; exact-only variance may be no"}
+{"type":"text","text":"more than whitespace around two compiling answers. All-pass and all-fail"}
+{"type":"text","text":"groups have no group-relative signal. For all-fail training tasks, a"}
+{"type":"text","text":"compiler-qualified reference paired with the modal on-policy failure is"}
+{"type":"text","text":"reference-anchored corrective DPO, not on-policy RLVR."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Translation"}
+{"type":"break"}
+{"type":"text","text":"Translation has deterministic constraints and reference-based quality metrics,"}
+{"type":"text","text":"but semantic quality is not fully verifiable. Useful signals include:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"required language, script, placeholders, markup, and terminology;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact preservation of numbers, entities, and protected tokens;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"BLEU and chrF against frozen references;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a versioned learned metric as supporting evidence;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"human review for domain meaning and ambiguous references."}
+{"type":"break"}
+{"type":"text","text":"Data-centric SFT remains the baseline. Minimum-risk training and"}
+{"type":"text","text":"minimum-Bayes-risk selection directly optimize or select against sequence-level"}
+{"type":"text","text":"metrics. Preference optimization can use adjudicated translation pairs. RLVR"}
+{"type":"text","text":"should optimize deterministic constraints without presenting those constraints"}
+{"type":"text","text":"as a complete translation-quality reward."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Valera/Columbo legal documents"}
+{"type":"break"}
+{"type":"text","text":"Machine-verifiable components include schema validity, exact source-span"}
+{"type":"text","text":"grounding, document/page citations, provenance, deterministic PII checks,"}
+{"type":"text","text":"supported-path enforcement, and export regression gates. Legal category,"}
+{"type":"text","text":"privilege, responsiveness, risk, and final redaction authority remain"}
+{"type":"text","text":"human-adjudicated. The domain contract lives in Columbo's"}
+{"type":"text","text":"`docs/legal-feedback-optimization.md`."}
+{"type":"break"}
+{"type":"text","text":"Good first comparisons are verifier-filtered SFT, disagreement-directed active"}
+{"type":"text","text":"learning, and DPO from adjudicated response pairs. RLVR may optimize structural"}
+{"type":"text","text":"and grounding rewards, but it must not learn around a human approval gate or"}
+{"type":"text","text":"turn an AI judge into final legal authority."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Generic finance and legal judgment"}
+{"type":"break"}
+{"type":"text","text":"For document classification or boundary decisions, freeze paired causal lanes:"}
+{"type":"break"}
+{"type":"columns","cells":[" Lane "," Data policy "," Role "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" `E` "," expert-prompt teacher outputs "," control "]}
+{"type":"row","cells":[" `O` "," optimized-prompt teacher outputs "," primary treatment "]}
+{"type":"row","cells":[" `H` "," fixed half `E`, half `O` "," mixed-policy diagnostic "]}
+{"type":"row","cells":[" `C` "," curated anchors plus `O` "," data-composition candidate "]}
+{"type":"break"}
+{"type":"text","text":"`E` and `O` must share item IDs, teacher, wrapper, schema, decoding, retries,"}
+{"type":"text","text":"student initialization, optimizer, token budget, checkpoint rule, and seeds."}
+{"type":"text","text":"Remove a failed teacher item from both lanes or replace it from a frozen paired"}
+{"type":"text","text":"queue. Separate prompt-development, candidate-selection, and sealed evaluation"}
+{"type":"text","text":"sets. Keep each reference-label protocol separate, correct paired tests for the"}
+{"type":"text","text":"declared family, and report whether the result changes across label families."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Cross-Repository Experiment Register"}
+{"type":"break"}
+{"type":"text","text":"The register is pointer-only. Each JSONL row records:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"experiment and domain identifiers;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"owning repository and path;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"method identifiers and evidence state;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"one primary immutable evidence artifact, plus any related artifacts needed"}
+{"type":"text","text":"  to support the claim boundary, each with repository revision and SHA-256;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"reward component types and roles;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"an explicit claim boundary; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the next gate."}
+{"type":"break"}
+{"type":"text","text":"Validate it with:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python projects/samer/experiments/validate_experiment_register.py"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"When sibling repositories are present in the same workspace, the validator"}
+{"type":"text","text":"checks their artifact hashes. In an isolated Gamma checkout it checks Gamma"}
+{"type":"text","text":"artifacts and still validates external pointers structurally."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Related Work"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[GEPA paper](https://arxiv.org/abs/2507.19457) and"}
+{"type":"text","text":"  [reference implementation](https://github.com/gepa-ai/gepa): reflective"}
+{"type":"text","text":"  prompt evolution with a Pareto frontier."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[SelfCodeAlign](https://arxiv.org/abs/2410.24198): execution-filtered task and"}
+{"type":"text","text":"  response generation followed by instruction tuning."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[DeepSeekMath](https://arxiv.org/abs/2402.03300): introduces GRPO for"}
+{"type":"text","text":"  reasoning optimization."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Direct Preference Optimization](https://arxiv.org/abs/2305.18290): direct"}
+{"type":"text","text":"  preference learning without a separately fitted reward model."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Minimum Risk Training for Neural Machine Translation](https://aclanthology.org/P16-1159/):"}
+{"type":"text","text":"  sequence-level expected-risk optimization."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Let's Verify Step by Step](https://arxiv.org/abs/2305.20050): process versus"}
+{"type":"text","text":"  outcome supervision."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Rule Based Rewards for Language Model Safety](https://arxiv.org/abs/2411.01111)"}
+{"type":"text","text":"  and [Constitutional AI](https://arxiv.org/abs/2212.08073): explicit rules and"}
+{"type":"text","text":"  AI feedback with distinct evidence limits."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[An Efficient Active Learning Pipeline for Legal Text Classification](https://aclanthology.org/2022.nllp-1.32/):"}
+{"type":"text","text":"  acquisition strategies for legal labels."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Learning to Replicate Expert Judgment in Financial Tasks](https://thinkingmachines.ai/news/learning-to-replicate-expert-judgment-in-financial-tasks/):"}
+{"type":"text","text":"  related private-task evidence for interleaved batching, clipped policy"}
+{"type":"text","text":"  optimization, on-policy distillation, and teacher promotion. Its private"}
+{"type":"text","text":"  tasks and aggregate metrics are related work, not direct evidence for WGSL,"}
+{"type":"text","text":"  translation, or Valera/Columbo."}

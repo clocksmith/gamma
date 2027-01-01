@@ -6,7 +6,7 @@ text, so the models keep seeing the same passage.
 
 ## Run a comparison
 
-[Install the toolkit and a backend](../../docs/REPOSITORY_LAYOUT.md#install-the-python-toolkit).
+[Install the toolkit and a backend](../../docs/REPOSITORY_LAYOUT.doc.jsonl#install-the-python-toolkit).
 Run `gamma help comparison` for the command shape, or `gamma comparison --help`
 for the parser's options. The equivalent module command is `python -m gamma comparison`.
 
@@ -49,7 +49,7 @@ A strict majority of matching token text determines the next token. Otherwise
 Gamma uses the highest-confidence model's choice by default. Adjust sampling
 with `--temperature`, `--top-k` and `--top-p`. Attention display also depends
 on backend support. The speed column times `predict_next` alone. Use the
-[benchmark guide](../../docs/BENCHMARKING.md) for performance studies.
+[benchmark guide](../../docs/BENCHMARKING.doc.jsonl) for performance studies.
 
 The current [implementation](comparison_mode.py) uses the last part of a model
 path as its display and context key. Equal names can overwrite a context.

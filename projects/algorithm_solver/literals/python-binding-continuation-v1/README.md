@@ -1,6 +1,6 @@
 # Python scope naming continuation
 
-[Freeze](FREEZE.md), [newline amendment](AMENDMENT-1.md), [review receipt](REVIEW.md), [design](DESIGN.md), [metadata evidence](evidence/results.json).
+[Freeze](FREEZE.doc.jsonl), [newline amendment](AMENDMENT-1.doc.jsonl), [review receipt](REVIEW.doc.jsonl), [design](DESIGN.doc.jsonl), [metadata evidence](evidence/results.json).
 
 Selected development successor: **none**. Python only: 27 fit and nine consumed validation problems. No protected access, new confirmation, M1 qualification or JS/Python pooled claim.
 

@@ -1,7 +1,7 @@
 # Joint80 8-bit v2 guide package
 
 Promotion package for BITS slot "JavaScript 80, literal, 8-bit" under
-[BITS_PROMOTION.md](../BITS_PROMOTION.md). It packages the `ils-256-s2` result of
+[BITS_PROMOTION.md](../BITS_PROMOTION.doc.jsonl). It packages the `ils-256-s2` result of
 [matched80-v3](../matched80-v3/README.md) (frozen `a24b8c0f3`, results `4773b2d0b`) as
 `bits-literal-joint80-8-v2`, superseding `bits-literal-joint80-8-v1`.
 

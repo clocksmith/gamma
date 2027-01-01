@@ -18,7 +18,7 @@ rather than its separate 3,600-second whole-production cap, stopped the job.
 All 140 code and 47 runtime pins remain unchanged. The failure, checkpoint
 hashes and scalar counters are preserved in [incomplete evidence](evidence/incomplete.json).
 Source variants, dictionaries and ledgers remain private. The original
-[freeze](FREEZE.md), [execution contract](contract.json) and activation remain
+[freeze](FREEZE.doc.jsonl), [execution contract](contract.json) and activation remain
 unchanged. There was no deadline extension, restart or budget replenishment.
 
 Item 52 separately investigates persistent parser processes using invented

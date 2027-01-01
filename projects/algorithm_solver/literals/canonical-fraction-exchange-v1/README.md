@@ -1,6 +1,6 @@
 # Capped canonical exchange improves fraction without seed regressions
 
-[Freeze](FREEZE.md), [record review](REVIEW.md),
+[Freeze](FREEZE.doc.jsonl), [record review](REVIEW.doc.jsonl),
 [independently replayed metadata](evidence/results.json).
 
 Both fixed300 fit cohorts improve canonical character fraction after nine

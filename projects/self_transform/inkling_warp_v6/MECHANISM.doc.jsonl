@@ -1,0 +1,80 @@
+{"type":"document","version":1,"sha256":"f9b52de874dcd9792b6597d6c44344ec5811e79411b60ebd32ef81650e7a8f6d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"What changing the readout can buy"}
+{"type":"break"}
+{"type":"text","text":"Let h be the 2,304-dimensional vector immediately before the vocabulary"}
+{"type":"text","text":"projection. Input and output weights are distinct. Exchanging the YES and"}
+{"type":"text","text":"NO weight at column j changes only their two logit contributions. Before"}
+{"type":"text","text":"a common monotone output cap, the exact-real margin is"}
+{"type":"break"}
+{"type":"text","text":"    m(mask) = sum_j (1 - 2 mask[j]) h[j] (w_yes[j] - w_no[j])."}
+{"type":"break"}
+{"type":"text","text":"One can therefore apply the mask to h at decision time instead. External"}
+{"type":"text","text":"replay uses the captured float32 vector and one float32 row difference,"}
+{"type":"text","text":"with float64 products and accumulation. A runtime exposing only text would"}
+{"type":"text","text":"not provide this alternative. The identity need not preserve ties under"}
+{"type":"text","text":"rounding and says nothing about inner-layer edits or sampling from the"}
+{"type":"text","text":"whole vocabulary."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reversibility"}
+{"type":"break"}
+{"type":"text","text":"EX06 identifies the manifest by 128 bits of its digest and includes both"}
+{"type":"text","text":"token addresses and a 128-bit checksum. One bit per column selects a pair"}
+{"type":"text","text":"of corresponding half words. The WebGPU shader uses XOR to exchange entire"}
+{"type":"text","text":"bit patterns, so there is no numeric conversion. The second application"}
+{"type":"text","text":"reads only the edited state and the same packet. No previous weight value"}
+{"type":"text","text":"is needed. This is exact on the original two deployed FP16 rows. Hashing"}
+{"type":"text","text":"covers both 4,608-byte rows only. The shader binds no other weight ranges."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Cost boundaries"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Each packet is 332 bytes. The device mask is 288 bytes. No basis or row"}
+{"type":"text","text":"  scales are shared. The executable code and existing model are required."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Verification transfers 9,216 bytes per state in two staging buffers."}
+{"type":"text","text":"  Host buffers used to hash previous states are zeroed. The training"}
+{"type":"text","text":"  trace includes a 9,216-byte derived difference and 9,216 bytes per"}
+{"type":"text","text":"  hidden vector. These are unnecessary for rollback. Fit arrays hold"}
+{"type":"text","text":"  additional float64 copies and working matrices. The full base trace"}
+{"type":"text","text":"  includes evaluation features for offline checks, outside packet cost."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"A readout adapter uses a 2,304-element vector and intercept in float32,"}
+{"type":"text","text":"  or 9,220 bytes. The solver fits an output contrast, equivalent to a"}
+{"type":"text","text":"  rank-one update on an augmented input. It does not install a deep LoRA."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"The strategy prior has nine float64 losses per controller, with an"}
+{"type":"text","text":"  additional nine for the scalar comparison. Both editors may reuse old"}
+{"type":"text","text":"  labeled cases. Caching all 48 support vectors costs 442,368 bytes plus"}
+{"type":"text","text":"  labels and identifiers. This is separate from storing the final packet."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Time per verified change includes validation, upload, dispatch,"}
+{"type":"text","text":"  synchronization, transfer and SHA-256. Reported CPU fitting times include"}
+{"type":"text","text":"  the scalar-offset comparison. Base and edited request times include"}
+{"type":"text","text":"  reading the final hidden vector. These are instrumented measurements."}
+{"type":"text","text":"  The experiment did not measure peak memory or a cached service."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What could make a winner impossible before scoring?"}
+{"type":"break"}
+{"type":"text","text":"Each block has a small set of prediction vectors, one per strategy."}
+{"type":"text","text":"Let d be the largest number of answers in which a vector differs from"}
+{"type":"text","text":"the fixed editor on that block. The improvement in correct answers is at"}
+{"type":"text","text":"most d, even for a selector with the answer key. Sum d across blocks."}
+{"type":"text","text":"If only r blocks admit any disagreement, flipping signs on all other"}
+{"type":"text","text":"blocks cannot affect a paired test statistic that sums gains. At least"}
+{"type":"text","text":"2 to the power minus r of the assignments preserve the observed gain,"}
+{"type":"text","text":"so this is a lower bound on its inclusive one-sided p-value. Holm"}
+{"type":"text","text":"adjustment can only increase it. This is a bound on a test statistic,"}
+{"type":"text","text":"independent of whether a randomization test is scientifically justified"}
+{"type":"text","text":"on one sequence with history. It needs no query labels."}
+{"type":"break"}
+{"type":"text","text":"The supplementary bounds were committed before scoring. The full menu"}
+{"type":"text","text":"is evaluated offline, and both selected paths are verified against the GPU."}
+{"type":"text","text":"This diagnostic cannot establish how an unexecuted candidate rounds on the"}
+{"type":"text","text":"GPU. An oracle with per-message masks also has strictly different information"}
+{"type":"text","text":"from a learned block-level selector."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Implementation size and shared state"}
+{"type":"break"}
+{"type":"text","text":"The runnable JavaScript harness is 9,824 bytes and the WGSL shader is"}
+{"type":"text","text":"529 bytes. The harness includes model opening, test prompts, checks and"}
+{"type":"text","text":"recording, not just decoding. Both files depend on the existing Doppler"}
+{"type":"text","text":"and WebGPU installations. Neither is included in the 332 bytes. The"}
+{"type":"text","text":"host refit code and independent scorer are separate. The two answer"}
+{"type":"text","text":"rows already occupy 9,216 device bytes. An empty mask incurs the same"}
+{"type":"text","text":"instrumented dispatch and hash checks as a nonempty one. A production"}
+{"type":"text","text":"dispatcher could skip that work. We have not measured that optimization."}

@@ -1,0 +1,62 @@
+{"type":"document","version":1,"sha256":"4bdb8a66b8f70fa2fc10dacb292397b5290943516b24b6ab9c740951476f899c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Modification Record — forge-cmix (Hutter Prize submission)"}
+{"type":"break"}
+{"type":"field","key":"Responsible author","space":" ","value":"**Dirk Nesner** (assisted by an AI research lab pipeline;"}
+{"type":"text","text":"all changes reviewed and released under his responsibility)."}
+{"type":"field","key":"Record date","space":" ","value":"2026-07-23. License of this work: GPL (see root `LICENSE`;"}
+{"type":"text","text":"all inherited file headers remain intact, see `THIRD-PARTY-NOTICES.md`)."}
+{"type":"break"}
+{"type":"field","key":"Base","space":" ","value":"fx2-cmix lineage by Kaido Orav (GPL-3.0 repository), source anchor"}
+{"type":"text","text":"commit `220e174add056f49bbe14f26c926cd1878d0de7d`, plus the fxcm_v26 model"}
+{"type":"text","text":"family (Kaido Orav 2024–2025) as integrated by cmix-lex (Ibrahim Marcouch,"}
+{"type":"text","text":"2026, GPL-2.0-or-later file notices preserved)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Changes made in this project (vs. the base above)"}
+{"type":"break"}
+{"type":"columns","cells":[" # "," Change "," Description "]}
+{"type":"alignment","cells":["---","---","---"]}
+{"type":"row","cells":[" 1 "," fxcm_v26 integration "," Port of the fxcm_v26 model into this tree's predictor stack (namespace-separated; file notices preserved). "]}
+{"type":"row","cells":[" 2 "," compact23 "," Context-output reduction: group mask 23, 403 configured predictor outputs (down from the full set) to cut model work and memory. "]}
+{"type":"row","cells":[" 3 "," auxmatch "," One auxiliary match-model output enabled (aux mask 1). "]}
+{"type":"row","cells":[" 4 "," elision "," Elision of redundant per-byte model work bound by a preregistered provenance chain (see evidence bundle). "]}
+{"type":"row","cells":[" 5 "," cells270 "," LSTM byte-mixer resized to 270 cells. "]}
+{"type":"row","cells":[" 6 "," anon-THP runtime "," Anonymous transparent-huge-pages advisory wrapper compiled in (`FX3_ANON_THP`), with status markers written to stderr for audit. "]}
+{"type":"break"}
+{"type":"text","text":"The exact cumulative source diff of these changes is bound by"}
+{"type":"text","text":"`source_patch_sha256 = d19eed8e2e9309f92ad6d16dd4111b4244c2c6e38031085b0cc58552726dcaa0`"}
+{"type":"text","text":"(see `build-manifest.tsv`), and the recorded canonical build produced the"}
+{"type":"text","text":"submitted compressor wrapper byte-for-byte:"}
+{"type":"text","text":"`candidate_wrapper_bytes = 462290`,"}
+{"type":"text","text":"`candidate_wrapper_sha256 = d11595b697a3a932c343aabb16171d289fa2dc2b4e1d3423234e9fe7a88294fd`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Submission binding"}
+{"type":"break"}
+{"type":"columns","cells":[" Artifact "," Bytes "," SHA-256 "]}
+{"type":"alignment","cells":["---","---:","---"]}
+{"type":"row","cells":[" `cmix` (compressor executable) "," 462.290 "," `d11595b697a3a932c343aabb16171d289fa2dc2b4e1d3423234e9fe7a88294fd` "]}
+{"type":"row","cells":[" `archive9` (self-extracting archive; running it with no options restores `enwik9_uncompressed`) "," 109.079.791 "," `3fea5770bda262650734b6705fa1cda8c5b4f1f7d4eab645c3a6ccf5ed95c90c` "]}
+{"type":"row","cells":[" Total S "," **109.542.081** "," — "]}
+{"type":"break"}
+{"type":"text","text":"Independent-of-runner, fail-closed post-run result audit:"}
+{"type":"text","text":"`PASS_INDEPENDENT_1GB_LOSSLESS_LEGAL_AUDIT` (27 automated checks; lossless"}
+{"type":"text","text":"restore of enwik9, sha256"}
+{"type":"text","text":"`159b85351e5f76e60cbe32e04c677847a9ecba3adc79addab6f4c6c7aa3744bc`;"}
+{"type":"text","text":"normalized time products 67 698.6 / 68 162.1 < 70 000 at Geekbench 5"}
+{"type":"text","text":"single-core 1478). See the evidence bundle accompanying the submission."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authorship and prize split"}
+{"type":"break"}
+{"type":"field","key":"Responsible submitter","space":" ","value":"Dirk Nesner. This work builds on GPL-licensed prior"}
+{"type":"text","text":"work whose algorithmic authors are named above and in"}
+{"type":"text","text":"`THIRD-PARTY-NOTICES.md` — in particular Kaido Orav (fx2-cmix lineage,"}
+{"type":"text","text":"fxcm_v26 model family) and Ibrahim Marcouch (fxcm_v26 integration as"}
+{"type":"text","text":"published in cmix-lex)."}
+{"type":"break"}
+{"type":"field","key":"Prize-division instruction submitted on 2026-07-27","space":" ","value":"one third to Dirk Nesner,"}
+{"type":"text","text":"one third to Kaido Orav, and one third to Ibrahim Marcouch. Kaido Orav and"}
+{"type":"text","text":"Ibrahim Marcouch were contacted separately on 2026-07-27 with the same open"}
+{"type":"text","text":"request to state the shares they consider fair. Their confirmations or"}
+{"type":"text","text":"counterproposals are pending at the time of submission. This proposed"}
+{"type":"text","text":"division is not represented as their agreement. No prize payment is requested"}
+{"type":"text","text":"before all authors have agreed to a final division; any mutually agreed"}
+{"type":"text","text":"replacement will be reported promptly to the Prize committee."}

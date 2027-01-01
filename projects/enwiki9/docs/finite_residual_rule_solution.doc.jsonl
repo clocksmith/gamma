@@ -1,0 +1,27 @@
+{"type":"document","version":1,"sha256":"90fd5a27e9f28b3019a6573fe11df5558b72202153b56a2d8b7e070c718f47a6","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"FR-1 Solution: Exact Selection of One Paid Residual Rule"}
+{"type":"break"}
+{"type":"text","text":"For each rule category and expert, sum the supplied integer loss over exactly"}
+{"type":"text","text":"the observations matching that category. The identity loss over the same set"}
+{"type":"text","text":"is accumulated simultaneously. Their difference minus the description price"}
+{"type":"text","text":"is precisely the objective value of that one-rule model, because all"}
+{"type":"text","text":"nonmatching observations use identity and cancel."}
+{"type":"break"}
+{"type":"text","text":"The candidate family is finite, so scanning every pair returns its exact"}
+{"type":"text","text":"maximum. If the maximum is nonpositive, the empty identity model has value"}
+{"type":"text","text":"zero and is inclusion-minimal. Otherwise, fixed family, category, and expert"}
+{"type":"text","text":"orders select the first maximizer canonically."}
+{"type":"break"}
+{"type":"text","text":"At prediction time, decoder-visible categorical coordinates select whether"}
+{"type":"text","text":"the frozen rule fires. The selected expert is deterministic and evaluated"}
+{"type":"text","text":"before truth. Encoder and decoder therefore compute the same probability by"}
+{"type":"text","text":"induction; updates to any causal coordinates occur only afterward."}
+{"type":"break"}
+{"type":"text","text":"This proves only finite training optimization. Selection can exploit accidental"}
+{"type":"text","text":"training correlations, so neither positive training gain nor description"}
+{"type":"text","text":"pricing proves transfer. Exact chronological holdout and full arithmetic"}
+{"type":"text","text":"replay remain mandatory."}
+{"type":"break"}
+{"type":"text","text":"If family \\(r\\) has \\(C_r\\) categories, aggregation costs"}
+{"type":"text","text":"\\(O(n|\\mathcal R_{\\rm families}||\\mathcal E|)\\) additions and stores"}
+{"type":"text","text":"\\(O(|\\mathcal E|\\sum_r C_r)\\) loss totals."}

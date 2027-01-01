@@ -1,7 +1,7 @@
 # Stage 3: Frontier 3-Agent Study with Deterministic Scoring and Seeded-Bug Split
 
 **Status: the practice run is complete; the scored study has not run.** See
-[practice results](PILOT_RESULT.md). The scored study is two separate plans, each
+[practice results](PILOT_RESULT.doc.jsonl). The scored study is two separate plans, each
 with a public config that is a blocked template, not an approval or a launch
 command: [build, change, change](stage3.json) and
 [diagnose, repair](stage3.repair.json). Neither contains hidden briefs, checks,
@@ -12,7 +12,7 @@ that each agent wrote differently, so diagnosis and repair run on one fixed app
 per starter that the agent did not write.
 
 The first scored task is planned as an unseen workflow editor. Keep its private
-inputs outside Git and use the [factory guide](FACTORY.md) to prepare them. The
+inputs outside Git and use the [factory guide](FACTORY.doc.jsonl) to prepare them. The
 owner must approve the task and reviewers' reports before freezing them, approve
 the spending caps before any launch, and separately approve what goes public.
 
@@ -98,7 +98,7 @@ No diagnosis or repair step has ever run, so the roughly $41 expected for the
 repair plan is an estimate, not a measurement.
 
 The earlier proposal of $2.00, $0.90 and $0.90 is withdrawn: in the practice run,
-11 of the 15 steps cost more than that ([per-step costs](PILOT_RESULT.md#per-link-receipts)).
+11 of the 15 steps cost more than that ([per-step costs](PILOT_RESULT.doc.jsonl#per-link-receipts)).
 The step ceilings above sit above every practice step. A step that reaches its
 ceiling is ended and scored as it stands. The practice task is not the scored
 task. Do not substitute the practice-run caps. The limits are the owner's to
@@ -113,7 +113,7 @@ release checks. It requires two reference apps to pass at every step and a plant
 fault to fail at every step. For the repair plan it builds each inherited app
 both clean and faulted: clean, it must pass its boundary check, every check and
 the reference reproduction; faulted, it must fail the check the fault was planted
-for and the reference reproduction on that assertion. The [factory guide](FACTORY.md#controls-the-freeze-runs) gives
+for and the reference reproduction on that assertion. The [factory guide](FACTORY.doc.jsonl#controls-the-freeze-runs) gives
 the config shape and the command that runs these controls alone, without an
 agent or any spend.
 

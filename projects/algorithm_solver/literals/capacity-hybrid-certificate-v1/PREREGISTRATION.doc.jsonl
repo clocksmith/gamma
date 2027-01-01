@@ -1,0 +1,503 @@
+{"type":"document","version":1,"sha256":"ee24c472b33579c68d8947b14e2683363b2008bc52d631c0caf0d06918d0e433","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Pre-registration: do checkable trees close the gaps the strongest prior bound leaves open?"}
+{"type":"break"}
+{"type":"text","text":"Drafted on 2026-11-26 (UTC), before any corpus for it exists and before any line of its code is written."}
+{"type":"text","text":"**Nothing has been run.** No package has been downloaded, no rank, bound or dictionary has been computed on any"}
+{"type":"text","text":"new family, and the selection rule below has not been executed. This file binds only once it is committed"}
+{"type":"text","text":"together with `SHA256SUMS-CORPUS` (see \"Order of events\"). Until then it is a draft and may change."}
+{"type":"break"}
+{"type":"text","text":"Paths below are relative to this folder. `file:line` citations are to files as committed at the time of writing."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Primary.** On unseen non-saturated families (block rank r below the alphabet |Σ|), do *checkable trees*,"}
+{"type":"text","text":"   meaning pure defect trees and the hybrid of question 2, routinely close gaps that the strongest prior bound"}
+{"type":"text","text":"   leaves open?"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Secondary.** Does a hybrid certificate, a shallow defect tree with Lagrangian dual leaves where its fan-out"}
+{"type":"text","text":"   is too large, certify bounds strictly above max(standalone Lagrangian dual, standalone defect tree), quickly"}
+{"type":"text","text":"   enough to check, and never wrongly?"}
+{"type":"break"}
+{"type":"field","key":"The rule is the witness rule W of the earlier races","space":" ","value":"a single character is always eligible unless it is a whole"}
+{"type":"text","text":"text; a longer entry must occur in at least two texts and be at most 160 UTF-8 bytes; no whole text."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact claims, and what is measured versus what is forecast"}
+{"type":"break"}
+{"type":"text","text":"**Strongest prior bound**, per family: the maximum of"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the block rank r;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the ladder at levels 0 and 1: `min(L2, r + 2)`, where L2 is the lower bound of arm 2 below. The ladder climbs"}
+{"type":"text","text":"  level by level, so this is what it proved at levels 0 and 1. Search-backed bounds count here;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the standalone Lagrangian dual (arm 1);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the HiGHS bound (arm 3): its final MIP dual bound, rounded up, *as claimed by the solver*. A claimed bound counts"}
+{"type":"text","text":"  in the prior because that is the conservative choice for the primary question. A certified-only prior (root"}
+{"type":"text","text":"  linear-program dual, exactly checked) is reported beside it."}
+{"type":"break"}
+{"type":"text","text":"**Best upper bound**: the smallest dictionary any arm returns that replays (see \"How answers are checked\"), or"}
+{"type":"text","text":"|Σ|."}
+{"type":"break"}
+{"type":"text","text":"**Gap**: the family is open under the prior when prior < best upper bound. G is the set of such families."}
+{"type":"break"}
+{"type":"text","text":"**Checkable-tree bound**: the largest bound certified by a pure defect-tree certificate of arm 2 or a hybrid"}
+{"type":"text","text":"certificate of arm 4 that meets every hard constraint below and that the independent verifier accepts. A"}
+{"type":"text","text":"certificate that breaks a constraint counts as no proof. A family with no such certificate gets r."}
+{"type":"break"}
+{"type":"text","text":"On each family in G:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**shrunk**: checkable-tree bound > prior;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**closed**: checkable-tree bound = best upper bound (it then also exceeds the prior)."}
+{"type":"break"}
+{"type":"text","text":"**Primary claim (C1).** Checkable trees close at least one third of G, and at least 3 families. If |G| < 3 the"}
+{"type":"text","text":"primary question is reported as **not answerable on this corpus**; that outcome is itself recorded, because it"}
+{"type":"text","text":"would mean the prior bounds already settle nearly everything."}
+{"type":"break"}
+{"type":"text","text":"**Secondary claim (C2).** The hybrid's certified bound is strictly above max(arm 1, arm 2) on at least 8 of the"}
+{"type":"text","text":"40 families (20 %, the meaning of \"a meaningful share\" here), the median independent verification time of its"}
+{"type":"text","text":"non-trivial certificates is at most 2 s, it gives no wrong bound anywhere, and kill condition (c) does not fire."}
+{"type":"text","text":"For \"max(arm 1, arm 2)\", arm 2's bound includes search-backed levels. That is the conservative choice against the"}
+{"type":"text","text":"hybrid."}
+{"type":"break"}
+{"type":"text","text":"**Measured** in the run: every arm's lower bound, certificate, dictionary, wall and CPU time per family; every"}
+{"type":"text","text":"certificate's node count, byte size and verification time; the counts |G|, shrunk and closed; the hybrid's strict"}
+{"type":"text","text":"wins and which leaf kind produced each; the audit counts. **Forecast**: the predictions P1 to P10. **Not"}
+{"type":"text","text":"claimed**: anything about presses, encoded bits, other rules, or other implementations of the methods."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Leaf soundness"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Setting"}
+{"type":"break"}
+{"type":"text","text":"As in `../capacity-ladder-v1/THEOREM.md:6-14`. E is the set of eligible entries, B the distinct forced blocks."}
+{"type":"text","text":"No eligible entry crosses a forced cut, so a dictionary spells every text exactly when it spells every block."}
+{"type":"text","text":"Everything is in one prime field F_p with polynomial base β: v(t) = Σ_k β^k e_{t_k}, kernel basis z_1 … z_d of"}
+{"type":"text","text":"the block matrix, φ(t) = (z_i · v(t))_i. For a subspace Φ of F_p^d write E(Φ) = {e ∈ E : φ(e) ∈ Φ}, and"}
+{"type":"text","text":"Φ(D) = span φ(D). The defect-space theorem (`../capacity-deficit-v1/THEOREM.md:16-27`; restated in"}
+{"type":"text","text":"`../capacity-ladder-v1/THEOREM.md:13-14`) gives dim Φ(D) ≤ |D| − r for every D that spells B. Its proof uses only"}
+{"type":"text","text":"linearity and that the kernel of v ↦ (z_i · v) is the block space R, so it holds in any prime field, with r the"}
+{"type":"text","text":"rank in that field."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Step 1: the node claim must carry the budget"}
+{"type":"break"}
+{"type":"text","text":"Theorem 2 of `../capacity-ladder-v1/THEOREM.md:24-38` (the defect tree) is about N(Φ, j): \"no D with Φ ⊆ Φ(D) and"}
+{"type":"text","text":"dim Φ(D) ≤ dim Φ + j\". A Lagrangian dual bounds the *number* of entries, |D|. A lower bound on |D| never implies"}
+{"type":"text","text":"anything about dim Φ(D). So no dual bound can establish the unbudgeted N(Φ, j), and a leaf cannot be attached to"}
+{"type":"text","text":"the tree as stated. The tree has to be restated with the budget."}
+{"type":"break"}
+{"type":"text","text":"Write C_T(Φ, j) for the set of dictionaries D that spell B with |D| ≤ T, Φ ⊆ Φ(D) and dim Φ(D) ≤ dim Φ + j, and"}
+{"type":"text","text":"N_T(Φ, j) for \"C_T(Φ, j) is empty\"."}
+{"type":"break"}
+{"type":"text","text":"**Lemma 1 (budgeted tree).** Theorem 2 holds with N replaced by N_T, the same T at every node. With root (0, J) and"}
+{"type":"text","text":"T = r + J, N_T(0, J) implies that the minimum is at least r + J + 1."}
+{"type":"break"}
+{"type":"text","text":"*Proof.* The uncoverable-occurrence lemma (`THEOREM.md:16-22`) does not mention |D|. In the induction step the"}
+{"type":"text","text":"dictionary D handed to a child is the same D, so |D| ≤ T still holds. At the root, any D with |D| ≤ r + J has"}
+{"type":"text","text":"dim Φ(D) ≤ J by the defect-space theorem, and 0 ⊆ Φ(D), so D ∈ C_T(0, J). ∎"}
+{"type":"break"}
+{"type":"text","text":"The search in `../capacity-ladder-v1/ladder.py:479-541` already carries the budget (`prove(space, j, total)`)."}
+{"type":"text","text":"The certificate schema and checker of `capacity-ladder-v1` do not (`check_certificate.py:10-16`): they check the"}
+{"type":"text","text":"unbudgeted claim, which is right for a pure tree and wrong for a tree with dual leaves. The new schema must"}
+{"type":"text","text":"record T once and the verifier must test every leaf against that T."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Step 2: the potential bound"}
+{"type":"break"}
+{"type":"text","text":"**Lemma 2 (potentials).** Let P ⊆ E, and give every block b integer potentials π_b(0), …, π_b(|b|). For t ∈ P"}
+{"type":"text","text":"let its charge be"}
+{"type":"break"}
+{"type":"text","text":"    c_t = Σ over every occurrence (b, i) of t in a block of B of max(0, π_b(i + |t|) − π_b(i)),"}
+{"type":"break"}
+{"type":"text","text":"counting every occurrence, including several in one block. Let Π = Σ_b (π_b(|b|) − π_b(0)) and let S_m be the"}
+{"type":"text","text":"sum of the m largest charges in P. Then every D ⊆ P that spells B satisfies Π ≤ Σ_{t∈D} c_t ≤ S_{|D|}."}
+{"type":"break"}
+{"type":"text","text":"*Proof.* Take D's parse of b. The potential differences along the parse telescope to π_b(|b|) − π_b(0), each is"}
+{"type":"text","text":"at most its positive part, and each parse step is an occurrence of an entry of D, so it is counted in that entry's"}
+{"type":"text","text":"charge. Sum over the blocks. The last inequality holds because charges are non-negative. ∎"}
+{"type":"break"}
+{"type":"field","key":"No condition on the potentials is needed","space":" ","value":"any finite integers work, and the solver only has to find good ones."}
+{"type":"text","text":"This is the exact check of `../capacity-lagrangian-race-v1/canzar_lagrangian.py:120-173` with its ratio"}
+{"type":"text","text":"Π / max c replaced by the sorted sum. The sorted sum is never weaker, since S_T ≤ T · max c."}
+{"type":"break"}
+{"type":"text","text":"**Lemma 3 (leaf).** Suppose every D in C_T(Φ, j) satisfies D ⊆ P. If S_T < Π, or some block has no parse by"}
+{"type":"text","text":"entries of P, then N_T(Φ, j) holds."}
+{"type":"break"}
+{"type":"text","text":"*Proof.* A D in C_T(Φ, j) would have D ⊆ P and |D| ≤ T, so Π ≤ S_{|D|} ≤ S_T, a contradiction. If a block has no"}
+{"type":"text","text":"parse by P, no D ⊆ P spells B. ∎"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Step 3, the crux: which P is allowed"}
+{"type":"break"}
+{"type":"text","text":"Lemma 3 is only as good as the premise \"every D in C_T(Φ, j) uses only entries in P\". Three choices of P satisfy"}
+{"type":"text","text":"it:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**L0, spare j = 0: P = E(Φ).** If Φ ⊆ Φ(D) and dim Φ(D) ≤ dim Φ, then Φ(D) = Φ, so φ(e) ∈ Φ for every e in D."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**L1, spare j = 1, at a node with an uncoverable occurrence o: P = ∪_e E(Φ + ⟨φ(e)⟩)**, the union over *every*"}
+{"type":"text","text":"  eligible e through o: the single character at o when it is eligible, and every eligible substring of the block"}
+{"type":"text","text":"  through o. D covers o with some e ∈ D. By uncoverability φ(e) ∉ Φ, so Φ + ⟨φ(e)⟩ ⊆ Φ(D), and"}
+{"type":"text","text":"  dim Φ(D) ≤ dim Φ + 1 = dim(Φ + ⟨φ(e)⟩). Hence Φ(D) = Φ + ⟨φ(e)⟩ and D ⊆ E(Φ + ⟨φ(e)⟩) ⊆ P."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Lg, any other node: P = E**, no restriction. This leaf closes only if the global dual already exceeds T."}
+{"type":"break"}
+{"type":"text","text":"**The tempting reading is not sound.** \"All entries have φ in Φ′, plus k further dimensions\" must not be"}
+{"type":"text","text":"implemented as \"entries of E(Φ′) plus at most k entries outside it\". One extra dimension can carry any number of"}
+{"type":"text","text":"extra entries. For an eligible s whose square ss is also eligible, v(ss) = (1 + β^{|s|}) v(s), so φ(ss) is a"}
+{"type":"text","text":"multiple of φ(s). A dictionary holding both spends two entries outside E(Φ′) on one new dimension. In general the"}
+{"type":"text","text":"defect-space theorem bounds dimension by count, never count by dimension. The restricted problem therefore leaves"}
+{"type":"text","text":"out dictionaries that are in C_T(Φ′, k), so its bound is not a bound on C_T(Φ′, k)."}
+{"type":"break"}
+{"type":"text","text":"The other reading, \"D ⊆ E(Φ′ + W) for some W of dimension at most k\", is the corollary of"}
+{"type":"text","text":"`../capacity-deficit-v1/THEOREM.md:29-35`. It is sound, but for k ≥ 1 the union over W is all of E. As one dual"}
+{"type":"text","text":"it restricts nothing, and split per W it is the wide enumeration the tree was built to avoid. L1 is the one case"}
+{"type":"text","text":"where an uncoverable occurrence makes the union small enough to matter."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Consequence for this registration (derived, not forecast)"}
+{"type":"break"}
+{"type":"text","text":"Leaves at spare 2 or more, and at spare 1 without an uncoverable occurrence, can only be Lg. An Lg leaf closes"}
+{"type":"text","text":"exactly when the global dual beats T, and then arm 1 already proves the bound. So whenever the hybrid's bound"}
+{"type":"text","text":"exceeds arm 1's, it comes from a tree of at most two branching levels with terminal stuck checks, L0 or L1 below."}
+{"type":"text","text":"That means root spare J ≤ 3, and the bound is at most r + 4. Arm 2 at `max_level = 3` also stops at r + 4. **The"}
+{"type":"text","text":"hybrid can beat both only on families where arm 2 stalls below r + 4 and arm 1 is below the hybrid.** A strict win"}
+{"type":"text","text":"above r + 4 that does not come from arm 1 is a bug, and work stops."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Open obligations, to settle before implementation"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**O1 (open, the main one).** No sound entry restriction is known for leaves at spare k ≥ 2, or at spare 1"}
+{"type":"text","text":"  without an uncoverable occurrence. One candidate, *not part of this registration*: packing inequalities. If S"}
+{"type":"text","text":"  is a set of entries outside E(Φ) whose images in F_p^d / Φ are (k + 1)-wise linearly independent, then every D"}
+{"type":"text","text":"  in C_T(Φ, k) has |D ∩ S| ≤ k, because Φ(D) = Φ + span φ(D \\ E(Φ)) when Φ ⊆ Φ(D). The argument looks right to"}
+{"type":"text","text":"  me but has not been reviewed. Whether the cuts help, and how cheaply the independence can be checked, is"}
+{"type":"text","text":"  unknown. Discharging O1 is what would lift the r + 4 ceiling. It needs its own registration."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**O2 (settled in argument; must be built).** The schema binds one T. The verifier checks that every child"}
+{"type":"text","text":"  carries spare − 1, that L0 appears only at spare 0, that L1 appears only at spare 1 at a node whose stated"}
+{"type":"text","text":"  occurrence it has itself confirmed uncoverable, and that every leaf's S_T < Π is computed against the root's T."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**O3 (settled).** One field throughout. The verifier recomputes r in the certificate's prime. The ladder picks"}
+{"type":"text","text":"  the field with the larger rank (`../capacity-ladder-v1/ladder.py:104-108`), which is fine, but the verifier"}
+{"type":"text","text":"  must not mix fields."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**O4 (settled; must be built).** L1's union must be recomputed by the verifier from E, not read from the"}
+{"type":"text","text":"  certificate. Membership φ(e) ∈ Φ + ⟨φ(e_i)⟩ is a rank test in F_p. The single character at o is in the list only"}
+{"type":"text","text":"  if it is not a whole text, as in `../capacity-ladder-v1/check_certificate.py:104-106`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**O5 (open, about arm 3, not soundness).** As far as I know, the HiGHS bundled with SciPy 1.18.0 exports no"}
+{"type":"text","text":"  checkable proof of a MIP dual bound or of MIP infeasibility. Confirm this before implementation. If there is no"}
+{"type":"text","text":"  such export, arm 3's bound above its exactly checked root dual is recorded as *claimed*."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Hard constraints on proofs (fixed now, not outcomes)"}
+{"type":"break"}
+{"type":"text","text":"Every certificate, from arm 2 or arm 4, counts as a proof only if all three hold. Otherwise it is **no proof**,"}
+{"type":"text","text":"and the family's checkable-tree bound falls back to the best certificate of that family that does meet them, or"}
+{"type":"text","text":"to r."}
+{"type":"break"}
+{"type":"columns","cells":[" Constraint "," Cap "]}
+{"type":"alignment","cells":[" --- "," ---: "]}
+{"type":"row","cells":[" Nodes (internal nodes, terminal stuck checks and leaves, counted together) "," 5,000 "]}
+{"type":"row","cells":[" Bytes, canonical JSON (`separators=(',', ':')`, UTF-8, uncompressed) "," 2,000,000 "]}
+{"type":"row","cells":[" Independent verification, wall time on one core, one run, killed at the cap "," 30 s "]}
+{"type":"break"}
+{"type":"field","key":"For comparison only","space":" ","value":"the PY-3 tree of `capacity-ladder-v1` has 4,141 nodes and 8.9 MB"}
+{"type":"text","text":"(`../capacity-ladder-v1/real-corpora.json:257`, `verify_stored.py:9`), so it would count as no proof here. The"}
+{"type":"text","text":"A08 tree has 12 nodes and 12 KB (`RESULTS.md:48`)."}
+{"type":"break"}
+{"type":"text","text":"The hybrid's secondary claim (median ≤ 2 s) and kill condition (b) (median > 5 s) are measured *within* these caps."}
+{"type":"text","text":"A certificate killed at 30 s enters the median at 30 s."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Corpus: 40 new non-saturated families"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Sources (pins)"}
+{"type":"break"}
+{"type":"text","text":"Packages at exact versions. The selector checks each version from the package's own metadata and records the"}
+{"type":"text","text":"SHA-256 of each archive it read in `source-pins.json`. Per source: subtree, one extension."}
+{"type":"break"}
+{"type":"columns","cells":[" Source "," Pin "," Subtree "," Extension "," Licence "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" ramda "," npm `ramda@0.30.1` "," `src` "," `.js` "," MIT "]}
+{"type":"row","cells":[" underscore "," npm `underscore@1.13.7` "," `modules` "," `.js` "," MIT "]}
+{"type":"row","cells":[" d3-array "," npm `d3-array@3.2.4` "," `src` "," `.js` "," ISC "]}
+{"type":"row","cells":[" d3-shape "," npm `d3-shape@3.2.0` "," `src` "," `.js` "," ISC "]}
+{"type":"row","cells":[" d3-scale "," npm `d3-scale@4.0.2` "," `src` "," `.js` "," ISC "]}
+{"type":"row","cells":[" core-js "," npm `core-js@3.39.0` "," `modules` "," `.js` "," MIT "]}
+{"type":"row","cells":[" graphql "," npm `graphql@16.9.0` "," `` (whole package) "," `.js` "," MIT "]}
+{"type":"row","cells":[" eslint-plugin-react "," npm `eslint-plugin-react@7.37.2` "," `lib/rules` "," `.js` "," MIT "]}
+{"type":"row","cells":[" fp-ts "," npm `fp-ts@2.16.9` "," `es6` "," `.js` "," MIT "]}
+{"type":"row","cells":[" dayjs "," npm `dayjs@1.11.13` "," `esm/locale` "," `.js` "," MIT "]}
+{"type":"row","cells":[" mathjs "," npm `mathjs@13.2.0` "," `lib/esm/function` "," `.js` "," Apache-2.0 "]}
+{"type":"row","cells":[" networkx "," PyPI `networkx==3.4.2` (wheel) "," `networkx/algorithms` "," `.py` "," BSD-3-Clause "]}
+{"type":"row","cells":[" pygments "," PyPI `pygments==2.18.0` (wheel) "," `pygments` "," `.py` "," BSD-2-Clause "]}
+{"type":"row","cells":[" django "," PyPI `django==5.1.3` (wheel) "," `django` "," `.py` "," BSD-3-Clause "]}
+{"type":"row","cells":[" lua "," release tarball `lua-5.4.7.tar.gz` "," `src` "," `.h` "," MIT "]}
+{"type":"break"}
+{"type":"text","text":"If a pin cannot be obtained, its version does not match, or its subtree is absent, that source is **dropped**."}
+{"type":"text","text":"The drop is written in `selection-log.json` before any method runs, and no substitute is added. The licences"}
+{"type":"text","text":"above are as I remember them and are confirmed from each package at freeze time."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Exclusions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Packages.** None used by `../matched80-v1` to `-v3`, `../capacity-boundary-v1`, `../capacity-deficit-race-v1`,"}
+{"type":"text","text":"  `../capacity-race-v1`, `../capacity-lagrangian-race-v1` or the 59 corpora of `../capacity-ladder-v1`. That rules"}
+{"type":"text","text":"  out CPython, three, rxjs, lodash and lodash-es at any version, @babel/runtime, ajv, eslint, zod, caniuse-lite,"}
+{"type":"text","text":"  date-fns, GGML, FFmpeg, Cairo, Brotli, semver, PostCSS, protobufjs, Undici and this owner's own repositories."}
+{"type":"text","text":"  Also none of the sources named in `../fresh-short-records-v1/manifest.json`. That rules out, among others,"}
+{"type":"text","text":"  webpack, sympy, babel, prettier, rollup and curl, so this public corpus cannot touch that lane's material. Its"}
+{"type":"text","text":"  sealed test sources cannot be checked. The selector must not read its custody directory."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Files.** No file whose bytes have a SHA-256 equal to any file or program recorded in those folders (the"}
+{"type":"text","text":"  matched80 programs via `../scale-v2/generated/manifest.json`), and no program whose text equals one of theirs."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Directories named `node_modules`, `__pycache__`, `site-packages`, `test`, `tests`, as in"}
+{"type":"text","text":"  `../capacity-deficit-race-v1/select_instances.py:25`."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Selection rule (`select_instances.py`, seed `capacity-hybrid-certificate-v1/2026-11-26`)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Per source, list the directories under its subtree (recursive) holding at least six files of its extension"}
+{"type":"text","text":"   between 300 and 4,000 bytes that decode as UTF-8 and are not excluded. Sort them, then shuffle with"}
+{"type":"text","text":"   `random.Random(f'{SEED}/{source}')`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Per source, a candidate stream as in `../capacity-deficit-race-v1/select_instances.py:111-134`: cycle through"}
+{"type":"text","text":"   the shuffled directories, draw a size from {3, 4, 6}, and take a run of that many files consecutive in name"}
+{"type":"text","text":"   order among the directory's unused files, at a seeded offset. Skip a run with two identical texts. Every file of"}
+{"type":"text","text":"   an *examined* candidate is marked used, whether it is accepted or not."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Round-robin over the sources, in an order shuffled with `random.Random(f'{SEED}/order')`. Each turn takes the"}
+{"type":"text","text":"   source's next candidate and computes **only** its alphabet, its forced blocks and its block rank in both fields"}
+{"type":"text","text":"   of `../capacity-ladder-v1/ladder.py:28`, with r the larger of the two. Nothing else is computed. The candidate"}
+{"type":"text","text":"   is accepted if r < |Σ| and its source has fewer than 4 accepted families."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Stop at 40 accepted families. A source is exhausted after 200 examined candidates or when it has no unused run"}
+{"type":"text","text":"   left. If every source is exhausted before 40, this registration is void and a new one is written. Nothing is"}
+{"type":"text","text":"   added by hand."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Output: `instances.json` with the texts embedded, licences and pins (no local paths), and `selection-log.json`"}
+{"type":"text","text":"   with every examined candidate (source, directory, files with SHA-256, alphabet, rank, accepted or not, and why)."}
+{"type":"break"}
+{"type":"text","text":"The selector computes rank because \"non-saturated\" cannot be decided without it. Rank is not an arm here, and it"}
+{"type":"text","text":"is recomputed independently during checking. The selector's author also wrote this registration. The rule is"}
+{"type":"text","text":"mechanical and can be rerun from the pins."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Freeze"}
+{"type":"break"}
+{"type":"text","text":"`SHA256SUMS-CORPUS` lists `PREREGISTRATION.md`, `README.md`, `select_instances.py`, `instances.json`,"}
+{"type":"text","text":"`selection-log.json` and `source-pins.json`. It is committed before any arm runs on any new family. The registration"}
+{"type":"text","text":"binds from that commit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms"}
+{"type":"break"}
+{"type":"text","text":"Each call is its own process. The wall limit is **60 s per family per arm** on **one CPU core**: CPU affinity"}
+{"type":"text","text":"where the platform supports it, and in every case a recorded CPU time of at most 1.05 × wall. One family runs at a"}
+{"type":"text","text":"time. Spend is **$0**: no model calls and no paid compute."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," What runs "," Lower bound it reports "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" 0. Rank "," Forced cuts and block rank (both fields, larger) "," r "]}
+{"type":"row","cells":[" 1. Lagrangian "," Subgradient ascent on the shortest-path Lagrangian over **all** of E on the forced blocks, as in `../capacity-lagrangian-race-v1/canzar_lagrangian.py:176-407`, with the MILP fallback (`:409` on) **disabled**. Its best potentials are exported as integers and scored by Lemma 2 (sorted charges) "," the largest T + 1 with S_T < Π, exactly checked "]}
+{"type":"row","cells":[" 2. Defect tree "," `../capacity-ladder-v1/ladder.py` as frozen (SHA-256 in its `SHA256SUMS`), `analyze(programs, 'W2', max_level=3, seconds=50)`, default limits, under the 60 s process limit. A process killed at the limit is scored at r "," its `lowerBound` (search-backed allowed) for the prior and for C2; its certificate, if it exists and meets the caps, for the checkable-tree bound "]}
+{"type":"row","cells":[" 3. HiGHS "," The flow formulation on the forced blocks (binary x_t, continuous arc flows, unit flow per block), as in `../capacity-race-v1/race_canzar.py`, via `scipy.optimize.milp` (SciPy 1.18.0 and its bundled HiGHS), minimising Σ x_t, 60 s "," claimed: ceil(MIP dual bound − 10⁻⁶). Certified: the root LP dual turned into integer potentials and checked by Lemma 2 "]}
+{"type":"row","cells":[" 4. Hybrid "," Below "," its certificate's bound, if it meets the caps "]}
+{"type":"break"}
+{"type":"text","text":"**The hybrid (arm 4).** It climbs J = 0, 1, 2, …, with T = r + J, while each level is refuted within 60 s. It also"}
+{"type":"text","text":"gets arm 1's global potentials as its Lg leaf, computed inside its own 60 s."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Branching happens only at depth 0 and depth 1 (two branching levels). At a node with an uncoverable occurrence,"}
+{"type":"text","text":"  the children are the spaces Φ + ⟨φ(e)⟩ over the eligible entries e through the chosen occurrence, with E filtered"}
+{"type":"text","text":"  to φ(e) ∈ Φ when testing coverability. At a node without one, the children are the wide-fallback directions,"}
+{"type":"text","text":"  and an L0 leaf must first refute Φ(D) = Φ."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Where the fan-out exceeds **q_max = 64**, or at depth 2, the node becomes a leaf, and the cheapest sound kind is"}
+{"type":"text","text":"  tried in order. A *terminal stuck check* applies at spare 0, or at spare 1 when every child, at most q_max of"}
+{"type":"text","text":"  them, has an uncoverable occurrence. It is checked by the lemma and never recurses. Then L0 at spare 0, L1 at"}
+{"type":"text","text":"  spare 1 at a node with an uncoverable occurrence, and Lg otherwise."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Each L0 or L1 dual gets at most 2 s of subgradient ascent. All arithmetic in the certificate is in integers."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A level whose certificate would break a hard constraint is treated as not refuted, and the climb stops."}
+{"type":"break"}
+{"type":"text","text":"**Reference only, not an arm:** the frozen `canzar_lagrangian.py` with its own defaults, so it can be seen that"}
+{"type":"text","text":"arm 1 is not weaker than the earlier baseline. It is checked on the seen corpora only (see the plan), not on the"}
+{"type":"text","text":"new families."}
+{"type":"break"}
+{"type":"text","text":"**Decision runs for kill (c):** on each family where the hybrid strictly wins, HiGHS is also given the feasibility"}
+{"type":"text","text":"problem with Σ x_t ≤ B − 1, where B is the hybrid's bound, for 60 s. \"Solves\" means it reports infeasible."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"How answers are checked"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Independent verifier (`verify_independent.py`).** It shares **no code** with anything in this repository and"}
+{"type":"text","text":"  imports only the Python standard library. It recomputes the forced cuts, the eligible set under W, the block"}
+{"type":"text","text":"  rank in the certificate's prime and the kernel check (rows independent, orthogonal to every block, count"}
+{"type":"text","text":"  |Σ| − r). For every tree node it checks uncoverability and the child spaces. For every leaf it recomputes P from"}
+{"type":"text","text":"  E (L0, L1 or Lg), recomputes every charge from the integer potentials, and checks S_T < Π, or that some block"}
+{"type":"text","text":"  has no parse by P. It also reads the `bits-defect-tree/v1` schema of `capacity-ladder-v1`, so arm 2's"}
+{"type":"text","text":"  certificates are verified the same way. Its author writes it from this file and the schema only, does not read"}
+{"type":"text","text":"  the hybrid's code, and is named in `RESULTS.md`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Agreement.** On every `bits-defect-tree/v1` certificate, the new verifier and"}
+{"type":"text","text":"  `../capacity-ladder-v1/check_certificate.py` must agree (both accept or both reject)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Dictionaries.** Every dictionary from any arm is replayed by the independent verifier and by the capped"}
+{"type":"text","text":"  checker of `../capacity-boundary-v1/capped.py`. Only a dictionary both accept is an upper bound."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Exhaustive tiny-corpus audit (`audit_hybrid.py`, control).** In the style of"}
+{"type":"text","text":"  `../capacity-ladder-v1/audit_ladder.py`. It uses the same generators with seeds 1 and 2, a fresh seed 3, and one"}
+{"type":"text","text":"  added family, \"squares\", whose texts contain eligible pairs s and ss, so that parallel φ occur. Levels up to 3,"}
+{"type":"text","text":"  rule W2. For each corpus: the exhaustive minimum from `../capacity-complexity-v1/evaluate.py`; the hybrid's bound"}
+{"type":"text","text":"  must be at most the minimum; every certificate must be accepted by the independent verifier. On corpora with at"}
+{"type":"text","text":"  most 18 eligible entries, **every L0 and L1 leaf claim is checked by brute force**: all D ⊆ E with |D| ≤ T are"}
+{"type":"text","text":"  listed, and none may lie in C_T(Φ, j)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Positive control.** The same audit runs an *unsound* variant whose leaves use \"E(Φ) plus at most k entries"}
+{"type":"text","text":"  outside it\". The audit must catch it at least once, as a wrong bound or a leaf refuted by brute force. If it does"}
+{"type":"text","text":"  not, the audit is too weak: gadgets are added and the audit rerun before the main run, and both runs are"}
+{"type":"text","text":"  reported."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"If any certified lower bound on a family exceeds a replayed dictionary there, that is a failure and work stops."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scoring"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Primary: |G|; shrunk and closed counts over G, with the prior both as defined (HiGHS claimed) and certified-only;"}
+{"type":"text","text":"  C1 held or not. Per family: prior, which part of the prior is largest, checkable-tree bound, and best upper"}
+{"type":"text","text":"  bound."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Secondary: the number of families where arm 4 > max(arm 1, arm 2), with the leaf kinds behind each win; the"}
+{"type":"text","text":"  verification-time distribution; C2 held or not; each kill condition."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Kill thresholds for the hybrid direction"}
+{"type":"break"}
+{"type":"text","text":"Retire the hybrid direction (not the defect tree) if **any** of these holds:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**(a)** the hybrid strictly beats max(arm 1, arm 2) on fewer than 5 of the 40 families;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**(b)** the median independent verification time of its non-trivial certificates exceeds 5 s;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**(c)** HiGHS is at least 90 % faster: on the families where the hybrid strictly wins, the decision runs report"}
+{"type":"text","text":"  infeasible on all of them, and their median wall time is at most one tenth of the hybrid's median wall time on"}
+{"type":"text","text":"  those families (search plus certificate emission). HiGHS counts here on its claims, as O5 allows nothing else."}
+{"type":"text","text":"  A hybrid whose remaining value would be its certificate alone needs its own claim;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**(d)** any wrong bound, or any leaf refuted by brute force, for the sound hybrid in the audit."}
+{"type":"break"}
+{"type":"text","text":"Between C2 and the kill thresholds (for example 5 to 7 wins, or a median of 2 to 5 s) the claim is **not"}
+{"type":"text","text":"supported but not retired**. One follow-up registration on new data is allowed then. Nothing is retuned on these"}
+{"type":"text","text":"40 families."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"columns","cells":[" "," Prediction "," Passes when "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" P1 "," No contradiction: no certified bound exceeds a replayed dictionary. The new verifier and `check_certificate.py` agree on every `bits-defect-tree/v1` certificate "," zero contradictions and zero disagreements (gate: work stops otherwise) "]}
+{"type":"row","cells":[" P2 "," The strongest prior bound leaves a gap on few families "," 3 ≤ \\|G\\| ≤ 10 "]}
+{"type":"row","cells":[" P3 "," Checkable trees shrink most gaps "," shrunk ≥ ⌈\\|G\\| / 2⌉ "]}
+{"type":"row","cells":[" P4 "," Checkable trees rarely close a gap exactly: C1 fails "," closed ≤ 1 "]}
+{"type":"row","cells":[" P5 "," The hard caps rarely bind "," at most 2 of 40 families lose a certificate to a cap alone "]}
+{"type":"row","cells":[" P6 "," The hybrid's strict wins are few: kill (a) fires "," strict wins ≤ 4 "]}
+{"type":"row","cells":[" P7 "," Where the hybrid wins, an L0 or L1 leaf does it at a node where arm 2 stalled in a fixed-space search "," at least half of the strict wins (scored vacuous if there are none) "]}
+{"type":"row","cells":[" P8 "," Hybrid certificates are quick to check "," median ≤ 2 s and maximum ≤ 30 s over its non-trivial certificates "]}
+{"type":"row","cells":[" P9 "," HiGHS does not dominate at this size "," arm 3 reports optimality within 60 s on at most 20 of 40, and kill (c) does not fire "]}
+{"type":"row","cells":[" P10 "," The audit finds the sound hybrid sound and catches the unsound control "," ≥ 10,000 comparisons, zero wrong bounds or refuted leaves for the sound variant, at least one catch for the unsound one "]}
+{"type":"break"}
+{"type":"text","text":"Scoring is as in `../capacity-deficit-race-v1/RESULTS.md:58-72`: each prediction **held** or **wrong**, stated with"}
+{"type":"text","text":"its count, with no partial credit and no rewording after the run."}
+{"type":"break"}
+{"type":"text","text":"P4 and P6 are forecasts that the claims fail. They follow from what is known below and from the r + 4 ceiling"}
+{"type":"text","text":"derived above. The run is still worth its $0. It measures whether trees close anything the full prior leaves open"}
+{"type":"text","text":"on unseen code, it gives every refutation above the prior a checkable certificate under fixed caps, and it tests"}
+{"type":"text","text":"the L0 leaf at exactly the point where the ladder's fixed-space search stalls (`../capacity-ladder-v1/RESULTS.md:25-27`)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What was known when this was written"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**A08** (three, 6 files): the tree proves 71 with 12 nodes, checked in 2 s, and a 72-entry dictionary replays"}
+{"type":"text","text":"  (`../capacity-ladder-v1/RESULTS.md:48`, `real-corpora.json:1731-1738`). The Lagrangian baseline stops at 69"}
+{"type":"text","text":"  (`../capacity-deficit-race-v1/RESULTS.md:19`, `:30-31`; `measurements-a.json:263-264`)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**race/B04** (twin WGSL shader pairs): the tree stops at 25 with 86 nodes"}
+{"type":"text","text":"  (`../capacity-ladder-v1/real-corpora.json:782-785`). Level 3 was undecided because \"1512 branches at one"}
+{"type":"text","text":"  occurrence exceed the limit\" (`real-corpora.json:797`; `RESULTS.md:50`, `:53-55`). The best stored lower bound"}
+{"type":"text","text":"  is 30. It is **not** a Lagrangian or LP dual value: it is the shipped diagnostic's disjoint-position bound"}
+{"type":"text","text":"  (`../capacity-race-v1/race-results.json:404-408`). The HiGHS flow LP timed out at 60 s"}
+{"type":"text","text":"  (`../capacity-race-v1/RESULTS-RACE.md:45-46`), and no Lagrangian run on B04 is stored."}
+{"type":"text","text":"  `../capacity-ladder-v1/RESULTS.md:50` and `:55` call that 30 the baseline's linear-program bound. A"}
+{"type":"text","text":"  disjoint-position witness is a feasible point of the dual of the position-covering relaxation, not a computed"}
+{"type":"text","text":"  LP optimum."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**PY-3**: the tree proves 55 with 4,141 nodes (`../capacity-ladder-v1/RESULTS.md:49`, `real-corpora.json:254-257`),"}
+{"type":"text","text":"  stored compressed at 8.9 MB. Its own docstring puts a deep verification at \"about a quarter of an hour\""}
+{"type":"text","text":"  (`verify_stored.py:9`, `:14`). No measured verification time is stored in the repository."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Earlier families.** In set A of `capacity-deficit-race-v1`, 8 of 24 families were non-saturated, and levels"}
+{"type":"text","text":"  0 and 1 settled 7 of those 8 (`RESULTS.md:13-25`). On the 59 corpora of `capacity-ladder-v1`, 56 are settled,"}
+{"type":"text","text":"  3 are open, and the ladder tightened all 3 but closed none (`RESULTS.md:34-56`). On B04 the tightened bound is"}
+{"type":"text","text":"  still below the prior."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exhaustive audit of the ladder: 13,796 checks with no wrong bound, and 367 certificates accepted"}
+{"type":"text","text":"  (`../capacity-ladder-v1/RESULTS.md:11-24`)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"None of the 15 sources above has been opened for this work."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What would change our mind"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Toward the trees:** closed ≥ ⌈|G| / 3⌉ with |G| ≥ 3 under the caps. Checkable trees would then be a routine tool"}
+{"type":"text","text":"  past the prior on unseen code, not a curiosity of three corpora."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Toward the hybrid:** ≥ 8 strict wins at a median verification time of at most 2 s. Or a sound answer to O1,"}
+{"type":"text","text":"  which removes the r + 4 ceiling and would deserve its own registration."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Against both:** |G| < 3, which would mean that block rank, level 0/1 and the duals settle unseen families on"}
+{"type":"text","text":"  their own. Or HiGHS settling, on its claims, every gap the trees shrink, which would leave the trees' value"}
+{"type":"text","text":"  only in the certificate."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Against the method of proof:** any wrong bound in the audit or on the corpus. That stops this work and reopens"}
+{"type":"text","text":"  the lemmas above."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Implementation plan (NOT YET BUILT)"}
+{"type":"break"}
+{"type":"text","text":"None of these files exists. Each is written after this file is committed and before `SHA256SUMS-CODE` is"}
+{"type":"text","text":"committed, and is tried only on the 59 seen corpora of `capacity-ladder-v1` and on the audit corpora."}
+{"type":"break"}
+{"type":"columns","cells":[" File "," Purpose "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" `select_instances.py` "," The selection rule above; writes `instances.json`, `selection-log.json`, `source-pins.json`; no local paths in outputs "]}
+{"type":"row","cells":[" `hybrid.py` "," Arms 1 and 4. Shares one dual routine (subgradient → integer potentials → Lemma 2 test) between them. Writes schema `bits-hybrid-certificate/v1` (kernel, prime, base, T, nodes with spare, leaves with kind and potentials) "]}
+{"type":"row","cells":[" `highs_arm.py` "," Arm 3 and the kill-(c) decision runs; exports root-LP potentials in the same integer form "]}
+{"type":"row","cells":[" `verify_independent.py` "," The zero-shared-code verifier for both schemas, plus dictionary replay; standard library only "]}
+{"type":"row","cells":[" `audit_hybrid.py` "," The exhaustive audit, the leaf brute force and the unsound positive control "]}
+{"type":"row","cells":[" `run.py` "," One process per family per arm, limits, affinity and CPU-time recording; writes `measurements.json` "]}
+{"type":"row","cells":[" `score.py` "," Rebuilds every count in \"Scoring\" from `measurements.json`, the certificates and the verifier; writes `results.json` "]}
+{"type":"break"}
+{"type":"text","text":"Checks before the main run, all on seen data: arm 1 ≥ 69 on A08; arm 2 reproduces the stored 71 and 25 on A08 and"}
+{"type":"text","text":"B04; arm 1 ≥ the frozen baseline on the 59 seen corpora; the hybrid is ≥ arm 2 on every seen corpus where arm 2's"}
+{"type":"text","text":"certificate meets the caps; the verifier accepts the six stored ladder certificates and rejects the four tampered"}
+{"type":"text","text":"copies of `../capacity-ladder-v1/verify_stored.py:74-99`; P10's audit passes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Order of events"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Commit this file and `README.md` (draft)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Settle O5, and record the answer here as a dated amendment before step 3."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Run `select_instances.py` once and commit its outputs with `SHA256SUMS-CORPUS`. The registration binds here."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Build and test the code on seen data only, then commit `SHA256SUMS-CODE`."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Run every arm on the 40 families, then the audit, then score. Write `RESULTS.md` with every deviation listed."}
+{"type":"break"}
+{"type":"text","text":"Any change to arms, limits, caps, thresholds or predictions after step 3 is a deviation and is reported as one."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Dated Amendment (2026-11-28 UTC — Pre-Selection, Before Any Fresh Package Is Opened)"}
+{"type":"break"}
+{"type":"text","text":"This amendment is recorded **before** step 3 (zero fresh packages downloaded, zero fresh corpora selected or scored):"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"1. Obligation O5 Settled ([`O5_RESOLUTION.md`](O5_RESOLUTION.md), [`probe_o5_highs.py`](probe_o5_highs.py))"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Probed directly on SciPy `1.18.0` (HiGHS `1.12.0`, `4f96ee8`) and SciPy `1.17.0` (HiGHS `1.8.0`, `222cce7`): `scipy.optimize.milp` exposes only `{'disp', 'mip_rel_gap', 'node_limit', 'presolve', 'time_limit'}` and `_highs_options.cpython-314-darwin.so` contains zero VIPR/VeriPB/certificate export options. HiGHS exports **no** independently checkable MIP infeasibility or dual-bound proof."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`scipy.optimize.linprog(..., method=\"highs\")` **does** export root LP dual marginals (`eqlin.marginals`, `ineqlin.marginals`), which convert to exact integer potentials verified independently by Lemma 2 (`bits-potential-certificate/v1`)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Keep O5 separate from the Rung 2 predictor.** O5 settles solver proof capability; the two-ply subspace probe predicts tree search worthiness."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Keep two intervals per arm on every corpus:**"}
+{"type":"item","indent":"  ","marker":"1.","space":" ","text":"**Certified interval `[certified_lb, certified_ub]`**: `certified_lb` advances **only** from independently verified evidence (block rank `r`, disjoint-position packing `bits-potential-certificate/v1`, Lemma-2 integer potentials from root LP or Lagrangian dual, or cap-compliant `bits-defect-tree/v1` / `bits-hybrid-certificate/v1` accepted by `verify_independent.py`). `certified_ub` advances **only** from dictionaries replayed by `verify_independent.py`."}
+{"type":"item","indent":"  ","marker":"2.","space":" ","text":"**Solver-reported interval `[solver_lb, certified_ub]`**: may include HiGHS scalar `mip_dual_bound` or solver `INFEASIBLE` (`NO`) status. A solver-reported `NO` may guide internal search, **but must never advance `certified_lb` or turn neighboring budgets into certified wins**."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Separate clocks and certificate metrics:** proof generation and JSON serialization are billed under the corpus wall-clock limit; independent verification time (`verify_seconds`), canonical JSON byte size, and node count are measured and reported separately."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"HiGHS MIP stays in the shared baseline as a strong performance baseline; solver-reported verdicts are reported in a separate column from certified verdicts, and no method is claimed to beat HiGHS at solving merely for exporting a certificate."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"2. Separately Frozen Ordinary-Directory Stratum (`select_instances.py`)"}
+{"type":"break"}
+{"type":"text","text":"In addition to the 40 unseen non-saturated families (`r < |Sigma|`, Stratum 1: `instances-hard.json`) from the 15 pinned external packages, `select_instances.py` freezes a disjoint **Ordinary-Directory Stratum** (`instances-ordinary.json`, seed `capacity-hybrid-certificate-v1/ordinary-stratum/2026-11-28`, zero filter on `r < |Sigma|`):"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**30 ordinary sibling-file families** (2 per source across the 15 pinned packages, sizes in `{3, 4, 6}`, 300–4,000 B UTF-8 files, strictly file-disjoint from Stratum 1); plus"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**15 full ordinary directories** (1 per source, 200–60,000 B UTF-8 files, deterministically capped at 40 files if larger, strictly file-disjoint from Stratum 1 and the 30 ordinary families)."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"3. Rung 2 Standalone & Rung 3 Shared-Baseline CPU Comparison (`run.py`, `score.py`, `gating_rule.py`)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Rung 2 (standalone tree gating, trained ONLY on the 59 seen corpora of `capacity-ladder-v1` in [`DEV_GATING_FIT.md`](DEV_GATING_FIT.md), frozen in [`frozen_gating_rule.json`](frozen_gating_rule.json)):**"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Signal: at the hardest uncovered free occurrences, count **distinct next defect subspaces** in `F_p^d / Phi` across 1-ply (`q1`) and 2-ply (`ply2_sum_q2`, `ply2_max_q2`), **not** raw fragment matches, plus `needed_levels = baseline_certified_lb - r`."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Policies compared on both fresh strata (identical `60 s` wall limit, `4096 MiB` memory limit, 1 CPU core, diagnostic wall time charged to `r2_gated_tree`): `r2_never_tree`, `r2_always_tree`, `r2_gated_tree`."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Predeclared Rung 2 win criterion: on the combined fresh panel, `r2_gated_tree` retains `>= 90%` of `r2_always_tree`'s certified settled-question gain while using `<= 50%` of `r2_always_tree`'s total wall time, and beats `r2_never_tree` by `>= max(3, ceil(0.10 * N_open_q))` certified settled questions (reported `INSUFFICIENT_HEADROOM` if `N_open_q < 5`)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Rung 3 (inside a shared-baseline solver — IDENTICAL baseline code [`baseline_common.py`](baseline_common.py) + [`highs_arm.py`](highs_arm.py), identical `60 s` wall limit, 1 CPU core, and `4096 MiB` memory limit across all three arms):**"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"`r3_baseline_only`: shared preprocessing + packing + fast Lagrangian + HiGHS root LP -> remaining time to refined Lagrangian + HiGHS Flow MILP."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"`r3_baseline_plus_always_tree`: identical fast baseline -> on open corpora, always allocates up to `min(0.5 * rem, 0.42 * wall_limit)` to `hybrid.py` (proof generation inside corpus clock) -> leftover time to identical refined Lagrangian + HiGHS Flow MILP."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"`r3_baseline_plus_gated_tree`: identical fast baseline -> on open corpora, charges two-ply subspace diagnostic (`subspace_diagnostic.py`) -> runs `hybrid.py` only when `frozen_gating_rule.json` returns `TRY_DEEP_TREE` or `TRY_LEVEL0_ONLY` -> leftover time to identical refined Lagrangian + HiGHS Flow MILP."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Canonical budget probes & primary/secondary scoring (`score.py`):**"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Per-corpus canonical budget probe set: `Q(i) = sorted({r, r + 1, r + 2, r + 3, 64} cap [1, |Sigma|])`."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"**Primary score (certified):** total `(corpus, K)` questions in `Q(i)` conclusively settled (`certified_lb > K` or `certified_ub <= K`) with independently verified evidence, plus count of exact certified minima (`certified_lb == certified_ub`; intervals such as `71..72` are NEVER counted as exact)."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"**Separate O5 column:** identical counts using `[solver_lb, certified_ub]`."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"**Secondary score:** count of baseline-open corpora where the arm strictly raises `certified_lb` with a cap-compliant independently verified certificate, plus total open-interval shrinkage."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"**Predeclared Rung 3 meaningful win margin:** `r3_baseline_plus_gated_tree` settles at least `max(3, ceil(0.20 * N_open_q))` MORE certified budget questions than `r3_baseline_only`, settles at least as many certified questions as `r3_baseline_plus_always_tree`, has `0` contradictions, and achieves median certificate verification time `<= 2.0 s` (reported `INSUFFICIENT_HEADROOM` if `N_open_q < 5`)."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"4. Freeze Boundary"}
+{"type":"break"}
+{"type":"text","text":"All implementation files, `O5_RESOLUTION.md`, `frozen_gating_rule.json`, `DEV_GATING_FIT.md`, and `audit-hybrid-receipt.json` are verified on seen data / synthetic audit corpora only and pinned in `SHA256SUMS-CODE`. **The fresh panel has NOT been downloaded, selected, or scored.**"}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Dated Pre-Freeze Amendment 2 (2026-11-29 UTC — Pre-Freeze Selection Supersession After 39/40 Exhaustion; Zero Solver Runs)"}
+{"type":"break"}
+{"type":"text","text":"Before committing `SHA256SUMS-CORPUS` and with **zero** solver arms, bounds, trees, or dictionaries computed on any fresh corpus:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Draft selection outcome (voided per Selection rule item 4):** All 15 pinned packages downloaded and version-verified with `0` drops (fixing `select_instances.py`'s `lua.h` parser for `#define LUA_VERSION_MAJOR/MINOR/RELEASE`). Under the draft seed `capacity-hybrid-certificate-v1/2026-11-26` and `HARD_MAX_PER_SOURCE = 4`, 9 sources hit the cap of `4` (`core-js`, `d3-shape`, `dayjs`, `django`, `eslint-plugin-react`, `graphql`, `mathjs`, `pygments`, `ramda` -> `36`), 3 sources yielded `1` each before exhausting (`d3-array`, `d3-scale`, `fp-ts` -> `3`), and 3 sources yielded `0` before exhausting (`underscore`, `networkx`, and `lua`, whose final 3 unused headers also had `rank = 82 = |Sigma|`), stopping at **39/40** non-saturated families. Per Section \"Selection rule\" item 4, that draft draw was voided and discarded without adding anything by hand."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Superseding mechanical selection rule (same 15 pinned packages, zero hand-curation, fresh seeds):**"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Fresh seeds: `SEED_HARD = \"capacity-hybrid-certificate-v1/2026-11-29-v2\"` (Stratum 1) and `SEED_ORDINARY = \"capacity-hybrid-certificate-v1/ordinary-stratum/2026-11-29-v2\"` (Stratum 2)."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Per-turn directory retry bound: `50 * len(dirs_order)` (matching `../capacity-deficit-race-v1/select_instances.py:118`), replacing `2 * len(dirs_order)` so a directory with `>= 3` unused files is never prematurely marked exhausted."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**Two-pass round-robin per-source cap** for Stratum 1: pass 1 uses `cap = 4` per source so every source gets full representation first; if pass 1 exhausts below `40` accepted families, pass 2 increments the cap to `5` per source across remaining non-exhausted sources in the same seeded round-robin order (and stops immediately at `40`)."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Stratum 2 (`instances-ordinary.json`, zero rank filter, strictly file-disjoint from Stratum 1) selects up to `2` ordinary sibling-file families (`300..4,000` B) and `1` full ordinary directory (`200..60,000` B, capped at `40` files) from each source's remaining unused files."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Binding commit:** `select_instances.py` is run once under this superseding rule and its outputs are committed together with `SHA256SUMS-CORPUS` before any arm executes on any fresh corpus."}
+{"type":"break"}
+{"type":"break"}

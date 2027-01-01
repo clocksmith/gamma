@@ -1,0 +1,234 @@
+{"type":"document","version":1,"sha256":"c3b4a7b4ae4b08ed77c3881f48bff3e6a205f6910629a9245c3c88405381db0b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item 45: ascent on the exact joint conditional dual"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"mathematical design and invented-source proof/complexity measurement"}
+{"type":"text","text":"only, approved for that scope on 2026-10-23. No private input, q, source, case or"}
+{"type":"text","text":"run receipt has been opened. After the synthetic measurement, root approved"}
+{"type":"text","text":"preparation of a separate production wrapper, binder and freeze; launch still"}
+{"type":"text","text":"requires root/Claude review and exact contract activation. The component remains an exact-literal research relaxation under"}
+{"type":"text","text":"GOALS and the algorithm-solver CATSCAN. No M1 gate or corpus authority changes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Why this is a different optimization question"}
+{"type":"break"}
+{"type":"text","text":"[Item 42's public record](../joint-quantile-fraction-v1/README.md) reports the"}
+{"type":"text","text":"strongest of six fixed scales at q=0: −23,660 for R and −23,655 for naming."}
+{"type":"text","text":"The unit-scaled item 35 q gives weaker joint bounds, −26,617 and −27,289."}
+{"type":"text","text":"That q was optimized for unrestricted paths, not for the joint selection-count"}
+{"type":"text","text":"constraints. Scaling it is not optimization of the joint dual. These negative"}
+{"type":"text","text":"bounds do not prove existence of a dictionary reaching 10%."}
+{"type":"break"}
+{"type":"text","text":"Keep exactly the eventual named 300 fit sources per cohort, all allowed exact"}
+{"type":"text","text":"substrings, the full global source/body ban set, 256 paid entries, the 11 item 35"}
+{"type":"text","text":"length bins, and the exact item 42 joint family. N counts **selections**, excluding"}
+{"type":"text","text":"Finish. Sorted counts must satisfy n150+n151 <=64 and n285<=96. This is the"}
+{"type":"text","text":"same fixed-300 conditional question; it is not a necessary condition for the"}
+{"type":"text","text":"400-program M1 population and cannot exclude M1 or the 500-program target."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact concave objective and direction"}
+{"type":"break"}
+{"type":"text","text":"For occurrence coordinate i=(program,start,length bin), use q_i>=0, an integer,"}
+{"type":"text","text":"with fixed positive denominator D. Let x(P) be the occurrence-indicator vector"}
+{"type":"text","text":"of a family P of source-covering paths, and b be 9 on singleton edges and −1"}
+{"type":"text","text":"on longer edges. Thus sum b=F=10C−N. Let A be the exact joint family above."}
+{"type":"text","text":"For a distinct entry e, a(e) counts **all** its allowed occurrences in those"}
+{"type":"text","text":"coordinates. Dictionary singleton entries are paid and included in this pool."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"L(q) = min(P in A) [D F(P) + q · x(P)]"}
+{"type":"code","text":"T(q) = max(|S| <= 256) q · sum(e in S) a(e)"}
+{"type":"code","text":"B(q) = L(q) − T(q)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Every feasible capacity-256 dictionary/path pair in A has D F >= B(q), because"}
+{"type":"text","text":"used occurrences are bounded coordinatewise by all occurrences of its activated"}
+{"type":"text","text":"entries and q is nonnegative. Negative longer-edge costs cause no cycle issue:"}
+{"type":"text","text":"every source edge moves strictly right in a finite DAG. B is concave: L is a"}
+{"type":"text","text":"minimum of affine functions, and −T is the negative of a maximum of linear ones."}
+{"type":"break"}
+{"type":"text","text":"Choose an exact minimizing joint path family P_q and exact maximizing entry set"}
+{"type":"text","text":"S_q, with deterministic ties. Then"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"g(q) = x(P_q) − sum(e in S_q) a(e)"}
+{"type":"code","text":"B(q') <= B(q) + g(q) · (q' − q)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This is a **supergradient** for concave maximization, not a subgradient inequality"}
+{"type":"text","text":"in the opposite direction. The inequality follows by evaluating L(q') at P_q"}
+{"type":"text","text":"and lower-bounding T(q') by S_q. At ties, any such pair is valid. The direction"}
+{"type":"text","text":"does not promise an improving finite step or a jointly feasible dictionary."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Joint minimizer and bounded path extraction"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Run rolling exact-cardinality layers to obtain d_p(k), the minimum weighted"}
+{"type":"text","text":"   path cost with at most k selections, k=1..96. Keep only two cost layers for"}
+{"type":"text","text":"   one program at a time and the 97-element cap-cost vector per program. Also"}
+{"type":"text","text":"   obtain each program's unrestricted path cost g_p."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"For every a=1..32, solve the exact integer assignment with categories"}
+{"type":"text","text":"   `(cap a, cap 64−a, cap 96, unrestricted)` and quotas `(150,1,134,15)`."}
+{"type":"text","text":"   Retain integer primal labels and dual potentials, or a Hall certificate."}
+{"type":"text","text":"   Choose minimum value, then smallest a; retain all 32 cases for verification."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"For a program assigned cap K, choose the smallest k with d_p(k)=d_p(K)."}
+{"type":"text","text":"   Recompute only its exact layers 1..k. Keep rolling Python-integer costs and"}
+{"type":"text","text":"   compact uint32 endpoint backpointers for **this program only**, then release"}
+{"type":"text","text":"   them before recovering another program. Endpoints use the smallest end on"}
+{"type":"text","text":"   equal cost; the suffix is recursively tied the same way. The layer index"}
+{"type":"text","text":"   decreases on every recovered edge. Check exact endpoint coverage, every ban,"}
+{"type":"text","text":"   recovered edge count and integer cost equality to the assigned optimum."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Recover uncapped programs with one ordinary DAG pass and endpoint array."}
+{"type":"text","text":"   Independently sum all recovered edge numerators and check equality to the"}
+{"type":"text","text":"   assignment optimum, the two exact quantile predicates and F accounting."}
+{"type":"break"}
+{"type":"text","text":"The prototype has an explicit 64 MiB endpoint-table cap per program. It checks"}
+{"type":"text","text":"`4*k*(source_length+1)` before allocating and requires endpoints below the uint32"}
+{"type":"text","text":"sentinel. Cap breach fails rather than shortening a source, reducing a cap or"}
+{"type":"text","text":"silently retaining incomplete paths. Only endpoint indices, not 96 layers of"}
+{"type":"text","text":"Python integer costs for the entire corpus, are retained. A future production"}
+{"type":"text","text":"contract must freeze its own exact cap after this synthetic measurement."}
+{"type":"break"}
+{"type":"text","text":"For N total source positions and longest source n_max, cost-layer memory is"}
+{"type":"text","text":"O(n_max), backpointers O(96 n_max) compact bytes, cap receipts O(96·300), and"}
+{"type":"text","text":"q/gradient storage O(11N), in addition to the existing full-pool index. Recovery"}
+{"type":"text","text":"adds at most one more capped-DP pass over each capped program. With binary heaps,"}
+{"type":"text","text":"the cardinality work is O(96·11·N log n_max plus ban-heap work); the recovered"}
+{"type":"text","text":"pass is bounded by the same expression. Exact assignment over 300 rows/four"}
+{"type":"text","text":"categories is separately measured for all 32 cases, not treated as free."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Dictionary multiplicity and ties"}
+{"type":"break"}
+{"type":"text","text":"Use item 35's complete suffix-interval/length-bin pieces. Every length in one"}
+{"type":"text","text":"piece has identical occurrence coordinates and therefore identical weight."}
+{"type":"text","text":"Select the top 256 **distinct entries**, represented by piece multiplicities;"}
+{"type":"text","text":"ties use piece index, then shortest legal lengths within a piece. Bans remain"}
+{"type":"text","text":"excluded globally. The start/bin dictionary term is obtained by interval range"}
+{"type":"text","text":"addition of the selected multiplicities, followed by prefix sums mapping suffix"}
+{"type":"text","text":"ranks back to source positions. Do not replace multiplicity by a binary selected"}
+{"type":"text","text":"piece flag or count only occurrences used by the recovered paths."}
+{"type":"break"}
+{"type":"text","text":"Check q·dictionary_occurrences=T exactly and q·used_occurrences plus base costs"}
+{"type":"text","text":"equals L. This identifies the selected linear functions even when their values"}
+{"type":"text","text":"tie. No vocabulary strings need be materialized for production gradients."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Search protocol and proposed parameters, not frozen"}
+{"type":"break"}
+{"type":"text","text":"Initialize at q=0 and retain its exact certificate. At a future binding, its"}
+{"type":"text","text":"independent joint numerator must match item 42's corresponding q=0 receipt;"}
+{"type":"text","text":"this is a future input/certificate check, not a current private probe. Retain"}
+{"type":"text","text":"best q by the **integer numerator**, with the initial q winning exact ties."}
+{"type":"text","text":"Therefore a successfully verified completed search cannot report a weaker best"}
+{"type":"text","text":"bound than that baseline. An incomplete search remains incomplete even if it"}
+{"type":"text","text":"has a promising partial point."}
+{"type":"break"}
+{"type":"text","text":"Projected integer updates have the form"}
+{"type":"text","text":"`q_next = max(0, q + s_t*g)`, coordinatewise, with positive integer step s_t."}
+{"type":"text","text":"The parameter proposal below follows measurement of two complete invented"}
+{"type":"text","text":"iterations and remains subject to root review. A finite integer"}
+{"type":"text","text":"schedule need not tend to zero and is not presented as a convergence theorem."}
+{"type":"text","text":"Finite steps may decrease B. Zero projected movement is a stop diagnostic,"}
+{"type":"text","text":"not proof of primal feasibility or global optimality. No Polyak step may use the"}
+{"type":"field","key":"seed encoding","space":" ","value":"it is not known to satisfy the joint quantile constraints and"}
+{"type":"text","text":"is not a conditional primal upper bound. No such gap is reported."}
+{"type":"break"}
+{"type":"text","text":"The first production design should start only at zero. Adding a separate item 35"}
+{"type":"text","text":"warm trajectory would need its own predeclared budget/comparison; the existing"}
+{"type":"text","text":"six-scale evidence is not permission for adaptive restarts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Proof checks and measurement before any production proposal"}
+{"type":"break"}
+{"type":"text","text":"Invent short sources, enumerate every allowed segmentation and capacity-limited"}
+{"type":"text","text":"dictionary on a small exact joint family, and verify the objective independently."}
+{"type":"text","text":"For all q,q' on a small multiplier grid, exhaustively check the supergradient"}
+{"type":"text","text":"inequality and concavity, including zero-weight and path/dictionary ties. Check"}
+{"type":"text","text":"the recovered path count/cost, exact global bans, compact-byte cap failure,"}
+{"type":"text","text":"dictionary multiplicity, and projected integer updates. The tiny family uses"}
+{"type":"text","text":"the same median-union construction with explicitly smaller quotas; it is not"}
+{"type":"text","text":"corpus evidence."}
+{"type":"break"}
+{"type":"field","key":"Then measure a complete invented 300-program iteration","space":" ","value":"all cap costs, all 32"}
+{"type":"text","text":"assignments, exact top-entry selection, path recovery, occurrence multiplicities,"}
+{"type":"text","text":"gradient construction and an integer update. Include pool-build cost separately"}
+{"type":"text","text":"and total wall/peak memory; do not report DP-only timing as iteration cost."}
+{"type":"text","text":"The whole synthetic job is capped at 60 seconds on core 4 with 8 GiB. No actual"}
+{"type":"text","text":"source, q, corpus cost or run file is read. Report measurements and a concrete"}
+{"type":"text","text":"step/budget proposal to the root before writing a production runner or binder."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Completed invented-only measurement"}
+{"type":"break"}
+{"type":"text","text":"[synthetic-complexity.json](synthetic-complexity.json) records the complete job;"}
+{"type":"text","text":"[synthetic-spec.json](synthetic-spec.json) pins its exact original receipt,"}
+{"type":"text","text":"prototype, test and measurement-script bytes, Python 3.14.4 interpreter bytes,"}
+{"type":"text","text":"parent contract and limits. Those executable files were unchanged between the"}
+{"type":"text","text":"measurement and its retrospective provenance pin. No production parameter was"}
+{"type":"text","text":"frozen by that measurement."}
+{"type":"break"}
+{"type":"text","text":"Four focused tests passed, including every ordered pair on a 3×3 multiplier"}
+{"type":"text","text":"grid for the supergradient inequality, exact midpoint concavity checks, exhaustive"}
+{"type":"text","text":"small path/dictionary costs, negative-edge recovery, global exact bans,"}
+{"type":"text","text":"selected-entry multiplicity and endpoint-cap rejection."}
+{"type":"break"}
+{"type":"text","text":"The larger fixture has **300 invented programs, 20,955 source characters and"}
+{"type":"text","text":"maximum source length 80**, 15,885 allowed distinct substrings, 6,465 length"}
+{"type":"text","text":"pieces and 106 global exact bans. This is materially smaller and has shorter"}
+{"type":"text","text":"sources than the earlier 75,000-character synthetic fixture. These timings"}
+{"type":"text","text":"cannot be extrapolated to private-source runtime."}
+{"type":"break"}
+{"type":"columns","cells":[" Component, seconds "," q=0 iteration "," Next invented iteration "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "]}
+{"type":"row","cells":[" Cardinality and unrestricted costs "," 3.432 "," 3.444 "]}
+{"type":"row","cells":[" All 32 exact assignment cases "," 2.868 "," 2.913 "]}
+{"type":"row","cells":[" Dictionary weights and occurrence multiplicities "," 0.115 "," 0.138 "]}
+{"type":"row","cells":[" Path recovery and gradient "," 2.172 "," 1.777 "]}
+{"type":"row","cells":[" Projected integer update "," 0.017 "," 0.012 "]}
+{"type":"row","cells":[" Complete iteration including overhead "," 8.607 "," 8.288 "]}
+{"type":"break"}
+{"type":"text","text":"Pool construction took 0.119 seconds; the whole job including tests took 17.110"}
+{"type":"text","text":"seconds on core 4. Peak process RSS was 50,592 KiB; the largest live per-program"}
+{"type":"text","text":"endpoint table was 12,960 bytes. Both iterations evaluated every one of the"}
+{"type":"text","text":"32 median-union cases and chose a=32."}
+{"type":"break"}
+{"type":"text","text":"The deliberately simple synthetic step s=D changed the exact numerator from"}
+{"type":"text","text":"−10,307,000,000 to −20,241,000,000. The retained best stayed at q=0. This demonstrates"}
+{"type":"text","text":"why finite ascent steps cannot be assumed to improve the objective. It neither"}
+{"type":"text","text":"selects a good corpus step nor licenses adaptive corpus tuning."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Root-approved finite search procedure, pending cross-review"}
+{"type":"break"}
+{"type":"text","text":"Use one zero-start trajectory per cohort, at most **16 evaluated q points**"}
+{"type":"text","text":"(15 updates), D=1,000,000. At iteration t=0.., compute r as the integer ceiling"}
+{"type":"text","text":"of sqrt(t+1), using an integer square root. The root-approved schedule is"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"s_t = max(1, D // (4*r))"}
+{"type":"code","text":"q_next_i = max(0, q_i + s_t*g_i)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A +1 occurrence direction initially changes an edge's multiplier by one quarter"}
+{"type":"text","text":"of an objective unit; the scale declines deterministically with the iteration"}
+{"type":"text","text":"number. There is no L2 gradient normalization, so the positive-coordinate scale"}
+{"type":"text","text":"does not shrink merely because the population has more occurrence coordinates."}
+{"type":"text","text":"Gradient squared norm remains a diagnostic and a zero-direction stop check."}
+{"type":"text","text":"This fixed schedule was chosen by root after the design review; it was not"}
+{"type":"text","text":"selected by synthetic sweeps or private-input tuning and is not claimed optimal."}
+{"type":"break"}
+{"type":"text","text":"Projection may zero negative updates and finite steps may lower the objective."}
+{"type":"text","text":"Stop early on zero supergradient or unchanged projection with an explicit"}
+{"type":"text","text":"diagnostic reason; make no primal-feasibility or optimality claim. The finite"}
+{"type":"text","text":"horizon, integer rounding and unit floor give no asymptotic convergence guarantee."}
+{"type":"text","text":"There is no line search, restart, objective-driven parameter adjustment or seed"}
+{"type":"text","text":"upper bound. The measured prototype/scripts remain byte-for-byte pinned; the"}
+{"type":"text","text":"approved schedule is implemented in a separate production wrapper."}
+{"type":"break"}
+{"type":"text","text":"Root approved separate **1,200-second production and 1,200-second independent-report**"}
+{"type":"text","text":"phase caps, one cohort per core 4/5, 8 GiB per worker, and the 64 MiB per-program"}
+{"type":"text","text":"endpoint cap. These are fixed resource limits, not runtime estimates."}
+{"type":"text","text":"They require the proposed freeze and cross-review; no production execution is authorized."}
+{"type":"text","text":"A hard phase failure leaves an incomplete result, not a promoted partial best."}
+{"type":"break"}
+{"type":"text","text":"Keep the q=0 checkpoint and final best q as certificate targets. The independent"}
+{"type":"text","text":"report must reconstruct the full allowed pool, bans, dictionary term, cardinality"}
+{"type":"text","text":"costs and all 32 assignment proofs for each distinct target, including the"}
+{"type":"text","text":"q=0 match to item 42. Search can retain scalar/gradient-norm/hash diagnostics for"}
+{"type":"text","text":"other trajectory points without rerunning them all independently, but those"}
+{"type":"text","text":"numbers must remain explicitly labeled **search diagnostics**, not additional"}
+{"type":"text","text":"independently verified bounds. A selected best point is never accepted based"}
+{"type":"text","text":"only on its search-side objective or gradient. The initial q wins exact ties."}

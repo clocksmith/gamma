@@ -1,0 +1,90 @@
+{"type":"document","version":1,"sha256":"7e764fcb6436837aa7572b07b0f476e931f912bceace21c5790d66a71bc8f4bc","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Independent Problem CC-1: Maximum-Weight Causal Copy Covers"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"`FROZEN RESEARCH PROBLEM`"}
+{"type":"field","key":"Version","space":" ","value":"`CC-1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Definitions"}
+{"type":"break"}
+{"type":"text","text":"Let \\(x=x_0\\cdots x_{n-1}\\) be a finite word. A causal copy candidate is a"}
+{"type":"text","text":"triple"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"c=(s(c),u(c),\\ell(c))"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"with"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"0\\le u(c)<s(c),\\qquad"}
+{"type":"text","text":"s(c)+\\ell(c)\\le n,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"such that"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"x_{s(c)+j}=x_{u(c)+j}"}
+{"type":"text","text":"\\quad(0\\le j<\\ell(c))."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Overlapping source and target are allowed; copying proceeds left to right."}
+{"type":"text","text":"The target interval is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"I(c)=[s(c),s(c)+\\ell(c))."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The input supplies a finite candidate family and integer weights \\(w(c)\\)."}
+{"type":"text","text":"A copy cover is a subfamily with pairwise disjoint target intervals."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"text","text":"Prove all of the following."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Sort candidates by nondecreasing target end, then by the supplied canonical"}
+{"type":"text","text":"   candidate order. Let \\(\\pi(i)\\) be the largest earlier candidate whose"}
+{"type":"text","text":"   target ends no later than candidate \\(i\\) starts. Prove the recurrence"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   F(i)=\\max\\{F(i-1),\\,w(i)+F(\\pi(i))\\}."}
+{"type":"text","text":"   \\]"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Resolve every equality by exclusion. Prove that backtracking gives the"}
+{"type":"text","text":"   unique canonical optimum having the fewest latest-order inclusions among"}
+{"type":"text","text":"   all maximum-weight covers."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Give exact \\(O(m\\log m)\\) construction time for \\(m\\) candidates and a"}
+{"type":"text","text":"   linear certificate verifier after sorting."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Prove reversible decoding from the literal subsequence plus the ordered"}
+{"type":"text","text":"   copy commands, including overlapping copies."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Suppose each omitted target symbol would otherwise be coded with a supplied"}
+{"type":"text","text":"   nonnegative ideal cost and each command has an exact fixed cost. Prove that"}
+{"type":"text","text":"   setting \\(w(c)\\) to omitted ideal cost minus command cost makes the"}
+{"type":"text","text":"   recurrence the exact ideal-cost optimum over the supplied family."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"If each candidate weight changes by at most \\(\\eta(c)\\), prove a stability"}
+{"type":"text","text":"   bound for the optimal cover value."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen application"}
+{"type":"break"}
+{"type":"text","text":"The exact native trace is packed into WRT bytes. At every byte position, the"}
+{"type":"text","text":"application considers the longest match among the four most recent prior"}
+{"type":"text","text":"occurrences of the current eight-byte key, capped at 255 bytes. Each command"}
+{"type":"text","text":"uses:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"target position: 3 bytes"}
+{"type":"code","text":"source distance: 3 bytes"}
+{"type":"code","text":"length:          1 byte"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A four-byte command-count header is charged once. Candidate weight is the"}
+{"type":"text","text":"parent ideal qbit cost of the target minus 56 command bits. The optimal"}
+{"type":"text","text":"nonoverlapping cover is selected once. Exact range replay then omits copied"}
+{"type":"text","text":"target bits while predictor state is conceptually updated from reconstructed"}
+{"type":"text","text":"bytes."}
+{"type":"break"}
+{"type":"text","text":"Promotion requires:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact parent payload identity;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact byte-level transform roundtrip;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 2,000 net bytes per million raw bytes after command bytes."}
+{"type":"break"}
+{"type":"text","text":"Failure retires this fixed causal-copy representation without hash-width,"}
+{"type":"text","text":"history-count, pointer-format, or minimum-length sweeps."}

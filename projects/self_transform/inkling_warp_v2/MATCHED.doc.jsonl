@@ -1,0 +1,24 @@
+{"type":"document","version":1,"sha256":"9aa5692d1723f92d1805185ec4685d2f082492a349924b50e675da9a09edac4f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Local derivative diagnostic, separate from the GPU decision"}
+{"type":"break"}
+{"type":"text","text":"Keep the v1 CPU reference, four strict training rows, tail site, FP32"}
+{"type":"text","text":"arithmetic and target loss. Compare the original unit direction with"}
+{"type":"text","text":"64 independent Gaussian key matrices (seeds 1789368711 through 1789368774)"}
+{"type":"text","text":"using the SAME twelve output contrasts and normalization. Per direction"}
+{"type":"text","text":"use one forward derivative to choose the sign, then five support evaluations"}
+{"type":"text","text":"at 1/64, 1/16, 1/4, 1, 4 with no-op eligible. Freeze that step before"}
+{"type":"text","text":"computing the query derivative or loss. Score the first four primary"}
+{"type":"text","text":"strict evaluation rows in archive order. They are excluded from fitting"}
+{"type":"text","text":"but already public development data. Reuse the exact same cached inputs."}
+{"type":"text","text":"Report the anchored rank, signed and absolute slopes and selected query NLL"}
+{"type":"text","text":"against all 64 draws. One dataset and one direction family. Seeds do not"}
+{"type":"text","text":"replicate tasks. No claim about open generation from this diagnostic."}
+{"type":"text","text":"Allow CPU work during GPU inference if memory guards hold. No speed claims."}
+{"type":"break"}
+{"type":"text","text":"The initial c5ceb2d6a diagnostic halted on its unit-length assertion before"}
+{"type":"text","text":"the first random direction completed. A 2304 by 3072 FP32 Gaussian tensor"}
+{"type":"text","text":"normalised with PyTorch's FP32 norm measured 1.00002432 by the same norm"}
+{"type":"text","text":"and 1.00020257 in FP64. Use FP64 accumulation for the Frobenius norm and"}
+{"type":"text","text":"the unchanged 1e-5 check for every arm, keeping FP32 directions and tail."}
+{"type":"text","text":"Restart from scratch. The partial CPU record in interrupted is excluded."}
+{"type":"text","text":"No change to seeds, data, search, the GPU comparison or any threshold."}

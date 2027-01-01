@@ -1,0 +1,29 @@
+{"type":"document","version":1,"sha256":"1eaf128a9ed8f75a36ce7a288aa3eeeb7f68162ba6317288814052b037d3240f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Replaying verified exits from four simultaneous Inkling adapters"}
+{"type":"break"}
+{"type":"text","text":"From here run `bash verify.sh`. It checks the locked version of the deployment, the price files, all summary measurements and digests. It replays the allocation calculation directly from the [earlier strip counts](../phase_many/REPLAY.md), with no calls to the writer or the model. Run `WITH_TENSORS=1 bash verify.sh` for the independent command and perturbation tests on generated inputs. These require Python 3.13, NumPy, PyTorch, a little-endian CPU and a C11 compiler supporting _Float16. The initial verification by itself cannot recreate the measurements."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Numerical replay"}
+{"type":"break"}
+{"type":"text","text":"Provision the pinned checkpoint as in the [public run](../peft_live/REPLAY.md). Use one CPU worker with 6 GiB available. Prepare the measurements in a new directory next to the original to keep the input paths intact. All sources are fixed by lock.sh. Required remote inputs are pinned numerical data only. Never execute model-supplied code."}
+{"type":"break"}
+{"type":"text","text":"    set -euo pipefail"}
+{"type":"text","text":"    original=\"$PWD\""}
+{"type":"text","text":"    target=$(mktemp -d ../fleet-replay.XXXXXXXX)"}
+{"type":"text","text":"    cp *.py *.c *.sh LOCK.sha256 PLAN.md \"$target/\""}
+{"type":"text","text":"    cd \"$target\""}
+{"type":"text","text":"    export MODEL=/path/to/inkling-2-mini-text-bf16-af32"}
+{"type":"text","text":"    source setup.sh"}
+{"type":"text","text":"    python3 -B labels.py"}
+{"type":"text","text":"    cmp decoder.bin \"$original/decoder.bin\""}
+{"type":"text","text":"    bash lock.sh |cmp - LOCK.sha256"}
+{"type":"text","text":"    nice -n 10 python3 -B test_fleet.py"}
+{"type":"text","text":"    nice -n 10 python3 -B -u deploy.py"}
+{"type":"text","text":"    python3 -B assess.py >verdict.json"}
+{"type":"text","text":"    python3 -B compare_archive.py \"$original/archive\" archive"}
+{"type":"break"}
+{"type":"text","text":"For the measurements provider.py in phase_fourth supplied the 144 starting matrices from another CPU by a pipe. In that configuration use `--pipe` on the receiving end. The receiver checks exactly the same source and numerical digests. Neither the checkpoint matrices nor the public numerical adapters are written to disk. Only the initial data acquisition needs those external sources. The output directory contains hashes, timings, counts and squared errors. Floating point totals and wall time can depend on the host, compiler and NumPy. Digests must match exactly."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Active boundaries"}
+{"type":"break"}
+{"type":"text","text":"For every exit from a nonempty state the program starts reader.py in a separate process with a pipe containing only the active arrays. It receives neither the mask nor any activation or base copy. It is given the fixed layout and tables. Output can be large, including the full recovered adapter stream. This is working memory. In the parent, a read-only sizing pass recovers original strips as needed. Preflight repeats this work, encodes, verifies all emitted labels, checks BF16 casts and forms the expected array digests. Repeat the deterministic computation a third time to commit without a full duplicate. This is single-writer validation in a controlled process. It gives no crash-atomic guarantee."}

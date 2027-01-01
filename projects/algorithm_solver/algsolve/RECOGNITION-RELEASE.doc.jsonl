@@ -1,0 +1,141 @@
+{"type":"document","version":1,"sha256":"41020172daee101f41dc66eb4107a003fc8b859911d42b4de9d31b0212c027cf","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Coherent recognition/BITS candidate bundles"}
+{"type":"break"}
+{"type":"text","text":"`recognition_bundle.py` packages **already authorized** inputs into an immutable,"}
+{"type":"text","text":"content-addressed release directory. It does not acquire descriptions, train/load"}
+{"type":"text","text":"models, confer publication rights, qualify recognition, deploy a server, or alter"}
+{"type":"text","text":"existing BITS hosting. Source acquisition permission is not publication permission."}
+{"type":"text","text":"Solution guides and cases are not statement-packet assets."}
+{"type":"break"}
+{"type":"text","text":"The current [local discovery adapter](BITS.md) is a separate, legacy startup path."}
+{"type":"text","text":"It does **not yet consume this bundle pointer or enforce a client release ID**."}
+{"type":"text","text":"Do not claim that producing a bundle activates that server. A serving-owner"}
+{"type":"text","text":"integration and an established permitted deployment target remain prerequisites."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Operator inputs"}
+{"type":"break"}
+{"type":"text","text":"`prepare_release(source_root, releases_root, specification,"}
+{"type":"text","text":"publication_permissions=registry)` reads only explicitly listed source paths. All"}
+{"type":"text","text":"source paths must already be authorized for the intended use, including private"}
+{"type":"text","text":"recognition documents. It stages a fresh directory, verifies it, and renames it to"}
+{"type":"text","text":"`releases_root/<release_id>`. The ID is SHA256 of canonical JSON for the complete"}
+{"type":"text","text":"specification. An existing same-ID release is verified and reused, never replaced."}
+{"type":"text","text":"Partial staging directories do not become releases; the operation can be rerun."}
+{"type":"break"}
+{"type":"text","text":"The specification has exactly these fields:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`schema`: `gamma.recognition-bundle.v1`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`ordered_problem_ids`: unique canonical `leetcode:<positive integer>` IDs in"}
+{"type":"text","text":"  vector row order. Protected competitors may remain in their frozen positions;"}
+{"type":"text","text":"  this never permits opening their descriptions."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`vector_dimension`: the explicitly pinned embedding dimension."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`components`: paths for `index_keys`, `index_vectors`, `documents`, `aliases`,"}
+{"type":"text","text":"  `preprocessing`, `runtime`, `vector_binding`, `bits_catalogue`, `bits_manifest`,"}
+{"type":"text","text":"  and a nonempty `model_manifests` path list."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`files`: exact relative-path descriptors with `role`, `sha256`, `bytes`,"}
+{"type":"text","text":"  `publication` (`private` or `public`), and `permission_id` (null for private)."}
+{"type":"text","text":"  Public files must be beneath `public/`. Roles for components use hyphenated"}
+{"type":"text","text":"  names, e.g. `index-keys` and `bits-catalogue`; model manifests use"}
+{"type":"text","text":"  `model-manifest`. Additional public files may only be `bits-packet` or `public-ui`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`publication_permissions`: grant ID to canonical grant SHA256. This binds the"}
+{"type":"text","text":"  approved provenance; it does not make a self-authored grant authoritative."}
+{"type":"break"}
+{"type":"text","text":"The external operator registry maps grant IDs to objects containing nonempty"}
+{"type":"text","text":"`authority` and `reference`, `scope: public-recognition-assets`, and `assets` mapping"}
+{"type":"text","text":"exact release-relative paths to approved SHA256 values. Every public asset needs"}
+{"type":"text","text":"an exact grant before any public payload is opened. Grants for previous complete"}
+{"type":"text","text":"releases must remain available for verification and rollback. A registry may"}
+{"type":"text","text":"contain extra grants; only the release's exact referenced grants are used."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Cross-component checks"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`index_keys` is an ordered unique list of canonical `leetcode:<ID>` keys"}
+{"type":"text","text":"  (preferred), or independently mapped `lc:<slug>` aliases. `aliases.by_key`"}
+{"type":"text","text":"  resolves each indexed key to the corresponding ordered canonical ID; a"}
+{"type":"text","text":"  canonical key must map to itself. No missing slug is guessed or required."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`documents.documents` has one row per canonical ID in the same order, including"}
+{"type":"text","text":"  `problem_id`, exact UTF-8 `text`, `document_sha256`, and UTF-8 `bytes`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`preprocessing` explicitly records `encoder`, `model`, `adapter`, `tokenizer`,"}
+{"type":"text","text":"  `pooling`, `normalization`, `truncation`, and `document_instruction` identities."}
+{"type":"text","text":"  `runtime` and all model manifests are separately bound nonempty JSON objects."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`vector_binding` uses schema `gamma.recognition-vector-binding.v1`. Its"}
+{"type":"text","text":"  `component_sha256` maps `index_keys`, `index_vectors`, `documents`, `aliases`,"}
+{"type":"text","text":"  `preprocessing`, and `runtime` to exact hashes, plus `model_manifests` mapping"}
+{"type":"text","text":"  manifest paths to hashes. Its ordered `rows` contain `problem_id`,"}
+{"type":"text","text":"  `document_sha256`, raw little-endian float32 `vector_row_sha256`, `origin`"}
+{"type":"text","text":"  (`generated` or `reused`), and the genuine execution/reuse `provenance_sha256`."}
+{"type":"text","text":"  This packages externally established lineage, not a substitute for proving it."}
+{"type":"text","text":"  Missing historical provenance must remain a separately identified baseline;"}
+{"type":"text","text":"  do not invent hashes or claim dimension equality establishes compatibility."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Vectors must be C-order, little-endian float32 NPY, with the exact row count and"}
+{"type":"text","text":"  dimension, finite values, and unit norms within `1e-4`. NPY headers are bounded"}
+{"type":"text","text":"  and parsed without pickle or a model dependency."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`bits_catalogue.problems` contains explicit `key`, `problem_id`, `title`, and"}
+{"type":"text","text":"  `slug` rows. Its key set exactly equals the indexed keys; implementation"}
+{"type":"text","text":"  availability does not filter it. `slug` can be null for canonical-ID keys."}
+{"type":"text","text":"  A non-null slug must be a proven alias of that same canonical ID."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`bits_manifest.problems` is keyed by exactly those index keys, not slugs. Each row names `problem_id`"}
+{"type":"text","text":"  and either `scope: metadata-only` with **no payload path**, or"}
+{"type":"text","text":"  `scope: public-statement` with an explicitly granted `path` and `sha256`."}
+{"type":"text","text":"  Every public packet is referenced exactly once."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A public statement packet has exactly `schema: gamma.bits-public-statement.v1`"}
+{"type":"text","text":"  and `problem`, whose fields are `problem_id`, `key`, nullable `slug`, `title`,"}
+{"type":"text","text":"  and `statement`."}
+{"type":"text","text":"  Additional solution bodies, examples/cases, or starter/source fields are rejected."}
+{"type":"text","text":"  Those require separately authorized artifact classes and must not be smuggled"}
+{"type":"text","text":"  through a recognition packet."}
+{"type":"break"}
+{"type":"text","text":"Verification rejects unlisted files, symlinks, hard-linked assets, path traversal,"}
+{"type":"text","text":"duplicate JSON fields, mismatched orders/identities, and changed hashes. Reads are"}
+{"type":"text","text":"bounded to 20,000 files, 256 MiB per file, 512 MiB total, 32 MiB per JSON file, and"}
+{"type":"text","text":"16 path components. Actual embedding/rebuild processes still require the owner's"}
+{"type":"text","text":"hard process-group lifetime and aggregate-memory supervisor; these file limits"}
+{"type":"text","text":"are not a compute envelope."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"One pointer, one rollback"}
+{"type":"break"}
+{"type":"text","text":"`verify_release(directory, expected_release_id=..., publication_permissions=...)`"}
+{"type":"text","text":"verifies a complete candidate without activating it."}
+{"type":"break"}
+{"type":"text","text":"Once separately authorized by the established serving owner:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`activate_release(state_root, directory, expected_current_release_id=...,"}
+{"type":"text","text":"   publication_permissions=...)` validates the successor and current complete"}
+{"type":"text","text":"   release, then atomically replaces `active.json`. The pointer contains both"}
+{"type":"text","text":"   current and previous content-addressed directories. Initial activation expects"}
+{"type":"text","text":"   `None`; subsequent activations require the exact observed current ID."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"A serving integration calls `resolve_active_release(...)` **once per snapshot**"}
+{"type":"text","text":"   and uses that returned directory for both index and BITS assets. It must compare"}
+{"type":"text","text":"   the page/client's expected release ID before model execution and reject"}
+{"type":"text","text":"   `ReleaseMismatch` (for HTTP, an explicit conflict response is appropriate)."}
+{"type":"text","text":"   Resolving static and index paths independently would reintroduce split releases."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"One rollback operation restores both components:"}
+{"type":"break"}
+{"type":"startCode","indent":"   ","marker":"```","language":"python"}
+{"type":"code","text":"   rollback_release("}
+{"type":"code","text":"       state_root,"}
+{"type":"code","text":"       expected_current_release_id=deployed_release_id,"}
+{"type":"code","text":"       publication_permissions=approved_registry,"}
+{"type":"code","text":"   )"}
+{"type":"endCode","marker":"   ```"}
+{"type":"break"}
+{"type":"text","text":"Rollback revalidates the retained predecessor and atomically swaps the pointer."}
+{"type":"text","text":"It can recover even if the current candidate has become corrupt. Neither release"}
+{"type":"text","text":"is deleted. Pointer changes use a locked compare-and-swap, fsync, and atomic rename;"}
+{"type":"text","text":"an interrupted publication preserves the prior pointer. This API only changes"}
+{"type":"field","key":"local release state","space":" ","value":"service restart/snapshot lifetime and any remote promotion"}
+{"type":"text","text":"belong to the authorized serving integration."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence scope"}
+{"type":"break"}
+{"type":"text","text":"Run focused synthetic checks:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"PYTHONPATH=.:projects/algorithm_solver python3 -m unittest \\"}
+{"type":"code","text":"  projects.algorithm_solver.tests.test_recognition_bundle"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"These tests cover bundle integrity, authorized asset selection, complete-snapshot"}
+{"type":"text","text":"selection, stale versions, interruption, and rollback. They do not establish"}
+{"type":"text","text":"recall, ranking, ambiguity calibration, latency, vector lineage, public deployment,"}
+{"type":"text","text":"or production lookup health."}

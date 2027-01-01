@@ -1,0 +1,47 @@
+{"type":"document","version":1,"sha256":"b8876566f7ff3a5aba54a0e24f1c511df37517c62fc0f3c56d801257def4e6f2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Replaying the Inkling CPU study"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Receipt only"}
+{"type":"break"}
+{"type":"text","text":"From this directory run the following checks. The first four checks need only a hash tool and Python 3. The final synthetic checks also require PyTorch."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"shasum -a 256 -c RECEIPT.sha256"}
+{"type":"code","text":"shasum -a 256 -c FEATURES.sha256"}
+{"type":"code","text":"shasum -a 256 -c FREEZE.sha256"}
+{"type":"code","text":"python3 -B audit.py"}
+{"type":"code","text":"python3 -B -m unittest judge.test_score test_screen"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The offline audit regrades the decisions, verifies the four-way balance and split identifiers, checks the chosen packet structure and links the endpoints to the saved hashes. Checking intermediate values from weights requires the model replay."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"From provisioned weights"}
+{"type":"break"}
+{"type":"text","text":"Use Linux x86-64, Python with CPU PyTorch and tokenizers, GCC with OpenMP, Node 22, and at least 60 GiB of available RAM. The pinned Doppler text conversion and tokenizer must already be present. No checkpoint files, hidden states or dense weight rows are in Git. Set `MODEL` to the directory containing manifest.json. Set `BLAKE` to the absolute path of the Doppler src/storage/blake3.js implementation, whose digest is in the verification receipt. This experiment derived a separate CPU implementation from the local [Doppler runtime](https://github.com/clocksmith/doppler/tree/7dffc424bd9f5bf8fdf866667edcee8a3845c8d2/src/inference/pipelines/text/loop)."}
+{"type":"break"}
+{"type":"text","text":"Use a fresh working directory. The scripts limit expert execution to six CPU threads and force the model tensors onto the CPU. Dense fitting uses one thread. The packed C kernels are for this exact verified manifest and model geometry. No long context, decoding cache or batching support is claimed."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"set -eu"}
+{"type":"code","text":"here=\"$PWD\""}
+{"type":"code","text":"work=$(mktemp -d)"}
+{"type":"code","text":"cp -R *.py *.mjs *.c *.sh *.sha256 PROTOCOL.md blind judge \"$work/\""}
+{"type":"code","text":"cd \"$work\""}
+{"type":"code","text":"sha256sum -c FEATURES.sha256"}
+{"type":"code","text":"sha256sum -c FREEZE.sha256"}
+{"type":"code","text":"node check.mjs \"$MODEL\" \"$BLAKE\" >verified.json"}
+{"type":"code","text":"./launch.sh smoke.py \"$MODEL\" >smoke.log"}
+{"type":"code","text":"./launch.sh extract.py \"$MODEL\" dev >dev.log"}
+{"type":"code","text":"./launch.sh screen.py validation >selection.log"}
+{"type":"code","text":"cmp validation/rows.json \"$here/receipt/validation/rows.json\""}
+{"type":"code","text":"cmp validation/score.json \"$here/receipt/validation/score.json\""}
+{"type":"code","text":"if python3 -B -c 'import json,sys;sys.exit(0 if json.load(open(\"validation/score.json\"))[\"adapter_pass\"] else 1)'; then"}
+{"type":"code","text":"  (cd blind && sha256sum -c SHA256SUMS)"}
+{"type":"code","text":"  ./launch.sh extract.py \"$MODEL\" test"}
+{"type":"code","text":"  ./launch.sh screen.py test"}
+{"type":"code","text":"  cmp test/rows.json \"$here/receipt/test/rows.json\""}
+{"type":"code","text":"  cmp test/score.json \"$here/receipt/test/score.json\""}
+{"type":"code","text":"fi"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The study used a separate holdout author and a separate scorer. The author froze the test on the Mac. Jupiter received the split checksum without test cases during development. There is filesystem separation between hosts and shared local repository access between roles. Test access requires both validation controls. Any reproduction on the already published splits is a replay. CPU timing, serialization hashes and floating-point results may vary between hosts."}

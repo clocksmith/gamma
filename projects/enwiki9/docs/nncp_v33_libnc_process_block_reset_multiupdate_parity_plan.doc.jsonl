@@ -1,0 +1,37 @@
+{"type":"document","version":1,"sha256":"899a0513598765830f1a6b281c1bd80d43e36393e58dabb8e1e07a7cc686af62","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC process-block reset multi-update parity"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_v33_libnc_process_block_reset_multiupdate_parity_v1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen correction"}
+{"type":"break"}
+{"type":"text","text":"Retain the analytic concat-RMSNorm backward, per-parameter gradient clipping,"}
+{"type":"text","text":"and Adam update. Change only the segment schedule to match native execution:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"for each four-symbol process_block:"}
+{"type":"code","text":"    memory = zeros(4, 32)"}
+{"type":"code","text":"    inputs = [0, truth_0, truth_1, truth_2]"}
+{"type":"code","text":"    predict four truths"}
+{"type":"code","text":"    update parameters once"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The produced `train_h` and post-update `mem_h` are compared with source state,"}
+{"type":"text","text":"but neither is carried into the next process block."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gate"}
+{"type":"break"}
+{"type":"text","text":"Two native captures must repeat and remain byte-identical to the parent archive,"}
+{"type":"text","text":"teacher trace, and update-state files. Two analytic runs must repeat. Across all"}
+{"type":"text","text":"eight updates require:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"probability maximum absolute error at or below `2e-5`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"every named post-update parameter at or below `2e-5`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`train_h` and post-update `mem_h` at or below `2e-6`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"legal finite probabilities and exact truth alignment."}
+{"type":"break"}
+{"type":"text","text":"A pass authorizes only the smallest faithful-profile constructive prefix gate."}
+{"type":"text","text":"A miss retires this exact block-reset schedule without reset, block-length,"}
+{"type":"text","text":"memory-length, width, optimizer, clipping, epsilon, or tolerance sweeps. The"}
+{"type":"text","text":"candidate has zero score and forecast credit; forecast remains `109,389,323`"}
+{"type":"text","text":"bytes and the verified full-1G score remains unknown."}

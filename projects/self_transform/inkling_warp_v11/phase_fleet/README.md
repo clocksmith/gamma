@@ -2,7 +2,7 @@
 
 One resident set of **144 Inkling 2 Mini attention projections** held four complete numerical programs. We installed every nonempty combination, removed the first adapter from the four-way combination, rebuilt overlapping sets by a different route, and returned to the starting weights twice per method. All **60 transitions** passed, including every digest check at each exit. A fresh process recovered all 71,500,900 compressed library bytes, including the inactive adapters, from only the deployed arrays and the fixed decoding procedure. This is a numerical result on known arrays. No requests were scored here.
 
-[All states and costs](TABLES.md) · [Predeclared criteria](PLAN.md) · [Replay](REPLAY.md) · [Exit records](archive) · [Independent assessment](verdict.json) · [Scope of the source models](../peft_check/USE.md)
+[All states and costs](TABLES.doc.jsonl) · [Predeclared criteria](PLAN.doc.jsonl) · [Replay](REPLAY.doc.jsonl) · [Exit records](archive) · [Independent assessment](verdict.json) · [Scope of the source models](../peft_check/USE.doc.jsonl)
 
 ## Did putting the turns together help?
 

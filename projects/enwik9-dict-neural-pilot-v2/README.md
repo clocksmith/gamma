@@ -91,7 +91,7 @@ all 19 conventional streams and 17 history factors bit for bit.
 Check the saved result without the corpus or PyTorch using
 `python3 screen.py audit screen.json` and `python3 -m unittest -v test_receipt`.
 
-Independent reviewers 5A and 5C passed the exact [plan](PLAN.md) and
+Independent reviewers 5A and 5C passed the exact [plan](PLAN.doc.jsonl) and
 [contract](experiment.json) in [the freeze](freeze.json). Only the first
 3 MB are in scope. The earlier [single-vocabulary pilot](../enwik9-dict-neural-pilot-v1/README.md)
 remains unchanged. The first screen can stop this pilot but cannot

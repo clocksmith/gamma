@@ -1,0 +1,70 @@
+{"type":"document","version":1,"sha256":"ca70993bf25bbb9ee7b164e63935c9af6c7d0315c37171019bfe9002020fbc8c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Third-Party Notices"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"**INTEGRATED IN THE CURRENT SOURCE TREE** — license texts are in"}
+{"type":"text","text":"`licenses/`; the recorded canonical build is bound by `build-manifest.tsv`"}
+{"type":"text","text":"(`candidate_wrapper_sha256 d11595b6...`)."}
+{"type":"break"}
+{"type":"text","text":"This is the final attribution notice for the current source tree. It is not"}
+{"type":"text","text":"legal advice. The detailed source audit is"}
+{"type":"text","text":"`docs/SUBMISSION-ATTRIBUTION-AUDIT.md`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Confirmed Components"}
+{"type":"break"}
+{"type":"columns","cells":[" Component "," Confirmed attribution "," License signal "," Source evidence "]}
+{"type":"alignment","cells":["---","---","---","---"]}
+{"type":"row","cells":[" fx-cmix / fx3-cmix lineage "," Kaido Orav "," Repository GPL-3.0 "," Candidate snapshot `README.md`, `.git/config`, and root `LICENSE` "]}
+{"type":"row","cells":[" Concrete fx3-cmix source anchor "," Kaido Orav repository lineage "," Repository GPL-3.0 "," Commit `220e174add056f49bbe14f26c926cd1878d0de7d`; two frozen-local blocks are byte-identical "]}
+{"type":"row","cells":[" fxcm / fxcm_v26 "," Kaido Orav, 2024-2025 "," GPL-2.0-or-later file notice "," `src/models/fxcm_v26.cpp:1-24` "]}
+{"type":"row","cells":[" cmix-lex integration "," Ibrahim Marcouch, 2026 "," Preserved inside the fxcm_v26 file notice "," `src/models/fxcm_v26.cpp:1-8` "]}
+{"type":"row","cells":[" fxcmv1 "," Kaido Orav, 2024 "," GPL-2.0-or-later file notice "," `src/models/fxcmv1.cpp:1-17` "]}
+{"type":"row","cells":[" LLVM / ATen utility code "," LLVM Project and ATen modification lineage "," Apache-2.0 WITH LLVM-exception "," `src/ds/SmallVector.h`, `src/ds/SmallVector.hpp`, `src/ds/AlignOf.h` "]}
+{"type":"row","cells":[" emhash "," Huang Yuanbing and bailuzhou "," MIT header notice "," `src/ds/emhash_map.hpp`, `src/ds/emhash_set.hpp` "]}
+{"type":"row","cells":[" paq8px v208 "," Complete copyright-holder and contributor lists preserved in `licenses/PAQ-FAMILY-NOTICES.txt` "," GPL-2.0-or-later in the pinned README "," Commit and five file hashes in `docs/paq-family-source-reference-20260722.tsv` "]}
+{"type":"row","cells":[" paq8hp12any "," Matt Mahoney, Alexander Ratushnyak, and Przemyslaw Skibinski named as main code authors "," GPL in the primary README/source "," Primary ZIP and extracted-file hashes in `docs/paq-family-source-reference-20260722.tsv` "]}
+{"type":"row","cells":[" paq8l "," Copyright holders listed in the primary `paq8l.cpp` "," GPL-2.0-or-later file notice "," Primary ZIP and extracted-file hashes in `docs/paq-family-source-reference-20260722.tsv` "]}
+{"type":"break"}
+{"type":"text","text":"All existing source headers remain authoritative; this notice does not replace"}
+{"type":"text","text":"them."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Confirmed Non-Identical Adaptations"}
+{"type":"break"}
+{"type":"columns","cells":[" Candidate signal "," Required before publication "," Status "]}
+{"type":"alignment","cells":["---","---","---"]}
+{"type":"row","cells":[" `fxcm_v26.cpp:2419-3326`, English stemmer "," Core `Word` methods, tables, and stemmer steps are range-mapped to pinned paq8px v208 `Word.cpp`, `EnglishStemmer.cpp`, and `EnglishStemmer.hpp`, with local fields, grammar/type tables, exceptions, and integration changes "," CONFIRMED STRUCTURAL CORRESPONDENCE - NOT BYTE IDENTICAL "]}
+{"type":"row","cells":[" `fxcm_v26.cpp:4104-4118`, match-position element "," v208 range correspondence confirmed: history count 3 to 4 and `memmove` to fixed four-entry shift "," CONFIRMED STRUCTURAL CORRESPONDENCE - NOT BYTE IDENTICAL "]}
+{"type":"row","cells":[" `fxcm_v26.cpp:6081-6120`, paq8hp12-derived block "," `paq8hp12.cpp:2698-2723` correspondence and threshold, model, APM, stream, branch, and weight modifications mapped "," CONFIRMED STRUCTURAL CORRESPONDENCE - NOT BYTE IDENTICAL "]}
+{"type":"row","cells":[" `preprocessor.cpp` and `dictionary.cpp`, paq8l/paq8hp12any/paq8px adaptation "," Detection interface, framing, WRT markers/codewords, dictionary loading, word encoding, substring fallback, decode, and case restoration are functionally range-mapped with every local modification class stated "," CONFIRMED STRUCTURAL/ALGORITHMIC CORRESPONDENCE - NOT BYTE IDENTICAL "]}
+{"type":"row","cells":[" Porter2 attribution "," Porter2 algorithmic basis through pinned paq8px v208 is confirmed; incorporation of separate Snowball source code is not established "," CONFIRMED ALGORITHMIC BASIS - SNOWBALL CODE COPY UNPROVEN "]}
+{"type":"break"}
+{"type":"text","text":"The detailed machine-readable range and modification map is"}
+{"type":"text","text":"`docs/submission-source-range-map-20260722.tsv`, SHA-256"}
+{"type":"text","text":"`c1e7ced98a60b308873358a75e85095b7f79f84677de540ca8878dfb075544f8`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Files Included In The Final Source Tree"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The candidate snapshot's complete root `LICENSE` file."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"The official Apache-2.0 text and LLVM exception in"}
+{"type":"text","text":"   `licenses/LLVM-LICENSE.txt` (SHA-256 `8d85c105...afee`)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"The Snowball BSD-3-Clause text in `licenses/SNOWBALL-COPYING.txt` (SHA-256"}
+{"type":"text","text":"   `88080287...a678`) while a separate Snowball source-code incorporation remains unproven."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"`licenses/PAQ-FAMILY-NOTICES.txt` (`2881 B`, SHA-256"}
+{"type":"text","text":"   `4603b1ffd23691af9cf439b1d2f796a9a2260c808e304b4a5ff5fb739f287207`)"}
+{"type":"text","text":"   plus this integrated `THIRD-PARTY-NOTICES.md`."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"The exact source and build scripts used for the submitted binaries."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"A deterministic manifest binding every source, notice, build input, binary, and"}
+{"type":"text","text":"   generated archive by byte size and SHA-256."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"A modification record naming the responsible author and date for this project's"}
+{"type":"text","text":"   changes; no author or prize split may be inferred from the repository alone."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Publication Gate — status"}
+{"type":"break"}
+{"type":"text","text":"The notices and exact license texts are placed in this source tree"}
+{"type":"text","text":"(`licenses/`, hash-verified against the values above), and the canonical"}
+{"type":"text","text":"rebuild is bound to the submitted binaries via `build-manifest.tsv`"}
+{"type":"text","text":"(`candidate_wrapper_sha256 d11595b6…`). The license and reproducibility gates"}
+{"type":"text","text":"are therefore closed for this tree. Remaining open item before submission:"}
+{"type":"text","text":"the explicit authorship/prize-split declaration (see `MODIFICATION-RECORD.md`,"}
+{"type":"text","text":"section \"Authorship and prize split\"). The Snowball caveat above (algorithmic"}
+{"type":"text","text":"basis confirmed, code copy unproven) is retained as an honest statement, with"}
+{"type":"text","text":"the Snowball license text included defensively."}

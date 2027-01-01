@@ -1,6 +1,6 @@
 # Literal-only budget comparison
 
-[Experiment index](../INDEX.md) · [Frozen search contract](results-v1/contract.json) ·
+[Experiment index](../INDEX.doc.jsonl) · [Frozen search contract](results-v1/contract.json) ·
 [Selected packages](selected-v1/summary.json) · [Execution receipt](execution-v1/report.json)
 
 **58 flat literal strings reconstruct all twenty programs in 77 selections at

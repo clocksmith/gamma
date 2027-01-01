@@ -1,0 +1,26 @@
+{"type":"document","version":1,"sha256":"bb5affca341fa510ccc0b620830d9c08bcd2da858eed8d57aace5d71dd3478b1","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC continuous-block multi-update parity"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_v33_libnc_continuous_block_multiupdate_parity_v1`"}
+{"type":"break"}
+{"type":"text","text":"The prior native multi-update test used `block_len=4`, so every update entered"}
+{"type":"text","text":"a new `process_block`, reset persistent memory, and used input zero at state"}
+{"type":"text","text":"zero. The published profile instead retains state across many updates within a"}
+{"type":"text","text":"long block. Test that missing contract by changing only native `block_len` from"}
+{"type":"text","text":"4 to 32 for the same 32-byte, batch-one, four-state miniature."}
+{"type":"break"}
+{"type":"text","text":"The analytic replay carries the preceding truth symbol and `mem_h` across all"}
+{"type":"text","text":"eight updates. Retain the proved concat-RMSNorm backward, tanh GEGLU, gradient"}
+{"type":"text","text":"clipping, and Adam rules. Capture all native post-update parameters, `train_h`,"}
+{"type":"text","text":"and `mem_h` twice."}
+{"type":"break"}
+{"type":"text","text":"Require exact repeated native archive, probability trace, and state files;"}
+{"type":"text","text":"exact repeated analytic tensors; legal aligned probabilities; maximum"}
+{"type":"text","text":"probability and parameter errors at or below `2e-5`; and maximum `train_h` and"}
+{"type":"text","text":"`mem_h` errors at or below `2e-6`. A pass authorizes only the smallest"}
+{"type":"text","text":"source-bound continuous-profile prefix gate. A miss retires this exact carried-"}
+{"type":"text","text":"state contract without block-length, memory-length, width, optimizer, clipping,"}
+{"type":"text","text":"epsilon, or tolerance sweeps."}
+{"type":"break"}
+{"type":"text","text":"The candidate has zero score and forecast credit. Forecast remains"}
+{"type":"text","text":"`109,389,323` bytes and the verified full-1G score remains unknown."}

@@ -1,6 +1,6 @@
 # Per-binding exact-cost naming
 
-[Freeze](FREEZE.md) pushed in `c306b899f`; [review/run receipt](REVIEW.md). [Evidence](evidence/results.json) publishes only metadata. Source bodies, dictionaries, mappings, candidate traces and cases stay private.
+[Freeze](FREEZE.doc.jsonl) pushed in `c306b899f`; [review/run receipt](REVIEW.doc.jsonl). [Evidence](evidence/results.json) publishes only metadata. Source bodies, dictionaries, mappings, candidate traces and cases stay private.
 
 Development-ready selection: **['scope_joint', 256]**. This is offline optimization supplied with a known program. It establishes neither autonomous assembly nor fresh generalization.
 

@@ -1,0 +1,37 @@
+{"type":"document","version":1,"sha256":"ec67e700d630c571fc09ebb23a35db06f504c712e86aac931b82de0d93b07cce","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"BF-1 Solution: Amortized Prior-Block Fibers"}
+{"type":"break"}
+{"type":"text","text":"Equality of fixed-length block contents is an equivalence relation, so its"}
+{"type":"text","text":"classes form the unique disjoint partition."}
+{"type":"break"}
+{"type":"text","text":"For fixed cardinality \\(k\\), all candidate sets pay the same descriptor and"}
+{"type":"text","text":"rank prices. If a selected block has smaller cost than an unselected block,"}
+{"type":"text","text":"exchanging them increases the saving. Repeated exchanges prove that the"}
+{"type":"text","text":"top-\\(k\\) costs are optimal. Sorting by decreasing cost and then increasing"}
+{"type":"text","text":"index makes the choice canonical."}
+{"type":"break"}
+{"type":"text","text":"Let \\(P_k\\) be the prefix sum of those sorted costs. The best nonempty class"}
+{"type":"text","text":"value is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\max_{1\\le k<m}\\left(P_k-d-"}
+{"type":"text","text":"\\left\\lceil\\log_2{B-1\\choose k}\\right\\rceil\\right)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Compare it with the empty value zero. Prefer the empty choice on a zero tie,"}
+{"type":"text","text":"and otherwise the least \\(k\\) attaining the maximum. This is the deterministic"}
+{"type":"text","text":"inclusion-minimal class optimum."}
+{"type":"break"}
+{"type":"text","text":"Different content classes contain disjoint block positions, and their stated"}
+{"type":"text","text":"prices do not interact. Therefore summing the independent class optima is"}
+{"type":"text","text":"globally optimal for this code family."}
+{"type":"break"}
+{"type":"text","text":"Decode every selected target subset first. Scan aligned block positions."}
+{"type":"text","text":"An unselected position consumes one literal block. A selected target copies"}
+{"type":"text","text":"the already decoded first class occurrence. The first occurrence cannot be a"}
+{"type":"text","text":"target, and every copied block has identical contents. Finally append the"}
+{"type":"text","text":"literal tail. Induction over block positions proves exact reconstruction."}
+{"type":"break"}
+{"type":"text","text":"Hashing blocks constructs classes in expected \\(O(B)\\) time. Sorting all"}
+{"type":"text","text":"class targets costs \\(O(B\\log B)\\) in the worst case. Prefix scans are linear."}
+{"type":"text","text":"The representation and reconstruction use \\(O(B)\\) storage."}

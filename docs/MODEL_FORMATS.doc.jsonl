@@ -1,0 +1,14 @@
+{"type":"document","version":1,"sha256":"9378877e70e489812e42707ba7c130503ee2fe3344ed346fc76f9563cb19b71c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Model Formats & Engines"}
+{"type":"break"}
+{"type":"columns","cells":[" Engine            "," Model Formats                      "," Inference Library          "," Notes                                  "]}
+{"type":"alignment","cells":["-------------------","------------------------------------","----------------------------","----------------------------------------"]}
+{"type":"row","cells":[" PyTorch           "," HF Transformers (`.bin`, `.safetensors`) "," `torch`, `transformers`    "," Optional `bitsandbytes`/`accelerate`   "]}
+{"type":"row","cells":[" PyTorch CUDA      "," HF Transformers (`.bin`, `.safetensors`) "," `torch`, `transformers`    "," GPU accel; same formats as PyTorch     "]}
+{"type":"row","cells":[" MLX / MLX GPU     "," MLX-format HF models               "," `mlx`, `mlx-lm`            "," Apple Silicon only                     "]}
+{"type":"row","cells":[" LlamaCpp          "," GGUF                                "," `llama-cpp-python`         "," Metal/CUDA/Vulkan/CPU (build-dependent)"]}
+{"type":"row","cells":[" vLLM              "," HF-style (`.bin`, `.safetensors`, AWQ, GPTQ) "," `vllm`                     "," CUDA required                          "]}
+{"type":"row","cells":[" ONNX              "," ONNX + HF tokenizer                 "," `onnxruntime`              "," CPU/CUDA/CoreML/DirectML providers     "]}
+{"type":"row","cells":[" TensorFlow        "," TensorFlow/Keras HF models          "," `tensorflow`               "," Limited LLM availability               "]}
+{"type":"row","cells":[" JAX/Flax          "," HF Flax checkpoints                  "," `jax`, `flax`              "," CPU/TPU; some tracing issues           "]}
+{"type":"row","cells":[" Ollama            "," Ollama server models (HTTP)         "," `requests` to Ollama API   "," Logits limited; not for game/mind-meld "]}

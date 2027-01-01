@@ -45,14 +45,14 @@ This repository is a **prototype**, not a manufactured or published product.
 - The excluded Tactic module retains its complete contract in
   [Optional Tactic Rules](dist/review/docs/optional-tactics.md).
 - Current rationale and implementation boundaries are recorded in
-  [`docs/design-decisions.md`](docs/design-decisions.md).
+  [`docs/design-decisions.md`](docs/design-decisions.doc.jsonl).
 - Defect investigation, containment, regression, and closure rules are in
-  [`docs/defect-investigation-and-closure.md`](docs/defect-investigation-and-closure.md).
+  [`docs/defect-investigation-and-closure.md`](docs/defect-investigation-and-closure.doc.jsonl).
 - Physical and automated evidence share one protocol in
-  [`docs/playtesting-and-evidence.md`](docs/playtesting-and-evidence.md).
+  [`docs/playtesting-and-evidence.md`](docs/playtesting-and-evidence.doc.jsonl).
 - Manufacturing, publishing, legal, and cost research is a dated advisory
   recommendation—not game doctrine or a product commitment—in
-  [`docs/manufacturing-and-publishing-study.md`](docs/manufacturing-and-publishing-study.md).
+  [`docs/manufacturing-and-publishing-study.md`](docs/manufacturing-and-publishing-study.doc.jsonl).
 - The browser prototype lives in [`web/`](web/).
 - Machine-readable content lives in [`dist/runtime/`](dist/runtime/).
 - The canonical semantic content graph lives in [`content/`](content/README.md);
@@ -66,7 +66,7 @@ This repository is a **prototype**, not a manufactured or published product.
   separate rules. Never author directly in generated directories.
 - The sole lore authority, editorial backlog, research boundary, Era placement,
   and writing contract live in
-  the internal author bible [`world.md`](world.md). Player components and the
+  the internal author bible [`world.md`](world.doc.jsonl). Player components and the
   companion receive only selected passages and labeled copy through `loreRef`. Its
   machine-enforced scenario, surface, copy, mechanic, and deployment projection
   is [`dist/contracts/era-situation-ledger.json`](dist/contracts/era-situation-ledger.json).
@@ -74,9 +74,9 @@ This repository is a **prototype**, not a manufactured or published product.
   [`dist/runtime/content-manifest.json`](dist/runtime/content-manifest.json).
 - Player personas, CLI-backed decision policies, Monte Carlo execution, and
   replay are documented in
-  [`docs/simulation-and-player-strategies.md`](docs/simulation-and-player-strategies.md).
+  [`docs/simulation-and-player-strategies.md`](docs/simulation-and-player-strategies.doc.jsonl).
 - Balance, counter-strategy, exploitability, and promotion gates are defined in
-  [`docs/balance-and-exploitability.md`](docs/balance-and-exploitability.md).
+  [`docs/balance-and-exploitability.md`](docs/balance-and-exploitability.doc.jsonl).
 
 The [release declaration](versions/current-release.json) identifies the last frozen
 release. Current authoring uses the user-selected `shared-hex-orgs-v1` redesign;
@@ -85,7 +85,7 @@ browser runs establish implementation, not human teachability or strategic depth
 
 ## Folder Map
 
-- [`world.md`](world.md), [`rules.md`](rules.md), and [`ui.json`](ui.json) own lore, play instructions, and browser wording.
+- [`world.md`](world.doc.jsonl), [`rules.md`](rules.doc.jsonl), and [`ui.json`](ui.json) own lore, play instructions, and browser wording.
 - [`components/`](components/) contains mechanical records with rule wording, Markdown prose references, and scenario links; deferred modules live under `experimental/components/`.
 - [`content/`](content/README.md) contains build declarations, reference templates, shared variables, simulation copy, and numeric provenance.
 - [`physical/`](physical/README.md) owns component form and state encoding. The supported box inventory is generated from `rules.md`.

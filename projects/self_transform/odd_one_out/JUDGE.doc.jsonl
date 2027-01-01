@@ -1,0 +1,18 @@
+{"type":"document","version":1,"sha256":"edd656daa74fde26203eb25da8dcb6ee48292ef73636697c9d48d427a5536469","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Contract for judging odd-one-out puzzles"}
+{"type":"break"}
+{"type":"text","text":"You receive a file of puzzles. Each has an `id` and five words. It has no answers. Four of the five words share a category and one does not."}
+{"type":"break"}
+{"type":"text","text":"For each puzzle decide which single word does not belong, and name the category of the other four. Consider meaning, grammar and spelling. If two or more words could each be defended as the outlier, or you cannot find a category, answer `unclear`."}
+{"type":"break"}
+{"type":"text","text":"Do not read other files in this repository. Do not look anything up."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Output"}
+{"type":"break"}
+{"type":"text","text":"Write one JSON object at the path you are given. Keys are the puzzle ids. Each value has `answer`, one of the five words or `unclear`, and `category`, a few words."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"json"}
+{"type":"code","text":"{\"c01-01\": {\"answer\": \"grape\", \"category\": \"citrus fruits\"}, \"c01-02\": {\"answer\": \"unclear\", \"category\": \"\"}}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Report only the output path and how many puzzles you marked unclear."}

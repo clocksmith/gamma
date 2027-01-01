@@ -1,0 +1,19 @@
+{"type":"document","version":1,"sha256":"f7280ba75dfcabea1d5ed43542adcd95b8d952a35335883a7bd18f9e71655812","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Done: Six-Bit blind encodings"}
+{"type":"break"}
+{"type":"text","text":"The 6-file instance is A08 (six three.js files, 10,367 bytes, 73 characters) under `L = 160`. Neither"}
+{"type":"text","text":"solver closed it in 30 minutes on one core (Apple Silicon, 24 GB). These are the best bounds:"}
+{"type":"break"}
+{"type":"columns","cells":[" Solver (encoding) "," Lower bound "," Upper bound "," Notes "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," --- "]}
+{"type":"row","cells":[" RoundingSat `d4edbf7` + SoPlex, default hybrid mode (OPB) "," **70** (reached at 1,533 s) "," 299 "," 10.8 GB peak RSS; 2,084 s wall including parse. Run without proof logging because the disk had 9 GB free "]}
+{"type":"row","cells":[" certified-cgss `7b49f63`, `-lxamW -T 1,16 -E 50,50` (WCNF) "," 59 "," none "," 2.1 GB RSS; no solution within 1,800 s "]}
+{"type":"break"}
+{"type":"field","key":"Best bounds from these encodings","space":" ","value":"**70 <= optimum <= 299**. The 299-entry dictionary"}
+{"type":"text","text":"(`out/rs-A08-L160.dict.json`, not committed) replays under `sbenc.reference`: every file parses, every"}
+{"type":"text","text":"entry is eligible, and the longest entry is 160 bytes. The lower bound of 70 is RoundingSat's own"}
+{"type":"text","text":"claim. It was not proof-logged in this run, so it is **uncertified**. Proof logging and VeriPB"}
+{"type":"text","text":"checking are exercised on the small tests (every proof produced verified). A certified 30-minute run"}
+{"type":"text","text":"on A08 needs disk for the proof log."}
+{"type":"break"}
+{"type":"field","key":"Commands","space":" ","value":"see README.md (`encode`, then `roundingsat ... --time-limit=1800`, then `decode`)."}

@@ -1,10 +1,10 @@
 # Switch checks after reading a draft
 
-**[Eight cached examples led with 52/64](RESULT.md)** against 45/64 for four checks applied after a single reading. The checks can be loaded and removed independently. The quality gate failed.
+**[Eight cached examples led with 52/64](RESULT.doc.jsonl)** against 45/64 for four checks applied after a single reading. The checks can be loaded and removed independently. The quality gate failed.
 
 This open study asks whether a resident Reploid session can examine a draft once, then answer several different review questions with small independent files. It compares that design to application code, nearest examples, and four prompting strategies. Every item is fictional. No draft leaves the private session. The routine has no permission to send an answer or certify evidence.
 
-[Task](CONTRACT.md) · [Prospective rules](PLAN.md) · [Program and data hashes](FREEZE.sha256)
+[Task](CONTRACT.doc.jsonl) · [Prospective rules](PLAN.doc.jsonl) · [Program and data hashes](FREEZE.sha256)
 
 ## Recount before running a model
 
@@ -15,7 +15,7 @@ shasum -a 256 -c -s EVIDENCE.sha256
 python3 -B regrade.py
 ~~~
 
-The [kit](KIT.md) includes both raw sample files and can recompute all reader outputs offline. To verify the full run, extract that archive separately and point RUNS at its receipts folder. Use the same checkout, Python and Node, enable assertions and run from this directory.
+The [kit](KIT.doc.jsonl) includes both raw sample files and can recompute all reader outputs offline. To verify the full run, extract that archive separately and point RUNS at its receipts folder. Use the same checkout, Python and Node, enable assertions and run from this directory.
 
 ~~~sh
 python3 -B report.py "$RUNS"

@@ -3,7 +3,7 @@
 Owner-authorized single run (contract in [contract.json](contract.json)) of
 `algsolve/synth/bits_pilot.py` at `2acbb6f57` on Jupiter (host 128, CPU, torch
 2.12.1+rocm7.2). Training on the 61 qualified development_fit targets of
-[the step 1 manifest](../bits-step1-20261112/TARGET-MANIFEST.md) with the
+[the step 1 manifest](../bits-step1-20261112/TARGET-MANIFEST.doc.jsonl) with the
 pilot's frozen configuration: 400 full-batch AdamW steps, seed 17, width 64, two
 layers, lr 0.001, minimum loss over qualified alternatives, retrieval memory
 from the 61 fit target graphs only. Held-out payloads were not used in

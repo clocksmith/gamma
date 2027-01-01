@@ -1,0 +1,108 @@
+{"type":"document","version":1,"sha256":"717ba0295ede796d8781c3eced08ef181b0bf7953bf631ed6be1ce80a45620d6","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Optimizing the placement rule on observed Inkling histograms"}
+{"type":"break"}
+{"type":"text","text":"Each number of changes below is the average over the 16 common shifts of the requested label. A through D correspond to releases 1, 2, 6 and 9. The floor is an integer certificate divided by 16. Fit is the price of an explicit decoder. Fixed is the original rule and Product has the best of all 14 groups by shape. The last column asks whether a saving of one million is feasible against Product."}
+{"type":"break"}
+{"type":"columns","cells":[" State "," Floor "," Fit "," Fixed "," Product "," Fit saving "," Maximum possible saving at most "," Million "]}
+{"type":"alignment","cells":["---","---","---","---","---","---","---","---"]}
+{"type":"row","cells":[" A "," 225,293,368.1250 "," 225,293,553.1875 "," 225,496,378.7500 "," 226,046,848.4375 "," 753,295.2500 "," 753,480.3125 "," excluded "]}
+{"type":"row","cells":[" B "," 243,976,371.9375 "," 243,976,717.0625 "," 244,059,055.4375 "," 246,236,541.6250 "," 2,259,824.5625 "," 2,260,169.6875 "," witness "]}
+{"type":"row","cells":[" AB "," 244,054,064.1875 "," 244,054,522.0625 "," 244,136,871.5625 "," 246,317,381.5625 "," 2,262,859.5000 "," 2,263,317.3750 "," witness "]}
+{"type":"row","cells":[" C "," 254,519,362.2500 "," 254,523,861.8125 "," 254,629,452.3125 "," 257,374,475.4375 "," 2,850,613.6250 "," 2,855,113.1875 "," witness "]}
+{"type":"row","cells":[" AC "," 254,522,509.1875 "," 254,526,023.9375 "," 254,619,384.0000 "," 257,420,171.3125 "," 2,894,147.3750 "," 2,897,662.1250 "," witness "]}
+{"type":"row","cells":[" BC "," 254,320,206.1250 "," 254,321,282.8125 "," 254,363,775.8125 "," 257,335,855.1875 "," 3,014,572.3750 "," 3,015,649.0625 "," witness "]}
+{"type":"row","cells":[" ABC "," 254,401,455.3125 "," 254,402,506.2500 "," 254,445,289.8750 "," 257,419,707.5000 "," 3,017,201.2500 "," 3,018,252.1875 "," witness "]}
+{"type":"row","cells":[" D "," 245,361,951.6875 "," 245,362,284.3750 "," 245,433,394.8125 "," 247,736,646.5000 "," 2,374,362.1250 "," 2,374,694.8125 "," witness "]}
+{"type":"row","cells":[" AD "," 245,432,740.0000 "," 245,433,054.7500 "," 245,504,247.4375 "," 247,807,690.3750 "," 2,374,635.6250 "," 2,374,950.3750 "," witness "]}
+{"type":"row","cells":[" BD "," 245,494,298.2500 "," 245,494,781.6250 "," 245,564,834.3125 "," 247,870,780.3125 "," 2,375,998.6875 "," 2,376,482.0625 "," witness "]}
+{"type":"row","cells":[" ABD "," 245,555,758.9375 "," 245,556,313.1250 "," 245,626,517.1250 "," 247,932,309.3125 "," 2,375,996.1875 "," 2,376,550.3750 "," witness "]}
+{"type":"row","cells":[" CD "," 255,710,859.6875 "," 255,712,332.8125 "," 255,744,516.4375 "," 258,836,762.0625 "," 3,124,429.2500 "," 3,125,902.3750 "," witness "]}
+{"type":"row","cells":[" ACD "," 255,785,379.3750 "," 255,786,729.8750 "," 255,819,172.1250 "," 258,911,132.2500 "," 3,124,402.3750 "," 3,125,752.8750 "," witness "]}
+{"type":"row","cells":[" BCD "," 255,849,050.7500 "," 255,850,448.1250 "," 255,882,606.6250 "," 258,976,282.0000 "," 3,125,833.8750 "," 3,127,231.2500 "," witness "]}
+{"type":"row","cells":[" ABCD "," 255,910,381.0625 "," 255,912,008.4375 "," 255,944,188.5000 "," 259,038,869.0625 "," 3,126,860.6250 "," 3,128,488.0000 "," witness "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Bounds and reuse"}
+{"type":"break"}
+{"type":"text","text":"For the first two columns, excess is an upper bound as a percentage of the optimum. A different rule can be chosen on each row. The last two columns instead apply the **same 86 bytes** learned on A to every distribution. A positive saving means the new rule used fewer changes than Fixed."}
+{"type":"break"}
+{"type":"columns","cells":[" State "," Fixed excess "," Fit excess "," Open gap "," Learned on A "," Saved vs fixed "]}
+{"type":"alignment","cells":["---","---","---","---","---","---"]}
+{"type":"row","cells":[" A "," 0.090109% "," 0.000082% "," 185.0625 "," 225,293,553.1875 "," 202,825.5625 "]}
+{"type":"row","cells":[" B "," 0.033890% "," 0.000141% "," 345.1250 "," 243,979,092.0000 "," 79,963.4375 "]}
+{"type":"row","cells":[" AB "," 0.033930% "," 0.000188% "," 457.8750 "," 244,057,325.4375 "," 79,546.1250 "]}
+{"type":"row","cells":[" C "," 0.043254% "," 0.001768% "," 4,499.5625 "," 254,565,986.3125 "," 63,466.0000 "]}
+{"type":"row","cells":[" AC "," 0.038061% "," 0.001381% "," 3,514.7500 "," 254,561,693.5000 "," 57,690.5000 "]}
+{"type":"row","cells":[" BC "," 0.017132% "," 0.000423% "," 1,076.6875 "," 254,335,053.4375 "," 28,722.3750 "]}
+{"type":"row","cells":[" ABC "," 0.017230% "," 0.000413% "," 1,050.9375 "," 254,416,318.5625 "," 28,971.3125 "]}
+{"type":"row","cells":[" D "," 0.029117% "," 0.000136% "," 332.6875 "," 245,363,763.3125 "," 69,631.5000 "]}
+{"type":"row","cells":[" AD "," 0.029135% "," 0.000128% "," 314.7500 "," 245,434,664.3125 "," 69,583.1250 "]}
+{"type":"row","cells":[" BD "," 0.028732% "," 0.000197% "," 483.3750 "," 245,495,960.8750 "," 68,873.4375 "]}
+{"type":"row","cells":[" ABD "," 0.028816% "," 0.000226% "," 554.1875 "," 245,557,497.6875 "," 69,019.4375 "]}
+{"type":"row","cells":[" CD "," 0.013162% "," 0.000576% "," 1,473.1250 "," 255,725,199.6875 "," 19,316.7500 "]}
+{"type":"row","cells":[" ACD "," 0.013211% "," 0.000528% "," 1,350.5000 "," 255,800,468.9375 "," 18,703.1875 "]}
+{"type":"row","cells":[" BCD "," 0.013115% "," 0.000546% "," 1,397.3750 "," 255,863,239.7500 "," 19,366.8750 "]}
+{"type":"row","cells":[" ABCD "," 0.013211% "," 0.000636% "," 1,627.3750 "," 255,924,882.2500 "," 19,306.2500 "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The three fitted pieces"}
+{"type":"break"}
+{"type":"text","text":"The number denotes the count of ternary axes. The link gives the full conditional program and dual certificate. LP and MIP statuses are the numerical solver status or a dash when skipped. Only independent integer checks can close a gap."}
+{"type":"break"}
+{"type":"columns","cells":[" State "," Shape "," Choice "," LP "," MIP "," Gap "," Bytes "," Solve s "]}
+{"type":"alignment","cells":["---","---","---","---","---","---","---","---"]}
+{"type":"row","cells":[" [A](prices/t2-state01.json) "," 2 "," restricted "," 0 "," 0 "," 20.6875 "," 18 "," 0.020 "]}
+{"type":"row","cells":[" [B](prices/t2-state02.json) "," 2 "," restricted "," 0 "," 0 "," 87.1875 "," 18 "," 0.014 "]}
+{"type":"row","cells":[" [AB](prices/t2-state03.json) "," 2 "," linear "," 0 "," — "," 0.0000 "," 18 "," 0.003 "]}
+{"type":"row","cells":[" [C](prices/t2-state04.json) "," 2 "," linear "," 0 "," — "," 0.0000 "," 18 "," 0.002 "]}
+{"type":"row","cells":[" [AC](prices/t2-state05.json) "," 2 "," linear "," 0 "," — "," 0.0000 "," 18 "," 0.002 "]}
+{"type":"row","cells":[" [BC](prices/t2-state06.json) "," 2 "," restricted "," 0 "," 0 "," 53.6875 "," 18 "," 0.014 "]}
+{"type":"row","cells":[" [ABC](prices/t2-state07.json) "," 2 "," linear "," 0 "," — "," 0.0000 "," 18 "," 0.002 "]}
+{"type":"row","cells":[" [D](prices/t2-state08.json) "," 2 "," restricted "," 0 "," 0 "," 0.1875 "," 18 "," 0.011 "]}
+{"type":"row","cells":[" [AD](prices/t2-state09.json) "," 2 "," restricted "," 0 "," 0 "," 96.5625 "," 18 "," 0.020 "]}
+{"type":"row","cells":[" [BD](prices/t2-state10.json) "," 2 "," restricted "," 0 "," 0 "," 79.4375 "," 18 "," 0.014 "]}
+{"type":"row","cells":[" [ABD](prices/t2-state11.json) "," 2 "," restricted "," 0 "," 0 "," 75.8125 "," 18 "," 0.017 "]}
+{"type":"row","cells":[" [CD](prices/t2-state12.json) "," 2 "," linear "," 0 "," — "," 0.0000 "," 18 "," 0.002 "]}
+{"type":"row","cells":[" [ACD](prices/t2-state13.json) "," 2 "," linear "," 0 "," — "," 0.0000 "," 18 "," 0.003 "]}
+{"type":"row","cells":[" [BCD](prices/t2-state14.json) "," 2 "," linear "," 0 "," — "," 0.0000 "," 18 "," 0.002 "]}
+{"type":"row","cells":[" [ABCD](prices/t2-state15.json) "," 2 "," linear "," 0 "," — "," 0.0000 "," 18 "," 0.002 "]}
+{"type":"row","cells":[" [A](prices/t3-state01.json) "," 3 "," symmetry "," 0 "," — "," 0.0000 "," 27 "," 0.030 "]}
+{"type":"row","cells":[" [B](prices/t3-state02.json) "," 3 "," symmetry "," 0 "," — "," 0.0000 "," 27 "," 0.023 "]}
+{"type":"row","cells":[" [AB](prices/t3-state03.json) "," 3 "," symmetry "," 0 "," — "," 0.0000 "," 27 "," 0.025 "]}
+{"type":"row","cells":[" [C](prices/t3-state04.json) "," 3 "," symmetry "," 0 "," — "," 0.0000 "," 27 "," 0.031 "]}
+{"type":"row","cells":[" [AC](prices/t3-state05.json) "," 3 "," symmetry "," 0 "," 0 "," 0.1875 "," 27 "," 0.143 "]}
+{"type":"row","cells":[" [BC](prices/t3-state06.json) "," 3 "," symmetry "," 0 "," 0 "," 0.2500 "," 27 "," 0.411 "]}
+{"type":"row","cells":[" [ABC](prices/t3-state07.json) "," 3 "," symmetry "," 0 "," — "," 0.0000 "," 27 "," 0.024 "]}
+{"type":"row","cells":[" [D](prices/t3-state08.json) "," 3 "," symmetry "," 0 "," — "," 0.0000 "," 27 "," 0.024 "]}
+{"type":"row","cells":[" [AD](prices/t3-state09.json) "," 3 "," symmetry "," 0 "," — "," 0.0000 "," 27 "," 0.024 "]}
+{"type":"row","cells":[" [BD](prices/t3-state10.json) "," 3 "," symmetry "," 0 "," — "," 0.0000 "," 27 "," 0.023 "]}
+{"type":"row","cells":[" [ABD](prices/t3-state11.json) "," 3 "," symmetry "," 0 "," — "," 0.0000 "," 27 "," 0.029 "]}
+{"type":"row","cells":[" [CD](prices/t3-state12.json) "," 3 "," symmetry "," 0 "," 0 "," 0.1875 "," 27 "," 0.209 "]}
+{"type":"row","cells":[" [ACD](prices/t3-state13.json) "," 3 "," symmetry "," 0 "," — "," 0.0000 "," 27 "," 0.024 "]}
+{"type":"row","cells":[" [BCD](prices/t3-state14.json) "," 3 "," symmetry "," 0 "," — "," 0.0000 "," 27 "," 0.023 "]}
+{"type":"row","cells":[" [ABCD](prices/t3-state15.json) "," 3 "," symmetry "," 0 "," — "," 0.0000 "," 27 "," 0.029 "]}
+{"type":"row","cells":[" [A](prices/t4-state01.json) "," 4 "," restricted "," 0 "," 0 "," 164.3750 "," 41 "," 4.091 "]}
+{"type":"row","cells":[" [B](prices/t4-state02.json) "," 4 "," restricted "," 0 "," 0 "," 257.9375 "," 41 "," 5.384 "]}
+{"type":"row","cells":[" [AB](prices/t4-state03.json) "," 4 "," restricted "," 0 "," 0 "," 457.8750 "," 41 "," 6.522 "]}
+{"type":"row","cells":[" [C](prices/t4-state04.json) "," 4 "," restricted "," 0 "," 0 "," 4,499.5625 "," 41 "," 8.701 "]}
+{"type":"row","cells":[" [AC](prices/t4-state05.json) "," 4 "," restricted "," 0 "," 0 "," 3,514.5625 "," 41 "," 9.123 "]}
+{"type":"row","cells":[" [BC](prices/t4-state06.json) "," 4 "," restricted "," 0 "," 0 "," 1,022.7500 "," 41 "," 7.938 "]}
+{"type":"row","cells":[" [ABC](prices/t4-state07.json) "," 4 "," restricted "," 0 "," 0 "," 1,050.9375 "," 41 "," 8.324 "]}
+{"type":"row","cells":[" [D](prices/t4-state08.json) "," 4 "," symmetry "," 0 "," 0 "," 332.5000 "," 41 "," 6.197 "]}
+{"type":"row","cells":[" [AD](prices/t4-state09.json) "," 4 "," restricted "," 0 "," 0 "," 218.1875 "," 41 "," 3.962 "]}
+{"type":"row","cells":[" [BD](prices/t4-state10.json) "," 4 "," restricted "," 0 "," 0 "," 403.9375 "," 41 "," 5.317 "]}
+{"type":"row","cells":[" [ABD](prices/t4-state11.json) "," 4 "," restricted "," 0 "," 0 "," 478.3750 "," 41 "," 7.050 "]}
+{"type":"row","cells":[" [CD](prices/t4-state12.json) "," 4 "," restricted "," 0 "," 0 "," 1,472.9375 "," 41 "," 7.524 "]}
+{"type":"row","cells":[" [ACD](prices/t4-state13.json) "," 4 "," restricted "," 0 "," 0 "," 1,350.5000 "," 41 "," 8.444 "]}
+{"type":"row","cells":[" [BCD](prices/t4-state14.json) "," 4 "," restricted "," 0 "," 0 "," 1,397.3750 "," 41 "," 8.682 "]}
+{"type":"row","cells":[" [ABCD](prices/t4-state15.json) "," 4 "," restricted "," 0 "," 0 "," 1,627.3750 "," 41 "," 8.702 "]}
+{"type":"break"}
+{"type":"text","text":"Training took 107.781 seconds in one CPU process with peak RSS of 741,294,080 bytes. This excludes the independent certificate checker. No new model evaluation was involved."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gates"}
+{"type":"break"}
+{"type":"columns","cells":[" Gate "," Result "]}
+{"type":"alignment","cells":["---","---"]}
+{"type":"row","cells":[" Million on A "," excluded "]}
+{"type":"row","cells":[" Fixed within 0.25% everywhere "," True "]}
+{"type":"row","cells":[" Fit within 0.25% everywhere "," True "]}
+{"type":"row","cells":[" Strict savings on all fourteen other distributions with A alone "," True "]}
+{"type":"row","cells":[" Number of states with zero gap "," 0 "]}

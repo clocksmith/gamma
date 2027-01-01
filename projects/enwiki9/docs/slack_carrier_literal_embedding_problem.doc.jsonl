@@ -1,0 +1,60 @@
+{"type":"document","version":1,"sha256":"9a1c8f141dc46ebe7032446ad42c4436f0ed71751e07450ad5181979cb8db077","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Slack-Carrier Literal Embedding"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Status"}
+{"type":"break"}
+{"type":"text","text":"`SCLE-1` is an independent finite-object problem. It embeds a fixed literal in"}
+{"type":"text","text":"unused alignment slack of an existing framed member, so wrapper source can"}
+{"type":"text","text":"read the literal without adding a new frame block."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Definitions"}
+{"type":"break"}
+{"type":"text","text":"Let a finite container consist of fixed \\(B\\)-byte headers followed by member"}
+{"type":"text","text":"payloads padded to multiples of \\(B\\). A member \\(M\\) has logical length \\(s\\)"}
+{"type":"text","text":"and occupies"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"B\\left\\lceil\\frac{s}{B}\\right\\rceil"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"payload bytes. Its unused slack is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"p=B\\left\\lceil\\frac{s}{B}\\right\\rceil-s."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Let \\(L\\) be a literal and \\(E(M,L)\\) a deterministic extension with"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"|E(M,L)|\\le p."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Assume the consumer of \\(M\\) ignores the extension semantically, while a"}
+{"type":"text","text":"wrapper can recover \\(L\\) from a unique marker in the extended bytes. The"}
+{"type":"text","text":"container is subsequently encoded by a deterministic injective codec \\(C\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Construct the extended member header, checksum, payload, and padding while"}
+{"type":"text","text":"   preserving total container length and every byte outside the member header"}
+{"type":"text","text":"   and allocated payload block."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Prove exact container decoding and literal recovery."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"State sufficient conditions under which the original consumer has"}
+{"type":"text","text":"   identical behavior on \\(M\\) and \\(E(M,L)\\)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Prove wrapper equivalence when the source literal is replaced by the"}
+{"type":"text","text":"   recovered carrier literal."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Derive the exact package change after globally re-encoding the modified"}
+{"type":"text","text":"   container with \\(C\\)."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Explain why unchanged container length does not imply unchanged compressed"}
+{"type":"text","text":"   length."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Give a finite certificate and the additional native evidence required for"}
+{"type":"text","text":"   compression-score transfer."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen intended instance"}
+{"type":"break"}
+{"type":"text","text":"The container is the `819200`-byte NNCP source tar. `Makefile` has logical"}
+{"type":"text","text":"length `788` and `236` bytes of slack in its allocated tar data block. The"}
+{"type":"text","text":"carrier is a Make comment containing the `140`-byte evaluated CFLAGS literal."}
+{"type":"text","text":"The parent compressed payload is the exact minimum of a committed 377-member"}
+{"type":"text","text":"XZ family."}
+{"type":"break"}

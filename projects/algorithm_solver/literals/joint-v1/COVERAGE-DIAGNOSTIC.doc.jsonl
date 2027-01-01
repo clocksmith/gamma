@@ -1,0 +1,128 @@
+{"type":"document","version":1,"sha256":"ba2f1ad4375cd60bded4586c4df62042300d94fccb418b39be15d8de2b9a6ba3","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Coverage diagnosis before another fit"}
+{"type":"break"}
+{"type":"text","text":"`coverage_diagnostics.py` explains retained dictionaries or audits the full current"}
+{"type":"text","text":"candidate pool. It never fits a dictionary, rewrites a source, executes a candidate,"}
+{"type":"text","text":"assigns a split or creates qualification. Source acquisition uses the same pinned"}
+{"type":"text","text":"fitting-input owner and live per-open service gate. Keep private output outside"}
+{"type":"field","key":"public Git","space":" ","value":"it contains per-source hashes, offsets and hashed missing spans."}
+{"type":"break"}
+{"type":"text","text":"The Acorn observer optionally emits code-point token intervals/categories and"}
+{"type":"text","text":"descriptive structural features, without token values. Default fitting output and"}
+{"type":"text","text":"proposal behavior are unchanged. Whole lexical boundaries remain enforced for"}
+{"type":"text","text":"human-oriented pools; compression controls retain their separate policy."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 projects/algorithm_solver/literals/joint-v1/coverage_diagnostics.py \\"}
+{"type":"code","text":"  --config /absolute/private/fitting-config.json --config-sha256 CONFIG_SHA256 \\"}
+{"type":"code","text":"  --node /absolute/existing/node --node-sha256 NODE_SHA256 \\"}
+{"type":"code","text":"  --comparison /absolute/private/retained-comparison \\"}
+{"type":"code","text":"  --comparison-pool-sha256 RETAINED_CANDIDATE_POOLS_SHA256 \\"}
+{"type":"code","text":"  --output /absolute/private/new-diagnostic"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For current proposals, replace the comparison arguments with `--pool-only`."}
+{"type":"text","text":"Retained pools are independently pinned and checked against actual source witnesses;"}
+{"type":"text","text":"they are not silently replaced by a newer miner. Pool-only mode records no selected"}
+{"type":"text","text":"dictionary and cannot report a measured search gap. A supervisor must enforce a"}
+{"type":"text","text":"wall bound and the applicable memory policy. Each source is limited to 32768 code"}
+{"type":"text","text":"points and 200000 matching occurrence edges per graph; exceeding a limit fails"}
+{"type":"text","text":"explicitly. Sampled RSS monitoring is not a hard aggregate memory cap."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What the evidence means"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Full-pool parsing is an unlimited-dictionary relaxation. Failure explains this"}
+{"type":"text","text":"  pool; it is not an impossibility result for all legal literals or programs."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A complete minimum-selection path using at most K distinct entries is an"}
+{"type":"text","text":"  individual constructive witness. An over-budget minimum path does not prove"}
+{"type":"text","text":"  infeasibility: a longer path can use fewer distinct entries."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A character covered by only one candidate literal forces that literal. For"}
+{"type":"text","text":"  alternatives, intersect forced sets before unioning across problems. This is a"}
+{"type":"text","text":"  necessary shared-entry lower bound for the full-pool-representable subset."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Unioning one complete path per problem gives a constructive shared-entry upper"}
+{"type":"text","text":"  bound for that subset. A lower bound below K and upper bound above K leave the"}
+{"type":"text","text":"  K-entry question unresolved. Neither bound drops failed programs from the full"}
+{"type":"text","text":"  denominator or establishes compactness/human usability."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Unsupported spans distinguish identifiers, numbers, keywords, strings, regular"}
+{"type":"text","text":"  expressions, operators, syntax, comments and layout. Every-character occurrence"}
+{"type":"text","text":"  coverage can still fail to form a connected segmentation; the diagnostic reports"}
+{"type":"text","text":"  this separately rather than treating covered positions as a complete program."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The retained 250-source failure"}
+{"type":"break"}
+{"type":"text","text":"The [retained-pool audit](development-replay-v1/retained-coverage-diagnostic.json)"}
+{"type":"text","text":"rechecks the original constrained comparison on the same 250 exposed JavaScript"}
+{"type":"text","text":"fit sources. The combined human pool with punctuation fallback can represent only"}
+{"type":"text","text":"127/250 even with every candidate available. Of the other123,102 lack candidate"}
+{"type":"text","text":"text,9 fail only because of lexical boundaries, and12 have overlapping occurrences"}
+{"type":"text","text":"but no complete path. At eight bits,43 are selected and84 uncovered programs have"}
+{"type":"text","text":"individual <=256-entry witnesses. This is not a shared-dictionary feasibility proof."}
+{"type":"break"}
+{"type":"text","text":"For that combined pool, unsupported character counts are165 identifier,339 number,"}
+{"type":"text","text":"651 keyword,310 string,31 regexp,40 operator and3 syntax characters. These are"}
+{"type":"text","text":"character counts across variants, not numbers of problems. Repeated missing whole"}
+{"type":"text","text":"keywords include `else` in25 programs, `break` in20 and `continue` in18. Strict mode"}
+{"type":"field","key":"also lacks closing-delimiter seams","space":" ","value":"unsupported `}` occurs in223 programs. Those"}
+{"type":"text","text":"gaps explain why another search over the same pool cannot repair all coverage."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The newer token-join pool"}
+{"type":"break"}
+{"type":"text","text":"The [pool-only audit](development-replay-v1/token-join-pool-diagnostic.json) preserves"}
+{"type":"text","text":"the concurrent upstream lexer-window and padded-character-exclusion changes."}
+{"type":"text","text":"Under the same pinned Mac parser/input"}
+{"type":"text","text":"scope, strict combined-pool reachability rises from0 to195/250; punctuation-fallback"}
+{"type":"text","text":"reachability rises from127 to201/250. This audit performs no dictionary fit and"}
+{"type":"text","text":"must not be attributed to a selected profile or to a different runtime's run."}
+{"type":"break"}
+{"type":"text","text":"The remaining fallback49 comprise47 candidate-scarcity and2 boundary-only cases."}
+{"type":"text","text":"Unsupported character counts are159 identifier,339 number,20 keyword,306 string,"}
+{"type":"text","text":"31 regexp and6 operator characters. For the201 representable problems, a necessary"}
+{"type":"text","text":"shared-entry lower bound is72 and one complete-path union uses2559 entries. Thus a"}
+{"type":"text","text":"shared256-entry solution is neither demonstrated nor excluded. All201 have an"}
+{"type":"text","text":"individual minimum-path witness within256; their union is not a256-entry witness."}
+{"type":"break"}
+{"type":"text","text":"Both audits were bounded to180 seconds with a2GiB sampled process-group RSS guard."}
+{"type":"text","text":"The retained audit completed in8.16 seconds, sampled peak344915968 bytes; the"}
+{"type":"text","text":"current-pool audit took8.17 seconds, sampled peak341164032 bytes. No hard aggregate"}
+{"type":"text","text":"memory limit or between-poll peak guarantee is claimed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Concrete next work"}
+{"type":"break"}
+{"type":"text","text":"The token-join fix already addresses the dominant old syntax gaps; do not repeat"}
+{"type":"text","text":"that work or run another blind sweep. Use the remaining hashed spans and complete"}
+{"type":"text","text":"path bundles to isolate a small, declared shared-capacity subproblem. Preserve"}
+{"type":"text","text":"the existing lexical/singleton rules and retain failed coverage. Do not substitute"}
+{"type":"text","text":"an individual witness or an unlimited pool for a legal shared dictionary."}
+{"type":"break"}
+{"type":"text","text":"Descriptive, overlapping source cohorts include indexed loops148, while loops94,"}
+{"type":"text","text":"for-of loops92, push/pop calls79, map/set construction46, sorting calls25, tree-link"}
+{"type":"text","text":"syntax11 and list-link syntax8. These are syntactic observations, not semantic"}
+{"type":"text","text":"families or new split/group authority. They identify places to look for already"}
+{"type":"text","text":"qualified consistent loop, traversal, counter and container alternatives. Preserve"}
+{"type":"text","text":"input mutation/aliasing, numeric behavior and asymptotic work; charge every helper"}
+{"type":"text","text":"and adapter. No new rewrite is admitted by these observations."}
+{"type":"break"}
+{"type":"text","text":"The available trusted receipt bundle has265 qualified JS records for these250"}
+{"type":"text","text":"IDs but no different source hash. The separate166-alternative historical result"}
+{"type":"text","text":"requires its authentic `fit-pool.json` and sibling run `contract.json`: exact"}
+{"type":"text","text":"`qualification_report_sha256`, `qualification_contract_sha256`, per-alternative"}
+{"type":"text","text":"`adapted_sha256`, candidate/semantics/adapter hashes and complete byte counts."}
+{"type":"text","text":"`paired-authoring-v1/verify_adapted.py` owns that evidence. Missing metadata is not"}
+{"type":"text","text":"proof that no alternatives exist. Exact source/contract/effect/complexity scope and"}
+{"type":"text","text":"fit membership must join before representability comparisons can reuse them."}
+{"type":"break"}
+{"type":"text","text":"For Python, `python-literals-v1/prepare.py` writes the private"}
+{"type":"text","text":"`gamma.python.systematic-literals.v1` contract with `source_rows`, `owners`,"}
+{"type":"text","text":"`references`, `families` and `proofs`. Its input freeze is another `contract.json`,"}
+{"type":"text","text":"schema `gamma.python.adapted-sources.v1`, with each source/semantics hash, method"}
+{"type":"text","text":"and original-source hash. The private trace identifies262 of the historical272"}
+{"type":"text","text":"IDs carrying a common current-receipt freeze anchor;229 remain after known group"}
+{"type":"text","text":"exclusions if the missing report-to-run-contract freeze link verifies. These are"}
+{"type":"text","text":"conditional joins, not fitting admission. Recover the authentic metadata where"}
+{"type":"text","text":"the evidence already resides; do not manufacture hashes or require a new optional"}
+{"type":"text","text":"ledger retroactively. Qualification execution remains assigned to dot."}
+{"type":"break"}
+{"type":"text","text":"The counted fragment/spelling extension is a separate representation with its own"}
+{"type":"text","text":"mode/byte/control costs. This pure-literal diagnostic neither evaluates nor"}
+{"type":"text","text":"qualifies it. No protected payload, private archive transfer, source execution,"}
+{"type":"text","text":"profile promotion, browser admission or deployment occurred here."}

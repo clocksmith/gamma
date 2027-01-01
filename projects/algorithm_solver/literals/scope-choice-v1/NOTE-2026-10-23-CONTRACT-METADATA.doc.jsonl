@@ -1,0 +1,17 @@
+{"type":"document","version":1,"sha256":"0f25d5a519111c7e2877b703fc8b6884f50c7e8a3c4c9ee343c88316dbf328ce","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Contract metadata clarification — 2026-10-23"}
+{"type":"break"}
+{"type":"text","text":"The immutable scope-choice-v1 contract accidentally carried forward the schema"}
+{"type":"text","text":"label `gamma.name-search.v1` and `pre_freeze_audit` object from name-search-v1."}
+{"type":"text","text":"That audit's 2,237 names, 11,307 occurrences and seven tests belong to the"}
+{"type":"text","text":"older name-search design. They are not compiler/scope-choice measurements."}
+{"type":"break"}
+{"type":"text","text":"The actual stage is identified by `stage`, its frozen design and its pinned"}
+{"type":"text","text":"implementation hashes. This stage's driver does not read the inherited schema"}
+{"type":"text","text":"label or audit object. Its own synthetic checks and no-corpus-run pre-freeze"}
+{"type":"text","text":"statement are in FREEZE.md and REVIEW.md. No numerical result, source choice,"}
+{"type":"text","text":"dictionary, qualification, prediction or readiness outcome changes."}
+{"type":"break"}
+{"type":"text","text":"The frozen contract is retained byte-for-byte so existing receipts remain"}
+{"type":"text","text":"verifiable. This dated note corrects interpretation; future contracts remove"}
+{"type":"text","text":"those legacy fields and use their own schema label and audit metadata."}

@@ -1,0 +1,45 @@
+{"type":"document","version":1,"sha256":"c33ff1ec67da21c19f7d9acde1bcbc5846b74456eedd94a9a05364430e61b6f4","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Raw block direction"}
+{"type":"break"}
+{"type":"field","key":"This experiment tests one question","space":" ","value":"does reversing raw bytes inside a fixed"}
+{"type":"text","text":"250,000-byte block reduce the complete BZip2 level-9 representation? The installed"}
+{"type":"text","text":"standard-library backend stays unchanged. This is a coding-direction test, not"}
+{"type":"text","text":"a new entropy coder or a claim of compression novelty."}
+{"type":"break"}
+{"type":"text","text":"P codes forward bytes. K reverses and restores them for bookkeeping, then emits"}
+{"type":"text","text":"exactly P. D always codes reversed bytes, even when the archive grows. Every arm"}
+{"type":"text","text":"has its own retained archive, independent inverse and repeat from restored raw"}
+{"type":"text","text":"bytes. There is no selected fallback hiding an untested treatment inverse."}
+{"type":"break"}
+{"type":"text","text":"Each archive starts with `<8sIIQ`: magic `D2REVB01`, block size, block count and"}
+{"type":"text","text":"total raw length. Each block has `<IIB32s`: raw length, compressed length,"}
+{"type":"text","text":"direction (0 forward or 1 reversed), and the original raw SHA-256. Exactly one"}
+{"type":"text","text":"BZip2 stream follows. The header costs 24 bytes and each block header 41 bytes;"}
+{"type":"text","text":"these costs apply to every arm. No dictionary or permutation table is stored."}
+{"type":"break"}
+{"type":"text","text":"The inverse decodes at most the declared length plus one byte, requires the"}
+{"type":"text","text":"exact length, BZip2 end-of-stream and no trailing stream, and reverses direction-1"}
+{"type":"text","text":"blocks. Reversing twice is the identity for every byte string. Original checksums"}
+{"type":"text","text":"and block order verify the complete reconstruction. Empty input has only its"}
+{"type":"text","text":"header; partial final blocks preserve their exact lengths."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/raw_reverse_bz2_v1.py encode input.raw forward.rev --mode P"}
+{"type":"code","text":"python3 tools/raw_reverse_bz2_v1.py encode input.raw reversed.rev --mode D"}
+{"type":"code","text":"python3 tools/raw_reverse_bz2_v1.py decode reversed.rev restored.raw"}
+{"type":"code","text":"cmp input.raw restored.raw"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The implementation caps input at 1,000,000 bytes, blocks at 250,000 bytes and"}
+{"type":"text","text":"archives at 8,000,000 bytes. Existing output paths are refused. Corpus execution"}
+{"type":"text","text":"uses the existing guarded queue after source, population, controls, runtime and"}
+{"type":"text","text":"resources are frozen and published. Synthetic tests do not authorize corpus"}
+{"type":"text","text":"execution by themselves."}
+{"type":"break"}
+{"type":"text","text":"Historical raw BZip2 metadata reports 72,658 bytes on opening250KB but retains no"}
+{"type":"text","text":"archive hash. The new P must establish its own exact archive. The earlier"}
+{"type":"text","text":"89,041-byte Deflate archive uses different framing and a different backend;"}
+{"type":"text","text":"only D versus matched P measures this direction change. All matched commands"}
+{"type":"text","text":"use the same standalone source file. Its full source/runtime/license/option"}
+{"type":"text","text":"inventory remains a submission obligation, even when shared experiment costs"}
+{"type":"text","text":"cancel. No small-sample ratio establishes the 99,000,000-byte complete target."}

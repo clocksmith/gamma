@@ -1,0 +1,101 @@
+{"type":"document","version":1,"sha256":"028024c00282f8c378f895960443f226a04b554bc196118f8180624aa2ace009","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution to the Bootstrap Prefix Dictionary Problem"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"complete constructive solution"}
+{"type":"field","key":"Version","space":" ","value":"`BPD-1-SOLUTION`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Canonical learner"}
+{"type":"break"}
+{"type":"text","text":"A left-to-right scan partitions the finite prefix into maximal ASCII-letter"}
+{"type":"text","text":"intervals. Lowercasing is a coordinatewise map with explicit byte semantics."}
+{"type":"text","text":"The scan therefore produces finitely many normalized tokens. Frequency and"}
+{"type":"text","text":"first offset are exact integers. The key"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"(-f(w),a(w),w)"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"is a total order because distinct tokens differ in the last coordinate if the"}
+{"type":"text","text":"first two coordinates tie. Selecting its first \\(K\\) elements and appending a"}
+{"type":"text","text":"newline to each is consequently finite and deterministic."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decoder and inverse"}
+{"type":"break"}
+{"type":"text","text":"The decoder validates the magic and four lengths, rejects trailing or missing"}
+{"type":"text","text":"bytes, and splits the payload accordingly. It computes"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"P=R_\\bot(A_P)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"It checks the decoded prefix length, constructs \\(D=L_K(P)\\), and computes"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"S=R_D(A_S)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"It returns \\(P\\|S\\) after checking the declared total length. Component"}
+{"type":"text","text":"inverse laws give"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"R_\\bot(E_\\bot(P))=P,\\qquad"}
+{"type":"text","text":"R_{L_K(P)}(E_{L_K(P)}(S))=S,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"so the returned string is exactly \\(X\\). Empty parts use empty component"}
+{"type":"text","text":"payloads and do not alter the proof."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Determinism"}
+{"type":"break"}
+{"type":"text","text":"The split point, learner, frame fields, and concatenation order are"}
+{"type":"text","text":"deterministic. If both component encoders are deterministic, every byte of"}
+{"type":"text","text":"the archive is a deterministic function of \\(X,m,K\\). Re-encoding the decoded"}
+{"type":"text","text":"string therefore reproduces the identical archive."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Accounting"}
+{"type":"break"}
+{"type":"text","text":"For a header of \\(h\\) bytes,"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"|A_{\\rm new}|=h+|E_\\bot(P)|+|E_{L_K(P)}(S)|."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The learned dictionary contributes no archive or package bytes because both"}
+{"type":"text","text":"sides rebuild it from \\(P\\). Its construction code is counted in the package."}
+{"type":"text","text":"If the old package includes a static dictionary of \\(d\\) bytes and the new"}
+{"type":"text","text":"non-dictionary code grows by \\(c\\), then"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"T_{\\rm new}-T_{\\rm old}"}
+{"type":"text","text":"="}
+{"type":"text","text":"(|A_{\\rm new}|-|A_{\\rm old}|)+c-d."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Thus \\(T_{\\rm new}<T_{\\rm old}\\) exactly when"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"|A_{\\rm new}|-|A_{\\rm old}|<d-c."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"There is no proxy or asymptotic substitution in this criterion."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Causality"}
+{"type":"break"}
+{"type":"text","text":"The suffix decoder starts only after \\(P\\) has been decoded. Every dictionary"}
+{"type":"text","text":"entry, order coordinate, and serialized byte is a deterministic function of"}
+{"type":"text","text":"that visible prefix. No suffix byte or untransmitted encoder state enters"}
+{"type":"text","text":"\\(L_K(P)\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Finite verifier"}
+{"type":"break"}
+{"type":"text","text":"The verifier rescans the declared prefix, recomputes all token counts and"}
+{"type":"text","text":"first offsets, sorts by the fixed key, checks the exact dictionary bytes,"}
+{"type":"text","text":"checks frame arithmetic, applies both component inverses, compares the result"}
+{"type":"text","text":"with \\(X\\), then runs the deterministic encoder again and compares every"}
+{"type":"text","text":"archive byte. All sets and strings are finite, so the verifier terminates."}
+{"type":"break"}
+{"type":"text","text":"The theorem guarantees reversibility and exact economics for a supplied"}
+{"type":"text","text":"backend. It does not guarantee that the learned dictionary compresses the"}
+{"type":"text","text":"suffix well enough to satisfy the displayed inequality; that is a native"}
+{"type":"text","text":"measurement obligation."}
+{"type":"break"}

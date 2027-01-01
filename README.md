@@ -5,7 +5,35 @@ Compare two models on the same passage, route tokens between them with
 Mind Meld, or study whether a weight edit teaches a skill. Studies cover
 distillation, reversible specialization, program composition and compression. The toolkit runs independently of Doppler, Fawn and Reploid.
 
-[Start here](docs/SURFACES.md) · [Intent](INTENT.md) · [Goals](#project-goals) · [Component map](CATSCAN.md)
+[Start here](docs/SURFACES.doc.jsonl) · [Intent](INTENT.doc.jsonl) · [Goals](#project-goals) · [Component map](CATSCAN.doc.jsonl)
+
+<!-- gamma-documents:start -->
+## Reading the records
+
+Each `*.doc.jsonl` stores a document as typed lines, including headings, tables,
+code and line endings. Its first record holds the SHA-256 of the original bytes.
+Node.js 22 can read either a record path or an older citation.
+
+```sh
+node tools/documents.mjs decode docs/SURFACES.md
+node tools/document-view.mjs check
+node tools/document-view.mjs loaders ../gamma-loaders
+node tools/document-view.mjs view ../gamma-view
+```
+
+The last two commands require fresh directories outside this repository.
+`loaders` exports the skill definitions, Claude commands and agent aliases.
+`view` copies the Git index into a separate directory and reconstructs the
+original paths for older tools, document links, and checksum verification.
+Run software that expects the old paths from that directory, including the
+Mandate build and frozen study readers. A sparse checkout exports only its
+included files. Use a full checkout for a complete view. Recreate the view
+after changing the index.
+
+To update an editable document, decode it to a temporary file, edit the text,
+then use `node tools/documents.mjs encode FILE` to produce the new record.
+Keep frozen evidence and its checksums unchanged.
+<!-- gamma-documents:end -->
 
 ## Quickstart: Toolkit and Multi-Engine Comparison
 
@@ -29,7 +57,7 @@ called logits. Text-only HTTP wrappers cannot supply them.
 python3 -m gamma comparison
 ```
 
-[Installation](docs/REPOSITORY_LAYOUT.md) · [Engine setup](gamma/engines/README.md) · [Comparison example](gamma/comparison/README.md) · [Mind Meld](gamma/mind_meld/README.md)
+[Installation](docs/REPOSITORY_LAYOUT.doc.jsonl) · [Engine setup](gamma/engines/README.md) · [Comparison example](gamma/comparison/README.md) · [Mind Meld](gamma/mind_meld/README.md)
 
 ## Architecture: Toolkit, Research Contracts, and Evidence
 
@@ -66,7 +94,7 @@ flowchart TB
     end
 ```
 
-[Architecture](docs/ARCHITECTURE.md) · [Toolkit](gamma/) · [Core primitives](gamma-core/README.md) · [Applications](apps/README.md) · [Research projects](projects/README.md) · [Workspace](projects/workspace/README.md)
+[Architecture](docs/ARCHITECTURE.doc.jsonl) · [Toolkit](gamma/) · [Core primitives](gamma-core/README.md) · [Applications](apps/README.md) · [Research projects](projects/README.md) · [Workspace](projects/workspace/README.md)
 
 ## Research Tracks: Verified Findings vs. Open Hypotheses
 
@@ -81,7 +109,7 @@ qualification and retrieval. Gamma archived enwiki9 on 2026-10-08 and
 formally retired it on 2026-11-26. Lower loss or a smaller encoding alone cannot establish
 a new capability.
 
-[Inkling findings](projects/self_transform/README.md#project-goals) · [Rollback experiment](projects/self_transform/inkling_warp_v8/README.md) · [Research milestones](projects/self_transform/INTENT.md) · [Algorithm Solver contract](projects/algorithm_solver/contracts/algorithm_solver_goals_v2.json) · [BITS checkpoint](#historical-owner-priority-2026-10-25) · [Archive](projects/enwiki9/workbench/README.md) · [Retirement record](projects/enwiki9/operations/runtime/project_status.json)
+[Inkling findings](projects/self_transform/README.md#project-goals) · [Rollback experiment](projects/self_transform/inkling_warp_v8/README.md) · [Research milestones](projects/self_transform/INTENT.doc.jsonl) · [Algorithm Solver contract](projects/algorithm_solver/contracts/algorithm_solver_goals_v2.json) · [BITS checkpoint](#historical-owner-priority-2026-10-25) · [Archive](projects/enwiki9/workbench/README.md) · [Retirement record](projects/enwiki9/operations/runtime/project_status.json)
 
 ## Component Index and Guides
 
@@ -89,7 +117,7 @@ Use the generated index to find the charter for the component you plan
 to change. The integration guide covers engines and MCP. Each standalone
 application documents its own setup.
 
-[Component index](docs/COMPONENT_INDEX.md) · [Integration guide](docs/integration-guide.md) · [Token game](gamma/game/README.md) · [Mandate 2038](apps/mandate-2038/README.md) · [Contributing](AGENTS.md) · [MIT license](LICENSE)
+[Component index](docs/COMPONENT_INDEX.doc.jsonl) · [Integration guide](docs/integration-guide.doc.jsonl) · [Token game](gamma/game/README.md) · [Mandate 2038](apps/mandate-2038/README.md) · [Contributing](AGENTS.md) · [MIT license](LICENSE)
 
 ## Project goals
 
@@ -160,7 +188,7 @@ unless separately reopened.
 ## Historical owner priority (2026-10-25)
 
 Goals 1a/1b/1c and a complete consistently represented JavaScript/Python catalogue
-now lead the [prospective roadmap](projects/algorithm_solver/catalogue/ROADMAP-v1.md).
+now lead the [prospective roadmap](projects/algorithm_solver/catalogue/ROADMAP-v1.doc.jsonl).
 Its eligible universe is independent of current source availability. The literal
 frontier additionally investigates 16/32-entry (4/5-bit) profiles alongside 64/128/256;
 partial coverage remains explicit. Historical M1–M6 gates/results are preserved,
@@ -188,7 +216,7 @@ no source qualification, protected reservation or M1 threshold changes implicitl
 ## Operating Loops
 
 On 2026-11-09 the owner explicitly resumed the bounded
-[64/128/256-entry macro/fragment comparison](projects/algorithm_solver/literals/macro-fragment-compare-v1/CONTRACT.md).
+[64/128/256-entry macro/fragment comparison](projects/algorithm_solver/literals/macro-fragment-compare-v1/CONTRACT.doc.jsonl).
 This authorizes matched representation measurements on the existing exposed
 development partition, including a separately unqualified compact-Python
 diagnostic. It does not reopen protected populations or imply a new autonomous
@@ -203,17 +231,17 @@ and SAME-R workflows retain their named contracts and evidence requirements.
 ## Strategic Constraints
 
 Preserve original sources, runtime/test hashes, licenses, protected populations,
-legacy goal IDs and all [M1–M6 thresholds](projects/algorithm_solver/literals/MILESTONES.md).
+legacy goal IDs and all [M1–M6 thresholds](projects/algorithm_solver/literals/MILESTONES.doc.jsonl).
 Exact literal decoding reconstructs each selected successor. Qualify behavior,
 mutation/alias, numeric/Unicode and complexity against the pinned problem
 contract; finite tests are evidence, not proof. Count helpers, operands, framing,
 decoders, models and interaction controls. Keep recognition, representation,
 human solving and autonomous solving independently measured.
 
-The [experiment index](projects/algorithm_solver/literals/INDEX.md),
-[research protocol](projects/algorithm_solver/literals/RESEARCH.md) and existing
-status documents hold changing results. Follow [INTENT](INTENT.md) and
-[component charters](CATSCAN.md). The
+The [experiment index](projects/algorithm_solver/literals/INDEX.doc.jsonl),
+[research protocol](projects/algorithm_solver/literals/RESEARCH.doc.jsonl) and existing
+status documents hold changing results. Follow [INTENT](INTENT.doc.jsonl) and
+[component charters](CATSCAN.doc.jsonl). The
 [enwiki9 project](projects/enwiki9/operations/runtime/project_status.json) remains
 retired by owner decision on 2026-10-08; preserve its archive and require explicit
 owner reopening before research or execution.

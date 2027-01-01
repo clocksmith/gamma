@@ -1,0 +1,119 @@
+{"type":"document","version":1,"sha256":"43de26936653d3d31d343b6c4de779c3dd2cef464f8fcbdff9644f5a22a83450","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"MOBIUS-2 NOEMA semantic-boundary hierarchy QH0"}
+{"type":"break"}
+{"type":"field","key":"Date","space":" ","value":"2026-08-02"}
+{"type":"break"}
+{"type":"field","key":"Proposal","space":" ","value":"`mobius2_noema_semantic_boundary_hierarchy_v1`"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`mobius2_noema_semantic_boundary_hierarchy_qh0_v1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Claim boundary"}
+{"type":"break"}
+{"type":"text","text":"This zero-credit headroom gate asks whether decoder-visible linguistic and"}
+{"type":"text","text":"structural boundaries expose residual information absent from the exact"}
+{"type":"text","text":"JANUS-plus-quotient trajectory. It is not a dyadic decoder, native Gamma"}
+{"type":"text","text":"integration, distant replay, forecast update, or score claim."}
+{"type":"break"}
+{"type":"text","text":"The retired NOEMA candidate recursively merged equal 128-byte spans and lost"}
+{"type":"text","text":"on selection and sealed pages. This candidate changes the topology, not its"}
+{"type":"field","key":"width","space":" ","value":"variable spans end only after the WRT inverse has emitted `.`, `?`,"}
+{"type":"text","text":"`!`, `;`, newline, or a closing markup token. No boundary is visible before"}
+{"type":"text","text":"the final WRT byte responsible for it has been decoded."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen population and causality"}
+{"type":"break"}
+{"type":"text","text":"Use the first 171 complete pages of the exact exported 10M"}
+{"type":"text","text":"JANUS-plus-quotient trajectory:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"raw-equivalent bytes     984,835"}
+{"type":"code","text":"WRT bytes                591,230"}
+{"type":"code","text":"P1 rows                4,729,840"}
+{"type":"code","text":"development pages        first 60%"}
+{"type":"code","text":"selection pages           next 20%"}
+{"type":"code","text":"sealed pages             final 20%"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Pages are divided into complete 128-WRT-byte patches. Bytes outside complete"}
+{"type":"text","text":"patches retain the joint P1. Before byte `t`, model state contains only bytes"}
+{"type":"text","text":"strictly before `t`. A boundary caused by byte `t` can affect only byte"}
+{"type":"text","text":"`t + 1`. Model state resets at each patch, so checkpoint evaluation never"}
+{"type":"text","text":"reuses state produced by another checkpoint."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"One shared model"}
+{"type":"break"}
+{"type":"text","text":"Every learned control has identical tensors and update opportunities:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"byte embedding          257 x 32"}
+{"type":"code","text":"leaf projection          32 -> 48"}
+{"type":"code","text":"level embedding           2 x 8"}
+{"type":"code","text":"shared GRU                input 56, hidden 48"}
+{"type":"code","text":"binary-prefix readout      48 -> 255"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Within each segment, the shared GRU summarizes decoded bytes. Its final state"}
+{"type":"text","text":"is then passed through the same GRU, with the second level embedding, to"}
+{"type":"text","text":"summarize completed segments. Prediction aggregates the current segment prefix"}
+{"type":"text","text":"and all completed-segment state. The current byte becomes input only after all"}
+{"type":"text","text":"eight truth bits have been decoded."}
+{"type":"break"}
+{"type":"text","text":"Training is frozen at seed 428, AdamW, learning rate 0.002, weight decay"}
+{"type":"text","text":"0.000001, gradient clipping 1.0, batch 16, and six epochs. Exact terminated"}
+{"type":"text","text":"selection payload chooses the checkpoint; ties choose the earliest epoch."}
+{"type":"text","text":"Each selected checkpoint is canonically int8-quantized per tensor, reloaded,"}
+{"type":"text","text":"and fitted twice from the same seed. Repeated model, P1, payload, history, and"}
+{"type":"text","text":"selected epoch must be identical."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Controls"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"N0  exact joint-prefix parent"}
+{"type":"code","text":"NF  one flat 128-byte segment per patch"}
+{"type":"code","text":"NB  eight fixed 16-byte segments per patch"}
+{"type":"code","text":"NL  causal lag-31 boundary schedules with the same semantic length population"}
+{"type":"code","text":"NS  actual decoder-visible semantic/structural boundary schedule"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"`NL` uses only an already completed patch's segment lengths; the first 31"}
+{"type":"text","text":"patches use the fixed schedule. It preserves update density and length"}
+{"type":"text","text":"statistics while denying correct boundary alignment. Each learned control is"}
+{"type":"text","text":"trained independently under the identical contract."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact accounting"}
+{"type":"break"}
+{"type":"text","text":"Construct and terminate actual range-coded streams for the complete prefix and"}
+{"type":"text","text":"each chronological split. The complete candidate P1 must arithmetic-decode to"}
+{"type":"text","text":"the original WRT prefix. Reinsert that prefix into the canonical 10M WRT store,"}
+{"type":"text","text":"run the official inverse, and reproduce the exact 10M raw SHA-256. Repeat the"}
+{"type":"text","text":"entire selected-model inference and range encoding."}
+{"type":"break"}
+{"type":"text","text":"Charge both semantic and control models the maximum zlib-9 model size plus a"}
+{"type":"text","text":"65,536-byte decoder allowance and 32-byte framing allowance. The matched charge"}
+{"type":"text","text":"must not exceed 131,072 bytes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen decision"}
+{"type":"break"}
+{"type":"text","text":"Authorize only a distant replay when all conditions hold:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"joint antecedent proof                         exact"}
+{"type":"code","text":"prefix parent arithmetic decode                exact"}
+{"type":"code","text":"candidate arithmetic decode                    exact"}
+{"type":"code","text":"complete WRT and official raw inverse           exact"}
+{"type":"code","text":"second fit/model/P1/payload                     byte-identical"}
+{"type":"code","text":"development NS gain                            positive"}
+{"type":"code","text":"selection NS gain                              positive"}
+{"type":"code","text":"sealed NS gross gain                           >= 3,000 B/M"}
+{"type":"code","text":"sealed NS package-adjusted gain                 >= 2,100 B/M"}
+{"type":"code","text":"sealed NS payload                               < NF payload"}
+{"type":"code","text":"sealed NS payload                               < NB payload"}
+{"type":"code","text":"sealed NS payload                               < NL payload"}
+{"type":"code","text":"all P1 values                                   legal and nonzero"}
+{"type":"code","text":"matched package                                 <= 131,072 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A scientific miss exits zero and retires this exact boundary alphabet, shared"}
+{"type":"text","text":"cell, patch/reset policy, width, training schedule, and quantizer without"}
+{"type":"text","text":"rescue sweeps. Infrastructure, causality, arithmetic, inverse, or determinism"}
+{"type":"text","text":"failure exits nonzero."}

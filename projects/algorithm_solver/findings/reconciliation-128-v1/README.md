@@ -45,7 +45,7 @@ correct fit programs, but only eight accepted within the decision contract. Raw
 and corrected fit each abstained six times; nearest fit abstained twice; every
 audit route abstained eight times. Maximum fit latency exceeded two seconds,
 and those late cases abstained. Complete phase costs and fixed denominators are
-in [summary.json](summary.json) and the [generated report](report.md).
+in [summary.json](summary.json) and the [generated report](report.doc.jsonl).
 
 Correction gained one structurally valid fit graph but no correct accepted answer:
 zero useful or harmful corrections, one validity-only neutral change. The audit

@@ -23,7 +23,7 @@ original implementation, output or trace is published here.
 `qualify.py freeze` seals complete authored Python sources and semantics before
 `qualify.py run` executes them through the unchanged sandbox. `verify.py` separately
 replays every retained raw observation and derives eligibility; flags alone do not
-admit a source. See [CONTRACT.md](CONTRACT.md) for the explicit cross-language
+admit a source. See [CONTRACT.md](CONTRACT.doc.jsonl) for the explicit cross-language
 behavior-specification bridge, Python numeric/type semantics and limitations.
 Expected outputs never enter the sandbox. Historical JavaScript runtime passes
 are not transferred to Python.

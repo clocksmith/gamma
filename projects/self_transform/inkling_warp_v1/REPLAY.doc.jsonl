@@ -1,0 +1,171 @@
+{"type":"document","version":1,"sha256":"8f8dcf5bcdf17a8fc6e5625b46ffeab9abd2959266db0db50bc5330b2a4f6bb1","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Reproduce the Inkling projection and trajectory checks"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"No model required"}
+{"type":"break"}
+{"type":"text","text":"In this directory with Python 3 and Node 22, use the saved raw generations."}
+{"type":"text","text":"The scorer checks uniqueness, coverage, source hashes, upload identity, GPU"}
+{"type":"text","text":"readback hashes versus final restoration, the strict consumer, retention,"}
+{"type":"text","text":"individual fixes and breaks, geometry summaries and packet digests."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"shasum -a 256 -c RECEIPT.sha256"}
+{"type":"code","text":"shasum -a 256 -c TAIL.sha256"}
+{"type":"code","text":"python3 -B audit.py first | cmp first/score.json -"}
+{"type":"code","text":"python3 -B walk_audit.py first | cmp first/walk-score.json -"}
+{"type":"code","text":"python3 -B seed_replay.py"}
+{"type":"code","text":"python3 -B -m unittest -q test_audit"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Full replay on a scratch copy"}
+{"type":"break"}
+{"type":"text","text":"Use a private empty directory, a reserved idle Jupiter and the existing"}
+{"type":"text","text":"local artifacts. Stop on contention. No online model access, retraining"}
+{"type":"text","text":"or writes to live runtime files. Do not run the instrumentation on shared"}
+{"type":"text","text":"installations. Use separate processes for projection, generation and"}
+{"type":"text","text":"regeneration. Match the GPU, dtype, math libraries and kernel versions."}
+{"type":"text","text":"The checksum and byte equality tests are runtime specific."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"MODEL points to the 282-shard BF16 text conversion of Inkling 2 Mini"}
+{"type":"text","text":"  revision c9d028302cd0f035fdf8e7e91f089a4ce94d2195. Its manifest and"}
+{"type":"text","text":"  BLAKE3 check are in [verified.json](first/verified.json). The verifier"}
+{"type":"text","text":"  imports src/storage/blake3.js from Doppler checkout"}
+{"type":"text","text":"  7dffc424bd9f5bf8fdf866667edcee8a3845c8d2."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"REPLOID is a local checkout at 7610a9b1e49e51b92cb42f03a8578fade03e5533."}
+{"type":"text","text":"  Use its server directory and its pinned study definitions. Export"}
+{"type":"text","text":"  shared/config/chat-models.json from c80676fb7be2d66d88091897387205f87bbd498f"}
+{"type":"text","text":"  to chat-models.json at the root of the scratch directory."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Use Node 22.22.1, webgpu 0.4.0 and a fresh unpacked copy of dopplerx"}
+{"type":"text","text":"  0.2.10 in node_modules/dopplerx with its dependencies. Tarball SHA-256"}
+{"type":"text","text":"  a7bb0ec8672d46c27a6f398043327c2374c1fad6f5fc9ccafdfad83d48701847."}
+{"type":"text","text":"  Runtime file digests are from after instrument.py and before trajectory.py."}
+{"type":"text","text":"  Use PyTorch 2.11.0+rocm7.13.0a20260426 with NumPy and safetensors."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Put the two original Reploid task-named .safetensors files in sibling"}
+{"type":"text","text":"  directory reversible-runtime-specialization-20261211. project.py"}
+{"type":"text","text":"  verifies their identities. They can also be reconstructed by writing the"}
+{"type":"text","text":"  returned bytes from reference.mjs decode using the two saved seed packets."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"WATCH_GPU_PID is the local Reploid process on this device. The generation"}
+{"type":"text","text":"  guard sums DRM gfx time once per client and checks it at each request."}
+{"type":"text","text":"  Set it to the actual PID only. Wait for a free window if the host is busy."}
+{"type":"text","text":"  Copy the study source files into the scratch root, with check.mjs from"}
+{"type":"text","text":"  [the earlier CPU study](../inkling_cpu_v1/check.mjs). Leave outputs absent."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"set -e"}
+{"type":"code","text":"export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1"}
+{"type":"code","text":"node check.mjs \"$MODEL\" \"$RUNTIME/src/storage/blake3.js\" > verified.json"}
+{"type":"code","text":"python3 instrument.py"}
+{"type":"code","text":"for t in strict-range-string tensor-byte-range"}
+{"type":"code","text":"do"}
+{"type":"code","text":"  node \"$REPLOID/scripts/inkling-adapter-study.js\" prepare \"$t\" --out \"$PWD/$t\""}
+{"type":"code","text":"done"}
+{"type":"code","text":"python3 project.py"}
+{"type":"code","text":"node reference.mjs encode > targets.json"}
+{"type":"code","text":"node reference.mjs decode > decoded.json"}
+{"type":"code","text":"python3 materialize.py"}
+{"type":"code","text":"sha256sum -c PROJECTED.sha256"}
+{"type":"code","text":"python3 lut.py"}
+{"type":"code","text":"sha256sum -c TABLE.sha256"}
+{"type":"code","text":"node table.mjs answers.jsonl"}
+{"type":"code","text":"python3 decode.py > rebuilt.jsonl"}
+{"type":"code","text":"sha256sum -c TRAJECTORY.sha256"}
+{"type":"code","text":"python3 trajectory.py"}
+{"type":"code","text":"sha256sum -c WALK.sha256"}
+{"type":"code","text":"node walk.mjs walks.jsonl"}
+{"type":"code","text":"python3 audit.py . > score.json"}
+{"type":"code","text":"python3 walk_audit.py . > walk-score.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The archived run has a documented restart history. The first load stopped"}
+{"type":"text","text":"on live provider activity. The next attempt recorded 64 base answers and"}
+{"type":"text","text":"stopped when the runtime required resetting generation state before LoRA"}
+{"type":"text","text":"activation. The next version reset at the adapter boundaries and recorded"}
+{"type":"text","text":"64 LoRA answers. A check for zero materializations then stopped the first"}
+{"type":"text","text":"projected upload. Doppler's createWeightBuffer always records the primary"}
+{"type":"text","text":"buffer as a materialization. The final loader check requires one FP16 entry"}
+{"type":"text","text":"aliasing that same buffer and layout, reads back every write and checks"}
+{"type":"text","text":"that the last upload restores startup hashes. The first three sources are"}
+{"type":"text","text":"[before-reset.mjs](before-reset.mjs), [generate.mjs](generate.mjs) and"}
+{"type":"text","text":"[projected.mjs](projected.mjs) built by materialize.py. The live host"}
+{"type":"text","text":"interrupted the next upload after plane and spectral generation. After a"}
+{"type":"text","text":"fresh idle check, [table.mjs](table.mjs) finished the remaining rotations."}
+{"type":"text","text":"It tabulates the same converter for all 65,536 BF16 bit patterns to reduce"}
+{"type":"text","text":"time spent converting each tensor on the host. Prior rows survive"}
+{"type":"text","text":"each restart. The original generation.freeze references the first source"}
+{"type":"text","text":"under its initial name. before.freeze adjusts only that filename."}
+{"type":"text","text":"No completed prediction is replaced. The archived per-request times include"}
+{"type":"text","text":"host effects. No speed ranking is inferred."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Layer 23 CPU timing"}
+{"type":"break"}
+{"type":"text","text":"After generation exits, use a CPU-only environment with at least 60 GiB"}
+{"type":"text","text":"free memory. Copy cpu.py and expert.c from the adjacent inkling_cpu_v1"}
+{"type":"text","text":"directory into the scratch root. The diagnostic verifies their hashes."}
+{"type":"text","text":"Use the same model directory, train split and verified.json. The reference"}
+{"type":"text","text":"requires PyTorch, tokenizers, OpenMP and GCC."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"bash tail.sh > tail.jsonl"}
+{"type":"code","text":"python3 -B tail_audit.py tail.jsonl > tail-summary.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The probe takes the actual CPU hidden-state path through the last gated"}
+{"type":"text","text":"attention input and caches the tensors for a shortened suffix calculation."}
+{"type":"text","text":"It extends the length guard for these four prompts only, checks the 1,024"}
+{"type":"text","text":"position window, and reruns the CPU final layer from each intervention."}
+{"type":"text","text":"The six warmup positions cover both convolutions. The first three leave the"}
+{"type":"text","text":"sequence after the attention convolution. Only the final target positions"}
+{"type":"text","text":"reach the readout. CPU precision and packed expert kernels differ from"}
+{"type":"text","text":"Doppler GPU, so compare slopes to the same CPU implementation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Independent comparison"}
+{"type":"break"}
+{"type":"text","text":"The GPU trajectory screen used [the frozen method](TRAJECTORY.md)."}
+{"type":"text","text":"The live provider guard discarded one overlapping request after 45"}
+{"type":"text","text":"completed generations. The resumed process verified the original runner"}
+{"type":"text","text":"and matrix fingerprints, reconstructed both selected programs from their"}
+{"type":"text","text":"packets and skipped all previously recorded responses. No loss or"}
+{"type":"text","text":"parameter was reselected."}
+{"type":"break"}
+{"type":"text","text":"The conditional confirmation uses the precommitted [decision rule](confirm_gate.md)."}
+{"type":"text","text":"Cases and scorer came from separate authors. Only prompts go to Jupiter."}
+{"type":"text","text":"A fresh process loads each packet at the chosen scale from the deployment"}
+{"type":"text","text":"file, regenerates support directions, and checks the resulting matrix hashes."}
+{"type":"text","text":"The LoRA role activates the original resident reference for the same task."}
+{"type":"text","text":"No test answer is used in construction."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"shasum -a 256 -c CONFIRM.sha256"}
+{"type":"code","text":"shasum -a 256 -c DEPLOY.sha256"}
+{"type":"code","text":"python3 -B tail_audit.py first/tail.jsonl | cmp first/tail-summary.json -"}
+{"type":"code","text":"(cd fresh && shasum -a 256 -c CASES.sha256 && python3 -B -m unittest -q test_score)"}
+{"type":"code","text":"(cd fresh && python3 -B check.py | cmp predictions.jsonl -)"}
+{"type":"code","text":"(cd fresh && python3 -B score.py cases.json predictions.jsonl | cmp score.json -)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For a new inference replay in the same scratch environment, after"}
+{"type":"text","text":"trajectory.py, run confirmation.py. Put the two deployed choices and"}
+{"type":"text","text":"prompts.jsonl in a fresh subdirectory named fresh. Use launch_fresh.sh"}
+{"type":"text","text":"with DEPLOY.sha256 and WALK.sha256 present and no previous responses."}
+{"type":"text","text":"If the guard stops on provider use, wait for it to be idle and resume"}
+{"type":"text","text":"the identical script. After completion, export the saved rows with"}
+{"type":"text","text":"fresh/check.py and score separately. The independent scorer exits 0 for"}
+{"type":"text","text":"a pass, 1 for a valid failed gate and 2 for malformed inputs."}
+{"type":"break"}
+{"type":"text","text":"The confirmation was interrupted by live provider activity after 130"}
+{"type":"text","text":"completed responses. After a fresh idle check the same hashed runner"}
+{"type":"text","text":"completed the remaining 62. The incomplete request was excluded. No"}
+{"type":"text","text":"answers were inspected between attempts. Trajectory reconstruction used"}
+{"type":"text","text":"the original support packets. All deployment assertions passed. The"}
+{"type":"text","text":"answer key was copied into the receipt only after the completed raw log"}
+{"type":"text","text":"verified and exported 192 unique rows."}
+{"type":"break"}
+{"type":"text","text":"The fresh score is a valid failed gate, exit code 1. To check this"}
+{"type":"text","text":"without relying on a pipeline exit status, use the following from fresh."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"tmp=$(mktemp)"}
+{"type":"code","text":"scorer_status=0"}
+{"type":"code","text":"python3 -B score.py cases.json predictions.jsonl > \"$tmp\" || scorer_status=$?"}
+{"type":"code","text":"test \"$scorer_status\" -eq 1 && cmp \"$tmp\" score.json"}
+{"type":"endCode","marker":"```"}

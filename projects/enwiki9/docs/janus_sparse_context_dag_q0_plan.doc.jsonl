@@ -1,0 +1,125 @@
+{"type":"document","version":1,"sha256":"0d77bd7dc3f4b852f2db4cc488d7c314d1a8a55dc6e52b4457c569363784ca11","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"JANUS sparse context DAG Q0"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen zero-credit paid-model experiment."}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`janus_sparse_context_dag_q0_v1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Hypothesis"}
+{"type":"break"}
+{"type":"text","text":"A transmitted, MDL-pruned variable-depth suffix DAG can retain residual"}
+{"type":"text","text":"information that endpoint428 and the retired flat 65,536-state quotient miss,"}
+{"type":"text","text":"while describing substantially fewer states than the terminal dense JANUS GRU."}
+{"type":"break"}
+{"type":"text","text":"This is not a width or hash sweep. The model is one canonical sparse set of"}
+{"type":"text","text":"context records. At runtime it applies only to the same endpoint428 bitstream"}
+{"type":"text","text":"and uses completed WRT bytes, the decoded current-byte prefix, and the current"}
+{"type":"text","text":"parent probability."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen context language"}
+{"type":"break"}
+{"type":"text","text":"Each row has a base state:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"(current byte-tree node, endpoint428 P1 high-nibble)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The context suffix contains zero through six completed WRT bytes. A depth-d"}
+{"type":"text","text":"key is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"(base state, x[t-d:t])"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The current byte never enters the completed-byte suffix. Its already decoded"}
+{"type":"text","text":"prefix enters only through the byte-tree node. Contexts require support eight."}
+{"type":"text","text":"There is no page ID, block ID, future event length, raw expansion, or hidden"}
+{"type":"text","text":"teacher state."}
+{"type":"break"}
+{"type":"text","text":"Each retained record chooses one frozen rational odds correction:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"1/4, 1/2, 2/3, 1, 3/2, 2, 4"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Runtime lookup selects the deepest transmitted suffix record, falling back"}
+{"type":"text","text":"through shallower records and finally identity."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact MDL pruning"}
+{"type":"break"}
+{"type":"text","text":"For every supported context, accumulate integer qbit cost for every correction"}
+{"type":"text","text":"on the complete fixed population. A bottom-up dynamic program decides whether"}
+{"type":"text","text":"to retain the node, retain descendants only, or inherit the ancestor"}
+{"type":"text","text":"correction. Each retained canonical `<key:uint64, depth:uint8, code:uint8>`"}
+{"type":"text","text":"record is charged exactly ten raw model bytes during selection. This is a"}
+{"type":"text","text":"conservative admission charge; final accounting still charges the actual"}
+{"type":"text","text":"canonical model blob compressed with zlib level 9."}
+{"type":"break"}
+{"type":"text","text":"Tie order is correction codes `1/2, 1, 2/3, 1/4, 3/2, 2, 4`, then the smaller"}
+{"type":"text","text":"code number. The entire fit is repeated independently and must reproduce the"}
+{"type":"text","text":"same model, adjusted P1 stream, and payload."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Controls"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"D0  exact endpoint428 parent replay"}
+{"type":"code","text":"D1  depth-zero-only MDL map over node and confidence"}
+{"type":"code","text":"D2  complete depth-zero-through-six sparse context DAG"}
+{"type":"code","text":"DR  D2 record codes circularly rotated within each depth"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"DR retains depth populations, keys, model size, and correction-code counts"}
+{"type":"text","text":"while breaking suffix-to-correction alignment. All models predict the same"}
+{"type":"text","text":"bitstream and update no hidden state."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Package accounting"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"zlib-9 canonical model"}
+{"type":"code","text":"+ 32,768-byte deterministic decoder allowance"}
+{"type":"code","text":"+ 64 framing bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The complete package must not exceed 192 KiB. The oracle tool is reported but"}
+{"type":"text","text":"does not substitute for the frozen decoder allowance."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Population and exactness"}
+{"type":"break"}
+{"type":"text","text":"Use the receipt-bound recovered endpoint428 opening-1M P1, WRT store, parent"}
+{"type":"text","text":"archive, page map, dictionary, backend, and raw input. Fit on the full legal"}
+{"type":"text","text":"fixed population, but report independently terminated complete-page"}
+{"type":"text","text":"development, selection, and sealed-confirmation payloads."}
+{"type":"break"}
+{"type":"text","text":"Require:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"parent payload byte identity             exact"}
+{"type":"code","text":"D1/D2/DR arithmetic decode               exact"}
+{"type":"code","text":"independent D2 model/P1/payload replay    byte-identical"}
+{"type":"code","text":"WRT reconstruction                       exact"}
+{"type":"code","text":"official WRT-to-raw inverse               exact"}
+{"type":"code","text":"all probability values                   legal and nonzero"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision"}
+{"type":"break"}
+{"type":"text","text":"Authorize one unchanged canonical-10M replay only if:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"D2 gross exact gain                      >= 3,000 B/M"}
+{"type":"code","text":"D2 package-adjusted projected gain       >= 2,100 B/M"}
+{"type":"code","text":"development gain                         positive"}
+{"type":"code","text":"selection gain                           positive"}
+{"type":"code","text":"sealed-confirmation gain                 positive"}
+{"type":"code","text":"D2 payload                               < D1 payload"}
+{"type":"code","text":"D2 payload                               < DR payload"}
+{"type":"code","text":"complete package                         <= 192 KiB"}
+{"type":"code","text":"all exactness conditions                 pass"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A valid miss exits zero and retires the frozen six-level suffix language,"}
+{"type":"text","text":"support eight, correction alphabet, ten-byte record charge, and rescue sweeps"}
+{"type":"text","text":"over depth, support, confidence bins, record cost, or correction values. It"}
+{"type":"text","text":"does not retire a context DAG driven by a materially different information"}
+{"type":"text","text":"source. Forecast and score credit remain zero until counted native evidence."}
+{"type":"break"}

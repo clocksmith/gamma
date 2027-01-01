@@ -1,0 +1,59 @@
+{"type":"document","version":1,"sha256":"cc53c8415921a6ff6585a73f06ebface410bd5ac58ca5927ba76fd47e02be67d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution to RDC-1: Reversible Dictionary-Backend Composition"}
+{"type":"break"}
+{"type":"text","text":"Fix magic \\(M\\), and let \\(\\operatorname{be}_w(n)\\) be the canonical"}
+{"type":"text","text":"\\(w\\)-byte big-endian encoding of \\(n\\). For widths large enough for every"}
+{"type":"text","text":"allowed string, define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"E(x)=M\\Vert\\operatorname{be}_w(|d|)\\Vert"}
+{"type":"text","text":"\\operatorname{be}_w(|a|)\\Vert d\\Vert a,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where \\((d,s)=P(x)\\) and \\(a=C(s)\\)."}
+{"type":"break"}
+{"type":"text","text":"The decoder checks \\(M\\), reads the two lengths, rejects trailing or missing"}
+{"type":"text","text":"bytes, splits \\(d,a\\), computes \\(s=V(a)\\), and emits \\(U(d,s)\\). Therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"U(d,V(C(s)))=U(d,s)=x."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Every operation and framing field is deterministic, so a second encoding of"}
+{"type":"text","text":"the same input is byte-identical whenever \\(P\\) and \\(C\\) are deterministic."}
+{"type":"text","text":"The exact archive length is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{|E(x)|=|M|+2w+|d|+|C(s)|},"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and the Hutter-style counted total is this length plus every required program,"}
+{"type":"text","text":"backend, dictionary-independent table, source, and wrapper byte."}
+{"type":"break"}
+{"type":"text","text":"For a bijection \\(L:S\\leftrightarrow B\\), replace the backend pair by"}
+{"type":"text","text":"\\(C(L(s))\\) and \\(L^{-1}(V(a))\\). The same inverse proof applies."}
+{"type":"break"}
+{"type":"text","text":"An alphabet with \\(K\\) symbols has \\(K\\) one-symbol possibilities. An"}
+{"type":"text","text":"injective fixed-width code therefore needs \\(b\\) with \\(2^b\\ge K\\), and the"}
+{"type":"text","text":"binary rank attains"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{b=\\lceil\\log_2K\\rceil}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"This counting result says nothing about a byte backend's codelength: bit"}
+{"type":"text","text":"packing changes boundaries, contexts, and conditional distributions. The"}
+{"type":"text","text":"native backend must decide that interaction."}
+{"type":"break"}
+{"type":"text","text":"Since \\(P\\) is injective on valid inputs, \\(X\\) and its image under \\(P\\) are"}
+{"type":"text","text":"in bijection. A deterministic reversible transform preserves the information"}
+{"type":"text","text":"needed to identify \\(x\\); it can only expose that information in coordinates a"}
+{"type":"text","text":"finite model handles better or worse. Dictionary and framing costs remain"}
+{"type":"text","text":"real."}
+{"type":"break"}
+{"type":"text","text":"A finite certificate binds the exact preprocessor and backend hashes, symbol"}
+{"type":"text","text":"byte order, magic, widths, dictionary bytes, source input hash, transformed"}
+{"type":"text","text":"hash, backend archive hash, decoded hash, and deterministic second archive."}
+{"type":"text","text":"The transfer is valid only after exact roundtrip, package accounting, native"}
+{"type":"text","text":"archive replay, memory, runtime, and distant/full-corpus gates. Proxy shortening"}
+{"type":"text","text":"or ideal loss receives zero credit."}

@@ -1,0 +1,64 @@
+{"type":"document","version":1,"sha256":"e9c7212adc6de2f8efbb72174fe48b7243e821d8de383c66130b2d117616954d","eol":"\n"}
+{"type":"startMetadata"}
+{"type":"metadata","key":"description","space":" ","value":"Run Mind Meld multi-model generation"}
+{"type":"metadata","key":"allowed-tools","space":" ","value":"Bash"}
+{"type":"metadata","key":"argument-hint","space":" ","value":"[--preset NAME | MODEL MODEL] [--blend MODE] [--prompt TEXT]"}
+{"type":"endMetadata"}
+{"type":"break"}
+{"type":"text","text":"Run Mind Meld with the specified models and options."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Quick Examples"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"# Use a preset"}
+{"type":"code","text":"/mind-meld --preset creative"}
+{"type":"code","text":"/mind-meld --preset debate --prompt \"Is AI beneficial?\""}
+{"type":"code","text":""}
+{"type":"code","text":"# Model aliases (shorter than full paths)"}
+{"type":"code","text":"/mind-meld gemma-1b gemma-2b --blend dynamic"}
+{"type":"code","text":"/mind-meld gemma-1b@Optimist gemma-2b@Skeptic"}
+{"type":"code","text":""}
+{"type":"code","text":"# Full model specs"}
+{"type":"code","text":"/mind-meld pytorch:google/gemma-3-1b-it pytorch:google/gemma-2-2b-it"}
+{"type":"code","text":""}
+{"type":"code","text":"# Load a config file"}
+{"type":"code","text":"/mind-meld configs/mind_meld/example-custom.yaml"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Available Presets"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`creative` - Smooth blending, storytelling personas"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`analytical` - Logical analysis, confidence-based swaps"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`debate` - Opposing viewpoints, hard switching"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`brainstorm` - 3 models, random swaps, idea generation"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`experimental` - All advanced features enabled"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`minimal` - Simple round-robin"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Model Aliases"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`gemma-1b` -> pytorch:google/gemma-3-1b-it"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`gemma-2b` -> pytorch:google/gemma-2-2b-it"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`gemma-4b` -> pytorch:google/gemma-3-4b-it"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`phi-mini` -> pytorch:microsoft/Phi-3.5-mini-instruct"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Blend Modes"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`--blend hard` - No blending, pure switching"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`--blend soft` - Gentle blending"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`--blend dynamic` - Adaptive based on confidence"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`--blend smooth` - Maximum interpolation"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`--blend 70` - Numeric strength (0-100)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Utility Commands"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"/mind-meld --list-presets   # Show available presets"}
+{"type":"code","text":"/mind-meld --list-aliases   # Show model shortcuts"}
+{"type":"code","text":"/mind-meld --list-models    # Show available models"}
+{"type":"code","text":"/mind-meld gemma-1b gemma-2b --show-config  # Preview config"}
+{"type":"code","text":"/mind-meld gemma-1b gemma-2b --save-config my-setup.yaml  # Save for reuse"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/run_mind_meld_cli.py $ARGUMENTS"}
+{"type":"endCode","marker":"```"}

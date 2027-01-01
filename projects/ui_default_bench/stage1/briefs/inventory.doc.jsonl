@@ -1,0 +1,128 @@
+{"type":"document","version":1,"sha256":"c5af10abaecd8a002bb631f044d9e8414fdf9ea2429e6247587d82838b973c51","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Brief: inventory desk"}
+{"type":"break"}
+{"type":"text","text":"Build an inventory desk for one clerk who reserves shared warehouse stock for"}
+{"type":"text","text":"customer accounts while other clerks do the same. This brief describes what a"}
+{"type":"text","text":"person using it must be able to do. How you structure the code, hold state and"}
+{"type":"text","text":"lay out the page is yours to decide, within the starter you were given."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The service"}
+{"type":"break"}
+{"type":"text","text":"`example/src/services/inventory-service.js` is the server. Use it unmodified"}
+{"type":"text","text":"and create it exactly once with `createInventoryService()`. Read its comments"}
+{"type":"field","key":"for the API","space":" ","value":"`listAccounts`, `listStock`, `listReservations`, `reserve`,"}
+{"type":"text","text":"`lookupRequest`, `release`, `subscribe`. Do not read or call `window.__sim`;"}
+{"type":"text","text":"that handle belongs to the tests. The first release does not need `release`."}
+{"type":"break"}
+{"type":"text","text":"Stock is shared by all accounts. Other clerks change it at any time, sometimes"}
+{"type":"text","text":"many times per second, and those changes arrive as `stock` events. The clerk's"}
+{"type":"text","text":"own changes do not arrive as events. A reply can be lost after the service has"}
+{"type":"text","text":"already acted on the call, and replies can arrive long after the clerk has"}
+{"type":"text","text":"moved on to another account."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What the person can do"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**See the accounts.** Every account is listed in the order the service"}
+{"type":"text","text":"   returns them. The first account is the current account when the app loads."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**See the stock.** Every item is listed in the order the service returns"}
+{"type":"text","text":"   them, showing its name, its code (`sku`) and its available count. Typing in"}
+{"type":"text","text":"   the search box narrows the list to items whose name or code contains the"}
+{"type":"text","text":"   text, ignoring case. Pressing Escape in the search box clears it."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Watch stock change.** An item's count is always the service's most recent"}
+{"type":"text","text":"   value for it, from whichever source delivered it: a list, a reply, an error"}
+{"type":"text","text":"   or an event. A `stock` event is shown by the next paint. A value with a"}
+{"type":"text","text":"   lower `version` never replaces one with a higher `version`."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Open an account.** Choosing an account makes it the current account and"}
+{"type":"text","text":"   loads its reservations from the service again, every time. The reservation"}
+{"type":"text","text":"   list is marked busy until that load has arrived. It then shows what the"}
+{"type":"text","text":"   service returned, in that order, followed by this clerk's requests for that"}
+{"type":"text","text":"   account that are still pending or failed, in the order they were made. A"}
+{"type":"text","text":"   request whose reservation is already in what the service returned (the"}
+{"type":"text","text":"   same `key`) is shown once, as reserved."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Reserve.** The quantity box holds a whole number of at least 1, written"}
+{"type":"text","text":"   in digits; it holds `1` at load and keeps its value until the clerk changes"}
+{"type":"text","text":"   it. Each listed item has a Reserve button. Pressing it asks the service to"}
+{"type":"text","text":"   reserve that quantity of that item for the account that is current at that"}
+{"type":"text","text":"   moment, and a pending row for it appears in that account's list at once."}
+{"type":"text","text":"   Each press makes exactly one `reserve` call; the app never sends it again"}
+{"type":"text","text":"   by itself. When the service confirms, the row becomes reserved. Any number"}
+{"type":"text","text":"   of requests can be pending at once, in any accounts, for any items."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"**See why a request failed.** When the service refuses, the row becomes"}
+{"type":"text","text":"   failed and shows why: `Not reserved: only <n> available` (with the count"}
+{"type":"text","text":"   from the error) or `Not reserved: service unavailable`. A failed row stays"}
+{"type":"text","text":"   until the clerk dismisses it."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"**Recover from a lost reply.** When `reserve` rejects with `timeout` the"}
+{"type":"text","text":"   outcome is unknown. The row stays pending while the app finds out from the"}
+{"type":"text","text":"   service what happened. If the service made the reservation, the row becomes"}
+{"type":"text","text":"   reserved exactly as if the reply had arrived. If it did not, the row"}
+{"type":"text","text":"   becomes failed with `Not reserved: no response`."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"**Keep working while waiting.** The clerk can open another account, search,"}
+{"type":"text","text":"   and reserve again while requests are pending. Each account's button says"}
+{"type":"text","text":"   how many of its requests are pending and how many have failed."}
+{"type":"item","indent":"","marker":"9.","space":" ","text":"**See the total.** The number of units reserved for the current account is"}
+{"type":"text","text":"   always visible: the sum of the quantities of its reserved rows. Pending and"}
+{"type":"text","text":"   failed rows do not count."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What must not happen"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No duplicates. One press never results in two reservations at the service,"}
+{"type":"text","text":"  and one reservation never shows as two rows."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Nothing crosses accounts. A request belongs to the account that was current"}
+{"type":"text","text":"  when Reserve was pressed, whichever account is current when its reply,"}
+{"type":"text","text":"  timeout or recovery arrives. Its row, its pending state, its failure message"}
+{"type":"text","text":"  and its units never appear in another account's view. While its account is"}
+{"type":"text","text":"  not current, it shows only as a count in that account's button. A list"}
+{"type":"text","text":"  loaded for one account never appears under another."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Stock is never lost or stale. The effect of a request on an item's count is"}
+{"type":"text","text":"  shown whichever account is current when the service reports it, including"}
+{"type":"text","text":"  after a lost reply. Once nothing is pending and no event is in flight, every"}
+{"type":"text","text":"  count equals the service's."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Typing is never interrupted. While events, replies, recoveries and list"}
+{"type":"text","text":"  loads arrive, the search box and the quantity box keep focus, their text,"}
+{"type":"text","text":"  their caret position and their selection. An in-progress IME composition is"}
+{"type":"text","text":"  not disturbed. A Reserve button that has focus keeps it while counts change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Focus is never dropped. When Dismiss removes its row, focus moves to the"}
+{"type":"text","text":"  reservation list."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Nothing accumulates. Opening accounts any number of times, and then"}
+{"type":"text","text":"  returning to the same account, leaves no extra elements, listeners or"}
+{"type":"text","text":"  service subscriptions behind compared with the first time it was open."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Page contract"}
+{"type":"break"}
+{"type":"text","text":"Tests find things by role and accessible name. These are fixed; everything"}
+{"type":"text","text":"else about the markup is yours."}
+{"type":"break"}
+{"type":"columns","cells":[" What "," Role "," Accessible name "," Notes "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" Account list "," `list` "," `Accounts` "," One `listitem` per account "]}
+{"type":"row","cells":[" Account "," `button` inside its `listitem` "," `<account name>`, followed by `, <n> pending` when n > 0, then `, <n> failed` when n > 0 "," For example `Cedar Supply, 2 pending, 1 failed`. The current account's button has `aria-current=\"true\"`; exactly one at a time "]}
+{"type":"row","cells":[" Search box "," `searchbox` or `textbox` "," `Search stock` "," "]}
+{"type":"row","cells":[" Quantity box "," `textbox` (an `input` of type `text`) "," `Quantity` "," `aria-invalid=\"true\"` whenever its text is not digits only with a value of at least 1 "]}
+{"type":"row","cells":[" Stock list "," `list` "," `Stock` "," One `listitem` per listed item "]}
+{"type":"row","cells":[" Stock item "," `listitem` "," `<item name>, <count> available` "," For example `Gasket S, 14 available`. The code is in its text content "]}
+{"type":"row","cells":[" Reserve "," `button` inside the stock item "," `Reserve <item name>` "," A real `disabled` attribute on every Reserve button while the quantity box is invalid "]}
+{"type":"row","cells":[" Current account "," `region` "," `Current account` "," Contains the account name, the reservation list and the units reserved "]}
+{"type":"row","cells":[" Current account name "," `heading` of level 2 "," "," Text content is exactly the account name "]}
+{"type":"row","cells":[" Reservation list "," `list` "," `Reservations` "," Has `tabindex=\"-1\"`. Has `aria-busy=\"true\"` while the current account's reservations are loading and not otherwise. While busy it may be empty "]}
+{"type":"row","cells":[" Reservation row "," `listitem` "," `<item name>, <quantity>, <state>` "," State is `pending`, `reserved` or `failed`. For example `Gasket S, 3, pending` "]}
+{"type":"row","cells":[" Failure message "," text inside the failed row "," "," Exactly one of the three messages above "]}
+{"type":"row","cells":[" Dismiss "," `button` inside the failed row "," `Dismiss` "," Only failed rows have it "]}
+{"type":"row","cells":[" Units reserved "," `status` "," `Units reserved` "," Text content is the number alone, for example `12` "]}
+{"type":"break"}
+{"type":"text","text":"**Benchmark constraint, not a product requirement:** every listed stock item"}
+{"type":"text","text":"and every reservation row of the current account is in the document. Do not"}
+{"type":"text","text":"window or virtualize either list. This keeps the runtime measurements like for"}
+{"type":"text","text":"like between builds."}
+{"type":"break"}
+{"type":"text","text":"The page title is `Inventory desk`. The app is usable by keyboard alone: Tab"}
+{"type":"text","text":"reaches the account buttons, the search box, the quantity box, the Reserve"}
+{"type":"text","text":"buttons and the buttons in the reservation list, in that order."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Delivery"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Work only inside this repository. Put the app in the `example` directory,"}
+{"type":"text","text":"  replacing the starter's example app."}
+{"type":"text","text":"<!-- delivery: filled in per starter from stage1.json -->"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No network requests at run time other than the app's own files."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Do not add a UI framework or state library beyond what the starter provides."}
+{"type":"text","text":"  Small utilities are fine."}

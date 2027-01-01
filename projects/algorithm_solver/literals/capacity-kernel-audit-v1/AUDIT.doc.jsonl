@@ -1,0 +1,105 @@
+{"type":"document","version":1,"sha256":"a412436927918a268ca4beb8733b49a3677452b0629512cbdd018111d1804e07","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Audit of the nullspace-kernel theorem and its \"+1\" lift"}
+{"type":"break"}
+{"type":"text","text":"By `claude-bits-1`, 2026-11-22 (UTC), against `capacity-diagnostic-v1/diagnostic.py` as of Gamma `30c74bee`"}
+{"type":"text","text":"(the version with the two fixes). The theorem is stated in `capacity-race-v1/PREREGISTRATION.md`. This is"}
+{"type":"text","text":"an audit, not a pre-registered experiment: nothing was predicted beforehand."}
+{"type":"break"}
+{"type":"text","text":"**Verdict: I could not break it.** The slack argument holds line by line, the code made no wrong call in"}
+{"type":"text","text":"11,466 exhaustive checks, and on 23 real corpora the theorem alone gives the exact minimum on 20."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The argument, checked line by line"}
+{"type":"break"}
+{"type":"field","key":"Notation","space":" ","value":"blocks B after forced cuts, their vectors span a space R of dimension r = |Σ| − d."}
+{"type":"break"}
+{"type":"columns","cells":[" Step "," Claim "," Why it holds "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" 1 "," A dictionary of r entries has every entry's vector in R "," It spells every block, so its span contains R; with only r entries the span equals R. "]}
+{"type":"row","cells":[" 2 "," It contains no single character outside S_det "," A single character c has vector e_c, and e_c lies in R exactly when no kernel vector is nonzero at c. "]}
+{"type":"row","cells":[" 3 "," So every occurrence of a character of S_free lies inside a multi-character entry that is orthogonal to the kernel "," Steps 1 and 2. These entries are the set called E_span^free. "]}
+{"type":"row","cells":[" 4 "," r = \\|S_det\\| + k_free "," k_free is defined as \\|S_free\\| − d. "]}
+{"type":"row","cells":[" 5 "," A maximal run of positions that no E_span^free occurrence covers, bounded on each side by a block edge or an S_free character, is spelled by entries that avoid S_free "," No S_free-touching entry can cover a position of the run; an entry that avoids S_free cannot extend over the S_free character beside the run. So the run's ends are cuts of the spelling. "]}
+{"type":"row","cells":[" 6 "," The entries that avoid S_free number at least the rank of those runs "," The rank bound, applied to the runs. "]}
+{"type":"row","cells":[" 7 "," So the S_free-touching entries number at most k_free + Δ "," Steps 4 and 6, with Δ = \\|S_det\\| minus that rank. "]}
+{"type":"row","cells":[" 8 "," Replacing every other entry by single characters of S_det still spells every block "," Each such entry is a string over S_det. "]}
+{"type":"row","cells":[" 9 "," If no set of at most k_free + Δ entries from E_span^free spells the blocks together with S_det, no dictionary of r entries exists "," Steps 3, 7 and 8. Hence the minimum is at least r + 1. "]}
+{"type":"break"}
+{"type":"text","text":"Points I looked at for a gap and found none:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Two prime fields.** S_free is the union of the kernel supports over the fields that attain the rank."}
+{"type":"text","text":"  Step 2 needs e_c in R in every such field, which is what the union gives. The pre-registration's wording"}
+{"type":"text","text":"  of S_free is loose; the code is right."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Whole programs as single characters.** The necessity search allows every character of S_det, which can"}
+{"type":"text","text":"  only make the lift harder to fire. The construction path is verified against the real rule."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**The search is complete unless it aborts.** It branches on every candidate for the hardest uncovered"}
+{"type":"text","text":"  occurrence; when all occurrences look covered but a block still does not spell, it branches on every"}
+{"type":"text","text":"  entry that crosses the reachability frontier of that block. An aborted search returns `UNRESOLVED`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Dropping longer entries with the same coverage** is safe: the longer entry is the shorter one with"}
+{"type":"text","text":"  S_det characters on each side, which single characters can spell."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Test 1: the theorem's code alone against exhaustive search"}
+{"type":"break"}
+{"type":"text","text":"`audit_kernel.py` calls `nullspace_kernel_certificate` directly, so no other tier, fallback or heuristic"}
+{"type":"text","text":"can answer for it. 5,733 small corpora in five families, under both rules."}
+{"type":"break"}
+{"type":"columns","cells":[" Outcome "," Count "," Wrong "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "]}
+{"type":"row","cells":[" `RANK_ATTAINED`, with a dictionary of exactly rank entries "," 1,878 "," 0 "]}
+{"type":"row","cells":[" `RANK_UNATTAINABLE`, the +1 lift "," 3,506 "," 0 "]}
+{"type":"row","cells":[" `SATURATED` "," 6,056 "," 0 "]}
+{"type":"row","cells":[" `UNRESOLVED` "," 26 "," all have Δ of 1 or more "]}
+{"type":"row","cells":[" Left unresolved inside the claimed exact class (Δ = 0) "," 0 "," "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Test 2: the theorem alone on 23 real corpora"}
+{"type":"break"}
+{"type":"text","text":"`kernel_alone_real.py`; every dictionary it builds is replayed with the capped checker of"}
+{"type":"text","text":"`capacity-boundary-v1`."}
+{"type":"break"}
+{"type":"columns","cells":[" Outcome "," Corpora "," Exact minimum known from rank and kernel alone "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "]}
+{"type":"row","cells":[" Rank equals the alphabet "," 12 "," 12 "]}
+{"type":"row","cells":[" Rank attained, dictionary replayed "," 8 "," 8 "]}
+{"type":"row","cells":[" Rank unattainable, +1 "," 3 "," 0 "]}
+{"type":"row","cells":[" **Total** "," **23** "," **20** "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The eight constructions: 61, 62, 65, 65, 65, 66, 68, 68 entries. Six agree with minimums established"}
+{"type":"text","text":"  earlier by a checked certificate and a replayed dictionary; the other two (race B07 and B11) had no"}
+{"type":"text","text":"  independent minimum before."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The three lifts: JS-2 from 64 to 65, which matches its independently established minimum; PY-3 from 51"}
+{"type":"text","text":"  to 52 and B04 from 22 to 23, which are far below the best dictionaries known (62 and 60) and are not"}
+{"type":"text","text":"  independently confirmed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Longest run: 3.2 seconds."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Test 3: a second implementation, on 35 real corpora"}
+{"type":"break"}
+{"type":"text","text":"`independent_kernel.py` implements the test again from the theorem statement and shares no code with"}
+{"type":"text","text":"`capacity-diagnostic-v1`. Run on the 23 corpora above and the 12 public projects of"}
+{"type":"text","text":"`capacity-lagrangian-race-v1`, it agrees with the first implementation on every one: 22 where rank equals"}
+{"type":"text","text":"the alphabet, 9 where the rank is attained (each with a dictionary of exactly rank entries that replays),"}
+{"type":"text","text":"and 4 where it is ruled out."}
+{"type":"break"}
+{"type":"field","key":"This re-derives the decisive outside-code answers independently","space":" ","value":"the 59-entry dictionary for the GGML"}
+{"type":"text","text":"headers, and the \"+1\" that puts the Cairo headers at 73 or more. The one query only the baseline settled,"}
+{"type":"text","text":"Cairo at 73 entries, rests on a dictionary rebuilt from the baseline's fragments and replayed by the capped"}
+{"type":"text","text":"checker (`capacity-lagrangian-race-v1/three_arm.py`)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What rank alone and rank plus kernel settle, on these 23"}
+{"type":"break"}
+{"type":"columns","cells":[" Budget asked "," Rank alone "," Rank plus kernel "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "]}
+{"type":"row","cells":[" The rank bound itself "," 12 "," 23 "]}
+{"type":"row","cells":[" One above it "," 14 "," 20 "]}
+{"type":"row","cells":[" 64 entries "," 19 "," 21 "]}
+{"type":"break"}
+{"type":"text","text":"Rank alone answers \"fits\" only when the alphabet already fits. At 64 entries the kernel adds one rejection"}
+{"type":"text","text":"(JS-2) and one construction (B11); PY-3 and B04 need the separate heuristic constructor."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Limits"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"These 23 corpora were already seen by this project. The external three-arm race is the unseen test."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The audit checks the lift, not its strength: it is +1 and no more."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Two implementations of one argument agree. That guards against coding errors, not against a flaw in the"}
+{"type":"text","text":"  argument that both would share; the line-by-line check above is the guard for that."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Eligibility on real corpora (the shared-substring table, the 160-byte cap) is checked here only through"}
+{"type":"text","text":"  the replayed dictionaries and the one independently confirmed lift."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Whether the theorem is new is not assessed here."}

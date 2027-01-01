@@ -5,7 +5,7 @@
 
 **Locked on 2026-12-31. No model has read these questions for it yet.** An independent reviewer checked plan and programs before the lock and changed the design: one fit, frozen, judged once.
 
-**Why another G1 test.** [Our audit](../error_signals/AUDIT.md#what-reopens-g1) stopped G1 tests until there's a costed design that can resolve small gains. This is one: 3,792 answers are judged, and a useful lead is more than one extra wrong answer per 50 reviews. At a true lead of about two, 56 to 92% of simulated runs passed against one rival. The test starts only if 400 questions project an hour or less for the rest. That needs a much faster reader for Inkling. We have a candidate, but neither its speed nor its exactness has been shown on the chip yet.
+**Why another G1 test.** [Our audit](../error_signals/AUDIT.doc.jsonl#what-reopens-g1) stopped G1 tests until there's a costed design that can resolve small gains. This is one: 3,792 answers are judged, and a useful lead is more than one extra wrong answer per 50 reviews. At a true lead of about two, 56 to 92% of simulated runs passed against one rival. The test starts only if 400 questions project an hour or less for the rest. That needs a much faster reader for Inkling. We have a candidate, but neither its speed nor its exactness has been shown on the chip yet.
 
 ## What is asked
 

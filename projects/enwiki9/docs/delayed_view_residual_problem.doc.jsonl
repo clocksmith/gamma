@@ -1,0 +1,38 @@
+{"type":"document","version":1,"sha256":"038994f11e138c6658fddc20cd8ed2b7cc97963edbe8a58f8f9e22c82f50db09","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"DV-1: Delayed-View Residual Prediction"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Problem"}
+{"type":"break"}
+{"type":"text","text":"Let an encoded symbol stream be partitioned into deterministic emission groups"}
+{"type":"text","text":"\\(G_1,\\ldots,G_m\\). Group \\(G_j\\) reconstructs a raw expansion \\(R_j\\), but"}
+{"type":"text","text":"\\(R_j\\) becomes visible only after every symbol of \\(G_j\\) has been decoded."}
+{"type":"break"}
+{"type":"text","text":"Before each encoded bit \\(t\\), a baseline supplies probability \\(p_t\\). Define"}
+{"type":"text","text":"a finite deterministic context from:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"raw expansions of completed groups only;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"encoded bits already decoded in the current group;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"fixed finite counters and tables."}
+{"type":"break"}
+{"type":"text","text":"An auxiliary predictor supplies \\(r_t\\), and the final probability is a fixed"}
+{"type":"text","text":"integer blend"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"q_t=\\operatorname{clamp}"}
+{"type":"text","text":"\\left("}
+{"type":"text","text":"\\left\\lfloor\\frac{(D-w)p_t+wr_t}{D}\\right\\rfloor"}
+{"type":"text","text":"\\right)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Prove:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Encoder and decoder have identical delayed raw history before every bit."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"A deterministic bounded-table insertion, lookup, update, and eviction rule"}
+{"type":"text","text":"   preserves identical auxiliary state."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"If the table updates only after the current truth bit, \\(q_t\\) is causal."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Arithmetic decoding with \\(q_t\\), followed by the deterministic inverse"}
+{"type":"text","text":"   group transform, reconstructs the original raw stream exactly."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"The construction transmits no table state, but its source, memory, runtime,"}
+{"type":"text","text":"   and any archive regression remain fully chargeable."}
+{"type":"break"}
+{"type":"text","text":"State the induction invariant precisely."}

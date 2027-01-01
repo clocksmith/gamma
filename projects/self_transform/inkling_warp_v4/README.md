@@ -8,7 +8,7 @@ methods retained all eight arithmetic controls. Neither changed the set
 of correct numeric endpoints. A direct rule on the two JSON fields solves
 all 16 without a language model. Use that rule for this contract.
 
-[Locked comparison](SEAL.md) · [Complete answers](fresh/predictions.jsonl) ·
+[Locked comparison](SEAL.doc.jsonl) · [Complete answers](fresh/predictions.jsonl) ·
 [Independent score](fresh/score.json) · [Cost and paired results](summary.json)
 
 ## What changed from IQ03
@@ -68,7 +68,7 @@ general self-improvement follows from a smaller fitting loss.
 
 ## Did a decision improve?
 
-[Development contract](DECISION.md) · [Development inputs and labels](decision.json) ·
+[Development contract](DECISION.doc.jsonl) · [Development inputs and labels](decision.json) ·
 [All responses](decision-run1.jsonl) · [Scores](decision-summary.json)
 
 A second 500-byte program contrasts four labeled cases at the first
@@ -119,5 +119,5 @@ base headroom and a positive control on separate data first. Require
 accuracy on both members of each fresh pair, with unchanged false
 refusals. Do not promote on support loss.
 
-[Offline verification and byte accounting](REPLAY.md) · [One manuscript](../manuscript/README.md).
+[Offline verification and byte accounting](REPLAY.doc.jsonl) · [One manuscript](../manuscript/README.md).
 Cloud spend was $0.

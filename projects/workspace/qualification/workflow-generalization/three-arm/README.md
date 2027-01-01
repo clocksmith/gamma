@@ -1,7 +1,7 @@
 # Same-model three-arm test: shared pieces
 
 For `clocksmith/deco#88`. The plan is
-[`../same-model-three-arm-preregistration.md`](../same-model-three-arm-preregistration.md).
+[`../same-model-three-arm-preregistration.md`](../same-model-three-arm-preregistration.doc.jsonl).
 Nothing here calls a model.
 
 | File | For whom | What it is |

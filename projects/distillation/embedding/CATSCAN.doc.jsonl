@@ -1,0 +1,41 @@
+{"type":"document","version":1,"sha256":"092aedd2f698eb1dc47adb4269d67901eff275c2ff970492db425f8be673e505","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CATSCAN: Embedding distillation"}
+{"type":"break"}
+{"type":"field","key":"Parent","space":" ","value":"[Distillation research](../CATSCAN.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target"}
+{"type":"break"}
+{"type":"text","text":"Evaluate embedding capability transfer on declared subsets without conflating representation similarity with downstream quality."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authority"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Owns embedding-specific datasets, training/evaluation configuration, and result interpretation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Does not own general engine semantics or translation/WGSL promotion."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scope"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Applies to embedding-specific datasets, training/evaluation configuration, and result interpretation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Contracts"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Input: Declared populations and model/checkpoint identities from [lane documentation](README.md)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Output: Embedding checkpoints, metrics, and population-bound comparison evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Invariants"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Dataset subsets and pooling/normalization choices remain explicit."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Teacher similarity and downstream task performance remain distinct metrics."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Missing or incompatible embeddings fail explicitly."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Acceptance"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The transformer and vocabulary paths preserve declared shapes and identities."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Evidence: [transformer pipeline tests](../../../tests/test_transformer_pipeline.py) and [vocabulary alignment tests](../../../tests/test_vocabulary_aligner.py)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Non-goals"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Claiming universal semantic quality from one similarity score."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Freedom"}
+{"type":"break"}
+{"type":"text","text":"Any mechanism is permitted if it preserves these boundaries and passes the acceptance evidence."}

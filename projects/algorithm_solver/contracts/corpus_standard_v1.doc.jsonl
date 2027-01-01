@@ -1,0 +1,141 @@
+{"type":"document","version":1,"sha256":"eef61a0ad330c55bb069998f119b5093ffffe6a87a1c8d39009db0d7dc3a9355","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Corpus normalization standard v1"}
+{"type":"break"}
+{"type":"field","key":"Machine authority","space":" ","value":"`corpus_standard_v1.json`. This first enforceable version is"}
+{"type":"field","key":"qualified only for the six-problem pilot","space":" ","value":"148, 153, 242, 300, 347 and 387. It is a"}
+{"type":"text","text":"corpus preparation contract, not a new composer or mandatory shared runtime."}
+{"type":"text","text":"Do not bulk rename sources. Preserve every delivered/reference source and hash;"}
+{"type":"text","text":"put formatting variants and algorithm successors in separate immutable attempts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"External adapters and internal signatures"}
+{"type":"break"}
+{"type":"text","text":"Keep the pinned `Solution` class, method name and positional argument order in"}
+{"type":"text","text":"both languages. The external method is one return statement forwarding the same"}
+{"type":"text","text":"arguments, in order, to a registered canonical internal function. Public short"}
+{"type":"text","text":"names such as `nums`, `s`, `t` and `k` are explicit interface exceptions. They must"}
+{"type":"text","text":"not leak into internal names merely for textual similarity."}
+{"type":"break"}
+{"type":"text","text":"The old JavaScript return harness explicitly resolves a free function; Python's"}
+{"type":"text","text":"functional harness resolves a `Solution` method. W002 assignments specified"}
+{"type":"text","text":"`Solution` in both languages. The pilot harness therefore takes an explicit"}
+{"type":"text","text":"`free-function` or `solution-class` setting, with no fallback. Original JS is"}
+{"type":"text","text":"measured through its original free-function interface; normalized JS uses the"}
+{"type":"text","text":"class interface. Passing the former does not satisfy the latter. No historical"}
+{"type":"text","text":"harness or receipt is rewritten."}
+{"type":"break"}
+{"type":"columns","cells":[" Role or helper "," JavaScript "," Python "]}
+{"type":"alignment","cells":["---","---","---"]}
+{"type":"row","cells":[" sequence "," `values` "," `values` "]}
+{"type":"row","cells":[" lower included index "," `leftIndex` "," `left_index` "]}
+{"type":"row","cells":[" upper excluded index "," `rightIndex` "," `right_index` "]}
+{"type":"row","cells":[" probe index "," `middleIndex` "," `middle_index` "]}
+{"type":"row","cells":[" desired count "," `resultCount` "," `result_count` "]}
+{"type":"row","cells":[" lowercase frequencies "," `countsByLetter` "," `counts_by_letter` "]}
+{"type":"row","cells":[" first position >= target "," `lowerBound(values, targetValue)` "," `lower_bound(values, target_value)` "]}
+{"type":"row","cells":[" count lowercase text "," `countLowercase(text)` "," `count_lowercase(text)` "]}
+{"type":"row","cells":[" dense integer counts "," `countBoundedValues(values, minimumValue, maximumValue)` "," `count_bounded_values(values, minimum_value, maximum_value)` "]}
+{"type":"row","cells":[" sever bounded list run "," `splitRun(startNode, runLength)` "," `split_run(start_node, run_length)` "]}
+{"type":"row","cells":[" stable merge "," `mergeRuns(leftHead, rightHead)` "," `merge_runs(left_head, right_head)` "]}
+{"type":"break"}
+{"type":"text","text":"The JSON contains the complete pilot role dictionary and helper contracts."}
+{"type":"text","text":"Helpers are self-contained source definitions; identical helper semantics and"}
+{"type":"text","text":"argument order do not require importing a common library. Heap conventions are"}
+{"type":"text","text":"specified as a future extension, not represented as already tested helper code."}
+{"type":"break"}
+{"type":"text","text":"Use half-open search intervals `[leftIndex, rightIndex)` / `[left_index,"}
+{"type":"text","text":"right_index)`. The interval invariant, comparison and update rules still need"}
+{"type":"field","key":"review","space":" ","value":"naming an interval does not prove it shrinks. In particular, the rotated"}
+{"type":"text","text":"minimum search uses the lower midpoint of the *inclusive last candidate*,"}
+{"type":"text","text":"`left + floor((right - left - 1) / 2)`, while lower_bound uses"}
+{"type":"text","text":"`left + floor((right - left) / 2)`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Deterministic enforcement"}
+{"type":"break"}
+{"type":"text","text":"JavaScript uses installed Babel parse, scope and generation tools. Python uses"}
+{"type":"text","text":"`ast` plus explicit lexical binding resolution. No source code executes during"}
+{"type":"text","text":"lint. Every internal binding has a source-hash-bound reviewed role mapping."}
+{"type":"text","text":"The checker validates the declared role's canonical spelling, helper definition"}
+{"type":"text","text":"parameter order, positional call arity, external signature/adapter, and complete"}
+{"type":"text","text":"mapping coverage. It rejects ancestor binding shadowing and stale/unknown maps."}
+{"type":"text","text":"Property names and string keys are not variable bindings. Closure references"}
+{"type":"text","text":"resolve to their lexical binding; they are not renamed by spelling."}
+{"type":"break"}
+{"type":"text","text":"This version performs **no automatic variable renaming**. A reviewer must decide"}
+{"type":"text","text":"which binding means which role, then author the normalized candidate. The checker"}
+{"type":"text","text":"cannot infer a variable's meaning. Ambiguous mappings are unresolved work, not an"}
+{"type":"text","text":"opportunity for blind text replacement. Exceptions require an explicit reviewed"}
+{"type":"text","text":"policy extension; there is no unrestricted ignore switch."}
+{"type":"break"}
+{"type":"field","key":"Formatting is deterministic","space":" ","value":"Babel's noncompact output with two-space JS blocks,"}
+{"type":"text","text":"and Python `ast.unparse` with four-space blocks. Reformatting must be idempotent."}
+{"type":"text","text":"Python comments require separate preservation review before its AST formatter;"}
+{"type":"text","text":"do not silently strip reference commentary. JS comments are retained. Formatter"}
+{"type":"text","text":"versions/tool hashes are part of the run seal. Static checks cover a bounded"}
+{"type":"text","text":"syntax subset; unsupported scope features require extension before use."}
+{"type":"break"}
+{"type":"text","text":"Each candidate declares domain, integer/float semantics, string unit and"}
+{"type":"text","text":"normalization, output ordering, mutation, aliasing, algorithm, complexity and"}
+{"type":"text","text":"review rationale. The checker enforces declaration presence; their truth requires"}
+{"type":"text","text":"semantic tests and review. Types must be annotated in Python; runtime types and"}
+{"type":"text","text":"return values are checked by the judge, not inferred from an annotation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Semantic and complexity authority"}
+{"type":"break"}
+{"type":"text","text":"Do not force identical algorithms. An algorithm replacement is an explicit"}
+{"type":"text","text":"successor, not a style-only transformation. Freeze original and successor hashes,"}
+{"type":"text","text":"run the same permitted public/independent cases, and observe mutation/aliasing"}
+{"type":"text","text":"separately. Keep expected values outside the execution sandbox. Preserve failures,"}
+{"type":"text","text":"out-of-domain cases, old comparisons and infrastructure failures."}
+{"type":"break"}
+{"type":"text","text":"The pilot declares lowercase ASCII for #242/#387 and bounded integers for #347"}
+{"type":"text","text":"from their pinned statements. The #242 Unicode follow-up is not claimed. #347"}
+{"type":"text","text":"allows any order, so its explicit unordered-distinct comparison is a separate"}
+{"type":"text","text":"receipt from historical strict-order scoring. No test input or expectation is"}
+{"type":"text","text":"edited. Cases outside the declared domain remain visible in the full results;"}
+{"type":"text","text":"they prevent an unconditional all-existing-tests claim."}
+{"type":"break"}
+{"type":"text","text":"Complexity is reviewed from the implementation and problem requirement. Tests,"}
+{"type":"text","text":"timing, lint and canonical names cannot prove asymptotic bounds. #347 uses direct"}
+{"type":"text","text":"counts and frequency buckets, O(n + U) worst-case with U=20001 from its declared"}
+{"type":"text","text":"value range; there is no comparison sort, hash-table worst-case assumption or"}
+{"type":"text","text":"randomized quickselect. #300 uses O(n log n) tails; #148 uses stable bottom-up"}
+{"type":"text","text":"merging with O(1) live auxiliary algorithmic state. Original algorithms remain."}
+{"type":"break"}
+{"type":"text","text":"Automatic indentation and whitespace rendering consume zero composition macro"}
+{"type":"text","text":"slots. Whole-solution macros remain allowed within the 256-entry budget. Source"}
+{"type":"text","text":"normalization, semantic coverage, autonomous solving and human effort are separate"}
+{"type":"text","text":"measurements; this pilot establishes no new autonomous solve."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Check a candidate"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"PYTHONPATH=projects/algorithm_solver python3 -m algsolve.corpus_standard \\"}
+{"type":"code","text":"  --source candidate.js --language javascript \\"}
+{"type":"code","text":"  --policy projects/algorithm_solver/contracts/corpus_standard_v1.json \\"}
+{"type":"code","text":"  --contract candidate-contract.json --mapping candidate.js.bindings.json \\"}
+{"type":"code","text":"  --semantics candidate.js.semantics.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The Python command uses `--language python`. Original assignments/reservations"}
+{"type":"text","text":"remain frozen. Apply `web_solver_assignment_v2.md` as a versioned supplement, not"}
+{"type":"text","text":"an in-place replacement of historical packets."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reviewed profile and limits (v1.0.1)"}
+{"type":"break"}
+{"type":"text","text":"Module bodies contain only unconditional named function declarations and the"}
+{"type":"text","text":"single plain `Solution` adapter. Adapter methods must be ordinary instance"}
+{"type":"text","text":"methods, not getters/setters. The adapter's internal call resolves to a registered"}
+{"type":"text","text":"module function. Callable/class rebinding, adapter references/mutation, helper"}
+{"type":"text","text":"property writes and starred/spread helper calls are rejected. Python validates"}
+{"type":"text","text":"compilation without executing candidate code. Imports, exception bindings,"}
+{"type":"text","text":"pattern matching, comprehensions, dynamic bindings and asynchronous/generator"}
+{"type":"text","text":"constructs require a reviewed profile extension. JavaScript rejects function"}
+{"type":"text","text":"expressions and object methods; its only arrow callback profile is the zero-arg"}
+{"type":"text","text":"`Array.from` callback returning a fresh empty array for frequency buckets."}
+{"type":"break"}
+{"type":"text","text":"The pinned toolchain versions are in the JSON policy; source-hash-bound mappings"}
+{"type":"text","text":"must be rechecked if a formatter version changes. These checks are a bounded"}
+{"type":"text","text":"structural gate, not a security sandbox or general type checker. Role meaning,"}
+{"type":"text","text":"helper behavior, numeric/string contracts, complexity and mutation/alias claims"}
+{"type":"text","text":"still require review and isolated execution. A campaign ledger can enroll the"}
+{"type":"text","text":"full eligible corpus without asserting this initial profile covers every entry."}

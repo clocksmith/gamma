@@ -1,0 +1,286 @@
+{"type":"document","version":1,"sha256":"37a0dd28c6b3a789f0f476bd15cba6d610900134b86a8aaffa266fad2d4808e6","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"IF-1 Solution: Mandatory-Positive Frequency Projection"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Smoothed target"}
+{"type":"break"}
+{"type":"text","text":"Because \\(p_i\\ge0\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"r_i\\ge\\frac1Q,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"so"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"Qr_i\\ge1."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Also"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\begin{aligned}"}
+{"type":"text","text":"\\sum_i r_i"}
+{"type":"text","text":"&="}
+{"type":"text","text":"\\left(1-\\frac VQ\\right)\\sum_i p_i+\\frac VQ\\\\"}
+{"type":"text","text":"&="}
+{"type":"text","text":"1-\\frac VQ+\\frac VQ\\\\"}
+{"type":"text","text":"&=1."}
+{"type":"text","text":"\\end{aligned}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Thus \\(r\\) is a probability vector with enough mass to assign every symbol one"}
+{"type":"text","text":"integer frequency."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Canonical largest-remainder construction"}
+{"type":"break"}
+{"type":"text","text":"Set"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"a_i=\\lfloor Qr_i\\rfloor."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Since \\(Qr_i\\ge1\\), every \\(a_i\\ge1\\). Define the deficit"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"D=Q-\\sum_i a_i."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Writing"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"Qr_i=a_i+\\theta_i,\\qquad0\\le\\theta_i<1,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and summing gives"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"D=\\sum_i\\theta_i."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Hence \\(D\\) is an integer satisfying"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"0\\le D<V."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Order symbols by decreasing \\(\\theta_i\\), resolving ties by increasing symbol"}
+{"type":"text","text":"identifier. Add one to the first \\(D\\) frequencies:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"f_i="}
+{"type":"text","text":"\\begin{cases}"}
+{"type":"text","text":"a_i+1,&i\\text{ selected},\\\\"}
+{"type":"text","text":"a_i,&i\\text{ unselected}."}
+{"type":"text","text":"\\end{cases}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Then"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"f_i\\ge1"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\sum_i f_i=\\sum_i a_i+D=Q."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The construction is finite and canonical."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Projection error"}
+{"type":"break"}
+{"type":"text","text":"For an unselected symbol,"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"0\\le Qr_i-f_i=\\theta_i<1."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For a selected symbol,"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"0<f_i-Qr_i=1-\\theta_i\\le1."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"If \\(\\theta_i=0\\), it cannot need selection unless all remaining remainders are"}
+{"type":"text","text":"also zero, in which case \\(D=0\\). Thus selected errors are also strictly less"}
+{"type":"text","text":"than one. Therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\left|\\frac{f_i}{Q}-r_i\\right|<\\frac1Q."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Pointwise lower bound"}
+{"type":"break"}
+{"type":"text","text":"The floor inequality gives"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"f_i\\ge Qr_i-1."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Substitute the definition of \\(r_i\\):"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\begin{aligned}"}
+{"type":"text","text":"f_i"}
+{"type":"text","text":"&\\ge"}
+{"type":"text","text":"Q\\left[\\left(1-\\frac VQ\\right)p_i+\\frac1Q\\right]-1\\\\"}
+{"type":"text","text":"&="}
+{"type":"text","text":"(Q-V)p_i."}
+{"type":"text","text":"\\end{aligned}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Dividing by \\(Q\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"q_i:=\\frac{f_i}{Q}"}
+{"type":"text","text":"\\ge"}
+{"type":"text","text":"\\left(1-\\frac VQ\\right)p_i."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Per-symbol codelength"}
+{"type":"break"}
+{"type":"text","text":"For a true symbol \\(y\\) with \\(p_y>0\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\log_2\\frac{p_y}{q_y}"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\log_2\\frac{Q}{Q-V}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Thus the mandatory-positive projection increases ideal codelength by at most"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\gamma(Q,V)=\\log_2\\frac{Q}{Q-V}"}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"bits per symbol."}
+{"type":"break"}
+{"type":"text","text":"This is a worst-case pointwise bound. It deliberately does not assume a lower"}
+{"type":"text","text":"bound on \\(p_y\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"6. Approximate logits plus integer projection"}
+{"type":"break"}
+{"type":"text","text":"Let exact logits be \\(z\\), approximate logits be \\(\\widehat z=z+\\delta\\), and"}
+{"type":"text","text":"let \\(\\widehat p\\) be the softmax of \\(\\widehat z\\). Apply the frequency"}
+{"type":"text","text":"projection to \\(\\widehat p\\), producing \\(q\\)."}
+{"type":"break"}
+{"type":"text","text":"For true symbol \\(y\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\log_2\\frac{p_y}{q_y}"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\log_2\\frac{p_y}{\\widehat p_y}"}
+{"type":"text","text":"+"}
+{"type":"text","text":"\\log_2\\frac{\\widehat p_y}{q_y}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"NL-1 gives"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\log_2\\frac{p_y}{\\widehat p_y}"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\frac{\\operatorname{osc}(\\delta)}{\\ln2}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The projection theorem gives"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\log_2\\frac{\\widehat p_y}{q_y}"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\gamma(Q,V)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\log_2\\frac{p_y}{q_y}"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\frac{\\operatorname{osc}(\\delta)}{\\ln2}"}
+{"type":"text","text":"+"}
+{"type":"text","text":"\\log_2\\frac{Q}{Q-V}."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"With \\(\\|\\delta\\|_\\infty\\le\\varepsilon\\), replace the oscillation term by"}
+{"type":"text","text":"\\(2\\varepsilon/\\ln2\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"7. Cumulative margin"}
+{"type":"break"}
+{"type":"text","text":"For \\(N\\) symbols, suppose"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\operatorname{osc}(\\delta_t)\\le\\omega."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The cumulative ideal excess is at most"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"N\\left["}
+{"type":"text","text":"\\frac{\\omega}{\\ln2}"}
+{"type":"text","text":"+"}
+{"type":"text","text":"\\log_2\\frac{Q}{Q-V}"}
+{"type":"text","text":"\\right]"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"bits."}
+{"type":"break"}
+{"type":"text","text":"Let \\(R\\) bytes bound all remaining concrete-coder, framing, and finalization"}
+{"type":"text","text":"differences. A sufficient condition for an \\(H\\)-byte margin is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\frac N8"}
+{"type":"text","text":"\\left["}
+{"type":"text","text":"\\frac{\\omega}{\\ln2}"}
+{"type":"text","text":"+"}
+{"type":"text","text":"\\log_2\\frac{Q}{Q-V}"}
+{"type":"text","text":"\\right]"}
+{"type":"text","text":"+R"}
+{"type":"text","text":"\\le H."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Equivalently, if the right side is positive,"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\omega"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\ln2\\left["}
+{"type":"text","text":"\\frac{8(H-R)}N"}
+{"type":"text","text":"-"}
+{"type":"text","text":"\\log_2\\frac{Q}{Q-V}"}
+{"type":"text","text":"\\right]."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"If the bracket is nonpositive, this worst-case certificate cannot authorize"}
+{"type":"text","text":"the chosen \\(Q\\), even with exact logits."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"8. Transfer boundary"}
+{"type":"break"}
+{"type":"text","text":"The tie rule is decreasing fractional remainder followed by increasing symbol"}
+{"type":"text","text":"identifier. Encoder and decoder must compute the same \\(Qr_i\\), floors, and"}
+{"type":"text","text":"remainders with fixed integer or otherwise reproducible semantics."}
+{"type":"break"}
+{"type":"text","text":"IF-1 proves legal positive frequencies and an ideal-loss envelope. It does not"}
+{"type":"text","text":"prove:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"that floating-point softmax agrees across machines;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"that native NNCP uses this frequency map;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"that online model states remain synchronized;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"concrete arithmetic-coder length or finalization;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"runtime, memory, package size, or roundtrip."}
+{"type":"break"}
+{"type":"text","text":"For a score-bearing result, Gamma must implement the projection with exact"}
+{"type":"text","text":"semantics, replay the complete archive, count all source and model bytes, and"}
+{"type":"text","text":"verify deterministic decode under the official resource limits."}
+{"type":"break"}

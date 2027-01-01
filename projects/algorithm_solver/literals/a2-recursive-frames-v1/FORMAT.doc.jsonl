@@ -1,0 +1,112 @@
+{"type":"document","version":1,"sha256":"fb69f8447d4535b872d4bd5c08b2524cef5f1910b89ff93023c10a9ac626b86a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Archive Format `A2F1` (BITS Experiment Card A2)"}
+{"type":"break"}
+{"type":"text","text":"This specification completely defines the serialized archive bytes for all four arms of"}
+{"type":"text","text":"Experiment Card A2 (Flat BITS, Context-Coded AST, Learned Depth-1 Frames, and Learned"}
+{"type":"text","text":"Recursive Frames). An independent decoder (`independent_decode.py` + `js_normalize_ast.mjs`)"}
+{"type":"text","text":"reconstructs every normalized JavaScript program byte-for-byte from the archive bytes alone."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Primitives"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Varint (`uvarint`)**: Unsigned LEB128 (7 bits per byte, least-significant group first; MSB=1"}
+{"type":"text","text":"  on all bytes except the last)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Length-prefixed UTF-8 string (`ustr`)**: `uvarint(len(utf8_bytes))` followed by `utf8_bytes`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**32-bit Integer Arithmetic Coder (`AC32`)**:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"State: `low = 0`, `high = 0xFFFFFFFF`, `HALF = 0x80000000`, `QUARTER = 0x40000000`,"}
+{"type":"text","text":"    `THREE_Q = 0xC0000000`, `MAX_TOTAL = 16384`."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Probability table for alphabet size `K`: `K` positive integer weights `w[0..K-1]` with"}
+{"type":"text","text":"    `sum(w) <= 16384`. Cumulative counts `cum[0] = 0`, `cum[i+1] = cum[i] + w[i]`, `total = cum[K]`."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Encoded bitstream is written MSB-first within each byte, flushed with one disambiguating"}
+{"type":"text","text":"    bit plus pending bits, and padded with trailing zero bits to a whole byte."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Table serialization: `K` weights encoded as `uvarint(w[i] - 1)` for `i = 0..K-1`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Common Envelope"}
+{"type":"break"}
+{"type":"columns","cells":[" Field "," Encoding "," Meaning "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" `Magic` "," 4 bytes `A2F1` "," Archive format magic "]}
+{"type":"row","cells":[" `CodecKind` "," 1 byte "," `0` = Flat BITS (Arm 1), `1` = Context-Coded AST + Frames (Arms 2, 3, 4) "]}
+{"type":"row","cells":[" `MaxDepth` "," 1 byte "," Maximum frame nesting depth (`0` for Arms 1 & 2, `1` for Arm 3, `3` for Arm 4) "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. `CodecKind = 0` (Arm 1 — Flat BITS)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`n = uvarint`: dictionary entry count."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Dictionary: `n` entries, each `1 byte length (1..32)` + `length` raw bytes."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Symbol table: `n + 2` weights (`0..n-1` = entries, `n` = `ESC`, `n+1` = `EOF`)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**End of frozen header** (`header_bytes` = offset here)."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"`file_count = uvarint`."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"`payload`: `AC32` bitstream of `file_count` files. Each file emits symbols until `EOF`."}
+{"type":"text","text":"   An `ESC` symbol is followed by 1 uniform raw byte (alphabet 256, all weights = 1)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. `CodecKind = 1` (Arms 2, 3, 4 — Context-Coded AST + Optional Recursive Frames)"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"4.1 Literal & Identifier Pools"}
+{"type":"text","text":"Five pools serialized in fixed order, each as `uvarint(count)` followed by `count` `ustr` items:"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`prop_pool` (property identifiers)"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"`free_id_pool` (free/global identifiers)"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"`bind_name_pool` (non-canonical declaration/label identifiers)"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"`num_pool` (numeric literal raw strings)"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"`str_pool` (string literal UTF-8 contents)"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"4.2 Base Context Probability Tables"}
+{"type":"text","text":"Serialized in exact canonical order (fixed alphabet sizes defined in section 4.5):"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`FILE_MODE` (2: `AST`, `RAW_FALLBACK`)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"10 expression-tag contexts (`EXPR_STMT`, `EXPR_TEST`, `EXPR_INIT`, `EXPR_ARG`,"}
+{"type":"text","text":"  `EXPR_CALLEE`, `EXPR_LHS`, `EXPR_OBJ`, `EXPR_PROP_IDX`, `EXPR_BIN_L`, `EXPR_BIN_R`,"}
+{"type":"text","text":"  `EXPR_OTHER` — 11 contexts total), each with `35` base symbols when `MaxDepth == 0`,"}
+{"type":"text","text":"  or `36` symbols (`35 = USE_EXPR_FRAME`) when `MaxDepth >= 1`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"3 statement-tag contexts (`STMT_TOP`, `STMT_BLOCK`, `STMT_BRANCH`), each with `25` base"}
+{"type":"text","text":"  symbols when `MaxDepth == 0`, or `26` symbols (`25 = USE_STMT_FRAME`) when `MaxDepth >= 1`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`PAT_DECL` (6), `PAT_PARAM` (6), `REG_SLOT` (8), `VAR_KIND` (3), `BIN_OP` (22),"}
+{"type":"text","text":"  `LOG_OP` (3), `UN_OP` (7), `UPD_OP` (4), `ASN_OP` (16), `LIST_LEN_STMT` (17),"}
+{"type":"text","text":"  `LIST_LEN_ARGS` (9), `LIST_LEN_DECL` (4), `OPT_ELSE` (2), `OPT_INIT` (2),"}
+{"type":"text","text":"  `OPT_RET_ARG` (2), `OPT_CHAIN` (2), `OPT_FLAG` (2), `FOR_INIT_KIND` (3),"}
+{"type":"text","text":"  `OBJ_PROP_KIND` (5), `ARROW_FLAGS` (4), `FUNC_FLAGS` (4), `CLASS_MEM_KIND` (4),"}
+{"type":"text","text":"  `EXPORT_DEF_KIND` (3), `IMPORT_SPEC_KIND` (3), `META_KIND` (2), `INT_ESC_NIBBLE` (17),"}
+{"type":"text","text":"  `PROP_NAME` (`len(prop_pool) + 1`), `FREE_ID` (`len(free_id_pool) + 1`),"}
+{"type":"text","text":"  `BIND_NAME` (`len(bind_name_pool) + 1`), `NUM_LIT` (`len(num_pool) + 1`),"}
+{"type":"text","text":"  `STR_LIT` (`len(str_pool) + 1`), `INLINE_BYTE` (256)."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"4.3 Frame Tables & Recursive Frame Definitions (present iff `MaxDepth >= 1`)"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`F_E = uvarint` (expression frame count), `F_S = uvarint` (statement frame count)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"If `F_E > 0`: `EXPR_FRAME_ID` table (`F_E` weights)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"If `F_S > 0`: `STMT_FRAME_ID` table (`F_S` weights)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"`REG_SHIFT` table (8 weights for cyclic shifts `0..7`)."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"`DEF_MODE` table (present iff `MaxDepth >= 1`): `2` weights (`NODE`, `HOLE`) when `MaxDepth == 1`,"}
+{"type":"text","text":"   or `3` weights (`NODE`, `HOLE`, `DEF_CALL`) when `MaxDepth >= 2`. Used to arithmetic-code"}
+{"type":"text","text":"   frame-definition node choices cleanly without uniform-mode waste."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"`def_order`: `F_E + F_S` frame records encoded via a single `AC32` byte-block"}
+{"type":"text","text":"   (`uvarint(def_bytes_len)` + `def_bytes`):"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Each frame record starts with 1 bit/symbol (`group`: `0 = EXPR`, `1 = STMT`, uniform 2-way)"}
+{"type":"text","text":"     followed by its template tree encoded using the base AST context tables + `DEF_MODE`:"}
+{"type":"item","indent":"     ","marker":"-","space":" ","text":"At root (`allow_hole = false`) when `MaxDepth == 1` or no eligible earlier frames: always `NODE` (0 mode bits)."}
+{"type":"item","indent":"     ","marker":"-","space":" ","text":"At root when `MaxDepth >= 2` and eligible earlier frames exist: binary choice `NODE` vs `DEF_CALL` using `[DEF_MODE[0], DEF_MODE[2]]`."}
+{"type":"item","indent":"     ","marker":"-","space":" ","text":"At non-root (`allow_hole = true`) when `MaxDepth == 1` or no eligible earlier frames: binary choice `NODE` vs `HOLE` using `[DEF_MODE[0], DEF_MODE[1]]`."}
+{"type":"item","indent":"     ","marker":"-","space":" ","text":"At non-root when `MaxDepth >= 2` and eligible earlier frames exist: 3-way choice `NODE` / `HOLE` / `DEF_CALL` using `DEF_MODE`."}
+{"type":"item","indent":"     ","marker":"-","space":" ","text":"On `DEF_CALL`: uniform index `j` over previously defined frames of the matching `group`"}
+{"type":"text","text":"       whose `def_depth < MaxDepth`, followed by uniform `sub_shift in 0..7` if `frame_j.has_regs`,"}
+{"type":"text","text":"       followed by `len(frame_j.holes)` child argument templates in `frame_j`'s hole contexts."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**Strict decoder validation**:"}
+{"type":"item","indent":"     ","marker":"-","space":" ","text":"Count of decoded `EXPR` frames must equal `F_E`, `STMT` frames must equal `F_S`."}
+{"type":"item","indent":"     ","marker":"-","space":" ","text":"Every `DEF_CALL_FRAME` must reference an already-defined frame `j` of matching `group`"}
+{"type":"text","text":"       with `frame_j.def_depth < MaxDepth`."}
+{"type":"item","indent":"     ","marker":"-","space":" ","text":"Computed `def_depth = 1` (if no sub-frame call) or `1 + max(frame_j.def_depth)` MUST"}
+{"type":"text","text":"       satisfy `1 <= def_depth <= MaxDepth`."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"4.4 Payload Section"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**End of frozen header** (`header_bytes` = offset here)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`file_count = uvarint`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`payload`: `AC32` bitstream of `file_count` files:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Each file starts with `FILE_MODE`:"}
+{"type":"item","indent":"    ","marker":"-","space":" ","text":"`RAW_FALLBACK (1)`: `length` (coded via `INT_ESC_NIBBLE`) + `length` bytes via `INLINE_BYTE`."}
+{"type":"item","indent":"    ","marker":"-","space":" ","text":"`AST (0)`: `Program` statement list (`LIST_LEN_STMT` + statements in `STMT_TOP` context)"}
+{"type":"text","text":"      maintaining the deterministic scope-register stack `env` and `canon_counter`."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"On `USE_EXPR_FRAME` (legal ONLY in `EXPR_*` contexts when `MaxDepth >= 1` and `F_E > 0`)"}
+{"type":"text","text":"    or `USE_STMT_FRAME` (legal ONLY in `STMT_*` contexts when `MaxDepth >= 1` and `F_S > 0`):"}
+{"type":"item","indent":"    ","marker":"-","space":" ","text":"Read `frame_id` from `EXPR_FRAME_ID` / `STMT_FRAME_ID`."}
+{"type":"item","indent":"    ","marker":"-","space":" ","text":"If `frame.has_regs`: read `shift` from `REG_SHIFT` (`0..7`), else `shift = 0`."}
+{"type":"item","indent":"    ","marker":"-","space":" ","text":"Expand `frame` at `depth = 1` with cyclic register shift `shift`."}
+{"type":"item","indent":"    ","marker":"-","space":" ","text":"Any nested `DEF_CALL_FRAME(sub, sub_shift, args)` expands `sub` at"}
+{"type":"text","text":"      `effective_shift = (cur_shift + sub_shift) % 8` and `depth + 1`."}
+{"type":"item","indent":"    ","marker":"-","space":" ","text":"**Strict runtime validation**: `depth > MaxDepth`, invalid `frame_id`, mismatched `group`,"}
+{"type":"text","text":"      or resolved register index `(r + cur_shift) % 8 >= len(env)` MUST raise `FormatError`."}

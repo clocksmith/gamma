@@ -2,9 +2,9 @@
 
 The [rank-two construction](../decision_rank/README.md) gave the correct class a strictly higher raw score on all **512 fitting requests**, with a minimum gap over 229 in FP32. After applying the CPU reference's 30 tanh(z/30) in FP32, **488 examples had a tie at the top and only 32 were correct**. Eight of the ties went to the target. All ties use the lowest destination index.
 
-A third component subtracts the same number from every class on a given request. In real arithmetic it leaves every raw pairwise difference unchanged. It puts the winning score back near the range of the original scores. All **512 winners were again strict after the cap**. Half-precision factor storage with FP32 arithmetic gave the same counts and a much smaller worst capped gap of 0.060. All three predictions in the [fixed test](PLAN.md) held.
+A third component subtracts the same number from every class on a given request. In real arithmetic it leaves every raw pairwise difference unchanged. It puts the winning score back near the range of the original scores. All **512 winners were again strict after the cap**. Half-precision factor storage with FP32 arithmetic gave the same counts and a much smaller worst capped gap of 0.060. All three predictions in the [fixed test](PLAN.doc.jsonl) held.
 
-[Full metrics](TABLES.md) · [Decisions and ties](verdict.json) · [Stored coefficients and scores](runs/) · [Independent calculation](assess.py)
+[Full metrics](TABLES.doc.jsonl) · [Decisions and ties](verdict.json) · [Stored coefficients and scores](runs/) · [Independent calculation](assess.py)
 
 ## What this demonstrates
 

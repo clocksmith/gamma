@@ -1,0 +1,41 @@
+{"type":"document","version":1,"sha256":"90dad8d00d257248aeda9217b892fd9f65089a110ca7e34f4f2b878fc5ecdca9","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Slack-Funded Capacity Restoration Problem"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Problem"}
+{"type":"break"}
+{"type":"text","text":"A baseline has `N` records of width `a`, including a designated table whose"}
+{"type":"text","text":"capacity was reduced from `2M` to `M`. A compact observationally equivalent"}
+{"type":"text","text":"representation has width `b<a`. Restoring the designated table adds `M`"}
+{"type":"text","text":"records."}
+{"type":"break"}
+{"type":"text","text":"Prove:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The compact baseline releases exactly `(a-b)N` payload bytes."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Restoration costs exactly `bM` payload bytes."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"The restored compact construction differs from the original baseline by"}
+{"type":"text","text":"   `Delta=bM-(a-b)N` payload bytes."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"If an independently certified resource headroom `H` upper-bounds every"}
+{"type":"text","text":"   unmodeled difference and satisfies `H>=max(0,Delta)`, then the restoration"}
+{"type":"text","text":"   fits the same resource ceiling."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Give a canonical finite verifier for the payload calculation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen FXCM instance"}
+{"type":"break"}
+{"type":"text","text":"Use:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"N = 27,955,200"}
+{"type":"code","text":"a = 96"}
+{"type":"code","text":"b = 92"}
+{"type":"code","text":"M = 2,097,152"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The designated table is ContextMap2 index 13, currently compiled with divisor"}
+{"type":"text","text":"two. The construction restores its divisor to one without changing any other"}
+{"type":"text","text":"table cardinality or index rule."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Transfer boundary"}
+{"type":"break"}
+{"type":"text","text":"The headroom implication is conditional. Static payload is not measured RSS,"}
+{"type":"text","text":"and no current process sample is a terminal resource certificate. Native RSS,"}
+{"type":"text","text":"archive, roundtrip, determinism, and runtime remain authoritative."}

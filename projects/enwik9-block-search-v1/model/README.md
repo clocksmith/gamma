@@ -1,7 +1,7 @@
 # Predicting payload size and compute cost
 
 These modules support an offline experiment on independent blocks. The
-[search protocol](../E1b.md) measures real archive bytes. This model uses
+[search protocol](../E1b.doc.jsonl) measures real archive bytes. This model uses
 per-candidate payloads and estimates time from recorded traces. Its tests
 use synthetic data only.
 

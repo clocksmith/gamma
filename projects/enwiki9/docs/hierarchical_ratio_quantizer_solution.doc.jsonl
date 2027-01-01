@@ -1,0 +1,134 @@
+{"type":"document","version":1,"sha256":"2c0ef2f4f26392527ee0fce5ad2881e7b3d61cb7574f9d6faf909cd65170239d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"HRQ-1: Complete Solution"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Unique branch path"}
+{"type":"break"}
+{"type":"text","text":"At each node the active integer interval"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"[start, start + range)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"is partitioned into the disjoint left interval of length `floor(range/2)` and"}
+{"type":"text","text":"the remaining right interval. Bit `b` selects the unique child containing"}
+{"type":"text","text":"`s`. The active interval strictly shrinks while its length exceeds one, so the"}
+{"type":"text","text":"process terminates at `[s,s+1)`."}
+{"type":"break"}
+{"type":"text","text":"Induction on the split depth proves both existence and uniqueness. Conversely,"}
+{"type":"text","text":"replaying a valid branch sequence from `(0,n)` reaches exactly one singleton,"}
+{"type":"text","text":"which recovers the symbol."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact split count"}
+{"type":"break"}
+{"type":"text","text":"The sequence is constructed deterministically by:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"while range > 1:"}
+{"type":"code","text":"    left = floor(range/2)"}
+{"type":"code","text":"    bit = 1{s >= start + left}"}
+{"type":"code","text":"    if bit:"}
+{"type":"code","text":"        start += left"}
+{"type":"code","text":"        range -= left"}
+{"type":"code","text":"    else:"}
+{"type":"code","text":"        range = left"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Its length is either `floor(log2 n)` or `ceil(log2 n)`, depending on the leaf"}
+{"type":"text","text":"depth in the fixed nearly balanced tree. The algorithm itself is the exact"}
+{"type":"text","text":"answer for every non-power-of-two `n`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Archive and decoder transfer"}
+{"type":"break"}
+{"type":"text","text":"Suppose teacher and student coders begin in the same state and receive the same"}
+{"type":"text","text":"symbol. At every visited split they receive the same integer `q` and the same"}
+{"type":"text","text":"branch bit. Determinism of `put_bit` gives identical emitted bytes and next"}
+{"type":"text","text":"coder states. Induction over branches, then symbols, and finally coder"}
+{"type":"text","text":"finalization proves byte-identical archives."}
+{"type":"break"}
+{"type":"text","text":"For decoding, assume the student has reconstructed the prior symbol prefix. It"}
+{"type":"text","text":"recomputes its state and predicts `q` for the current split. The arithmetic"}
+{"type":"text","text":"decoder returns the same branch bit used by the teacher archive. Replaying the"}
+{"type":"text","text":"split reaches the same symbol, which extends the induction. The teacher and its"}
+{"type":"text","text":"full distribution are unnecessary at decode time."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Rational ratio cells"}
+{"type":"break"}
+{"type":"text","text":"With nonnegative masses and `0<c<=p<=d`,"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"a/d <= p0/p <= b/c."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For an interior unclamped frequency `1 < q < M-1`, strict containment in the"}
+{"type":"text","text":"nearest-integer cell is certified by"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"(q - 1/2)/M <  a/d"}
+{"type":"code","text":"and"}
+{"type":"code","text":"b/c < (q + 1/2)/M."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Cross-multiplying positive denominators makes both checks exact over integers."}
+{"type":"text","text":"Strict inequalities deliberately exclude floating tie cases and are therefore"}
+{"type":"text","text":"sufficient under every nearest-rounding tie convention."}
+{"type":"break"}
+{"type":"text","text":"The lower clamp cell `q=1` is certified when"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"b/c < (3/2)/M."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Every rounded value at or below one then clamps to one. The upper clamp cell"}
+{"type":"text","text":"`q=M-1` is certified when"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"(M - 3/2)/M < a/d."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Every rounded value at or above `M-1` then clamps to `M-1`. These are robust"}
+{"type":"text","text":"sufficient conditions, not necessary characterizations of boundary ties."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Compact trace"}
+{"type":"break"}
+{"type":"text","text":"For each symbol, record:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"execution index"}
+{"type":"code","text":"coder count before and after"}
+{"type":"code","text":"symbol"}
+{"type":"code","text":"vocabulary size"}
+{"type":"code","text":"branch count"}
+{"type":"code","text":"for every branch:"}
+{"type":"code","text":"    uint16 q"}
+{"type":"code","text":"    uint8 bit"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The verifier reconstructs the unique split path from the symbol and vocabulary,"}
+{"type":"text","text":"checks every bit, checks `1<=q<M`, verifies consecutive execution indices and"}
+{"type":"text","text":"coder-count continuity, and rejects trailing bytes. Trace-on and trace-off"}
+{"type":"text","text":"archives must have equal lengths and hashes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Transfer boundary"}
+{"type":"break"}
+{"type":"text","text":"The trace supplies exact student targets and a closure certificate. It does not"}
+{"type":"text","text":"construct a compact causal student. Score credit additionally requires:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"a decoder-recomputable student with fully counted source and model;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"exact archive replay on chronological and distant gates;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"full-corpus score at or below the target;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"deterministic roundtrip;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"official CPU runtime, memory, disk, and no-GPU eligibility."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen startup instantiation"}
+{"type":"break"}
+{"type":"text","text":"The pinned `libnc.so` converted a verified 1,231-symbol batch-1 distribution"}
+{"type":"text","text":"trace into 9,848 branch targets. The trace shrank from 1,314,724 to 65,267"}
+{"type":"text","text":"bytes. Its vocabulary is 256, its minimum and maximum integer frequencies are"}
+{"type":"text","text":"72 and 32,702, and every split path and coder-count transition verifies."}
+{"type":"break"}
+{"type":"text","text":"A matched scalar-centroid screen tested suffix depths zero through two and"}
+{"type":"text","text":"minimum supports 2, 4, 8, and 16. Teacher-frequency centroids lost to"}
+{"type":"text","text":"hard-label tables in every configuration by 792.032 to 1,502.377 ideal bits on"}
+{"type":"text","text":"the chronological startup holdout. The scalar centroid representation is"}
+{"type":"text","text":"therefore terminal at startup. HRQ-1 remains open only for a genuinely"}
+{"type":"text","text":"stateful student and mature teacher evidence."}

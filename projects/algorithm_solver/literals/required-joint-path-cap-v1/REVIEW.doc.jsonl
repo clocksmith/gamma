@@ -1,0 +1,58 @@
+{"type":"document","version":1,"sha256":"581e57a5588d885e28afaa36e68b0462001ea8d4fe04d62d33b65c0459795464","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item 62 proof and oracle review notes"}
+{"type":"break"}
+{"type":"text","text":"2026-10-24. Author checklist; independent review is separate and must not be"}
+{"type":"text","text":"inferred from these checks. No private inputs or measured corpus work."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Authority:** fixed sources/bans/q/D/L and support definitions shared with"}
+{"type":"text","text":"  mathematical 60/61. No production files or measured dependencies changed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Mandatory baseline:** sum g_p(1;s) for forced owners and g_p(0;s) otherwise;"}
+{"type":"text","text":"  g_p(1;s) is not added twice over a shared baseline. Zero gain still uses a slot."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Exact allocation:** finite nonnegative concave residual sequences, forced"}
+{"type":"text","text":"  ranks starting at two, stable source/rank ties, no fictitious entries."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Same split:** min(required joint, required owner plus global shared) is"}
+{"type":"text","text":"  computed before max over allowed j. Different maximizing allocations are"}
+{"type":"text","text":"  upper bounds, not claimed simultaneously realizable choices."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Duality:** every covering dictionary supplies a required allocation; actual"}
+{"type":"text","text":"  path-used q obeys both charges. L<=D*F+Q and exact integer ceiling follow."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Dominance:** constrained allocations and j range are subsets of 60; the"}
+{"type":"text","text":"  same-j minimum also lies below 61. Statements apply only on k>=r. Smaller"}
+{"type":"text","text":"  k has an explicit empty marker/null value; larger k need not be feasible."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Independent tiny calculations:** tests independently enumerate all interval"}
+{"type":"text","text":"  subsets, required allocations, covering dictionaries and paths. The explicit"}
+{"type":"text","text":"  prototype reuses mathematical oracles; no independent scalable checker exists."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Strict witness:** the documented five-source fixed-q example is stronger"}
+{"type":"text","text":"  than both components at a feasible k=4. N=12/C=10/F=88 is not an attaining"}
+{"type":"text","text":"  witness for the bound 60. D=3 scaling also passes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Validation:** six focused tests passed in 0.138 seconds. There was no"}
+{"type":"text","text":"  complexity benchmark, private probe, production design or experiment launch."}
+{"type":"break"}
+{"type":"text","text":"The mathematical result is limited to this relaxation. Independently relaxed"}
+{"type":"text","text":"per-source shared choices, separate path caps and necessary first owner slots"}
+{"type":"text","text":"do not constitute an actual covering dictionary construction or M1 evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Independent read-only review"}
+{"type":"break"}
+{"type":"text","text":"The separate `publication_audit` agent reviewed the stable proof, DRAFT and test"}
+{"type":"text","text":"structure and reported no blocker. It independently checked the mandatory"}
+{"type":"text","text":"baseline, same-j minimum, dominance of both components, removal of j<r,"}
+{"type":"text","text":"finite ties/zeros, B=0/r>B and the strict toy's 76/104/66 charges with"}
+{"type":"text","text":"N=12/C=10/F=88. It also inspected the exhaustive interval/allocation/dictionary/"}
+{"type":"text","text":"path checks. It did not rerun tests, edit files or read private inputs; this is"}
+{"type":"text","text":"independent mathematical/code review, not a second measured experiment."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Supplied-prefix allocation review"}
+{"type":"break"}
+{"type":"text","text":"Root and a separate read-only audit inspected allocation.py/test_allocation.py."}
+{"type":"field","key":"No blocker","space":" ","value":"exact prefix clipping and all-cap relation, same shared finite"}
+{"type":"text","text":"lengths, mandatory baseline replacing g0, finite zero slots, stable ties,"}
+{"type":"text","text":"B0/r>B handling, rebuilt60/61 curves and pointwise dominance agree with the"}
+{"type":"text","text":"proof. Shared input validation/formula/row construction is disclosed; the"}
+{"type":"text","text":"heap and scan select residual marginals separately. Independent full tiny"}
+{"type":"text","text":"oracles test the shared formula. Six focused checks passed0.169seconds;"}
+{"type":"text","text":"the audit did not rerun them. No performance, source provenance, full graph"}
+{"type":"text","text":"independence or corpus claim follows. The new design waits its own freeze."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen-run failure and correction requirement"}
+{"type":"break"}
+{"type":"text","text":"The final prelaunch audit and9execution/10supervisor checks passed, but missed integer-key ordering across JSON transport. The original-fit independent report then failed closed in allocation_shape before ancestral input reads. An independent invented12-slot reproduction isolates owner57_prefix and owner61_prefix; the other six digests remain stable. No62 result is accepted. Correct canonical serialization in a new protocol, retaining all validation and historical artifacts; add an actual allocator round-trip regression, not a patched digest fixture. The mathematical proof is not falsified by this transport failure."}

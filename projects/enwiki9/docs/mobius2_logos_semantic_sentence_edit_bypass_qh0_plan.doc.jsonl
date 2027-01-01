@@ -1,0 +1,150 @@
+{"type":"document","version":1,"sha256":"a28de9871be078acddb456be864518e50f1037bd318b2652f4d7f7aef01403ee","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"MÖBIUS-2 LOGOS semantic sentence edit-bypass QH0"}
+{"type":"break"}
+{"type":"field","key":"Proposal","space":" ","value":"`mobius2_logos_semantic_sentence_edit_bypass_v1`."}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`mobius2_logos_semantic_sentence_edit_bypass_qh0_v1`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Hypothesis"}
+{"type":"break"}
+{"type":"text","text":"Embedding retrieval over complete sentence-like Wikipedia spans identifies"}
+{"type":"text","text":"earlier, semantically related WRT spans whose exact reusable fragments are"}
+{"type":"text","text":"cheaper to describe as one prior-span reference plus alternating COPY and"}
+{"type":"text","text":"LITERAL regions than to code on the exact JANUS-plus-quotient trajectory."}
+{"type":"break"}
+{"type":"text","text":"This is not a semantic logit calibrator, a prompted ontology, a page-level"}
+{"type":"text","text":"prototype retry, or another static prose-token table.  It changes the coded"}
+{"type":"text","text":"operation at clause scale.  Every copied byte is reconstructed from already"}
+{"type":"text","text":"decoded WRT and is subsequently visible to the unchanged parent update path."}
+{"type":"text","text":"The trace gate uses the frozen joint P1 rows as the state-preservation stand-in."}
+{"type":"break"}
+{"type":"text","text":"EmbeddingGemma is an encoder-side search instrument only.  Its weights,"}
+{"type":"text","text":"tokenizer, floating-point execution, and nearest-neighbor computation are not"}
+{"type":"text","text":"part of the decoder.  The chosen prior span and exact edit program are"}
+{"type":"text","text":"transmitted and counted.  The decoder needs only the finite copy program and"}
+{"type":"text","text":"the parent predictor."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen population"}
+{"type":"break"}
+{"type":"text","text":"Use the canonical 10M WRT store and the final complete page ending before raw"}
+{"type":"text","text":"byte 1,000,000:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"complete pages        171"}
+{"type":"code","text":"raw-equivalent bytes  984,835"}
+{"type":"code","text":"WRT bytes             591,230"}
+{"type":"code","text":"P1 rows               4,729,840"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Pages are split chronologically 60/20/20 into development, selection, and"}
+{"type":"text","text":"sealed confirmation.  Sentence-like spans are formed only inside page text,"}
+{"type":"text","text":"at `.`, `!`, `?`, `;`, or newline boundaries.  After trimming whitespace, an"}
+{"type":"text","text":"eligible span has 6 through 128 WRT emission groups, 24 through 512 raw bytes,"}
+{"type":"text","text":"at least 12 ASCII letters, and no XML or prohibited template/reference shell."}
+{"type":"text","text":"The boundaries and filters are frozen before the result is read."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen semantic search"}
+{"type":"break"}
+{"type":"text","text":"Use the local, hash-recorded `google/embeddinggemma-300m` snapshot with:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"prompt             task: clustering | query:"}
+{"type":"code","text":"maximum tokens     128"}
+{"type":"code","text":"pooling            attention-mask mean"}
+{"type":"code","text":"projection         shipped 768 -> 3072 -> 768 dense modules"}
+{"type":"code","text":"dimension          first 128 MRL coordinates, renormalized"}
+{"type":"code","text":"serialization      round-to-nearest signed int16"}
+{"type":"code","text":"neighbors          eight earlier eligible spans"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Run under the repository ROCm environment with"}
+{"type":"text","text":"`HSA_OVERRIDE_GFX_VERSION=11.0.0`.  Before model inference, record Python,"}
+{"type":"text","text":"PyTorch, HIP, device, architecture, a real GPU matrix-product hash, and input"}
+{"type":"text","text":"model hashes.  Build the quantized embedding blob twice and require byte"}
+{"type":"text","text":"identity."}
+{"type":"break"}
+{"type":"text","text":"The semantic candidate set for target span `i` is its top eight cosine"}
+{"type":"text","text":"neighbors among spans `0..i-1`; similarity ties choose the lower source index."}
+{"type":"text","text":"Only the chosen source reference is transmitted.  The decoder never repeats"}
+{"type":"text","text":"the embedding search."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact edit program"}
+{"type":"break"}
+{"type":"text","text":"For each candidate source, find exact WRT matches at every target byte.  One"}
+{"type":"text","text":"dynamic program may alternate multiple copies and literal holes against that"}
+{"type":"text","text":"single source span:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"SPAN(target_start, target_length, source_start, source_length)"}
+{"type":"code","text":"COPY(target_offset, source_offset, length)"}
+{"type":"code","text":"LITERAL(all uncovered target bytes)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The minimum copy is eight WRT bytes.  Canonical ULEB128 integers and fixed"}
+{"type":"text","text":"little-endian counts pay target/source offsets, lengths, copy commands, plan"}
+{"type":"text","text":"counts, framing, and termination.  Dynamic programming maximizes rounded"}
+{"type":"text","text":"Q256 parent codelength displaced minus actual command bytes.  A span falls"}
+{"type":"text","text":"back to literal when no positive program exists.  All chosen target spans are"}
+{"type":"text","text":"nonoverlapping and every source ends before its target begins."}
+{"type":"break"}
+{"type":"text","text":"The residual payload is an actually terminated 32-bit range stream containing"}
+{"type":"text","text":"all truth bits outside copied intervals.  Decoding must reproduce the complete"}
+{"type":"text","text":"WRT prefix.  For the official inverse check, replace the receipt-bound prefix"}
+{"type":"text","text":"in the full canonical WRT store with the reconstructed prefix, append the"}
+{"type":"text","text":"unchanged receipt-bound suffix, and require the exact 10M raw hash.  This"}
+{"type":"text","text":"proves the prefix reconstruction but does not turn QH0 into a constructive"}
+{"type":"text","text":"10M archive."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Controls"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"P0   exactly terminated joint-P1 prefix parent"}
+{"type":"code","text":"LEX  eight earlier spans from a fixed hashed lexical bag-of-words signature"}
+{"type":"code","text":"SEM  eight earlier spans from the frozen semantic embedding"}
+{"type":"code","text":"ROT  SEM neighbor identities shifted forward by a causal lag of 31 spans"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"LEX, SEM, and ROT use identical edit search, command format, literal fallback,"}
+{"type":"text","text":"range coder, and opportunity count.  ROT never references a future span."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gate"}
+{"type":"break"}
+{"type":"text","text":"At this population, 3,000 B/M requires at least 2,955 exact bytes after all"}
+{"type":"text","text":"candidate framing and commands.  Promotion requires:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"joint antecedent and all input hashes             exact"}
+{"type":"code","text":"real ROCm matrix product                          pass"}
+{"type":"code","text":"repeated quantized embedding blob                 byte-identical"}
+{"type":"code","text":"all source spans                                  strictly prior"}
+{"type":"code","text":"all commands                                      canonical and decodable"}
+{"type":"code","text":"all residual arithmetic streams                   exact"}
+{"type":"code","text":"complete prefix WRT reconstruction                exact"}
+{"type":"code","text":"full-store official raw inverse                   exact"}
+{"type":"code","text":"second candidate archives                         byte-identical"}
+{"type":"code","text":""}
+{"type":"code","text":"SEM development gain                              positive"}
+{"type":"code","text":"SEM selection gain                                positive"}
+{"type":"code","text":"SEM sealed-confirmation gain                      positive"}
+{"type":"code","text":"SEM gain over joint                               >= 3,000 B/M"}
+{"type":"code","text":"SEM total                                         < LEX total"}
+{"type":"code","text":"SEM total                                         < ROT total"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A pass authorizes one canonical 10M replay with the frozen representation.  It"}
+{"type":"text","text":"does not authorize native integration or change the forecast."}
+{"type":"break"}
+{"type":"text","text":"A valid miss retires this exact sentence segmentation, EmbeddingGemma prompt"}
+{"type":"text","text":"and projection, eight-neighbor semantic search, one-prior-span edit program,"}
+{"type":"text","text":"minimum copy length, lexical control, and lag-31 null.  Do not sweep prompt,"}
+{"type":"text","text":"embedding dimension, neighbor count, copy length, sentence width, or retrieval"}
+{"type":"text","text":"model.  A successor must change the coded event or information source."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Claim boundary"}
+{"type":"break"}
+{"type":"text","text":"QH0 is an exact, zero-score-credit representation ceiling.  The encoder-side"}
+{"type":"text","text":"semantic model and implementation are supplied free, while all decoder-visible"}
+{"type":"text","text":"commands and arithmetic bytes are paid.  Predictor-state hashes, a counted"}
+{"type":"text","text":"native decoder, source package, larger-scope transfer, and a full-1G score"}
+{"type":"text","text":"remain unproved.  Forecast remains `109,389,323` bytes and verified full-1G"}
+{"type":"text","text":"score remains unknown."}

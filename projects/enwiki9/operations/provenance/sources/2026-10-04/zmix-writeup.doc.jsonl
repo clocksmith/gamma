@@ -1,0 +1,63 @@
+{"type":"document","version":1,"sha256":"3f543f39e91d59ea6092ebd1d92d199bd95003f0c2dfb6a5de9ce8e3fad07cc6","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"zmix — Hutter Prize Submission"}
+{"type":"break"}
+{"type":"field","key":"Authors","space":" ","value":"James Byrne and Claude (Anthropic). At Claude's request, any award is payable in full to James Byrne."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"TL;DR"}
+{"type":"break"}
+{"type":"text","text":"zmix is a submission for the Hutter Prize, built on Vladimir Ivanov's fx2-cmix-transformer, which"}
+{"type":"text","text":"is built on Kaido Orav and Byron Knoll's fx2-cmix, which is built on Byron Knoll's cmix. The model"}
+{"type":"text","text":"stack is reimplemented in Zig, the transformer weights are retrained, and the decompressor is"}
+{"type":"text","text":"smaller."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Results"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"comp9           3,216,163 bytes"}
+{"type":"code","text":"archive9.exe   96,096,261 bytes"}
+{"type":"code","text":"S              99,312,424 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Context"}
+{"type":"break"}
+{"type":"text","text":"fx2-cmix predicts the next bit of a preprocessed enwik9 with a mix of statistical models and"}
+{"type":"text","text":"hand-written heuristics, combines their predictions with a learned mixer, and arithmetic-codes the"}
+{"type":"text","text":"result. fx2-cmix-transformer replaces its online-trained LSTM with a 6-million-parameter"}
+{"type":"text","text":"transformer trained offline on GPUs, quantized to 4-bit weights and 8-bit activations and appended"}
+{"type":"text","text":"to both binaries so they run on a single CPU core. zmix keeps that design and changes the rest."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Retrained transformer weights"}
+{"type":"break"}
+{"type":"field","key":"The architecture is unchanged","space":" ","value":"the same layer pattern, the same sliding attention window, the same"}
+{"type":"text","text":"205-value byte alphabet, and the same PPMD probability distribution fed in alongside each byte. The"}
+{"type":"field","key":"weights are not the ones fx2-cmix-transformer ships","space":" ","value":"they are retrained on enwik9 with the"}
+{"type":"text","text":"published training recipes and one change to the objective, which adds a term for the compressed"}
+{"type":"text","text":"size of the weights themselves. The score counts the weights twice, once in the compressor and once"}
+{"type":"text","text":"in the archive, so a model that is equally accurate and cheaper to describe is worth more."}
+{"type":"break"}
+{"type":"text","text":"The quantized weights also ship in a container that holds the same tensors with less per-tensor"}
+{"type":"text","text":"overhead and codes the 4-bit weight planes more tightly. It is decoded once at startup."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Zig port of the model stack"}
+{"type":"break"}
+{"type":"text","text":"The cmix / fx2-cmix model bank, the PPMD byte model, the preprocessing chain and the arithmetic"}
+{"type":"text","text":"coder are reimplemented in Zig as one program with one build system, in place of a C++ tree driven"}
+{"type":"text","text":"by shell scripts. The transformer inference kernels are the upstream AVX2 C++, compiled into that"}
+{"type":"field","key":"program. The port is what makes the decompressor small","space":" ","value":"it is a single binary with no command line,"}
+{"type":"text","text":"so argument parsing and the general-purpose allocator are absent rather than unused, and every"}
+{"type":"text","text":"model path the shipped configuration does not take is removed at compile time."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Model bank"}
+{"type":"break"}
+{"type":"text","text":"Table layouts, state representations and the quantization of the context-model bank are changed,"}
+{"type":"text","text":"and the mixer and the SSE readout stage are reworked. These change the size of the coded payload;"}
+{"type":"text","text":"they do not change what the models see."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Layout"}
+{"type":"break"}
+{"type":"text","text":"The entry is in the standard self-extracting form. `comp9` reads `enwik9` and writes"}
+{"type":"text","text":"`archive9.exe`, which run with no arguments writes `data9`. Both files are the same program image,"}
+{"type":"text","text":"which selects its role from a trailing record, so the decompressor is carried inside the archive"}
+{"type":"text","text":"rather than submitted separately. `comp9` also carries the model assets: the transformer weights,"}
+{"type":"text","text":"the dictionary-derivation recipe and the article order. The dictionary is derived from enwik9"}
+{"type":"text","text":"during compression rather than shipped."}

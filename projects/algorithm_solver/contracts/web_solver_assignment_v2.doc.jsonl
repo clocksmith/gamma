@@ -1,0 +1,82 @@
+{"type":"document","version":1,"sha256":"d164aba796d6da7b473e8e981bd19f8cb559cebfd9335cd26da44d561a6ee833","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Web-solver assignment supplement v2: consistent composition sources"}
+{"type":"break"}
+{"type":"text","text":"Append this supplement to the existing problem packet. Keep its batch identity,"}
+{"type":"text","text":"IDs, exact external method signatures, statements and reservations. Do not work"}
+{"type":"text","text":"on another owner's outstanding batch. Existing submissions remain immutable;"}
+{"type":"text","text":"return a separately named normalization attempt linked to the original hash."}
+{"type":"break"}
+{"type":"text","text":"For each assigned problem return self-contained JavaScript and Python candidates"}
+{"type":"text","text":"when both languages are requested, plus a semantic declaration and binding-role"}
+{"type":"text","text":"review. Preserve the external `Solution` class, exact method and argument order."}
+{"type":"text","text":"Use a thin external adapter that forwards once to a canonical internal function."}
+{"type":"text","text":"Internal JS uses descriptive camelCase; Python uses matching descriptive"}
+{"type":"text","text":"snake_case. Use multiline two-space JS and four-space Python. Do not compress"}
+{"type":"text","text":"several control statements onto one line or rename identifiers by text replacement."}
+{"type":"break"}
+{"type":"field","key":"Use these shared concepts consistently","space":" ","value":"`values`; `leftIndex`/`left_index`;"}
+{"type":"text","text":"`rightIndex`/`right_index` (excluded upper bound); `middleIndex`/`middle_index`;"}
+{"type":"text","text":"`targetValue`/`target_value`; `resultCount`/`result_count`;"}
+{"type":"text","text":"`countsByLetter`/`counts_by_letter`; `frequencyCount`/`frequency_count`;"}
+{"type":"text","text":"`headNode`/`head_node`, `tailNode`/`tail_node`, `currentNode`/`current_node`."}
+{"type":"text","text":"Exact external short names (`nums`, `s`, `t`, `k`) remain only in the adapter."}
+{"type":"break"}
+{"type":"text","text":"Existing helper contracts:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`lowerBound(values, targetValue)` / `lower_bound(values, target_value)`:"}
+{"type":"text","text":"  first index with value >= target, or length; sorted nondecreasing input;"}
+{"type":"text","text":"  half-open bounds; no mutation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`countLowercase(text)` / `count_lowercase(text)`: fresh26-entry frequency"}
+{"type":"text","text":"  array for declared lowercase a..z inputs only."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`countBoundedValues(values, minimumValue, maximumValue)` /"}
+{"type":"text","text":"  `count_bounded_values(values, minimum_value, maximum_value)`: fresh dense exact"}
+{"type":"text","text":"  counts at value-minimum for a declared finite inclusive integer range."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`splitRun(startNode, runLength)` / `split_run(start_node, run_length)`:"}
+{"type":"text","text":"  sever a positive-length list run and return the remainder head."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`mergeRuns(leftHead, rightHead)` / `merge_runs(left_head, right_head)`:"}
+{"type":"text","text":"  stable ascending merge of disjoint sorted runs, reusing input nodes, returning"}
+{"type":"text","text":"  head and tail. Do not replace node identity with copied values."}
+{"type":"break"}
+{"type":"text","text":"Prefer these helpers only where their contracts fit. For other patterns propose"}
+{"type":"text","text":"a named helper, exact ordered arguments, return/mutation/alias contract, and role"}
+{"type":"text","text":"mapping for review. Do not invent a near-synonym for an existing semantic role or"}
+{"type":"text","text":"force a different algorithm solely to share helper text. No shared runtime"}
+{"type":"text","text":"dependency is required. Algorithm successors must be labelled separately from"}
+{"type":"text","text":"formatting/renaming changes."}
+{"type":"break"}
+{"type":"field","key":"Provide","space":" ","value":"input domain; exact numeric representation and overflow handling;"}
+{"type":"text","text":"string units/normalization; permitted result ordering; mutation; returned/input"}
+{"type":"text","text":"aliasing; algorithm; time/space bounds and reasoning; explicit exceptions."}
+{"type":"text","text":"Respect each problem's complexity requirements, including follow-ups when they"}
+{"type":"text","text":"are the requested target. Do not substitute randomized expected-time reasoning"}
+{"type":"text","text":"for a required worst-case bound. Do not silently narrow the domain or change an"}
+{"type":"text","text":"expected output to make a test pass."}
+{"type":"break"}
+{"type":"text","text":"List every internal variable/helper binding and its semantic role, identifying"}
+{"type":"text","text":"its function/scope, including captured values. The coordinator will bind that"}
+{"type":"text","text":"review to source hashes and AST binding IDs. Semantic role inference is a human"}
+{"type":"text","text":"review step. Unreviewed/ambiguous bindings remain blocked. Properties, node fields,"}
+{"type":"text","text":"string keys and public signatures are not variables to rename."}
+{"type":"break"}
+{"type":"text","text":"For example, the required external `findMin(nums)` stays unchanged:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"javascript"}
+{"type":"code","text":"class Solution {"}
+{"type":"code","text":"  findMin(nums) {"}
+{"type":"code","text":"    return findRotatedMinimum(nums);"}
+{"type":"code","text":"  }"}
+{"type":"code","text":"}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"class Solution:"}
+{"type":"code","text":"    def findMin(self, nums: list[int]) -> int:"}
+{"type":"code","text":"        return find_rotated_minimum(nums)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Do not claim independent qualification, repository execution or completed corpus"}
+{"type":"text","text":"coverage. The coordinator applies deterministic syntax, format/idempotence,"}
+{"type":"text","text":"interface, helper and reviewed-role checks, then isolated semantic and mutation"}
+{"type":"text","text":"tests against unchanged permitted cases. Lint is not correctness or complexity"}
+{"type":"text","text":"proof. Automatic indentation consumes no composition vocabulary slots; whole"}
+{"type":"text","text":"solutions may still be macros within the256-entry budget."}

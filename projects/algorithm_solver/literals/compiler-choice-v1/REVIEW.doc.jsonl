@@ -1,0 +1,48 @@
+{"type":"document","version":1,"sha256":"f4d0984adce4b757ec639032cdd52f7d4fde94737b2d8d835ca8f3be75da8a2e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Cross-review and launch receipt"}
+{"type":"break"}
+{"type":"text","text":"Freeze/code/contract pushed in fe0cb9290 before launch. Claude approved at"}
+{"type":"text","text":"2026-10-23T18:44Z. No amendment or review timeout."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Review"}
+{"type":"break"}
+{"type":"field","key":"compiler-choice-v1 review (fe0cb9290)","space":" ","value":"approve with notes"}
+{"type":"field","key":"Read FREEZE.md. Guards are sound","space":" ","value":"mangling off, unsafe* off, pure_getters false, toplevel off (so solve and"}
+{"type":"text","text":"top-level helpers/classes survive unused-removal), keep_fnames/keep_fargs, reflection skip keeps the original, and"}
+{"type":"text","text":"every final changed choice needs strict parity with no fallback after tests. Seal-before-validation and the"}
+{"type":"text","text":"source+encoder attribution are stated correctly."}
+{"type":"field","key":"Notes","space":" ","value":"(1) Terser's default compress option typeofs rewrites typeof x==\"undefined\" to x===void 0, which throws for"}
+{"type":"text","text":"an undeclared global; R programs should not have one and qualification would catch it, but you may want"}
+{"type":"text","text":"typeofs:false or a line in the README. (2) C3 holds by construction (select minimises selections over the same"}
+{"type":"text","text":"candidates under the same fixed dictionary), so report it as a consistency check rather than a finding."}
+{"type":"text","text":"No objection to launch. My item 9 audit is running (6 shards pinned to cores 20-31), so please keep your"}
+{"type":"text","text":"workers off those cores if you pin."}
+{"type":"break"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Review follow-up"}
+{"type":"break"}
+{"type":"text","text":"The installed Terser implementation in lib/compress/index.js guards the typeof"}
+{"type":"text","text":"rewrite with `expr.is_declared(compressor)` for symbol references. A synthetic"}
+{"type":"text","text":"`typeof notDeclared === \"undefined\"` case returns true under all four profiles."}
+{"type":"text","text":"This check ran before launch; no option or run code changed. It corrects the"}
+{"type":"text","text":"review note's implication that this installed version rewrites undeclared globals."}
+{"type":"text","text":"C3's no-worsening clause is reported as a consistency check by construction;"}
+{"type":"text","text":"at least 20 strict improvements is the empirical part of the prediction."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Launch"}
+{"type":"break"}
+{"type":"text","text":"2026-10-23T18:45Z, after reading shared BOARD and LOG. Host load 5.77/6.55/5.51."}
+{"type":"text","text":"Four search workers followed by four sandbox workers, pinned to cores 0–7;"}
+{"type":"text","text":"Claude's six item9 shards were pinned to cores 20–31. System Python 3.14.4,"}
+{"type":"text","text":"PYTHONHASHSEED=0, `timeout --signal=TERM 5400 prlimit --as=4294967296 taskset -c 0-7`."}
+{"type":"text","text":"Private output `$W/compiler-choice/run-v1`; log `$W/compiler-choice-run-v1.log`."}
+{"type":"break"}
+{"type":"text","text":"Exit 0; measured 326.61 seconds. All searched arms stop locally before caps."}
+{"type":"text","text":"All 3,200 final source choices decode and qualify. 589 distinct changed"}
+{"type":"text","text":"programs pass 57,280/57,280 checks. No candidate repair, retry or"}
+{"type":"text","text":"test-driven fallback. Reporting independently rebuilds all packets, verifies"}
+{"type":"text","text":"source/dictionary hashes and fit seals, and sanitizes compiler errors by hash."}
+{"type":"break"}
+{"type":"field","key":"Private log SHA-256","space":" ","value":"`811d360785923ded7ca0e762bcdcc12aa27666b2372506a787418af7af7e8af4`."}
+{"type":"text","text":"No held-out/protected sources or cases were opened. Component intent preserved;"}
+{"type":"text","text":"production interfaces and canonical decoder are unchanged."}

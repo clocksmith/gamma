@@ -1,9 +1,9 @@
 # Six-family channel-gain screen
 
 This **frozen exploratory screen completed all 24 requests** on 2026-11-13.
-The [corrected replay report](REPLAY-RESULTS-01.md) is the current behavioral
+The [corrected replay report](REPLAY-RESULTS-01.doc.jsonl) is the current behavioral
 result: base, channel gain, shuffled context and permuted gain each passed 4/6,
-with no paired gain advantage. The [original report](RAW-RESULTS-01.md) and
+with no paired gain advantage. The [original report](RAW-RESULTS-01.doc.jsonl) and
 [raw archive](screen-run-01/archive.json) preserve generation, original scoring,
 timing and reset evidence. The original permuted 3/6 included a restricted
 interpreter rejection. A versioned syntax interpretation supporting bounded
@@ -50,7 +50,7 @@ replaced after observing quality.
 
 ## Follow-up interface diagnostic
 
-The [explicit-scaffold diagnostic](interface-diagnostic-01/RESULTS.md) repaired
+The [explicit-scaffold diagnostic](interface-diagnostic-01/RESULTS.doc.jsonl) repaired
 the exposed shader task interface for the 27B model: base and unchanged gains each
 passed 2/2 after compilation, GPU dispatch and numeric checks, versus 0/2 in the
 previous raw-interface probe. Base/gain sources and token IDs were identical.
@@ -93,20 +93,20 @@ this screen supports neither specialization-efficiency nor cache-comparison clai
 
 The process borrows bounded matched tests, frozen identities, sealed evidence,
 full costs and preserved failures from the archived
-[enwiki9 workflow](../../enwiki9/ADAPTIVE_WORKFLOW.md). It does not reopen that
+[enwiki9 workflow](../../enwiki9/ADAPTIVE_WORKFLOW.doc.jsonl). It does not reopen that
 project or import its compression targets. The prospective
-[experiment standard v2](../../distillation/wgsl/EXPERIMENT-PROTOCOL.md) governs
+[experiment standard v2](../../distillation/wgsl/EXPERIMENT-PROTOCOL.doc.jsonl) governs
 this new screen; its content hash is recorded in the draft protocol.
 
 The completed execution used the six short prompts (89–164 tokens); responses
 were 14–128 tokens, with no output-cap hits. Three sequential full-model reset
 checks reproduced all baseline logits exactly. The 639.994-second load-through-
 cleanup interval overlapped the original 9B job, so timing is contended. The separate
-[593/592-token WGSL probe](PROBE-RESULTS-01.md) subsequently completed after the
+[593/592-token WGSL probe](PROBE-RESULTS-01.doc.jsonl) subsequently completed after the
 9B study released its lock: four generations and two exact resets, with no device
 failure. Base and gain each scored 0/2 at the source-contract boundary, before
 compilation or numeric execution. This is exposed-task evidence, not confirmation
-or arbitrary-long-context qualification. The original [9B confirmation](../../distillation/wgsl/channel_gain/CONFIRMATION-RESULTS-04.md)
+or arbitrary-long-context qualification. The original [9B confirmation](../../distillation/wgsl/channel_gain/CONFIRMATION-RESULTS-04.doc.jsonl)
 completed all 176 requests: base/gain/controls 0/16, adapter 11/16. Non-adapter
 outputs failed source requirements before compilation; no gain benefit was found.
 

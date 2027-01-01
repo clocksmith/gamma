@@ -1,0 +1,67 @@
+{"type":"document","version":1,"sha256":"fac96a2d552ce35ebe1ca05dbfa0acf6422331fd6e6db087106ef305d97ecf1a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Screen one decision at a time"}
+{"type":"break"}
+{"type":"text","text":"For future [G4](../README.md#g4-specialization) bin studies, test the proposed"}
+{"type":"text","text":"replacement against stock and its teacher first. A different teacher search"}
+{"type":"text","text":"has its own two-arm screen. The [existing six-arm run](swift/fresh/PLAN.md)"}
+{"type":"text","text":"keeps its pinned worker and reader. Never add a stop to a run in progress."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Before launch"}
+{"type":"break"}
+{"type":"text","text":"Use this screen only when fewer decode steps and lower serving time are necessary"}
+{"type":"text","text":"for the claim. Freeze the question set, candidate, comparison, allowed net losses"}
+{"type":"text","text":"for the teacher, stop rule below and independent qualification plan. Use the"}
+{"type":"text","text":"existing [worker layout](state/STATE.sha256) with [screen_bins.py](screen_bins.py)"}
+{"type":"text","text":"beside bins.py. Pin and check the new launcher's complete source and input"}
+{"type":"text","text":"closure including the reader, requests, adapter and any edit. Keep the key off"}
+{"type":"text","text":"the worker. Use a fresh directory, the existing CPU guard and an isolated timing"}
+{"type":"text","text":"window. Preserve authorization and resource limits."}
+{"type":"break"}
+{"type":"text","text":"Example for a new 120-question screen with a predeclared three-loss tolerance"}
+{"type":"text","text":"for the teacher. Choose just one invocation per decision."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 -Bu screen_bins.py primary requests.jsonl --window 1152 --answer 64 --max-losses 3 --swift swift-r4 --file candidate.stlr"}
+{"type":"code","text":"python3 -Bu screen_bins.py primary requests.jsonl --window 1152 --answer 64 --max-losses 3 --state state-adapter --file candidate.stlr"}
+{"type":"code","text":"python3 -Bu screen_bins.py teacher requests.jsonl --window 1152 --answer 64 --max-losses 3 --state state-adapter"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The first two compare a file with its teacher, Swift rank 4 or #3. The third"}
+{"type":"text","text":"tests #3 alone as a teacher."}
+{"type":"break"}
+{"type":"text","text":"The arms rotate per batch on one loaded model, at identical effort and prompts."}
+{"type":"text","text":"After each arm is removed, the worker compares its minimum possible steps"}
+{"type":"text","text":"(already spent plus one per remaining request) with stock's maximum (spent plus"}
+{"type":"text","text":"window minus prompt length minus two per remaining request). The pinned"}
+{"type":"text","text":"[decoder](../wgsl/generate.py) reserves six slots and can use"}
+{"type":"text","text":"four for opening and closing a thought. A tie already rules out a strict saving."}
+{"type":"text","text":"Once stock finishes, the replacement or standalone teacher must also beat its"}
+{"type":"text","text":"serving time including installation and removal. No extrapolation from partial"}
+{"type":"text","text":"timings, accuracy guesses or thresholds on the fraction of savings retained."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"After the screen"}
+{"type":"break"}
+{"type":"text","text":"Exit 3 means stop. Keep the reason, skipped counts and partial hashes in"}
+{"type":"text","text":"`screen.json`. There are no complete arm receipts to grade. Errors including"}
+{"type":"text","text":"failed undo invalidate the run. Neither outcome can advance. Exit 0 from the"}
+{"type":"text","text":"worker only seals the results. Publish the printed digest of `screen.json`"}
+{"type":"text","text":"before opening the key. It binds the receipts and their answer hashes."}
+{"type":"text","text":"Check all pins against the frozen inputs. On the grading host, from this"}
+{"type":"text","text":"directory, run the [reader](read_screen.py) against the published digest."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 -B read_screen.py primary \"$PUBLISHED_DIGEST\" \"$KEY\" draw.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Every draw reuses the same question ids, so another draw's key would grade"}
+{"type":"text","text":"without an error. [make.py](state/make.py) writes `draw.json`, which pairs the"}
+{"type":"text","text":"requests and the key by hash. Publish it with the plan, before the run. The"}
+{"type":"text","text":"reader refuses a run or a key that does not match it."}
+{"type":"break"}
+{"type":"text","text":"The teacher must stay within its declared loss limit. A file must match or"}
+{"type":"text","text":"beat both stock and teacher on correct answers. Both must save steps with the"}
+{"type":"text","text":"upper end of the paired 95% interval below zero, resampling whole sets. The"}
+{"type":"text","text":"reader returns `stop` (exit 3) or `qualify` (exit 0). Only the latter warrants"}
+{"type":"text","text":"further work. It grants no authority and establishes no G4 win. Keep the"}
+{"type":"text","text":"required fresh blind test, matched rivals, nearby skills, full cost, exact undo"}
+{"type":"text","text":"and independent review. Never reuse opened questions as unseen evidence."}

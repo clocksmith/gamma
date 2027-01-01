@@ -1,0 +1,36 @@
+{"type":"document","version":1,"sha256":"84c4ac79e0402bddfbf0318aedbb07d24f9c635d9adaacaad782de2eed9722ab","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"IQ02 undo diagnostic on Jupiter"}
+{"type":"break"}
+{"type":"text","text":"Independent mechanics experiment on the same two projections. No holdout"}
+{"type":"text","text":"data. Compile both IT01 choices from 758c02566, retaining their compressed"}
+{"type":"text","text":"demonstrations and step. Add 27 bytes for 12 competitor IDs and four bytes"}
+{"type":"text","text":"for interior offsets. These decisions depend on the downstream network."}
+{"type":"text","text":"Recomputing them on edited weights would make rollback circular. Regenerate"}
+{"type":"text","text":"target IDs from the packet text and keys from the model at each step."}
+{"type":"text","text":"Include the model fingerprint and checksum, validate the full runtime pin."}
+{"type":"break"}
+{"type":"text","text":"Start from the loaded FP16 GPU projections. Form one mutable signed int16"}
+{"type":"text","text":"array per projection with FP32 row scales max(abs(row))/16384. Record native"}
+{"type":"text","text":"and lattice hashes separately. The GPU consumes a derived FP16 view each"}
+{"type":"text","text":"time. Quantization is lossy. On the first two archived task prompts per"}
+{"type":"text","text":"sample, require the same decoded answers before and after conversion to"}
+{"type":"text","text":"claim local output parity. A difference blocks an equivalence claim but"}
+{"type":"text","text":"is still informative about whether inversion on the lattice works."}
+{"type":"break"}
+{"type":"text","text":"For each projection, regenerate the selected twelve terms, normalize to"}
+{"type":"text","text":"0.25/sqrt(2) Frobenius length and round per entry in row units with JS"}
+{"type":"text","text":"Math.round. Reject every nonfinite or out-of-int16 result before writing."}
+{"type":"text","text":"Apply at 23 then 22. Undo at 22 then 23 so that the restored prefix"}
+{"type":"text","text":"regenerates each key. No saved directions, original matrices or delta"}
+{"type":"text","text":"arrays may serve as the undo source. At each edit record the direction,"}
+{"type":"text","text":"scale, integer and GPU digests. Require standalone A and B, clear AB and"}
+{"type":"text","text":"reapply B to remove A, compare against B standalone, then fully clear."}
+{"type":"text","text":"Require every round trip to recover the lattice, scales and derived GPU"}
+{"type":"text","text":"bytes exactly and replay all four answers from a fresh state at the end."}
+{"type":"text","text":"This checks ordered restoration and replay. It does not establish that"}
+{"type":"text","text":"direct subtraction in arbitrary order works."}
+{"type":"break"}
+{"type":"text","text":"Count the host lattice in addition to device weights. Report separate"}
+{"type":"text","text":"temporary buffers and process peak memory. Include support replay, transfer"}
+{"type":"text","text":"and hashing in switch times. Four generation probes are engineering checks."}
+{"type":"text","text":"All previous performance claims and gates remain unchanged."}

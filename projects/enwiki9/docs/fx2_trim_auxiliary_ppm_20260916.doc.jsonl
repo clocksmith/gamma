@@ -1,0 +1,100 @@
+{"type":"document","version":1,"sha256":"86fb3af56a9292d20385705d05741f78a533bc0439c401b4e01c3fd28c764e43","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Trimmed FX2: repair the auxiliary packaging path"}
+{"type":"break"}
+{"type":"text","text":"The trimmed executable's native transformer path passed the reserved 1MB"}
+{"type":"text","text":"comparison and is undergoing its unchanged 10MB comparison. Its original"}
+{"type":"text","text":"self-extracting packaging path is nevertheless incompatible with that trim."}
+{"type":"text","text":"The source calls an auxiliary decoder without transformer weights, while the"}
+{"type":"text","text":"trimmed predictor rejects the removed LSTM fallback. The measured 45,056-byte"}
+{"type":"text","text":"executable reduction is consequently a **component measurement**, not a proven"}
+{"type":"text","text":"reduction in a functioning self-extracting submission."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The exact mismatch"}
+{"type":"break"}
+{"type":"text","text":"The source ZIP `results/fx2_expert_release250k_v3/P-source.zip` is fixed at"}
+{"type":"text","text":"3,905,220 bytes and SHA-256"}
+{"type":"text","text":"`c44d941f95bd8504d63ed6ea5112af3ce15aeffb6874ebddb66596ce083c3cf6`."}
+{"type":"text","text":"Its predictor requires the native transformer profile on the ordinary mixer"}
+{"type":"text","text":"path. The original self-extractor still makes these calls:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"./cmix -d .new_article_order.comp .new_article_order"}
+{"type":"code","text":"./cmix -d .dict.comp .dict"}
+{"type":"code","text":"./archive9 -d .dict.comp_decomp .dict"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Those calls have neither transformer weights nor `--ppmd-only`. The upstream"}
+{"type":"text","text":"build script similarly encodes the auxiliary dictionary/order through the"}
+{"type":"text","text":"ordinary auxiliary model. Passing transformer weights to the main corpus"}
+{"type":"text","text":"codec does not repair this separate bootstrap path."}
+{"type":"break"}
+{"type":"text","text":"The existing PPM-only predictor returns before construction of the removed"}
+{"type":"text","text":"fallback. Its decoder implementation already accepts a PPM-only predictor,"}
+{"type":"text","text":"but the command-line policy rejects `-d --ppmd-only`. This separates two concrete"}
+{"type":"text","text":"repairs from any change to the main predictor."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Separate realization"}
+{"type":"break"}
+{"type":"text","text":"`fx2_trim_auxiliary_ppm_v1` materializes a **new source package**:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Permit precisely PPM-only decoding, retaining the other option restrictions."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Add `--ppmd-only` to the three auxiliary self-extractor calls."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Add a source-delivered packager that verifies the fixed dictionary, order,"}
+{"type":"text","text":"   and model; independently encodes/decodes both auxiliary assets; and assembles"}
+{"type":"text","text":"   the original four-integer footer with every component included."}
+{"type":"break"}
+{"type":"text","text":"The packager requires a separately built native binary and a fresh directory."}
+{"type":"text","text":"It does not download assets, change the dictionary/order/model, invoke a teacher,"}
+{"type":"text","text":"or remove bytes from accounting. It is implementation for a future admitted"}
+{"type":"text","text":"native comparison, not permission to execute one outside the lab."}
+{"type":"break"}
+{"type":"text","text":"The materializer rejects changed source preimages. The new package changes only"}
+{"type":"text","text":"`src/runner.cpp` and `src/readalike_prepr/self_extract.h`, adding"}
+{"type":"text","text":"`gamma_pack_auxiliary.py`. Predictor, arithmetic coder, model and dictionary"}
+{"type":"text","text":"members remain byte-identical. That source observation does not establish"}
+{"type":"text","text":"compiled main-probability parity on a changed binary."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Established checks and costs"}
+{"type":"break"}
+{"type":"text","text":"[The preflight](../operations/provenance/fx2_trim_auxiliary_preflight_20260916.json)"}
+{"type":"text","text":"records six passing tests. Two C++ probes compile the actual option parser,"}
+{"type":"text","text":"validation policy, and footer layout extracted from the bound sources. They"}
+{"type":"text","text":"verify the new decode request, nine rejected combinations, twelve unchanged"}
+{"type":"text","text":"policies, and a 16-byte native header. Their file-readability check is stubbed;"}
+{"type":"text","text":"they do not establish runtime file availability. Other tests check the exact"}
+{"type":"text","text":"source difference, changed-preimage rejection, and synthetic package assembly."}
+{"type":"break"}
+{"type":"text","text":"The original source ZIP is reproduced byte for byte. Two independent child"}
+{"type":"text","text":"materializations produce the same ZIP. The child is **3,907,353 bytes**, an"}
+{"type":"text","text":"increase of **2,133 bytes** over the trimmed source ZIP. It is 3,215 bytes below"}
+{"type":"text","text":"the original 3,910,568-byte source ZIP, before any other packaging differences."}
+{"type":"text","text":"These are alternate source-component comparisons, not full scores or an amount"}
+{"type":"text","text":"to add to the native executable saving. The changed native executable size and"}
+{"type":"text","text":"the new auxiliary compressed sizes are unmeasured."}
+{"type":"break"}
+{"type":"text","text":"The earlier prefix-dictionary experiment changed the dictionary representation"}
+{"type":"text","text":"and retained the public online-LSTM auxiliary backend. Its negative result"}
+{"type":"text","text":"remains intact. This realization preserves both asset byte sequences and changes"}
+{"type":"text","text":"their auxiliary backend specifically to repair the removed dependency. It"}
+{"type":"text","text":"inherits no prefix-dictionary gain."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Required native comparison"}
+{"type":"break"}
+{"type":"text","text":"One separately frozen native gate must compare original and repaired source"}
+{"type":"text","text":"builds, repeat clean builds, encode/decode/repeat each fixed auxiliary asset,"}
+{"type":"text","text":"and measure the actual package difference. It must exercise the real embedded"}
+{"type":"text","text":"asset extraction calls in a restricted environment, then replay the unchanged"}
+{"type":"text","text":"main transformer path on the exposed opening sample with exact reconstruction"}
+{"type":"text","text":"and repeats. A tested bootstrap fixture may expose the source extraction"}
+{"type":"text","text":"functions directly; it must be identified as a test fixture, not the released"}
+{"type":"text","text":"binary or a full-corpus self-extraction result."}
+{"type":"break"}
+{"type":"text","text":"The component improvement is the old complete set of required components minus"}
+{"type":"text","text":"the new set under the same packaging arrangement. Savings in the executable"}
+{"type":"text","text":"can be outweighed by larger auxiliary streams or added build material. No"}
+{"type":"text","text":"probability improvement, full-corpus result, license closure, target-platform"}
+{"type":"text","text":"qualification, or winning score is claimed here."}
+{"type":"break"}
+{"type":"text","text":"The active trimming gate and held value-feedback gate are unchanged. The"}
+{"type":"text","text":"value-feedback experiment retains its current next-execution priority. This"}
+{"type":"text","text":"packaging repair does not reopen the retired linear correction families."}

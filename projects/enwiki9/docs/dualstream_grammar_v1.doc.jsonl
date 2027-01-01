@@ -1,0 +1,145 @@
+{"type":"document","version":1,"sha256":"412cb6b2810bb94e2835773a6215aaab06deaff5f9d6fdac5c59fd0c8dbd8dd9","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Standalone two-stream grammar"}
+{"type":"break"}
+{"type":"text","text":"The fixed-program diagnostic uses `tools/dualstream_grammar_reserialize_v1.py`"}
+{"type":"text","text":"to parse already-transmitted v1/v2 programs and serialize each under both"}
+{"type":"text","text":"argument representations. Its tagged graph preserves frame modes, rule order,"}
+{"type":"text","text":"literal spellings, roots, supplied values, and argument boundaries across the"}
+{"type":"text","text":"two codecs' distinct Python classes. Same-format outputs must reproduce the"}
+{"type":"text","text":"entire input archive; program, root, and ordinary-content sections stay fixed."}
+{"type":"text","text":"The [prospective plan](../operations/provenance/dualstream_grammar_reserialize250k_q0_v1_plan.json)"}
+{"type":"text","text":"limits this to four cells on existing opening250KB evidence. The canonical"}
+{"type":"text","text":"runner independently decodes each archive and repeats serialization from the"}
+{"type":"text","text":"same selected program. This repeat does not prove renewed raw-encoder discovery."}
+{"type":"text","text":"Any useful cross cell still needs a separately frozen raw encoder."}
+{"type":"break"}
+{"type":"text","text":"`tests/test_dualstream_selection_diagnostic_v1.py` supplies a constructed"}
+{"type":"text","text":"10,560-byte positive control: shared arguments save 73 complete v2 archive bytes"}
+{"type":"text","text":"against matched independent arguments, and automatic discovery selects them."}
+{"type":"text","text":"This establishes synthetic capability, not transfer to Wikipedia."}
+{"type":"break"}
+{"type":"text","text":"`tools/dualstream_grammar_v1.py` is a new local implementation of the supplied"}
+{"type":"text","text":"algorithm specification. The linked prototype ZIP was unavailable on this host;"}
+{"type":"text","text":"its code and reported measurements have not been verified or imported."}
+{"type":"break"}
+{"type":"text","text":"The encoder inspects independent frames of at most 65,536 bytes. It preserves"}
+{"type":"text","text":"every byte, including invalid UTF-8 and malformed markup. Recognized markup is"}
+{"type":"text","text":"an optional literal grouping hint. No XML normalization occurs."}
+{"type":"break"}
+{"type":"text","text":"The structure stream holds a shared literal pool, phrase definitions, parameter"}
+{"type":"text","text":"templates, and root instructions. The content stream supplies lexical tokens"}
+{"type":"text","text":"and length-delimited invocation arguments. Common prefixes and suffixes across"}
+{"type":"text","text":"similar records become exact literals; varying spans become arguments. Equal"}
+{"type":"text","text":"spans within an invocation are supplied once and reused through argument"}
+{"type":"text","text":"references. Templates can use earlier phrase rules. This version does not infer"}
+{"type":"text","text":"nested calls between parameter templates."}
+{"type":"break"}
+{"type":"text","text":"Phrase rules refer only to earlier rules. Template definitions precede calls."}
+{"type":"text","text":"The decoder validates references, consumes all arguments and lexical tokens,"}
+{"type":"text","text":"limits total interpreter work and output length, and checks each frame's SHA256."}
+{"type":"text","text":"It does no grammar discovery or model training. File operations process frames"}
+{"type":"text","text":"sequentially and publish new outputs atomically; existing targets are refused."}
+{"type":"break"}
+{"type":"field","key":"Five separately Deflated sections make accounting additive","space":" ","value":"literal definitions;"}
+{"type":"text","text":"program definitions and structure instructions; lexical content; supplied"}
+{"type":"text","text":"arguments; framing. Template argument opcodes belong to structure bytes."}
+{"type":"field","key":"Exception bytes are zero","space":" ","value":"unmatched records use exact literal instructions."}
+{"type":"text","text":"Each section's reported compressed size includes its backend tables. Complete"}
+{"type":"text","text":"Python/zlib/source distribution accounting is still separate."}
+{"type":"break"}
+{"type":"text","text":"The four comparisons share zlib level 9 and identical frame boundaries:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`plain`: raw frames through Deflate."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`split`: structure and lexical references with a shared literal pool."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`grammar`: recursive phrase factoring in both streams."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`parameter`: parameter templates, repeated argument bindings, and phrase"}
+{"type":"text","text":"  factoring across content and template literals; it retains `grammar` when"}
+{"type":"text","text":"  the parameter representation does not pay."}
+{"type":"break"}
+{"type":"text","text":"The optional `auto` mode also falls back to `plain`. Every proposed change is"}
+{"type":"text","text":"selected from its actual complete encoded frame size, not displaced-byte counts."}
+{"type":"text","text":"This is a bounded greedy search, not an optimal-grammar claim. Shared XML grouping"}
+{"type":"text","text":"and phrase grammars have prior art; the tested hypothesis is their particular"}
+{"type":"text","text":"combination with paid exact argument bindings."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/dualstream_grammar_bounded_v1.py encode input.bin output.d2g --mode parameter"}
+{"type":"code","text":"python3 tools/dualstream_grammar_v1.py decode output.d2g restored.bin"}
+{"type":"code","text":"cmp input.bin restored.bin"}
+{"type":"code","text":"python3 -m unittest discover -s tests -p 'test_dualstream_grammar*.py' -v"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The standalone limit is 1,000,000 raw bytes. Actual corpus comparisons use"}
+{"type":"text","text":"`tools/dualstream_grammar_gate_v1.py` through the existing adaptive queue."}
+{"type":"text","text":"Development may compare eight declared configurations; validation selects one"}
+{"type":"text","text":"before a separately frozen 1MB confirmation. The worker runs each encode,"}
+{"type":"text","text":"decode and repeat in a separate bounded process and retains all outcomes."}
+{"type":"text","text":"Source revisions, populations, controls, budgets and ownership must be published"}
+{"type":"text","text":"before release. Pin the canonical launcher to CPU2 before fork. HORIZON and all"}
+{"type":"text","text":"model campaigns are independent of this codec."}
+{"type":"break"}
+{"type":"text","text":"The [opening 250KB development receipt](../operations/provenance/dualstream_grammar_development250k_terminal_20260906.json)"}
+{"type":"text","text":"closes all 54 processes and all 18 independent inverses and deterministic repeats."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Complete archive bytes "]}
+{"type":"alignment","cells":[" --- "," ---: "]}
+{"type":"row","cells":[" Plain framed Deflate "," 89,041 "]}
+{"type":"row","cells":[" Split streams "," 113,406 "]}
+{"type":"row","cells":[" Recursive grammar G2 "," 109,201 "]}
+{"type":"row","cells":[" Parameter grammar T2 "," 102,492 "]}
+{"type":"break"}
+{"type":"text","text":"T2 wins the frozen development tie with T6. It improves its matched grammar by"}
+{"type":"text","text":"6,709 bytes but loses 13,451 bytes against plain Deflate. All eight parameter"}
+{"type":"text","text":"configurations lose to plain. Their 12 repeated argument references demonstrate"}
+{"type":"text","text":"activation, not isolated attribution or competitive gain. The source remains"}
+{"type":"text","text":"sealed; a successor must diagnose representation cost under a new identity."}
+{"type":"text","text":"Validation and confirmation populations remain unopened by this experiment."}
+{"type":"text","text":"These counts exclude complete Python/zlib package costs and grant no full-corpus"}
+{"type":"text","text":"or resource-qualification credit."}
+{"type":"break"}
+{"type":"text","text":"A subsequent independent review found that the original encoder accepted"}
+{"type":"text","text":"74,074 identical bytes with one-byte split frames, producing an archive above"}
+{"type":"text","text":"its decoder's 8,000,000-byte cap. The sealed v1 source is preserved."}
+{"type":"text","text":"`tools/dualstream_grammar_bounded_v1.py` repairs this boundary by checking every"}
+{"type":"text","text":"archive write before it exceeds that cap. It reuses the pinned v1 implementation"}
+{"type":"text","text":"and format; successful archives remain byte-identical. Its file command also"}
+{"type":"text","text":"refuses to publish a rejected partial archive. The streaming API may leave a"}
+{"type":"text","text":"prefix on failure, as documented."}
+{"type":"break"}
+{"type":"text","text":"The repair's synthetic suite includes the original 13 cases, both sides of the"}
+{"type":"text","text":"reported cap boundary, parent identity, partial-file rejection and short writes:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 -m unittest discover -s tests -p test_dualstream_grammar_bounded_v1.py -v"}
+{"type":"code","text":"python3 tools/dualstream_grammar_bounded_v1.py encode input.bin output.d2g --mode parameter"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This is a correctness repair, with no new corpus gain established. Gemini's"}
+{"type":"text","text":"design request produced no model response because the installed client was"}
+{"type":"text","text":"rejected during authentication; the repair is locally authored and separately"}
+{"type":"text","text":"reviewed."}
+{"type":"break"}
+{"type":"text","text":"The separately frozen argument-token successor uses `D2GRAM02`: arguments are"}
+{"type":"text","text":"length-delimited sequences of exact shared literal tokens. It reuses the v1"}
+{"type":"text","text":"discovery and interpreter through explicit isolated adapters; both sources remain"}
+{"type":"text","text":"required dependencies. It rejects silent interchange with v1 archives."}
+{"type":"break"}
+{"type":"text","text":"Its [five-arm opening250KB receipt](../operations/provenance/dualstream_grammar_argtokens250k_terminal_20260906.json)"}
+{"type":"text","text":"records **109,170 bytes** for the treatment, versus **102,492** for independently"}
+{"type":"text","text":"repeated v1 parameter grammar and **89,041** for plain Deflate. All 15 processes"}
+{"type":"text","text":"passed exact inverse/repeat and the discovery guard. Lower dictionary cost did"}
+{"type":"text","text":"not pay overall; selected programs used zero repeated bindings. This fixed"}
+{"type":"text","text":"realization is parked. Validation and confirmation remain unopened."}
+{"type":"break"}
+{"type":"text","text":"For synthetic use, the separate bounded entry applies the existing archive-write"}
+{"type":"text","text":"guard to v2, preserving its accepted bytes and measured source:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/dualstream_grammar_argtokens_bounded_v2.py encode input.bin output.d2g --mode parameter"}
+{"type":"code","text":"python3 tools/dualstream_grammar_argtokens_bounded_v2.py decode output.d2g restored.bin"}
+{"type":"code","text":"python3 -m unittest discover -s tests -p test_dualstream_grammar_argtokens_bounded_v2.py -v"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Three boundary tests pass, including the last accepted one-byte-frame archive"}
+{"type":"text","text":"and refusal to publish its oversized successor. This API repair establishes no"}
+{"type":"text","text":"new corpus compression gain or package qualification."}

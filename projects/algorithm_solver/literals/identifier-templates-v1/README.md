@@ -1,6 +1,6 @@
 # Mined identifier templates
 
-[Freeze](FREEZE.md) pushed as `d6a27667e`; [review/run receipt](REVIEW.md); [evidence](evidence/results.json). All source, template specifications, dictionaries, packets and traces remain private.
+[Freeze](FREEZE.doc.jsonl) pushed as `d6a27667e`; [review/run receipt](REVIEW.doc.jsonl); [evidence](evidence/results.json). All source, template specifications, dictionaries, packets and traces remain private.
 
 Selected structured input candidate: **none**. This is separate goal2c, with fixed qualified source bytes. Consumed-development readiness does not qualify flat-literal M1, autonomous assembly or independent generalization.
 

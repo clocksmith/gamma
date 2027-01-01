@@ -1,0 +1,45 @@
+{"type":"document","version":1,"sha256":"212007f1989a282c3f55f2d6dc4e9842b11712ab2c61298c710f6c1317d156ad","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Amendment 1, 2026-10-24: disclosed pre-launch evidence stand-in (before launch)"}
+{"type":"break"}
+{"type":"text","text":"Nothing has launched. evidence.py was run once end to end on a stand-in. Each arm carried its own-width item 31"}
+{"type":"text","text":"anchor's dictionary, unchanged, plus a one-line synthetic `moves.jsonl`. It only re-measured existing results and did"}
+{"type":"text","text":"no search. It reproduced the known values:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"w8: fit N 1,986, fit C 926, validation 935 actions, fraction 56.911%;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"w7: fit N 3,680, fit C 2,572, validation 1,420 actions, fraction 74.274%."}
+{"type":"break"}
+{"type":"text","text":"It exercised the replay, the ratio-rejection counter, the fraction-invariant check, the ratio-versus-lex pairings and"}
+{"type":"text","text":"the R1–R5 output. Receipt: `python-ratiocap/standin-prefreeze/results.json`, SHA-256 `837024cf…`. No code, arm,"}
+{"type":"text","text":"budget, prediction or rule changes. This file is added to the contract."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Integral arcs and the canonical-N check under the ratio row (codex review, LOG 04:52Z; blockers)"}
+{"type":"break"}
+{"type":"text","text":"Nothing has launched. Codex found two correctness blockers, and both are fixed here."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Fractional paths.** Item 26's `solve()` declares only entry activations integer and leaves arc (flow) variables"}
+{"type":"text","text":"   continuous, relying on the flow structure for integral paths. A binding aggregate ratio row breaks that structure,"}
+{"type":"text","text":"   and the LP can mix paths. On codex's constructed source `abcdefghi`:"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"the seed path a|bc|de|fg|hi has N 5 and C 1, ratio 1/5;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"the best integral ratio-feasible path, ab|cd|ef|ghi, has N 4 and C 0;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"the mixture of 2/3 a|bcde|fghi and 1/3 ab|cd|ef|ghi meets the ratio exactly at a lower objective."}
+{"type":"break"}
+{"type":"text","text":"   The FREEZE's statements that the ratio row describes an actual path, and that the model equals the brute-force"}
+{"type":"text","text":"   optimum, did not hold in general. `capped.solve(..., integral_arcs=True)` now declares **every** variable integer,"}
+{"type":"text","text":"   arcs included. All arcs lie in [0, 1], so they are binary. The function is item 26's code, unchanged except for that"}
+{"type":"text","text":"   declaration, and it asserts integrality of every variable. **All four arms** use it, so integrality is matched"}
+{"type":"text","text":"   between the ratio arms and their lexicographic controls."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**The canonical-N equality.** The runner asserted that canonical N equals the solver path's N at optimality. Under"}
+{"type":"text","text":"   the ratio row, a longer ratio-feasible path can be optimal while the same dictionary's canonical shortest path has"}
+{"type":"text","text":"   fewer selections and breaks the ratio. `run.trial_check` now always asserts canonical N ≤ path N. It requires"}
+{"type":"text","text":"   equality only at optimality **and** when the canonical trial itself meets the ratio; in that case the canonical"}
+{"type":"text","text":"   path is feasible and lexicographically no worse. Otherwise the trial is rejected and counted as `ratio_rejected`,"}
+{"type":"text","text":"   never aborted."}
+{"type":"break"}
+{"type":"text","text":"**Tests.** [test_python.py](test_python.py) now has 6 passing tests. The exhaustive ratio-row test uses integral arcs."}
+{"type":"text","text":"The new regression on codex's instance checks:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"continuous arcs give an objective below 4M, and integral arcs give exactly 4M;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a shorter canonical decode that breaks the ratio is rejected, not aborted;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"without a ratio row, the optimal equality still holds;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"canonical N can never exceed the path's N."}
+{"type":"break"}
+{"type":"text","text":"No arm, seed, budget, prediction, gate or validation rule changes, and no corpus run followed. The stand-in in item 1"}
+{"type":"text","text":"exercised evidence.py only, which is unchanged by this fix."}

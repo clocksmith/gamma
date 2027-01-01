@@ -1,0 +1,50 @@
+{"type":"document","version":1,"sha256":"3275d6c53c5b8ae382a972e0569790450fa5bc378da21ca7f2a96fea7998ae1f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC FF2 residual-adjoint replay"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_v33_libnc_ff2_residual_adjoint_replay_v1`"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen source-bound diagnostic; zero score and forecast credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"The observation-neutral parent captured an exact `32 x 4` LibNC adjoint after"}
+{"type":"text","text":"the FF2 bias. That adjoint reconstructs the bound `ff2_0` gradient exactly and"}
+{"type":"text","text":"the bound `ff_bias2_0` gradient within one float32 accumulation unit, while the"}
+{"type":"text","text":"matched PyTorch adjoint differs by `11.4507%` relative L2 and two signs."}
+{"type":"break"}
+{"type":"field","key":"This child asks one question","space":" ","value":"does replaying that exact adjoint at the"}
+{"type":"text","text":"post-FF2 residual join reproduce the complete source-bound backward map?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen variants"}
+{"type":"break"}
+{"type":"text","text":"All variants build the identical four-state forward graph and decode the same"}
+{"type":"text","text":"teacher trace twice."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"baseline          unchanged matched PyTorch backward"}
+{"type":"code","text":"ff2_branch_only   replace the FF2 branch adjoint only"}
+{"type":"code","text":"residual_join     replace the residual-join adjoint before both branches"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The source-captured float32 matrix is decoded from the parent decision's"}
+{"type":"text","text":"canonical base64 field and accepted only when its SHA-256 is"}
+{"type":"text","text":"`63c4f89074fab3041a1d1b3a6f78bf32960946255d940e77274feeadb560a064`."}
+{"type":"text","text":"No value is fitted or inferred from the target gradients."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact gate"}
+{"type":"break"}
+{"type":"text","text":"Require:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"all three variants repeat byte-identically"}
+{"type":"code","text":"all forward probability streams are identical and within 2e-6 of teacher"}
+{"type":"code","text":"baseline reproduces the prior PyTorch gradient hash and remains a miss"}
+{"type":"code","text":"FF2-branch-only matches ff2_0 and ff_bias2_0 but remains insufficient upstream"}
+{"type":"code","text":"residual-join matches all 18 bound named gradients within 2e-6"}
+{"type":"code","text":"residual-join has zero gradient sign mismatches"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A pass authorizes one exact first-update replay. It does not authorize a"}
+{"type":"text","text":"prefix compression run or change the `109,389,323`-byte forecast. A valid miss"}
+{"type":"text","text":"is `REJECT` with process status zero and retires this boundary without a"}
+{"type":"text","text":"tolerance, optimizer, width, loss, or parameter sweep."}

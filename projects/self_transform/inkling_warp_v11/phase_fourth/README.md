@@ -12,4 +12,4 @@ The fourth adapter, [number 9 in the public list](../peft_check/pins.json), need
 | At most one bit per weight over 644,087,808 weights | 80,510,976 |
 | Maximum left for interval losses and exact inverse information | 8,467,436 |
 
-This qualifies the [actual interval and origin-index test](../phase_many/PLAN.md). It establishes neither an installed state nor a successful inverse of a weight change. The [frozen size rule](PLAN.md), [receipt](fourth.json) and [reproduction](REPLAY.md) include the failed compressor alternatives in both channels. The fourth tensor was used only for a reversible numerical encoding test.
+This qualifies the [actual interval and origin-index test](../phase_many/PLAN.doc.jsonl). It establishes neither an installed state nor a successful inverse of a weight change. The [frozen size rule](PLAN.doc.jsonl), [receipt](fourth.json) and [reproduction](REPLAY.doc.jsonl) include the failed compressor alternatives in both channels. The fourth tensor was used only for a reversible numerical encoding test.

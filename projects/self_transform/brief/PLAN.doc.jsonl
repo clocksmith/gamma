@@ -1,0 +1,22 @@
+{"type":"document","version":1,"sha256":"2e13eb5a41012e6a1701a667c8c857bfc676c2f33763228ea1d6170d74e00abf","eol":"\n"}
+{"type":"field","key":"North-star link","space":" ","value":"A prepared edit must beat the best plain Inkling mode on quality or cost. This run measures the cheapest plain way to shorten its thinking, so an edit is not credited with what one sentence can do."}
+{"type":"field","key":"Headroom check","space":" ","value":"On the [helper screen](../helper_screen/RESULT.md) thinking at 0.2 got 474 of 480, so only cost is left. It spent a mean of 147 thought tokens a request, 151 where the forced answer was wrong and 144 where it was already right."}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Can plain Inkling think less and stay right?"}
+{"type":"break"}
+{"type":"text","text":"A development measurement on CPU. It supports no specialization claim: ordinary code answers every [item](../job_set/README.md)."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Level "," Thought cap "," Added to the request "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "," --- "]}
+{"type":"row","cells":[" `full` "," 0.2 "," 400 "," nothing "]}
+{"type":"row","cells":[" `ask` "," 0.2 "," 400 "," `Think in under 30 words.` "]}
+{"type":"row","cells":[" `ask0` "," 0 "," 400 "," `Think in under 30 words.` "]}
+{"type":"row","cells":[" `cap` "," 0.2 "," 64 "," nothing; a thought still open at 64 tokens is closed and the answer forced "]}
+{"type":"break"}
+{"type":"text","text":"The 240 [requests](evidence/requests.jsonl) are new: six for each of the 40 screen jobs, drawn with seed `brief1`. All arms use three passes, six threads, twelve lanes and one model load, in the order above. Prompts run to 136 tokens. The [worker](brief.py) reproduces the screen worker's prompt for `full` on all 240."}
+{"type":"break"}
+{"type":"text","text":"**Rule.** An arm replaces `full` as the bar for later edits if it loses at most five more answers than it repairs, and spends at most half the decode steps. Among arms that pass, the bar is the one with the fewest steps. If none passes, `full` stays the bar. Steps are compared because wall time depends on what else the machine is doing; both are reported."}
+{"type":"break"}
+{"type":"text","text":"Outputs are hashed and committed before [grading](grade.py). The builder drew the items and holds the key, so this is not a blind test."}
+{"type":"break"}
+{"type":"text","text":"Files are pinned in [FREEZE.sha256](FREEZE.sha256)."}

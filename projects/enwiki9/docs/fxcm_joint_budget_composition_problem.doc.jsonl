@@ -1,0 +1,67 @@
+{"type":"document","version":1,"sha256":"c9697dbc319bda620465abff8f52ff0d855b124f514dd3de2df27674d0e0ee79","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"FXCM Joint Budget Composition Problem"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Status"}
+{"type":"break"}
+{"type":"text","text":"This is an independent finite resource-allocation problem. Its conclusion"}
+{"type":"text","text":"licenses one source construction but earns zero compression credit without a"}
+{"type":"text","text":"native exact gate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Given"}
+{"type":"break"}
+{"type":"text","text":"All quantities are nonnegative integers measured in bytes."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A baseline simultaneously resident arena payload `A0`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A semantics-preserving layout saving `S`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A mandatory capacity restoration costing `C`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A fungible arena whose capacity may grow in quanta of `Q`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A certified available memory margin `M`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A reserve `G` that must remain unused."}
+{"type":"break"}
+{"type":"text","text":"The composed static payload delta for `n` fungible quanta is"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Delta(n) = C - S + n Q."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The static admission condition is"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Delta(n) <= M - G."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The application instance uses:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"S = 111,820,800"}
+{"type":"code","text":"C = 192,937,984"}
+{"type":"code","text":"Q = 1,048,576"}
+{"type":"code","text":"n = 24"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Here `S` is the exact saving from 92-byte rather than 96-byte FXCM cells,"}
+{"type":"text","text":"`C` restores the complete `idx13` table, and the 24 quanta add 24 MiB to the"}
+{"type":"text","text":"PPMD arena."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Prove that a feasible allocation exists exactly when `C - S <= M - G`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"When feasible, derive the largest admissible integer `n`."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Prove the unused residual margin after choosing that `n`."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Compute the exact static payload delta of the application instance."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"State precisely what additional evidence is required before the"}
+{"type":"text","text":"   construction can be called resource-eligible or compression-positive."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Transfer reduction"}
+{"type":"break"}
+{"type":"text","text":"The construction maps to a candidate with:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"CMIX_FXCM_CMC2_TIGHT=1"}
+{"type":"code","text":"CMIX_FXCM_CMC2_IDX13_DIV=1"}
+{"type":"code","text":"CMIX_PPMD_MEMORY_KB=44928"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The theorem licenses only the requested-payload arithmetic. A guarded native"}
+{"type":"text","text":"run must still measure peak RSS, exact archive bytes, deterministic re-encode,"}
+{"type":"text","text":"and roundtrip reconstruction."}

@@ -1,0 +1,140 @@
+{"type":"document","version":1,"sha256":"6a950c444e6c5fee23eb04a4eacb76b9af8616df2df583614c8296d65f3816b8","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution: Rational-Odds Lookup Quantizer"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Order, symmetry, and positivity"}
+{"type":"break"}
+{"type":"text","text":"The ratio \\(\\rho=(R+1)/R\\) is greater than one, so \\(\\rho^k\\) is increasing."}
+{"type":"text","text":"The map \\(x\\mapsto x/(1+x)\\) is increasing on the positive reals."}
+{"type":"text","text":"Nearest-integer rounding and clipping are nondecreasing, hence \\(q_k\\) is"}
+{"type":"text","text":"nondecreasing."}
+{"type":"break"}
+{"type":"text","text":"For negative scores the definition directly gives"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"q_{-k}=T-q_k."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Clipping places both values in \\(\\{1,\\ldots,T-1\\}\\), so they define positive"}
+{"type":"text","text":"zero and one frequencies that sum to \\(T\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Canonical construction"}
+{"type":"break"}
+{"type":"text","text":"Initialize \\(A_0=B_0=1\\). Recursively set"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"A_{k+1}=(R+1)A_k,\\qquad B_{k+1}=RB_k."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Then compute the nearest integer to"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{TA_k}{A_k+B_k}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"by quotient and remainder, increasing the quotient exactly when twice the"}
+{"type":"text","text":"remainder is at least the denominator. Apply clipping, fill the negative entry"}
+{"type":"text","text":"by symmetry, and serialize entries from \\(-K\\) through \\(K\\). This uses finite"}
+{"type":"text","text":"integer arithmetic and has no platform-dependent transcendental operation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Logistic approximation"}
+{"type":"break"}
+{"type":"text","text":"For \\(x\\ge0\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"x-\\frac{x^2}{2}\\le\\log(1+x)\\le x."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"With \\(x=1/R\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac1R-\\frac1{2R^2}"}
+{"type":"text","text":"\\le\\log\\rho\\le\\frac1R."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Therefore, for \\(|k|\\le K\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\left|k\\log\\rho-\\frac{k}{R}\\right|"}
+{"type":"text","text":"\\le\\frac{|k|}{2R^2}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The derivative of the logistic function is at most \\(1/4\\), so"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\left|"}
+{"type":"text","text":"\\frac{\\rho^k}{1+\\rho^k}"}
+{"type":"text","text":"-\\sigma(k/R)"}
+{"type":"text","text":"\\right|"}
+{"type":"text","text":"\\le\\frac{|k|}{8R^2}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Nearest-frequency rounding contributes at most \\(1/(2T)\\), before clipping."}
+{"type":"text","text":"Thus"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\left|\\frac{q_k}{T}-\\sigma(k/R)\\right|"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\frac{|k|}{8R^2}+\\frac1{2T},"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"apart from the explicit endpoint saturation when the score is outside the"}
+{"type":"text","text":"table."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Loss transfer"}
+{"type":"break"}
+{"type":"text","text":"For integer frequency \\(q\\), binary log loss has derivative magnitude at most"}
+{"type":"text","text":"\\(1/(\\alpha\\ln2)\\) with respect to \\(q\\) throughout"}
+{"type":"text","text":"\\([\\alpha,T-\\alpha]\\). Consequently,"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"|\\ell_b(q)-\\ell_b(\\widehat q)|"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\frac{|q-\\widehat q|}{\\alpha\\ln2}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Summing this eventwise gives a cumulative certificate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact replay and accounting"}
+{"type":"break"}
+{"type":"text","text":"If encoder and decoder have the same integer score before an event, they index"}
+{"type":"text","text":"the same serialized table entry and obtain the same two frequencies."}
+{"type":"text","text":"Arithmetic inversion recovers the same outcome. Any causal synchronized score"}
+{"type":"text","text":"update then preserves the induction."}
+{"type":"break"}
+{"type":"text","text":"With unsigned 16-bit entries, the raw table occupies exactly"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"2(2K+1)"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"bytes, plus fixed serialization metadata. Compression may reduce the shipped"}
+{"type":"text","text":"representation, but only its counted package bytes are relevant."}
+{"type":"break"}
+{"type":"text","text":"`ROLQ-1` supplies exact probabilities for a shipped model. It does not prove"}
+{"type":"text","text":"that the integer scores predict data. Teacher loss, floating training, and"}
+{"type":"text","text":"lookup approximation are zero-credit evidence until a frozen integer model is"}
+{"type":"text","text":"replayed through the native coder with complete package and resource"}
+{"type":"text","text":"accounting."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen recurrent composition"}
+{"type":"break"}
+{"type":"text","text":"`ROLQ-1` was composed with the `DSAQ-1` decoded-state recurrence using"}
+{"type":"text","text":"`T=32768`, `R=256`, and scores from `-2048` through `2048`. The same exact"}
+{"type":"text","text":"lookup table and model shape were used for soft-teacher and hard-label"}
+{"type":"text","text":"controls."}
+{"type":"break"}
+{"type":"columns","cells":[" Model "," Holdout ideal bits "," Packed model bytes "," Two-part proxy bytes "]}
+{"type":"alignment","cells":["---","---:","---:","---:"]}
+{"type":"row","cells":[" hard static "," 2000.066502 "," 5199 "," 5450 "]}
+{"type":"row","cells":[" hard stateful "," 1942.544481 "," 5218 "," 5461 "]}
+{"type":"row","cells":[" soft static "," 2831.643479 "," 5170 "," 5524 "]}
+{"type":"row","cells":[" soft stateful "," 2470.030889 "," 5059 "," 5368 "]}
+{"type":"row","cells":[" teacher "," 1518.306940 "," not shipped "," zero credit "]}
+{"type":"break"}
+{"type":"text","text":"The recurrence improves soft ideal loss by `361.612590` bits, but the soft"}
+{"type":"text","text":"student loses the equal-shape hard recurrent control by `527.486407` ideal"}
+{"type":"text","text":"bits. The hard recurrence saves only `57.522021` payload bits and loses its"}
+{"type":"text","text":"two-part proxy after package cost. Compressed-model variation does not"}
+{"type":"text","text":"override the equal-capacity hard-control failure. This frozen composition is"}
+{"type":"text","text":"terminal startup negative. Evidence is under"}
+{"type":"text","text":"`results/nncp_branch_logit_state_1k_v1/`."}

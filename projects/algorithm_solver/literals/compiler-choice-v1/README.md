@@ -1,6 +1,6 @@
 # Compiler alternatives and vocabulary-aware selection
 
-[Freeze](FREEZE.md) pushed in `fe0cb9290`; [review/run receipt](REVIEW.md); [sanitized evidence](evidence/results.json). [Contract metadata clarification](NOTE-2026-10-23-CONTRACT-METADATA.md).
+[Freeze](FREEZE.doc.jsonl) pushed in `fe0cb9290`; [review/run receipt](REVIEW.doc.jsonl); [sanitized evidence](evidence/results.json). [Contract metadata clarification](NOTE-2026-10-23-CONTRACT-METADATA.doc.jsonl).
 
 Input candidate: **none**. These are consumed-development source-plus-encoder results. They do not establish M1 qualification, independent generalization or autonomous assembly.
 

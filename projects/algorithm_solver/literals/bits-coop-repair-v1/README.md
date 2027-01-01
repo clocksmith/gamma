@@ -9,7 +9,7 @@ dynamic-reassignment break-even arithmetic before any model training begins.
 
 ## Files
 
-- [`PREREGISTRATION.md`](PREREGISTRATION.md) — frozen experimental design, whole-symbol budgets,
+- [`PREREGISTRATION.md`](PREREGISTRATION.doc.jsonl) — frozen experimental design, whole-symbol budgets,
   typed-summary + omission controls, paired scoring rules, and gated Exp 2 / Exp 3 stages.
 - [`wire_codec.py`](wire_codec.py) — whole-symbol fixed-length codecs (`5x16`, `4x32`, `3x16`,
   `3x32`), canonically sorted & deduplicated typed-fact codec, deterministic 10-bit zero-omission
@@ -31,11 +31,11 @@ dynamic-reassignment break-even arithmetic before any model training begins.
   episode harness comparing fixed-meaning vs `<DEF>`/`ACK(epoch_mod_16)` dynamic reassignment from
   the same starting checkpoint with fail-closed activation boundaries and full teaching/dud billing
   (**stays OFF until a fixed learned channel clears the Run 1 holdout gate**).
-- [`audit_shuffle.py`](audit_shuffle.py), [`SHUFFLE_AUDIT.md`](SHUFFLE_AUDIT.md),
+- [`audit_shuffle.py`](audit_shuffle.py), [`SHUFFLE_AUDIT.md`](SHUFFLE_AUDIT.doc.jsonl),
   [`shuffle_audit_receipt.json`](shuffle_audit_receipt.json) — per-case CPU forensic audit
   decomposing `67/180` index-shuffled passes (`12` singletons + `54` same-payload collisions + `1`
   tie-break + `0` non-canonical passes) vs strict payload-changed matched shuffling (`12–16/180`).
-- [`GPU_RUN1_PROPOSAL.md`](GPU_RUN1_PROPOSAL.md), [`gpu_run1_spec.json`](gpu_run1_spec.json),
+- [`GPU_RUN1_PROPOSAL.md`](GPU_RUN1_PROPOSAL.doc.jsonl), [`gpu_run1_spec.json`](gpu_run1_spec.json),
   [`SHA256SUMS-GPU-RUN1-SPEC`](SHA256SUMS-GPU-RUN1-SPEC) — frozen first GPU run specification
   (`5x16` vs `4x32` at `20` payload / `24` wire bits against `typed_record_10b`,
   `typed_fact_set_20b`, `concise_text_24b`, and `silence_0b` on untouched families; awaiting model

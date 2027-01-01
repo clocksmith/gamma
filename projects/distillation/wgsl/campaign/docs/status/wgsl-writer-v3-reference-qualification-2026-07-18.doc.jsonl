@@ -1,0 +1,94 @@
+{"type":"document","version":1,"sha256":"6abf32ef339a77ebff41451d96524ff40bfd4f03f25cd23fffac1f46d6333e5e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"WGSL Writer v3 reference qualification — 2026-07-18"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision"}
+{"type":"break"}
+{"type":"text","text":"The four frozen WGSL Writer v3 mechanics-reference packages passed Chromium"}
+{"type":"text","text":"WebGPU qualification on the identity bound below. Each package executed twice."}
+{"type":"text","text":"All eight runs compiled, dispatched or drew the declared pass sequence, matched"}
+{"type":"text","text":"its numerical or raster oracle, reproduced the exact output hash, released all"}
+{"type":"text","text":"tracked GPU resources, and closed the Chromium session without an error."}
+{"type":"break"}
+{"type":"text","text":"The campaign is now `reference_qualified_corpus_materialization_blocked`."}
+{"type":"text","text":"This closes the browser-executor mechanics gate only. It does not authorize"}
+{"type":"text","text":"corpus materialization, training, checkpoint selection, seed confirmation,"}
+{"type":"text","text":"promotion, a general WGSL-writer claim, or productization."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Receipt"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Qualification receipt:"}
+{"type":"text","text":"  `docs/status/wgsl-writer-v3-reference-qualification-2026-07-18.json`"}
+{"type":"text","text":"  (`0ce2f83e7b8ab71f87a8a50ed623d4b34f8169856a8012d0eff5f3a126368f24`)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Receipt self-hash:"}
+{"type":"text","text":"  `ccba5c0305b3419a05464d61132e9bc330a9056b760aae5e9a91889e13422603`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Pre-decision campaign policy hash bound by the run:"}
+{"type":"text","text":"  `7634ba1258ac8da93deac558cd3e10165f773939fc23e061940a49b0837bc0f5`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Qualified campaign policy:"}
+{"type":"text","text":"  `tools/policies/wgsl-writer-v3-campaign-policy.json`"}
+{"type":"text","text":"  (`2ff61659179ca5c9f15f580c21d052a92cd18113096d1a8ab29ed7a17bfdf4c1`)"}
+{"type":"break"}
+{"type":"text","text":"The pre-decision policy kept `referenceQualification.status: not_run` while the"}
+{"type":"text","text":"gate ran. The post-decision policy binds the passing receipt and changes the"}
+{"type":"text","text":"status to `qualified`; this intentionally changes the campaign-policy hash."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Bound runtime identity"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Host: Linux `7.0.0-22-generic`, x64"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Chromium: `145.0.7632.6`, headless"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"WebGPU adapter: vendor `amd`, architecture `rdna-3`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"PCI identity: vendor `0x1002`, device `0x1586`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Renderer: Radeon 8060S Graphics, RADV STRIX_HALO"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Driver: AMD `26.0.3`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Backend contract: required `vulkan`, detected `vulkan`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Chromium display/backend evidence: `ANGLE_VULKAN`,"}
+{"type":"text","text":"  `(gl=egl-angle,angle=vulkan)`, `GaneshVulkan`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Chromium feature evidence: WebGPU enabled, Vulkan enabled"}
+{"type":"break"}
+{"type":"text","text":"The receipt also preserves the Chromium arguments, complete reported WebGPU"}
+{"type":"text","text":"feature set, and reported adapter limits."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Results"}
+{"type":"break"}
+{"type":"columns","cells":[" Reference package "," Kind "," Runs "," Output SHA-256 "," Result "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "," --- "," --- "]}
+{"type":"row","cells":[" compute add-one "," compute "," 2 "," `186c4353edfb0b61ae2f3e47643157914dcaf226c85718f6bccf6f8dfa252d13` "," pass "]}
+{"type":"row","cells":[" procedural render "," render "," 2 "," `44f73fde34e1fadead9689fd89315503c9262b6aa5f50b1cbaa0a3d02ba10cf8` "," pass "]}
+{"type":"row","cells":[" indexed render "," render "," 2 "," `4b06419528536a732dd5a90cea2a285208beaf5cd585c639b9626d60dfc04cda` "," pass "]}
+{"type":"row","cells":[" compute-to-render "," multi-pass "," 2 "," `3ccb9f6a76b04009d4a911517f5d1f4ae8ff6ebecc9aaf2081f1c3aba6f41fba` "," pass "]}
+{"type":"break"}
+{"type":"text","text":"Across the eight runs, all 24 tracked buffers/textures were destroyed and all"}
+{"type":"text","text":"18 mapped-buffer lifecycles were paired with unmaps. Every validation,"}
+{"type":"text","text":"out-of-memory, uncaptured-error, cleanup-error, and session-close error list was"}
+{"type":"text","text":"empty."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"First failing boundary and fix"}
+{"type":"break"}
+{"type":"text","text":"The unmodified qualification stopped on the first compute package. The compute"}
+{"type":"text","text":"branch attempted to read render-only `viewport` and `scissor` state and returned"}
+{"type":"text","text":"no output; oracle evaluation then threw instead of preserving the failed run."}
+{"type":"break"}
+{"type":"text","text":"The executor now applies viewport and scissor state only to render passes. The"}
+{"type":"text","text":"qualification path also:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"converts oracle exceptions into task-level failure evidence;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"requires two policy-owned replays and exact output/pass-sequence agreement;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"makes the Vulkan backend contract explicit and fails on a backend mismatch;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"records Chromium, host, GPU, driver, adapter-feature, and adapter-limit identity;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"makes tracked map/unmap and destroy cleanup part of execution success; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"records final Chromium-session cleanup before issuing the decision."}
+{"type":"break"}
+{"type":"text","text":"The campaign schema now requires a null receipt for `not_run` and a bound receipt"}
+{"type":"text","text":"for `qualified`, and keeps executor/reference/campaign states aligned."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Remaining boundary"}
+{"type":"break"}
+{"type":"text","text":"The next gate is materializing the family-disjoint executable capability corpus"}
+{"type":"text","text":"and its CPU numerical, CPU image, raster, cross-pass, bounds, metamorphic, and"}
+{"type":"text","text":"historical-regression oracles. Depth/stencil, blending, indirect work, queries,"}
+{"type":"text","text":"mipmapping, and multisampling remain outside the qualified mechanics envelope."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Claim boundary"}
+{"type":"break"}
+{"type":"text","text":"This evidence qualifies the four visible reference-package execution paths on"}
+{"type":"text","text":"the bound AMD/Vulkan Chromium identity. It proves infrastructure mechanics, not"}
+{"type":"text","text":"that Doppler or any model can author general shaders."}

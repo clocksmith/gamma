@@ -1,0 +1,61 @@
+{"type":"document","version":1,"sha256":"b565f6518146e09761e78ef8afc9142c036d881cf46a957226845fad36090b73","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"WGSL Writer v1 Mechanics Freeze"}
+{"type":"break"}
+{"type":"text","text":"Doppler now has an experimental complete-shader WGSL writer contract and an"}
+{"type":"text","text":"executable semantic verifier. It does not yet have evidence that a model can"}
+{"type":"text","text":"satisfy the contract."}
+{"type":"break"}
+{"type":"text","text":"This is a separate experiment, `doppler-wgsl-writer-v1`. V13 remains a"}
+{"type":"text","text":"replacement-only repair experiment. Its seed-confirmation result may justify"}
+{"type":"text","text":"testing the seed-29 adapter as an initialization, but no repair percentage or"}
+{"type":"text","text":"receipt transfers into the writer claim."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen Input and Output"}
+{"type":"break"}
+{"type":"text","text":"Each writer task provides:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a natural-language arithmetic and safety specification;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"an explicit entry point, shader stage, override, binding, uniform-layout,"}
+{"type":"text","text":"  dispatch, bounds, and output contract; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"no broken source, repair span, or partial shader."}
+{"type":"break"}
+{"type":"text","text":"The response must contain one complete WGSL compute shader and nothing else."}
+{"type":"text","text":"Markdown fences, missing compute stages, missing `main`, missing required"}
+{"type":"text","text":"overrides, compilation errors, dispatch errors, numerical mismatches, storage"}
+{"type":"text","text":"corruption, shape failures, workgroup failures, metamorphic failures, and"}
+{"type":"text","text":"historical regressions are blocking."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Mechanics Qualification Set"}
+{"type":"break"}
+{"type":"text","text":"The visible mechanics-only set contains three complete reference shaders:"}
+{"type":"text","text":"vector addition, affine transformation, and clamping. Each runs at three shapes"}
+{"type":"text","text":"including a single-element boundary and a non-workgroup-multiple tail, with two"}
+{"type":"text","text":"workgroup sizes, reversed-input metamorphic execution, output canaries,"}
+{"type":"text","text":"read-only input identity, CPU-oracle comparison, and deterministic receipts."}
+{"type":"break"}
+{"type":"text","text":"These tasks have `populationAuthority: none`. They may qualify the harness but"}
+{"type":"text","text":"cannot calibrate, select, confirm, or promote a candidate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen Boundaries"}
+{"type":"break"}
+{"type":"text","text":"The policy freezes two possible future diagnostic initializations on the same"}
+{"type":"field","key":"Qwen 3.5 9B F16 artifact","space":" ","value":"the unchanged base model and the V13 seed-29 repair"}
+{"type":"text","text":"adapter. Neither is selected. Candidate inference is forbidden until a passing"}
+{"type":"text","text":"reference-mechanics receipt is committed after this freeze."}
+{"type":"break"}
+{"type":"text","text":"All scientific populations remain unmaterialized and disjoint by contract:"}
+{"type":"text","text":"calibration, checkpoint selection, seed confirmation, and one-use promotion."}
+{"type":"text","text":"No product command, autonomous writer claim, or deployment authority exists."}
+{"type":"break"}
+{"type":"text","text":"Canonical files:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`tools/policies/wgsl-writer-v1-policy.json`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`src/config/schema/wgsl-writer-experiment.schema.json`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`tools/data/wgsl-writer-v1-mechanics.json`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`tools/run-wgsl-writer-semantic-harness.js`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`tools/lib/wgsl-writer-semantic-harness.js`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`tools/lib/wgsl-semantic-harness.js`"}
+{"type":"break"}
+{"type":"text","text":"The next permitted action is a reference-only Chromium WebGPU run. If that"}
+{"type":"text","text":"passes and its receipt is committed, a separate diagnostic execution policy can"}
+{"type":"text","text":"bind that receipt before either model initialization sees these tasks."}

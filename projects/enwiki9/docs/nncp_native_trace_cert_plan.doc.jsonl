@@ -1,0 +1,225 @@
+{"type":"document","version":1,"sha256":"a8f065f1a799ba486f49dd1879f0b7b6a26523bb068fe225d6762ed29db5f363","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP native trace and mature-headroom certificate"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"authorized observation infrastructure; zero score credit; execution"}
+{"type":"text","text":"blocked on this host because no NVIDIA CUDA device or `libcuda.so.1` is"}
+{"type":"text","text":"available."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision"}
+{"type":"break"}
+{"type":"text","text":"Teacher-quotient compilation is the primary new-information lane. The teacher"}
+{"type":"text","text":"must be the official NNCP v3.3 application linked to the unmodified shipped"}
+{"type":"text","text":"`libnc.so` and `libnc_cuda.so` on one frozen NVIDIA system. The ROCm/PyTorch"}
+{"type":"field","key":"online-update replica is retired as a teacher","space":" ","value":"its first update did not preserve"}
+{"type":"text","text":"LibNC semantics."}
+{"type":"break"}
+{"type":"text","text":"The immutable source object is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"nncp-2024-06-05.tar.gz"}
+{"type":"code","text":"sha256 7b4be2a5871186b82cd5f1c6137a8f6fed0d0c6b2bb281793db1f0be65831119"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The locally extracted binary objects currently hash as:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"nncp          c3f6ee27f5ac69b58b3fc3d487d18fb2ef949f6eb197d6e709a972d80a65f34c"}
+{"type":"code","text":"libnc.so      1836cdfde987885e542cb88847cc58c9abefb0ef59a511ea9540dcbe46ac6d3e"}
+{"type":"code","text":"libnc_cuda.so ea9ee53d217a673e8547dddbfe8253b9c9ea4ec18ad86c7bd939ac2572f7999e"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"These hashes identify the local copy only. A decisive receipt binds the"}
+{"type":"text","text":"materialized executable and every runtime library on the NVIDIA host."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Important coder correction"}
+{"type":"break"}
+{"type":"text","text":"NNCP does not pass a normalized 336-way integer frequency vector to its range"}
+{"type":"text","text":"coder. `write_sym` recursively splits the floating output table and calls"}
+{"type":"text","text":"`put_bit` with one clamped 15-bit integer probability for each branch on the"}
+{"type":"text","text":"true symbol's path:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"prob0 = clamp(lrintf(left_mass * 32768 / active_mass), 1, 32767)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Therefore the authoritative Level A trace contains the exact integer branch"}
+{"type":"text","text":"probabilities consumed by `put_bit`. A Level B record may additionally contain"}
+{"type":"text","text":"all 335 integer branch probabilities in the deterministic binary split tree."}
+{"type":"text","text":"Those full-tree values are observation-only derived values, not a fictional"}
+{"type":"text","text":"native 336-way integer interface."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Native trace contract"}
+{"type":"break"}
+{"type":"text","text":"The observer is materialized only from the immutable tarball by:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"tools/materialize_nncp_native_trace_observer.py"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The runner and verifier are:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"tools/run_nncp_native_trace_cert.py"}
+{"type":"code","text":"tools/verify_nncp_native_trace.py"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Every symbol row records:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"execution ordinal"}
+{"type":"code","text":"coder bit-count diagnostic before and after"}
+{"type":"code","text":"physically emitted coder bytes before and after"}
+{"type":"code","text":"true symbol and vocabulary size"}
+{"type":"code","text":"exact consumed branch probabilities and branch bits"}
+{"type":"code","text":"optional complete derived split tree"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"At predeclared completed-symbol checkpoints, the observer clones the arithmetic"}
+{"type":"text","text":"coder, finalizes only the clone into a discard sink, and records exact"}
+{"type":"text","text":"hypothetical archive bits and bytes. The live coder and teacher state remain"}
+{"type":"text","text":"unchanged. Physically emitted bytes remain diagnostics; only shadow-finalized"}
+{"type":"text","text":"checkpoint totals may enter exact boundary ledgers."}
+{"type":"break"}
+{"type":"text","text":"The exact symbol-to-raw mapping remains a separate hash-bound artifact produced"}
+{"type":"text","text":"by the already passing symbol-map gate. Frozen raw windows are converted to"}
+{"type":"text","text":"symbol windows through that map before the teacher run."}
+{"type":"break"}
+{"type":"text","text":"The conversion tool is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"tools/nncp_native_window_manifest.py"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"It accepts only a passing, hash-bound map receipt. An exact raw cut includes"}
+{"type":"text","text":"symbols whose raw start is strictly before the boundary; this includes"}
+{"type":"text","text":"zero-output controls belonging to a prefix event and excludes zero-output"}
+{"type":"text","text":"controls at the start of the future side. When a requested boundary crosses a"}
+{"type":"text","text":"multi-byte dictionary symbol, the window is snapped inward: starts move to the"}
+{"type":"text","text":"end of the crossing symbol and ends move to its start. The manifest records"}
+{"type":"text","text":"both requested and actual raw bounds. The output supplies the exact"}
+{"type":"text","text":"`--full-windows` and `--checkpoints` arguments for the native runner."}
+{"type":"break"}
+{"type":"text","text":"The existing opening-1M map proves the mapping machinery but cannot bind mature"}
+{"type":"text","text":"windows or the published teacher because it uses an opening-scope dictionary."}
+{"type":"text","text":"A mature manifest requires one map built from the frozen full-corpus dictionary"}
+{"type":"text","text":"and transformed stream, covering at least the 100M raw boundary."}
+{"type":"break"}
+{"type":"text","text":"The ROCm/CPU host can construct that prerequisite without executing a neural"}
+{"type":"text","text":"model:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"tools/run_nncp_full_symbol_map_gate.py"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The gate builds from the immutable source tarball, applies only the existing"}
+{"type":"text","text":"preprocessor observation patch, constructs the dictionary from the complete"}
+{"type":"text","text":"1,000,000,000-byte input, decodes the complete transformed stream, verifies the"}
+{"type":"text","text":"raw roundtrip and gapless map, and emits the frozen trace-window manifest. Its"}
+{"type":"text","text":"large transformed stream and map remain external artifacts; only receipts and"}
+{"type":"text","text":"hashes are tracked. This is a reversible preprocessing certificate with zero"}
+{"type":"text","text":"score credit, not a full-corpus compression attempt."}
+{"type":"break"}
+{"type":"text","text":"If preprocessing, inverse reconstruction, and map verification pass but"}
+{"type":"text","text":"manifest construction fails, the hash-bound map may be finalized without"}
+{"type":"text","text":"repeating preprocessing through"}
+{"type":"text","text":"`tools/finalize_nncp_full_symbol_map_gate.py`."}
+{"type":"break"}
+{"type":"text","text":"The executable unified patch is"}
+{"type":"text","text":"`patches/nncp_symbol_raw_map_v2.patch`. The historical v1 artifact is retained"}
+{"type":"text","text":"because it is receipt-bound to the opening-1M evidence, but its headerless hunk"}
+{"type":"text","text":"form is documentation-only and must not be passed to the `patch` executable."}
+{"type":"break"}
+{"type":"text","text":"Level A records consumed branches for all symbols. Level B records complete"}
+{"type":"text","text":"derived trees only inside predeclared continuous-state symbol windows"}
+{"type":"text","text":"corresponding to:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"opening 1M raw"}
+{"type":"code","text":"9M-10M raw"}
+{"type":"code","text":"49M-50M raw"}
+{"type":"code","text":"99M-100M raw"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The teacher starts at byte zero. No mature window may be reached by resetting"}
+{"type":"text","text":"model, optimizer, preprocessor, or coder state."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Identity gate"}
+{"type":"break"}
+{"type":"text","text":"All conditions are mandatory:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"trace-off archive SHA-256 == trace-on archive SHA-256"}
+{"type":"code","text":"trace-off decode SHA-256  == original raw SHA-256"}
+{"type":"code","text":"trace-on decode SHA-256   == original raw SHA-256"}
+{"type":"code","text":"all recorded branch probabilities are in [1, 32767]"}
+{"type":"code","text":"every branch path terminates at the recorded true symbol"}
+{"type":"code","text":"full-tree path equals the consumed path whenever Level B is present"}
+{"type":"code","text":"coder counts are monotone and emitted-byte counts are monotone"}
+{"type":"code","text":"source, patch, binary, LibNC, CUDA, driver, GPU, command, input, map hashed"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The published command is retained as the full-run reference:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"./nncp --cuda --profile enwik9 --preprocess 16384,512 c enwik9 out.bin"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Prepared-stream runs must use the exact full-corpus dictionary and transformed"}
+{"type":"text","text":"symbol stream, both bound to the symbol-map receipt. A prefix-trained"}
+{"type":"text","text":"dictionary is not interchangeable with the published teacher."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Mature-headroom certificate"}
+{"type":"break"}
+{"type":"text","text":"`NNCP-MATURE-HEADROOM-CERT` compares native NNCP and the exact source-bound"}
+{"type":"text","text":"Gamma parent on identical raw boundaries and continuous prefixes. It reports"}
+{"type":"text","text":"cumulative and marginal archive bytes, package bytes, startup debt, and mature"}
+{"type":"text","text":"gain."}
+{"type":"break"}
+{"type":"text","text":"The hardware-independent decision tool is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"tools/nncp_mature_headroom_cert.py"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"It consumes `nncp_native_boundary_ledger_v1`,"}
+{"type":"text","text":"`gamma_boundary_ledger_v1`, and a passing `nncp_native_trace_cert_v1`"}
+{"type":"text","text":"identity receipt. Any input hash, population, raw-boundary, continuous-state,"}
+{"type":"text","text":"or window-set mismatch fails closed."}
+{"type":"break"}
+{"type":"text","text":"Authorization requires:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"native teacher advantage >= 3,000 B/M on at least two mature windows"}
+{"type":"code","text":"cumulative 100M teacher advantage > 0"}
+{"type":"code","text":"native trace identity passes"}
+{"type":"code","text":"same raw population and continuous state"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Failure closes teacher compilation before a student is built."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Quotient budget and student boundary"}
+{"type":"break"}
+{"type":"text","text":"Only after mature headroom passes may `QUOTIENT-BUDGET-CERT` test whether a"}
+{"type":"text","text":"64 KiB or 128 KiB decoder-visible state machine can retain target-bearing"}
+{"type":"text","text":"teacher gain. Teacher hidden states, gradients, future symbols, untransmitted"}
+{"type":"text","text":"page labels, and offline block identities are forbidden."}
+{"type":"break"}
+{"type":"text","text":"The first constructive family, if authorized, is `QPDFA-336`: a deterministic"}
+{"type":"text","text":"quotient state, variable-order suffix fallback, shared distribution"}
+{"type":"text","text":"prototypes, sparse integer residuals, explicit frequent-symbol transitions,"}
+{"type":"text","text":"and a default transition. Selection is by exact arithmetic bytes plus complete"}
+{"type":"text","text":"package bytes, not KL divergence."}
+{"type":"break"}
+{"type":"text","text":"No student, WRT transfer, full-corpus Gamma run, or score claim is authorized"}
+{"type":"text","text":"by this plan."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"External facts"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"LibNC documents fixed-system determinism, CUDA-specific execution, and"}
+{"type":"text","text":"  non-identity between CPU and GPU results:"}
+{"type":"text","text":"  <https://bellard.org/libnc/libnc.html>"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"NNCP publishes the 106,632,363-byte enwik9 archive and the reference command:"}
+{"type":"text","text":"  <https://bellard.org/nncp/>"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Weighted-automata distillation is supporting methodology, not evidence that"}
+{"type":"text","text":"  the required quotient exists:"}
+{"type":"text","text":"  <https://arxiv.org/abs/2009.13101>"}

@@ -1,0 +1,432 @@
+{"type":"document","version":1,"sha256":"b0d57e63eacdc1ff1935e62b36ce213faff8643ad090aaed710bde018097db8e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"MOBIUS-2: two-lane self-referential language codec"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"recorded research architecture; unmeasured; zero score credit."}
+{"type":"break"}
+{"type":"text","text":"This document records the proposed MOBIUS-2 architecture and its falsifiable"}
+{"type":"text","text":"research boundaries. It does not authorize a queue entry, native integration,"}
+{"type":"text","text":"or a larger gate. Before either lane runs, its implementation proposal, frozen"}
+{"type":"text","text":"format, exact inputs, source allowance, and kill condition must be materialized"}
+{"type":"text","text":"through `tools/enwiki9_lab.py`."}
+{"type":"break"}
+{"type":"text","text":"The objective remains a constructive official full-corpus score:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"score <= 108,000,000 bytes"}
+{"type":"code","text":"scope_bytes == 1,000,000,000"}
+{"type":"code","text":"roundtrip_ok == true"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The current full-1G score is unknown. The best counted forecast remains"}
+{"type":"text","text":"109,389,323 bytes, 1,389,323 bytes above the target. MOBIUS-2 receives no"}
+{"type":"text","text":"forecast or frontier credit until a counted native replay exists."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Thesis"}
+{"type":"break"}
+{"type":"text","text":"MOBIUS-2 does not ship a frontier language model. Frontier models may be used"}
+{"type":"text","text":"offline to propose boundaries, equivalence classes, questions, grammars, or"}
+{"type":"text","text":"quantization layouts. The counted decoder contains only deterministic source,"}
+{"type":"text","text":"tables, grammar data, and model data that are sufficient to reproduce the raw"}
+{"type":"text","text":"corpus exactly."}
+{"type":"break"}
+{"type":"text","text":"The codec has two independently gated lanes:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"LOGOS: a paid, self-describing, many-use grammar that regenerates exact WRT"}
+{"type":"text","text":"   spans and omits their truth bits from the literal arithmetic payload."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"NOEMA: a compact deterministic dyadic hierarchy that predicts the literal"}
+{"type":"text","text":"   remainder and, eventually, the LOGOS control stream."}
+{"type":"break"}
+{"type":"text","text":"The joint accounting identity is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"M2 total = control archive"}
+{"type":"code","text":"         + literal archive"}
+{"type":"code","text":"         + LOGOS package"}
+{"type":"code","text":"         + NOEMA package"}
+{"type":"code","text":"         + retained Gamma package"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Separate projected gains are never added. The lanes combine only through one"}
+{"type":"text","text":"exact joint replay."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Lane 1: LOGOS"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Compression-native concepts"}
+{"type":"break"}
+{"type":"text","text":"LOGOS does not grant score credit to ordinary words, tokens, parts of speech,"}
+{"type":"text","text":"or semantic labels. Spans share a concept only if one deterministic expansion"}
+{"type":"text","text":"program plus paid slots and surface corrections is shorter than their exact"}
+{"type":"text","text":"literal coding."}
+{"type":"break"}
+{"type":"text","text":"A discovery system may factor a candidate description as:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"z = (d, f, r, e, q, m, s, epsilon)"}
+{"type":"code","text":""}
+{"type":"code","text":"d        discourse function"}
+{"type":"code","text":"f        semantic frame"}
+{"type":"code","text":"r        role topology"}
+{"type":"code","text":"e        entity signature"}
+{"type":"code","text":"q        quantitative or temporal shape"}
+{"type":"code","text":"m        morphology and lexical realization"}
+{"type":"code","text":"s        exact Wikipedia, XML, and surface shell"}
+{"type":"code","text":"epsilon  Gamma residual-loss class"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Human-readable examples include definitional leads, office timelines,"}
+{"type":"text","text":"administrative chains, measurement assertions, and citation shells. These"}
+{"type":"field","key":"names have no intrinsic value","space":" ","value":"each class survives only if exact minimum"}
+{"type":"text","text":"description length accounting pays for its rule, descriptors, slots,"}
+{"type":"text","text":"commands, exceptions, framing, and decoder source."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Self-interrogating summaries"}
+{"type":"break"}
+{"type":"text","text":"Each span receives a variable-depth binary description. A deterministic"}
+{"type":"text","text":"question DAG chooses the next binary question from the already decoded"}
+{"type":"text","text":"summary state; only the answer is coded. A frontier model may propose the"}
+{"type":"text","text":"question inventory offline, but decompression uses compact question and"}
+{"type":"text","text":"transition identifiers, not question text or model inference."}
+{"type":"break"}
+{"type":"text","text":"The same language operates at several scales:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"bytes"}
+{"type":"code","text":"  -> morphemes"}
+{"type":"code","text":"  -> lexical realizations"}
+{"type":"code","text":"  -> clauses"}
+{"type":"code","text":"  -> sentences"}
+{"type":"code","text":"  -> paragraph plans"}
+{"type":"code","text":"  -> page archetypes"}
+{"type":"code","text":"  -> corpus ontology"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The primitive meta-language is initially limited to:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"ASK"}
+{"type":"code","text":"FRAME"}
+{"type":"code","text":"SLOT"}
+{"type":"code","text":"EXPAND"}
+{"type":"code","text":"COPY"}
+{"type":"code","text":"PATCH"}
+{"type":"code","text":"LITERAL"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Ontology definitions are themselves encoded with this language. Self-reference"}
+{"type":"field","key":"is stratified","space":" ","value":"rule `v` may reference rule `u` only when `rank(u) < rank(v)`."}
+{"type":"text","text":"Bootstrap opcodes are literal, and all subsequent references are backward."}
+{"type":"text","text":"The result is a finite self-hosting DAG, not a logical cycle."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"State-preserving generation"}
+{"type":"break"}
+{"type":"text","text":"For each selected span LOGOS emits one of:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"GEN(rule_id, slots)"}
+{"type":"code","text":"COPY(previous_span, length)"}
+{"type":"code","text":"PATCH(edit_program)"}
+{"type":"code","text":"LITERAL(length)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"`GEN` and `COPY` reconstruct exact WRT bytes without consuming literal truth"}
+{"type":"text","text":"bits. Every reconstructed bit is nevertheless fed through the state-mutating"}
+{"type":"text","text":"paths of Gamma and NOEMA. Literal bits are decoded from the combined predictor"}
+{"type":"text","text":"and then update both models. After each operation, the model states must equal"}
+{"type":"text","text":"the states produced by ordinary decoding of the same original bit prefix."}
+{"type":"break"}
+{"type":"text","text":"This is the same state-preservation invariant investigated by Route E, but the"}
+{"type":"text","text":"source of reconstruction is materially different. Route E allowed one earlier"}
+{"type":"text","text":"page prototype per target page and searched all 14,535 legal pairs in the exact"}
+{"type":"text","text":"opening-1M population. No page paid its reference and finite command cost;"}
+{"type":"text","text":"actual E2 was 15 bytes larger than the parent. LOGOS is viable only if"}
+{"type":"text","text":"transmitted rules are reused across enough pages to amortize their definitions."}
+{"type":"text","text":"Minimum-copy, prototype-count, distance-window, and integer-code changes do not"}
+{"type":"text","text":"rescue Route E and must not be relabeled as LOGOS."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Exact LOGOS objective"}
+{"type":"break"}
+{"type":"text","text":"For page `x_i`, descriptor `d_i`, ontology `O`, slots, commands, and literal"}
+{"type":"text","text":"surface remainder `r_i`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"C_i = L(d_i | O)"}
+{"type":"code","text":"    + L(slots_i | d_i)"}
+{"type":"code","text":"    + L(commands_i)"}
+{"type":"code","text":"    + L_Gamma(r_i | history_i)"}
+{"type":"code","text":"    + L(framing_i)"}
+{"type":"code","text":""}
+{"type":"code","text":"O* = argmin_O [L_self(O) + sum_i min_{d_i in O} C_i]"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"`L_self(O)` includes the complete self-encoded ontology and bootstrap. Literal"}
+{"type":"text","text":"fallback is mandatory at every selection point."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Lane 2: NOEMA"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Dyadic fractal-memory predictor"}
+{"type":"break"}
+{"type":"text","text":"NOEMA begins as a residual specialist over exact Gamma probabilities. One"}
+{"type":"text","text":"small recurrent transition is reused at each hierarchical level. At a frozen"}
+{"type":"text","text":"patch boundary, a lower-level state is quantized and passed upward:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"z_k^(level) = Q_level(h_k^(level))"}
+{"type":"code","text":"h_(k+1)^(level+1) = F(h_k^(level+1), z_k^(level), level_embedding)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Candidate levels are:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"0  byte and bit-prefix state"}
+{"type":"code","text":"1  dynamic byte patch"}
+{"type":"code","text":"2  lexical or phrase event"}
+{"type":"code","text":"3  clause or sentence"}
+{"type":"code","text":"4  paragraph"}
+{"type":"code","text":"5  page"}
+{"type":"code","text":"6  page family or corpus phase"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The next-bit residual correction is a sparse deterministic mixture of these"}
+{"type":"text","text":"states and the current binary-prefix node. The corrected probability is"}
+{"type":"text","text":"emitted in Gamma's existing legal integer P1 domain."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Surprise-driven persistent memory"}
+{"type":"break"}
+{"type":"text","text":"A bounded online memory may update only when realized residual surprise crosses"}
+{"type":"text","text":"a frozen threshold. Keys derive from already decoded semantic summaries and"}
+{"type":"text","text":"byte state. Slot choice, learning rate, decay, clipping, saturation, and ties"}
+{"type":"text","text":"are all deterministic. There is no decode-time backpropagation."}
+{"type":"break"}
+{"type":"text","text":"This feature receives independent attribution. The hierarchy must be compared"}
+{"type":"text","text":"with surprise memory disabled, and persistent memory cannot rescue a hierarchy"}
+{"type":"text","text":"that fails its primary gate."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Dynamic compute"}
+{"type":"break"}
+{"type":"text","text":"The local path may run continuously. Higher-level cells run only at frozen"}
+{"type":"text","text":"entropy or semantic boundaries. Persistent memory updates only on declared"}
+{"type":"text","text":"surprise events. A confidence gate may skip an expensive correction path when"}
+{"type":"text","text":"its output cannot pay, but the gate itself and every state transition must be"}
+{"type":"text","text":"decoder reproducible and counted."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Deterministic numeric contract"}
+{"type":"break"}
+{"type":"text","text":"Floating-point training is permitted; uncontrolled floating-point decoding is"}
+{"type":"text","text":"not. The exported machine uses dyadic block-floating values:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"value = signed_integer_mantissa * 2^shared_exponent"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Required runtime rules:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Fixed-width or software-wide intermediates with explicit overflow behavior."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"One specified round-to-nearest-even operation after aligned integer dot"}
+{"type":"text","text":"  products."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Walsh-Hadamard rotation blocks with dimension `4^k`, so normalization is an"}
+{"type":"text","text":"  exact power-of-two shift."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Structured low-bit weights: ternary blocks, lattice or codebook indices, and"}
+{"type":"text","text":"  sparse int8/int16 escapes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Integer lookup tables or piecewise dyadic polynomials for nonlinearities."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No platform `exp`, `tanh`, floating softmax, or reduction-order dependence."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Canonical symbol-ID tie breaking."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every table, index stream, model blob, and decoder delta charged once."}
+{"type":"break"}
+{"type":"text","text":"For a larger LOGOS alphabet, a 24-bit cumulative-frequency total is a proposed"}
+{"type":"text","text":"Q0 dimension, not assumed credit. Frequencies must be positive and normalized"}
+{"type":"text","text":"by a deterministic largest-remainder rule."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Archive and decoder order"}
+{"type":"break"}
+{"type":"text","text":"The proposed archive layout is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"M2 header"}
+{"type":"code","text":"LOGOS bootstrap primitives"}
+{"type":"code","text":"self-encoded ontology and question DAG"}
+{"type":"code","text":"compressed NOEMA parameter package"}
+{"type":"code","text":"page-by-page summary and control stream"}
+{"type":"code","text":"literal arithmetic stream"}
+{"type":"code","text":"optional sparse surface-exception stream"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Decoder order:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Decode bootstrap, ontology, and NOEMA package."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Decode a page summary before it controls that page."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"For `GEN` or `COPY`, reconstruct exact WRT bytes and update Gamma and NOEMA"}
+{"type":"text","text":"   without consuming literal truth bits."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"For `LITERAL` or `PATCH`, predict, arithmetic-decode the exact remainder,"}
+{"type":"text","text":"   and update both models."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Apply the official WRT inverse."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Verify raw length and hash."}
+{"type":"break"}
+{"type":"field","key":"There is no circular undecoded dependency","space":" ","value":"definitions reference only lower"}
+{"type":"text","text":"ranks, each summary token is predicted from prior state, and every generated"}
+{"type":"text","text":"byte is known before it updates later state."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen research gates"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"LOGOS Q0"}
+{"type":"break"}
+{"type":"text","text":"The exact opening-1M WRT stream, endpoint428 parent P1 trace, complete-page map,"}
+{"type":"text","text":"raw inverse, and parent archive are the starting population. Before execution,"}
+{"type":"text","text":"freeze the primitive opcodes, rule-ranking contract, factor inventory, one"}
+{"type":"text","text":"question-DAG construction algorithm, command coder, source allowance, and"}
+{"type":"text","text":"literal fallback."}
+{"type":"break"}
+{"type":"text","text":"Controls:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"S0  exact parent replay"}
+{"type":"code","text":"S1  surface and XML-only many-use grammar"}
+{"type":"code","text":"S2  full compression-native semantic grammar"}
+{"type":"code","text":"SR  semantic labels shuffled within matched page families"}
+{"type":"code","text":"SL  identical descriptors with every expansion forced literal"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Authorization requires all of:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"parent payload identity                 exact"}
+{"type":"code","text":"control-stream decode                   exact"}
+{"type":"code","text":"complete WRT reconstruction             exact"}
+{"type":"code","text":"official raw inverse                    exact"}
+{"type":"code","text":"second archive                          byte-identical"}
+{"type":"code","text":"S2 gross gain                           >= 3,000 B/M"}
+{"type":"code","text":"S2 projected net after source           >= 2,100 B/M"}
+{"type":"code","text":"S2 total                                < S1 total"}
+{"type":"code","text":"S2 total                                < SR total"}
+{"type":"code","text":"sealed chronological group              positive"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"No grammar-width, category-count, or question-depth rescue sweep follows a"}
+{"type":"text","text":"miss. Before full construction, LOGOS should produce a paid upper-bound"}
+{"type":"text","text":"certificate demonstrating that many-use rule definitions could plausibly"}
+{"type":"text","text":"clear the gate; otherwise it remains parked."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"NOEMA Q0"}
+{"type":"break"}
+{"type":"text","text":"NOEMA may begin on the exact existing trace with byte-derived patch boundaries."}
+{"type":"text","text":"Before execution, freeze one shared cell, state width, level count, surprise"}
+{"type":"text","text":"memory rule, dyadic quantizer, model-package ceiling, and output factorization."}
+{"type":"break"}
+{"type":"text","text":"Controls:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"N0  exact Gamma replay"}
+{"type":"code","text":"N1  flat single-level model at matched package size"}
+{"type":"code","text":"N2  recursive fractal hierarchy"}
+{"type":"code","text":"NS  summary states shifted across pages"}
+{"type":"code","text":"NM  hierarchy with surprise memory disabled"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Authorization requires all of:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"development gain                        positive"}
+{"type":"code","text":"sealed holdout gain                     >= 3,000 gross B/M"}
+{"type":"code","text":"projected package-adjusted gain          >= 2,100 B/M"}
+{"type":"code","text":"distant reset-window result             positive"}
+{"type":"code","text":"N2 total                                < N1 total"}
+{"type":"code","text":"N2 total                                < NS total"}
+{"type":"code","text":"model blob second hash                  identical"}
+{"type":"code","text":"adjusted P1 stream second hash          identical"}
+{"type":"code","text":"arithmetic decode                       exact"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"NOEMA must first include a headroom certificate proving that the candidate"}
+{"type":"text","text":"information source is absent from the already-tested flat recurrent and"}
+{"type":"text","text":"residual neighborhoods. Architectural labels alone do not distinguish it from"}
+{"type":"text","text":"CHIRON or other terminal small residual models."}
+{"type":"break"}
+{"type":"text","text":"All successor implementations also obey"}
+{"type":"text","text":"`docs/mobius2_noema_causal_replay_contract.md`, which freezes byte-causal"}
+{"type":"text","text":"frontier, ordered-merge, checkpoint-replay, matched-control, serialized-model,"}
+{"type":"text","text":"ROCm-proof, and exact two-layer replay requirements."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Package budget and joint gate"}
+{"type":"break"}
+{"type":"text","text":"Initial incremental ceiling:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"LOGOS ontology plus decoder delta        192 KiB"}
+{"type":"code","text":"NOEMA model plus tables                  128 KiB"}
+{"type":"code","text":"framing and source reserve                64 KiB"}
+{"type":"code","text":"total                                    384 KiB = 393,216 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"At the current 1,389,323-byte forecast debt, the joint design needs at least"}
+{"type":"text","text":"1,782,539 gross full-corpus bytes merely to cover debt plus this maximum"}
+{"type":"text","text":"incremental package. The 2,100 B/M net research gate remains the safer"}
+{"type":"text","text":"promotion threshold."}
+{"type":"break"}
+{"type":"text","text":"Only after both isolated lanes pass may one canonical 10M joint replay run."}
+{"type":"text","text":"That replay must:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"construct one actual joint archive rather than add projected lane gains;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"save at least 30,000 gross archive bytes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"project at least 21,000 net bytes at 1G package amortization;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"remain positive on an untouched distant population;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"report literal two-part economics separately;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"prove predictor-state equality after every generated span;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"measure the update-only runtime path; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"reproduce a byte-identical second archive."}
+{"type":"break"}
+{"type":"text","text":"A pass authorizes native integration and a 100M gate, not a 1G claim."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Planned artifacts"}
+{"type":"break"}
+{"type":"text","text":"When the lanes are independently claimed, use the canonical adaptive workflow"}
+{"type":"text","text":"and these names unless the frozen proposal records a versioned successor:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"docs/mobius2_logos_q0_plan.md"}
+{"type":"code","text":"docs/mobius2_noema_q0_plan.md"}
+{"type":"code","text":"docs/mobius2_joint_accounting_contract.md"}
+{"type":"code","text":"programs/mobius2_logos_q0_v1/"}
+{"type":"code","text":"programs/mobius2_noema_q0_v1/"}
+{"type":"code","text":"programs/mobius2_joint_q1_v1/"}
+{"type":"code","text":"results/mobius2_logos_q0_v1/"}
+{"type":"code","text":"results/mobius2_noema_q0_v1/"}
+{"type":"code","text":"results/mobius2_joint_10m_v1/"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Do not create ad hoc launch scripts or a second queue. Tools, candidates,"}
+{"type":"text","text":"receipts, mutations, and conclusions remain owned by the existing adaptive"}
+{"type":"text","text":"workflow and canonical registers."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Prior evidence boundary"}
+{"type":"break"}
+{"type":"text","text":"MOBIUS-2 is not evidence that semantic compression or a hierarchical model"}
+{"type":"text","text":"pays. It is a structured successor hypothesis. Existing failures impose these"}
+{"type":"text","text":"constraints:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Route E retires single-prior-page state-preserving prototype bypass. LOGOS"}
+{"type":"text","text":"  must demonstrate shared many-use grammar amortization."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Route D retires the selected timestamp-envelope rank/parity mechanism; it"}
+{"type":"text","text":"  supplies no general semantic-grammar credit."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"CHIRON and other flat residual failures require NOEMA to prove hierarchy-"}
+{"type":"text","text":"  specific headroom and beat a matched-package flat control."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Route C's missing under-target teacher does not block offline proposal"}
+{"type":"text","text":"  generation, but frontier-model codelength receives no score credit."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"WikiIR, page-delta, and stream-transform results require state identity and"}
+{"type":"text","text":"  complete control-stream costs rather than transformed-stream estimates."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Research references"}
+{"type":"break"}
+{"type":"text","text":"The following references and interpretations were supplied with the proposal."}
+{"type":"text","text":"They are discovery leads, not verified evidence or score-bearing receipts in"}
+{"type":"text","text":"this recording pass:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Language modeling and compression: <https://arxiv.org/abs/2309.10668>"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Byte latent transformer and byte-patching direction:"}
+{"type":"text","text":"   <https://arxiv.org/abs/2412.09871>"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Large Concept Models: <https://arxiv.org/abs/2412.08821>"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Long-context compression and memory: <https://arxiv.org/abs/2305.14788>"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Low-bit rotation and quantization direction:"}
+{"type":"text","text":"   <https://arxiv.org/abs/2402.04396>"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Nacrith neural-compression preprint:"}
+{"type":"text","text":"   <https://arxiv.org/abs/2602.19626>"}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Adaptive binary-question compression direction:"}
+{"type":"text","text":"   <https://arxiv.org/abs/2604.02343>"}

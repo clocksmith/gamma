@@ -18,7 +18,7 @@ until the writer finishes. This record does not assert byte identity between
 the differently named source paths. The document was materialized locally and verified as a valid DOCX. Its SHA-256
 is `4420735a4c5f74f444e085550fb91952876ad820324ecefc55d56723fdbc4239`.
 
-[responses.md](responses.md) preserves the supplied text: cases 001–025 are
+[responses.md](responses.doc.jsonl) preserves the supplied text: cases 001–025 are
 complete as received; case 026 is an incomplete fragment ending mid-sentence;
 cases 027–100 were not supplied. The status describes receipt, not quality or
 rubric scores. Do not fill gaps from the scenario document or treat its hidden

@@ -39,7 +39,7 @@ license notices; the deployed catalog contains metadata only.
 
 The bridge binds only to loopback and requires explicit pairing. The site does
 not deploy a public runner. A phone can type without it, but cannot use a desktop's
-loopback connection automatically. See [editor protocol](../../editor-protocol.md)
+loopback connection automatically. See [editor protocol](../../editor-protocol.doc.jsonl)
 for setup, supported signatures and resource limits.
 
 ## Deployed check

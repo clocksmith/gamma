@@ -1,0 +1,79 @@
+{"type":"document","version":1,"sha256":"4a81b9bfe25166eff3f9076b353d5f1bf4390c62dc12eb083a54918a0ee719a0","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Independent Problem RC-1: Penalized Residual-Odds Context Trees"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"`FROZEN RESEARCH PROBLEM`"}
+{"type":"field","key":"Version","space":" ","value":"`RC-1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Definitions"}
+{"type":"break"}
+{"type":"text","text":"Let \\(\\mathcal T_D\\) be the complete rooted binary tree of depth \\(D\\)."}
+{"type":"text","text":"A pruning \\(P\\) is a set of vertices meeting every root-to-depth-\\(D\\) path"}
+{"type":"text","text":"exactly once."}
+{"type":"break"}
+{"type":"text","text":"At each vertex \\(v\\), a finite ordered action set"}
+{"type":"text","text":"\\(\\Lambda=\\{\\lambda_1,\\ldots,\\lambda_M\\}\\) is available. The input supplies"}
+{"type":"text","text":"nonnegative integer action losses \\(C(v,\\lambda)\\), a leaf-marker price"}
+{"type":"text","text":"\\(b_L\\), a split-marker price \\(b_S\\), and an action price \\(b_\\lambda\\)."}
+{"type":"text","text":"Define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"L(v)=b_L+b_\\lambda+\\min_{\\lambda\\in\\Lambda}C(v,\\lambda)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For a pruning and one action at each leaf, define total description-plus-data"}
+{"type":"text","text":"cost as the sum of selected leaf costs plus \\(b_S\\) for every strict ancestor"}
+{"type":"text","text":"used as a split."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"text","text":"Prove all of the following."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The exact optimum satisfies"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   F(v)="}
+{"type":"text","text":"   \\begin{cases}"}
+{"type":"text","text":"   L(v),&\\operatorname{depth}(v)=D,\\\\"}
+{"type":"text","text":"   \\min\\{L(v),\\,b_S+F(v0)+F(v1)\\},&\\text{otherwise}."}
+{"type":"text","text":"   \\end{cases}"}
+{"type":"text","text":"   \\]"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Choosing a leaf on every tie and the least action on every action tie"}
+{"type":"text","text":"   produces a unique canonical optimum."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Give a finite certificate and a linear-time verifier in the number of"}
+{"type":"text","text":"   vertices times \\(M\\)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"If every action loss changes by at most \\(\\eta_v\\) at vertex \\(v\\), prove"}
+{"type":"text","text":"   an explicit stability bound for the optimum."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Let a baseline Bernoulli probability be \\(p\\in(0,1)\\). For"}
+{"type":"text","text":"   \\(\\lambda>0\\), define the odds correction"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   T_\\lambda(p)=\\frac{\\lambda p}{1-p+\\lambda p}."}
+{"type":"text","text":"   \\]"}
+{"type":"text","text":"   Prove that it is increasing in both \\(p\\) and \\(\\lambda\\), preserves"}
+{"type":"text","text":"   endpoints by limits, and satisfies"}
+{"type":"text","text":"   \\(T_\\lambda(T_\\mu(p))=T_{\\lambda\\mu}(p)\\)."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Suppose the context at time \\(t\\) is a suffix of symbols determined only by"}
+{"type":"text","text":"   observations before \\(t\\), the baseline \\(p_t\\) is decoder-visible, and"}
+{"type":"text","text":"   truth \\(y_t\\) is revealed only after coding. Prove that a frozen pruning and"}
+{"type":"text","text":"   odds action at every leaf define a causal deterministic predictor."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen application"}
+{"type":"break"}
+{"type":"text","text":"The application uses depth \\(10\\), prior modal-error bits"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"r_t=y_t\\mathbin{\\mathsf{xor}}\\mathbf1[p_t\\ge1/2],"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and exactly the ordered multipliers"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\left\\{"}
+{"type":"text","text":"\\tfrac14,\\tfrac12,\\tfrac34,\\tfrac78,1,"}
+{"type":"text","text":"\\tfrac87,\\tfrac43,2,4"}
+{"type":"text","text":"\\right\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The first half of the native q16 trace selects the canonical tree. The second"}
+{"type":"text","text":"half is exact range replay with carried causal history. Every visited-node bit"}
+{"type":"text","text":"and four action bits per leaf are charged. Promotion requires at least"}
+{"type":"text","text":"2,000 net bytes per million raw bytes. Failure retires this exact residual"}
+{"type":"text","text":"odds-tree neighborhood without depth or multiplier sweeps."}

@@ -21,7 +21,7 @@ code, duration, and stderr hash beside the fallback. A report without those
 fields is legacy evidence: it may be migrated for viewing, but it is not
 silently treated as comparable to a versioned report.
 
-The [2026-07-31 release identity correction](2026-07-31-release-identity-correction.md)
+The [2026-07-31 release identity correction](2026-07-31-release-identity-correction.doc.jsonl)
 preserves two full-progress Codex reports with a dirty-tree `0.8.23` identity
 as descriptive historical evidence only; neither is promotion evidence.
 
@@ -82,7 +82,7 @@ five-player discontinuity cannot be mistaken for the entire Foundry main
 effect.
 
 The dated
-[`Foundry supported-count conversion`](2026-07-28-foundry-supported-count-conversion.md)
+[`Foundry supported-count conversion`](2026-07-28-foundry-supported-count-conversion.doc.jsonl)
 receipt rejects removing that Mandate as a standalone correction. The point
 changes five-player Foundry win share and placement, but Foundry's three- and
 four-player strength exists without it. The receipt retains the supplier
@@ -103,7 +103,7 @@ ability formula represented as one structured lever, retires the unused seed,
 and preregisters a fresh replacement seed.
 
 The dated
-[`faction demand-validation`](2026-07-28-faction-demand-validation.md)
+[`faction demand-validation`](2026-07-28-faction-demand-validation.doc.jsonl)
 receipt rejects both exact candidates. Two Scrutiny barely moves Demis and is
 not a binding public-validation cost. Demand-coupled New Architecture moves
 Jensen in the intended direction while preserving every rival transaction,
@@ -121,7 +121,7 @@ Neither arm includes the confirmed Elon candidate, so every focal effect
 remains isolated.
 
 The dated
-[`faction prestige-and-demand`](2026-07-28-faction-prestige-demand.md)
+[`faction prestige-and-demand`](2026-07-28-faction-prestige-demand.doc.jsonl)
 receipt rejects the Nobel reduction: the trigger is too rare to move Demis.
 It selects license-only New Architecture for combined-package confirmation.
 That candidate preserves every rival sale and payment while moving Foundry to
@@ -135,7 +135,7 @@ instead of two. The probe leaves starting Compute, Research reliability,
 Capability, and every other faction program untouched.
 
 The dated
-[`Demis late public-validation`](2026-07-28-demis-late-validation.md)
+[`Demis late public-validation`](2026-07-28-demis-late-validation.doc.jsonl)
 receipt finds a strong but count-dependent effect. One Mandate at both late
 thresholds places Demis among the leaders at three and four players but below
 the viable band at five, where late thresholds occur more often. The exact
@@ -148,7 +148,7 @@ players only, four rival institutions restore Capability 12's canonical
 second point. The schedule changes no technical output.
 
 The dated
-[`Demis peer-validation refinement`](2026-07-28-demis-peer-validation.md)
+[`Demis peer-validation refinement`](2026-07-28-demis-peer-validation.doc.jsonl)
 receipt selects that schedule for combined-package confirmation. It moves
 Demis to `42.38%`, `26.82%`, and `19.20%` partially pooled win share at three,
 four, and five players while preserving Research and Capability realization.
@@ -163,7 +163,7 @@ interaction validation rather than a one-lever causal probe.
 Its first clean run is descriptive only because the report omitted the
 preregistered action- and winning-path-diversity diagnostics. The fresh restart
 added those fields and completed `11,998` clean matches. The dated
-[`selected faction-conversion package`](2026-07-28-selected-faction-conversion-package.md)
+[`selected faction-conversion package`](2026-07-28-selected-faction-conversion-package.doc.jsonl)
 receipt selects the package for explicit physical-rule approval: four-player
 faction spread is `9.28` percentage points, all supported counts remain below
 the provisional `15`-point faction bound, no registered dominance appears,
@@ -179,7 +179,7 @@ three, four, and five players. A path-diversity failure locates the next
 diagnostic; it does not authorize an unregistered global rule change.
 
 The dated
-[`enforced-gate confirmation`](2026-07-28-selected-faction-package-gate-confirmation.md)
+[`enforced-gate confirmation`](2026-07-28-selected-faction-package-gate-confirmation.doc.jsonl)
 records `11,998` clean matches. The faction package reproduced within
 `13.41/12.19/13.36` percentage-point ranges at three, four, and five players,
 with no registered dominance and no action or opening collapse. The corrected
@@ -195,7 +195,7 @@ Endings. The study may locate a one-lever follow-up; it cannot select a global
 rule directly.
 
 The dated
-[`winning-path attribution`](2026-07-28-winning-path-attribution.md) receipt
+[`winning-path attribution`](2026-07-28-winning-path-attribution.doc.jsonl) receipt
 locates the measured gap in late Customer Mandate. At four and five players,
 Adoption winners receive `2.29/2.20` more Customer Mandate than Research
 winners, while Research recovers only `0.93/0.67` through Capability. Trust,
@@ -205,20 +205,20 @@ Mandate while every Customer, income, requirement, cost, and Mark distribution
 advantage remains unchanged.
 
 The dated
-[`winning-path tolerance correction confirmation`](2026-07-28-winning-path-tolerance-confirmation.md)
+[`winning-path tolerance correction confirmation`](2026-07-28-winning-path-tolerance-confirmation.doc.jsonl)
 selects the resulting four-lever package for controlled physical testing. All
 registered three-, four-, and five-player bounds passed, but precision remained
 incomplete and the verdict stayed `inconclusive_precision_not_reached`.
 
 The dated
-[`four-lever package promotion`](2026-07-28-four-lever-package-promotion.md)
+[`four-lever package promotion`](2026-07-28-four-lever-package-promotion.doc.jsonl)
 records explicit approval and atomically projects that package into executable
 `0.8.19` and physical candidate `0.5.0-rc.20-test`. Every unrelated numerical
 rule is frozen pending the first facilitated four-player session and Demis’s
 five-player Peer Validation regression.
 
 The dated
-[`residual faction parity instrumentation correction`](2026-07-28-residual-faction-parity-instrumentation.md)
+[`residual faction parity instrumentation correction`](2026-07-28-residual-faction-parity-instrumentation.doc.jsonl)
 records a clean 6,400-game paired diagnostic whose standings reverse by
 decision backend. It rejects a universal Dario nerf or Sam buff, but invalidates
 ability-level attribution because the three Safety Laboratory programs were
@@ -226,7 +226,7 @@ not publishing realized values. The engine correction adds that telemetry and
 requires a fresh-seed restart before any physical-rule proposal.
 
 The dated
-[`residual faction parity restart`](2026-07-28-residual-faction-parity-restart.md)
+[`residual faction parity restart`](2026-07-28-residual-faction-parity-restart.doc.jsonl)
 records the corrected 6,400-game fresh-seed result. Dario again reverses
 direction between weighted and greedy backends, while negotiation-aware Sam is
 approximately neutral against Mark. Corrected ability values confirm that the
@@ -234,7 +234,7 @@ effects were active but do not reveal a universal faction lever. No printed
 faction correction is nominated.
 
 The dated
-[`residual parity telemetry release`](2026-07-28-residual-parity-telemetry-release.md)
+[`residual parity telemetry release`](2026-07-28-residual-parity-telemetry-release.doc.jsonl)
 promotes that instrumentation as executable `0.8.20` and physical candidate
 `0.5.0-rc.21-test`. The physical mechanics remain identical to the approved
 four-lever package.

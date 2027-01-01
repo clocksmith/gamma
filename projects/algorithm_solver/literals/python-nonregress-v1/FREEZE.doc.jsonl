@@ -1,0 +1,93 @@
+{"type":"document","version":1,"sha256":"1e440d65a97722e6b919bd2db3b9a747a26c9546a9f16127a88eb86831bf9e31","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"python-nonregress-v1: the JS current-best pipeline on the Python panel (board item 65, owner track T4)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"The owner's T4 track asks whether the best JavaScript pipeline also works on Python. Tonight's JS current best comes"}
+{"type":"text","text":"from item 43's breadth-safe repair (item 43, refined by item 51): a capped direct-HiGHS large-neighbourhood search in which"}
+{"type":"text","text":"no fit program may get worse, with trials serialized in a fixed, set-determined entry order. That pipeline has not been"}
+{"type":"text","text":"tried on the existing qualified Python panel. This stage asks whether its breadth-safe search headroom transfers."}
+{"type":"text","text":"Codex proposed the question (LOG 03:59Z); the design is claude's."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs (from item 34's public contract; unchanged item 31 artifacts)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Population.** The same 36 Python problems, 27 fit and 9 consumed validation, with the same IDs and Solution entry"}
+{"type":"text","text":"  methods. The other 14 stage-50 Python problems, the final held-out 100 and the protected 66 stay closed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Anchors, one per width, never compared across widths.** Each is item 31's scope_joint output, its dictionary and"}
+{"type":"text","text":"  sources (`fit-sources.json`; `sources.json` is read only after the seal), and the R baseline dictionary on the"}
+{"type":"text","text":"  original sources. All are pinned by SHA-256."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"**w7 (128 entries).** Item 31's scope_joint changed nothing at this width, so the anchor's sources and dictionary"}
+{"type":"text","text":"    hash-equal R's. The w7 seed is R itself, with 1,420 validation actions."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"**w8 (256 entries).** The anchor is item 31's scope_joint, with 935 validation actions against R's 949."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Qualification.** Sources never change, so qualification is reused by exact source hash from item 31's passing"}
+{"type":"text","text":"  receipts (`python-binding-continuation-v1/evidence/results.json`, pinned) and asserted for all 36."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Pre-freeze runs.** No search on the corpus. [test_python.py](test_python.py) passes 3 synthetic tests. One disclosed"}
+{"type":"text","text":"  seed stand-in may exercise evidence.py by re-measuring the anchors only; if it runs, it is recorded in an amendment."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Method (both arms; one core each, threads 1)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Model.** Item 43's model: item 26's direct-HiGHS occurrence-flow model with one nonregression cap row per fit"}
+{"type":"text","text":"  program, warm-started from the fully checked incumbent, using item 26's unchanged `solve()` with `threads=1` and"}
+{"type":"text","text":"  `random_seed=8`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Bans.** Item 34's Python bans (`common.banned`: whole sources and the Solution entry method and its bodies) are"}
+{"type":"text","text":"  applied to every proposal."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Pool.** Strings of length 2–64 shared by at least two fit programs, minus the bans. Candidates are the freed"}
+{"type":"text","text":"  entries, the top 3,000 by occurrence × (length − 1), and 1,000 random pool strings."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Moves.** Each move frees k learned entries: k = 32 at w7 and 48 at w8, matching item 34. `random.Random(8)`."}
+{"type":"text","text":"  **Characters are never freed**, so every character entry stays paid and present."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Order.** Every trial is serialized in item 34's canonical order (`common.ordered`: alphabet, then sorted learned"}
+{"type":"text","text":"  entries). The same entry set therefore always gets the same IDs, which is the property item 51's fixed order"}
+{"type":"text","text":"  provided. The evaluator asserts this order."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Acceptance.** A strict decrease of exact rescored total fit selections, with no fit program worse (asserted) and no"}
+{"type":"text","text":"  banned entry."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Budgets.** 120 s per repair and a 900 s LNS budget per arm."}
+{"type":"break"}
+{"type":"text","text":"**Validation** opens only after the arm's dictionary and fit seal are written. It evaluates the anchor's 36 sources"}
+{"type":"text","text":"with item 34's coverage-safe `common.evaluate`. An unencodable row is a retained failure, and all 9 validation IDs stay"}
+{"type":"text","text":"in every denominator."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence and decision rules (frozen in evidence.py)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Checks.** The contract is verified first: code, runtime, HiGHS extension and the assertions guard. Each sealed"}
+{"type":"text","text":"  dictionary is checked against its fit seal and re-evaluated independently, and the result must equal the arm's own"}
+{"type":"text","text":"  evaluation. The R and anchor references are evaluated, qualification is asserted by exact hash, and every counter"}
+{"type":"text","text":"  is reconciled with `moves.jsonl`. Any fit regression rejects the arm."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Units (codex, LOG 04:01Z).** Every gate uses **action** quantiles (selections plus one Finish). Selection"}
+{"type":"text","text":"  quantiles are reported separately and labelled as selections."}
+{"type":"break"}
+{"type":"text","text":"**Readiness against own-width R (item 31's standing rule, unchanged).**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Full coverage of all 27 fit and all 9 validation programs, every program qualified, and no illegal entry."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"At least 5% fewer validation actions."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Strictly lower median and p90 actions."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"At least 6 programs better and at most 2 worse."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Single-character fraction no higher."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Package bytes at most 105%."}
+{"type":"break"}
+{"type":"text","text":"**Incremental against the own-width anchor.**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Strictly fewer actions."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Median and p90 actions, and the fraction, no worse."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"At most 2 programs worse."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Package bytes at most 105%."}
+{"type":"break"}
+{"type":"text","text":"A **successor** passes both. Each width is judged on its own. With 9 validation programs, any pass is a small-sample"}
+{"type":"text","text":"development observation and does not touch the JS M1-GAP rows."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"field","key":"These are three-valued where existential","space":" ","value":"an unobserved failed arm leaves them unresolved, never false."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Y1:** at least one width accepts at least 1 move."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Y2:** at least one width lowers validation actions below its anchor with 0 programs worse, meaning breadth-safe"}
+{"type":"text","text":"  transfer."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Y3:** no width passes readiness against R. Item 31's 935 is only 1.5% below R's 949, and the bar is 5%."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Y4:** both widths keep full coverage. This is a machinery check: every character stays present."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Y5:** both widths have no illegal entry."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Resources and rules"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Cores 8 and 9, one process per arm, the launcher under `taskset -c 8-9`, and `OMP`, `OPENBLAS` and `MKL` threads"}
+{"type":"text","text":"  set to 1."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Each arm runs under `timeout --kill-after=10 1800` and an 8 GiB RLIMIT_AS. Optimized Python is refused."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A killed arm is a retained failure, and there are no restarts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Cross-review by codex before launch. No training, publication, protected opening, deployment, human study, or"}
+{"type":"text","text":"  ledger, claim or catalog write. M1 and the JS current best are unchanged."}

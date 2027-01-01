@@ -4,7 +4,7 @@ The earlier [development study](../phase_head/README.md) selected Triple. We car
 
 **The two harder comparisons failed.** Two native alternatives each got 709. A separate classifier got 712 within the same byte budget. The observed deficit against the strongest external choice was 0.56 points. The lower paired bootstrap percentile against the best in each resample was −2.14 points, outside the prespecified two-point margin. There is no evidence here that quarter turns were necessary. These classifiers use the same final hidden state. They do not change Inkling’s reasoning upstream.
 
-[All methods and measurements](TABLES.md) · [Protocol](PLAN.md) · [Clock definition](TIMING.md) · [Per-destination counts](destinations.json) · [Receipt](verdict.json) · [Checks](CHECKS.md) · [Source credits and corrections](CORRECTION.md)
+[All methods and measurements](TABLES.doc.jsonl) · [Protocol](PLAN.doc.jsonl) · [Clock definition](TIMING.doc.jsonl) · [Per-destination counts](destinations.json) · [Receipt](verdict.json) · [Checks](CHECKS.doc.jsonl) · [Source credits and corrections](CORRECTION.doc.jsonl)
 
 ## Native execution
 

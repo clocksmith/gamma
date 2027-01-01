@@ -1,0 +1,57 @@
+{"type":"document","version":1,"sha256":"47c96db82a0277caec712e12d944b689170510516e02ee7f66197924d1bb6d61","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC named gradient trajectory"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_v33_libnc_named_gradient_trajectory_v1`"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen zero-credit source-bound localization diagnostic."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Purpose"}
+{"type":"break"}
+{"type":"text","text":"The prior gradient interposer serialized correct bytes but could not resolve"}
+{"type":"text","text":"parameter names because calls inside `libnc.so` did not traverse its public"}
+{"type":"text","text":"optimizer-registration interposition. Positional names inferred afterward are"}
+{"type":"field","key":"now quarantined","space":" ","value":"a direct LibNC tail and the matched PyTorch tail agree, yet"}
+{"type":"text","text":"both miss the file previously assigned to `ff_bias2_0` by the same constant"}
+{"type":"text","text":"offset."}
+{"type":"break"}
+{"type":"text","text":"This gate creates a temporary observational source build. Immediately before"}
+{"type":"text","text":"the existing `nc_backward` call it exposes `s->param_list`; immediately before"}
+{"type":"text","text":"each existing `sgd_opt_update_var` call it matches the callback's opaque"}
+{"type":"text","text":"`NCParam *` directly to the live list and serializes the gradient under"}
+{"type":"text","text":"`NCParam.name`. The pointer contract is bound by disassembly of this exact"}
+{"type":"text","text":"`libnc.so`: `nc_new_param_str` passes the newly allocated `NCParam *` as the"}
+{"type":"text","text":"second argument to `nc_set_param`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Identity contract"}
+{"type":"break"}
+{"type":"text","text":"The temporary source changes no tensor, graph, optimizer, or arithmetic code."}
+{"type":"text","text":"Two complete executions must reproduce:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"archive SHA-256  8dd5482e51e5c85b92aab8e0ca9dffc8fc7d3458a2bfd2d669c2e9b1330646da"}
+{"type":"code","text":"trace SHA-256    cde241e346ea4b1bc2d62822f1b5645c1d5f204a155293def4915b6c1715fef4"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"All named gradient files must repeat byte-identically. The callbacks must cover"}
+{"type":"text","text":"the 18 manifest parameters exactly once, with no duplicate, missing, or"}
+{"type":"text","text":"`UNMAPPED` name and with exact manifest dimensions. Each named file must also"}
+{"type":"text","text":"be byte-identical to the same-index file in the prior positional receipt."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Matched comparison"}
+{"type":"break"}
+{"type":"text","text":"Rebuild the already frozen state-major PyTorch graph with the measured tanh"}
+{"type":"text","text":"GELU and LibNC RMSNorm order. Two fresh runs must emit byte-identical"}
+{"type":"text","text":"probabilities and gradient maps, and probabilities must match the bound trace"}
+{"type":"text","text":"within `2e-6`."}
+{"type":"break"}
+{"type":"text","text":"Compare every source-named gradient in callback order. Report maximum and mean"}
+{"type":"text","text":"absolute error, relative L2 error, sign mismatches, and the largest minimum"}
+{"type":"text","text":"magnitude among sign-flipped coordinates. The first named tensor exceeding"}
+{"type":"text","text":"`2e-6` or containing a sign mismatch is the only subgraph boundary authorized"}
+{"type":"text","text":"for a direct child."}
+{"type":"break"}
+{"type":"text","text":"If all gradients match, do not change another backward implementation; inspect"}
+{"type":"text","text":"the exact Adam update contract. Any source identity, naming, repeat, or receipt"}
+{"type":"text","text":"failure is infrastructure-invalid. The gate carries no score or forecast"}
+{"type":"text","text":"credit. The planning forecast remains `109,389,323` bytes and the verified"}
+{"type":"text","text":"full-1G score remains unknown."}

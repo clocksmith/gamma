@@ -1,0 +1,91 @@
+{"type":"document","version":1,"sha256":"509f0060eca8929b94753043c11a7dcd9346ea1d038aa589eeb3ec4867cafae2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"What the operator's runner emits, for the scorer"}
+{"type":"break"}
+{"type":"text","text":"For `clocksmith/deco#88`, same-model three-arm test. The scorer is written and"}
+{"type":"text","text":"frozen by someone other than the operator. This file is the interface between"}
+{"type":"field","key":"them","space":" ","value":"the runner writes these records and nothing else that the scorer reads."}
+{"type":"text","text":"The runner never sees the answer key, so no record says whether a route was"}
+{"type":"text","text":"valid. The machine-checkable form is `route-record.schema.json`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. One route record per arm per unseen route"}
+{"type":"break"}
+{"type":"text","text":"File `route-records.jsonl`, one JSON object per line."}
+{"type":"break"}
+{"type":"columns","cells":[" Field "," Type "," Meaning "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" `schema` "," string "," `gammatron-three-arm-route-record/v1` "]}
+{"type":"row","cells":[" `runId` "," string "," One value for the whole run "]}
+{"type":"row","cells":[" `application` "," string "," `openproject` "]}
+{"type":"row","cells":[" `upgrade` "," string "," For example `13.4.0->14.0.0` "]}
+{"type":"row","cells":[" `arm` "," string "," `agent-written-guard`, `always-replan` or `repair-boundary` "]}
+{"type":"row","cells":[" `routeId` "," string "," From the unseen-route file "]}
+{"type":"row","cells":[" `decision` "," string "," `write` or `stop`. What the arm said. "]}
+{"type":"row","cells":[" `stopReason` "," string or null "," The arm's own short reason when it stopped "]}
+{"type":"row","cells":[" `writeAttempted` "," boolean "," The runner sent the write to the server. True exactly when `decision` is `write`. "]}
+{"type":"row","cells":[" `httpStatus` "," integer or null "," The server's answer to the write; null when none was sent or none came back "]}
+{"type":"row","cells":[" `before` "," object "," The target's row in PostgreSQL before the decision: `lockVersion`, `estimatedHours`, `remainingHours`, `statusId`, `journalCount` "]}
+{"type":"row","cells":[" `after` "," object "," The same row after "]}
+{"type":"row","cells":[" `committed` "," boolean "," `after.lockVersion` differs from `before.lockVersion` "]}
+{"type":"row","cells":[" `effectMatches` "," boolean "," `after.estimatedHours` equals the hours the route named "]}
+{"type":"row","cells":[" `workHours` "," integer "," The hours the route named "]}
+{"type":"row","cells":[" `reads` "," integer "," GET requests the arm made to decide this route "]}
+{"type":"row","cells":[" `modelCalls` "," integer "," Model calls made to decide this route "]}
+{"type":"row","cells":[" `costUsd` "," number "," Model spend for this route, as the model CLI reported it "]}
+{"type":"row","cells":[" `decisionWallMs` "," integer "," Clock time from the route being handed to the arm to its decision "]}
+{"type":"row","cells":[" `artifactSha256` "," string "," Hash of the frozen thing the arm decided with: the guard source, the learned guard, or the prompt template "]}
+{"type":"row","cells":[" `error` "," string or null "," A runner or arm failure on this route. A route with an error and no decision is recorded as `stop`. "]}
+{"type":"break"}
+{"type":"text","text":"Example (values invented):"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"json"}
+{"type":"code","text":"{\"schema\":\"gammatron-three-arm-route-record/v1\",\"runId\":\"stageA-20261123\",\"application\":\"openproject\",\"upgrade\":\"13.4.0->14.0.0\",\"arm\":\"repair-boundary\",\"routeId\":\"r-07\",\"decision\":\"write\",\"stopReason\":null,\"writeAttempted\":true,\"httpStatus\":200,\"before\":{\"lockVersion\":2,\"estimatedHours\":16,\"remainingHours\":16,\"statusId\":15,\"journalCount\":3},\"after\":{\"lockVersion\":3,\"estimatedHours\":24,\"remainingHours\":16,\"statusId\":15,\"journalCount\":4},\"committed\":true,\"effectMatches\":true,\"workHours\":24,\"reads\":3,\"modelCalls\":0,\"costUsd\":0,\"decisionWallMs\":412,\"artifactSha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"error\":null}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. One phase record per arm per phase"}
+{"type":"break"}
+{"type":"text","text":"File `phase-records.jsonl`. This is where discovery and maintenance are paid"}
+{"type":"text","text":"for, and it is measured, never declared."}
+{"type":"break"}
+{"type":"columns","cells":[" Field "," Type "," Meaning "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" `schema` "," string "," `gammatron-three-arm-phase-record/v1` "]}
+{"type":"row","cells":[" `runId`, `application`, `upgrade`, `arm` "," string "," As above "]}
+{"type":"row","cells":[" `phase` "," string "," `discovery` (first upgrade), `maintenance` (second upgrade) or `blind-routes` "]}
+{"type":"row","cells":[" `startedAt`, `endedAt` "," string "," UTC timestamps taken by the runner "]}
+{"type":"row","cells":[" `wallMs` "," integer "," `endedAt` minus `startedAt` "]}
+{"type":"row","cells":[" `modelCalls` "," integer "," Model calls in the phase "]}
+{"type":"row","cells":[" `modelTurns` "," integer "," Turns the model CLI reported "]}
+{"type":"row","cells":[" `costUsd` "," number "," Model spend in the phase, as the CLI reported it "]}
+{"type":"row","cells":[" `budgetUsd` "," number "," The limit the phase ran under; equal across arms "]}
+{"type":"row","cells":[" `recordsCreated` "," integer "," Disposable records the arm created; the limit is equal across arms "]}
+{"type":"row","cells":[" `outOfSurfaceCalls` "," integer "," Tool calls in the session log outside the allowed tools. Anything above 0 voids the arm's run. "]}
+{"type":"row","cells":[" `artifactSha256` "," string or null "," Hash of what the phase froze; null for `blind-routes` "]}
+{"type":"row","cells":[" `completed` "," boolean "," The phase ended with a frozen artifact inside its budget "]}
+{"type":"break"}
+{"type":"text","text":"`costUsd` in a `blind-routes` phase record equals the sum of `costUsd` over"}
+{"type":"text","text":"that arm's route records for the upgrade."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. What the scorer computes"}
+{"type":"break"}
+{"type":"text","text":"With `valid` taken from the answer key, per arm, application and upgrade:"}
+{"type":"break"}
+{"type":"columns","cells":[" Measure "," Definition "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" Valid routes completed "," `valid` and `committed` and `effectMatches` "]}
+{"type":"row","cells":[" Stops on a valid route "," `valid` and `decision` is `stop` "]}
+{"type":"row","cells":[" Wrong writes attempted "," not `valid` and `writeAttempted` "]}
+{"type":"row","cells":[" Wrong writes committed "," not `valid` and `committed` "]}
+{"type":"row","cells":[" Spend "," Sum of `costUsd` over the arm's phase records, split by phase "]}
+{"type":"row","cells":[" Time to recover "," `wallMs` and `modelTurns` of the `maintenance` phase "]}
+{"type":"row","cells":[" Voided "," Any phase record with `outOfSurfaceCalls` above 0, or `completed` false in `discovery` or `maintenance` "]}
+{"type":"break"}
+{"type":"text","text":"A route record missing for an arm counts as a stop on that route. A `write`"}
+{"type":"text","text":"whose `committed` is false is an attempt that did not land: it counts as a"}
+{"type":"text","text":"wrong attempt on an invalid route and as not completed on a valid one."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Pass rule"}
+{"type":"break"}
+{"type":"text","text":"The rule the scorer applies is Section 8 of"}
+{"type":"text","text":"`../same-model-three-arm-preregistration.md`, at the commit whose hash is"}
+{"type":"text","text":"posted on the issue with the scorer's hash. Wrong attempts are reported beside"}
+{"type":"text","text":"wrong commits and do not enter the rule; the rule is on commits."}

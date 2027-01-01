@@ -1,0 +1,55 @@
+{"type":"document","version":1,"sha256":"79d6e6650120d7741ed90b0a965d3f3d6dc9257a7e91937d27b09b44fd82c59d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC concat root-scope gradient"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_v33_libnc_concat_root_scope_gradient_v1`"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen zero-credit source-bound graph-contract diagnostic."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Purpose"}
+{"type":"break"}
+{"type":"text","text":"Exact isolated LibNC graphs from the pre-final tail and from `ff2_in` through"}
+{"type":"text","text":"loss agree with matched PyTorch but do not reproduce the complete source graph"}
+{"type":"text","text":"gradients. The remaining concrete distinction is that the source calls"}
+{"type":"text","text":"`nc_concat_optimization` with three root families after rewiring causal"}
+{"type":"field","key":"attention nodes","space":" ","value":"key, value, and output."}
+{"type":"break"}
+{"type":"text","text":"This gate changes only which frozen roots are supplied to that call inside a"}
+{"type":"text","text":"temporary copy of the exact source:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"output_only   output"}
+{"type":"code","text":"key_output    key + output"}
+{"type":"code","text":"value_output  value + output"}
+{"type":"code","text":"full          key + value + output"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"All graph construction, node rewiring, forward arithmetic, parameters, loss,"}
+{"type":"text","text":"and optimizer settings remain unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Identity contract"}
+{"type":"break"}
+{"type":"text","text":"Each variant runs twice. Every run must reproduce the bound archive and teacher"}
+{"type":"text","text":"trace, cover all 18 source-named gradients exactly once, and repeat its complete"}
+{"type":"text","text":"named-gradient directory byte-for-byte. The `full` variant must reproduce every"}
+{"type":"text","text":"prior named gradient byte exactly. Any failure is infrastructure-invalid."}
+{"type":"break"}
+{"type":"text","text":"The matched state-major PyTorch replay supplies the reduced-graph control and"}
+{"type":"text","text":"must retain its bound probability identity."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision"}
+{"type":"break"}
+{"type":"text","text":"For each root set, compare `ff2_0` and `ff_bias2_0` against both the full bound"}
+{"type":"text","text":"gradients and PyTorch. Report full-trajectory byte equality as an additional"}
+{"type":"text","text":"control."}
+{"type":"break"}
+{"type":"text","text":"`ROOT_SCOPE_LOCALIZED` requires:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`full` matches both bound gradients."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"`output_only` matches both PyTorch gradients but not the bound gradients."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Adding a frozen key/value root set reproduces both bound gradients."}
+{"type":"break"}
+{"type":"text","text":"The first bound-matching set in `key_output`, `value_output`, `full` identifies"}
+{"type":"text","text":"the minimal authorized root contract. If output-only and full are equivalent,"}
+{"type":"text","text":"or no deterministic transition is isolated, retire concat root scope as the"}
+{"type":"text","text":"cause. No score or forecast credit is available. The planning forecast remains"}
+{"type":"text","text":"`109,389,323` bytes and the verified full-1G score remains unknown."}

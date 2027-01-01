@@ -1,6 +1,6 @@
 # Role-canonical AST pilot
 
-A new representation experiment, not an M1 result. See [FREEZE.md](FREEZE.md) for
+A new representation experiment, not an M1 result. See [FREEZE.md](FREEZE.doc.jsonl) for
 the fixed 32-fit-problem population, conservative transformations and fallback
 rules. No algorithm is evaluated by the AST tooling.
 
@@ -26,7 +26,7 @@ The original matched source and all transformed bytes are fully charged in later
 literal accounting; AST metadata is not a decoding mechanism or hidden macro.
 Qualification pass counts include explicitly marked reference fallbacks, not just
 successfully transformed sources. `fit.py` implements the separate matched 12-arm search in
-[FITTER_FREEZE.md](FITTER_FREEZE.md); it requires independently verified
+[FITTER_FREEZE.md](FITTER_FREEZE.doc.jsonl); it requires independently verified
 exact-byte qualification before its own freeze and any fitting.
 
 ## Completed pilot: no M1 claim

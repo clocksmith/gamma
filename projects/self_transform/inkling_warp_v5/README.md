@@ -43,10 +43,10 @@ admission decision here affects real records.
 | Rewrite the input tags | 12 | 6 | 0 | 0 |
 
 [Qualification](qualification.json) passed before fitting. The
-[direction fitted from two differences](EDIT.md) separated the four
+[direction fitted from two differences](EDIT.doc.jsonl) separated the four
 supports by sign at both sites but changed zero generated labels. Its
 verified undo cost 110.19 ms. We closed that configuration before
-testing a [different representation](SWAP.md).
+testing a [different representation](SWAP.doc.jsonl).
 
 The second program exchanges the rows for birch and approved, and for
 cedar and denied. It stores four 32-bit token IDs, a four-byte version,
@@ -69,8 +69,8 @@ from YES to NO, since the reverse mapping gives it the old birch vector.
 A scoped text rewrite avoids that cost. The permutation is useful as a
 control for what the model already knows how to do.
 
-[Independent answer counts](alias.json) · [Frozen development gate](GATE.md) ·
-[Joint contract](COMBINATION.md) · [Working paper](../manuscript/README.md).
+[Independent answer counts](alias.json) · [Frozen development gate](GATE.doc.jsonl) ·
+[Joint contract](COMBINATION.doc.jsonl) · [Working paper](../manuscript/README.md).
 
 ## Reproduction
 
@@ -80,7 +80,7 @@ and scorer files, then reconstructs the comparison from generated text.
 It checks recorded digests and the intervening states. It cannot remeasure
 device timing or independently read back the GPU.
 
-For a device replay use a private copy of the [pinned v4 runtime](../inkling_warp_v4/REPLAY.md)
+For a device replay use a private copy of the [pinned v4 runtime](../inkling_warp_v4/REPLAY.doc.jsonl)
 with the same existing local checkpoint, Doppler build, isolated reserved
 GPU and live-service guard. `prepare.py` rebuilds the four runners in a
 disposable copy with v4 adjacent. Stage the files listed by the corresponding
@@ -105,7 +105,7 @@ these scripts. Replaying the same cases supplies a regression check only.
 
 ## A new combination, tested on six previously unseen pairs
 
-[Protocol](COMBINATION.md) · [locked responses](c2.jsonl) · [scores and costs](combo.json)
+[Protocol](COMBINATION.doc.jsonl) · [locked responses](c2.jsonl) · [scores and costs](combo.json)
 
 The 52-byte permutation and 500-byte serializer were fitted separately.
 The code, control and inputs were pinned at `dc5a8eccf`.
@@ -126,7 +126,7 @@ We committed the complete GPU trace at `2a60d5d72` before opening the key.
 | Reformat those same replies | 9 | 3 | 18 | 1323 | 50.31 |
 | Lookup plus inclusive-end calculation | 12 | 6 | 0 | 0 | No generation |
 
-In a [separate timing diagnostic](DIRECT.md) on Jupiter's CPU,
+In a [separate timing diagnostic](DIRECT.doc.jsonl) on Jupiter's CPU,
 preparing the dictionary, parsing the 12 inputs and computing all
 12 answers took a median 14.98 microseconds per batch of twelve
 across 31 block means. [Receipt](direct.json). This excludes process
@@ -173,7 +173,7 @@ fixed run order. No matched-training, peak-memory or speed win follows.
 
 ### Cache comparison
 
-The first [separate measurement](REPLAY-NOTE.md) was interrupted by
+The first [separate measurement](REPLAY-NOTE.doc.jsonl) was interrupted by
 provider activity after ten responses. We excluded it from timing.
 The [complete measurement](cached.json) matched all 12 original replies
 byte for byte and reused 205 tokens on 11 of 11 subsequent requests.
@@ -187,7 +187,7 @@ a packet length are different quantities.
 
 ## Who writes the swap?
 
-The [free-text compiler](DISPATCH.md) was given a written local policy,
+The [free-text compiler](DISPATCH.doc.jsonl) was given a written local policy,
 then ordinary arithmetic, the reverse policy and more arithmetic.
 The program accepts two source tokens in order, or KEEP. It received no
 examples and no semantic feedback. For the first policy Inkling wrote
@@ -210,7 +210,7 @@ configuration without adding a parser for the replies.
 
 ### Restricting the action language
 
-On a [new development stream](CHOICE.md) Inkling scored all three
+On a [new development stream](CHOICE.doc.jsonl) Inkling scored all three
 one-token decisions independently from each written policy. The four
 choices were green first, KEEP, blue first and KEEP. The base got 4/8
 records and two full pairs. The model-directed swaps got 8/8 and all
@@ -226,7 +226,7 @@ not a controlled estimate of the benefit of constraining generation.
 
 ### Choosing combinations on the same checkpoint
 
-The [integration test](STREAM.md) expanded the menu to six actions and
+The [integration test](STREAM.doc.jsonl) expanded the menu to six actions and
 ran five blocks in sequence. The unedited model chose an action from
 the written specification before handling each block. Its solver saw
 the requested response type without the source mapping. The harness
@@ -277,7 +277,7 @@ bash stream.sh stream m1.jsonl
 ```
 
 The capability field in d1 is invalid. It tests a property of a raw
-model handle on a scoped session. [The dedicated replay](CACHE.md) uses
+model handle on a scoped session. [The dedicated replay](CACHE.doc.jsonl) uses
 the scoped session API and checks the cached results against all twelve
 original replies. Only this replay can establish actual prefix reuse.
 

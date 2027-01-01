@@ -1,0 +1,814 @@
+{"type":"document","version":1,"sha256":"0d22f18d894edf838826a3fae2510319d6659ac3b8c38c1dbedccd78d3a962f7","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"enwiki9 Adaptive Workflow"}
+{"type":"break"}
+{"type":"text","text":"**Project archived on 2026-10-08 by user instruction.** This manual now describes"}
+{"type":"text","text":"historical operations. [Project status](operations/runtime/project_status.json)"}
+{"type":"text","text":"overrides all launch, tuning, discovery and continuation instructions below."}
+{"type":"text","text":"All pending jobs are held. The lab blocks new research, queue release and"}
+{"type":"text","text":"execution; inspection, holds, cancellation and preservation remain available."}
+{"type":"text","text":"No work resumes without explicit user reopening, including work on another device."}
+{"type":"break"}
+{"type":"text","text":"This is the command manual for enwiki9 research. Follow [AGENTS.md](AGENTS.md)"}
+{"type":"text","text":"for permissions and evidence invariants, and the [record map](ledger/README.md#record-map)"}
+{"type":"text","text":"for canonical storage. Run commands from `gamma/projects/enwiki9/`. Uppercase"}
+{"type":"text","text":"names and angle-bracketed values are placeholders resolved from actual records."}
+{"type":"break"}
+{"type":"text","text":"The [active objective](contracts/research/v4/objective-contract.json) is"}
+{"type":"text","text":"**96,000,000 complete bytes** with exact full-corpus reconstruction and independent"}
+{"type":"text","text":"resource compliance. Preserve historical v1 105M, v2 99M and v3 90M bindings;"}
+{"type":"text","text":"copied target values are not independent authority."}
+{"type":"break"}
+{"type":"text","text":"For new work, follow the user-directed"}
+{"type":"text","text":"[competitive donor campaign](operations/planning/lexth11c_campaign_20261004.json):"}
+{"type":"text","text":"reproduce the pinned `lexth11c` release before prediction changes, adapt licensed"}
+{"type":"text","text":"package mechanisms separately, and prepare a distinct full-data matched training"}
+{"type":"text","text":"contract. Keep 98M as an intermediate qualification target and 96M as the active"}
+{"type":"text","text":"objective. The [new training contract](operations/planning/lexth11c_full_data_training_contract_20261004.json)"}
+{"type":"text","text":"preserves exact historical run11 reproduction and stays held until that recipe,"}
+{"type":"text","text":"prior alignment and assigned compute are resolved. The separate"}
+{"type":"text","text":"[resumed-training proposal](operations/planning/lexth11c_resumed_training_contract_20261005.json)"}
+{"type":"text","text":"starts from released weights with fresh optimizer state and a new matched"}
+{"type":"text","text":"schedule. Missing historical recipes do not hold donor rebuilding, lossless"}
+{"type":"text","text":"package adaptations, isolated GPU diagnostics, or this new proposal. Each"}
+{"type":"text","text":"training launch still requires its own frozen source, native export control,"}
+{"type":"text","text":"causal prior/storage evidence and admitted resources; neither contract extends"}
+{"type":"text","text":"the historical miniature training budget."}
+{"type":"text","text":"Preserve the [XML/English stream research plan](docs/xml_english_cross_stream_20260919.md)"}
+{"type":"text","text":"and its scoped results as historical evidence."}
+{"type":"field","key":"The user-selected range is 95M-96M complete bytes","space":" ","value":"96M acceptance ceiling and"}
+{"type":"text","text":"95M stretch target. Treat 25% XML / 75% English as a working decomposition to"}
+{"type":"text","text":"measure, not a fixed allocation or an established corpus fact. Compare compression"}
+{"type":"text","text":"within streams and information shared between them using exact reconstruction,"}
+{"type":"text","text":"decoder-available donors and matched controls. Study zmix's model/package tradeoffs"}
+{"type":"text","text":"without importing its unverified score or assuming it uses this stream design."}
+{"type":"text","text":"Reuse historical probes and preserve their scoped negative results. Development"}
+{"type":"text","text":"and sealed confirmation populations stay distinct; a tenfold throughput aspiration"}
+{"type":"text","text":"never relaxes evidence or resource requirements."}
+{"type":"break"}
+{"type":"text","text":"The complete witness is archive plus all charged package and option bytes at or"}
+{"type":"text","text":"below 96M. Package multiplicities follow the selected submission form; exact"}
+{"type":"text","text":"inversion, deterministic replay, independent resource evidence and license"}
+{"type":"text","text":"closure remain necessary. Historical forecast debt is planning information."}
+{"type":"text","text":"Complete the small matched gate and package economics before 10MB, then 100MB"}
+{"type":"text","text":"and full 1GB. A combination always needs a fresh joint archive."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Start And Find Records"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py start"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py records --search 'QUERY' --limit 20"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py records --candidate CANDIDATE --limit 20"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py records --view runs --state running"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py records --view reviews"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py records --view tools --search 'QUERY'"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"`start` reports local ownership, held work, record coverage, and next read"}
+{"type":"text","text":"commands. These queries launch nothing and do not validate evidence or grant"}
+{"type":"text","text":"execution authority. Follow source links and inspect actual host process"}
+{"type":"text","text":"identities before source changes or resource-intensive work; a recorded running"}
+{"type":"text","text":"state does not establish liveness."}
+{"type":"break"}
+{"type":"text","text":"Views are `algorithms`, `runs`, `notes`, `mixes`, `proposals`, `reviews`, and"}
+{"type":"text","text":"`tools`. Algorithm/run lists focus on current work, retaining active queued jobs."}
+{"type":"text","text":"Use `--history` for retired, failed, rejected, or superseded candidates."}
+{"type":"text","text":"An explicit `--search`, `--candidate`, or `--state` also retrieves matching history."}
+{"type":"text","text":"Candidate detail retains lineage and run history. Search matches all words,"}
+{"type":"text","text":"ignoring case; page with `--offset` and the returned `next_offset`."}
+{"type":"text","text":"Search also covers recorded reflection lessons, localized failure causes,"}
+{"type":"text","text":"retired dimensions, uncertainties, and next actions. Before choosing a successor,"}
+{"type":"text","text":"read the relevant candidate's reflection history and name the lesson being"}
+{"type":"text","text":"applied or the uncertainty being tested. These are linked browsing projections;"}
+{"type":"text","text":"validate the canonical reflection before using it to authorize a transition."}
+{"type":"text","text":"Reviews identify bound terminal jobs missing reflections; `--include-legacy`"}
+{"type":"text","text":"also includes historical unbound jobs. Presence is not a scientific verdict."}
+{"type":"break"}
+{"type":"text","text":"The [tool catalogue](docs/tooling_inventory.md) indexes available utilities;"}
+{"type":"text","text":"inspect a selected tool's source and `--help` before use. The"}
+{"type":"text","text":"[ledger guide](ledger/README.md) covers browser navigation."}
+{"type":"break"}
+{"type":"text","text":"On “go”, find the next justified action and complete this loop:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"evidence -> frozen experiment -> proposal -> claim -> develop/seal"}
+{"type":"code","text":"         -> bounded gate -> validated reflection -> recorded decision -> next action"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A held gate or unrelated reflection backlog does not stop independent research."}
+{"type":"text","text":"Use this lifecycle rather than another launcher, queue, or chat-only notebook."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Resources, Parallel Work, And Event Timing"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py start"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py status"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py proposals"}
+{"type":"code","text":"free -h"}
+{"type":"code","text":"ps -eo pid,ppid,lstart,etime,pcpu,rss,nlwp,comm --sort=-pcpu"}
+{"type":"code","text":"df -h results"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"`start.resources` samples per-CPU activity over a bounded interval and reports"}
+{"type":"text","text":"logical CPUs, this process's allowed CPUs, load averages, available RAM, visible"}
+{"type":"text","text":"cgroup CPU/memory ceilings, and scratch filesystem space. CPU load averages are"}
+{"type":"text","text":"not utilization percentages. The `ps` CPU column is a process-lifetime average;"}
+{"type":"text","text":"RSS is in KiB. `MemAvailable` includes reclaimable memory, unlike free pages."}
+{"type":"text","text":"Host capacity, this shell's affinity, and a job's resource assignment differ."}
+{"type":"text","text":"Visible cgroup ancestors can further restrict capacity; hidden limits and other"}
+{"type":"text","text":"jobs' guards still need inspection. Unknown probes stay unknown."}
+{"type":"break"}
+{"type":"text","text":"Check the filesystem used by `TMPDIR` as well as `results/`. A tmpfs user quota"}
+{"type":"text","text":"can return `EDQUOT` while `df` still shows free space. Preserve the failed attempt;"}
+{"type":"text","text":"route temporary work to a uniquely owned workspace directory when needed, bind"}
+{"type":"text","text":"that path in the execution plan, and include its actual writes in the scratch"}
+{"type":"text","text":"guard. The lab already counts its candidate snapshot as guarded scratch."}
+{"type":"break"}
+{"type":"text","text":"Choose the next move from current evidence and measured costs:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Inspect live/unknown jobs, claims, leases, their CPU/thread assignments and"}
+{"type":"text","text":"   resource budgets. Preserve every owner and observer. Resolve conflicting or"}
+{"type":"text","text":"   unknown occupancy before launching work on those resources."}
+{"type":"text","text":"   Compare mechanisms, ancestry, populations, and deliverables across proposals"}
+{"type":"text","text":"   and running jobs, not just candidate names. If another owner already covers"}
+{"type":"text","text":"   the experiment, choose a distinct path toward the same objective or an"}
+{"type":"text","text":"   explicitly coordinated contribution. Publish and recheck claims before launch."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Use the candidate's recorded kernel/gate measurements to size CPU, RAM,"}
+{"type":"text","text":"   scratch, and an elapsed stop for the next population. Include causal warmup,"}
+{"type":"text","text":"   all controls, decoding, and repeats. If cost is unknown, start with an admitted"}
+{"type":"text","text":"   synthetic or smaller measured gate; do not extrapolate blindly across scales."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Choose disjoint assigned CPUs for independent discovery; cap internal threads."}
+{"type":"text","text":"   Reserve memory for each job's remaining growth plus explicit OS/observer"}
+{"type":"text","text":"   headroom, within both available RAM and applicable cgroup headroom. Check"}
+{"type":"text","text":"   aggregate scratch budgets too. Do not count current RSS twice or assume every"}
+{"type":"text","text":"   currently idle core and available byte is yours. Record the chosen budgets in"}
+{"type":"text","text":"   the existing proposal/job, publish ownership, and run admission checks."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Prefer parallel independent implementation, tests, or admitted discovery when"}
+{"type":"text","text":"   those bounds fit. Shared-host timing is diagnostic; isolate qualifying runs."}
+{"type":"text","text":"   If resources are occupied, advance source research, reflection, or a smaller"}
+{"type":"text","text":"   admitted task and revisit at the next recorded event or progress update."}
+{"type":"break"}
+{"type":"text","text":"For a one-CPU native gate, pin the coordinator before its guarded launcher is"}
+{"type":"text","text":"spawned, for example `taskset -c 2 python3 tools/enwiki9_lab.py run --candidate ID`."}
+{"type":"text","text":"Use the job's assigned CPU, not an arbitrary free core. Otherwise the initial"}
+{"type":"text","text":"guard sample can catch `taskset` itself inheriting the coordinator's wider CPU"}
+{"type":"text","text":"affinity before narrowing it. Preserve strict enforcement and the failed launch"}
+{"type":"text","text":"receipt; a retry needs terminal cleanup, reflection and fresh admission."}
+{"type":"break"}
+{"type":"text","text":"`running_jobs[].timeline` separates submission/start timestamps, elapsed time,"}
+{"type":"text","text":"the declared wall budget, and predictions. `budget_stop_reference_at` is recorded"}
+{"type":"field","key":"job start plus budget","space":" ","value":"consult the actual guard's timebase for enforcement."}
+{"type":"text","text":"It is neither an expected finish nor permission to stop someone else's job."}
+{"type":"break"}
+{"type":"text","text":"For running operations, estimate completion only from comparable timestamped"}
+{"type":"field","key":"counters","space":" ","value":"`rate = (units2 - units1) / (time2 - time1)`, then"}
+{"type":"text","text":"`finish = time2 + (total_units - units2) / rate`. Name the job, process identity,"}
+{"type":"text","text":"phase, units, sample window, and uncertainty. Use the owning runner or observer;"}
+{"type":"text","text":"do not create a second HORIZON monitor or inspect scientific partial outputs."}
+{"type":"text","text":"The entry report applies this to HORIZON's existing operational trace counter"}
+{"type":"text","text":"and the prior status receipt when their bindings match, the sample interval is"}
+{"type":"text","text":"at most 3,600 seconds, and the current sample is at most 120 seconds old."}
+{"type":"text","text":"Missing, stale, reset, zero-rate, changed-target, or unverified observations yield"}
+{"type":"text","text":"`unknown`. Trace completion does not predict later closure/analysis phases or"}
+{"type":"text","text":"the entire job's finish. Other jobs without comparable counters retain unknown"}
+{"type":"text","text":"estimates. Recompute after phase or throughput changes; an ETA grants no launch"}
+{"type":"text","text":"or scientific transition authority. Engineering tasks use concrete next actions,"}
+{"type":"text","text":"not duration estimates."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Choose Testing, Mutation, Or Exploration"}
+{"type":"break"}
+{"type":"text","text":"Make this choice after reviewing a closed result, or when choosing independent"}
+{"type":"text","text":"work alongside an owned live gate. Preserve that gate's frozen plan and observer."}
+{"type":"text","text":"Use validated reflections and the existing `next-experiment` ranking for eligible"}
+{"type":"text","text":"work. This table guides research choices; it changes neither ranking code nor"}
+{"type":"text","text":"admission, ownership, approval, or promotion requirements."}
+{"type":"break"}
+{"type":"columns","cells":[" Evidence at the decision boundary "," Next action "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" A frozen comparison has an unfinished, authorized correctness or control check "," Finish that check before interpreting the candidate. "]}
+{"type":"row","cells":[" Correctness, synchronization, causality, or mandatory evidence fails "," Diagnose the implementation/evidence defect; test the smallest repair as a separate candidate where required. Do not infer an algorithmic loss. "]}
+{"type":"row","cells":[" A valid gain pays its incremental package cost and survives the specified controls "," Prefer fresh confirmation or the next justified population/scale. A useful specialist need not close the entire target gap alone. "]}
+{"type":"row","cells":[" A valid negative result exposes a specific failure mechanism and development budget remains "," Change one corresponding mechanism and run a discriminating comparison. Avoid another parameter sweep without a new question. "]}
+{"type":"row","cells":[" The development budget is exhausted, or two valid attempts in the same development sequence neither improve package-adjusted results nor resolve their named uncertainty "," Park that configuration and perform one creative discovery cycle. This is a search-budget rule, not a proof against the information source. "]}
+{"type":"row","cells":[" A candidate is held by ownership, resources, missing dependencies, or approval "," Preserve the hold. Advance admitted independent work; use source research or synthetic design when corpus execution is unavailable. "]}
+{"type":"break"}
+{"type":"text","text":"Count attempts within the declared development sequence, not across an entire"}
+{"type":"text","text":"algorithm family. Invalid runs require diagnosis and consume their declared"}
+{"type":"text","text":"budget; they do not count as valid negative evidence. Honor a frozen stop rule"}
+{"type":"text","text":"before these defaults. A new diagnosed premise can justify a separately budgeted"}
+{"type":"text","text":"successor; renaming a failed configuration cannot."}
+{"type":"break"}
+{"type":"text","text":"For exploration, use [the shared creative cycle](workbench/PROMPTS.md#creative-discovery)."}
+{"type":"text","text":"Declare a finite allowance in candidate evaluations, input bytes, and resource"}
+{"type":"text","text":"ceilings. Randomize the design perspectives, then choose the experiment by its"}
+{"type":"text","text":"evidence, decoder feasibility, cost, and ability to distinguish explanations."}
+{"type":"text","text":"Once selected, implement its smallest gate before generating another portfolio."}
+{"type":"text","text":"Use development data for invention and tuning; keep confirmation sealed until"}
+{"type":"text","text":"selection is finished. Repeats need a named unresolved question about correctness,"}
+{"type":"text","text":"determinism, transfer, resources, or uncertainty."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Record The Discovery Boundary"}
+{"type":"break"}
+{"type":"text","text":"Use the [canonical record map](ledger/README.md#record-map): considered ideas"}
+{"type":"text","text":"and conclusions go in the research register, unmeasured batches in dated"}
+{"type":"text","text":"portfolios, actionable experiments in adaptive proposals, and exact evidence"}
+{"type":"text","text":"in results with its canonical run row."}
+{"type":"break"}
+{"type":"text","text":"Every algorithm that receives meaningful analysis must be recorded even when"}
+{"type":"text","text":"it is rejected before implementation, merged into an existing lineage, parked,"}
+{"type":"text","text":"or authorized only as an oracle. Such entries remain `idea`, `proxy`, `oracle`,"}
+{"type":"text","text":"or `causal_shadow` and receive zero score credit."}
+{"type":"break"}
+{"type":"text","text":"A portfolio records evaluation and ranking; it does not create active work."}
+{"type":"text","text":"Promote only the selected bounded probes into adaptive proposals. Every"}
+{"type":"text","text":"proposal must cite immutable predecessor receipts or other durable artifacts"}
+{"type":"text","text":"through `--evidence`; changing narrative documents are linked from the register"}
+{"type":"text","text":"but are not hash-bound proposal inputs."}
+{"type":"break"}
+{"type":"text","text":"After a decisive run, update both layers:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Preserve exact artifacts and the canonical run-ledger row."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Append the algorithm-level conclusion and next gate to"}
+{"type":"text","text":"   `docs/research_register.md`."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Refresh generated inventories, frontier views, and operator status."}
+{"type":"break"}
+{"type":"text","text":"Process completion does not update scientific candidate status. Every terminal"}
+{"type":"text","text":"revision-bound job must first receive one validated reflection:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py reflect <job_id> \\"}
+{"type":"code","text":"  --validity valid \\"}
+{"type":"code","text":"  --validity-reason \"<why the causal comparison is valid>\" \\"}
+{"type":"code","text":"  --hypothesis-verdict supported \\"}
+{"type":"code","text":"  --hypothesis-rationale \"<receipt-backed verdict>\" \\"}
+{"type":"code","text":"  --failure-class algorithmic-gain \\"}
+{"type":"code","text":"  --localized-cause \"<specific mechanism boundary>\" \\"}
+{"type":"code","text":"  --causal-confidence high \\"}
+{"type":"code","text":"  --controls-equivalent true \\"}
+{"type":"code","text":"  --measurement 'netBytesSaved=results/<receipt>.json#/net_bytes_saved' \\"}
+{"type":"code","text":"  --lesson \"<transferable mechanism lesson>\" \\"}
+{"type":"code","text":"  --decision next-gate \\"}
+{"type":"code","text":"  --promotion-pass true \\"}
+{"type":"code","text":"  --kill-pass false \\"}
+{"type":"code","text":"  --next-gate-bytes 1000000 \\"}
+{"type":"code","text":"  --decision-rationale \"<smallest justified successor gate>\" \\"}
+{"type":"code","text":"  --evidence results/<receipt>.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Measurements are accepted only through hash-linked JSON-pointer assertions."}
+{"type":"field","key":"Use the field matching the evidence unit","space":" ","value":"archive deltas use `netBytesSaved`,"}
+{"type":"text","text":"teacher probability shadows use `idealBitsSaved`, transformed populations use"}
+{"type":"text","text":"`scopeSymbols`, and transfer or segment measurements retain their explicit"}
+{"type":"text","text":"fraction fields. Do not relabel ideal bits as archive bytes."}
+{"type":"text","text":"Invalid, infrastructure-failed, implementation-failed, or incomplete runs can"}
+{"type":"text","text":"only be retried or held; they cannot promote or retire the algorithm. Promotion"}
+{"type":"text","text":"requires valid controls, a supported hypothesis, an algorithmic-gain"}
+{"type":"text","text":"attribution, and explicit promotion/kill predicate results. The receipt then"}
+{"type":"text","text":"updates derived candidate status without changing semantic source identity."}
+{"type":"text","text":"Any explicit `--retired-dimension` is also projected into a deterministic OMEGA"}
+{"type":"text","text":"exclusion whose evidence points back to the reflection. The reflection remains"}
+{"type":"text","text":"authoritative; the exclusion is searchable mechanism memory and grants no"}
+{"type":"text","text":"measurement or promotion credit. Backfill and audit the projection with"}
+{"type":"text","text":"`enwiki9_lab.py sync-reflection-exclusions`."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Record a closed comparison"}
+{"type":"break"}
+{"type":"text","text":"For an authorized result update, require the immutable receipt, exact candidate"}
+{"type":"text","text":"and population, counted bytes, correctness evidence, source paths, and explicit"}
+{"type":"text","text":"disposition. Preserve failures and the original objective binding. A proof frontier"}
+{"type":"text","text":"update must satisfy the [frontier schema](docs/hutter_frontier_schema.md) and the"}
+{"type":"text","text":"active objective's complete proof requirements. Follow the"}
+{"type":"text","text":"[canonical record map](ledger/README.md#record-map) and stop on missing evidence"}
+{"type":"text","text":"or an ambiguous disposition."}
+{"type":"break"}
+{"type":"text","text":"Use `record_driver_result.py --terminal-index` to record a reviewed set of arms"}
+{"type":"text","text":"in one command. Have the runner or terminal normalization step retain an index"}
+{"type":"text","text":"before creating its reflection, then include the index in `reflect --evidence`."}
+{"type":"text","text":"The index is an evidence artifact alongside the results, not a separate registry."}
+{"type":"break"}
+{"type":"text","text":"Its format is `gamma.enwiki9.terminal-result-index.v1`: `job` and `guard` are"}
+{"type":"text","text":"project-relative `{ \"path\": \"...\", \"sha256\": \"...\" }` references; `arms` is a"}
+{"type":"text","text":"nonempty list of `{ \"arm\": \"P\", \"result\": REF, \"artifacts\": { ... } }` objects."}
+{"type":"text","text":"The optional `evidence` list binds additional files. Each result is a normalized"}
+{"type":"text","text":"driver receipt carrying its arm, candidate revision, and canonical job path as"}
+{"type":"text","text":"`run_source`. Artifacts named `archive`, `restored`, and `repeat` must substantiate"}
+{"type":"text","text":"the corresponding size, exact-inverse, and deterministic-repeat claims. Every"}
+{"type":"text","text":"claimed successful repeat needs a separately retained artifact. Missing optional"}
+{"type":"text","text":"diagnostics remain missing; missing evidence needed for a claim rejects recording."}
+{"type":"break"}
+{"type":"text","text":"After the reflection validates:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/record_driver_result.py CANDIDATE \\"}
+{"type":"code","text":"  --terminal-index results/CANDIDATE/terminal-index.json --check"}
+{"type":"code","text":"python3 tools/record_driver_result.py CANDIDATE \\"}
+{"type":"code","text":"  --terminal-index results/CANDIDATE/terminal-index.json"}
+{"type":"code","text":"python3 tools/enwiki9_normalize_receipts.py --profile routine --json"}
+{"type":"code","text":"python3 skills/enwiki9-status/scripts/report.py --project-root . --strict"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The recorder verifies the closed job and resource guard, existing reflection,"}
+{"type":"text","text":"and exact artifact hashes. It writes distinct job-and-arm ledger identities and"}
+{"type":"text","text":"a derived metadata projection; it does not choose a scientific verdict. A retry"}
+{"type":"text","text":"can finish an interrupted row set or metadata update without duplicating rows."}
+{"type":"text","text":"Changed receipts and conflicting claims fail closed. A torn ledger line is"}
+{"type":"text","text":"preserved for explicit repair. Native hostname strings become"}
+{"type":"text","text":"`{ \"hostname\": VALUE }` in the ledger projection"}
+{"type":"text","text":"without changing the sealed result or its hash-bound evidence."}
+{"type":"text","text":"Calls to this recorder serialize with one another; coordinate other ledger or"}
+{"type":"text","text":"metadata writers separately because they do not honor"}
+{"type":"text","text":"its lock."}
+{"type":"text","text":"The legacy `--result`/`--label` metadata command remains available for historical"}
+{"type":"text","text":"formats and does not provide these terminal-publication guarantees."}
+{"type":"break"}
+{"type":"text","text":"Diagnostic discovery guards are checked against their frozen cgroup allocation:"}
+{"type":"text","text":"the recorder adjusts the prize schema's fixed memory constant in memory and"}
+{"type":"text","text":"reports `discovery-budget-schema`. Qualification uses the unchanged validator."}
+{"type":"text","text":"Neither recording mode grants resource qualification or launch permission."}
+{"type":"break"}
+{"type":"text","text":"Rank actionable proposals after reflection with:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py next-experiment"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The ordering is versioned in `contracts/research/v1/search-policy.json`. It is"}
+{"type":"field","key":"lexicographic and fail-closed","space":" ","value":"a valid frozen experiment and validated parent"}
+{"type":"text","text":"evidence outrank unsupported activity; asserted net bytes, transfer retention,"}
+{"type":"text","text":"runtime, and memory remain distinct; expected savings are reduced by maximum"}
+{"type":"text","text":"package cost; lower uncertainty and interaction risk break later ties; manual"}
+{"type":"text","text":"priority comes after evidence and cost. Ranking does not change measured values"}
+{"type":"text","text":"or authorize a gate."}
+{"type":"break"}
+{"type":"text","text":"Before combining measured mechanisms, create a validated mechanism graph under"}
+{"type":"text","text":"`operations/adaptive/composition/`. Mark shared probability boundaries,"}
+{"type":"text","text":"overlapping costs, causal compatibility, closed-teacher dependencies, and the"}
+{"type":"text","text":"exact joint replay required. Never add component forecasts or causal-shadow"}
+{"type":"text","text":"ideal bits to an archive result."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Compose prize-facing evidence"}
+{"type":"break"}
+{"type":"text","text":"An exact gate result is not a prize-facing package receipt. After a candidate"}
+{"type":"text","text":"reaches full-1G eligibility, stage a new dependency bundle with"}
+{"type":"text","text":"`tools/enwiki9_dependency_closure.py`. Declare the build, compression, and"}
+{"type":"text","text":"decompression command arrays, every dependency and license, all required option"}
+{"type":"text","text":"bytes, and the exact package entry point. Missing closure state remains explicit"}
+{"type":"text","text":"and cannot promote."}
+{"type":"break"}
+{"type":"text","text":"Replay that immutable bundle with `tools/enwiki9_clean_room_replay.py`. The"}
+{"type":"text","text":"executor uses two independent fresh builds for deterministic compression and a"}
+{"type":"text","text":"third fresh build for decode. The decode sandbox receives only the counted"}
+{"type":"text","text":"package and archive, never the canonical corpus. All runtime phases are"}
+{"type":"text","text":"single-core and carry wall-time, process-tree memory, and temporary-disk guard"}
+{"type":"text","text":"receipts. The composed receipt remains below `objective-achieved` until a"}
+{"type":"text","text":"different host reproduces the same candidate tree and archive and its complete"}
+{"type":"text","text":"primary receipt is locally hash-bound."}
+{"type":"break"}
+{"type":"text","text":"Do not retrofit ordinary driver rows into package receipts. A clean-room replay"}
+{"type":"text","text":"starts from the dependency manifest, and any package or command change requires"}
+{"type":"text","text":"a new bundle and new receipts. Regenerate `docs/release_receipt_index.json` with"}
+{"type":"text","text":"`tools/enwiki9_release_receipts.py` so the bundle is discoverable; the index is"}
+{"type":"text","text":"a structural router, not proof that its large artifacts were rehashed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Discover And Propose Algorithms"}
+{"type":"break"}
+{"type":"text","text":"Search prior results, lineage, and scoped exclusions before choosing a mechanism:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py exclusions"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py productivity"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Use primary papers, authors' implementations, and current official prize sources."}
+{"type":"text","text":"Pin source and asset identities, inspect licensing and model provenance, and"}
+{"type":"text","text":"keep external results separate from Gamma's attributable modifications. The"}
+{"type":"text","text":"[competitive frontier](operations/provenance/competitive_frontier_v1.json) records"}
+{"type":"text","text":"dated sources; a changed objective needs a new version, not rewritten history."}
+{"type":"break"}
+{"type":"text","text":"OMEGA preserves negative mechanism knowledge and productive lineages; it is"}
+{"type":"text","text":"search machinery with zero score credit. Record a scoped negative result with:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py exclude <exclusion_id> \\"}
+{"type":"code","text":"  --mechanism \"<information source or coding mechanism>\" \\"}
+{"type":"code","text":"  --population \"<exact measured population>\" \\"}
+{"type":"code","text":"  --failure \"<receipt-backed terminal failure>\" \\"}
+{"type":"code","text":"  --retired-dimension \"<dimension no longer worth sweeping>\" \\"}
+{"type":"code","text":"  --unsettled-successor \"<materially different successor>\" \\"}
+{"type":"code","text":"  --evidence <receipt>"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Do not rename retired Fiber-FOSSIL exact retrieval as a new experiment. HARM"}
+{"type":"text","text":"causal edit alignment and compact MIDAS require their own measured comparisons."}
+{"type":"text","text":"Choose one challenger per lane and diagnose opportunity scarcity, parent"}
+{"type":"text","text":"redundancy, calibration, state interference, or runtime before changing a mechanism."}
+{"type":"break"}
+{"type":"text","text":"Freeze the parent, hypothesis, changed mechanism, development budget, selection"}
+{"type":"text","text":"population, sealed confirmation, package estimate, resources, and stop rule."}
+{"type":"text","text":"Budgeted parameter selection belongs on development data; freeze the candidate"}
+{"type":"text","text":"before confirmation. Forecast-based stops are budget decisions, not impossibility"}
+{"type":"text","text":"proofs. Smaller package-paying gains may remain components; combinations still"}
+{"type":"text","text":"need fresh joint archives."}
+{"type":"break"}
+{"type":"text","text":"Algorithm discovery is separate from gate discovery. Freeze and validate"}
+{"type":"text","text":"`operations/adaptive/experiments/<id>.json` before recording a proposal or"}
+{"type":"text","text":"writing candidate source:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py propose <proposal_id> \\"}
+{"type":"code","text":"  --title \"<mechanism>\" \\"}
+{"type":"code","text":"  --hypothesis \"<falsifiable hypothesis>\" \\"}
+{"type":"code","text":"  --mechanism-class endpoint \\"}
+{"type":"code","text":"  --expected-savings-bytes <bytes> \\"}
+{"type":"code","text":"  --max-program-bytes <bytes> \\"}
+{"type":"code","text":"  --promotion \"<numeric promotion condition>\" \\"}
+{"type":"code","text":"  --kill \"<numeric kill condition>\" \\"}
+{"type":"code","text":"  --experiment operations/adaptive/experiments/<id>.json \\"}
+{"type":"code","text":"  --mechanism-change change_coded_alphabet \\"}
+{"type":"code","text":"  --interface \"<clean interface exposed to descendants>\" \\"}
+{"type":"code","text":"  --retired-neighborhood \"<negative neighborhood this does not repeat>\" \\"}
+{"type":"code","text":"  --evidence <immutable-receipt>"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Mechanism classes are `substrate`, `endpoint`, `representation`, and `coder`."}
+{"type":"text","text":"Keep orthogonal proposals active rather than collapsing search into one tuning"}
+{"type":"text","text":"ladder."}
+{"type":"break"}
+{"type":"text","text":"The search policy favors deleting predictor work, changing the coded alphabet"}
+{"type":"text","text":"or update schedule, replacing representation, adding a state coordinate,"}
+{"type":"text","text":"compiling a state machine, and adding a macro family over parameter tuning or"}
+{"type":"text","text":"mixture expansion. These priorities affect ordering only, never measured values"}
+{"type":"text","text":"or promotion authority; see `contracts/research/v1/search-policy.json`."}
+{"type":"break"}
+{"type":"text","text":"For more than eight independently positive components, do not enumerate the"}
+{"type":"text","text":"full subset lattice. Measure singles, screen pairs, use branch-and-bound,"}
+{"type":"text","text":"select a small number of triples, and reserve the full lattice for the final"}
+{"type":"text","text":"small set."}
+{"type":"break"}
+{"type":"text","text":"List and claim proposals:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py proposals"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py claim <proposal_id> --owner <owner>"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Dependency-gated proposals carry `operational_status: dormant_dependency` and"}
+{"type":"text","text":"structured `activation_requirements`. They cannot be claimed or developed"}
+{"type":"text","text":"until an operator verifies the required terminal receipts and records that"}
+{"type":"text","text":"evidence explicitly:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py activate-proposal <proposal_id> \\"}
+{"type":"code","text":"  --evidence results/<dependency>/decision.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Claim is valid only from `proposed`; development is valid only from `claimed`."}
+{"type":"text","text":"Parked, blocked, and dormant proposals fail closed rather than relying on a"}
+{"type":"text","text":"human remembering their prose ordering. A prospectively sealed recovery"}
+{"type":"text","text":"candidate that already exists in `developed` state may be activated in place,"}
+{"type":"text","text":"but only after the activation verifier binds both its terminal dependency"}
+{"type":"text","text":"result and the unique valid reflection over that exact result. Enqueue"}
+{"type":"text","text":"independently requires `operational_status: actionable`, so source availability"}
+{"type":"text","text":"cannot bypass the receipt gate."}
+{"type":"break"}
+{"type":"text","text":"Materialize a claimed proposal as a candidate:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py develop \\"}
+{"type":"code","text":"  <proposal_id> <candidate_id>"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Proposal state is durable under `operations/adaptive/proposals/`. Developing a"}
+{"type":"text","text":"proposal records its candidate ID and mutation lineage."}
+{"type":"break"}
+{"type":"text","text":"Do not create proposals for every brainstormed portfolio row. Create one only"}
+{"type":"text","text":"when the hypothesis, causal contract, exact control, source budget, promotion"}
+{"type":"text","text":"gate, and kill gate are concrete enough to run."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Create"}
+{"type":"break"}
+{"type":"text","text":"Create a blank candidate:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py new <candidate_id> \\"}
+{"type":"code","text":"  --hypothesis \"<falsifiable hypothesis>\""}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This creates:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"programs/<candidate_id>/program.py"}
+{"type":"code","text":"programs/<candidate_id>/meta.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Implement `compress(data)` and `decompress(archive)` in `program.py`."}
+{"type":"break"}
+{"type":"text","text":"`new`, `mutate`, and `develop` create a content-addressed candidate-revision"}
+{"type":"text","text":"receipt. After implementing a new scaffold or making any pre-measurement edit,"}
+{"type":"text","text":"seal the exact tree explicitly:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py seal <candidate_id> \\"}
+{"type":"code","text":"  --hypothesis \"<falsifiable mechanism claim>\" \\"}
+{"type":"code","text":"  --change \"<complete semantic change>\" \\"}
+{"type":"code","text":"  --evidence <proposal-or-design-receipt>"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The receipt stores immutable, deduplicated source blobs under"}
+{"type":"text","text":"`operations/adaptive/candidate-blobs/`, binds the parent and previous revision,"}
+{"type":"text","text":"and records normalized semantic metadata. Derived `meta.json` status and"}
+{"type":"text","text":"measurement fields do not change algorithm identity. Once a candidate has any"}
+{"type":"text","text":"queued or measured evidence, source drift is rejected and the edit must use a"}
+{"type":"text","text":"new candidate ID."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Mutate"}
+{"type":"break"}
+{"type":"text","text":"Every mutation gets a new candidate ID. Never mutate an active or previously"}
+{"type":"text","text":"measured candidate in place."}
+{"type":"break"}
+{"type":"text","text":"Clone a parent:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py mutate <parent_id> <new_id> \\"}
+{"type":"code","text":"  --hypothesis \"<one changed mechanism and expected byte effect>\""}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For a small deterministic source mutation:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py mutate <parent_id> <new_id> \\"}
+{"type":"code","text":"  --hypothesis \"<hypothesis>\" \\"}
+{"type":"code","text":"  --replace 'OLD_TEXT=NEW_TEXT'"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The clone removes inherited measurements and records the parent, hypothesis,"}
+{"type":"text","text":"creation event, and source replacements in"}
+{"type":"text","text":"`operations/adaptive/mutations.jsonl`."}
+{"type":"break"}
+{"type":"text","text":"V3 queue receipts bind the proposal identity and digest, prospectively frozen"}
+{"type":"text","text":"experiment, sealed tree, candidate-revision receipt, and runner digest. Workers validate every"}
+{"type":"text","text":"binding and execute a read-only materialization from immutable blobs, not the"}
+{"type":"text","text":"mutable `programs/<id>/` working tree. A candidate with an unreflected terminal"}
+{"type":"text","text":"v2/v3 job cannot enter another gate or produce a successor. Legacy unbound jobs"}
+{"type":"text","text":"cannot execute; queue a revision-bound retry. A legacy candidate receives an explicit"}
+{"type":"text","text":"`legacy-current-state` receipt, which captures its current source without"}
+{"type":"text","text":"claiming retroactive identity for old measurements."}
+{"type":"break"}
+{"type":"text","text":"Guarded tool jobs that write candidate-owned artifacts declare each required"}
+{"type":"text","text":"directory with `enqueue-tool --scratch-directory results/<candidate_id>/...`."}
+{"type":"text","text":"The executor validates that boundary and materializes the directory before the"}
+{"type":"text","text":"guard preflight; the inner tool still declares the same path to the guard."}
+{"type":"break"}
+{"type":"text","text":"When a frozen experiment fails only in its implementation, create a new"}
+{"type":"text","text":"candidate and use `tools/enwiki9_freeze_implementation_retry.py` to inherit the"}
+{"type":"text","text":"scientific population, hypothesis, controls, metrics, and decision predicates."}
+{"type":"text","text":"The command permits only explicit rebinding of the parent revision, runner,"}
+{"type":"text","text":"materializer, failure evidence, negative control, outputs, and implementation"}
+{"type":"text","text":"delta; it refuses to overwrite an existing frozen contract."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Queue"}
+{"type":"break"}
+{"type":"text","text":"Queue an exact codec gate with its frozen discovery resource envelope:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py enqueue CANDIDATE \\"}
+{"type":"code","text":"  --gate-size SCOPE --purpose candidate --tag LANE \\"}
+{"type":"code","text":"  --mode discovery --cpu-set CPU_SET \\"}
+{"type":"code","text":"  --memory-limit-bytes MEMORY_BYTES --disk-limit-bytes SCRATCH_BYTES \\"}
+{"type":"code","text":"  --wall-time-limit-seconds STOP_SECONDS --cgroup-parent DELEGATED_CGROUP_PARENT"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Supply `--archive-ceiling BYTES` when the contract freezes an archive kill bound."}
+{"type":"text","text":"The first archive and repeat obey it; an exceeded bound skips decode/re-encode"}
+{"type":"text","text":"and remains a budget decision. Worker count alone is not a memory guard."}
+{"type":"break"}
+{"type":"text","text":"Discovery may share the host under admission controls. Unknown ownership blocks"}
+{"type":"text","text":"admission, and legacy jobs without an explicit mode remain held. Qualification"}
+{"type":"text","text":"uses `--mode qualification` with a bound calibration plan/receipt and exclusive"}
+{"type":"text","text":"lease; consult `enqueue --help` for their arguments. Concurrent timing remains"}
+{"type":"text","text":"diagnostic. A candidate with a nested guard must declare its exact cgroup and"}
+{"type":"text","text":"memory allocation; the aggregate budget includes coordination overhead and the"}
+{"type":"text","text":"deadline covers all owned processes."}
+{"type":"break"}
+{"type":"text","text":"A simulation, proxy, infrastructure check, or oracle uses the same lifecycle:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py enqueue-tool CANDIDATE \\"}
+{"type":"code","text":"  --tool tools/TOOL.py --purpose diagnostic --gate-size SCOPE \\"}
+{"type":"code","text":"  --mode discovery --cpu-set CPU_SET \\"}
+{"type":"code","text":"  --memory-limit-bytes MEMORY_BYTES --disk-limit-bytes SCRATCH_BYTES \\"}
+{"type":"code","text":"  --wall-time-limit-seconds STOP_SECONDS --cgroup-parent DELEGATED_CGROUP_PARENT"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Pass arguments with repeated `--tool-arg=VALUE`. Declare required precreated"}
+{"type":"text","text":"paths with `--scratch-directory results/CANDIDATE` and follow the selected tool's"}
+{"type":"text","text":"output contract. Tool purposes are `diagnostic`, `infrastructure`, or `oracle`;"}
+{"type":"text","text":"simulation describes the experiment, not a CLI purpose. These jobs get zero"}
+{"type":"text","text":"score credit."}
+{"type":"break"}
+{"type":"text","text":"Tool paths are restricted to `projects/enwiki9/tools/`. Tool jobs cannot use a"}
+{"type":"text","text":"score-bearing purpose and never update candidate lifecycle or frontier credit."}
+{"type":"text","text":"The tool digest is bound as the v3 runner, and the candidate's proposal-bound"}
+{"type":"text","text":"experiment is inferred unless `--experiment` is supplied to assert the same"}
+{"type":"text","text":"reference explicitly."}
+{"type":"break"}
+{"type":"text","text":"Only `candidate`, `proof`, and `adaptive_discovery` exact gates may update"}
+{"type":"text","text":"scientific status after validated reflection. Infrastructure checks can prove"}
+{"type":"text","text":"imports, compilation, inversion, or determinism; they cannot promote or retire"}
+{"type":"text","text":"an algorithm without its frozen scientific comparison."}
+{"type":"break"}
+{"type":"text","text":"Jobs move atomically through `operations/adaptive/{pending,running,completed,"}
+{"type":"text","text":"failed,cancelled}/`. Queue after source sealing and explicit resource binding."}
+{"type":"break"}
+{"type":"text","text":"Each candidate-and-scope pair runs once unless an operator explicitly uses"}
+{"type":"text","text":"`--force`."}
+{"type":"break"}
+{"type":"text","text":"A pending job may be made durable but unclaimable without cancelling its queue"}
+{"type":"text","text":"identity:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py hold <job_id> --reason <reason>"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py release <job_id> --reason <evidence>"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Workers always skip `held: true` jobs, including generic adaptive workers."}
+{"type":"text","text":"Release only when the recorded dependency or portfolio decision is satisfied."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Adaptive Gate Discovery"}
+{"type":"break"}
+{"type":"text","text":"Preview the next missing exact gate for eligible candidates:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py discover-gates --dry-run"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Queue those gates:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py discover-gates"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The exact gate ladder is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"1K -> 250K -> 1M -> 10M -> 100M -> 1G"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A scope counts as passed only with exact roundtrip and deterministic replay."}
+{"type":"field","key":"Choose diagnostic populations appropriate to the mechanism","space":" ","value":"opening and distant"}
+{"type":"text","text":"populations can differ, and history-dependent tests need causal warmup through a"}
+{"type":"text","text":"verified checkpoint or prefix replay. A cold 10M run cannot exercise matches"}
+{"type":"text","text":"requiring over 100M transformed bytes. Frontend coordinates must agree before"}
+{"type":"text","text":"reusing sealed parent traces; WRT and token traces are not interchangeable."}
+{"type":"text","text":"Adaptive discovery does not infer success from forecasts or process state."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Run"}
+{"type":"break"}
+{"type":"text","text":"After publishing ownership, run the named eligible gate:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py run --candidate CANDIDATE --max-workers 1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For a job assigned one logical CPU, also pin this coordinator to that same CPU:"}
+{"type":"text","text":"`taskset -c CPU python3 tools/enwiki9_lab.py run --candidate CANDIDATE --max-workers 1`."}
+{"type":"text","text":"The guard's startup shell inherits coordinator affinity before its inner"}
+{"type":"text","text":"`taskset` executes. Starting the coordinator with broad affinity can therefore"}
+{"type":"text","text":"trip the first guard sample before the codec runs, as recorded in"}
+{"type":"text","text":"[this startup failure](operations/adaptive/reflections/20260908T194436Z_afbc14a52e.json)."}
+{"type":"text","text":"Keep the affinity guard enabled and preserve failed attempts; pinning the"}
+{"type":"text","text":"coordinator enforces the existing assignment from process creation."}
+{"type":"break"}
+{"type":"text","text":"Use `run --adaptive --continuous` only within the authorized ownership and"}
+{"type":"text","text":"resource envelope; `--max-workers` and admission limits do not replace each"}
+{"type":"text","text":"job's frozen guards."}
+{"type":"break"}
+{"type":"text","text":"The runner adapts to current one-minute system load and available memory before"}
+{"type":"text","text":"claiming a batch. Independent gates may run concurrently up to the configured"}
+{"type":"text","text":"worker and resource limits. Every job uses its own durable ID, log, and output"}
+{"type":"text","text":"paths."}
+{"type":"break"}
+{"type":"text","text":"After each terminal batch, the runner refreshes the candidate inventory once,"}
+{"type":"field","key":"then the routine views","space":" ","value":"upper-bound certificate, run ledger, release index,"}
+{"type":"text","text":"evidence matrix, best results, status, and searchable ledger. Status consumes"}
+{"type":"text","text":"the SHA-256-bound inventory snapshot instead of running the inventory scan"}
+{"type":"text","text":"again. Snapshot identity does not establish current filesystem or host state."}
+{"type":"break"}
+{"type":"text","text":"Worker output is stored in `run_logs/adaptive/<job_id>.log`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Observe And Control"}
+{"type":"break"}
+{"type":"text","text":"Show current jobs, recent outcomes, load, and available memory:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py status"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Cancel a pending job:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py cancel <job_id>"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Refresh generated views without launching a gate:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py refresh"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"To update routine views using the existing inventory, or explicitly regenerate"}
+{"type":"text","text":"and check all historical reports:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_normalize_receipts.py --profile routine --json"}
+{"type":"code","text":"python3 tools/enwiki9_normalize_receipts.py --profile full --json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Routine refresh leaves historical memory, residual, retrieval, fingerprint,"}
+{"type":"text","text":"and tool-catalogue reports untouched. Its receipt lists omitted generators;"}
+{"type":"text","text":"status labels those reports as potentially stale. Full refresh scans the"}
+{"type":"text","text":"inventory once and reuses its exact snapshot for both status generation and"}
+{"type":"text","text":"validation. Normalization stops and exits nonzero at the first failed command."}
+{"type":"text","text":"The legacy `lab refresh` wrapper prints child return codes; inspect them because"}
+{"type":"text","text":"its own exit code does not propagate failures. For an automation success gate,"}
+{"type":"text","text":"use the normalizer directly. `--skip-check` skips validation, not disclosure."}
+{"type":"break"}
+{"type":"text","text":"Stop a continuous runner with the normal process interrupt. Pending and"}
+{"type":"text","text":"terminal job records remain durable."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Cross-Device Operation"}
+{"type":"break"}
+{"type":"text","text":"Git is the replication layer for algorithms and evidence. Active processes,"}
+{"type":"text","text":"resource usage, and logs still being written are host-local."}
+{"type":"break"}
+{"type":"text","text":"Before work on another device, start from the project root:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"cd ../../.."}
+{"type":"code","text":"./rdpull.sh"}
+{"type":"code","text":"cd gamma/projects/enwiki9"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py start"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Before a resource-intensive run, pull, claim and queue the unique work, publish"}
+{"type":"text","text":"ownership, then inspect the selected host's process identities and available"}
+{"type":"text","text":"memory/storage. Do not infer cross-device liveness from committed status."}
+{"type":"break"}
+{"type":"text","text":"After a terminal result or decisive research conclusion:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py refresh"}
+{"type":"code","text":"cd ../../.."}
+{"type":"code","text":"./rdpush.sh"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The pushed handoff must contain the proposal transition, candidate metadata,"}
+{"type":"text","text":"exact receipt, `results/run_ledger.jsonl` row, research-register conclusion,"}
+{"type":"text","text":"and refreshed status. Logs that are still being written are not durable"}
+{"type":"text","text":"evidence. A committed status receipt describes the producing host at its"}
+{"type":"text","text":"timestamp; it is not proof that the process remains live elsewhere."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Executable Comparison And Release Checks"}
+{"type":"break"}
+{"type":"text","text":"[lib/predictor.py](lib/predictor.py) defines Q16 pre-truth bit probabilities,"}
+{"type":"text","text":"decoded-bit updates, deterministic initialization, serialization, digests, and"}
+{"type":"text","text":"frontend/trace identities. Its arithmetic codec is a correctness fixture."}
+{"type":"text","text":"Other frontends need explicit adapters."}
+{"type":"break"}
+{"type":"text","text":"The existing [driver](lib/driver.py) accepts `--comparison SPEC.json --limit BYTES"}
+{"type":"text","text":"--output results/CANDIDATE/NEW_RUN`. A candidate supplies `compress_arm` and"}
+{"type":"text","text":"`decompress_arm`; the specification binds parent, bookkeeping, treatment and"}
+{"type":"text","text":"applicable controls, plus hypothesis, changed mechanism, development budget,"}
+{"type":"text","text":"selection and sealed confirmation populations, and stop rule. Run comparisons"}
+{"type":"text","text":"through the frozen queued candidate. Retain archives, restored bytes, repeats,"}
+{"type":"text","text":"and first-divergence diagnostics before publishing an atomic decision. Missing"}
+{"type":"text","text":"optional telemetry stays explicit; missing mandatory evidence blocks promotion."}
+{"type":"text","text":"Matching sizes alone do not establish encoder/decoder state agreement."}
+{"type":"break"}
+{"type":"text","text":"Exercise the existing predictor and packaging tools without installation:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 -m unittest discover -s tests -p test_enwiki9_predictor_driver.py -v"}
+{"type":"code","text":"python3 -m unittest discover -s tests -p test_enwiki9_release_canary.py -v"}
+{"type":"code","text":"python3 tools/enwiki9_clean_room_replay.py --verify-canary results/release_canary_rle_q0_v1/release/20260905_acceptance_v1/canary-receipt.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For a fresh release canary, use `python3 tests/test_enwiki9_release_canary.py"}
+{"type":"text","text":"--bundle results/release_canary_rle_q0_v1/release/NEW_RECEIPT`. This exercises three"}
+{"type":"text","text":"independent builds, exact reconstruction, repeat archives, missing-file rejection,"}
+{"type":"text","text":"and license reporting with zero objective credit. The"}
+{"type":"text","text":"[prize-facing package procedure](#compose-prize-facing-evidence) remains separate."}
+{"type":"break"}
+{"type":"text","text":"Native packages that exceed the synthetic canary bounds can use"}
+{"type":"text","text":"`tools/enwiki9_native_package_replay_v1.py` through a separately frozen"}
+{"type":"text","text":"`NativeGate`. It reuses dependency manifests and the isolated replay mounts,"}
+{"type":"text","text":"requires three fresh builds and exact archive/inverse/trace comparisons, and"}
+{"type":"text","text":"reports incomplete dependency/license evidence without release or score credit."}
+{"type":"text","text":"Its caller must publish ownership, bind every package input and explicitly admit"}
+{"type":"text","text":"CPU, memory, scratch and elapsed bounds before executing it. Synthetic helper"}
+{"type":"text","text":"tests do not establish that an actual native package builds or reconstructs."}
+{"type":"break"}
+{"type":"text","text":"Before submission, confirm the accepted reference and accounting with the"}
+{"type":"text","text":"committee, prepare public source/package and an algorithm explanation, document"}
+{"type":"text","text":"authorship and external contributions, and provide build/encode/decode commands."}
+{"type":"text","text":"The [committee inquiry](workbench/committee-inquiry.eml) is prepared but unsent;"}
+{"type":"text","text":"sending it requires an authorized sender and email channel."}

@@ -1,0 +1,105 @@
+{"type":"document","version":1,"sha256":"cf94bde087a65840a58d1d24a57f01ca4a27b813a652a484a00dd5f218c6484c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"WIKIBACK Cblind Title-Key Guard QH0 v2"}
+{"type":"break"}
+{"type":"field","key":"Candidate ID","space":" ","value":"`wikiback_incoming_anchor_context_cblind_keyguard_qh0_v2`"}
+{"type":"break"}
+{"type":"field","key":"Parent","space":" ","value":"`wikiback_incoming_anchor_context_qh0_v1`"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"source-correction child, zero score credit. The parent job was"}
+{"type":"text","text":"cancelled before launch because its blind control could not prove the frozen"}
+{"type":"text","text":"unrelated-title invariant. This is not a scientific rejection of WIKIBACK."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inherited contract"}
+{"type":"break"}
+{"type":"text","text":"Except for the changes below, inherit the population, exact inputs, parser,"}
+{"type":"text","text":"Wfull/Cprior/Ctarget construction, finite Q24 side coder, residual coder,"}
+{"type":"text","text":"framing, source ceiling, chronological splits, exactness requirements,"}
+{"type":"text","text":"economics, promotion gate, and kill condition from"}
+{"type":"text","text":"`docs/wikiback_incoming_anchor_context_qh0_plan.md`."}
+{"type":"break"}
+{"type":"text","text":"The existing recovered dictionary and inverse backend remain the bound runtime"}
+{"type":"text","text":"inputs. The gate remains an opening-10M trace-level experiment and receives no"}
+{"type":"text","text":"forecast credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Corrected Cblind invariant"}
+{"type":"break"}
+{"type":"text","text":"The parent stored completed blind-control rows as:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"(page_ordinal, snapshot)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"That cannot prove that a chosen source has a normalized title key distinct"}
+{"type":"text","text":"from the current title. Opening 10M contains 46 repeated normalized title keys"}
+{"type":"text","text":"covering 92 title rows, so ordinal inequality is not key inequality."}
+{"type":"break"}
+{"type":"text","text":"Version 2 stores:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"(page_ordinal, normalized_title_key, snapshot)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Before support matching, Cblind removes every row satisfying:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"source_title_key == current_title_key"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"It then applies the unchanged capacity, nearest unique-count bit-length, and"}
+{"type":"text","text":"earliest-ordinal selection rule. Every selected source must satisfy an explicit"}
+{"type":"text","text":"key-inequality assertion. Page-wide deactivation remains unchanged when a"}
+{"type":"text","text":"distinct-key blind source or Cprior cannot supply Wfull's unique count."}
+{"type":"break"}
+{"type":"field","key":"The source wrapper configuration is idempotent","space":" ","value":"repeated same-process"}
+{"type":"text","text":"preflight and entry-point calls must not duplicate or change the counted source"}
+{"type":"text","text":"file list, config bytes, or source allowance."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Additional exact receipts"}
+{"type":"break"}
+{"type":"text","text":"Bind into the machine digest:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"every completed source ordinal and normalized title key;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"every Cblind query's current title key and reference support;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"every same-key source ordinal and key excluded before support matching;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"every selected source ordinal and normalized title key;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"selected-source count and selected-source key-violation count."}
+{"type":"break"}
+{"type":"text","text":"Require repeated encoder and decoder machine receipts to agree exactly and:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Cblind selected source count                 > 0"}
+{"type":"code","text":"Cblind selected source key violations        == 0"}
+{"type":"code","text":"Cblind key-guard replay                       exact"}
+{"type":"code","text":"Cblind query and selection digests            identical"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"These conditions enter the causal/exact gate. A violation is malformed"}
+{"type":"text","text":"evidence, not a compression rejection. Missing receipts, an unexercised blind"}
+{"type":"text","text":"selector, malformed digests, unequal query or selection digests, or an"}
+{"type":"text","text":"unexpected encoder/decoder receipt count must raise and exit nonzero before a"}
+{"type":"text","text":"scientific `REJECT` or `AUTHORIZED_DISTANT_REPLAY` can be published. The"}
+{"type":"text","text":"wrapper suppresses the inherited v1 verdict until validation; a failure"}
+{"type":"text","text":"atomically replaces the provisional decision with `MALFORMED_EVIDENCE`, a null"}
+{"type":"text","text":"scientific verdict, and all authorizations false before raising."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Versioned artifacts"}
+{"type":"break"}
+{"type":"text","text":"Use distinct identities:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"frame magic       WIKIBK2"}
+{"type":"code","text":"config schema     wikiback_incoming_anchor_context_config_v2"}
+{"type":"code","text":"decision schema   wikiback_incoming_anchor_context_qh0_decision_v2"}
+{"type":"code","text":"tool              tools/wikiback_incoming_anchor_context_cblind_keyguard_qh0_v2.py"}
+{"type":"code","text":"result            results/wikiback_incoming_anchor_context_cblind_keyguard_qh0_v2/"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The counted source bundle includes this delta plan and wrapper, the preserved"}
+{"type":"text","text":"v1 plan and implementation used as the common codec substrate, and every"}
+{"type":"text","text":"direct donor already charged by v1."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Execution order"}
+{"type":"break"}
+{"type":"text","text":"Do not launch while NNCP owns `/tmp/enwiki9-heavy.lock`. After NNCP reaches a"}
+{"type":"text","text":"terminal receipt, re-run the source/input/output preflight and enqueue or run"}
+{"type":"text","text":"exactly one candidate-specific v2 adaptive job. Do not requeue v1."}

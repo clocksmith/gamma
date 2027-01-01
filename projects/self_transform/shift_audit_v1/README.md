@@ -8,7 +8,7 @@ These experiments are separate from the reviewed Self-Transform manuscript. They
 
 At the fork both learners inherit the same ridge fit. After each batch one refreshes the full inverse curvature used to update the fit. The other keeps the fork's inverse and continues stepping with a declining multiplier. Would refreshing reduce cumulative next-batch squared loss by at least 2%? An auditor reviewing a fixed record can answer without recovering each weight vector exactly.
 
-Within a block, one factorization at each end encloses every intermediate inverse. Use those factors to estimate many fits together, then turn the remaining residual into lower and upper bounds on total loss. If the interval straddles the threshold, replay the stream and charge that time. See the [derivation, assumptions and comparison with prior work](audit/BOUND.md) and [frozen implementation](audit/fast.py).
+Within a block, one factorization at each end encloses every intermediate inverse. Use those factors to estimate many fits together, then turn the remaining residual into lower and upper bounds on total loss. If the interval straddles the threshold, replay the stream and charge that time. See the [derivation, assumptions and comparison with prior work](audit/BOUND.doc.jsonl) and [frozen implementation](audit/fast.py).
 
 For example, on mnist_01 the independent reference measured 5,321.60 loss against 5,347.58 fixed. A 2% win required at most 5,240.63. The audit bounded loss below by 5,260.22, already too high to win. Both learners had seen exactly the same examples.
 
@@ -30,8 +30,8 @@ One Apple Silicon Mac, CPU, seven repetitions after warmup. Ratios are medians o
 
 The fastest comparison was the hindsight bound plus exact prefix corrections on nine digit streams, direct Cholesky on three and block Woodbury on all 12 phone streams. Minimum audit speedups were 1.390× and 1.356× respectively. All 24 interval decisions matched the independent full solves within the frozen numerical checks. Neither host portability nor a floating-point proof follows. Results are conditional on twelve overlapping streams per dataset. They are not 24 independent datasets or general speed guarantees.
 
-- [Cumulative protocol](audit/PROTOCOL.md), [freeze](audit/FREEZE.sha256), [raw timings](audit/first/results.json), [alternative Woodbury times and bounds](audit/first/additional.json), [independent verdict](audit/first/verdict.json).
-- [Sliding protocol](window/PROTOCOL.md), [freeze](window/FREEZE.sha256), [timings and bounds](window/first/results.json), [fused baseline](window/first/extra.json), [independent verdict](window/first/verdict.json).
+- [Cumulative protocol](audit/PROTOCOL.doc.jsonl), [freeze](audit/FREEZE.sha256), [raw timings](audit/first/results.json), [alternative Woodbury times and bounds](audit/first/additional.json), [independent verdict](audit/first/verdict.json).
+- [Sliding protocol](window/PROTOCOL.doc.jsonl), [freeze](window/FREEZE.sha256), [timings and bounds](window/first/results.json), [fused baseline](window/first/extra.json), [independent verdict](window/first/verdict.json).
 
 ### Where it stops helping
 
@@ -56,4 +56,4 @@ The two simple comparisons clear 2%. The stronger controls do not. This closes t
 
 All four correction arms restored the 16-bit readout after both predictions for 643 users (5,144 vector checks, 471,096 coordinates). The base vector and scratch buffers were retained for verification. The test did not reverse the population learner, train a language model, establish savings from rollback or test retention on earlier users. The full process recorded 151,519,232 bytes high-water RSS on macOS. Cloud/API spend was zero for all studies.
 
-[Ratings protocol](PROTOCOL.md) · [Freeze](FREEZE.sha256) · [Results](results/score.json) · [Timing](results/frozen.timing.json) · [Replay all studies and dataset credits](REPLAY.md)
+[Ratings protocol](PROTOCOL.doc.jsonl) · [Freeze](FREEZE.sha256) · [Results](results/score.json) · [Timing](results/frozen.timing.json) · [Replay all studies and dataset credits](REPLAY.doc.jsonl)

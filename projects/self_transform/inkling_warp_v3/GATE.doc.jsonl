@@ -1,0 +1,19 @@
+{"type":"document","version":1,"sha256":"b2b51898d9a2f2e781086bb8bfa7b64155f1bc817bf572a3e0e415a6f9faf1c8","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"IQ03 GPU replay gate"}
+{"type":"break"}
+{"type":"text","text":"Development replay of the 48 known v2 records at 9d3f243c9. No new holdout."}
+{"type":"text","text":"Use four archived supports per packet, entry and interior positions only,"}
+{"type":"text","text":"original coefficients calibrated with the twelve-term norm at +0.25."}
+{"type":"text","text":"No grid or retuning. Require at least 30/48 exact original-contract answers"}
+{"type":"text","text":"combined, no lost base arithmetic controls, and a clean answer of 36 on"}
+{"type":"text","text":"the known quote leak for both packets. Report native vs Q16 drift separately."}
+{"type":"text","text":"Require packets under 460 bytes and exact recovery of codes, scales and"}
+{"type":"text","text":"FP16 device views plus one reset answer per task. Both standalone undos"}
+{"type":"text","text":"must finish under 3000 ms including regeneration and digest verification."}
+{"type":"text","text":"Report resident factor switches separately. Stop before new tasks if any"}
+{"type":"text","text":"condition fails. A pass permits further experiments only."}
+{"type":"break"}
+{"type":"text","text":"Use the pinned model on Jupiter at zero cloud spend. Interrupt for live"}
+{"type":"text","text":"provider activity. Resume the same manifest by reloading a clean session,"}
+{"type":"text","text":"retaining every finished answer and checking identical packets across"}
+{"type":"text","text":"restarts. Any runtime repair requires a new hash and explicit record."}

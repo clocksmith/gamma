@@ -1,6 +1,6 @@
 # Closed-Form Reversible Per-Layer MLP LoRA Reconfiguration Study v4 (`query_swiglu_fastweight_v4`)
 
-Charter: [CATSCAN.md](CATSCAN.md) | Core Protocol Lock (`Commit 1`: `a2d9988e8`): [protocol_v4.json](protocol_v4.json) | Receipts: [doppler_gemma3_270m_v4.json](../../../.work/query-swiglu-fastweight-v4/doppler_gemma3_270m_v4.json), [doppler_qwen35_08b_v4.json](../../../.work/query-swiglu-fastweight-v4/doppler_qwen35_08b_v4.json)
+Charter: [CATSCAN.md](CATSCAN.doc.jsonl) | Core Protocol Lock (`Commit 1`: `a2d9988e8`): [protocol_v4.json](protocol_v4.json) | Receipts: [doppler_gemma3_270m_v4.json](../../../.work/query-swiglu-fastweight-v4/doppler_gemma3_270m_v4.json), [doppler_qwen35_08b_v4.json](../../../.work/query-swiglu-fastweight-v4/doppler_qwen35_08b_v4.json)
 
 > **Track B1 Verdict (`N = 96` Non-Copy Tasks/Model, Unpooled Exact Two-Sided McNemar): Globally NOT MET (Model- and Target-Width-Dependent).**
 >
@@ -50,7 +50,7 @@ the compiler anchors on the internal `-` or `/` of those answers instead of `=>`
   1. Single-pass `_prefillToHidden` + `computeLogits` across every arm (`max_abs_logit_diff(zero_lora, base) == 0.0` on all `96/96` tasks per model).
   2. Wall-clock `setup_ms` starts prior to GPU `ffn_act` / hidden-state capture and buffer readback (`1,212.5 ms`/specialty = `151.6 ms`/query amortized on `Gemma-3-270M-IT`; `3,722.8 ms`/specialty = `465.3 ms`/query amortized on `Qwen3.5-0.8B`).
   3. Zero string/regex shortcuts (`enable_string_heuristics = false`; standalone [regex_baseline_v4.py](regex_baseline_v4.py) scores `0/96 = 0.0% <= 50%`).
-  4. Apple MPS `PyTorchEngine` fix: `gamma/engines/native/pytorch_engine.py` defaults to `attn_implementation="eager"` when `fastweight=True` on MPS to prevent PyTorch `sdpa` `bfloat16` `q_len=1` token-`0` corruption. (Stock `Qwen/Qwen3-0.6B` PyTorch weights are not locally provisioned on this host; per [GEMINI.md](../../../GEMINI.md), weights are not auto-downloaded.)
+  4. Apple MPS `PyTorchEngine` fix: `gamma/engines/native/pytorch_engine.py` defaults to `attn_implementation="eager"` when `fastweight=True` on MPS to prevent PyTorch `sdpa` `bfloat16` `q_len=1` token-`0` corruption. (Stock `Qwen/Qwen3-0.6B` PyTorch weights are not locally provisioned on this host; per [GEMINI.md](../../../GEMINI.doc.jsonl), weights are not auto-downloaded.)
 
 ## Primary Per-Model Results (`N = 96` Unseen Non-Copy Tasks Each, `seed = 1040001`)
 

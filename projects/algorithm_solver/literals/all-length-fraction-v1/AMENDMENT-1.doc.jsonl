@@ -1,0 +1,58 @@
+{"type":"document","version":1,"sha256":"97aac4d0b066e3088c0b21a595dcce919843910160283954ae643d144fbc4598","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Prelaunch amendment 1: occurrence construction and independent replay"}
+{"type":"break"}
+{"type":"text","text":"2026-10-23, after freeze `1465cdaff`, before any item28 corpus run. Claude's"}
+{"type":"text","text":"review approved the mathematical scope but found a feasibility issue: the"}
+{"type":"text","text":"inherited builders construct and hash a fresh substring at every possible"}
+{"type":"text","text":"length. Removing the length ceiling can make their character-copy work quadratic"}
+{"type":"text","text":"in the maximum length per starting position. This amendment changes occurrence"}
+{"type":"text","text":"enumeration only. The source population, pool, bans, seed union, capacity,"}
+{"type":"text","text":"objective, optimizer updates, predictions, core0/core1 allocation and all budgets"}
+{"type":"text","text":"remain as frozen. No corpus probe preceded this amendment."}
+{"type":"break"}
+{"type":"text","text":"`fraction-capacity-v1/dual.py` is byte-for-byte unchanged. `occurrence.py` provides"}
+{"type":"text","text":"a subclass whose constructor traverses a dictionary prefix trie from each start,"}
+{"type":"text","text":"stopping at the first absent prefix. It emits the same edges in sorted program,"}
+{"type":"text","text":"start and end order, with identical optional occurrence IDs, entry IDs and costs."}
+{"type":"text","text":"It inherits the old floating shortest-path method and integer backward"}
+{"type":"text","text":"certificate method unchanged. `run.py` binds this subclass into the inherited"}
+{"type":"text","text":"optimizer instead of the substring-slicing constructor."}
+{"type":"break"}
+{"type":"text","text":"The independent verifier uses a separately implemented Aho-Corasick automaton"}
+{"type":"text","text":"with failure links, output links and memoized sparse transitions. It never calls"}
+{"type":"text","text":"the graph constructor or its prefix traversal. A first pass counts optional"}
+{"type":"text","text":"matches at each start; prefix sums assign their offsets in the stored multiplier"}
+{"type":"text","text":"vector. A second pass visits matches by increasing end, consuming each start's"}
+{"type":"text","text":"multipliers in increasing end order. Every predecessor distance is already final,"}
+{"type":"text","text":"so this is a forward DAG shortest path with Python integers. Mandatory matches"}
+{"type":"text","text":"consume no multiplier. All entry sums and the top256 subtraction are exact."}
+{"type":"text","text":"Program boundaries reset the automaton and offsets; leftover/missing/negative"}
+{"type":"text","text":"multipliers or incomplete coverage fail closed."}
+{"type":"break"}
+{"type":"text","text":"For total pattern bytes P, text bytes N, matches E, maximum pattern length L and"}
+{"type":"text","text":"alphabet size A, the graph constructor takes O(P + N*L + E) time in the worst"}
+{"type":"text","text":"case, with no substring copies or repeated substring hashing. It stores O(P+N+E)"}
+{"type":"text","text":"items, including the original graph's occurrence-order receipt. The independent"}
+{"type":"text","text":"verifier uses O(P*A + N + E + K log K) time, where K is the pool size; A is at"}
+{"type":"text","text":"most96 for the frozen ASCII sources. Its storage is O(P*A + N + K), in addition"}
+{"type":"text","text":"to the input multiplier vector. Sparse transition caching and output links avoid"}
+{"type":"text","text":"copying every state's complete output list or materializing occurrence tuples."}
+{"type":"text","text":"These bounds do not remove the explicit pool's own potentially large output or"}
+{"type":"text","text":"prove a run will fit the budget. The existing8GiB/worker and2400-second global"}
+{"type":"text","text":"failure behavior remains authoritative; no pool truncation is introduced."}
+{"type":"break"}
+{"type":"text","text":"Four new synthetic tests compare150 randomized old/new graphs, exact occurrence"}
+{"type":"text","text":"order, shortest paths and four integer certificates per case. They also compare"}
+{"type":"text","text":"100 independently brute-forced match sets, long repeated prefixes through159"}
+{"type":"text","text":"characters, mixed mandatory multi-character entries, arbitrary-size integer"}
+{"type":"text","text":"penalties, Unicode/NUL data and fail-closed missing coverage/multiplier vectors."}
+{"type":"text","text":"The six pool tests and five unchanged dual tests also pass. No source/case corpus"}
+{"type":"text","text":"was used. Compile/import/help and regenerated code identities precede launch."}
+{"type":"break"}
+{"type":"text","text":"Reporting binds the same adapter, independently reconstructs the full pool,"}
+{"type":"text","text":"checks its exact order/hash, then uses the Aho-Corasick forward verifier and"}
+{"type":"text","text":"replays every packet and cost. It also rechecks pinned item13 qualification"}
+{"type":"text","text":"source hashes. Reporting performs no multiplier search. The amended contract"}
+{"type":"text","text":"pins this document, adapter/tests and updated run/builder; it records the original"}
+{"type":"text","text":"freeze commit and dual hash. Root review, push and Claude's amendment review are"}
+{"type":"text","text":"required before launch. No result or claim is added by this amendment."}

@@ -1,0 +1,103 @@
+{"type":"document","version":1,"sha256":"cf5a162ee3bb31cccbb9069f15f6e90fbbc52c043e45f0b34aff7079307cbb90","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Exact enumerative grammar costs"}
+{"type":"break"}
+{"type":"text","text":"`tools/dualstream_enumerative_v1.py` stores each existing serialized grammar"}
+{"type":"text","text":"section as multiset ranks over byte symbols in fixed 4096-byte chunks. It does"}
+{"type":"text","text":"not select a new grammar. It preserves the exact graph through the existing"}
+{"type":"text","text":"fixed-program adapter; old and tokenized argument formats remain explicit."}
+{"type":"break"}
+{"type":"text","text":"For counts c with sum n, M = n! / product(c!) is computed using integer binomial"}
+{"type":"text","text":"coefficients. A rank in [0,M) occupies `((M-1).bit_length()+7)//8` bytes. M=1"}
+{"type":"text","text":"therefore uses zero rank bytes; M=256 uses one. Fenwick counts implement the"}
+{"type":"text","text":"lexicographic interval update and its inverse with integer arithmetic."}
+{"type":"break"}
+{"type":"text","text":"The decoder reads sorted positive counts for each bounded chunk, rejects"}
+{"type":"text","text":"invalid ranks and lengths, and reconstructs every section. A private copy of"}
+{"type":"text","text":"the existing interpreter accepts these raw sections. Token arguments have an"}
+{"type":"text","text":"explicit bounded conversion to whole-argument references. Existing modules and"}
+{"type":"text","text":"sealed files are unchanged. Grammar expansion retains backward-only references,"}
+{"type":"text","text":"argument consumption, output limits and per-frame raw SHA256 checks."}
+{"type":"break"}
+{"type":"field","key":"Every actual byte belongs to one category","space":" ","value":"literal-definition, grammar-program,"}
+{"type":"text","text":"structure, content or argument rank bytes; count tables; stream lengths; or"}
+{"type":"text","text":"archive/frame headers. Exceptions in these existing representations are literal"}
+{"type":"text","text":"bytes; there is no additional exception stream. Raw dictionary lengths are"}
+{"type":"text","text":"diagnostics, never charged again after their encoded bytes are counted."}
+{"type":"break"}
+{"type":"text","text":"The executable certificate checks the sum against the realized archive length."}
+{"type":"text","text":"Adding a complete counted package C could certify a specific full-corpus size;"}
+{"type":"text","text":"neither this conditional statement nor a prefix receipt proves C+archive <=99M."}
+{"type":"text","text":"The package inventory separates encoder adapters, decoder source and unresolved"}
+{"type":"text","text":"runtime/license/distribution accounting. Source-archive repeats prove fixed"}
+{"type":"text","text":"serialization only, not fresh grammar-discovery determinism."}
+{"type":"break"}
+{"type":"text","text":"The frozen comparison uses unchanged plain Deflate P, old grammar Deflate B,"}
+{"type":"text","text":"enumerative B sections E, the same B graph with token arguments T, and plain"}
+{"type":"text","text":"byte enumeration R. All use identical raw frame boundaries. The old selected"}
+{"type":"text","text":"program contains twelve repeated-argument references, preserved by B/E/T."}
+{"type":"text","text":"T tests argument storage; it does not add or remove bindings."}
+{"type":"break"}
+{"type":"text","text":"Run synthetic correctness with:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 -B -m unittest discover -s tests -p 'test_dualstream_enumerative*.py' -v"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The published v3 candidate invokes `tools/dualstream_enumerative_gate_v3.py`"}
+{"type":"text","text":"through the existing adaptive queue. The direct codec interface is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/dualstream_enumerative_v1.py encode selected.d2g archive.d2e --storage old"}
+{"type":"code","text":"python3 tools/dualstream_enumerative_v1.py decode archive.d2e restored.raw"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"No dependencies are installed. Definitions, counts and exceptional bytes are"}
+{"type":"text","text":"transmitted. Decoder access to the selected archive or raw input is unnecessary."}
+{"type":"text","text":"This diagnostic enumerates serialized bytes, not token-level source sequences;"}
+{"type":"text","text":"it establishes no optimality theorem for the representation."}
+{"type":"break"}
+{"type":"text","text":"The supplied [Cover reference](https://doi.org/10.1109/TIT.1973.1054929)"}
+{"type":"text","text":"attributes enumerative coding; this implementation's exact size identity and"}
+{"type":"text","text":"inverse are checked locally. The [contest rules](https://hutter1.net/prize/hrules.htm)"}
+{"type":"text","text":"also require executable verification and count the chosen package/option form,"}
+{"type":"text","text":"including applicable separate encoder/decoder multiplicities. Their accounting"}
+{"type":"text","text":"must be resolved before treating C as a complete prize-facing package."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Opening250KB result"}
+{"type":"break"}
+{"type":"text","text":"The [closed corpus receipt](../operations/provenance/dualstream_enumerative_terminal_20260907.json)"}
+{"type":"text","text":"records all fifteen successful phases under the published v3 job:"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Complete archive bytes "]}
+{"type":"alignment","cells":[" --- "," ---: "]}
+{"type":"row","cells":[" Plain Deflate P "," 89,041 "]}
+{"type":"row","cells":[" Fixed grammar Deflate B "," 102,492 "]}
+{"type":"row","cells":[" Same grammar enumerative E "," 140,524 "]}
+{"type":"row","cells":[" Same graph, token arguments T "," 141,295 "]}
+{"type":"row","cells":[" Plain byte enumeration R "," 160,547 "]}
+{"type":"break"}
+{"type":"text","text":"Every arm independently reconstructs the exact 250,000 raw bytes and repeats"}
+{"type":"text","text":"from its fixed source. E/T preserve B's program graph; their decoded serialized"}
+{"type":"text","text":"section hashes match the encoder. B/E/T each retain twelve repeated-argument"}
+{"type":"text","text":"references in the third frame. The initial frozen-plan annotation and synthetic"}
+{"type":"text","text":"review incorrectly generalized zero bindings from the newer selected grammar"}
+{"type":"text","text":"to B's old selection. Those records remain unchanged; this explicit correction"}
+{"type":"text","text":"does not change the stored program, controls or measured differences."}
+{"type":"break"}
+{"type":"text","text":"E's rank payload alone is 128,666 bytes, already larger than B's entire 102,492"}
+{"type":"text","text":"bytes. Eliminating its count tables and headers cannot make these fixed ranks"}
+{"type":"text","text":"beat B. This is a bound on this transmitted representation and chunk policy,"}
+{"type":"text","text":"not all enumerative or grammar codecs. E adds 38,032 complete bytes over B."}
+{"type":"break"}
+{"type":"text","text":"T saves 33,580 literal-definition rank bytes but adds 34,216 argument rank"}
+{"type":"text","text":"bytes, 132 count-table bytes and three stream-header bytes: a 771-byte loss."}
+{"type":"text","text":"Programs, structure and content ranks remain unchanged."}
+{"type":"break"}
+{"type":"text","text":"The measured E serializer uses 0.840286281 CPU seconds; its independent decoder"}
+{"type":"text","text":"uses 0.92072695. The full guarded job records 34,979,840 peak cgroup bytes and"}
+{"type":"text","text":"10.0568 elapsed seconds, with no exceeded guards. Timing is diagnostic."}
+{"type":"text","text":"The experiment source union is 56,323 bytes; complete counted package remains"}
+{"type":"text","text":"unknown. Prior runner failures and their repairs remain immutable and separate."}
+{"type":"text","text":"Keep the evaluator; park this exact coding realization. A successor must change"}
+{"type":"text","text":"the transmitted representation or conditional coding, then measure its own"}
+{"type":"text","text":"complete bytes. No confirmation or larger gate is authorized by this loss."}

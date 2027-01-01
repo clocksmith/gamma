@@ -1,8 +1,8 @@
 # Carrying three-way choices through missing neighbors
 
-On the two prespecified harder profiles, the phase graph carried **1.29327** and **1.18115 bits per position** after spending four of every 604 words on the scheme identifier. The thresholds were 1.18 and 1.05 respectively. This is a capacity result on generated restrictions. The [physical screen](../phase_band/PLAN.md) must account separately for actual widths, program recovery and protection.
+On the two prespecified harder profiles, the phase graph carried **1.29327** and **1.18115 bits per position** after spending four of every 604 words on the scheme identifier. The thresholds were 1.18 and 1.05 respectively. This is a capacity result on generated restrictions. The [physical screen](../phase_band/PLAN.doc.jsonl) must account separately for actual widths, program recovery and protection.
 
-[Local theorem](PROOF.md) · [Why graph recovery works](GRAPH.md) · [Prospective comparison](CALIBRATE.md) · [Full rates](TABLES.md) · [How to check](REPLAY.md)
+[Local theorem](PROOF.doc.jsonl) · [Why graph recovery works](GRAPH.doc.jsonl) · [Prospective comparison](CALIBRATE.doc.jsonl) · [Full rates](TABLES.doc.jsonl) · [How to check](REPLAY.doc.jsonl)
 
 ## How much the graph contributed
 

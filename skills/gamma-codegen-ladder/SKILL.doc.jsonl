@@ -1,0 +1,102 @@
+{"type":"document","version":1,"sha256":"dab4a396a666a3a97279fd9eb3434aeff7278d41c46fb3d153d1b02305e7873f","eol":"\n"}
+{"type":"startMetadata"}
+{"type":"metadata","key":"name","space":" ","value":"gamma-codegen-ladder"}
+{"type":"metadata","key":"description","space":" ","value":"Run a controlled Gamma code-generation matrix when its tasks, languages, prompt levels, providers, temperatures, and run counts are explicitly supplied."}
+{"type":"endMetadata"}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"GAMMA Codegen Ladder"}
+{"type":"break"}
+{"type":"text","text":"Use for `tools/codegen-bench/` experiments where dimensions must stay comparable."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Prerequisites"}
+{"type":"break"}
+{"type":"text","text":"Supply the task or category, language set, prompt levels, provider/model, temperature,"}
+{"type":"text","text":"run count, comparison metric, and authorization for any paid or remote provider."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Procedure"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Enumerate supported axes and dry-run the exact supplied matrix."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Run the fixed baseline, then vary only the declared independent axis."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Validate raw artifacts and regenerate the report without changing the benchmark"}
+{"type":"text","text":"   question, prompts, or provider selection."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Axes"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Language: `js`, `ts`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Prompt level: `novice`, `intermediate`, `advanced`, `expert`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Provider/model"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Temperature and run count"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Task or category"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Workflow"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"List available tasks, categories, providers, and presets."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Dry-run the intended matrix."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Run a focused live matrix with fixed provider/model and temperature."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Expand one axis at a time."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Summarize pass rate, quality, latency, and variance from generated reports."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Commands"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"node tools/codegen-bench/index.js --help"}
+{"type":"code","text":"node tools/codegen-bench/index.js --list-presets"}
+{"type":"code","text":"node tools/codegen-bench/index.js --list-providers"}
+{"type":"code","text":"node tools/codegen-bench/index.js --list-categories"}
+{"type":"code","text":"node tools/codegen-bench/index.js --list-tasks"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"node tools/codegen-bench/index.js \\"}
+{"type":"code","text":"  --task fibonacci \\"}
+{"type":"code","text":"  --language js,ts \\"}
+{"type":"code","text":"  --prompt-level novice,expert \\"}
+{"type":"code","text":"  --dry"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"node tools/codegen-bench/index.js \\"}
+{"type":"code","text":"  --category foundations \\"}
+{"type":"code","text":"  --language js,ts \\"}
+{"type":"code","text":"  --prompt-level advanced,expert \\"}
+{"type":"code","text":"  --provider ollama-gpt-oss-20b \\"}
+{"type":"code","text":"  --temperature 0.0 \\"}
+{"type":"code","text":"  --runs 3"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"node tools/codegen-bench/index.js \\"}
+{"type":"code","text":"  --task expression-evaluator \\"}
+{"type":"code","text":"  --language js,ts \\"}
+{"type":"code","text":"  --prompt-level expert \\"}
+{"type":"code","text":"  --temperatures 0.0,0.5,1.0 \\"}
+{"type":"code","text":"  --provider ollama-qwen3-coder-30b \\"}
+{"type":"code","text":"  --runs 2"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Guardrails"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Compare JS and TS only at identical prompt/provider/temperature/run settings."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Separate deterministic rows from temperature sweeps."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Confirm provider availability before live runs."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Read correctness from the behavioral score and the separate `typeCheck` result. A task reported as `unscored` has no runnable check and is neither a pass nor a fail."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Validation"}
+{"type":"break"}
+{"type":"text","text":"Every compared row has identical axis values except the declared independent"}
+{"type":"text","text":"variable, includes its raw artifact, and appears in the regenerated report."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Stop Conditions"}
+{"type":"break"}
+{"type":"text","text":"Stop before running paid or remote providers without authorization. Stop comparison"}
+{"type":"text","text":"when prompts, providers, temperatures, run counts, or output parsing are not aligned."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Outputs"}
+{"type":"break"}
+{"type":"text","text":"Raw matrix artifacts and a report of the declared axis deltas, pass rate, latency, and"}
+{"type":"text","text":"variance."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Side Effects"}
+{"type":"break"}
+{"type":"text","text":"Runs provider/model workloads and writes benchmark artifacts. It does not choose the"}
+{"type":"text","text":"benchmark question, alter prompts, update leaderboards, or make product recommendations."}

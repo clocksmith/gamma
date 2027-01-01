@@ -1,0 +1,63 @@
+{"type":"document","version":1,"sha256":"fb3c109e03f7a7061b22a190299c36e513eea5efba384cd58e9eb4fef7837123","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Verification"}
+{"type":"break"}
+{"type":"text","text":"Run `bash verify.sh` in projects/self_transform/inkling_warp_v2 from a Gamma"}
+{"type":"text","text":"checkout with its sibling inkling_warp_v1 and inkling_cpu_v1 directories."}
+{"type":"text","text":"It needs Python 3 and Node 22. No model, network or accelerator is needed"}
+{"type":"text","text":"to verify the recorded results. The independent scorer checks JSON and"}
+{"type":"text","text":"paired decisions. The exporter validates the GPU deployment before handing"}
+{"type":"text","text":"predictions to the scorer. Run the case generator in a disposable copy of"}
+{"type":"text","text":"fresh to reproduce the two input files. The generation scripts"}
+{"type":"text","text":"`python3 -B mechanism.py` and `python3 -B diagnose.py` reproduce the"}
+{"type":"text","text":"standalone runners from v1. The test `node test.mjs` compiles packets in"}
+{"type":"text","text":"memory and compares them with packets.json."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Hardware replay"}
+{"type":"break"}
+{"type":"text","text":"Use only an isolated scratch environment following the [pinned GPU"}
+{"type":"text","text":"instructions](../inkling_warp_v1/REPLAY.md) with the same model, chat"}
+{"type":"text","text":"configuration, sibling adapter files and instrumented private Doppler"}
+{"type":"text","text":"installation. Keep the live provider idle check and DRM guard enabled."}
+{"type":"text","text":"Set MODEL to the local verified model directory and WATCH_GPU_PID to the"}
+{"type":"text","text":"live Reploid provider PID. Never run the editor in that process."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"For the fresh test, copy the v1 confirm.mjs, launch_fresh.sh, WALK.sha256,"}
+{"type":"text","text":"  walk.mjs and fresh/choices.json into a clean runtime directory preserving"}
+{"type":"text","text":"  paths. Use v2 DEPLOY.sha256 and fresh/prompts.jsonl. Do not put answer"}
+{"type":"text","text":"  keys there. Run `bash launch_fresh.sh`. On provider interruption, keep"}
+{"type":"text","text":"  completed rows and resume after verifying hashes and idle conditions."}
+{"type":"text","text":"  The archived first segment is the first 113 lines of fresh/responses.jsonl"}
+{"type":"text","text":"  including 108 predictions. Its digest is in checkpoint.sha256."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"For the CPU diagnostic, populate the filenames in CPU.sha256. The v1"}
+{"type":"text","text":"  first directory supplies verified.json and strict-range-string data,"}
+{"type":"text","text":"  inkling_cpu_v1 supplies cpu.py and expert.c, and inkling_warp_v1 supplies"}
+{"type":"text","text":"  tail_probe.py. Run `bash cpu.sh > matched.jsonl`. The failed initial"}
+{"type":"text","text":"  log under interrupted is excluded."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"For inverse replay, copy the listed INVERSE.sha256 files plus its manifest."}
+{"type":"text","text":"  Run `bash bounded.sh inverse inverse.jsonl`. Never splice partial runs."}
+{"type":"text","text":"  Reploid interrupted the first attempt after 19 writes. Its log remains in"}
+{"type":"text","text":"  interrupted. The complete run starts again from a new model load."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"For the factorial and quote probes use DIAG.sha256 and its files alongside"}
+{"type":"text","text":"  the runtime. Run `bash bounded.sh diagnose diagnose.jsonl`. Only the"}
+{"type":"text","text":"  strict specialist is used. Preserve completed outputs on provider use."}
+{"type":"text","text":"  The four-digit IDs encode template, carry, system and representation"}
+{"type":"text","text":"  in that order. The last two bits range from 00 (original instruction"}
+{"type":"text","text":"  and JSON) to 11 (new instruction and prose)."}
+{"type":"break"}
+{"type":"text","text":"The receipts establish equality only for the tested software, hardware and"}
+{"type":"text","text":"inputs. Lattice regeneration depends on stable prefix activations, rounding"}
+{"type":"text","text":"and an unchanged tokenizer. The demonstration text is recoverable from"}
+{"type":"text","text":"the packets. Use only shareable inputs."}
+{"type":"break"}
+{"type":"text","text":"For the original inverse and factorial launches, use the exact launcher"}
+{"type":"text","text":"and manifests under launch-v1, copied into the runtime root. Only the"}
+{"type":"text","text":"dispatch case for an additional diagnostic and its output-path guard"}
+{"type":"text","text":"changed afterward. The JS, data and check thresholds for the earlier"}
+{"type":"text","text":"runs are identical. The factorial process stopped on provider use after"}
+{"type":"text","text":"53 answers and resumed with the same files. Its first 66 lines hash to"}
+{"type":"text","text":"eba1522a368f33c58ef9e9d57a010fc3b899b3cd6365328ea0a3d6f9abe9d03b."}
+{"type":"break"}
+{"type":"text","text":"For the calibration experiment use the top-level bounded.sh and"}
+{"type":"text","text":"PROTECT.sha256 dependencies. Run `bash bounded.sh protect protect.jsonl`."}
+{"type":"text","text":"The builder `python3 -B protect.py` derives the source and controls from"}
+{"type":"text","text":"the factorial runner and v1. No served weights are edited."}

@@ -1,0 +1,49 @@
+{"type":"document","version":1,"sha256":"ecce4af8683f67561d960d2f85e7dbf162f323381720e30af92b0ef4769e3807","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"scale500-v1: frozen design"}
+{"type":"break"}
+{"type":"text","text":"Vocabulary search at scale on the frozen 500 ([population-500.json](../admission500-v1/evidence/population-500.json)),"}
+{"type":"text","text":"with shared-style rewrites of the 350 problems outside the first 150 and a held-out slice."}
+{"type":"text","text":"Owner-approved steps 3b and 3c ([MILESTONES.md](../MILESTONES.md#owner-decision-2026-10-22))."}
+{"type":"text","text":"[contract.json](contract.json) pins inputs, budgets, seeds and predictions. It was committed"}
+{"type":"text","text":"before any of the 350 rewrites was written and before any arm ran."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Treatment"}
+{"type":"break"}
+{"type":"text","text":"One shared-style rewrite per problem for the 350 outside the first 150, under the same procedure"}
+{"type":"text","text":"as [style150-v1](../style150-v1/FREEZE.md): [STYLE.md](../style150-v1/STYLE.md), at most 8 parity"}
+{"type":"text","text":"checks, one submission, strict parity with the admitted source on all frozen corpus cases,"}
+{"type":"text","text":"failures recorded and not replaced. Rewriters see no dictionary or measurement output."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Sources and arms (each at 128/7 and 256/8)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"P1: the first 150's style150 pool (998 alternatives plus 150 rewrites) and every other"}
+{"type":"text","text":"  problem's admitted source. P2: P1 plus the qualified rewrites of the 350."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"W1, W2: matched80-v3 local search on P1, P2 from the style150-v2 D dictionary; 120,000-trial cap."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"I2-s1..s5: seeded iterated local search from W2 (kick 4 at 128, 8 at 256; refill shortlist 24);"}
+{"type":"text","text":"  60,000 trials per seed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"H1, H2: P1, P2 fitted on the 400 training problems only (fallback alphabet, greedy refill, local"}
+{"type":"text","text":"  search; 60,000 trials), then measured unchanged on the 100 held-out problems. Held-out split:"}
+{"type":"text","text":"  sha256(`scale500-v1-heldout` + id), lowest 100."}
+{"type":"break"}
+{"type":"text","text":"The proposer is style150-v2's chosen-source hybrid (3/4 spans, 1/4 designed forms). The safety"}
+{"type":"text","text":"limit is 6 hours per arm. Every packet is decoded independently. Every arm reports the M1"}
+{"type":"text","text":"metrics on all 500 and per cohort."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"M1 gates (unchanged)"}
+{"type":"break"}
+{"type":"text","text":"400 of 500; at most 256 entries; median at most 32 and p95 at most 96 selections; at most 10% of"}
+{"type":"text","text":"selection bits from single-character entries; zero whole-solution entries; 128/7 and 256/8 compared."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"S1: at 256 entries, W2 uses at least 25% fewer selections than W1 on all 500."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"S2: on the held-out 100 at 256 entries, H2 uses at least 15% fewer selections than H1."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"S3: at least 4 of 5 ILS seeds at 256 entries improve on W2, with spread at most 1% of the median."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"S4: no arm meets M1 (median above 32 on all 500)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"S5: at least 300 of the 350 rewrites qualify."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Disclosure"}
+{"type":"break"}
+{"type":"text","text":"The runner was smoke-tested end to end with a 200-trial cap and no rewrites, for plumbing and"}
+{"type":"text","text":"timing (about 120 ms per exact trial on Jupiter). Those outputs were discarded. Only the trial"}
+{"type":"text","text":"caps were set after that run."}

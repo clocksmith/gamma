@@ -1,0 +1,49 @@
+{"type":"document","version":1,"sha256":"984e72cd2e00d2f86b2fa313206cff1ef15fb3a3b4086cd414d7c2deaf8800c4","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Reproduce the projection check"}
+{"type":"break"}
+{"type":"text","text":"Run `bash verify.sh` in this directory for the archived hashes, agreements, loss checks and table. For the exhaustive arithmetic and signed-word tests use `FULL_ALPHABET=1 bash verify.sh` on a little-endian system with Python, NumPy, a C11 compiler and shasum. The exhaustive test does not need the model. The 232 MB stream goes directly to a hash function."}
+{"type":"break"}
+{"type":"text","text":"For the nine real merges use an empty working directory, the provisioned 282-shard checkpoint and a recent x86 Linux CPU with GCC and native or compiler-emulated half-precision support. Set STUDY to the absolute path of projects/self_transform, MODEL to the weight directory containing manifest.json. The identifier in projection.py is mandatory. Use the same factors as the first three-update training run."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"set -euo pipefail"}
+{"type":"code","text":"n=\"$STUDY/inkling_warp_v11/native\""}
+{"type":"code","text":"cp \"$n\"/*.{py,c,h,sh,sha256,md} ."}
+{"type":"code","text":"cp \"$n\"/{first,second,exhaustive,observed,side}.json ."}
+{"type":"code","text":"cp \"$STUDY\"/inkling_warp_v10/{intake,appeal,release}.f32 ."}
+{"type":"code","text":"mv observed.json reference_projection.json"}
+{"type":"code","text":"mv side.json reference_side.json"}
+{"type":"code","text":"export CUDA_VISIBLE_DEVICES='' HIP_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1"}
+{"type":"code","text":"bash run_file.sh"}
+{"type":"code","text":"python3 -B - <<'PY'"}
+{"type":"code","text":"import json"}
+{"type":"code","text":"def data(f):return json.load(open(f))['rows']"}
+{"type":"code","text":"assert data('observed.json')==data('reference_projection.json')"}
+{"type":"code","text":"PY"}
+{"type":"code","text":"# Peak RSS is host-dependent. The sidecar lock includes the archived RSS field."}
+{"type":"code","text":"mv observed.json rerun.json"}
+{"type":"code","text":"cp reference_projection.json observed.json"}
+{"type":"code","text":"bash run_side.sh"}
+{"type":"code","text":"python3 -B - <<'PY'"}
+{"type":"code","text":"import json"}
+{"type":"code","text":"def data(f):return json.load(open(f))['rows']"}
+{"type":"code","text":"assert data('side.json')==data('reference_side.json')"}
+{"type":"code","text":"PY"}
+{"type":"code","text":"mv side.json rerun_side.json"}
+{"type":"code","text":"cp reference_side.json side.json"}
+{"type":"code","text":"sha256sum -c SIDE_CHECK.sha256"}
+{"type":"code","text":"python3 -B verify_matrices.py >matrix_replay.json"}
+{"type":"code","text":"python3 -B side_check.py >side_replay.json"}
+{"type":"code","text":"python3 -B - \"$n\" <<'PY'"}
+{"type":"code","text":"import json,sys,pathlib"}
+{"type":"code","text":"for name in ('matrix_replay.json','side_replay.json'):"}
+{"type":"code","text":"    old=json.loads((pathlib.Path(sys.argv[1])/name).read_text())"}
+{"type":"code","text":"    new=json.load(open(name))"}
+{"type":"code","text":"    for left,right in zip(old,new,strict=True):"}
+{"type":"code","text":"        if 'relative_error' in left:"}
+{"type":"code","text":"            assert abs(left.pop('relative_error')-right.pop('relative_error'))<1e-10"}
+{"type":"code","text":"        assert left==right"}
+{"type":"code","text":"PY"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The Python verifier separately reconstructs each installed hash using integer significands and exact source conversions. The second implementation of collision coding counts neighbors of each **known original** and enumerates the alphabet on every ambiguous coordinate. The C code starts with the **merged value** on undo. The two checks agree on every matrix's ordinary merged bytes, stream hash, number of saved bits and nearest-source error count. No model weights are in the repository."}

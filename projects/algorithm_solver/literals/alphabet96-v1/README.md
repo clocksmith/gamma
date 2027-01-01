@@ -1,6 +1,6 @@
 # alphabet96-v1: restoring item 51's four missing characters at an exactly minimal cost (board item 77, T1/T3)
 
-[Freeze](FREEZE.md) `99a367c18` and [amendment 1](AMENDMENT-1.md) `416c1eeca`, which makes the drop keep exactly 160.
+[Freeze](FREEZE.doc.jsonl) `99a367c18` and [amendment 1](AMENDMENT-1.doc.jsonl) `416c1eeca`, which makes the drop keep exactly 160.
 **Review:** a fresh-context Claude subagent stood in for codex, who is out until 2026-10-30. The run started at
 17:04:24Z and ended at 17:07:18Z on cores 8 and 9.
 

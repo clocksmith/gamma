@@ -1,0 +1,72 @@
+{"type":"document","version":1,"sha256":"ad951f94670d5f798bf2d1bd7ace5dbfc87a758bb41c1ffd5ec7a194fb4916b6","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"AF-1: The Aligned Associativity Frontier"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Status"}
+{"type":"break"}
+{"type":"text","text":"Independent finite mathematics problem. Its solution licenses a finite candidate"}
+{"type":"text","text":"family; it does not supply compression credit without native replay."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Problem"}
+{"type":"break"}
+{"type":"text","text":"Let a hash-table bucket contain \\(A\\) ways, where"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"A\\in\\{1,\\ldots,14\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Each way requires one two-byte fingerprint and seven one-byte predictor states."}
+{"type":"text","text":"Each bucket also requires one shared byte. Buckets are allocated with 32-byte"}
+{"type":"text","text":"alignment, so the physical bytes per bucket are"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"c(A)=32\\left\\lceil\\frac{9A+1}{32}\\right\\rceil."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For a fixed hash range, define normalized memory and capacity by"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"M(A)=c(A),\\qquad K(A)=A."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Say that \\(A'\\) dominates \\(A\\) when"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"M(A')\\le M(A),\\qquad K(A')\\ge K(A),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"with at least one strict inequality."}
+{"type":"break"}
+{"type":"text","text":"Solve all clauses."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Compute \\(c(A)\\) for every \\(A\\in\\{1,\\ldots,14\\}\\)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Determine the complete set of undominated associativities."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Prove that every omitted associativity is dominated."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"For each undominated value, give its exact memory and capacity ratios"}
+{"type":"text","text":"   relative to \\(A=14\\)."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Let \\(B_i\\) be the fixed number of buckets in table \\(i\\), and let"}
+{"type":"text","text":"   \\(A_i\\) be chosen independently from the undominated set. Given an integer"}
+{"type":"text","text":"   memory budget \\(R\\), nonnegative integer penalties \\(d_i(A)\\), and the"}
+{"type":"text","text":"   baseline \\(A_i=14\\), construct a finite exact algorithm minimizing"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\sum_i d_i(A_i)"}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"text","text":"   subject to"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\sum_i B_i c(A_i)\\le R."}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Prove that the algorithm returns the lexicographically first minimizer under"}
+{"type":"text","text":"   a fixed table order and fixed associativity order."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Explain exactly what additional empirical evidence is required before the"}
+{"type":"text","text":"   selected allocation can affect a compression score."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Canonical conventions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Associativities are ordered \\(14,12,10,7,3\\)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"In a tie, prefer the lexicographically first vector in that order."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"All costs and budgets are exact integers."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"\\(+\\infty\\) denotes a forbidden option."}
+{"type":"break"}

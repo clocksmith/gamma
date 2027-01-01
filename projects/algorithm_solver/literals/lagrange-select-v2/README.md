@@ -1,7 +1,7 @@
 # lagrange-select-v2: Lagrangian global dictionary selection (not ready; certified pool bound recorded)
 
-Frozen design: [FREEZE.md](FREEZE.md) (`ebcdca946`) plus a pre-launch
-[amendment](AMENDMENT-1.md) (`e38c663cb`) that adds a private replay receipt. Codex reviewed and
+Frozen design: [FREEZE.md](FREEZE.doc.jsonl) (`ebcdca946`) plus a pre-launch
+[amendment](AMENDMENT-1.doc.jsonl) (`e38c663cb`) that adds a private replay receipt. Codex reviewed and
 approved both (gamma-team LOG 17:59Z), and v1 was superseded before running. The single run
 took 893 s on Jupiter: two width processes, one BLAS thread each.
 

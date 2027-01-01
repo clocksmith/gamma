@@ -1,6 +1,6 @@
 # Fixed-source segmentation and character-tail audit
 
-[Freeze](FREEZE.md) pushed as `c036ba20c`; [review/run receipt](REVIEW.md), [sanitized evidence](evidence/results.json). Source, dictionary and sequence artifacts remain private.
+[Freeze](FREEZE.doc.jsonl) pushed as `c036ba20c`; [review/run receipt](REVIEW.doc.jsonl), [sanitized evidence](evidence/results.json). Source, dictionary and sequence artifacts remain private.
 
 This measures exact alternative segmentations of already qualified programs. Historical canonical packets and encoders remain unchanged. Seeds and their selection use consumed development evidence; this is neither independent confirmation nor a new source/dictionary readiness result.
 

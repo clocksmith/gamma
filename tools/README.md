@@ -35,7 +35,7 @@ Run from repository root with the project virtualenv activated.
 | `benchmark_model_speed.py` | Speed benchmarking across engines |
 | `comprehensive_benchmark.py` | Speed + quality metrics with report output |
 
-Benchmark canonical docs: [../docs/BENCHMARKING.md](../docs/BENCHMARKING.md)
+Benchmark canonical docs: [../docs/BENCHMARKING.md](../docs/BENCHMARKING.doc.jsonl)
 
 ### Mind Meld
 

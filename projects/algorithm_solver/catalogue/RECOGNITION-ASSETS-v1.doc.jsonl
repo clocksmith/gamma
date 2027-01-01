@@ -1,0 +1,99 @@
+{"type":"document","version":1,"sha256":"b734341bab09c3950a2c5b408c4ac6edc7613e59f76fd5dc412c658eaca2886a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Existing informal-recognition asset readiness"}
+{"type":"break"}
+{"type":"text","text":"This is a prerequisite inventory for goal1b, not a new model choice, encoder run,"}
+{"type":"text","text":"training job, threshold fit or recognition result. The exact-ID CLI works without"}
+{"type":"text","text":"these assets. Use `recognition_assets.py` in the **actual serving namespace**:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 -m projects.algorithm_solver.catalogue.recognition_assets \\"}
+{"type":"code","text":"  --lane-root /workspace/shared/deco/gamma/projects/algorithm_solver \\"}
+{"type":"code","text":"  --output /approved/recognition-assets-native.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The probe inspects exactly five model-side paths and four index paths, plus"}
+{"type":"text","text":"installed-distribution metadata for torch, transformers, numpy, safetensors and"}
+{"type":"text","text":"tokenizers. It imports none of those packages, opens no candidates/cases, does not"}
+{"type":"text","text":"load arrays/encoders, scans no directories, dumps no environment and downloads"}
+{"type":"text","text":"nothing. Default behavior stats weights/tokenizer/indexes and hashes only the"}
+{"type":"text","text":"three small auxiliary files (16MiB maximum each). Optional"}
+{"type":"text","text":"`--verify-model-hashes` streams only the two explicitly pinned files for SHA256;"}
+{"type":"text","text":"it still does not instantiate a model. Do not use that option merely to discover"}
+{"type":"text","text":"whether a missing file exists."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact root resolution"}
+{"type":"break"}
+{"type":"text","text":"Immutable public `algsolve/embed.py`, commit"}
+{"type":"text","text":"`32b0e46bc2909cde11659bc2927737791a4a28a1`, blob"}
+{"type":"text","text":"`c78d3de57d6f92bc529dd380603348e5eab0a280`, uses:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`ALGSOLVE_EMBEDDING_DIR` if present; no other environment variable is inspected"}
+{"type":"text","text":"   by this readiness probe."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Otherwise the literal default"}
+{"type":"text","text":"   `/home/x/.local/share/doppler/capsule-baselines/20260906/source-checkpoints/qwen-embedding-source-97b0c614`."}
+{"type":"break"}
+{"type":"text","text":"The pinned implementation calls `Path(...)` without `expanduser()`, automatic"}
+{"type":"text","text":"snapshot discovery or a second model location. An unset variable is different"}
+{"type":"text","text":"from an empty one. A `~` value is not shell-expanded when set as environment text."}
+{"type":"text","text":"Use an explicitly approved absolute path when provisioning the actual serving"}
+{"type":"text","text":"namespace; do not silently search other user homes or caches."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Required assets and provenance"}
+{"type":"break"}
+{"type":"text","text":"Repository/model identity is `Qwen/Qwen3-Embedding-0.6B` with these exact pins:"}
+{"type":"break"}
+{"type":"columns","cells":[" Exact filename "," Required SHA256 "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" `model.safetensors` "," `0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd` "]}
+{"type":"row","cells":[" `tokenizer.json` "," `def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a` "]}
+{"type":"break"}
+{"type":"text","text":"`config.json` and `tokenizer_config.json` govern AutoModel/AutoTokenizer behavior;"}
+{"type":"text","text":"`special_tokens_map.json` is an optional auxiliary asset whose presence/absence"}
+{"type":"text","text":"must be recorded. The legacy module does not pin hashes for these files. The"}
+{"type":"text","text":"probe records observed hashes but deliberately does not mark them verified:"}
+{"type":"text","text":"matching an independently approved original snapshot is still required. Do not"}
+{"type":"text","text":"invent auxiliary hashes from a current upstream release. Additional package-"}
+{"type":"text","text":"specific asset requirements must be established against the actual frozen runtime,"}
+{"type":"text","text":"not obtained by allowing `from_pretrained` to fetch missing pieces."}
+{"type":"break"}
+{"type":"text","text":"The legacy approved library binds serving Python code, judge files, run and"}
+{"type":"text","text":"threshold contracts, index artifacts and an optional runtime-environment manifest."}
+{"type":"text","text":"Record exact Python executable/version and installed package versions first;"}
+{"type":"text","text":"package metadata presence does not prove importability or numerical equivalence."}
+{"type":"text","text":"A complete frozen runtime/file hash manifest and matching index/encoder provenance"}
+{"type":"text","text":"remain necessary. The run contract's generative-model ROCm backend string is not"}
+{"type":"text","text":"proof of the CPU recognition runtime version."}
+{"type":"break"}
+{"type":"text","text":"Exact corpus index paths under the supplied lane root:"}
+{"type":"text","text":"`data/derived/corpus_embeddings.npy` and"}
+{"type":"text","text":"`data/derived/corpus_embedding_keys.json`. The separately inspected research"}
+{"type":"text","text":"alternatives are `index_embeddings.npy` and `index_embedding_keys.json`; they are"}
+{"type":"text","text":"not substitutes for the corpus population. No array payload is read in the"}
+{"type":"text","text":"readiness probe. Source-free key/identity metadata, exclusion closure and vector"}
+{"type":"text","text":"order/hash bindings must be supplied independently; do not read the legacy"}
+{"type":"text","text":"source-bearing corpus entries to establish them."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Observed sparse-exec namespace"}
+{"type":"break"}
+{"type":"text","text":"The checked Python was"}
+{"type":"text","text":"`/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3`,"}
+{"type":"text","text":"version3.12.14. `ALGSOLVE_EMBEDDING_DIR` was absent. All five exact model-side files"}
+{"type":"text","text":"and all four exact index paths were absent. Package metadata showed numpy2.3.5;"}
+{"type":"text","text":"torch, transformers, safetensors and tokenizers were not installed in this Python."}
+{"type":"text","text":"No model/index file size was verified, so no asset size or transfer estimate is"}
+{"type":"text","text":"claimed. This says nothing about another namespace on the same computer."}
+{"type":"break"}
+{"type":"text","text":"The native-dot probe is required before concluding the assets need provisioning."}
+{"type":"text","text":"If those exact native paths are also absent, the concrete blocker is the approved"}
+{"type":"text","text":"existing encoder snapshot (including matching auxiliary configuration), its frozen"}
+{"type":"text","text":"CPU runtime, and independently anchored safe index/key metadata. Provisioning or"}
+{"type":"text","text":"moving those assets requires the owner's selected approved source; this probe does"}
+{"type":"text","text":"not download weights or install packages automatically. Preserve the frozen score,"}
+{"type":"text","text":"margin and sibling gates listed in [KNOWN-SPEC-SERVICE-v1.md](KNOWN-SPEC-SERVICE-v1.md)."}
+{"type":"break"}
+{"type":"text","text":"Focused tests verify exact-path inspection, whitelisted override/default handling,"}
+{"type":"text","text":"no array/model loading, and mismatched synthetic bytes never being marked verified:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 -m unittest projects.algorithm_solver.catalogue.test_recognition_assets"}
+{"type":"endCode","marker":"```"}

@@ -1,0 +1,41 @@
+{"type":"document","version":1,"sha256":"2494ec1901b62a500c1cf1ee57eaca469bac45a39533205c59804331971a62e5","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"ELF Load-Image Equivalence Problem"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"independent constructive problem"}
+{"type":"field","key":"Version","space":" ","value":"`ELI-1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Given"}
+{"type":"break"}
+{"type":"text","text":"Let \\(E\\) and \\(E'\\) be finite ELF64 little-endian executable files for the"}
+{"type":"text","text":"same machine. Define the loader projection \\(\\Lambda(E)\\) to contain:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"ELF identification, type, machine, version, entry point, flags, program"}
+{"type":"text","text":"   header size, and program header count;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"every program header in order, excluding only its file offset;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"for each program header, the exact \\(p_{\\rm filesz}\\) payload bytes to which"}
+{"type":"text","text":"   its file offset points."}
+{"type":"break"}
+{"type":"text","text":"Section headers, section names, static symbols, and debug records are not in"}
+{"type":"text","text":"\\(\\Lambda\\)."}
+{"type":"break"}
+{"type":"text","text":"Assume:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"\\(\\Lambda(E)=\\Lambda(E')\\);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the operating system, arguments, environment, inputs, and shared libraries"}
+{"type":"text","text":"  are equal;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"execution is deterministic under those inputs;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the program does not inspect its own executable file, section table, static"}
+{"type":"text","text":"  symbols, debug records, inode metadata, or pathname-dependent file bytes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Prove that the initial loader-created virtual-memory image and entry point"}
+{"type":"text","text":"   are equal."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Prove that executions have equal state trajectories, output files, and exit"}
+{"type":"text","text":"   status."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Deduce identical compressor archives and decompressor outputs."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Construct a finite verifier for \\(\\Lambda(E)=\\Lambda(E')\\)."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Combine this result with EPT-1 and derive the exact counted package delta."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Explain why native archive identity and resource measurements remain"}
+{"type":"text","text":"   mandatory despite the theorem."}
+{"type":"break"}

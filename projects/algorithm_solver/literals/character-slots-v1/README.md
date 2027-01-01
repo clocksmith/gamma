@@ -1,6 +1,6 @@
 # Coverage-constrained character-slot selection
 
-[Freeze](FREEZE.md); [review/run receipt](REVIEW.md); [metadata evidence](evidence/results.json). Private sources, dictionaries and packets remain private.
+[Freeze](FREEZE.doc.jsonl); [review/run receipt](REVIEW.doc.jsonl); [metadata evidence](evidence/results.json). Private sources, dictionaries and packets remain private.
 
 Selected successor: **optional**. Optional retains 92 character entries and covers 100/100 validation programs. Adaptive consumed-development evidence; no M1 qualification or independent confirmation.
 

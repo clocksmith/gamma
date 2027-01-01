@@ -1,0 +1,209 @@
+{"type":"document","version":1,"sha256":"765f60a625e96c057f9217a9eebe542a5673c1213385e84a3fab78a22fcfa4e5","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"42: Joint quantile and character-fraction certificate, design draft"}
+{"type":"break"}
+{"type":"text","text":"2026-10-23. Inactive protocol and implementation, tested on synthetic inputs only. No private source,"}
+{"type":"text","text":"case, or multiplier artifact has been opened for this item. This is not an"}
+{"type":"text","text":"execution freeze. No corpus execution, dictionary search, promotion, or new"}
+{"type":"text","text":"population conclusion is authorized by these files."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question and population"}
+{"type":"break"}
+{"type":"text","text":"For the **same fixed 300 fit sources** as item 35, can any allowed flat dictionary"}
+{"type":"text","text":"of at most 256 entries simultaneously admit encodings with aggregate character"}
+{"type":"text","text":"fraction at most 10%, median selection count at most 32, and nearest-rank p95 selection"}
+{"type":"text","text":"count at most 96? Original R and item-13 naming remain separate fixed-source"}
+{"type":"text","text":"questions. The full substring pool, exact whole-source/body bans, all charged"}
+{"type":"text","text":"singletons, and lack of fallback are inherited unchanged from item 35. The"}
+{"type":"text","text":"method deliberately relaxes other requirements, so a positive certificate can"}
+{"type":"text","text":"exclude this named joint target; it cannot establish feasibility."}
+{"type":"break"}
+{"type":"text","text":"**This is not a necessary fit-only condition for the 400-program M1 cohort.**"}
+{"type":"text","text":"With all 100 validation programs compact, a 400-program median target only"}
+{"type":"text","text":"necessarily forces 100 fit programs to have at most 32 selections, and its p95"}
+{"type":"text","text":"target only necessarily forces 280 fit programs to have at most 96. Moreover,"}
+{"type":"text","text":"negative validation `10C-N` can offset positive fit `10C-N`. A fixed-300"}
+{"type":"text","text":"certificate therefore excludes neither M1 nor a 400/500-program target. Any"}
+{"type":"text","text":"future combined-population extension requires its own freeze and input access."}
+{"type":"break"}
+{"type":"text","text":"N counts dictionary selections (path edges), excluding Finish. Total actions"}
+{"type":"text","text":"are N+1 per program; the corresponding action median/p95 limits would be"}
+{"type":"text","text":"33/97. All caps below are selection caps; no threshold is changed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inherited dual and the joint extension"}
+{"type":"break"}
+{"type":"text","text":"Let `D` be the positive integer multiplier denominator. For an occurrence edge"}
+{"type":"text","text":"`o=(p,i,j)`, define `b(o)=9` for a singleton and `b(o)=-1` otherwise. For any"}
+{"type":"text","text":"complete collection of encodings, its integral objective is"}
+{"type":"text","text":"`F = sum b(o) = 10C-N`; fraction at most 10% is exactly `F <= 0`."}
+{"type":"text","text":"Item 35 supplies nonnegative integer `q[p,i,length_bin]`. Every occurrence gets"}
+{"type":"text","text":"its corresponding multiplier `q(o)`. Each allowed dictionary string `e` has"}
+{"type":"text","text":"weight `W_e=sum_{all occurrences of e} q(o)`. Let `T(q)` be the sum of the largest"}
+{"type":"text","text":"256 such weights, with the inherited exact piece multiplicities. If fewer than"}
+{"type":"text","text":"256 strings exist, use all of them."}
+{"type":"break"}
+{"type":"text","text":"For every legal dictionary and its paths, the sum of multipliers on *used*"}
+{"type":"text","text":"occurrences is at most the weight sum of its entries, hence at most `T(q)`."}
+{"type":"text","text":"Occurrences in one path cannot repeat the same start/end edge, and all"}
+{"type":"text","text":"multipliers are nonnegative. Consequently, for any family of admissible path"}
+{"type":"text","text":"collections `A`,"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"DF >= min_{paths in A} sum_o (D*b(o) + q(o)) - T(q)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The joint path family imposes the stated quantiles but otherwise allows every"}
+{"type":"text","text":"allowed substring independently. It remains a relaxation of all legal"}
+{"type":"text","text":"dictionaries satisfying those quantiles. Subtract the **original** `T(q)`;"}
+{"type":"text","text":"cardinality penalties below never change dictionary weights or the top-256"}
+{"type":"text","text":"calculation. If the integer numerator is `B`, publish `ceil(B/D)` as an integer"}
+{"type":"text","text":"lower bound on `F`. A positive lower bound excludes the fixed-300 joint target."}
+{"type":"text","text":"Zero or negative is inconclusive. No rounded dictionary is needed for this proof."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Option E: exact cardinality and exact median union"}
+{"type":"break"}
+{"type":"text","text":"Let `d_p(K)` be the minimum sum of `D*b+q` on a path for source `p` using at most"}
+{"type":"text","text":"`K` edges, and let `g_p` be the unrestricted minimum from item 35. Missing paths"}
+{"type":"text","text":"have infinite cost. Compute exact-cardinality layers up to 96 and take prefix"}
+{"type":"text","text":"minima; one rolling layer contains suffix costs for the previous cardinality."}
+{"type":"text","text":"Each of the 11 inherited length windows uses a heap of previous-layer endpoint"}
+{"type":"text","text":"costs. Expired endpoints are discarded; forbidden endpoints are temporarily"}
+{"type":"text","text":"removed and restored, preserving alternatives in overlapping future windows."}
+{"type":"text","text":"The unbounded 257+ bin and global exact bans remain active."}
+{"type":"break"}
+{"type":"text","text":"For 300 nonempty encodings with sorted positive integer counts `n_1..n_300`,"}
+{"type":"text","text":"the median condition is `n_150+n_151 <= 64`, not merely a single rank cap."}
+{"type":"text","text":"Together with `n_285 <= 96`, it is exactly the union over integers `a=1..32`"}
+{"type":"text","text":"of these four-category assignments:"}
+{"type":"break"}
+{"type":"columns","cells":[" Category "," Assigned programs "," Selection cap "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "]}
+{"type":"row","cells":[" Lower half "," 150 "," a "]}
+{"type":"row","cells":[" Upper middle "," 1 "," 64-a "]}
+{"type":"row","cells":[" Remaining p95 portion "," 134 "," 96 "]}
+{"type":"row","cells":[" Tail "," 15 "," unrestricted "]}
+{"type":"break"}
+{"type":"field","key":"Forward direction","space":" ","value":"choose `a=n_150`, and assign programs in sorted order."}
+{"type":"field","key":"Reverse direction","space":" ","value":"the assignment gives `n_150 <= a`, `n_151 <= 64-a`, and"}
+{"type":"text","text":"`n_285 <= 96`. The order of the first two caps is valid because `a <= 32`."}
+{"type":"field","key":"The tail is genuinely unrestricted","space":" ","value":"forcing all programs below 96 would make"}
+{"type":"text","text":"the exclusion unsound. Nonempty sources ensure `a>=1`."}
+{"type":"break"}
+{"type":"text","text":"For each `a`, solve the integer transportation problem using the four respective"}
+{"type":"text","text":"costs `d_p(a), d_p(64-a), d_p(96), g_p`; take the minimum over all 32 cases."}
+{"type":"text","text":"The prototype uses integral successive shortest augmenting paths, then checks"}
+{"type":"field","key":"an independent assignment dual","space":" ","value":"potentials `u_p,v_c` satisfy"}
+{"type":"text","text":"`u_p+v_c <= cost[p,c]`, and `sum u_p + sum quota_c*v_c` equals the assignment"}
+{"type":"text","text":"cost. This certifies exact assignment optimality without trusting its optimizer."}
+{"type":"text","text":"Subtracting `T(q)` gives the exact joint path-family bound at this fixed `q`."}
+{"type":"break"}
+{"type":"text","text":"Path work is 96 cardinality layers over source positions and 11 windows, with"}
+{"type":"text","text":"heap factors and ban-removal work, rather than enumerating the full substring"}
+{"type":"text","text":"pool. Path memory is rolling layers and heaps for one source plus multiplier"}
+{"type":"text","text":"storage and the 300-by-96 answer table. Assignment work is 32 transportation"}
+{"type":"text","text":"problems of 300 rows and four categories, each with 300 unit augmentations."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Option P: necessary quantile relaxation with integer penalties"}
+{"type":"break"}
+{"type":"text","text":"The exact median implies at least 150 programs have at most 32 selections. Together"}
+{"type":"text","text":"with p95, this gives a necessary three-category assignment with quotas"}
+{"type":"text","text":"`150 / 135 / 15` and caps `32 / 96 / unrestricted`. It is weaker than the exact"}
+{"type":"field","key":"median","space":" ","value":"150 counts equal to 32 followed by 150 counts equal to 33 satisfy this"}
+{"type":"text","text":"relaxation but have median 32.5."}
+{"type":"break"}
+{"type":"text","text":"For a finite grid of nonnegative integer penalties `t`, including zero, compute"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"g_p(t) = min_path sum_o (D*b(o) + q(o) + t)"}
+{"type":"code","text":"h_p(K) = max_t [g_p(t) - t*K]."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For every path with `N<=K`, `g_p(t)-tK <= sum(D*b+q)+t(N-K)"}
+{"type":"text","text":"<= sum(D*b+q)`. Thus `h_p(K) <= d_p(K)`. Inclusion of zero also guarantees"}
+{"type":"text","text":"`h_p(K) >= g_p(0)`, so even the finite grid cannot weaken item 35's bound."}
+{"type":"text","text":"Different programs and caps may choose different maximizing penalties; these"}
+{"type":"text","text":"are separate valid lower bounds before assignment and need no shared `t`."}
+{"type":"break"}
+{"type":"text","text":"Minimize total row cost using `h_p(32), h_p(96), g_p(0)` and the exact"}
+{"type":"text","text":"three-category quotas. A rolling integer DP tracks short count 0..150 and tail"}
+{"type":"text","text":"count 0..15; the medium count is the number of processed rows minus those two."}
+{"type":"text","text":"This costs at most `300*151*16*3` transitions and `151*16` states per layer."}
+{"type":"text","text":"Subtract the same `T(q)`. The result lies between the inherited unrestricted"}
+{"type":"text","text":"bound and Option E's exact joint bound. This is a proof oracle, not another"}
+{"type":"text","text":"weighted primal dictionary objective or a rerun of item 18."}
+{"type":"break"}
+{"type":"text","text":"An eight-value synthetic grid is pinned in `synthetic-contract.json`. A future"}
+{"type":"text","text":"corpus freeze must pin an explicit grid in the actual inherited denominator;"}
+{"type":"text","text":"the invented fixture's numerical scale is not a tuning result for item 35."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Public motivation and interpretation"}
+{"type":"break"}
+{"type":"text","text":"Item 35's public independently checked bounds were `-27266` for R and `-28259`"}
+{"type":"text","text":"for naming; its rounded proposals did not cover the cohort. Its public relaxed"}
+{"type":"text","text":"path diagnostics show many short edges. Those observations motivate testing"}
+{"type":"text","text":"whether selection-count constraints strengthen the dual, but establish neither a"}
+{"type":"text","text":"positive joint bound nor the quality of any new dictionary. Item 40's min-F"}
+{"type":"text","text":"repair asks for feasible witnesses and separately reports their N distribution;"}
+{"type":"text","text":"this proposal asks a complementary lower-bound question over the full pool."}
+{"type":"break"}
+{"type":"text","text":"Reusing each sealed item-35 multiplier once is an interpretable diagnostic:"}
+{"type":"text","text":"report old path term, joint path term, their difference, unchanged dictionary"}
+{"type":"text","text":"term, and final bound. Old multipliers were optimized for unrestricted paths;"}
+{"type":"text","text":"failure to certify at them is not evidence against the joint method. There is"}
+{"type":"text","text":"no claimed probability of a positive result. Neither source changes nor typed"}
+{"type":"text","text":"2c representations fall within this fixed-source flat scope."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Synthetic evidence and execution boundary"}
+{"type":"break"}
+{"type":"text","text":"`mechanism.py` contains only path and assignment mechanisms; `benchmark.py`"}
+{"type":"text","text":"constructs 300 invented strings totaling 75,000 characters with varied lengths,"}
+{"type":"text","text":"invented integer multipliers, and globally applied exact synthetic bans. The"}
+{"type":"text","text":"benchmark has no private-input argument or corpus loader. Its specification"}
+{"type":"text","text":"pins the fixture, code, Python binary and inherited public code contract. Each"}
+{"type":"text","text":"mode is restricted to one assigned core (P:4, E:5), 8 GiB address space, a"}
+{"type":"text","text":"115-second worker alarm and a 120-second hard external cap. It retains failures."}
+{"type":"text","text":"Results are synthetic complexity evidence only, not extrapolated corpus timing."}
+{"type":"break"}
+{"type":"text","text":"Focused tests compare capped paths with exhaustive paths on small invented"}
+{"type":"text","text":"strings, penalty bounds with those exact costs, assignment solvers with"}
+{"type":"text","text":"exhaustive assignments, and the median union with its direct rank definition."}
+{"type":"text","text":"The separate production and report implementations now bind source/q identities"}
+{"type":"text","text":"through a public-only pending contract, implement independent full-pool top-256"}
+{"type":"text","text":"and capped-path replay, and retain exact assignment primal/dual or Hall-cut"}
+{"type":"text","text":"receipts. The pending contract remains inactive; private execution requires"}
+{"type":"text","text":"root/Claude review and exact-match activation. No existing frozen item changes."}
+{"type":"break"}
+{"type":"field","key":"The component intent is preserved","space":" ","value":"this draft adds a bounded proof diagnostic"}
+{"type":"text","text":"and its synthetic checks, while leaving representation, qualification,"}
+{"type":"text","text":"population, protected-input and promotion boundaries unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Selected next protocol, following synthetic checks"}
+{"type":"break"}
+{"type":"text","text":"Both synthetic modes completed under the pinned caps. Exact cardinality paths"}
+{"type":"text","text":"took 14.635 s, the necessary assignment 0.060 s, and all 32 exact median"}
+{"type":"text","text":"assignments 1.751 s; total worker elapsed was 16.554 s and peak RSS 61,448 KiB."}
+{"type":"text","text":"The penalty mode took 3.707 s total and peak RSS 140,192 KiB. These are measured"}
+{"type":"text","text":"results for the invented fixture only; see `synthetic-exact.json` and"}
+{"type":"text","text":"`synthetic-penalty.json` and their shared specification hash. They establish"}
+{"type":"text","text":"mechanism feasibility at that synthetic size, not a corpus timing guarantee."}
+{"type":"break"}
+{"type":"text","text":"The selected main design is **Option E**. For each separately named source"}
+{"type":"text","text":"cohort, evaluate exactly six multipliers obtained from its sealed item-35 `q`:"}
+{"type":"text","text":"`floor(s*q)` for `s = 0, 1/4, 1/2, 1, 2, 4`. No optimizer, adaptive grid,"}
+{"type":"text","text":"deduplication-based omission, dictionary proposal, or source qualification is"}
+{"type":"text","text":"added. The denominator is unchanged. Every point independently satisfies weak"}
+{"type":"text","text":"duality; taking the largest conditional lower bound is valid. All six points"}
+{"type":"text","text":"in both cohorts must complete and replay before reporting a complete result."}
+{"type":"break"}
+{"type":"text","text":"Replay will use an independent per-cardinality segment tree, reconstruct global"}
+{"type":"text","text":"ban endpoints independently, and check exact assignment primal/dual receipts."}
+{"type":"text","text":"For every point it will also replay the unrestricted bound and report the"}
+{"type":"text","text":"necessary three-class diagnostic separately. The scale-one unrestricted bound"}
+{"type":"text","text":"must match item 35's public certificate. Proposed caps are one cohort worker"}
+{"type":"text","text":"on each of cores 4 and 5, 8 GiB per process, 1,200 seconds for the entire"}
+{"type":"text","text":"production job and a separate 1,200 seconds for independent replay. Actual"}
+{"type":"text","text":"launch remains subject to the new freeze and review."}
+{"type":"break"}
+{"type":"text","text":"Item-35 seed min-F encodings generally violate the quantile caps. They are"}
+{"type":"text","text":"**not** conditional feasible upper bounds: this protocol will neither assert"}
+{"type":"text","text":"that a conditional lower bound is below seed F nor publish a gap to seed F."}
+{"type":"text","text":"No new feasible witness or population qualification is produced."}

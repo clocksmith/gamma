@@ -1,0 +1,31 @@
+{"type":"document","version":1,"sha256":"507a09116f7f81d768a64370c36e8c7952a8484c9e80e3035ec6b92bc1d82742","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Problem BP-1: Fixed-Range Bucket Packing"}
+{"type":"break"}
+{"type":"text","text":"Consider a deterministic bucketed context table with \\(H=2^h\\) buckets."}
+{"type":"text","text":"Every bucket stores:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"\\(A\\) checksums of 16 bits each;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"\\(A\\) state records of seven bytes each;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"one byte encoding replacement history."}
+{"type":"break"}
+{"type":"text","text":"The allocator stores every bucket in a cell whose byte length is a multiple of"}
+{"type":"text","text":"\\(q=32\\). Hash reduction and bucket count must remain unchanged."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Prove the minimum possible cell length when no field is compressed or"}
+{"type":"text","text":"   shared."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Compute that length for \\(A=14\\) and \\(A=10\\)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Prove that changing only \\(A\\) and the cell length preserves the bucket"}
+{"type":"text","text":"   index of every lookup."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Give exact formulas for allocation reduction and retained entry capacity."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Prove that an encoder and decoder using the same deterministic replacement"}
+{"type":"text","text":"   rule remain inverse stream transducers, even though their predictions may"}
+{"type":"text","text":"   differ from the \\(A=14\\) system."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"State precisely which compression and runtime claims still require"}
+{"type":"text","text":"   execution."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen FXCM instance"}
+{"type":"break"}
+{"type":"text","text":"The full `ContextMap2` surface contains approximately 3,841 MiB of cells."}
+{"type":"text","text":"The historical decimal-memory overage at 100M is 720,203 KiB. Determine"}
+{"type":"text","text":"whether replacing 14-way, 128-byte cells by 10-way cells has enough nominal"}
+{"type":"text","text":"allocation leverage to cover that overage without reducing the bucket count."}

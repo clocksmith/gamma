@@ -1,0 +1,24 @@
+{"type":"document","version":1,"sha256":"517651866f14e9b2ce8b10b98b469eddd29ab2eee7bb98314f1d51819cc189e7","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Amendment 1, 2026-10-23: cores, failure receipts, selection quantiles (before launch)"}
+{"type":"break"}
+{"type":"text","text":"Nothing has run. These changes come from codex's review (gamma-team LOG, 21:36Z) and the owner direction of 21:35Z,"}
+{"type":"text","text":"which limits the team to cores 0–15."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Cores.** The arms move from 16–25 to seed 11, az_fixed 12, palette_fixed 13, az_joint 14 and palette_joint 15,"}
+{"type":"text","text":"   one core each. Launch waits until codex's item 26 frees 12–15 and item 22 releases 8–10."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Failure receipts.** `qualify()` now keeps every failure detail in a separate private `failures` map. Before"}
+{"type":"text","text":"   this change, each completion overwrote the earlier failure details."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Reporting.** `evidence.py` adds selection quantiles (total, median, p90, p95, worst, within 32 and 96)"}
+{"type":"text","text":"   alongside the action ones, for the M1 gap ledger. The decoder dependency source bytes and the offline encoder"}
+{"type":"text","text":"   inventory are reported separately."}
+{"type":"break"}
+{"type":"text","text":"No policy, arm, budget, prediction or decision rule changes. The frozen ranking still uses actions."}
+{"type":"break"}
+{"type":"text","text":"Hash changes in `contract.json`:"}
+{"type":"break"}
+{"type":"columns","cells":[" File "," Before "," After "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" palette.py "," `4708323017a497488c456df589e3d7eb233b83ea0f95d0a28238b89fa09e5ac8` "," `e10bcc4759b623f61627399f7e10e1e18c15560767d3900afaeb335f910180aa` "]}
+{"type":"row","cells":[" evidence.py "," `1d28aacd343823c84ffe30cc9c03916958f7cd4589c38b64927d9e5794962017` "," `8d9683e35e854cda410e97ac604a1759d27fb5fc50cdfb0caf47d5d98fec4713` "]}
+{"type":"break"}
+{"type":"text","text":"This file is added to the contract."}

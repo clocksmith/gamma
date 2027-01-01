@@ -1,0 +1,119 @@
+{"type":"document","version":1,"sha256":"afd128020435a638176b2530e4d4c5d2b72b924c403a8645359ac77e00fbf628","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Fixed-grammar execution-conditioned coding"}
+{"type":"break"}
+{"type":"text","text":"This development experiment tests prediction from decoder-known execution"}
+{"type":"text","text":"state. It preserves the selected D2GRAM01 graph, including its repeated argument"}
+{"type":"text","text":"references. It does not select new rules or alter argument bindings."}
+{"type":"text","text":"The earlier exact enumerative evaluator remains available and unchanged."}
+{"type":"break"}
+{"type":"text","text":"Ownership and the comparison are recorded in"}
+{"type":"text","text":"[the prospective plan](../operations/provenance/dualstream_event_v1_plan.json)."}
+{"type":"text","text":"Use the existing adaptive queue and"}
+{"type":"text","text":"[runner](../tools/dualstream_event_gate_v1.py) for the corpus gate; direct CLI"}
+{"type":"text","text":"commands below describe synthetic use, not an alternative admission route."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Comparison"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Input representation "," Storage/prediction "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" P "," Retained raw-byte baseline "," Original Deflate archive, exact diagonal "]}
+{"type":"row","cells":[" B "," Retained selected grammar "," Original Deflate archive, exact diagonal "]}
+{"type":"row","cells":[" R "," Original raw bytes "," New adaptive integer context coder "]}
+{"type":"row","cells":[" G "," Same selected graph as B "," Typed events and sequential context "]}
+{"type":"row","cells":[" X "," Same graph and event schedule as G "," Adds interpreter context "]}
+{"type":"break"}
+{"type":"text","text":"X must beat G, R and P before a fresh confirmation population is considered."}
+{"type":"text","text":"A passing implementation or smaller grammar dictionary alone grants no such"}
+{"type":"text","text":"transition. Every comparison uses the original independent raw frame partition."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Format and interpreter"}
+{"type":"break"}
+{"type":"text","text":"`D2EVENT1` has a 25-byte header: magic, arm identifier, frame capacity, frame"}
+{"type":"text","text":"count and raw length. Each frame has a 73-byte header carrying raw length,"}
+{"type":"text","text":"original grammar mode, payload length, raw SHA256 and graph SHA256."}
+{"type":"text","text":"The payload is one arithmetic event channel with explicit termination,"}
+{"type":"text","text":"lookahead and a 32-byte complete-state checksum."}
+{"type":"break"}
+{"type":"text","text":"Phrase definitions, template definitions and structure-rule definitions are"}
+{"type":"text","text":"decoded before their root uses. Each reference uses an alphabet bounded by"}
+{"type":"text","text":"already decoded definitions; forward and cyclic references are invalid."}
+{"type":"text","text":"Literal nodes are interned at their first transmitted occurrence. The first"}
+{"type":"text","text":"occurrence sends an exact length and spelling bytes; later occurrences send"}
+{"type":"text","text":"the literal identifier. This transmits the existing graph, without discovering"}
+{"type":"text","text":"an additional grammar."}
+{"type":"break"}
+{"type":"text","text":"Root instructions are decoded and executed in order. A content reference is"}
+{"type":"text","text":"decoded when execution needs its next literal; a phrase expansion may remain"}
+{"type":"text","text":"pending across intervening structure instructions. A template argument is"}
+{"type":"text","text":"decoded at its first use, stored at its declared argument index, and reused"}
+{"type":"text","text":"exactly at subsequent uses. First-use order need not equal argument-index order."}
+{"type":"text","text":"Empty arguments remain valid. Supplied arguments are retained in the original"}
+{"type":"text","text":"graph's index order. Literal, phrase and repeated-argument expansion updates"}
+{"type":"text","text":"output history for every emitted byte."}
+{"type":"break"}
+{"type":"text","text":"The decoder does not parse or normalize XML. Spelling, whitespace, entities,"}
+{"type":"text","text":"malformed markup and arbitrary bytes are preserved by the emitted program."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Probability model and state"}
+{"type":"break"}
+{"type":"text","text":"The exact model specification is exported as `MODEL_SPEC` by"}
+{"type":"text","text":"[the kernel](../tools/dualstream_event_coder_v1.py) and bound by the run plan."}
+{"type":"text","text":"An event is an integer in its declared alphabet, coded through a balanced"}
+{"type":"text","text":"binary decision tree. It is not a collection of opaque varint bytes."}
+{"type":"text","text":"All arms use 32-bit arithmetic intervals and nonzero Q16 probabilities."}
+{"type":"break"}
+{"type":"text","text":"There are 4,096 backing count cells and 65,536 specific count cells. Both use"}
+{"type":"text","text":"deterministic tagged replacement. Specific counts interpolate with the backing"}
+{"type":"text","text":"distribution with strength eight. Counts update after each decoded bit and"}
+{"type":"text","text":"rescale at total 32,768. Unseen backing contexts use counts `(1,1)`; every"}
+{"type":"text","text":"symbol has nonzero support, so no explicit escape token is needed."}
+{"type":"break"}
+{"type":"text","text":"Common context contains event type, alphabet/tree prefix, the two preceding"}
+{"type":"text","text":"event identities and the last four reconstructed bytes. X additionally uses"}
+{"type":"text","text":"the declared execution phase, template identifier, instruction position and"}
+{"type":"text","text":"argument index. The predictive difference is confined to this additional key."}
+{"type":"text","text":"G still executes the same interpreter and maintains the same evidence."}
+{"type":"break"}
+{"type":"text","text":"Both sides start from the same empty state. Given equal state, they compute"}
+{"type":"text","text":"the same probability, decode the same next event, and execute the same update."}
+{"type":"text","text":"Backward references terminate; expansion emits the exact bytes bound by the"}
+{"type":"text","text":"decoded definitions. Induction proves synchronization and inversion under"}
+{"type":"text","text":"these procedures. It supplies no compression-ratio guarantee."}
+{"type":"break"}
+{"type":"text","text":"The kernel records every probability, count replacement/update, common coder"}
+{"type":"text","text":"state and emitted byte in rolling hashes. The decoder independently maintains"}
+{"type":"text","text":"a canonical encoder shadow; it rejects a mismatching payload or state checksum."}
+{"type":"text","text":"Interpreter boundary chains bind definition/binding prefixes, output, work"}
+{"type":"text","text":"counters and pending-expansion cursors after definitions and each root."}
+{"type":"text","text":"Complete graph and model hashes are compared at frame closure. Evidence"}
+{"type":"text","text":"distinguishes decoder-only lookahead from common arithmetic state."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Costs and limits"}
+{"type":"break"}
+{"type":"text","text":"Reports contain additive actual archive bytes. Literal spelling lengths and"}
+{"type":"text","text":"bytes are `definitions`; grammar definitions, instructions and calls are"}
+{"type":"text","text":"`program`; executed content references and R's bytes are `content`; first-use"}
+{"type":"text","text":"argument bytes are `arguments`. Whole arithmetic bytes are attributed to the"}
+{"type":"text","text":"category being processed when the coder emits them. This is an accounting"}
+{"type":"text","text":"convention, not an independent compressed section size. Deferred termination,"}
+{"type":"text","text":"checksums and file/frame headers are `framing`."}
+{"type":"break"}
+{"type":"text","text":"Each raw frame is at most 65,536 bytes; the interface caps total raw input at"}
+{"type":"text","text":"1,000,000 bytes. Stored instructions, dictionary bytes, expansion work and"}
+{"type":"text","text":"channel events have explicit limits. The run contract additionally fixes CPU,"}
+{"type":"text","text":"address space, scratch, file size and elapsed stops using synthetic measurements."}
+{"type":"text","text":"Independent discovery timing remains diagnostic on a shared host."}
+{"type":"text","text":"Source/runtime inventory is reported separately. Complete package and license"}
+{"type":"text","text":"qualification remain unresolved; no small archive establishes the 99M target."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 -m unittest -v tests.test_dualstream_event_codec_v1"}
+{"type":"code","text":"python3 tools/dualstream_event_codec_v1.py encode synthetic.raw raw.event --mode R"}
+{"type":"code","text":"python3 tools/dualstream_event_codec_v1.py encode selected.d2g grammar.event --mode X"}
+{"type":"code","text":"python3 tools/dualstream_event_codec_v1.py decode grammar.event restored.raw"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The structural-context hypothesis has precedent in"}
+{"type":"text","text":"[XMLPPM's multiplexed hierarchical modeling](https://xmlppm.sourceforge.net/paper/node6.html)."}
+{"type":"text","text":"Its results motivate this controlled test; they are neither Gamma attribution"}
+{"type":"text","text":"nor evidence of performance on this population."}

@@ -1,0 +1,118 @@
+{"type":"document","version":1,"sha256":"5b0178670af083740732f4b33b8587c9a896d0d2c1af77c3a498f29c0d666466","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"FCFM-1: Complete Solution"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Construction"}
+{"type":"break"}
+{"type":"text","text":"Enumerate `Theta` in its supplied finite order. For each `theta`, compute"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Y_theta = E_theta(X)"}
+{"type":"code","text":"Z_theta = D_theta(Y_theta)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Reject the member unless `Z_theta = X`. For every surviving member compute the"}
+{"type":"text","text":"key"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"K(theta) ="}
+{"type":"code","text":"("}
+{"type":"code","text":"  |Y_theta| + c(theta),"}
+{"type":"code","text":"  resource_rank(r(theta)),"}
+{"type":"code","text":"  canonical_serialization(theta)"}
+{"type":"code","text":")."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Return the member having the least key. If no member survives, return `FAIL`."}
+{"type":"break"}
+{"type":"text","text":"The algorithm terminates because `Theta` is finite and every declared"}
+{"type":"text","text":"operation terminates."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Correctness and uniqueness"}
+{"type":"break"}
+{"type":"text","text":"Every returned member is admissible because equality is checked before"}
+{"type":"text","text":"selection. The enumeration evaluates the objective of every admissible member,"}
+{"type":"text","text":"so no omitted member of `Theta` can have a smaller objective. The selected"}
+{"type":"text","text":"first coordinate is therefore the global minimum of `L` over the admissible"}
+{"type":"text","text":"family."}
+{"type":"break"}
+{"type":"text","text":"The resource preorder is converted to its supplied total rank. Canonical"}
+{"type":"text","text":"serializations are finite byte strings and lexicographic order on them is"}
+{"type":"text","text":"total. Consequently the complete key is totally ordered. Distinct descriptions"}
+{"type":"text","text":"cannot tie in every coordinate, so the selected description is unique."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Certificate and verifier"}
+{"type":"break"}
+{"type":"text","text":"The certificate records:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"SHA256(X)"}
+{"type":"code","text":"SHA256(canonical Theta serialization)"}
+{"type":"code","text":"for every theta:"}
+{"type":"code","text":"    canonical theta"}
+{"type":"code","text":"    SHA256(E_theta(X))"}
+{"type":"code","text":"    |E_theta(X)|"}
+{"type":"code","text":"    SHA256(D_theta(E_theta(X)))"}
+{"type":"code","text":"    admissibility"}
+{"type":"code","text":"selected theta"}
+{"type":"code","text":"selected key"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The verifier checks the two input commitments, reconstructs every encoder and"}
+{"type":"text","text":"decoder from its canonical description, recomputes every row, rejects a"}
+{"type":"text","text":"missing or duplicate family member, and recomputes the minimum key. Acceptance"}
+{"type":"text","text":"proves that all declared alternatives were evaluated and that the selected row"}
+{"type":"text","text":"is the global family minimum. A table containing only nearby or favorable"}
+{"type":"text","text":"members is invalid because its family hash would differ."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Closure and codec transfer"}
+{"type":"break"}
+{"type":"text","text":"If two package members decode to the same ordered path-payload closure, they"}
+{"type":"text","text":"present identical build inputs. If the frozen build additionally reproduces"}
+{"type":"text","text":"the same executable and model hashes, the resulting deterministic compression"}
+{"type":"text","text":"and decompression functions are identical. For every corpus input, their"}
+{"type":"text","text":"archive bytes and resource behavior are then identical except for effects"}
+{"type":"text","text":"explicitly excluded by the build and runtime hypotheses."}
+{"type":"break"}
+{"type":"text","text":"When all non-container costs agree, packages `a` and `b` satisfy"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Score(a) - Score(b)"}
+{"type":"code","text":"  = |E_a(X)| - |E_b(X)|."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This identity is exact because the archive and every other counted byte agree."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Boundary"}
+{"type":"break"}
+{"type":"text","text":"The proof establishes optimality only over the committed finite `Theta`. It"}
+{"type":"text","text":"does not claim that XZ is globally optimal, that an unlisted parameter vector"}
+{"type":"text","text":"cannot improve the payload, or that the resulting compressor beats the Hutter"}
+{"type":"text","text":"target. Expanding `Theta` creates a new finite problem and requires a new"}
+{"type":"text","text":"certificate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen result"}
+{"type":"break"}
+{"type":"text","text":"The committed family contains 377 distinct XZ descriptions spanning:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"all legal `lc/lp` pairs with `lc + lp <= 4` and `pb` from zero through four"}
+{"type":"text","text":"   under the original extreme match configuration;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"normal and fast modes, five match finders, five nice lengths, and five"}
+{"type":"text","text":"   depths at `lc=4, lp=0, pb=0`;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"a local exact refinement around the winning `bt2` region;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"seven dictionary declarations from 768 KiB through 2 MiB."}
+{"type":"break"}
+{"type":"text","text":"The selected payload has parameters"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"dict=768KiB"}
+{"type":"code","text":"lc=4"}
+{"type":"code","text":"lp=0"}
+{"type":"code","text":"pb=0"}
+{"type":"code","text":"mode=normal"}
+{"type":"code","text":"nice=112"}
+{"type":"code","text":"mf=bt2"}
+{"type":"code","text":"depth=256"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"and length 233,000 bytes. It is 1,216 bytes smaller than the prior 234,216-byte"}
+{"type":"text","text":"payload while decoding to the same 819,200-byte tar."}

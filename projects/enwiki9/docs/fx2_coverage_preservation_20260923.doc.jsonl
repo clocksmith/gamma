@@ -1,0 +1,92 @@
+{"type":"document","version":1,"sha256":"2ec0f9241a51957b3e99f36ff59463cb40ced5e7b0cb79c84f470e8fed723167","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Frozen coverage and full-distribution preservation comparison"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"implemented, tested and prospectively frozen; queued job is held before"}
+{"type":"text","text":"launch because ownership publication failed. No training, native corpus replay,"}
+{"type":"text","text":"new checkpoint or experimental outcome has occurred."}
+{"type":"break"}
+{"type":"text","text":"Source commit `ec1134868` is local only. GitHub rejects the configured SSH key"}
+{"type":"text","text":"with `Permission denied (publickey)`; both `rdpush` and direct Git authentication"}
+{"type":"text","text":"checks fail. The authenticated GitHub connector has repository push permission,"}
+{"type":"text","text":"but the tree API returns `GitRPC::SymlinkDisallowed` when combining the exact"}
+{"type":"text","text":"experiment subtree with the existing repository tree. No branch was changed;"}
+{"type":"text","text":"only unreachable tree objects were created during that publication attempt."}
+{"type":"text","text":"The repository's existing contents were preserved. This is an infrastructure"}
+{"type":"text","text":"hold, not scientific rejection."}
+{"type":"text","text":"[Agent rules](../AGENTS.md) require: \"Publish ownership before launching a"}
+{"type":"text","text":"resource-intensive gate.\" Job `20260923T150924Z_f1ccb40191` is canonically held"}
+{"type":"text","text":"so workers cannot claim it before publication."}
+{"type":"break"}
+{"type":"text","text":"After authorized GitHub push access is restored, publish the source and hold"}
+{"type":"text","text":"record with `rdpush gamma`, inspect current host occupancy and other ownership,"}
+{"type":"text","text":"release this exact job through the lab with the publication reason, publish the"}
+{"type":"text","text":"release, and execute only this candidate under its unchanged frozen budget."}
+{"type":"text","text":"No new experiment identity or retuning is needed for this prelaunch auth hold."}
+{"type":"text","text":"The terminal deliverable remains the closed comparison and measured artifacts."}
+{"type":"text","text":"The question is whether broader supervision, preservation of P's distribution,"}
+{"type":"text","text":"or their combination prevents the off-window damage measured in the"}
+{"type":"text","text":"[closed attribution](fx2_training_trajectory_20260920.md)."}
+{"type":"break"}
+{"type":"text","text":"Candidate `fx2_coverage_preservation250k_q0_v1`, owner"}
+{"type":"text","text":"`codex-coverage-preservation-20260923`, uses the existing lab and native forward"}
+{"type":"text","text":"boundary. [Plan](../operations/provenance/fx2_coverage_preservation250k_q0_v1_plan.json)"}
+{"type":"text","text":"and [experiment](../operations/adaptive/experiments/fx2_coverage_preservation250k_q0_v1.json)"}
+{"type":"text","text":"freeze the population, hypotheses, schedules, controls, resource limits and stop."}
+{"type":"text","text":"The 96M complete-byte target and 95M stretch are unchanged."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Supervised distinct targets "," Supervised exposures / updates "," Preservation "]}
+{"type":"alignment","cells":["---","---:","---:","---"]}
+{"type":"row","cells":[" P "," None "," 0 / 0 "," Original comparator "]}
+{"type":"row","cells":[" N "," 512 "," 2,048 / 16 "," None "]}
+{"type":"row","cells":[" B "," 1,024 "," 2,048 / 16 "," None "]}
+{"type":"row","cells":[" R "," 512 "," 2,048 / 16 "," Full distribution KL "]}
+{"type":"row","cells":[" BR "," 1,024 "," 2,048 / 16 "," Full distribution KL "]}
+{"type":"break"}
+{"type":"text","text":"Every child starts from P. All retain learning rate 0.00002, seed 923, the same"}
+{"type":"text","text":"optimizer and norm clipping, architecture, frontend, statistical models, mixer"}
+{"type":"text","text":"and coder. There is no model-description penalty in this factorial comparison."}
+{"type":"break"}
+{"type":"text","text":"N/R cycle the four original native piece starts four times. B/BR cycle eight"}
+{"type":"text","text":"starts twice. Each starts at an authentic reset with 512 warmup rows and 128"}
+{"type":"text","text":"supervised next-token targets. Four additional eligible starts are chosen by"}
+{"type":"text","text":"position, not loss. All nine eligible starts supply preservation contexts; the"}
+{"type":"text","text":"frozen sixteen-step modulo-nine schedule repeats the first seven twice and the"}
+{"type":"text","text":"last two once. R/BR receive 2,048 additional replay exposures, 1,152 distinct"}
+{"type":"text","text":"replay targets and sixteen additional native-forward/surrogate-backward calls."}
+{"type":"text","text":"Equal supervision is not equal computation; measured calls, CPU/wall time and"}
+{"type":"text","text":"memory remain separate evidence."}
+{"type":"break"}
+{"type":"text","text":"The penalty is mean KL(P || child), in bits, with coefficient 1.0, over all 205"}
+{"type":"text","text":"vocabulary probabilities on the replay targets. Native FP32 distributions are"}
+{"type":"text","text":"explicitly normalized in FP64. Teacher outputs are detached and training-only;"}
+{"type":"text","text":"each child computes its own state from the decoded prefix. The backward is the"}
+{"type":"text","text":"existing approximate reference Jacobian, not exact native differentiation."}
+{"type":"break"}
+{"type":"text","text":"Common evaluation partitions are the disjoint membership intersections of"}
+{"type":"text","text":"narrow supervision, broader supervision and preservation: 111 (512 targets),"}
+{"type":"text","text":"011 (512), 001 (128), 000 (149,960 other neural targets), and 98 targets without a"}
+{"type":"text","text":"preceding neural prediction. Complete trajectories never reset at partitions."}
+{"type":"text","text":"Neural and final integer-coder costs remain separate levels."}
+{"type":"break"}
+{"type":"text","text":"All five checkpoints receive fresh 250KB native encode, independent decode,"}
+{"type":"text","text":"repeat and unobserved encode controls, plus actual packed-file measurements."}
+{"type":"text","text":"A child is eligible only if both payload and archive-plus-two-model cost beat P."}
+{"type":"text","text":"The lowest component total among eligible children is selected, with fixed tie"}
+{"type":"text","text":"order N/B/R/BR. Only that child and P then replay the already exposed 1MB interval"}
+{"type":"text","text":"as secondary development. No untouched-confirmation claim or post-result tuning"}
+{"type":"text","text":"is permitted. If no child qualifies, retain P; no 1MB rescue run is selected."}
+{"type":"text","text":"No automatic larger run, new delivery package or prize credit follows."}
+{"type":"break"}
+{"type":"text","text":"The explicit training test group passes 13 checks, including full-distribution"}
+{"type":"text","text":"sensitivity when truth probability is unchanged, zero identity KL/gradient,"}
+{"type":"text","text":"teacher detachment, overlapping masks, native-forward and next-token boundaries,"}
+{"type":"text","text":"and refusal to select a smaller model whose archive regresses. Existing CPU"}
+{"type":"text","text":"Torch/numpy and the authorized isolated pytest installation are used; nothing"}
+{"type":"text","text":"was installed. Execute training with the plan's pinned system Python; the pytest"}
+{"type":"text","text":"path is supplied only for tests. The standard native observer has existing"}
+{"type":"text","text":"synthetic/reset coverage and preserved original source identities."}
+{"type":"break"}
+{"type":"text","text":"This is a separately frozen, user-requested comparison justified by the measured"}
+{"type":"text","text":"off-window loss. It does not reopen metadata, donor expansion or the closed"}
+{"type":"text","text":"native parity work. Execution/evidence/adapter boundaries and historical bytes"}
+{"type":"text","text":"are preserved. External papers and competition figures are not evidence inputs."}

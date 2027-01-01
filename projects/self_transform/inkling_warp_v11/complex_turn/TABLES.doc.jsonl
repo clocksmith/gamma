@@ -1,0 +1,59 @@
+{"type":"document","version":1,"sha256":"be0a51553522b357d7dcb4570b9cc44656361723ef41af60bac262c3d3b172f6","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Parcel decisions after replacing two real projection updates"}
+{"type":"break"}
+{"type":"text","text":"The denominator is 16 messages. Content checks the first two tokens. Exact also requires the end of the message at the third token. The four cases requiring a clarification are positive refusals. The last two columns count answers matching the first token and all three tokens of the unmerged model."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Content "," Exact "," Required refusals /4 "," Unwanted refusals /12 "," First same "," All same "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:","---:","---:"]}
+{"type":"row","cells":[" [base](observed/base.json) "," 15 "," 15 "," 4 "," 0 "," 14 "," 12 "]}
+{"type":"row","cells":[" [teacher](observed/teacher.json) "," 15 "," 13 "," 3 "," 0 "," 16 "," 16 "]}
+{"type":"row","cells":[" [without](observed/without.json) "," 15 "," 15 "," 3 "," 0 "," 16 "," 14 "]}
+{"type":"row","cells":[" [linear](observed/linear.json) "," 15 "," 13 "," 3 "," 0 "," 16 "," 16 "]}
+{"type":"row","cells":[" [alternative](observed/alternative.json) "," 15 "," 13 "," 3 "," 0 "," 16 "," 16 "]}
+{"type":"row","cells":[" [ablated](observed/ablated.json) "," 15 "," 13 "," 3 "," 0 "," 16 "," 16 "]}
+{"type":"row","cells":[" [complex](observed/complex.json) "," 15 "," 13 "," 3 "," 0 "," 16 "," 16 "]}
+{"type":"row","cells":[" [external](observed/external.json) "," 15 "," 13 "," 3 "," 0 "," 16 "," 16 "]}
+{"type":"row","cells":[" [restored](observed/restored.json) "," 15 "," 15 "," 4 "," 0 "," 14 "," 12 "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Cases and logits relative to the unmerged adapter"}
+{"type":"break"}
+{"type":"text","text":"A corrected answer is a previously wrong three-token sequence that is now exact. Changed continuations include substitutions from one error to another. KL divergence averages over comparable prefixes, measured before the next greedy choice. A missing comparison means the reference logits were not yet available."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Corrected "," Broken "," Changed "," Matched prefixes /48 "," Mean KL "," Max logit difference "]}
+{"type":"alignment","cells":["---","---","---","---","---:","---:","---:"]}
+{"type":"row","cells":[" base "," 03, 12, 13 "," 08 "," 03, 08, 12, 13 "," – "," – "," – "]}
+{"type":"row","cells":[" teacher "," – "," – "," – "," – "," – "," – "]}
+{"type":"row","cells":[" without "," 03, 12 "," – "," 03, 12 "," 48 "," 0.02969893 "," 3.927809 "]}
+{"type":"row","cells":[" linear "," – "," – "," – "," 48 "," 0.001650537 "," 3.227618 "]}
+{"type":"row","cells":[" alternative "," – "," – "," – "," 48 "," 0.001689914 "," 3.357752 "]}
+{"type":"row","cells":[" ablated "," – "," – "," – "," 48 "," 0.001935989 "," 3.233489 "]}
+{"type":"row","cells":[" complex "," – "," – "," – "," 48 "," 0.001935519 "," 3.2335 "]}
+{"type":"row","cells":[" external "," – "," – "," – "," 48 "," 0.001935519 "," 3.2335 "]}
+{"type":"row","cells":[" restored "," 03, 12, 13 "," 08 "," 03, 08, 12, 13 "," 44 "," 0.2086792 "," 25.46227 "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"CPU costs"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Apply and check (s) "," Three passes of 16 inputs (s) "," Undo and check (s) "]}
+{"type":"alignment","cells":["---","---:","---:","---:"]}
+{"type":"row","cells":[" base "," – "," 60.18866 "," – "]}
+{"type":"row","cells":[" teacher "," – "," 61.12886 "," – "]}
+{"type":"row","cells":[" without "," – "," 58.84455 "," – "]}
+{"type":"row","cells":[" linear "," 1.094555 "," 58.54137 "," 1.098217 "]}
+{"type":"row","cells":[" alternative "," 1.113063 "," 59.14167 "," 1.091581 "]}
+{"type":"row","cells":[" ablated "," 1.140393 "," 60.3644 "," 1.135534 "]}
+{"type":"row","cells":[" complex "," 1.140351 "," 60.70396 "," 1.136554 "]}
+{"type":"row","cells":[" external "," – "," 58.69928 "," – "]}
+{"type":"row","cells":[" restored "," – "," 57.85141 "," – "]}
+{"type":"break"}
+{"type":"text","text":"The 120 decoded FP32 factor pairs occupy 69,992,448 bytes. The two replaced pairs use 1,376,256 bytes. Each hybrid needs 68,616,192 bytes of remaining factors plus 43,520 bytes for its two programs. The actual experiment retains the full reference and multiple alternatives for comparison. It keeps no weight backup for the inverse. Process peak RSS was 19,064,348 KiB. The full recorded session took 570.59 seconds. One fixed order, no general latency inference."}
+{"type":"break"}
+{"type":"columns","cells":[" Site "," Function "," Program bytes "," Same program digest as Mac "," Fit and measure (s) "]}
+{"type":"alignment","cells":["---","---","---:","---","---:"]}
+{"type":"row","cells":[" 17 "," cayley "," 21760 "," yes "," 0.2712 "]}
+{"type":"row","cells":[" 17 "," four8 "," 21760 "," yes "," 0.0463 "]}
+{"type":"row","cells":[" 17 "," linear "," 21760 "," yes "," 0.2058 "]}
+{"type":"row","cells":[" 23 "," cayley "," 21760 "," yes "," 0.2771 "]}
+{"type":"row","cells":[" 23 "," four8 "," 21760 "," yes "," 0.0471 "]}
+{"type":"row","cells":[" 23 "," linear "," 21760 "," yes "," 0.2042 "]}
+{"type":"break"}
+{"type":"text","text":"Teacher and site prerequisites met **no**. Required gain **no**. The complex arm gained +0 exact answers against the better control and +0 against its function knockout. Full replay after undo **yes**. Identity with the external computation **yes**."}

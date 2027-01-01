@@ -1,0 +1,54 @@
+{"type":"document","version":1,"sha256":"704b038f75f352d718283715403a85d4f7220c41407ce74c2691f475f3b4be3f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"MIDAS boundary observer"}
+{"type":"break"}
+{"type":"text","text":"`tools/midas_open_boundary_observer_v1.py` builds an observation-only successor"}
+{"type":"text","text":"around the unchanged standalone MIDAS codec. It records every pre-truth Q16"}
+{"type":"text","text":"probability and serialized state at initialization, every 32 decoded bytes, and"}
+{"type":"text","text":"finalization. The archive framing and predictor/update law remain v1."}
+{"type":"break"}
+{"type":"text","text":"Each fresh encode/decode process publishes one new directory atomically, after"}
+{"type":"field","key":"closing its six files","space":" ","value":"`data`, `state.bin`, `summary.json`, `probabilities.bin`,"}
+{"type":"text","text":"`boundaries.jsonl`, and `snapshots.bin`. Existing output paths are refused."}
+{"type":"text","text":"The decoder receives its archive and independently derives all predictive state."}
+{"type":"break"}
+{"type":"text","text":"Boundary records hash the complete serialization and 16 named component ranges,"}
+{"type":"text","text":"including parameters, optimizer moments and compensation, recurrent memory,"}
+{"type":"text","text":"incremental cache, scheduler, byte prefix, parent/reference projections, and"}
+{"type":"text","text":"normalized arithmetic coder state. Exact boundary snapshots are available for"}
+{"type":"text","text":"fixtures of at most 129 raw bytes. Larger inputs retain streamed probabilities"}
+{"type":"text","text":"and state hashes; they do not retain full state at every boundary."}
+{"type":"break"}
+{"type":"text","text":"Run from `projects/enwiki9/` using an existing compiler and assigned resources:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/midas_open_boundary_observer_v1.py encode \\"}
+{"type":"code","text":"  --cache-dir results/NEW_UNIT/cache --arm P --max-raw-bytes 65 \\"}
+{"type":"code","text":"  --wall-seconds 120 --input SYNTHETIC_INPUT \\"}
+{"type":"code","text":"  --output-dir results/NEW_UNIT/P-encode --snapshots"}
+{"type":"code","text":"python3 tools/midas_open_boundary_observer_v1.py decode \\"}
+{"type":"code","text":"  --cache-dir results/NEW_UNIT/cache --arm P --max-raw-bytes 65 \\"}
+{"type":"code","text":"  --wall-seconds 120 --input results/NEW_UNIT/P-encode/data \\"}
+{"type":"code","text":"  --output-dir results/NEW_UNIT/P-decode --snapshots"}
+{"type":"code","text":"python3 tools/midas_open_boundary_observer_v1.py compare \\"}
+{"type":"code","text":"  --reference results/NEW_UNIT/P-encode --target results/NEW_UNIT/P-decode \\"}
+{"type":"code","text":"  --diagnostic results/NEW_UNIT/comparison.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Use `--projection parent` for P/K comparisons: complete scheduler states differ"}
+{"type":"text","text":"because K retains discarded bookkeeping. Same-arm encode/decode/repeat"}
+{"type":"text","text":"comparisons use the default complete projection. A passing comparison validates"}
+{"type":"text","text":"both complete bundles; identical malformed traces cannot pass. Divergence"}
+{"type":"text","text":"diagnostics retain neighboring probabilities or boundary records and identify"}
+{"type":"text","text":"the first differing component. Hashes do not reconstruct missing state bytes."}
+{"type":"break"}
+{"type":"text","text":"Native limits remain 250,000 raw bytes, 512 MiB address space, 120 CPU seconds,"}
+{"type":"text","text":"and 32 MiB per file; the wrapper requires an explicit wall stop at most 120"}
+{"type":"text","text":"seconds. The build cache separately bounds the compiler. Aggregate CPU, memory,"}
+{"type":"text","text":"scratch and elapsed admission belong to the enclosing test or frozen gate."}
+{"type":"text","text":"Build/runtime closure and complete submission packaging remain separate duties."}
+{"type":"break"}
+{"type":"text","text":"The synthetic regression suite is"}
+{"type":"text","text":"`python3 -m unittest discover -s tests -p test_midas_open_boundary_observer.py -v`."}
+{"type":"text","text":"Set `MIDAS_OBSERVER_UNIT_DIR` to a new output directory to retain its build and"}
+{"type":"text","text":"fixtures. Corpus execution requires a separately frozen, published candidate;"}
+{"type":"text","text":"fixture correctness alone cannot promote the existing corpus result."}

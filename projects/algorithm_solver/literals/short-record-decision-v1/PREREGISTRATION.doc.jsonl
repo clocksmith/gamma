@@ -1,0 +1,144 @@
+{"type":"document","version":1,"sha256":"b85744b11a963f19a4f9c0b371d4a3abd64ed0d6f69a79ff40f57fc6d334f870","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Short-record decision test: draft pre-registration"}
+{"type":"break"}
+{"type":"text","text":"**Status: DRAFT, not frozen.** It binds once the candidate's author names a frozen commit and the hash of this"}
+{"type":"text","text":"file is recorded beside it (see \"Order of events\"). Nothing is scored before that."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The question"}
+{"type":"break"}
+{"type":"text","text":"Does the BITS candidate store many short records, each fetched on its own, in fewer total bytes than the best"}
+{"type":"text","text":"standard method, without slower lookups?"}
+{"type":"break"}
+{"type":"text","text":"This is the only regime where BITS has come out smallest so far"}
+{"type":"text","text":"(`../rung2-short-ra-bench-v1/results/ra_pareto_benchmark_v1.json`: two suites of 160 held-out records of about"}
+{"type":"text","text":"150 bytes). Those held-out sets were later used while designing follow-on variants, and the zstd baseline there"}
+{"type":"text","text":"stored a full frame per record, so that result is a lead, not a finding. On the longer-record suites in the same"}
+{"type":"text","text":"file tuned zstd is smaller."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Two runs, two different jobs"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**The rerun on the old suites** (`../fair-baselines-v1/`) can only say whether zstd's per-record framing"}
+{"type":"text","text":"  explained the old win. Its held-out records were already used for design. It settles nothing about the claim."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**The run on fresh data**, described here, is the only one that can settle the claim."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Parties"}
+{"type":"break"}
+{"type":"columns","cells":[" Party "," Does "," May see "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" Freeze owner "," Pins everything listed under \"What the freeze owner pins\", in one commit, before the test sets are opened. "," The repository and the training and validation records. Never the test records or the test source list. "]}
+{"type":"row","cells":[" Custodian "," Built the corpora, holds the test sets, opens them only after the freeze commit, runs the scoring exactly as pinned. Has written no BITS code. "," Everything. Changes nothing that was pinned. "]}
+{"type":"row","cells":[" Baseline author "," Wrote the baseline harness without reading the BITS encoder. "," The repository. Not the test records. "]}
+{"type":"break"}
+{"type":"text","text":"The freeze owner is neither the codec's author nor the custodian. It is named in the freeze commit."}
+{"type":"break"}
+{"type":"text","text":"**How the test sets are kept from the freeze owner.** Before the freeze owner starts, the test records, the test"}
+{"type":"text","text":"source list and the split salt are encrypted, and the plain copies are deleted. The key is held by the custodian"}
+{"type":"text","text":"and is not in any place the freeze owner is pointed to. The freeze owner's instructions exclude the custody"}
+{"type":"text","text":"directory. The public manifest carries the SHA-256 of each test file, so the opened files can be checked against"}
+{"type":"text","text":"what was committed."}
+{"type":"break"}
+{"type":"text","text":"**The limit of that.** All parties run under one operator account on one machine. The encryption stops an"}
+{"type":"text","text":"accidental read; it does not stop a deliberate one. Until someone outside repeats the test, every result from it"}
+{"type":"text","text":"is labelled a development evaluation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Data"}
+{"type":"break"}
+{"type":"text","text":"Two workloads from `../fresh-short-records-v1/`, with a third held as a spare. Each is split by source project or"}
+{"type":"text","text":"collection, never by record, so no test record sits next to a training record from the same source. The public"}
+{"type":"text","text":"manifest gives the training and validation sources and, for the test sets, only counts and hashes."}
+{"type":"break"}
+{"type":"columns","cells":[" Role "," Workload "," Test sources "," Test records "," Mean record "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" Decision "," `w1-short-files` "," 19 "," 2,850 "," 208 bytes "]}
+{"type":"row","cells":[" Decision "," `w2-message-entries` "," 33 "," 4,950 "," 83 bytes "]}
+{"type":"row","cells":[" Spare "," `w3-commit-subjects` "," 42 "," 6,300 "," 61 bytes "]}
+{"type":"break"}
+{"type":"text","text":"Which two decide was fixed in the custodian's instructions before any data existed."}
+{"type":"break"}
+{"type":"text","text":"**Sealing record.** On 2026-11-25 at 13:15:14 UTC the test records, the test source list and the split salt were"}
+{"type":"text","text":"encrypted into one archive (SHA-256 `988dae1c53cf0d00a1c3be4bfd1c9ee795e1787e4ed5b66f875f59b8154dc3de`) and the"}
+{"type":"text","text":"plain copies were deleted. The three test-file hashes in the manifest were checked against the encrypted copy"}
+{"type":"text","text":"first. A scan of the public directory found none of the 94 test source names and none of their pinned commits."}
+{"type":"text","text":"No freeze owner existed yet at that time."}
+{"type":"break"}
+{"type":"text","text":"The spare replaces a workload only for a defect found before scoring and unrelated to any codec result: fewer than"}
+{"type":"text","text":"2,000 test records, a source found in two splits, or records that cannot be rebuilt from the pinned commits."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What the freeze owner pins"}
+{"type":"break"}
+{"type":"text","text":"One commit, with a `FREEZE.json` in this directory, that fixes all six of these. Every choice in it is made on"}
+{"type":"text","text":"training and validation records only."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**The codec.** The format version, the encoder and the decoder, by file hash. The candidate is the lane's own"}
+{"type":"text","text":"   codec as published in this repository, not a new variant."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**The training recipe.** How the dictionary and code tables are built, and the dictionary budget."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**The seed.** One seed, or one rule for choosing it that uses validation records only. Every seed tried is"}
+{"type":"text","text":"   listed."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**The baseline settings.** For each baseline below, the tuned level, dictionary size and dictionary kind, per"}
+{"type":"text","text":"   workload, and the hash of the harness that runs them:"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"uncompressed records with an index;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"zstd per record with a trained dictionary and the leanest framing that still lets one record be decoded"}
+{"type":"text","text":"     alone;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"raw DEFLATE per record with a preset dictionary;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"FSST from its reference implementation;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"small compressed blocks, reported separately, because a lookup there decodes other records too."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**The byte accounting.** Exactly which bytes count toward a method's total (see \"Measures\"), and the index form"}
+{"type":"text","text":"   used for every method."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"**The decision rule.** The gate below, with its two numbers."}
+{"type":"break"}
+{"type":"text","text":"Every method gets the same training records and the same chance to tune. There is one candidate. Any change after"}
+{"type":"text","text":"the test sets are opened starts a new test on new data."}
+{"type":"break"}
+{"type":"text","text":"If the codec's author disagrees with the pinned candidate, the time to say so is before the test sets are opened."}
+{"type":"text","text":"After that the result stands for the candidate as pinned."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Measures"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Total bytes:** payload, framing, index and dictionary or model. Everything a reader needs to return any one"}
+{"type":"text","text":"  record. Payload-only bytes are reported beside it."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Exact reconstruction:** every record, decoded alone, in random order. One mismatch disqualifies the method."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Lookup time:** median and 95th percentile per single-record lookup, in memory and warm, in one native loop on"}
+{"type":"text","text":"  one quiet machine for every method. A cold first lookup, peak memory and build time are reported separately."}
+{"type":"text","text":"  An in-memory lookup is never compared with a disk read."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Spread:** an interval for the byte difference, from resampling the test sources."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The gate"}
+{"type":"break"}
+{"type":"text","text":"The numbers below were proposed in the lane's plan of 2026-11-25. They freeze with the candidate, unless a real"}
+{"type":"text","text":"consumer's requirements replace them before the freeze."}
+{"type":"break"}
+{"type":"text","text":"**Passed** if, on both workloads:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"candidate total bytes are at most 90% of the strongest per-record baseline's total bytes, and"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"the candidate's 95th-percentile lookup time is at most 110% of that baseline's."}
+{"type":"break"}
+{"type":"text","text":"The strongest per-record baseline is the one with the fewest total bytes among the baselines that return a record"}
+{"type":"text","text":"without decoding any other record."}
+{"type":"break"}
+{"type":"text","text":"Anything else is **not passed**. There is no partial pass and no rerun with changed settings."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What each outcome leads to"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Passed:** put the frozen candidate into one existing storage engine and repeat the comparison with that"}
+{"type":"text","text":"  engine's cache and I/O. A pass is not a product claim."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Not passed:** write up where this kind of codec helps and where it does not, and stop tuning on these sets."}
+{"type":"break"}
+{"type":"text","text":"Either way the report shows this result beside the earlier ones, including those that went against the codec."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What this test does not say"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Nothing about longer records; there the earlier measurement already favours zstd."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Nothing about behaviour on disk or inside a storage engine."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Nothing about composing fragments to solve unseen problems. That is a separate question."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Order of events"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The custodian commits the corpus manifest (test hashes only). The baseline author's harness is committed."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"The custodian encrypts the test sets and deletes the plain copies."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"The freeze owner starts. It reads the repository and the training and validation records, and commits"}
+{"type":"text","text":"   `FREEZE.json` with the six pinned items."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"The custodian commits an opening record: the freeze commit, the hash of `FREEZE.json`, the hash of this file,"}
+{"type":"text","text":"   and the manifest hash. Only then are the test sets decrypted and checked against the manifest."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"The custodian runs every method on the test sets exactly as pinned and publishes the results and the test"}
+{"type":"text","text":"   source list."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"The test sets are then spent and are not used for another decision."}

@@ -1,0 +1,54 @@
+{"type":"document","version":1,"sha256":"c99935a4a2ad873d81141c00128a37b015e34e374ee3dcfdfc5657345d36907e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Software Doppler projections inside the full CPU model"}
+{"type":"break"}
+{"type":"text","text":"A changed generation is any request where the ordered output token digest differed from CPU. Scoring uses 324 integer pairs for each function. The two factual score columns count changed unrestricted first tokens and changed yes/no answers among 16. The maximum error is over both alternatives on all probes."}
+{"type":"break"}
+{"type":"columns","cells":[" Method "," CPU /8 "," Hybrid /8 "," Changed generations "," First tokens "," Answers "," Max error "," Tokens "," Prefill s "," Decode s "," KV and history B "]}
+{"type":"alignment","cells":[":--","--:","--:","--:","--:","--:","--:","--:","--:","--:","--:"]}
+{"type":"row","cells":[" Base "," 0 "," 0 "," 0 "," 0 "," 0 "," 0.00002098 "," 272 "," 27.01 "," 34.23 "," 565446096 "]}
+{"type":"row","cells":[" Rank four "," 8 "," 8 "," 0 "," 0 "," 0 "," 0.00002480 "," 281 "," 26.97 "," 34.66 "," 565446096 "]}
+{"type":"row","cells":[" Two-bit rank one "," 8 "," 8 "," 0 "," 0 "," 0 "," 0.00006104 "," 281 "," 26.88 "," 34.05 "," 565446096 "]}
+{"type":"row","cells":[" Sibling turn and waves "," 8 "," 8 "," 0 "," 0 "," 0 "," 0.00001907 "," 281 "," 26.72 "," 33.96 "," 565446096 "]}
+{"type":"row","cells":[" Cross-group turn and waves "," 7 "," 7 "," 0 "," 0 "," 0 "," 0.00001526 "," 285 "," 26.57 "," 36.38 "," 565446096 "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Removing the first program"}
+{"type":"break"}
+{"type":"text","text":"A is the learned sibling edit, B the cross-group control, C the three real shears. Each row uses a fresh prefill for the eight function requests and 16 factual prompts. Repeated states require identical next-token scores on both sets. Switch time below is the full pipe round trip on software Vulkan. It excludes the two subsequent model calls."}
+{"type":"break"}
+{"type":"columns","cells":[" From "," To "," Wall ms "," Worker ms "," Score check "]}
+{"type":"alignment","cells":[":--",":--","--:","--:",":--"]}
+{"type":"row","cells":[" Base "," A "," 172.19 "," 170.78 "," First observation "]}
+{"type":"row","cells":[" A "," AB "," 156.47 "," 155.18 "," First observation "]}
+{"type":"row","cells":[" AB "," B "," 236.62 "," 235.34 "," First observation "]}
+{"type":"row","cells":[" B "," Base "," 172.70 "," 171.58 "," Exact repeat "]}
+{"type":"row","cells":[" Base "," B "," 172.71 "," 171.41 "," Exact repeat "]}
+{"type":"row","cells":[" B "," BA "," 168.69 "," 167.42 "," First observation "]}
+{"type":"row","cells":[" BA "," A "," 238.86 "," 237.59 "," Exact repeat "]}
+{"type":"row","cells":[" A "," Base "," 176.94 "," 175.80 "," Exact repeat "]}
+{"type":"row","cells":[" Base "," BC "," 203.65 "," 202.17 "," First observation "]}
+{"type":"row","cells":[" BC "," ABC "," 279.67 "," 278.39 "," First observation "]}
+{"type":"row","cells":[" ABC "," BC "," 302.07 "," 300.70 "," Exact repeat "]}
+{"type":"row","cells":[" BC "," C "," 220.91 "," 219.48 "," First observation "]}
+{"type":"row","cells":[" C "," Base "," 168.97 "," 157.23 "," Exact repeat "]}
+{"type":"break"}
+{"type":"text","text":"Counting the additional two installs and two removals for generation, the 17 changes took 176.94 ms median, 279.67 ms p90 and 302.07 ms maximum. All destination trees matched. The server streamed the closing flat hash separately."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Session costs"}
+{"type":"break"}
+{"type":"text","text":"The instrumented model made 1575 projection calls for 130375 rows, spending 332.91 s in synchronous projection calls. Wall time for the model session was 1285.59 s. Registration took 2.54 s of the 2.97 s projection handoff, including LoRA upload. Host process peak was 20.173 GiB, excluding the Node worker."}
+{"type":"break"}
+{"type":"columns","cells":[" Allocation or traffic "," Bytes "]}
+{"type":"alignment","cells":[":--","--:"]}
+{"type":"row","cells":[" Authoritative FP32 weights at three sites "," 84934656 "]}
+{"type":"row","cells":[" Host weight backup after handoff "," 0 "]}
+{"type":"row","cells":[" Three program files "," 12276 "]}
+{"type":"row","cells":[" Digest reference values "," 768 "]}
+{"type":"row","cells":[" Command and tree buffers "," 769800 "]}
+{"type":"row","cells":[" Input staging and output readback allocations "," 19353600 "]}
+{"type":"row","cells":[" Unmerged rank-one FP32 factors "," 64512 "]}
+{"type":"row","cells":[" Unmerged rank-four FP32 factors "," 258048 "]}
+{"type":"row","cells":[" Readback per weight transition "," 100 "]}
+{"type":"row","cells":[" Total host to worker "," 1687413521 "]}
+{"type":"row","cells":[" Total worker to host "," 1201718309 "]}
+{"type":"break"}
+{"type":"text","text":"Traffic includes framing. The device status and roots are only part of the worker response. These entries are individual sizes, not an estimate of peak VRAM. The totals exclude internal driver, buffer-pool and allocator overhead. The execution used Mesa software Vulkan throughout."}

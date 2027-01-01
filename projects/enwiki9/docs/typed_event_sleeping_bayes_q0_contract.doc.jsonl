@@ -1,0 +1,137 @@
+{"type":"document","version":1,"sha256":"fe3aaaf0b3b67554ec45402b2efefd3ca4278bd8ae30c05ca4fa67711970206f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Typed Event Sleeping Bayes Q0 Contract"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`typed_event_sleeping_bayes_envelope_q0_v1`"}
+{"type":"break"}
+{"type":"text","text":"This file freezes the first opening-1M realization before its frontier P1"}
+{"type":"text","text":"trace or chronological confirmation economics are read."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Population"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Raw input: canonical opening 1,000,000 bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Coded truth: exact endpoint428 WRT stream."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Pages: receipt-bound complete-page map."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Development: first 60 percent of complete pages."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Selection: next 20 percent."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Sealed confirmation: final 20 percent."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Model state: continuous across the complete WRT stream; diagnostic range"}
+{"type":"text","text":"  payloads terminate independently by split."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No page, block, or split model reset."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Causal event unit"}
+{"type":"break"}
+{"type":"text","text":"An opportunity begins before the first bit of each WRT event after the fixed"}
+{"type":"text","text":"six-byte WRT header. WRT event length is discovered only from completed bytes:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"literal/control/one-byte token    1 byte"}
+{"type":"code","text":"escape                            2 bytes"}
+{"type":"code","text":"two-byte token                    2 bytes"}
+{"type":"code","text":"three-byte token                  3 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The current code, decoded raw bytes, event length, and terminal boundary do not"}
+{"type":"text","text":"enter any key before they are complete. The completed event is inserted only"}
+{"type":"text","text":"after all its bytes have been reconstructed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen table and key geometry"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"raw suffix bytes                         32"}
+{"type":"code","text":"suffix hash                              FNV-1a 32-bit"}
+{"type":"code","text":"Wiki schema hash                         FNV-1a 16-bit"}
+{"type":"code","text":"maximum table keys                       50,000"}
+{"type":"code","text":"maximum distinct codes per key           32"}
+{"type":"code","text":"minimum aggregate opportunity support     4"}
+{"type":"code","text":"maximum candidates per opportunity        16"}
+{"type":"code","text":"candidate order                           descending count, then code bytes"}
+{"type":"code","text":"key eviction                              FIFO insertion order"}
+{"type":"code","text":"new code beyond per-key cap               reject"}
+{"type":"code","text":"entity prefix                             last 8 completed WRT events"}
+{"type":"code","text":"structural chains                         last 2 and last 4 events"}
+{"type":"code","text":"literal prior weight                      65,536"}
+{"type":"code","text":"candidate weight                          aggregate completed count"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The literal branch is the exact endpoint428 conditional distribution. Each"}
+{"type":"text","text":"deterministic candidate is a point mass on one previously completed WRT event"}
+{"type":"text","text":"code. At prefix length `k`, surviving candidate weights remain unchanged and"}
+{"type":"text","text":"the literal mass is multiplied by the exact B likelihood of the completed"}
+{"type":"text","text":"prefix. The next-bit probability is the exact rational mixture rounded once to"}
+{"type":"text","text":"nearest, ties upward, then clamped to `[1, 65535]`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Variant keys"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"E0  suffix hash"}
+{"type":"code","text":"E1  E0 plus (Wiki field, mode, slot, schema hash)"}
+{"type":"code","text":"E2  E1 plus title/link receipt prefix while inside a captured entity"}
+{"type":"code","text":"E3  E2 plus field-conditioned 2-event and 4-event structural chains"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Keys are cumulative. Counts from multiple matching keys add; duplicate event"}
+{"type":"text","text":"codes merge before ranking and the 16-candidate cap."}
+{"type":"break"}
+{"type":"text","text":"`C0` receives exactly the E3 opportunity/no-op decision, candidate count, and"}
+{"type":"text","text":"sorted candidate weights. It replaces candidate codes with unique completed"}
+{"type":"text","text":"codes from the global causal reservoir using frozen indices"}
+{"type":"text","text":"`event_index*17 + rank*7919`, wrapping and scanning forward on collisions. It"}
+{"type":"text","text":"therefore matches capacity and opportunity timing while destroying typed"}
+{"type":"text","text":"alignment without reading future data."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Outer mixtures and selectors"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"M0 initial sequence weights       B=65,535, E3-star=1"}
+{"type":"code","text":"M0 arithmetic                     float64 normalized every bit"}
+{"type":"code","text":"M1 posterior total                2^24"}
+{"type":"code","text":"M1 initial weights                exact 65,535:1 projection"}
+{"type":"code","text":"M1 update                         multiply by realized Q16 likelihood"}
+{"type":"code","text":"M1 renormalization                every 8 bits"}
+{"type":"code","text":"M1 projection                     positive Hamilton remainder, expert ID tie"}
+{"type":"code","text":"S0                                one global mode, B tie preference"}
+{"type":"code","text":"S1 WRT block bytes                65,536"}
+{"type":"code","text":"S1 payloads                       independently terminated per block"}
+{"type":"code","text":"S1 mode stream                    adaptive binary range code, counts start 1:1"}
+{"type":"code","text":"S1 framing                        magic, block count, mode length, block lengths"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"All B and E states update on every actual bit. M0 and M1 are probability"}
+{"type":"text","text":"envelopes over the same sequence. S0 and S1 explicitly transmit their choices."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Accounting"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Construct and terminate every reported arithmetic payload."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Count actual S0/S1 control and framing bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Frozen projected decoder/source allowance: 98,304 bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Projected package charge at 1G: 98.304 B/M plus actual fixed framing."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Dynamic decoder-built table state is memory, not transmitted package data."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Report table bytes conservatively and require total measured process memory"}
+{"type":"text","text":"  below the decimal 10GB limit at native integration."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Promotion and kill rule"}
+{"type":"break"}
+{"type":"text","text":"The primary decision model is M1. Authorize one distant 1M replay only if:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"parent payload replay                         byte-identical"}
+{"type":"code","text":"independent frontier P1 traces                byte-identical"}
+{"type":"code","text":"M1 arithmetic decode                         exact"}
+{"type":"code","text":"decoded WRT and official raw inverse          exact"}
+{"type":"code","text":"second causal M1 P1 and payload               byte-identical"}
+{"type":"code","text":"development M1 gain                          positive"}
+{"type":"code","text":"selection M1 gain                            positive"}
+{"type":"code","text":"sealed M1 gross gain                         >= 3,000 B/M"}
+{"type":"code","text":"sealed M1 package-adjusted gain               >= 2,100 B/M"}
+{"type":"code","text":"sealed E3 advantage over C0                   >= 256 B/M"}
+{"type":"code","text":"M1 loss versus positive M0 ideal gain         < 5 percent"}
+{"type":"code","text":"positive sealed quartiles                     at least 3 of 4"}
+{"type":"code","text":"largest sealed positive quartile share        <= 60 percent"}
+{"type":"code","text":"all probability values                        legal and nonzero"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A miss retires this exact event unit, key family, table geometry, literal"}
+{"type":"text","text":"prior, Bayes precision, selector block, and associated parameter rescue"}
+{"type":"text","text":"sweeps. A valid compression rejection exits zero. Identity, causality,"}
+{"type":"text","text":"determinism, inverse, missing-input, or illegal-probability failures exit"}
+{"type":"text","text":"nonzero."}

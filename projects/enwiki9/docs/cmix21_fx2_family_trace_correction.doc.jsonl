@@ -1,0 +1,136 @@
+{"type":"document","version":1,"sha256":"de4c032959ef25bfecd4be01a00887f398c3fbfaa475f54d17578067c7657074","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CMIX21 / FX2 family trace correction"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision"}
+{"type":"break"}
+{"type":"text","text":"The earlier full-CMIX21 complement is real only on its measured substrate. Its"}
+{"type":"text","text":"`1,400.007 B/1M` result used the original-order FX2/WRT stream, not the"}
+{"type":"text","text":"geometry-order stream used by the constructive PAQ-free `96x2` candidate. It"}
+{"type":"text","text":"must not be subtracted from that candidate's `109,789,279` forecast."}
+{"type":"break"}
+{"type":"text","text":"The corrected matched-geometry experiment is terminal. A frozen `62.5%`"}
+{"type":"text","text":"probability blend of the continuously evolved full-CMIX21 endpoint with the"}
+{"type":"text","text":"exact archive-producing `96x2` endpoint saved `290` range-coded bytes over the"}
+{"type":"text","text":"first `1M` raw bytes. Its internal holdout saved `71` bytes, normalized to"}
+{"type":"text","text":"`355 B/1M`, with zero block regressions and exact decoder replay. This barely"}
+{"type":"text","text":"covers the `289.279 B/1M` forecast debt before any source, state, or integration"}
+{"type":"text","text":"cost and fails the frozen `500 B/1M` native-integration screen."}
+{"type":"break"}
+{"type":"text","text":"The first compact-family screen did not validly test FXCM or PAQ8. `CMX21F2`"}
+{"type":"text","text":"stored each family's last output, and those terminal slots are constant `0.5`"}
+{"type":"text","text":"padding values. Both columns therefore contained only integer probability"}
+{"type":"text","text":"`32768` over all `4,805,936` rows."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Corrective mechanism"}
+{"type":"break"}
+{"type":"text","text":"The quarantined `CMX21F3` observation build records the most-confident causal"}
+{"type":"text","text":"probability within FXCM and PAQ8, matching the existing summaries for other"}
+{"type":"text","text":"multi-output families. It uses a new trace magic and leaves the arithmetic"}
+{"type":"text","text":"prediction path untouched."}
+{"type":"break"}
+{"type":"text","text":"The `5,360`-row neutrality gate established:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"identical `250`-byte archives, SHA-256"}
+{"type":"text","text":"  `c0abe25414f3153c1d5045d17a2de14b8431ef35d48408d06e5efaf2f7e63e58`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"identical final P1 traces, SHA-256"}
+{"type":"text","text":"  `28193076d0ba0c8e5aaa5071e2badc999eaff35b74b56f5a366c5fb54118b495`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`928` distinct corrected FXCM values and `755` distinct PAQ8 values;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"peak process-tree RSS `7,335,576 KiB`, below decimal `10GB`."}
+{"type":"break"}
+{"type":"text","text":"Receipt:"}
+{"type":"text","text":"`/home/x/enwiki9-nonproof/results/cmix21_f3_neutrality_1k/receipt.json`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Corrected full-scope result"}
+{"type":"break"}
+{"type":"text","text":"`CMX21F3` completed the identical `1M` FX2/WRT replay without changing the"}
+{"type":"text","text":"archive or final probability stream. On the frozen whole-event split, the full"}
+{"type":"text","text":"post-SSE teacher retained `1,482.783 B/1M` on sealed holdout, but the strongest"}
+{"type":"text","text":"compact family mixture retained only `323.434 B/1M`. All corrected-family"}
+{"type":"text","text":"subsets therefore miss the `700 B/1M` discovery floor."}
+{"type":"break"}
+{"type":"text","text":"Receipt:"}
+{"type":"text","text":"`/home/x/enwiki9-nonproof/results/cmix21_on_fx2_store_1m_f3/family_distillation_v2.json`."}
+{"type":"break"}
+{"type":"text","text":"That receipt is an original-order attribution result. The two WRT stores have"}
+{"type":"text","text":"different identities:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"original-order store: 1e209c7d19a22af5ce6a1de3bab1fc636669f40686aebd88bbe9dc8e5411e583"}
+{"type":"code","text":"geometry-order store: 21b998d3f5ede3cfe24147acac0a92ad19df0c477fa7a52330be488c34578952"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Matched geometry correction"}
+{"type":"break"}
+{"type":"text","text":"The archive-neutral `CMNEST1` observation build recorded, before current-bit"}
+{"type":"text","text":"update, the exact `96x2` post-SSE probability, pre-SSE probability, active"}
+{"type":"text","text":"96-cell byte endpoint, continuously evolved 160/200-cell probes, and all 26"}
+{"type":"text","text":"layer-0 mixer outputs. Its observed archive is byte-identical to the known"}
+{"type":"text","text":"`174,268`-byte `96x2` archive, SHA-256"}
+{"type":"text","text":"`00d9bda24a8ee322b2b9ac81dcc81099af32afcca95519a8884dd9d69d073776`."}
+{"type":"text","text":"The base probability replay also reproduces the exact archive payload."}
+{"type":"break"}
+{"type":"text","text":"A separate full-CMIX21 run evolved all of its state continuously over the"}
+{"type":"text","text":"byte-identical geometry WRT stream. It emitted exactly `4,805,936` endpoint"}
+{"type":"text","text":"rows, produced a standalone `174,104`-byte archive, stayed below decimal"}
+{"type":"text","text":"`10GB` at `8,767,964 KiB`, and joined the matched trace without a row or truth"}
+{"type":"text","text":"mismatch."}
+{"type":"break"}
+{"type":"text","text":"The exact two-expert result is:"}
+{"type":"break"}
+{"type":"columns","cells":[" Mechanism "," Full gain "," Internal holdout rate "," Boundary "]}
+{"type":"alignment","cells":["---","---:","---:","---"]}
+{"type":"row","cells":[" Best individual `96x2` endpoint blend "," `50` bytes "," `45 B/1M` "," Insufficient "]}
+{"type":"row","cells":[" Full CMIX21 fixed blend, weight `625000` "," `290` bytes "," `355 B/1M` "," Exact range encode/decode; zero holdout block regressions "]}
+{"type":"row","cells":[" Full CMIX21 causal fixed share, best dev setting "," Below fixed blend "," `324.726 B/1M` dev shadow "," Insufficient "]}
+{"type":"row","cells":[" Train-fitted affine-logit base plus full endpoint "," `298.963` qbit bytes "," `351.665 B/1M` "," All holdout blocks positive, but below the `500 B/1M` screen before fixed-point and code cost "]}
+{"type":"row","cells":[" Existing active interactions, global logistic diagnostic "," `130.157` bytes "," `58.366 B/1M` "," Insufficient "]}
+{"type":"row","cells":[" Active interactions plus 160/200 probes "," `368.410` bytes "," `313.439 B/1M` "," Insufficient and adds recurrent state "]}
+{"type":"row","cells":[" Bit-position routing plus 160/200 probes "," `446.017` bytes "," `329.700 B/1M` "," Below screen and unstable across splits "]}
+{"type":"break"}
+{"type":"text","text":"Primary exact receipt:"}
+{"type":"text","text":"`/home/x/enwiki9-nonproof/results/cmix21_full_teacher_geometry_1m_v1/matched_screen_receipt.json`."}
+{"type":"text","text":"The matched trace and source instrumentation are discovery-only and do not"}
+{"type":"text","text":"authorize promotion."}
+{"type":"break"}
+{"type":"text","text":"The affine result is now reproducible independently of the earlier family"}
+{"type":"text","text":"probe. A three-coefficient Newton logistic fit used only the matched training"}
+{"type":"text","text":"prefix, then saved `70.333` qbit bytes over the proportional `200K` holdout,"}
+{"type":"text","text":"or `351.665 B/1M`, with all eight holdout blocks positive. Base-only"}
+{"type":"text","text":"calibration saved only `11.589 B/1M`, so the measured gain is genuine endpoint"}
+{"type":"text","text":"complement rather than calibration leakage. It remains too small to justify"}
+{"type":"text","text":"fixed-point integration. Receipt:"}
+{"type":"text","text":"`/home/x/enwiki9-nonproof/results/cmix21_full_teacher_geometry_1m_v1/affine_endpoint_screen.json`;"}
+{"type":"field","key":"replay tool","space":" ","value":"`tools/fx2_cmix21_affine_endpoint_screen.py`."}
+{"type":"break"}
+{"type":"text","text":"A subsequent train-only contextual screen used exact current-byte prefixes,"}
+{"type":"text","text":"bit position, base-confidence buckets, endpoint vote, and endpoint spread. The"}
+{"type":"text","text":"profile selected on development retained `55.981 B/1M` on holdout; the largest"}
+{"type":"text","text":"holdout result among the frozen profiles was `58.955 B/1M`. This is far below"}
+{"type":"text","text":"the `500 B/1M` headroom gate, so the failure is the measured endpoint universe,"}
+{"type":"text","text":"not a missing selector search. Receipt:"}
+{"type":"text","text":"`/home/x/enwiki9-nonproof/results/cmix21_nested_trace_1m_v1/contextual_endpoint_screen.json`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Promotion boundary"}
+{"type":"break"}
+{"type":"text","text":"The corrected family averages, individual `96x2` mixer endpoints, continuous"}
+{"type":"text","text":"160/200-cell probes, and full-CMIX21 final endpoint are retired from the current"}
+{"type":"text","text":"promotion queue in these measured forms. This retires the current endpoint"}
+{"type":"text","text":"universe, not contextual compression generally. A selector cannot manufacture"}
+{"type":"text","text":"the missing incremental information."}
+{"type":"break"}
+{"type":"text","text":"This retirement does not apply to the separately constructive standalone"}
+{"type":"text","text":"`200x2` PAQ-free codec. That codec changes the complete recurrent and downstream"}
+{"type":"text","text":"mixer trajectory instead of adding the recorded 200-cell probe to a frozen"}
+{"type":"text","text":"`96x2` trajectory. Its first-`1M` receipt therefore remains an active capacity"}
+{"type":"text","text":"discovery result, subject to larger-scope and execution qualification."}
+{"type":"break"}
+{"type":"field","key":"The next probe must add a new causal WRT-native endpoint","space":" ","value":"decoder-built"}
+{"type":"text","text":"page/phrase memory, title echoes, template/reference continuations, or a direct"}
+{"type":"text","text":"FX2-residual SRSTC mechanism. It must first clear the `500 B/1M` held-out"}
+{"type":"text","text":"headroom screen against the exact geometry `96x2` probability stream. Do not"}
+{"type":"text","text":"run another broad native gate or tune a richer selector over these same"}
+{"type":"text","text":"endpoints."}
+{"type":"break"}
+{"type":"text","text":"This remains shadow/teacher evidence. Only counted native integration with"}
+{"type":"text","text":"roundtrip, determinism, RSS, and exact archive reduction can advance the proof"}
+{"type":"text","text":"lane."}

@@ -1,0 +1,64 @@
+{"type":"document","version":1,"sha256":"dfa2bfb2bc3db793662f31bd097c3a1a67db556ae30170302f0f99b058c187bf","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Independent Problem SC-1: Cardinality-Priced Surprise Extraction"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"`FROZEN RESEARCH PROBLEM`"}
+{"type":"field","key":"Version","space":" ","value":"`SC-1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Definitions"}
+{"type":"break"}
+{"type":"text","text":"Let \\(w_1,\\ldots,w_n\\in\\mathbb R\\) be item benefits. Selecting a subset"}
+{"type":"text","text":"\\(S\\subseteq\\{1,\\ldots,n\\}\\) incurs a cost depending only on cardinality:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"K(|S|)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The objective is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\sum_{i\\in S}w_i-K(|S|)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"text","text":"Prove all of the following."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"For fixed cardinality \\(k\\), a maximum-benefit subset consists of the"}
+{"type":"text","text":"   \\(k\\) largest weights."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"A fixed item order resolves ties canonically."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"If \\(w_{(1)}\\ge\\cdots\\ge w_{(n)}\\) are the canonically sorted weights, the"}
+{"type":"text","text":"   exact optimum is"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\max_{0\\le k\\le n}"}
+{"type":"text","text":"   \\left["}
+{"type":"text","text":"   \\sum_{j=1}^kw_{(j)}-K(k)"}
+{"type":"text","text":"   \\right]."}
+{"type":"text","text":"   \\]"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Give an \\(O(n\\log n)\\) algorithm and finite certificate."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"When a \\(k\\)-subset is represented by its enumerative rank and each"}
+{"type":"text","text":"   selected item carries \\(b\\) literal bits, prove the exact fixed-length cost"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   K(k)=h+bk+\\left\\lceil\\log_2\\binom nk\\right\\rceil,"}
+{"type":"text","text":"   \\]"}
+{"type":"text","text":"   where \\(h\\) is fixed framing."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Prove exact reconstruction when selected positions and literal values are"}
+{"type":"text","text":"   supplied before the remaining stream is decoded."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen application"}
+{"type":"break"}
+{"type":"text","text":"Each WRT byte is one item. Its benefit is its parent ideal qbit cost. A selected"}
+{"type":"text","text":"byte is omitted from parent range coding and transmitted literally. The"}
+{"type":"text","text":"selected position set uses one global enumerative rank."}
+{"type":"break"}
+{"type":"text","text":"Costs are:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"header:          4 bytes"}
+{"type":"code","text":"selected value:  1 byte each"}
+{"type":"code","text":"position set:    ceil(log2(binomial(n,k))) bits, rounded once"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The exact optimum over every \\(k\\) is evaluated once. Promotion requires exact"}
+{"type":"text","text":"parent payload identity, exact reconstruction, and at least 2,000 net bytes per"}
+{"type":"text","text":"million raw bytes. Failure retires generic sparse-surprise extraction without"}
+{"type":"text","text":"grouping or cardinality sweeps."}

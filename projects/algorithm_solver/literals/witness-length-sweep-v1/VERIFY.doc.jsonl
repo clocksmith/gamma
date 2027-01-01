@@ -1,0 +1,29 @@
+{"type":"document","version":1,"sha256":"7ea4542d65a7b329eff910291c16fe4fa2b36d1d322e000734a0d89462258c16","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"How to check this folder (added 2026-11-26)"}
+{"type":"break"}
+{"type":"text","text":"`README.md`, `RESULTS.md`, the runner and `check_unseen_transfer.py` are frozen by the three checksum lists here"}
+{"type":"text","text":"and are not edited. This note is not frozen. It exists because the frozen README tells you to run"}
+{"type":"text","text":"`check_unseen_transfer.py`, and that checker is **partial**: it does less than it says."}
+{"type":"break"}
+{"type":"text","text":"Run this instead. It runs the frozen checker and then the checks the frozen one skips:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 -B recheck_unseen_transfer.py     # 43 s, Python 3 only, writes nothing"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"What the frozen checker does not do, although its docstring and `RESULTS.md` say or imply it:"}
+{"type":"break"}
+{"type":"columns","cells":[" Not checked by `check_unseen_transfer.py` "," Consequence "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" The recorded unseen-gain attributions (item 3 of its docstring) are never replayed "," \"The only +2 gain uses single characters only\" was unverified "]}
+{"type":"row","cells":[" `charOptTrain` and `charOptTest` are compared only with the CSV written by the same run "," The training lift of +1 to +4 in `RESULTS.md` rested on a number nothing checked "]}
+{"type":"row","cells":[" 19 of the 24 CSV columns "," A CSV that disagreed with the JSON outside five columns would pass "]}
+{"type":"row","cells":[" Rows that name no dictionary; the count of multi-character entries "," Unverified "]}
+{"type":"break"}
+{"type":"text","text":"On a copy of the results with a wrong training baseline and a false attribution, `check_unseen_transfer.py` prints"}
+{"type":"text","text":"`ALL TRANSFER VERIFIED` and `recheck_unseen_transfer.py` fails on both. On the files as committed, every figure"}
+{"type":"text","text":"`RESULTS.md` quotes reproduces: 118 budgets where the joint dictionary beat single characters in training, a training"}
+{"type":"text","text":"lift of +1 to +4, an unseen lift of -3 to 0, and no unseen gain that needs a multi-character fragment."}
+{"type":"break"}
+{"type":"text","text":"So the results stand, and \"verified by `check_unseen_transfer.py`\" in `RESULTS.md` should be read as \"verified by"}
+{"type":"text","text":"`recheck_unseen_transfer.py`\". The record of the review is [`../REVIEW-20261126.md`](../REVIEW-20261126.md)."}

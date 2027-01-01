@@ -1,6 +1,6 @@
 # Paired readable solution candidates
 
-Owner: [Algorithm Solver charter](../../CATSCAN.md).
+Owner: [Algorithm Solver charter](../../CATSCAN.doc.jsonl).
 
 300 permitted development-fit problems have standalone Python and JavaScript
 candidates: 6, 10, 11, 15, 18, 21, 22, 23, 24, 25, 28, 29, 34, 35, 40, 42, 51,
@@ -26,7 +26,7 @@ candidates: 6, 10, 11, 15, 18, 21, 22, 23, 24, 25, 28, 29, 34, 35, 40, 42, 51,
 against the already-public pinned development partition, not a new population.
 
 The historical 500-problem JavaScript admission record is separate (see
-[Milestones](../MILESTONES.md)). This inventory counts new paired alternatives,
+[Milestones](../MILESTONES.doc.jsonl)). This inventory counts new paired alternatives,
 not newly admitted problems or a fraction of M1/M2 completion.
 
 These are newly authored, readable candidates. They do not replace the frozen
@@ -97,5 +97,5 @@ types, mutation/aliasing, numerical boundaries and complexity obligations. Retai
 failures. Only then compare source/dictionary arms under the unchanged M1 gates.
 The final held-out 100 and protected 66 remain closed.
 
-[Coverage and qualification gaps](GAPS.md) records unwritten definitions,
+[Coverage and qualification gaps](GAPS.doc.jsonl) records unwritten definitions,
 authored provenance questions, required inputs, execution and publication limits.

@@ -1,0 +1,87 @@
+{"type":"document","version":1,"sha256":"b02db15eec354714f23805c3b38e77cf9139d6e8be93632a267c2b3ff01c36ac","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"WGSL Repair V10 Result"}
+{"type":"break"}
+{"type":"text","text":"V10 establishes a narrow Qwen 3.5 9B capability result for family-disjoint"}
+{"type":"text","text":"WGSL compiler repair. It does not establish semantic kernel correctness and it"}
+{"type":"text","text":"does not promote the adapter."}
+{"type":"break"}
+{"type":"text","text":"The rejected V8 experiment used Gemma 3 270M, four unique repairs duplicated"}
+{"type":"text","text":"to eight rows, one optimizer step, rank-4 LoRA on only `q_proj` and `v_proj`,"}
+{"type":"text","text":"and a prose-shaped response contract. V10 instead evaluates a capable 9B"}
+{"type":"text","text":"student after a compiler-verified replacement-only curriculum drawn from 190"}
+{"type":"text","text":"Doppler kernels."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen paired result"}
+{"type":"break"}
+{"type":"text","text":"Base and SFT policies sampled the same 299 public-diagnostic tasks eight times"}
+{"type":"text","text":"in the same order, with identical per-sample seeds, temperature `0.8`, top-p"}
+{"type":"text","text":"`0.95`, and a 64-token ceiling derived only from visible anchor targets."}
+{"type":"break"}
+{"type":"columns","cells":[" Metric "," Qwen base "," Seed-11 SFT "," Effect "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" Sample compile pass "," 8.8211% "," 88.8378% "," +80.0167 points "]}
+{"type":"row","cells":[" Pass@1 "," 8.3612% "," 88.2943% "," +79.9331 points "]}
+{"type":"row","cells":[" Pass@8 "," 40.8027% "," 90.3010% "," +49.4983 points "]}
+{"type":"row","cells":[" Exact-reference samples "," 0 / 2,392 "," 2,124 / 2,392 "," +2,124 "]}
+{"type":"break"}
+{"type":"text","text":"The task-paired pass@1 comparison has 241 candidate-only wins, two base-only"}
+{"type":"text","text":"wins, and exact McNemar `p = 4.194901838280833e-69`. Pass@8 has 157"}
+{"type":"text","text":"candidate-only wins, nine base-only wins, and exact McNemar"}
+{"type":"text","text":"`p = 4.794187446718929e-36`. These tests do not replace the cluster-aware"}
+{"type":"text","text":"confidence interval required for promotion."}
+{"type":"break"}
+{"type":"text","text":"The source split is also positive:"}
+{"type":"break"}
+{"type":"columns","cells":[" Source "," Tasks "," Base pass@1 "," SFT pass@1 "," Effect "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" Doppler "," 186 "," 7.5269% "," 98.3871% "," +90.8602 points "]}
+{"type":"row","cells":[" Zero-TVM "," 113 "," 9.7345% "," 71.6814% "," +61.9469 points "]}
+{"type":"break"}
+{"type":"text","text":"Zero-TVM at `32406c88acc201694df83a4e22df64bf4391d380` was not present in"}
+{"type":"text","text":"the Doppler-only anchor lane, so the external-source result is not an"}
+{"type":"text","text":"in-domain row replay. Kernel families do not overlap among training,"}
+{"type":"text","text":"diagnostic, and public splits."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Student and training"}
+{"type":"break"}
+{"type":"text","text":"The student is `Qwen/Qwen3.5-9B` at exact revision"}
+{"type":"text","text":"`c202236235762e1c871ad0ccb60c8ee5ba337b9a`. Gamma trained the exact local"}
+{"type":"text","text":"Transformers source in BF16 on Radeon ROCm. Separately, Doppler converted the"}
+{"type":"text","text":"same source to a verified all-F16 RDRR artifact for WebGPU inference; the RDRR"}
+{"type":"text","text":"conversion is not the training runtime."}
+{"type":"break"}
+{"type":"text","text":"The seed-11 SFT run used rank-32 LoRA with alpha 64 and dropout 0.05 on"}
+{"type":"text","text":"`q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, and"}
+{"type":"text","text":"`down_proj`. It executed 800 microsteps with accumulation 8, or 100 optimizer"}
+{"type":"text","text":"updates. The deterministic row order exposed the first 800 of 1,200 anchor"}
+{"type":"text","text":"rows; those rows still cover all 129 anchor families, 190 kernels, and nine"}
+{"type":"text","text":"mutation operators. The final loss was `9.179047992802225e-7`, mean loss was"}
+{"type":"text","text":"`0.022453638633036378`, and all 100 optimizer-update rows recorded nonzero"}
+{"type":"text","text":"gradient norms. Loss is diagnostic only; the paired compiler result is the"}
+{"type":"text","text":"capability evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Verifier and evidence limits"}
+{"type":"break"}
+{"type":"text","text":"Every one of the 4,784 base-plus-SFT samples was compiled separately through"}
+{"type":"text","text":"`GPUShaderModule.getCompilationInfo()` in Chromium on AMD RDNA 3. Both sides"}
+{"type":"text","text":"bind to verifier bundle"}
+{"type":"text","text":"`81e4aea92507d8277754b66480cf1b695e4a91c5dc5723d0c9d73dff7e8959f8`"}
+{"type":"text","text":"and runtime"}
+{"type":"text","text":"`90b5aa881a018c12ceba56d5c7b15018e9f5b9f8fa6f07911419ac2bde4e7bbd`."}
+{"type":"break"}
+{"type":"text","text":"The SFT policy failed all eight samples on 29 tasks. Twenty-six of those tasks"}
+{"type":"text","text":"come from Zero-TVM and three from Doppler. Twenty-seven groups were blocked by"}
+{"type":"text","text":"the replacement-only response contract, usually empty output or repeated"}
+{"type":"text","text":"`<think>` blocks. Eight public references exceed the frozen 64-token ceiling;"}
+{"type":"text","text":"they remain in the denominator."}
+{"type":"break"}
+{"type":"text","text":"Compilation is necessary but not sufficient for an ML kernel. V10 has one"}
+{"type":"text","text":"training seed, one data lane, and a public diagnostic that checks syntax and"}
+{"type":"text","text":"mutation recovery. Seeds 29 and 47, the external20 and random20 controls,"}
+{"type":"text","text":"dispatch/oracle/numerical/metamorphic tests, historical regressions, and the"}
+{"type":"text","text":"sealed semantic suite are absent. The adapter is therefore not promoted."}
+{"type":"break"}
+{"type":"text","text":"The machine-readable receipt is"}
+{"type":"text","text":"[wgsl-repair-v10-2026-07-12.json](wgsl-repair-v10-2026-07-12.json). V11 keeps"}
+{"type":"text","text":"the 299 public tasks evaluation-only and derives DPO and GRPO updates from the"}
+{"type":"text","text":"separate 285-task diagnostic split."}

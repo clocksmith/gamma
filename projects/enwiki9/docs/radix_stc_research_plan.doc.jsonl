@@ -1,0 +1,88 @@
+{"type":"document","version":1,"sha256":"e15ef942fa2327debe85eca99684a7264440e6b8f7e1069517c8000687e35f6b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"RADIX-STC Research Plan"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"`TERMINAL NEGATIVE / ZERO CREDIT`"}
+{"type":"break"}
+{"type":"field","key":"Proposal","space":" ","value":"`radix_stc_context_ordered_numeric_v1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence boundary"}
+{"type":"break"}
+{"type":"text","text":"The June 2026 STC paper reports a `2,629,561`-byte full-enwik9 archive"}
+{"type":"text","text":"improvement for digit-context decomposition against its own fixed"}
+{"type":"text","text":"BWT/M03-family no-split control:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"<https://arxiv.org/abs/2606.03570>"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"<https://github.com/thu-nmrc/STC-for-BWT-FamilyText-Compression>"}
+{"type":"break"}
+{"type":"text","text":"That result is local, not independently benchmark-certified, and does not"}
+{"type":"text","text":"measure Gamma, endpoint428, FX2, cmix-lex, or any source-bound Gamma package."}
+{"type":"text","text":"It receives zero Gamma score credit."}
+{"type":"break"}
+{"type":"text","text":"Gamma has independent zero-credit evidence that numeric representation has"}
+{"type":"text","text":"large idealized headroom. The numeric-format family in"}
+{"type":"text","text":"`results/wrt_symmetry_orbit_oracle_v1/decision.json` reports positive holdout"}
+{"type":"text","text":"MDL bounds on opening and offset-500M populations. The causal numeric"}
+{"type":"text","text":"probability endpoint later lost exact bytes. This authorizes a representation"}
+{"type":"text","text":"experiment, not another probability blend."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Clean implementation"}
+{"type":"break"}
+{"type":"text","text":"`tools/radix_stc_transform.py` is an independent N0-N4 implementation:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`N0`: unchanged bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`N1`: one placeholder per digit; values remain in occurrence order."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`N2`: one length opcode per maximal digit run; values remain in occurrence"}
+{"type":"text","text":"  order."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`N3`: N2 plus deterministic length ordering and decimal-pair packing."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`N4`: N3 plus decoder-reproducible ordering by length, XML phase, and exact"}
+{"type":"text","text":"  normalized boundary bytes."}
+{"type":"break"}
+{"type":"text","text":"The normalized main component contains every run slot. The decoder derives"}
+{"type":"text","text":"the same slot order from that complete component, consumes the side values,"}
+{"type":"text","text":"and reconstructs the original bytes. Literal escape and a general long-run"}
+{"type":"text","text":"length code preserve exactness for arbitrary byte inputs."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Required measurements"}
+{"type":"break"}
+{"type":"text","text":"Use `tools/radix_stc_ablation.py` with one pinned cmix executable and"}
+{"type":"text","text":"dictionary for every adjacent N0-N4 comparison."}
+{"type":"break"}
+{"type":"text","text":"Required gates:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"opening 1M: sign discovery only;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"offset-500M 1M: N4 must be positive;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"canonical 10M: N4 gross gain at least `25,000` bytes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"canonical 10M: N4 net screen at least `23,000` bytes after framing and"}
+{"type":"text","text":"  projected source;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact roundtrip for every variant;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"byte-identical deterministic second archive;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"material reduction in main-stream digit decisions."}
+{"type":"break"}
+{"type":"text","text":"If either 1M sign gate is non-positive, retire unchanged. If N4 misses the"}
+{"type":"text","text":"canonical net gate, retire the target-backend transfer without context-key"}
+{"type":"text","text":"sweeps."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Terminal native result"}
+{"type":"break"}
+{"type":"text","text":"The receipt-bound opening-1M N4 gate is terminal:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"N0 archive: `173,896` bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"N4 archive: `174,909` bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exact archive delta: `-1,013` bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exact roundtrip: passed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Deterministic second archive: passed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Maximum sampled single-process RSS: `9,063,120` KiB."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Official decimal memory excess: `0` KiB."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Main digit decisions removed: `13,634`."}
+{"type":"break"}
+{"type":"text","text":"The declared opening sign gate failed. Offset-500M, canonical 10M, N1-N3,"}
+{"type":"text","text":"and context-key sweeps are not authorized. This result retires only the"}
+{"type":"text","text":"specified single-frame endpoint428 transfer. It does not dispute the external"}
+{"type":"text","text":"BWT-family result."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Accounting"}
+{"type":"break"}
+{"type":"text","text":"The ablation harness records raw source and deterministic gzip-9 source size"}
+{"type":"text","text":"as a research estimate. Native package construction remains required before"}
+{"type":"text","text":"score promotion. No raw shortening, ideal MDL bound, external-paper delta, or"}
+{"type":"text","text":"projected saving may be subtracted from the official score."}

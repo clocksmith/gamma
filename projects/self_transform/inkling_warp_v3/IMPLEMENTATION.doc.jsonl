@@ -1,0 +1,63 @@
+{"type":"document","version":1,"sha256":"c91b3d97f34a7304fa045ba6edc14f7820037237065d44a6b6ef0a7577da181f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"What the GPU packet does"}
+{"type":"break"}
+{"type":"text","text":"The two tasks use the same output contract. The compiler starts from four"}
+{"type":"text","text":"archived support sequences for each one. The full position and competitor"}
+{"type":"text","text":"decisions come from the previous FP16 fit. Its seven step sizes already"}
+{"type":"text","text":"cost 28 support scores per task. The IQ03 replay fixes +0.25 without running"}
+{"type":"text","text":"a new search. The new compilation time excludes this historical selection."}
+{"type":"break"}
+{"type":"text","text":"The compiler retains the multiplier from the older twelve-term fit, using a"}
+{"type":"text","text":"small Gram calculation to find its norm. It then drops the four closing"}
+{"type":"text","text":"terms. It records four interior offsets, eight competitor IDs packed in"}
+{"type":"text","text":"18 bits each, two site IDs, two FP32 multipliers, a version, a truncated"}
+{"type":"text","text":"checkpoint fingerprint, a checksum and Brotli-compressed support text."}
+{"type":"text","text":"Entry positions are implicit. The interior is the legacy highest-loss"}
+{"type":"text","text":"interior position, which can be a digit. The installed packet needs no"}
+{"type":"text","text":"closing term to reconstruct either layer. Decoding binds the runtime to"}
+{"type":"text","text":"the full manifest hash separately."}
+{"type":"break"}
+{"type":"text","text":"For each support, a fresh score call supplies the attention output"}
+{"type":"text","text":"projection inputs at sites 22 and 23. The output factor uses target minus"}
+{"type":"text","text":"competitor readout rows, the final normalization gains and an immediate"}
+{"type":"text","text":"convolution coefficient. This is a proxy for downstream influence."}
+{"type":"text","text":"Normalize each input and output vector. A cold apply captures both sites"}
+{"type":"text","text":"in four calls, then writes layer 23 before layer 22. A cold undo regenerates"}
+{"type":"text","text":"layer 22's terms in four calls, restores it, then regenerates layer 23's"}
+{"type":"text","text":"terms in four further calls. Each call still executes the full model."}
+{"type":"break"}
+{"type":"text","text":"At startup, quantize rows of the loaded FP16 weights once using max"}
+{"type":"text","text":"absolute value divided by 16,384. In the shader, each invocation owns"}
+{"type":"text","text":"two signed 16-bit codes. For each code it sums the eight factor products,"}
+{"type":"text","text":"multiplies by the packet gain divided by the row scale and rounds using"}
+{"type":"text","text":"floor(x + 0.5). The sign acts **after** rounding. Check bounds before"}
+{"type":"text","text":"committing. The inverse subtracts the same integer from the code. It"}
+{"type":"text","text":"never attempts to reconstruct the code from a rounded FP16 product."}
+{"type":"text","text":"The kernel refreshes the FP16 serving view using pack2x16float."}
+{"type":"break"}
+{"type":"text","text":"These observations apply to this model, tokenizer and WebGPU runtime."}
+{"type":"text","text":"The initial lattice codes and scales match IQ02. Its JS rendering and"}
+{"type":"text","text":"the WGSL rendering have different FP16 hashes. Both differ from the"}
+{"type":"text","text":"original loaded projections. All restoration tests compare against IQ03's"}
+{"type":"text","text":"own initial lattice and view. No original matrix or dense delta is read"}
+{"type":"text","text":"back for restoration. Startup conversion and SHA-256 verification do use"}
+{"type":"text","text":"temporary host copies. Hashing reads codes, scales and serving views"}
+{"type":"text","text":"at both sites after each recorded move."}
+{"type":"break"}
+{"type":"columns","cells":[" Storage "," Bytes "," Lifetime "]}
+{"type":"alignment","cells":[" --- "," ---: "," --- "]}
+{"type":"row","cells":[" Original serving buffers, refreshed in place "," 28,311,552 "," Existing GPU consumer "]}
+{"type":"row","cells":[" Authoritative Q16 codes "," 28,311,552 "," Additional GPU allocation "]}
+{"type":"row","cells":[" Two FP32 scale arrays "," 18,432 "," Additional GPU allocation "]}
+{"type":"row","cells":[" Selected key buffers "," 73,728 "," Allocated for the run "]}
+{"type":"row","cells":[" Kernel control, flag and readback "," 24 "," Allocated for the run "]}
+{"type":"row","cells":[" Two eight-term FP32 factor tables "," 344,064 "," Retained for resident switching, destroyed before packet-only undo "]}
+{"type":"row","cells":[" One factor table "," 172,032 "," One stage of packet-only undo "]}
+{"type":"row","cells":[" Largest individual code or view digest readback "," 14,155,776 "," Temporary GPU staging and host copy per buffer "]}
+{"type":"break"}
+{"type":"text","text":"These are component sizes. Allocator rounding, process overhead, model"}
+{"type":"text","text":"execution, temporary typed arrays and the ordinary KV cache are additional."}
+{"type":"text","text":"Per-process peak RSS includes the runtime and is not a GPU peak measurement."}
+{"type":"text","text":"A resident factor switch can skip support replay, but its cost profile then"}
+{"type":"text","text":"differs from carrying only a packet. Neither path includes an economic"}
+{"type":"text","text":"comparison to an optimized adapter runtime."}

@@ -1,0 +1,27 @@
+{"type":"document","version":1,"sha256":"27fe187080e2b8337c186881c55d8a21fdbd4a351649b8e38791e811884f8c23","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC tanh-GELU online-update parity"}
+{"type":"break"}
+{"type":"text","text":"Proposal and candidate:"}
+{"type":"text","text":"`nncp_v33_libnc_tanh_gelu_online_update_parity_v1`."}
+{"type":"break"}
+{"type":"text","text":"The primitive gate identifies LibNC `nc_gelu` as an unfused F32 tanh GELU,"}
+{"type":"text","text":"including its positive-tail saturation. The old parity tool used PyTorch's"}
+{"type":"text","text":"default exact-erf GELU. This candidate changes only that activation contract"}
+{"type":"text","text":"and replays the same receipt-bound one-layer, width-32, four-symbol,"}
+{"type":"text","text":"single-update miniature."}
+{"type":"break"}
+{"type":"text","text":"Inputs, seed, coefficients, teacher trace, optimizer, learning rate, per-tensor"}
+{"type":"text","text":"gradient clipping, and `2e-5` threshold remain unchanged. The corrected replay"}
+{"type":"text","text":"runs twice from the same serialized initial tensors and requires identical"}
+{"type":"text","text":"final-tensor hashes."}
+{"type":"break"}
+{"type":"text","text":"Promotion requires:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Initial maximum distribution error no greater than `2e-5`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every named final parameter within `2e-5` of the LibNC export."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Maximum final parameter error no greater than `2e-5`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Repeated final-tensor hash equality."}
+{"type":"break"}
+{"type":"text","text":"A miss retires tanh GELU as a sufficient fix. A pass only authorizes the next"}
+{"type":"text","text":"frozen parity gate; it gives zero score credit and does not authorize mature"}
+{"type":"text","text":"training or compression."}

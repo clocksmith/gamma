@@ -1,0 +1,31 @@
+{"type":"document","version":1,"sha256":"61f3c9f79bbbce809d403af08fab8d2e0f9a6d17ea10906375792d246e0defcf","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"TranslateGemma Distillation Notes"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Clean current run"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Active clean run is:"}
+{"type":"text","text":"  projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_full_train17532_real1b_20260305_210210"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"This run uses the correct 1B student via explicit local snapshot path for google/gemma-3-1b-it."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"It is currently Stage A only from a metrics perspective: loss_ce is active, loss_kd=0, loss_triplet=0."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Wrong-student issue"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"We confirmed that an earlier March 5 run named like a Gemma 3 1B run was actually launched with:"}
+{"type":"text","text":"  --student-model google/translategemma-4b-it"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"That run is invalid for the 4B-to-1B distillation question."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The translation wrapper defaults were patched so the default student is now google/gemma-3-1b-it."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"What looks valid from old results"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"We appear to have at least one credible older 1280-row baseline checkpoint:"}
+{"type":"text","text":"  projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_full_train1280_20260303_114100/stage_a/checkpoint-032000"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"I would treat that checkpoint as a usable comparison baseline."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"I would not treat the entire old run as fully provenance-clean end-to-end because its Stage B history and resume path are messy."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Best inference from old benchmarks"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Stage A alone can produce a strong student."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"On stored evals, the stage_a/checkpoint-032000 result is close to the 4B teacher on external BLEU and stronger on the in-domain eval."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The current Stage B recipe has not shown a net gain over a strong Stage A checkpoint."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The broken old final checkpoints should not be used as the main reference for recipe quality."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Current interpretation"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The teacher/student pair is learnable."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The main risk area is Stage B method/provenance, not whether Stage A can fit the task."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The current clean real-1B run is the run that should decide what is actually true going forward."}

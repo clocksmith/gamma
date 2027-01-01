@@ -2,7 +2,7 @@
 
 **Development stopped.** The range program fixed five answers and broke one.
 It recovered 4 of the 9 net improvements from trained LoRA. The second task
-started at ceiling. Neither task satisfied all the [precommitted checks](PROTOCOL.md).
+started at ceiling. Neither task satisfied all the [precommitted checks](PROTOCOL.doc.jsonl).
 The separately sealed set stays unopened. No proposer fork or novelty promotion.
 
 ## Complete responses
@@ -31,7 +31,7 @@ and the independent [score](dev/score.json).
 
 ## What changed from AL02
 
-The [earlier replay](../anchor_lifting_v2/MECHANISM.md) established exact
+The [earlier replay](../anchor_lifting_v2/MECHANISM.doc.jsonl) established exact
 restoration after clearing dependent edits upstream first and rebuilding
 the survivors downstream first. The 0.71 seconds measured removal of A
 from AB. Naive subtraction used a changed key. The order independence
@@ -73,7 +73,7 @@ python3 -B -m unittest -q test_score
 python3 -B audit.py
 ```
 
-For fresh generation use the [pinned CPU environment](../anchor_lifting_v2/REPLAY.md)
+For fresh generation use the [pinned CPU environment](../anchor_lifting_v2/REPLAY.doc.jsonl)
 and an existing verified checkpoint. The scorer exits 1 for a valid failed
 gate and 2 for malformed data.
 

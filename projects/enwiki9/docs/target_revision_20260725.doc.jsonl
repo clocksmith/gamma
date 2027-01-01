@@ -1,0 +1,75 @@
+{"type":"document","version":1,"sha256":"c3bc830640c056fcad23bd93a7326e692b6babed0f4c9c2a6427ffe18517af12","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"enwiki9 Target Revision - 2026-07-25"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision"}
+{"type":"break"}
+{"type":"text","text":"Gamma now uses a three-level target hierarchy:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"engineering checkpoint       <= 109,000,000 bytes  (10.9000000%)"}
+{"type":"code","text":"prize-competitive gate       <= 108,500,000 bytes  (10.8500000%)"}
+{"type":"code","text":"canonical design target      <= 108,000,000 bytes  (10.8000000%)"}
+{"type":"code","text":"scope_bytes                  == 1,000,000,000"}
+{"type":"code","text":"roundtrip_ok                 == true"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Research economics, candidate promotion, and target-distance reporting use the"}
+{"type":"text","text":"`108,000,000` canonical design target. The other thresholds remain visible as"}
+{"type":"text","text":"progress checkpoints; they are not stopping conditions. This hierarchy"}
+{"type":"text","text":"supersedes the prior `109,500,000` (`10.9500000%`) objective. Historical"}
+{"type":"text","text":"receipts retain their original target and margin fields."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Benchmark Evidence"}
+{"type":"break"}
+{"type":"text","text":"Matt Mahoney's Large Text Compression Benchmark lists the June 2026"}
+{"type":"text","text":"`cmix-lex` self-extracting `archive9` at `109,190,109` bytes:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"https://mattmahoney.net/dc/text.html#1091"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The Hutter Prize's June 27 comment-period announcement reports independently"}
+{"type":"text","text":"reproduced accounting as:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"compressor/source package       470,599"}
+{"type":"code","text":"reproduced archive          109,201,040"}
+{"type":"code","text":"counted submission total    109,671,639"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Source:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"https://groups.google.com/g/Hutter-Prize/c/HTCx_bC9C5M"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The benchmark archive and counted prize submission remain separate quantities."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Prize Threshold And Cushion"}
+{"type":"break"}
+{"type":"text","text":"A further one-percent improvement over the reproduced counted total requires:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"0.99 * 109,671,639 = 108,574,922.61"}
+{"type":"code","text":"integer threshold          < 108,574,923"}
+{"type":"code","text":"maximum qualifying score     108,574,922"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The `108,500,000` gate is `74,923` bytes below the exclusive threshold. The"}
+{"type":"text","text":"`108,000,000` design target is `574,923` bytes below it, providing room for"}
+{"type":"text","text":"full-corpus transfer decay, package growth, calibration error, and competitive"}
+{"type":"text","text":"movement."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Effect On Current Frontier"}
+{"type":"break"}
+{"type":"text","text":"The current counted forecast of `109,389,323` has these distances:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"engineering checkpoint   109,000,000 - 109,389,323 =   -389,323 bytes"}
+{"type":"code","text":"prize-competitive gate   108,500,000 - 109,389,323 =   -889,323 bytes"}
+{"type":"code","text":"canonical design target  108,000,000 - 109,389,323 = -1,389,323 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"It remains a constructive-prefix forecast, not a full-corpus result. Runtime,"}
+{"type":"text","text":"memory, exact full-1G accounting, and deterministic roundtrip requirements are"}
+{"type":"text","text":"unchanged."}

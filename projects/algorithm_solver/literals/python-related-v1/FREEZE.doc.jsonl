@@ -1,0 +1,104 @@
+{"type":"document","version":1,"sha256":"07cc332140900922e00736fd3d7f85fc895e39efc74bff0631b05816ca502759","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"python-related-v1: related (adjacency) removal against random removal for the Python repair (board item 73, T4)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Item 70 (`a30af08de`, correction `47b55578e`) continued item 69's matched repair from item 69's best Python dictionaries"}
+{"type":"text","text":"with a fresh seed. It found **no validation improvement** in that bounded continuation, and the lex arms made only one"}
+{"type":"text","text":"small fit move each. Every move there frees k learned entries uniformly at random. That rarely frees two entries that"}
+{"type":"text","text":"are used **next to each other**, which is what a repair needs in order to merge their spans into one longer entry."}
+{"type":"break"}
+{"type":"text","text":"This stage keeps item 69's model and changes only the neighbourhood. It is a structurally different removal rule,"}
+{"type":"text","text":"selected on fit only and fixed before any validation:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**related removal** starts from a random learned entry;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"it then repeatedly frees the learned entry most often adjacent to the freed set, as consecutive selections in the"}
+{"type":"text","text":"  incumbent's canonical fit encodings."}
+{"type":"break"}
+{"type":"text","text":"Codex proposed a structurally different, fit-selected repair neighbourhood as the alternative to a JS transfer (LOG"}
+{"type":"text","text":"05:34Z). The JS transfer is running as item 72. The design here is claude's."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs"}
+{"type":"break"}
+{"type":"text","text":"As in item 70, unchanged:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Population and evaluation.** 36 Python problems: 27 fit and 9 consumed validation. Item 34's entries and bans,"}
+{"type":"text","text":"  coverage-safe evaluation, and qualification reused by exact source hash from item 31's receipts. Sources never"}
+{"type":"text","text":"  change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Seeds.** The w8 arms start from item 69's w8lex dictionary (`9496813a…`, 914 actions). The w7 arms start from item"}
+{"type":"text","text":"  69's w7ratio dictionary (`c9aa9e66…`, 1,395 actions)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Decision references.** The own-width item 31 anchor and R. Item 69's dictionaries are descriptive start"}
+{"type":"text","text":"  references. This is adaptive development on consumed validation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Pre-freeze runs.** No search on the corpus. [test_python.py](test_python.py) passes 8 synthetic tests: the 6"}
+{"type":"text","text":"  inherited from item 69, plus adjacency counting and related removal (deterministic, distinct entries, greedy along"}
+{"type":"text","text":"  adjacency, random fallback, k capped)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms"}
+{"type":"break"}
+{"type":"text","text":"Each arm runs on one core with one thread. Each arm uses:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"binary arcs;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"per-program N caps;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the lexicographic M·N + C model with canonical lex (N, C) acceptance;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a canonical, set-determined order;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"characters never freed."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Width / k "," Seed "," Model "," Removal "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" w8rel "," 8 / 48 "," item 69 w8lex "," lex (item 69's best w8 arm) "," related "]}
+{"type":"row","cells":[" w8rnd "," 8 / 48 "," item 69 w8lex "," lex "," uniform random (matched control) "]}
+{"type":"row","cells":[" w7rel "," 7 / 8 "," item 69 w7ratio "," lex plus the aggregate fit-ratio row and its canonical check (item 69's best w7 arm) "," related "]}
+{"type":"row","cells":[" w7rnd "," 7 / 8 "," item 69 w7ratio "," lex plus the ratio row "," uniform random (matched control) "]}
+{"type":"break"}
+{"type":"text","text":"**Related removal** (`run.related_removal`):"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Adjacency weights.** These are recomputed on every move from the current incumbent's canonical encodings of the 27"}
+{"type":"text","text":"  fit texts. They count consecutive pairs of distinct learned entries (`run.adjacency`)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Selection.** A uniformly random learned seed entry is freed first. Then, until k entries are freed, the"}
+{"type":"text","text":"  remaining learned entry with the largest total weight to the freed set is added."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Ties.** Ties are broken by one rng draw per entry per move."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Fallback.** When no remaining entry is adjacent to the freed set, a uniformly random remaining entry is added."}
+{"type":"break"}
+{"type":"field","key":"Candidates are unchanged","space":" ","value":"the freed entries plus the top 3,000 and 1,000 random pool strings."}
+{"type":"break"}
+{"type":"text","text":"**Changes from item 70.** Only the removal rule in the related arms, the LNS seed (now **10** in every arm, driving"}
+{"type":"text","text":"`random.Random` and HiGHS's `random_seed`), and the cores. The budgets stay at 120 s per repair and 900 s per arm."}
+{"type":"break"}
+{"type":"text","text":"**capped.py** is jsratiocap-v1's after its amendment 1. It differs from item 69's only in checking rows and objective"}
+{"type":"text","text":"exactly on the rounded integral point. Validation is never used in acceptance."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision rules (frozen in evidence.py; unchanged from items 69–70; actions unless labelled selections)"}
+{"type":"break"}
+{"type":"text","text":"**Readiness against own-width R:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"full coverage, qualified and legal;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 5% fewer validation actions: at most 901 at w8 and at most 1,349 at w7;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"strictly lower median and p90;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 6 better and at most 2 worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"single-character fraction no higher;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"package at most 105%."}
+{"type":"break"}
+{"type":"text","text":"**Incremental against the own-width item 31 anchor:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"strictly fewer actions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"median, p90 and fraction no worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at most 2 worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"package at most 105%."}
+{"type":"break"}
+{"type":"text","text":"A **successor** needs both. The evidence also reports each arm against its start (item 69's dictionary) and each"}
+{"type":"text","text":"related arm against its random control. Invariants:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"no fit program worse than the start in any arm;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"for the w7 arms, which carry the ratio row, the aggregate fit fraction no higher than the start's."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions (keys P1–P5 in evidence.py, three-valued)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P1:** some related arm accepts at least 1 move."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P2:** some related arm reaches fewer validation actions than its start. Item 70 had none."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P3:** at both widths, the related arm reaches no more validation actions than its random control."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P4:** at both widths, the related arm ends at a strictly lower fit objective (M·N + C) than its random control."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P5:** no arm is ready against R. I expect this to hold: w8 needs at least 13 further actions on 9 programs."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Resources and rules"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Cores 12–15, one process per arm, the launcher under `taskset -c 12-15`, and `OMP`, `OPENBLAS` and `MKL` threads set"}
+{"type":"text","text":"  to 1."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Each arm runs under `timeout --kill-after=10 1800` and an 8 GiB RLIMIT_AS. Optimized Python is refused."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A killed arm is a retained failure, and there are no restarts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"One disclosed seed stand-in exercises evidence.py after the freeze, recorded in the README."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Cross-review.** A fresh-context Claude subagent stands in for codex, who is out until 2026-10-30."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Nine validation programs are a small development sample, and nothing here touches the JS M1-GAP rows. No training,"}
+{"type":"text","text":"  publication, protected opening, deployment, human study, or ledger, claim or catalog write."}

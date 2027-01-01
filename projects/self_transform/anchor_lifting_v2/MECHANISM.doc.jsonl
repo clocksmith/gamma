@@ -1,0 +1,58 @@
+{"type":"document","version":1,"sha256":"de13565c8d8c730fc9ca8dc0531bd44a223f3f5737ffe371bd521d51395c904e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"What the packet actually changes"}
+{"type":"break"}
+{"type":"text","text":"The sender and receiver share an unchanged checkpoint, tokenizer and decoder."}
+{"type":"text","text":"Instead of transmitting two dense vectors, a packet describes where the"}
+{"type":"text","text":"receiver can regenerate them. It contains the tokenized support, a position,"}
+{"type":"text","text":"the wanted token and its strongest competitor. This exposes the support text"}
+{"type":"text","text":"to the receiver. It is inappropriate for examples that cannot be shared."}
+{"type":"break"}
+{"type":"text","text":"For each support, take the MLP activation entering the down projection at"}
+{"type":"text","text":"the prediction position. Normalize it to make a key. Subtract the competitor's"}
+{"type":"text","text":"output row from the wanted row, multiply by the final RMS gain and normalize."}
+{"type":"text","text":"Sum the four outer products, normalize the matrix and compare no intervention"}
+{"type":"text","text":"with ±0.12 times that direction. Score the three choices by target NLL on"}
+{"type":"text","text":"the four supports. Every test generation starts fresh without a supplied"}
+{"type":"text","text":"answer. The proxy omits the state-dependent part of the RMS derivative."}
+{"type":"text","text":"It never needs a target activation from the future or a backward pass."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What caused the old synthetic failures?"}
+{"type":"break"}
+{"type":"text","text":"The original [v1 receipt](../inkling_activation_ridge_v1/qualification.json)"}
+{"type":"text","text":"is intact. Both examples change outcome after changing the intervention."}
+{"type":"break"}
+{"type":"columns","cells":[" Constructed example "," v1 margin "," v2 margin "," v2 bytes "," Change "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---"]}
+{"type":"row","cells":[" Single-entry correction "," −25 "," +64 "," 80 "," One direct coordinate replaces 72 spread-out Walsh components "]}
+{"type":"row","cells":[" Reversed downstream sign "," −166 "," +156 "," 116 "," Probe both polarities on support before locking seven entries "]}
+{"type":"break"}
+{"type":"text","text":"In the original fixtures the support and test operators are identical."}
+{"type":"text","text":"Moving the sign choice to support is useful precisely because the sign"}
+{"type":"text","text":"transfers in that construction. The fourth example in v1 was a diagnostic"}
+{"type":"text","text":"support. No past test result was invalidated by query leakage."}
+{"type":"break"}
+{"type":"text","text":"The [new planted controls](first/hybrid.json) have separate support and"}
+{"type":"text","text":"query probes. All 16 sparse, 16 Walsh and 16 mixed cases passed with exact"}
+{"type":"text","text":"restoration in 98, 80 and 104 bytes respectively. These are constructed"}
+{"type":"text","text":"from the dictionary itself and supply the intended matrix. They cannot"}
+{"type":"text","text":"measure language-model credit assignment."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Why restoring an earlier layer matters"}
+{"type":"break"}
+{"type":"text","text":"At an edited layer, the input key is a function of earlier layers. During"}
+{"type":"text","text":"application, changing layer 23 first lets that key see the original layer"}
+{"type":"item","indent":"","marker":"22.","space":" ","text":"To undo, restore layer 22 first. This regenerates the original layer"}
+{"type":"text","text":"23 key. Output directions use only immutable rows and gain. Using a final"}
+{"type":"text","text":"hidden state here could make subtraction depend on the very change it is"}
+{"type":"text","text":"trying to reverse."}
+{"type":"break"}
+{"type":"text","text":"The [two-program qualification](first/stack.json) uses two 90-byte packets"}
+{"type":"text","text":"on the actual 0.8B checkpoint. The four states (base, A, B and both) have"}
+{"type":"text","text":"distinct SHA-256 digests on **each** layer. Both orders give the same"}
+{"type":"text","text":"joint state. The implemented removal clears all active programs upward and"}
+{"type":"text","text":"rebuilds survivors downward. Removing A from AB took six prefix evaluations"}
+{"type":"text","text":"and 0.71 s in the recorded run. No stored activation or dense undo delta"}
+{"type":"text","text":"was used. The resulting weights match standalone B. This measures exact"}
+{"type":"text","text":"restoration on this runtime. It does not establish that stacked skills work."}
+{"type":"break"}
+{"type":"text","text":"[Reconstruction audit](first/reconstruction.json) · [Reproduction and memory accounting](REPLAY.md)"}

@@ -53,14 +53,14 @@ def find_charter_paths() -> list[Path]:
     # published component index describes tracked source, not that private work.
     if (ROOT / ".git").exists():
         tracked = subprocess.check_output(
-            ["git", "-C", str(ROOT), "ls-files", "-z", "--", "CATSCAN.md", "**/CATSCAN.md"],
+            ["git", "-C", str(ROOT), "ls-files", "-z", "--", "CATSCAN.md", "**/CATSCAN.md", "CATSCAN.doc.jsonl", "**/CATSCAN.doc.jsonl"],
             env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
         )
         paths = []
         for entry in tracked.split(b"\0"):
             if not entry:
                 continue
-            path = Path(os.fsdecode(entry))
+            path = Path(os.fsdecode(entry).removesuffix(".doc.jsonl") + (".md" if entry.endswith(b".doc.jsonl") else ""))
             if any(part.startswith(".") or part in SKIP_DIRECTORIES for part in path.parts[:-1]):
                 continue
             paths.append(ROOT / path)
@@ -72,9 +72,26 @@ def find_charter_paths() -> list[Path]:
             for name in names
             if not name.startswith(".") and name not in SKIP_DIRECTORIES
         )
-        if "CATSCAN.md" in files:
+        if "CATSCAN.md" in files or "CATSCAN.doc.jsonl" in files:
             paths.append(Path(directory) / "CATSCAN.md")
     return sorted(paths, key=lambda path: (len(path.relative_to(ROOT).parts), relative(path)))
+
+
+def storage(path: Path) -> Path:
+    if path.suffix == ".md" and not path.exists():
+        records = path.with_suffix(".doc.jsonl")
+        if records.exists():
+            return records
+    return path
+
+
+def read_document(path: Path) -> str:
+    if storage(path) == path:
+        return path.read_text(encoding="utf-8")
+    return subprocess.check_output(
+        ["node", str(ROOT / "tools/documents.mjs"), "decode", str(path)],
+        encoding="utf-8",
+    )
 
 
 def section_text(text: str, name: str) -> str | None:
@@ -89,7 +106,7 @@ def section_text(text: str, name: str) -> str | None:
 
 def parse_charter(path: Path) -> tuple[Charter | None, list[str]]:
     errors: list[str] = []
-    text = path.read_text(encoding="utf-8")
+    text = read_document(path)
     heading = HEADING_RE.search(text)
     parent = PARENT_RE.search(text)
     if heading is None:
@@ -192,7 +209,7 @@ def validate_charters(charters: list[Charter]) -> list[str]:
                 errors.append(
                     f"{relative(charter.path)}: link escapes repository: {raw_link}"
                 )
-            elif not linked_path.exists():
+            elif not storage(linked_path).exists():
                 errors.append(
                     f"{relative(charter.path)}: missing linked path: {raw_link}"
                 )
@@ -247,10 +264,14 @@ def main() -> int:
 
     rendered = render_index(charters)
     if args.write:
-        INDEX_PATH.write_text(rendered, encoding="utf-8")
+        records = subprocess.check_output(
+            ["node", str(ROOT / "tools/documents.mjs"), "encode", "-"],
+            input=rendered.encode("utf-8"),
+        )
+        INDEX_PATH.with_suffix(".doc.jsonl").write_bytes(records)
         print(f"wrote {relative(INDEX_PATH)} ({len(charters)} components)")
         return 0
-    current = INDEX_PATH.read_text(encoding="utf-8") if INDEX_PATH.exists() else None
+    current = read_document(INDEX_PATH) if storage(INDEX_PATH).exists() else None
     if current != rendered:
         print(
             "component index is missing or stale; run python3 tools/catscan.py --write",

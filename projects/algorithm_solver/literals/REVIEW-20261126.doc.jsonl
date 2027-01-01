@@ -1,0 +1,83 @@
+{"type":"document","version":1,"sha256":"124978c0564e4aac110569c7e987df6096adc2631128dadde4b95ab6329bfb43","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Review of the BITS tooling, 2026-11-26: findings and what was done"}
+{"type":"break"}
+{"type":"field","key":"Two reviews looked for one class of defect","space":" ","value":"places where a claim of \"verified\", \"reproduced\" or \"holds\" would"}
+{"type":"text","text":"survive a real failure. **No finding changed a committed number or the outcome of a preregistered rule.** Five"}
+{"type":"text","text":"sentences were false as written (four in the paper, one in a results page) and are corrected."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Review A:** a cloud code review of a snapshot of this folder and the paper's scripts (Gamma at `fec58bc20`)."}
+{"type":"text","text":"  Ten findings. It did not rerun anything."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Review B:** a separate reviewer session started with the artifact paths and the list of A's findings, told to find"}
+{"type":"text","text":"  what A missed. Fifteen findings, checked against Gamma `1bed0943d`."}
+{"type":"break"}
+{"type":"text","text":"Frozen files were not edited. Where a finding is in a frozen file, the gap is closed in a driver or a supplementary"}
+{"type":"text","text":"checker, and the frozen run was checked from its receipts. See `RESEARCH_MAP.md`, \"What is pinned and must not be"}
+{"type":"text","text":"edited\"."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Review A"}
+{"type":"break"}
+{"type":"columns","cells":[" # "," Finding "," Disposition "," Where "," How it was checked "]}
+{"type":"alignment","cells":[" ---: "," --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" 1 "," `witness-length-sweep-v1/check_unseen_transfer.py` never replays the unseen-gain attributions and compares the single-character baseline only with a CSV from the same run "," Fixed beside the frozen file "," `recheck_unseen_transfer.py`, `e5e98a3d2` "," On a copy with a wrong baseline and a false attribution the frozen checker prints ALL TRANSFER VERIFIED and the new one fails on both. On the real files every figure reproduces: 118 budgets, training lift +1 to +4, unseen lift -3 to 0, no gain that needs a fragment "]}
+{"type":"row","cells":[" 2 "," The engine writes its chain in place; `run_replication.py` resumed from any non-empty file "," Fixed in the driver "," `6866759f7`, `4777ea49e` "," `test_chain_guard.py` cuts, time-limits and hangs a real run. All 288 chains kept from the published run have their end line and `stopped=0`. The changed driver, run from a clean clone on the retained chains, reproduces all 432 published cells exactly outside the timing fields "]}
+{"type":"row","cells":[" 3 "," \"Decoded byte for byte\" claimed by counting archives "," Fixed "," `98488e4d7`; the paper's scripts "," `test_replay.py` breaks 13 receipts; each is refused "]}
+{"type":"row","cells":[" 4 "," `train_arms.py` (frozen) ignores the engine's `stopped=1` "," Fixed in `replay.py` "," `98488e4d7` "," `check` reads the frozen receipts: four arms, 3,925 fragments each, slowest 28.8 s of 300 s. `train` reads every chain "]}
+{"type":"row","cells":[" 5 "," `independent_decode.py` measures padding and accepts any "," Fixed in `replay.py`; the decoder is the scorer's file and `FORMAT.md` tells a decoder to ignore padding "," `98488e4d7` "," 80 archives: at most 7 padding bits, all zero. Broken receipts refused "]}
+{"type":"row","cells":[" 6 "," The paper's trace searched for \"every one of the N problems\" without testing N "," Fixed "," the paper's scripts "," The phrase is generated from the count, and the trace builds its own "]}
+{"type":"row","cells":[" 7 "," `train_arms.py` (frozen) reuses a cached engine binary while recording the current source hash "," Fixed in `replay.py` "," `98488e4d7` "," `train` starts from an empty work directory; `check` compares `engine.c` with the recorded hash "]}
+{"type":"row","cells":[" 8 "," The engine's BPE pair table cannot grow, a full table never returns, and the time limit is read only between rounds "," Bounded in the drivers; `engine.c` is pinned by four freeze records "," `98488e4d7`, `6866759f7` "," A hung engine is killed and reported (`test_chain_guard.py`). The table cannot fill below 2^20 token positions; the largest corpus here is 259,706 bytes "]}
+{"type":"row","cells":[" 9 "," `make_results.py` hardcoded \"T fails and B holds\" "," Fixed "," `98488e4d7` "," Sentences are built from the data or guarded; `check` regenerates the page "]}
+{"type":"row","cells":[" 10 "," The six rules were coded in two places "," Fixed "," `98488e4d7`; the paper reads `out/rule-outcomes.json` "," One evaluation, compared with `PREREGISTRATION.md` by review B and found faithful "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Review B"}
+{"type":"break"}
+{"type":"columns","cells":[" # "," Finding "," Disposition "," Where "]}
+{"type":"alignment","cells":[" ---: "," --- "," --- "," --- "]}
+{"type":"row","cells":[" 1 "," Paper: overlap with the closest training file reported as a share of the file's substrings; the stored value is Jaccard similarity "," Fixed. Both are reported: median share 0.21 (Python) and 0.42 (JavaScript), maxima 0.58 and 0.88, three JavaScript files at four fifths or more "," `explore_posthoc.py` `743e1e9ca`; the paper "]}
+{"type":"row","cells":[" 2 "," Paper: \"its lead in training grows the whole way\" "," Fixed. It dips to 11.9% at 600 fragments and grows from there "," the paper "]}
+{"type":"row","cells":[" 3 "," Paper: \"a rule that asked for two files would have excluded exactly these\" "," Fixed. 1,871 fragments occur in one training file; 1,869 of them are among the 1,946 "," `1bed0943d`; the paper "]}
+{"type":"row","cells":[" 4 "," Paper: smallest archive on express misstated by 33 bytes; \"best\" defined two ways "," Fixed. 100,322 bytes; one definition "," the paper; `RESULTS.md` now names the best arm and the smallest dictionary separately "]}
+{"type":"row","cells":[" 5 "," `RESULTS.md` said the paper reads `rule-outcomes.json`; it did not, and typed its outcomes "," Fixed. All six expectations are read from it; 47 worded claims are checked when the paper is built "," the paper "]}
+{"type":"row","cells":[" 6 "," Three sentences true only under a narrower reading "," Fixed. \"Same coded bytes\" is said of the new problems; on the project the token-gain dictionary also codes the files in more bytes "," `743e1e9ca`; the paper "]}
+{"type":"row","cells":[" 7 "," `replay.py` checked the order of the test set, not its completeness; nothing pinned the scorer's files "," Fixed "," `743e1e9ca` "]}
+{"type":"row","cells":[" 8 "," The Python near-duplicate filter could have parsed nothing and looked the same "," Fixed with a receipt. 219 of 400 earlier Python submissions are in one of IBM's 367,768 clusters; no unseen submission shares one with them "," `audit_near_duplicates.py`, `743e1e9ca` "]}
+{"type":"row","cells":[" 9 "," \"Used\" is counted on the archive's parse, not the minimum-token parse the paper defines "," Fixed by naming the parse and giving the other counts (1,858 / 1,860 / 1,888 for token gain; 2,804 / 2,901 / 3,338 for BPE) "," `743e1e9ca`, `1a6cc33ed`; the paper "]}
+{"type":"row","cells":[" 10 "," The decoder's escape branch had never run on encoder output "," Fixed. The fixture has a file with three byte values absent from training "," `743e1e9ca` "]}
+{"type":"row","cells":[" 11 "," `replay.py train` did not compare `train-summary.json`; nothing reproduced the post hoc files "," Fixed. New level `posthoc` "," `743e1e9ca`, `4360c1148` "]}
+{"type":"row","cells":[" 12 "," The paper's trace used bare numbers as needles and overcounted its second route "," Fixed. 69 values recomputed, 15 read, 8 carried over, each matched inside its sentence "," the paper "]}
+{"type":"row","cells":[" 13 "," `run_replication.py` reused any finished chain without comparing its receipt "," Fixed. All 252 retained chains carry the current engine and manifest hashes "," `4777ea49e` "]}
+{"type":"row","cells":[" 14 "," `fixed-source-v3`: PathPiece seed runs are unchecked (frozen `run.sh`); `RESULTS.md` said the LP \"was solved\" above a table of time-limited solves "," Sentence fixed and derived from the table. **Deferred:** no checker for the seed chains of that run, which are not in this repository. The 36 seed chains kept from the CodeNet run all end with `stopped=0` "," `a62155d67` "]}
+{"type":"row","cells":[" 15 "," Rows of the transfer results that name no dictionary were unchecked; `verify_bundle.py` printed its counts under PASS without asserting them "," Fixed "," `e5e98a3d2`, `4777ea49e` "]}
+{"type":"row","cells":[" + "," A worker that exits inside a pool blocks the frozen scorer forever (a rejection hangs; it does not pass) "," Bounded: `replay.py` kills a step that does not return "," `743e1e9ca` "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What ran"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`python3 replay.py all --strict` from a clean clone on a second machine: all 19 steps pass in 109 s (check 5 s,"}
+{"type":"text","text":"  score 36 s, train 59 s, posthoc 9 s). The first such run failed on two faults in the new checks themselves, which"}
+{"type":"text","text":"  were then fixed (`4360c1148`)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`python3 -B recheck_unseen_transfer.py`: passes in 43 s."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`python3 test_chain_guard.py`, `python3 verify_bundle.py`: pass."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`python3 run_replication.py` from a clean clone on a second machine, with the 288 retained chains copied in and the"}
+{"type":"text","text":"  score cache removed: every chain accepted by the new receipt check, `results/codenet_results.json` regenerated"}
+{"type":"text","text":"  identical to the committed file outside its timing fields (324 primary and 108 secondary cells), no exported"}
+{"type":"text","text":"  dictionary changed, and `verify_bundle.py` passes on the regenerated results."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"A second session's audit of the fixes, and the three gaps it named"}
+{"type":"break"}
+{"type":"text","text":"A separate session checked the ten Review A fixes at Gamma `4777ea49e`, found all ten closed, and reran the transfer"}
+{"type":"text","text":"recheck, `replay.py check --strict`, `replay.py train --strict` and the chain-guard test. It named three gaps that"}
+{"type":"text","text":"remain because frozen files cannot be edited. What was done about each:"}
+{"type":"break"}
+{"type":"columns","cells":[" Gap "," What can be done without editing a frozen file "," Residual "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" The frozen transfer checker, run alone, still prints its verdict, and the frozen README names only that checker "," `witness-length-sweep-v1/VERIFY.md`, not frozen, says which command to run and why; this guide points to it "," A reader who follows only the frozen README runs the weaker check "]}
+{"type":"row","cells":[" Padding and the time limit are enforced only when `replay.py` runs "," Stated in the folder README and in the guide. No hosted CI job was added: the owner's rule is that automatic CI stays a smoke test "," `independent_decode.py` and `train_arms.py`, run directly, behave as before "]}
+{"type":"row","cells":[" Any caller of the engine without a time bound can hang "," The two remaining unfrozen callers, `rung2-presearch-v1/equal_budget_eval.py` and `rung3-archive-search-v1/evaluate_rung3.py`, now bound each run; their own test suites pass. The guide lists every caller "," The frozen `fixed-source-v3` scripts and `train_arms.py` run directly are unbounded; their corpora are too small to fill the table "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Still open"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No person outside the project has replayed the artifact or read the proofs in the paper's appendix. Every review so"}
+{"type":"text","text":"  far was an assistant session."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The seed chains of the `fixed-source-v3` run cannot be checked from this repository."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`fixed-source-v3/verify.py` (frozen) does not compare the `K` and `limit` fields of a chain's receipt; no unpinned"}
+{"type":"text","text":"  checker was written for it."}

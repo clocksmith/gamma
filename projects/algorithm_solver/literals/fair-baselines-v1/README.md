@@ -246,7 +246,7 @@ python3 -B run_lane_diagnostic.py --render-only
 
 Outputs: [`results/lane_suites_diagnostic_v1.json`](results/lane_suites_diagnostic_v1.json) (everything, including
 chosen settings and the byte breakdown of every method) and
-[`results/lane_suites_diagnostic_v1.md`](results/lane_suites_diagnostic_v1.md) (the tables below plus one table per suite).
+[`results/lane_suites_diagnostic_v1.md`](results/lane_suites_diagnostic_v1.doc.jsonl) (the tables below plus one table per suite).
 Both runs produced identical sizes.
 
 ### Three things to know before reading the tables

@@ -1,0 +1,28 @@
+{"type":"document","version":1,"sha256":"7b477a50e5e86cf4f90c198c748032a86207d119a40c65c38ce2562fb371d394","eol":"\n"}
+{"type":"field","key":"North-star link","space":" ","value":"[G4, replace one specialist](../../README.md#replace-one-specialist) starts from a LoRA that does what cheaper help can't. If this one works, a compact file cut from it has something to match."}
+{"type":"field","key":"Headroom check","space":" ","value":"[measured](../CHEAP-RESULT.md). A thought gets 219 of 236 puzzles right for 106 tokens each. The best prompt without a thought gets 199."}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Can a LoRA find the odd word without the thought?"}
+{"type":"break"}
+{"type":"text","text":"**Published before the training starts.** One ordinary LoRA learns to answer at once. It is one run, with no search. An independent reviewer read this plan first. The looked-up puzzles, the limit on tokens and stricter checks in the reader are the reviewer's."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Puzzles.** Four new sessions [wrote](WRITE.md) 504 puzzles without knowing the study. [build.py](build.py) dropped 136 that come near a tested puzzle (three words in common) and 59 that come near each other. Of the remaining 309, one of two further sessions judged each without its answer, and named the author's word for 302. A hash holds 48 back to choose the checkpoint. The other 254 are used twice, the second time with their words in another order."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**No spelling puzzles.** The thought gains nothing there, so there is nothing to replace."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Training.** [train.py](train.py): rank 8 on every query, key and value matrix, Adam at 0.001, eight puzzles for each of 64 updates. These are the settings of [the shader LoRA](../../wgsl/lora/PLAN.md), but for the batch. The round with the lowest loss on the 48 wins."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Test.** Round 2's unchanged [runner](../../lora_function/quick.py) asks the same 236 puzzles at once in four ways: stock Inkling, with eight fixed solved puzzles, with eight looked up from the 302 (`near`), and with the LoRA. They are marked as before."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The rule"}
+{"type":"break"}
+{"type":"columns","cells":[" The LoRA gets, of 236 "," What follows "]}
+{"type":"alignment","cells":[" ---: "," --- "]}
+{"type":"row","cells":[" 215 or more "," It is at most 4 behind the thought. A **blind test on new puzzles** follows, against the thought, `named` and `near` "]}
+{"type":"row","cells":[" 205 to 214 "," One second LoRA with about twice the puzzles. After that only 215 counts "]}
+{"type":"row","cells":[" 204 or fewer "," Closed. A prompt gets nearly as much "]}
+{"type":"break"}
+{"type":"text","text":"It is also closed if `near` gets 215 or more, because then the solved puzzles do it without a LoRA. And it is closed if the LoRA writes more than 4 tokens for each puzzle on average, because a short thought could hide there."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Limits"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The 236 puzzles were asked before, and we have seen their results by kind and level. This is a screen. Only the blind test can support a claim."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"One model family wrote the training and the tested puzzles. Of the 254, 52 name a category in the same words as a tested puzzle, such as a season or a tense. A gain may partly be shared categories, and the blind test has to report that apart."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Inkling must also keep its facts if the LoRA stays installed. The run counts them on 15 known questions. It is reported and doesn't decide here."}

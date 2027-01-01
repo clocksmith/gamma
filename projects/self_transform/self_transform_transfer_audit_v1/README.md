@@ -8,10 +8,10 @@ Self-Transform paper remains a negative result.
 
 | Part | What it is |
 | --- | --- |
-| [exploratory/crossed-probe-2026-12-06](exploratory/crossed-probe-2026-12-06/RECORD.md) | Step 1. The unarchived 10/12 vs 7/12 probe, recorded with its provenance, and a pinned, replayed reconstruction. The reported pattern does not reproduce. |
+| [exploratory/crossed-probe-2026-12-06](exploratory/crossed-probe-2026-12-06/RECORD.doc.jsonl) | Step 1. The unarchived 10/12 vs 7/12 probe, recorded with its provenance, and a pinned, replayed reconstruction. The reported pattern does not reproduce. |
 | [benchmark/](benchmark/build_benchmark.py) | Step 2. Retrospective benchmark: 126 decision items from 16 archived lineage groups. Whole groups (study × family) are held out; the audit view exposes only records known at each decision point. |
-| [PROTOCOL-DRAFT.md](PROTOCOL-DRAFT.md) | Proposed transfer metric, equal-cost baselines, win criteria and reserved confirmation seeds. Waits for owner decisions before anything is sealed. |
-| [lab/](lab/RECORD.md) | Step 3, development only. Audit, five equal-budget baselines and planted controls on fresh secant lineages; transfer, attribution and refusal scored separately with lineage-paired uncertainty. The audit did not qualify: below reset-only on planted transfers (-0.110 BA, CI [-0.272, -0.042]). Not sealed. |
+| [PROTOCOL-DRAFT.md](PROTOCOL-DRAFT.doc.jsonl) | Proposed transfer metric, equal-cost baselines, win criteria and reserved confirmation seeds. Waits for owner decisions before anything is sealed. |
+| [lab/](lab/RECORD.doc.jsonl) | Step 3, development only. Audit, five equal-budget baselines and planted controls on fresh secant lineages; transfer, attribution and refusal scored separately with lineage-paired uncertainty. The audit did not qualify: below reset-only on planted transfers (-0.110 BA, CI [-0.272, -0.042]). Not sealed. |
 
 ## Commands (from the Gamma root)
 
@@ -48,4 +48,4 @@ The benchmark build reads only pinned receipts in `.work/` (their SHA-256 digest
 Development groups contain no positive outcomes (44 none and 8 harm within cycle; 3 none and 3 harm
 next cycle). A "never transfers" predictor is nearly perfect there, so the audit cannot be developed
 or judged on archived lineages alone. Step 3 needs positive-control lineages with known classes; see
-[PROTOCOL-DRAFT.md](PROTOCOL-DRAFT.md#what-the-retrospective-benchmark-shows).
+[PROTOCOL-DRAFT.md](PROTOCOL-DRAFT.doc.jsonl#what-the-retrospective-benchmark-shows).

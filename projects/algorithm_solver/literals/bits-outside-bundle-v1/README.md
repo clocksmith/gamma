@@ -13,7 +13,7 @@ Exports and verifies a self-contained, Zero-Git, offline tarball for:
 
 ## Usage
 
-Build the **standalone Six-Bit release tarball** (released first; requires only Python + `numpy`/`scipy`, zero Three Objectives dependencies — see [`SIXBIT_OUTSIDE_READER.md`](SIXBIT_OUTSIDE_READER.md)):
+Build the **standalone Six-Bit release tarball** (released first; requires only Python + `numpy`/`scipy`, zero Three Objectives dependencies — see [`SIXBIT_OUTSIDE_READER.md`](SIXBIT_OUTSIDE_READER.doc.jsonl)):
 ```bash
 python3 export_bundle.py --scope sixbit --gamma /path/to/gamma --ouroboros /path/to/ouroboros --output /tmp/sixbit-outside-bundle-v1.tar.gz
 ```

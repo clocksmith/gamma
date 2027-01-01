@@ -1,0 +1,92 @@
+{"type":"document","version":1,"sha256":"33e92028f74970ab4963461ab8ec8c03b17580cc0cbc1c44b9dc40975c737b64","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Per-Pack Effect Analysis"}
+{"type":"break"}
+{"type":"field","key":"Generated","space":" ","value":"2026-03-12 18:28:07 UTC"}
+{"type":"field","key":"Matched leave-two-out runs","space":" ","value":"28 of 28"}
+{"type":"break"}
+{"type":"text","text":"Missing runs:"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Model Fit"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"BLEU R-squared: 0.5178 (max residual: 1.7534)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"chrF R-squared: 0.4083 (max residual: 1.3463)"}
+{"type":"break"}
+{"type":"text","text":"The additive model explains moderate variance. Some pack interactions may exist."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Pack Ranking (by external BLEU effect)"}
+{"type":"break"}
+{"type":"columns","cells":[" Rank "," Pack "," BLEU Effect "," chrF Effect "," Quality Score "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" 1 "," pack_01 "," +2.1348 "," +0.5906 "," - "]}
+{"type":"row","cells":[" 2 "," pack_03 "," +0.9247 "," +0.2668 "," - "]}
+{"type":"row","cells":[" 3 "," pack_02 "," +0.7810 "," +0.2085 "," - "]}
+{"type":"row","cells":[" 4 "," pack_06 "," +0.2273 "," +0.2488 "," - "]}
+{"type":"row","cells":[" 5 "," pack_04 "," +0.1762 "," -0.0343 "," - "]}
+{"type":"row","cells":[" 6 "," pack_05 "," +0.0145 "," -0.0035 "," - "]}
+{"type":"row","cells":[" 7 "," pack_08 "," +0.0000 "," +0.0000 "," - "]}
+{"type":"row","cells":[" 8 "," pack_07 "," -0.0224 "," -0.4430 "," - "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"BLEU and chrF Ranking Agreement"}
+{"type":"break"}
+{"type":"field","key":"BLEU ranking","space":" ","value":"01 > 03 > 02 > 06 > 04 > 05 > 08 > 07"}
+{"type":"field","key":"chrF ranking","space":" ","value":"01 > 03 > 06 > 02 > 08 > 05 > 04 > 07"}
+{"type":"text","text":"Top-4 sets agree between BLEU and chrF."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predicted BLEU by Pack Count (top-K)"}
+{"type":"break"}
+{"type":"columns","cells":[" Packs "," Rows "," Packs Included "," Predicted BLEU "," Predicted chrF "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" 1 "," 320 "," 01 "," 30.2174 "," 58.3877 "]}
+{"type":"row","cells":[" 2 "," 640 "," 01, 03 "," 31.1421 "," 58.6545 "]}
+{"type":"row","cells":[" 3 "," 960 "," 01, 02, 03 "," 31.9231 "," 58.8630 "]}
+{"type":"row","cells":[" 4 "," 1280 "," 01, 02, 03, 06 "," 32.1504 "," 59.1118 "]}
+{"type":"row","cells":[" 5 "," 1600 "," 01, 02, 03, 04, 06 "," 32.3266 "," 59.0775 "]}
+{"type":"row","cells":[" 6 "," 1920 "," 01, 02, 03, 04, 05, 06 "," 32.3411 "," 59.0740 "]}
+{"type":"row","cells":[" 7 "," 2240 "," 01, 02, 03, 04, 05, 06, 08 "," 32.3411 "," 59.0740 "]}
+{"type":"row","cells":[" 8 "," 2560 "," 01, 02, 03, 04, 05, 06, 07, 08 "," 32.3187 "," 58.6310 "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Confirmation Ladder"}
+{"type":"break"}
+{"type":"text","text":"These are the recommended targeted runs to explore the full size spectrum."}
+{"type":"break"}
+{"type":"columns","cells":[" Label "," Packs "," Rows "," Predicted BLEU "," Purpose "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" best-4 "," 01, 02, 03, 06 "," 1280 "," 32.1504 "," Can curated 1280 beat legacy 1280? "]}
+{"type":"row","cells":[" best-5 "," 01, 02, 03, 04, 06 "," 1600 "," 32.3266 "," Untested size class -- sweet spot? "]}
+{"type":"row","cells":[" best-6 "," 01, 02, 03, 04, 05, 06 "," 1920 "," 32.3411 "," Confirm predicted top-6 matches observed best "]}
+{"type":"row","cells":[" best-7 "," 01, 02, 03, 04, 05, 06, 08 "," 2240 "," 32.3411 "," Does adding the 7th pack help or dilute? "]}
+{"type":"row","cells":[" swap-6 "," 01, 02, 03, 04, 06, 08 "," 1920 "," 32.3266 "," Swap test: 05 out, 08 in "]}
+{"type":"row","cells":[" best-8 (anchor) "," 01, 02, 03, 04, 05, 06, 07, 08 "," 2560 "," 32.3187 "," Already tested -- all packs "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Observed Run Data"}
+{"type":"break"}
+{"type":"columns","cells":[" Dropped "," Included "," Best BLEU "," Best chrF "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" 05, 08 "," 01, 02, 03, 04, 06, 07 "," 32.7139 "," 59.0468 "]}
+{"type":"row","cells":[" 07, 08 "," 01, 02, 03, 04, 05, 06 "," 32.4566 "," 59.1020 "]}
+{"type":"row","cells":[" 03, 04 "," 01, 02, 05, 06, 07, 08 "," 32.4485 "," 59.0578 "]}
+{"type":"row","cells":[" 04, 07 "," 01, 02, 03, 05, 06, 08 "," 32.4032 "," 59.4588 "]}
+{"type":"row","cells":[" 05, 06 "," 01, 02, 03, 04, 07, 08 "," 32.2113 "," 58.5552 "]}
+{"type":"row","cells":[" 04, 08 "," 01, 02, 03, 05, 06, 07 "," 32.1940 "," 58.7046 "]}
+{"type":"row","cells":[" 04, 05 "," 01, 02, 03, 06, 07, 08 "," 32.0130 "," 58.8506 "]}
+{"type":"row","cells":[" 01, 07 "," 02, 03, 04, 05, 06, 08 "," 31.9598 "," 59.3118 "]}
+{"type":"row","cells":[" 02, 03 "," 01, 04, 05, 06, 07, 08 "," 31.8923 "," 58.2847 "]}
+{"type":"row","cells":[" 02, 04 "," 01, 03, 05, 06, 07, 08 "," 31.8746 "," 58.5722 "]}
+{"type":"row","cells":[" 02, 06 "," 01, 03, 04, 05, 07, 08 "," 31.8592 "," 58.3089 "]}
+{"type":"row","cells":[" 06, 08 "," 01, 02, 03, 04, 05, 07 "," 31.5726 "," 58.1760 "]}
+{"type":"row","cells":[" 04, 06 "," 01, 02, 03, 05, 07, 08 "," 31.5262 "," 58.4166 "]}
+{"type":"row","cells":[" 03, 05 "," 01, 02, 04, 06, 07, 08 "," 31.5088 "," 58.1516 "]}
+{"type":"row","cells":[" 02, 07 "," 01, 03, 04, 05, 06, 08 "," 31.4725 "," 59.0645 "]}
+{"type":"row","cells":[" 03, 07 "," 01, 02, 04, 05, 06, 08 "," 31.3818 "," 58.5778 "]}
+{"type":"row","cells":[" 06, 07 "," 01, 02, 03, 04, 05, 08 "," 31.3516 "," 58.6308 "]}
+{"type":"row","cells":[" 02, 08 "," 01, 03, 04, 05, 06, 07 "," 31.2679 "," 58.0757 "]}
+{"type":"row","cells":[" 02, 05 "," 01, 03, 04, 06, 07, 08 "," 31.2658 "," 58.4989 "]}
+{"type":"row","cells":[" 01, 08 "," 02, 03, 04, 05, 06, 07 "," 31.1961 "," 58.6270 "]}
+{"type":"row","cells":[" 01, 06 "," 02, 03, 04, 05, 07, 08 "," 31.1363 "," 57.6913 "]}
+{"type":"row","cells":[" 05, 07 "," 01, 02, 03, 04, 06, 08 "," 31.1040 "," 58.0953 "]}
+{"type":"row","cells":[" 01, 05 "," 02, 03, 04, 06, 07, 08 "," 31.0910 "," 58.4055 "]}
+{"type":"row","cells":[" 03, 06 "," 01, 02, 04, 05, 07, 08 "," 30.9738 "," 58.3112 "]}
+{"type":"row","cells":[" 03, 08 "," 01, 02, 04, 05, 06, 07 "," 30.5940 "," 57.8509 "]}
+{"type":"row","cells":[" 01, 04 "," 02, 03, 05, 06, 07, 08 "," 28.4786 "," 56.7284 "]}
+{"type":"row","cells":[" 01, 02 "," 03, 04, 05, 06, 07, 08 "," 27.6770 "," 57.5271 "]}
+{"type":"row","cells":[" 01, 03 "," 02, 04, 05, 06, 07, 08 "," 27.6477 "," 57.7483 "]}

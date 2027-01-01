@@ -1,0 +1,38 @@
+{"type":"document","version":1,"sha256":"5da4d5bf07f84fead2e200a34bb9d78d32291b696dec908c2eb09961a78d3c68","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Reversible Dictionary-Backend Composition"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Independent finite problem RDC-1"}
+{"type":"break"}
+{"type":"text","text":"Let \\(X,S,D,A\\) be finite byte-string sets. A deterministic preprocessor"}
+{"type":"text","text":"produces"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"P:X\\to D\\times S"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and a deterministic inverse \\(U:D\\times S\\to X\\) satisfies"}
+{"type":"text","text":"\\(U(P(x))=x\\). A backend compressor \\(C:S\\to A\\) has deterministic inverse"}
+{"type":"text","text":"\\(V:A\\to S\\) satisfying \\(V(C(s))=s\\)."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Construct a canonical self-delimiting archive containing \\(d\\in D\\) and"}
+{"type":"text","text":"   \\(C(s)\\), with fixed magic and fixed-width big-endian lengths."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Prove exact reconstruction and deterministic second-archive identity."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Give the exact total archive and counted-score equations."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Extend the construction through any canonical bijective symbol layout"}
+{"type":"text","text":"   \\(L:S\\leftrightarrow B\\)."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"For an alphabet of size \\(K\\), prove the minimum fixed-width symbol"}
+{"type":"text","text":"   representation is \\(\\lceil\\log_2K\\rceil\\) bits, but explain why minimum"}
+{"type":"text","text":"   physical width does not imply minimum backend codelength."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Prove that a reversible deterministic representation creates no new source"}
+{"type":"text","text":"   information; any gain comes from model fit, framing, or implementation."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"State a finite certificate and an enwiki9 transfer reduction."}
+{"type":"break"}
+{"type":"text","text":"The problem is independent of any particular corpus or compressor."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Organizer-owned transfer reduction"}
+{"type":"break"}
+{"type":"text","text":"Instantiate \\(P,U\\) with official NNCP `pc/pd`, \\(S\\) with its canonical"}
+{"type":"text","text":"big-endian 16-bit symbol stream, and \\(C,V\\) with frozen B2 cmix21. The learned"}
+{"type":"text","text":"dictionary is transmitted inside the archive. Source packages for both"}
+{"type":"text","text":"programs are counted. The candidate is target-bearing only if native archive"}
+{"type":"text","text":"savings repay the entire additional package and target debt."}

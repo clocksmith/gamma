@@ -1,0 +1,24 @@
+{"type":"document","version":1,"sha256":"2b40d9abd035a3b69d2c732ce549c84b412c589dddd90a2fe05edd2d9dc90c3b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Reproduce selective storage"}
+{"type":"break"}
+{"type":"text","text":"**A bad choice about what to keep can change the next decision.** The archived prediction used to forecast storage is never supplied to the learner. The input hash is identical to the [complete history run](../resident/PLAN.md). The guard and hardware closure are pinned. Build from that run's full worker in a private directory, with fresh destinations."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 -B surprise/forecast.py receipts/queues/cache.json receipts/queues/cache.zip"}
+{"type":"code","text":"node surprise/test-when.mjs"}
+{"type":"code","text":"python3 -B records.py open resident/direct-practice.zip \"$PRACTICE\""}
+{"type":"code","text":"python3 -B surprise/test-validate.py receipts \"$PRACTICE\""}
+{"type":"code","text":"python3 -B surprise/build.py \"$DIRECT\" \"$TWO\" smoke"}
+{"type":"code","text":"python3 -B surprise/build.py \"$DIRECT\" \"$TWENTY\" cache"}
+{"type":"code","text":"cmp \"$TWO/transfer.sha256\" surprise/smoke.sha256"}
+{"type":"code","text":"cmp \"$TWENTY/transfer.sha256\" surprise/cache.sha256"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The test of the checker uses practice data on which every feedback label is a first combination. It simulates the extra admission field in memory only and checks six broken records. The separate JavaScript test exercises repeated confirmations, missed combinations and resets. Both checks must pass before GPU work."}
+{"type":"break"}
+{"type":"text","text":"After a physical run, use the same record format as the earlier study. Include `--original` to verify all observation blocks, stored lesson bytes and correction digests before archival. The public recheck covers the remaining evidence. The two-job run uses `--smoke` instead of the development key."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 -B surprise/validate.py receipts \"$TWO_RUN\" --smoke --original --out \"$TWO_RUN/audit.json\""}
+{"type":"code","text":"python3 -B surprise/validate.py receipts \"$RUN\" --truth \"$TRUTH\" --original --out \"$RUN/audit.json\""}
+{"type":"endCode","marker":"```"}

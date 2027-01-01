@@ -1,0 +1,129 @@
+{"type":"document","version":1,"sha256":"c4a214bce44c0515b469109b470e0a8b8b8a332b97dd0dec3aa1df5347597b05","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item52: sequential persistent ban parser, supplied-input prototype"}
+{"type":"break"}
+{"type":"text","text":"2026-10-24. Design/equivalence work only. No corpus loader, execution binder,"}
+{"type":"text","text":"scientific runner, private input, benchmark or item46 modification is authorized."}
+{"type":"text","text":"Item46's failure, completion and budget remain its own evidence. This proposal"}
+{"type":"text","text":"does not restart it, extend its deadline or claim ownership of item51."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"One change and unchanged authority"}
+{"type":"break"}
+{"type":"text","text":"Replace the two fresh Node processes used by each inherited41 `banned()` call"}
+{"type":"text","text":"with sequential requests to one persistent service. Keep the same two Acorn"}
+{"type":"field","key":"parses","space":" ","value":"lexical ASCII validation/token/comment labels with `ecmaVersion: latest`,"}
+{"type":"text","text":"then structural parsing with `latest` and the original solve-body extraction."}
+{"type":"text","text":"The lexical result is still serialized and checked against the original"}
+{"type":"text","text":"32 MiB child-stdout limit, even though its labels are not returned to Python."}
+{"type":"text","text":"Do not cache sources, parser results, tries, paths or dictionaries. Do not batch"}
+{"type":"text","text":"multiple logical ban calls, change the menu, or alter binding analysis: the"}
+{"type":"text","text":"unchanged binding helper still uses ECMAScript2022 and eslint-scope."}
+{"type":"break"}
+{"type":"text","text":"The authoritative pure logic is copied into new files from"}
+{"type":"text","text":"`cost-decomposition-v1/lexical.cjs` and `tail-search-v1/structure.cjs`; old helpers"}
+{"type":"text","text":"remain byte-identical. Pin these authorities and Acorn/Node in a later approved"}
+{"type":"text","text":"synthetic timing specification. This draft itself is not an execution freeze."}
+{"type":"break"}
+{"type":"text","text":"The client implements only the scalar `banned(texts)` interface. It preserves"}
+{"type":"text","text":"the original insertion order and 512-item chunking of one call. Each chunk is"}
+{"type":"text","text":"sent and answered before the next is sent. Whole-source strings and returned"}
+{"type":"text","text":"bodies are unioned exactly as before. The transport has monotonically increasing"}
+{"type":"text","text":"request IDs and checks response identity and schema. It returns no labels,"}
+{"type":"text","text":"source strings in diagnostics, source executions or qualification verdicts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Equivalence argument and boundary"}
+{"type":"break"}
+{"type":"text","text":"For an accepted request inside the transport limits, lexical parsing performs"}
+{"type":"text","text":"the same ASCII check, token classification, comment overrides and JSON output"}
+{"type":"text","text":"construction as the old child. Its UTF-8 serialized output must not exceed"}
+{"type":"text","text":"33554432 bytes. Structural parsing performs the same ordered top-level walk,"}
+{"type":"text","text":"function/variable declaration selection, source slices and trim operation,"}
+{"type":"text","text":"including the same nonempty-body requirement. The union therefore returns"}
+{"type":"text","text":"exactly the same set of strings as inherited41 `banned()`."}
+{"type":"break"}
+{"type":"text","text":"Induct on item46's logical encounters. With identical initial state and the same"}
+{"type":"text","text":"scalar ban set or failure at each call, the unchanged engine produces the same"}
+{"type":"text","text":"proposal/group order, proposal counts, scores, tie decisions, selected bytes and"}
+{"type":"text","text":"ledger. In particular, it adds new variants before calling the parser and appends"}
+{"type":"text","text":"the encounter only after parsing succeeds. The service must not add lookahead"}
+{"type":"text","text":"variants or move these operations. Every rejected/ineligible group, duplicate"}
+{"type":"text","text":"encounter, pending group and cross-arm dictionary collision remains visible."}
+{"type":"text","text":"Fresh parsing on every call means there is no cache-hit exception to this rule."}
+{"type":"break"}
+{"type":"text","text":"Invalid JavaScript, non-ASCII input, missing/empty solve bodies and lexical"}
+{"type":"text","text":"stdout overflow all remain `subprocess.CalledProcessError` at the Python caller."}
+{"type":"text","text":"Error text, child command, stack and PID are not equivalence targets; diagnostics"}
+{"type":"text","text":"use fixed enums. The client kills and attempts a bounded reap after every failure,"}
+{"type":"text","text":"including transport/protocol errors and a caller's BaseException deadline. There"}
+{"type":"text","text":"is no restart or automatic retry. Cleanup failure remains failure and is noted"}
+{"type":"text","text":"without masking the primary exception. Outer deadline exceptions retain their class."}
+{"type":"break"}
+{"type":"field","key":"The prototype adds explicit transport limits","space":" ","value":"4 MiB serialized request,"}
+{"type":"text","text":"16 MiB serialized response, one outstanding request, a ten-second default request timeout"}
+{"type":"text","text":"and a bounded kill/reap step. Inputs outside those limits fail closed; this is"}
+{"type":"text","text":"an explicit narrower service envelope, not a claim of unrestricted equivalence"}
+{"type":"text","text":"to the old CLI. The service has a 256 MiB V8 old-space ceiling and bounded input/"}
+{"type":"text","text":"output buffers. This is **not** a claim that total Node RSS is256 MiB: ASTs,"}
+{"type":"text","text":"token arrays, native allocations and runtime mappings are additional. No request"}
+{"type":"text","text":"or source is retained between calls. Each process would inherit the existing"}
+{"type":"text","text":"8 GiB address-space limit; this does not impose an aggregate memory cap. A future"}
+{"type":"text","text":"adapter must measure parent/service peak RSS separately and report their combined"}
+{"type":"text","text":"accounting explicitly. No cgroup or system-level resource change is proposed."}
+{"type":"break"}
+{"type":"text","text":"One service per anchor, on the inherited CPU affinity and process group, would"}
+{"type":"text","text":"be permitted only in a future freeze. It must not detach, use uncharged cores,"}
+{"type":"text","text":"outlive its anchor, or add a background pool. Its lifetime, request work, cleanup"}
+{"type":"text","text":"and memory are reported under that anchor's exact existing resource contract. Tests use"}
+{"type":"text","text":"short-lived supplied-input clients only. Complete untimed semantic artifacts can"}
+{"type":"text","text":"be equal; deadline-driven completion counts and elapsed-time fields cannot be"}
+{"type":"text","text":"promised equal after a performance change."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Focused checks before any benchmark"}
+{"type":"break"}
+{"type":"text","text":"Compare direct scalar bans to unchanged helpers on invented declarations,"}
+{"type":"text","text":"arrows, comments, strings, duplicates, request-ID/source-key order and successive"}
+{"type":"text","text":"requests. Exercise invalid syntax, non-ASCII, unsupported/empty bodies, lexical"}
+{"type":"text","text":"stdout cap, transport overflow, malformed replies, service exit, timeout and"}
+{"type":"text","text":"close-on-failure. A small threshold can unit-test the pure lexical byte-count"}
+{"type":"text","text":"guard; that does not replace preserving its literal32 MiB production setting."}
+{"type":"break"}
+{"type":"text","text":"Use controlled test-only injection into inherited41 `core.banned` while calling"}
+{"type":"text","text":"unchanged46 menu/apply. Compare the entire untimed menu, result, selected bytes,"}
+{"type":"text","text":"trace and ledger against the old subprocess implementation. Include duplicate"}
+{"type":"text","text":"renderings, numeric PID order, changed fixed dictionary order, cross-arm ban"}
+{"type":"text","text":"collision, initial parse failure and failure-prefix checkpoints. Restore every"}
+{"type":"text","text":"module binding after each test; never modify the active process or frozen files."}
+{"type":"break"}
+{"type":"text","text":"Only after root code/spec review may a separate pre-pinned synthetic timing"}
+{"type":"text","text":"exercise use identical invented request sequences in both implementations."}
+{"type":"text","text":"Charge service startup, every request, output handling and cleanup; record both"}
+{"type":"text","text":"semantic equality and failures. No performance number or scientific follow-up is"}
+{"type":"text","text":"authorized or predicted by this draft."}
+{"type":"break"}
+{"type":"field","key":"Component intent is preserved","space":" ","value":"source geometry and global bans retain their"}
+{"type":"text","text":"existing authority; representation/qualification decisions and all gates remain"}
+{"type":"text","text":"unchanged. The only proposed mechanism is parser-process persistence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Completed development checks"}
+{"type":"break"}
+{"type":"text","text":"The supplied-input prototype consists of `logic.cjs`, `service.cjs`, `client.py`"}
+{"type":"text","text":"and `test_service.py`. Twelve focused tests passed in5.745 seconds with"}
+{"type":"text","text":"`/home/x/deco/gamma/.venv_rocm/bin/python -m unittest -v test_service.py`."}
+{"type":"text","text":"Python compilation and Node syntax checks passed. These are correctness checks,"}
+{"type":"text","text":"not a performance comparison. They include actual sequential service requests,"}
+{"type":"text","text":"response data larger than a pipe chunk,512-item chunking, caller exception-class"}
+{"type":"text","text":"parity, exact engine failure checkpoints, output/protocol caps, timeout and"}
+{"type":"text","text":"process-group/affinity inheritance. The32 MiB lexical guard is exercised at a"}
+{"type":"text","text":"small supplied threshold plus literal-limit verification; no32 MiB stress run"}
+{"type":"text","text":"or throughput benchmark is claimed."}
+{"type":"break"}
+{"type":"text","text":"All140 frozen item46 code pins were checked unchanged. Copied authority hashes:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`cost-decomposition-v1/lexical.cjs`:"}
+{"type":"text","text":"  `44cbd5fa876ec0aebfe4d266d3b75d88fefa1e97815aa12e5d7de1f6a3eaed0f`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`tail-search-v1/structure.cjs`:"}
+{"type":"text","text":"  `eef064a4bdc06b6c7d1c9caef2597b2fad5d3fac17e5afa99174c90d72b253d2`."}
+{"type":"break"}
+{"type":"text","text":"The [synthetic timing specification](TIMING-SPEC.md) and its synthetic-only harness"}
+{"type":"text","text":"are awaiting final pinned-script review. Seven additional supervisor fault tests"}
+{"type":"text","text":"passed using stub processes only; no timing fixture was measured. No benchmark,"}
+{"type":"text","text":"scientific adapter or private-input experiment has run."}

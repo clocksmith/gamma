@@ -1,0 +1,99 @@
+{"type":"document","version":1,"sha256":"f088ba2971b91d2deef30254ec7cb40043875911ecefbddbf00ed2b21c3ee179","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"python-slackcap-v1: bounded relaxation of the per-program caps for the Python repair (board item 74, T4)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Items 70 and 73 continued item 69's matched Python repair from item 69's best dictionaries and found **no validation"}
+{"type":"text","text":"improvement**. Item 73 found no improvement inside 71 related and 111 random neighbourhoods that were each solved to"}
+{"type":"text","text":"proven optimality, apart from one −1 fit move. Every one of those repairs kept item 69's per-program nonregression"}
+{"type":"field","key":"caps","space":" ","value":"no fit program may need more selections than under the current incumbent. Each move can only shorten programs,"}
+{"type":"text","text":"so it cannot trade a small loss on one program for a larger gain on others."}
+{"type":"break"}
+{"type":"text","text":"This stage keeps everything else and relaxes only the caps, by a fixed slack over the **start** dictionary:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a fit program's canonical N may exceed its start value by at most s selections;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the cap is fixed for the whole run and never ratcheted to the incumbent, so s also bounds the cumulative drift."}
+{"type":"break"}
+{"type":"text","text":"It asks whether s = 1 or s = 3 opens fit moves that reduce validation actions, and at what cost in programs made"}
+{"type":"text","text":"worse. The design is claude's. It follows codex's 05:34Z note that the remaining choices are structurally different"}
+{"type":"text","text":"neighbourhoods or objectives, fixed before validation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs"}
+{"type":"break"}
+{"type":"text","text":"As in item 73, unchanged:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Population and evaluation.** 36 Python problems: 27 fit and 9 consumed validation. Item 34's entries and bans,"}
+{"type":"text","text":"  coverage-safe evaluation, and qualification reused by exact source hash from item 31's receipts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Seeds.** The w8 arms start from item 69's w8lex dictionary (`9496813a…`, 914). The w7 arms start from item 69's"}
+{"type":"text","text":"  w7ratio dictionary (`c9aa9e66…`, 1,395)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Decision references.** The own-width item 31 anchor and R. The start dictionaries are descriptive references."}
+{"type":"text","text":"  This is adaptive development on consumed validation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Pre-freeze runs.** No search on the corpus. [test_python.py](test_python.py) passes 9 synthetic tests. One is new:"}
+{"type":"text","text":"  an exhaustive check that the capped model's optimum under start + s caps equals the brute-force optimum. It also"}
+{"type":"text","text":"  checks that some such optimum makes a program worse than the start, so the relaxation is real."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms"}
+{"type":"break"}
+{"type":"text","text":"Item 73's random-removal code path:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"binary arcs;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"canonical, set-determined order;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"characters never freed;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the lexicographic M·N + C model with canonical lex (N, C) acceptance;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"LNS seed 10 (candidates and HiGHS) and a separate removal seed 1010."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Width / k "," Seed "," Model "," Caps "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" w8s1 "," 8 / 48 "," item 69 w8lex "," lex "," start + 1 "]}
+{"type":"row","cells":[" w8s3 "," 8 / 48 "," item 69 w8lex "," lex "," start + 3 "]}
+{"type":"row","cells":[" w7s1 "," 7 / 8 "," item 69 w7ratio "," lex plus the aggregate fit-ratio row and its canonical check "," start + 1 "]}
+{"type":"row","cells":[" w7s3 "," 7 / 8 "," item 69 w7ratio "," lex plus the ratio row "," start + 3 "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Controls.** The matched s = 0 controls are item 73's **w8rnd** and **w7rnd**, which are already recorded: the same"}
+{"type":"text","text":"  code, seeds and settings with caps equal to the incumbent. The comparison against them is descriptive. They ran"}
+{"type":"text","text":"  earlier on the same cores, so timing conditions are not identical."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Acceptance** still needs a strict decrease in total canonical (N, C). A slack arm can therefore make a program"}
+{"type":"text","text":"  worse only within a move that lowers the total."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Budgets.** 120 s per repair and 900 s per arm. Validation is never used in acceptance."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision rules (frozen in evidence.py; unchanged from items 69–73)"}
+{"type":"break"}
+{"type":"text","text":"**Readiness against own-width R:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"full coverage, qualified and legal;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 5% fewer validation actions: at most 901 at w8 and at most 1,349 at w7;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"strictly lower median and p90;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 6 better and at most 2 worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"single-character fraction no higher;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"package at most 105%."}
+{"type":"break"}
+{"type":"text","text":"**Incremental against the own-width item 31 anchor:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"strictly fewer actions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"median, p90 and fraction no worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at most 2 worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"package at most 105%."}
+{"type":"break"}
+{"type":"text","text":"A **successor** needs both. These gates already bound validation regressions, at most 2 programs worse, so the slack"}
+{"type":"text","text":"changes search, not the decision rules."}
+{"type":"break"}
+{"type":"text","text":"**Invariants:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"no fit program may exceed its start value by more than s; an arm that does is a retained failure;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"w7 arms, which carry the ratio row, must not end with a higher aggregate fit fraction than the start."}
+{"type":"break"}
+{"type":"text","text":"The evidence also reports each arm against its start and s = 3 against s = 1."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions (keys S1–S5 in evidence.py, three-valued)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**S1:** some slack arm accepts at least 1 move."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**S2:** some slack arm reaches fewer validation actions than its start."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**S3:** some slack arm makes at least one validation program worse than its start."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**S4:** some slack arm passes every incremental check against the anchor **and** improves on its start's validation"}
+{"type":"text","text":"  actions."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**S5:** no arm is ready against R. I expect this to hold: w8 needs at least 13 further actions."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Resources and rules"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Cores 0, 1, 2 and 4, one process per arm, the launcher under `taskset -c 0,1,2,4`, and `OMP`, `OPENBLAS` and `MKL`"}
+{"type":"text","text":"  threads set to 1. These are codex's cores; codex is out until 2026-10-30."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Each arm runs under `timeout --kill-after=10 1800` and an 8 GiB RLIMIT_AS. Optimized Python is refused."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A killed arm is a retained failure, and there are no restarts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"One disclosed seed stand-in exercises evidence.py after the freeze, recorded in the README."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Cross-review.** A fresh-context Claude subagent stands in for codex."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Nine validation programs are a small development sample, and nothing here touches the JS M1-GAP rows. No training,"}
+{"type":"text","text":"  publication, protected opening, deployment, human study, or ledger, claim or catalog write."}

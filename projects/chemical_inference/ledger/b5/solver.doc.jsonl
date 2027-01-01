@@ -1,0 +1,106 @@
+{"type":"document","version":1,"sha256":"de8c228643bdb5817d6caaedfbf65e546249a33b25e6b1c24963a009344fc810","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"B5 digital Ising solver"}
+{"type":"break"}
+{"type":"text","text":"The frozen [solver](solver.cpp) supplies a digital control for the stronger"}
+{"type":"text","text":"solver question in [G3](../../G3.md#what-decides-pooled-ising-search-from-48-spins-up)."}
+{"type":"text","text":"All checks and timings recorded here are development evidence from Orin."}
+{"type":"text","text":"Seat C owns recovery measurements on the B1 suite."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen implementation"}
+{"type":"break"}
+{"type":"text","text":"Source SHA-256"}
+{"type":"text","text":"`0b0d0ed40fb4099116c49035e94dcff5a11a92cc4982691d75110e109d00c2cd`."}
+{"type":"text","text":"Build with `g++ -std=c++17 -O3`."}
+{"type":"break"}
+{"type":"text","text":"The input stream contains `n m`, `n` signed field integers, `m` triples of"}
+{"type":"text","text":"zero-based endpoints and a signed coupling integer, then zero or more unsigned"}
+{"type":"text","text":"64-bit decimal seeds. Whitespace separates all tokens. Emit a line of `n`"}
+{"type":"text","text":"literal `+1` or `-1` tokens for each seed and flush it before reading the next"}
+{"type":"text","text":"seed. End the batch at EOF."}
+{"type":"break"}
+{"type":"text","text":"Generate the B1 inputs with [`exact_ising.instance`](../b1/exact_ising.py)."}
+{"type":"text","text":"Convert each returned field and coupling with `round(1000 * value)`, as B1"}
+{"type":"text","text":"does. The solver maximizes the integer log weight"}
+{"type":"text","text":"`sum(h[i]*s[i]) + sum(J[i,j]*s[i]*s[j])`, equivalently minimizing the B1"}
+{"type":"text","text":"energy. It compares integer scores and keeps the first state at a tied best"}
+{"type":"text","text":"score. The caller can independently rescore every returned state."}
+{"type":"break"}
+{"type":"text","text":"Each seed starts one SplitMix64 stream and one random spin state. Run 32"}
+{"type":"text","text":"geometrically spaced temperatures from 3.5 to 0.07 times the mean absolute"}
+{"type":"text","text":"coupling, with 16 sweeps of `n` random single-spin proposals at each"}
+{"type":"text","text":"temperature. Accept losing moves with the Metropolis probability. Reconstruct"}
+{"type":"text","text":"the best state seen, then run 16 passes of `n` single-spin and `m` coupled-pair"}
+{"type":"text","text":"proposals, accepting only strict improvements. A four-regular B1 graph has"}
+{"type":"text","text":"`m = 2*n`, so the budget is exactly `560*n` proposals per seed."}
+{"type":"break"}
+{"type":"columns","cells":[" Spins "," Annealing proposals "," Polish proposals "," Total "]}
+{"type":"alignment","cells":[" ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" 48 "," 24,576 "," 2,304 "," 26,880 "]}
+{"type":"row","cells":[" 64 "," 32,768 "," 3,072 "," 35,840 "]}
+{"type":"row","cells":[" 96 "," 49,152 "," 4,608 "," 53,760 "]}
+{"type":"break"}
+{"type":"text","text":"A repeated seed produces the same result within the same build whether issued"}
+{"type":"text","text":"alone or in any position in a batch. The proposal count is fixed. Accepted"}
+{"type":"text","text":"flips and score updates vary by trajectory, so charge measured execution"}
+{"type":"text","text":"time for the complete call."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Development checks and cost"}
+{"type":"break"}
+{"type":"text","text":"Run the [stdlib tests](test_solver.py) and optional timings from Gamma's root."}
+{"type":"text","text":"The runner compiles in a temporary directory outside Gamma and removes it on exit."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= \\"}
+{"type":"code","text":"  \"$HOME/.local/share/uv/python/cpython-3.12-linux-aarch64-gnu/bin/python3.12\" \\"}
+{"type":"code","text":"  -B projects/chemical_inference/ledger/b5/test_solver.py --timing"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Six checks passed with GCC 11.4.0 on aarch64 and Python 3.12.13. The independent"}
+{"type":"text","text":"Python scorer fully enumerated six synthetic frustrated graphs of 8 or 10 spins"}
+{"type":"text","text":"and verified 72 returned states against their exact optimum. Other checks covered"}
+{"type":"text","text":"signed input, seed boundaries, subprocess repeatability, batch order and"}
+{"type":"text","text":"duplicates, streaming output before EOF, and malformed input. A temporary"}
+{"type":"text","text":"challenge build with strict warnings and UBSan also matched 10,000 single and"}
+{"type":"text","text":"pair gain calculations and 10,000 state updates to full integer rescoring on a"}
+{"type":"text","text":"separate synthetic four-regular graph."}
+{"type":"break"}
+{"type":"text","text":"The test runner derives synthetic graph and restart seeds from the first"}
+{"type":"text","text":"64 bits of SHA-256 under `B5/A/development/v1/`. The file-format checks also"}
+{"type":"text","text":"use explicit seed boundary values. The development suite uses relabeled"}
+{"type":"text","text":"circulant graphs with B1-scale coefficient magnitudes. The timing below is"}
+{"type":"text","text":"one observation per size and process arrangement. It includes synthetic"}
+{"type":"text","text":"input construction, serialization, subprocess launch, graph parsing and setup,"}
+{"type":"text","text":"all solver scoring and restarts, spin output, output parsing, and independent"}
+{"type":"text","text":"rescoring. CPU sums parent and child user and system time. The build occurs"}
+{"type":"text","text":"before the timed calls."}
+{"type":"break"}
+{"type":"columns","cells":[" Spins "," Batch CPU, 256 seeds (s) "," Batch wall (s) "," Batch CPU per seed (ms) "," Cold CPU per seed, 16 single-seed processes (ms) "," Cold total wall (s) "]}
+{"type":"alignment","cells":[" ---: "," ---: "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" 48 "," 0.121009 "," 0.119125 "," 0.473 "," 4.359 "," 0.067875 "]}
+{"type":"row","cells":[" 64 "," 0.138255 "," 0.136449 "," 0.540 "," 4.440 "," 0.068848 "]}
+{"type":"row","cells":[" 96 "," 0.225893 "," 0.224375 "," 0.882 "," 5.151 "," 0.082564 "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Matched recovery cost"}
+{"type":"break"}
+{"type":"text","text":"Use separate independent starts per B1 instance. Count a hit only when"}
+{"type":"text","text":"independent integer scoring matches the exact B1 optimum. For simultaneous 95%"}
+{"type":"text","text":"coverage across a prespecified family of `q` cases, use a one-sided exact"}
+{"type":"text","text":"binomial lower bound `p_L` at `alpha = 0.05/q` on each case's success"}
+{"type":"text","text":"probability. Report the family and per-case counts. For an all-hit row with"}
+{"type":"text","text":"`N` starts, `p_L = alpha^(1/N)`, which is below 1. For `0 < p_L < 1`,"}
+{"type":"text","text":"`ceil(log(0.001) / log1p(-p_L))` fresh independent starts limit the miss"}
+{"type":"text","text":"probability to 0.001 at the stated confidence. A zero lower bound gives"}
+{"type":"text","text":"no finite measured restart budget."}
+{"type":"break"}
+{"type":"text","text":"For a 0.001 bound on any miss across a set of instances, allocate per-case"}
+{"type":"text","text":"miss budgets that sum to 0.001. Use those budgets in the restart formula"}
+{"type":"text","text":"alongside the confidence allocation above. For example, 256 hits in 256"}
+{"type":"text","text":"trials give `p_L = 0.977966` with 15-case simultaneous 95% coverage."}
+{"type":"text","text":"That row takes two restarts at a 0.001 per-case miss budget or three"}
+{"type":"text","text":"at a budget of 0.0002 for each of five cases."}
+{"type":"break"}
+{"type":"text","text":"Run the prescribed restart batch, rescore its outputs and select the highest"}
+{"type":"text","text":"score. Charge setup, process launch, input, search, output and independent"}
+{"type":"text","text":"scoring to the resulting answer. Report which setup was amortized. A solver"}
+{"type":"text","text":"timing and recovery bound describe a digital control under this fixed B1"}
+{"type":"text","text":"family and seed protocol. They provide no physical or gate evidence."}

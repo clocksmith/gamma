@@ -1,0 +1,266 @@
+{"type":"document","version":1,"sha256":"fbec6477024ed4cc05fed0f0e8503aef7063805e37af4445c648ea9452317078","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Engine Architecture"}
+{"type":"break"}
+{"type":"text","text":"GAMMA uses a modular engine architecture that abstracts away the underlying ML framework, allowing the game and tools to work with multiple inference backends."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Architecture Overview"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"                    +------------------+"}
+{"type":"code","text":"                    |   gamma.py CLI   |"}
+{"type":"code","text":"                    +--------+---------+"}
+{"type":"code","text":"                             |"}
+{"type":"code","text":"                    +--------v---------+"}
+{"type":"code","text":"                    |  Engine Factory  |"}
+{"type":"code","text":"                    +--------+---------+"}
+{"type":"code","text":"                             |"}
+{"type":"code","text":"         +-------------------+-------------------+"}
+{"type":"code","text":"         |                   |                   |"}
+{"type":"code","text":"+--------v-------+  +--------v-------+  +--------v-------+"}
+{"type":"code","text":"| Native Engines |  |Wrapper Engines |  |  Experimental  |"}
+{"type":"code","text":"+----------------+  +----------------+  +----------------+"}
+{"type":"code","text":"| PyTorch        |  | Ollama         |  | JAX/Flax       |"}
+{"type":"code","text":"| PyTorchCUDA    |  | OpenAI         |  | TensorFlow     |"}
+{"type":"code","text":"| LlamaCpp       |  | HuggingFace    |  | ONNX           |"}
+{"type":"code","text":"| MLX            |  | Inference API  |  |                |"}
+{"type":"code","text":"| MLX GPU        |  +----------------+  +----------------+"}
+{"type":"code","text":"| vLLM           |"}
+{"type":"code","text":"+----------------+"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"LLMEngine Interface"}
+{"type":"break"}
+{"type":"text","text":"All engines implement the `LLMEngine` abstract base class defined in `gamma/core/engine_interface.py`:"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Core Methods (Required)"}
+{"type":"break"}
+{"type":"columns","cells":[" Method "," Description "]}
+{"type":"alignment","cells":["--------","-------------"]}
+{"type":"row","cells":[" `load()` "," Load model weights into memory "]}
+{"type":"row","cells":[" `encode(text)` "," Tokenize text to input IDs "]}
+{"type":"row","cells":[" `decode(token_ids)` "," Convert token IDs back to text "]}
+{"type":"row","cells":[" `predict_next(...)` "," Get next token probabilities "]}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Capability Properties"}
+{"type":"break"}
+{"type":"columns","cells":[" Property "," Type "," Description "]}
+{"type":"alignment","cells":["----------","------","-------------"]}
+{"type":"row","cells":[" `supports_logits` "," bool "," Can return raw logit distributions "]}
+{"type":"row","cells":[" `supports_attention` "," bool "," Can return attention weights "]}
+{"type":"row","cells":[" `supports_kv_cache` "," bool "," Supports KV cache for efficient generation "]}
+{"type":"row","cells":[" `supports_streaming` "," bool "," Supports streaming token generation "]}
+{"type":"row","cells":[" `supports_offload` "," bool "," Can offload layers to CPU/disk "]}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"KV Cache Methods (Optional)"}
+{"type":"break"}
+{"type":"text","text":"For engines that support KV cache:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"def get_kv_cache(self) -> Any"}
+{"type":"code","text":"def set_kv_cache(self, cache: Any) -> None"}
+{"type":"code","text":"def reset_kv_cache(self) -> None"}
+{"type":"code","text":"def bridge_kv_cache_to(self, target: LLMEngine) -> bool"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Engine Selection"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Engine Factory"}
+{"type":"break"}
+{"type":"text","text":"The `get_engine()` function in `gamma/engines/engine_factory.py` handles engine instantiation:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"from gamma.engines.engine_factory import get_engine"}
+{"type":"code","text":""}
+{"type":"code","text":"# Create engine with explicit type"}
+{"type":"code","text":"engine = get_engine(\"pytorch\", \"google/gemma-2-2b-it\")"}
+{"type":"code","text":""}
+{"type":"code","text":"# With configuration dict"}
+{"type":"code","text":"engine = get_engine(\"llamacpp\", \"models/model.gguf\", {"}
+{"type":"code","text":"    \"n_gpu_layers\": 35"}
+{"type":"code","text":"})"}
+{"type":"code","text":""}
+{"type":"code","text":"# MLX for Apple Silicon"}
+{"type":"code","text":"engine = get_engine(\"mlx\", \"mlx-community/gemma-2-2b-it-4bit\")"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Engine Format Compatibility"}
+{"type":"break"}
+{"type":"columns","cells":[" Engine "," Supported Formats "]}
+{"type":"alignment","cells":["--------","-------------------"]}
+{"type":"row","cells":[" PyTorch "," HuggingFace (.safetensors, .bin) "]}
+{"type":"row","cells":[" PyTorchCUDA "," HuggingFace (.safetensors, .bin) "]}
+{"type":"row","cells":[" MLX "," MLX-format HuggingFace models "]}
+{"type":"row","cells":[" MLX GPU "," MLX-format HuggingFace models "]}
+{"type":"row","cells":[" LlamaCpp "," GGUF quantized models "]}
+{"type":"row","cells":[" vLLM "," HuggingFace, AWQ, GPTQ "]}
+{"type":"row","cells":[" Ollama "," Ollama model library "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Native Engines"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"PyTorch Engine"}
+{"type":"break"}
+{"type":"text","text":"Standard HuggingFace Transformers engine with MPS/CUDA/CPU support."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"from gamma.engines.native.pytorch_engine import PyTorchEngine"}
+{"type":"code","text":""}
+{"type":"code","text":"engine = PyTorchEngine(\"google/gemma-2-2b-it\")"}
+{"type":"code","text":"engine.load()"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"**Features:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Full attention weight access"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"KV cache support"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"4-bit/8-bit quantization via bitsandbytes"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Device mapping for large models"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"PyTorchCUDA Engine"}
+{"type":"break"}
+{"type":"text","text":"Optimized for NVIDIA GPUs with additional CUDA features."}
+{"type":"break"}
+{"type":"text","text":"**Features:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"TF32 tensor cores"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Flash Attention 2"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"CUDA graphs (experimental)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Multi-GPU tensor parallelism"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"torch.compile() optimization"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"LlamaCpp Engine"}
+{"type":"break"}
+{"type":"text","text":"Runs GGUF quantized models via [llama.cpp](https://github.com/ggml-org/llama.cpp)."}
+{"type":"break"}
+{"type":"text","text":"**Features:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Metal acceleration (Mac)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"CUDA acceleration (NVIDIA)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Low memory footprint"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Supports Q2-Q8 quantization levels"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"MLX / MLX GPU Engines"}
+{"type":"break"}
+{"type":"text","text":"Optimized for Apple Silicon using [MLX framework](https://github.com/ml-explore/mlx)."}
+{"type":"break"}
+{"type":"text","text":"**Features:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Unified memory architecture"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"~2x faster than PyTorch MPS"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"4-bit quantization support"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Neural Accelerator support (M5+)"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"vLLM Engine"}
+{"type":"break"}
+{"type":"text","text":"High-throughput serving engine using [vLLM](https://github.com/vllm-project/vllm)."}
+{"type":"break"}
+{"type":"text","text":"**Features:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"PagedAttention for efficient memory"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Continuous batching"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Tensor parallelism"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Speculative decoding"}
+{"type":"text","text":"**Notes:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Requires NVIDIA GPU with CUDA in GAMMA (not supported on macOS or ROCm here)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Wrapper Engines"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Ollama Wrapper"}
+{"type":"break"}
+{"type":"text","text":"Connects to local Ollama server via HTTP API."}
+{"type":"break"}
+{"type":"text","text":"**Limitations:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No raw logits access (HTTP API limitation)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Not suitable for Mind Meld or probability visualization"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"KV cache managed by Ollama server"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"OpenAI Wrapper"}
+{"type":"break"}
+{"type":"text","text":"Compatible with OpenAI API and alternatives (LocalAI, etc.)."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"HuggingFace Inference Wrapper"}
+{"type":"break"}
+{"type":"text","text":"Uses HuggingFace Inference API for cloud inference."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Mind Meld Compatibility"}
+{"type":"break"}
+{"type":"text","text":"For Mind Meld multi-model collaboration, engines must support:"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Raw logits access (`supports_logits = True`)"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Vocabulary alignment capability"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Ideally KV cache bridging"}
+{"type":"break"}
+{"type":"text","text":"**Compatible Engines:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"PyTorch, PyTorchCUDA"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"MLX, MLX GPU"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"LlamaCpp"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"vLLM"}
+{"type":"break"}
+{"type":"text","text":"**Incompatible (no logits via API):**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Ollama"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"OpenAI"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"HuggingFace Inference"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Adding Custom Engines"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Create a new file in `gamma/engines/native/` or `gamma/engines/wrappers/`"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Inherit from `LLMEngine`"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Implement all abstract methods"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Register in `engine_factory.py`"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"from gamma.core.engine_interface import LLMEngine"}
+{"type":"code","text":""}
+{"type":"code","text":"class MyCustomEngine(LLMEngine):"}
+{"type":"code","text":"    def load(self) -> None:"}
+{"type":"code","text":"        # Load your model"}
+{"type":"code","text":"        pass"}
+{"type":"code","text":""}
+{"type":"code","text":"    def encode(self, text: str) -> Tuple[Any, Any]:"}
+{"type":"code","text":"        # Return (input_ids, attention_mask)"}
+{"type":"code","text":"        pass"}
+{"type":"code","text":""}
+{"type":"code","text":"    def predict_next(self, input_ids, attention_mask,"}
+{"type":"code","text":"                     temperature, top_k, top_p) -> Dict:"}
+{"type":"code","text":"        # Return prediction result"}
+{"type":"code","text":"        pass"}
+{"type":"code","text":""}
+{"type":"code","text":"    def decode(self, token_ids: List[int]) -> str:"}
+{"type":"code","text":"        # Return decoded text"}
+{"type":"code","text":"        pass"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Performance Considerations"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Memory Usage"}
+{"type":"break"}
+{"type":"columns","cells":[" Engine "," Typical VRAM (7B model) "]}
+{"type":"alignment","cells":["--------","-------------------------"]}
+{"type":"row","cells":[" PyTorch FP16 "," ~14 GB "]}
+{"type":"row","cells":[" PyTorch 4-bit "," ~4 GB "]}
+{"type":"row","cells":[" LlamaCpp Q4_K_M "," ~4 GB "]}
+{"type":"row","cells":[" MLX 4-bit "," ~4 GB "]}
+{"type":"row","cells":[" vLLM "," ~8-14 GB "]}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Throughput (tokens/sec on M-series Mac)"}
+{"type":"break"}
+{"type":"columns","cells":[" Engine "," Model "," Throughput "]}
+{"type":"alignment","cells":["--------","-------","------------"]}
+{"type":"row","cells":[" MLX "," gemma-2-2b-4bit "," ~10.8 tok/s "]}
+{"type":"row","cells":[" PyTorch "," phi-2 (2.7B) "," ~5.8 tok/s "]}
+{"type":"row","cells":[" LlamaCpp "," qwen2-0.5b-q4 "," ~4.4 tok/s "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"References"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Native Engine Technologies"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**llama.cpp**: C/C++ LLM inference engine with GGUF quantized model support (Q2-Q8). Supports Metal, CUDA, Vulkan, and CPU backends (build-dependent). See [GitHub - llama.cpp](https://github.com/ggml-org/llama.cpp) and [GGUF Quantization Guide](https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md)."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**vLLM**: High-throughput inference engine featuring PagedAttention for efficient KV cache management. Upstream supports multiple accelerators, but GAMMA's vLLM engine targets NVIDIA CUDA only. See [vLLM GitHub](https://github.com/vllm-project/vllm) and [vLLM Documentation](https://docs.vllm.ai/)."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**MLX**: Apple's array framework for machine learning on Apple Silicon, optimized for unified memory architecture. Supports Neural Accelerators on M5+ chips (up to 4x speedup). See [MLX GitHub](https://github.com/ml-explore/mlx) and [Apple MLX Research](https://machinelearning.apple.com/research/exploring-llms-mlx-m5)."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Framework Documentation"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[HuggingFace Transformers](https://huggingface.co/docs/transformers) - PyTorch model loading"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[PyTorch Documentation](https://pytorch.org/docs/) - CUDA and MPS backends"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[MLX-LM](https://github.com/ml-explore/mlx-lm) - LLM inference with MLX"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"See Also"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Engine Documentation](../gamma/engines/README.md)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Benchmarking Guide](BENCHMARKING.md)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Optimization Guide](optimization-guide.md)"}

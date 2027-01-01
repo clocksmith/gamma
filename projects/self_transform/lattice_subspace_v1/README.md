@@ -2,7 +2,7 @@
 
 **Stop at development. Neither novelty gate passed.** With six support gradients per episode, the evolving basis reduced mean post-shift query loss 39.6% versus freezing the basis at the fork. It lost to reset Adam in all 24 streams and to the coordinate method in 20. Reversible integer updates restored the original quantized state exactly. The standalone programs missed both accuracy targets. No fresh 48-seed study or Inkling promotion.
 
-[Protocol](PROTOCOL.md) · [Frozen CPU implementation](lattice_subspace_mve.py) · [Exact rollback and decisions](first/gate1.json) · [Shift results](first/gate2.json) · [Episode records](first/streams.json) · [Runtime](first/run.json)
+[Protocol](PROTOCOL.doc.jsonl) · [Frozen CPU implementation](lattice_subspace_mve.py) · [Exact rollback and decisions](first/gate1.json) · [Shift results](first/gate2.json) · [Episode records](first/streams.json) · [Runtime](first/run.json)
 
 ## 1. Standalone edit programs
 

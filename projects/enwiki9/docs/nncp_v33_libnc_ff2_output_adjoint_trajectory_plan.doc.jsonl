@@ -1,0 +1,52 @@
+{"type":"document","version":1,"sha256":"924bed1a5e5a5f62618352961342f129aea77233e296d2257d5a2b706d3d23fe","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC FF2 output-adjoint trajectory"}
+{"type":"break"}
+{"type":"text","text":"Candidate and proposal:"}
+{"type":"text","text":"`nncp_v33_libnc_ff2_output_adjoint_trajectory_v1`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Purpose"}
+{"type":"break"}
+{"type":"text","text":"The source-bound `ff2_0` and `ff_bias2_0` gradients differ materially from a"}
+{"type":"text","text":"matched PyTorch graph and from a synthetic LibNC FF2-to-loss graph. Graph cuts"}
+{"type":"text","text":"inside the saved concat-optimized source crash before producing evidence. This"}
+{"type":"text","text":"gate observes the boundary without cutting it."}
+{"type":"break"}
+{"type":"text","text":"Each of the four decoder states adds a separate all-zero F32 parameter tensor"}
+{"type":"text","text":"after the FF2 bias and before the residual join. Its gradient is the exact"}
+{"type":"text","text":"adjoint entering the FF2 output. The source also serializes the exact activated"}
+{"type":"text","text":"FF2 input before the matrix multiplication. The zero addition must preserve"}
+{"type":"text","text":"the receipt-bound archive, probability trace, and every existing named"}
+{"type":"text","text":"parameter-gradient byte."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Algebraic control"}
+{"type":"break"}
+{"type":"text","text":"For adjoint matrix `A` with one decoder state per column and activated FF2"}
+{"type":"text","text":"input `H`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"ff_bias2 gradient = column_sum(A)"}
+{"type":"code","text":"ff2 gradient      = A * transpose(H)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The matched PyTorch graph must satisfy this composition first. The native"}
+{"type":"text","text":"capture then distinguishes:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"UPSTREAM_ADJOINT_LOCALIZED"}
+{"type":"code","text":"  native A differs from PyTorch and reconstructs both bound gradients"}
+{"type":"code","text":""}
+{"type":"code","text":"CONCAT_MATMUL_BACKWARD_LOCALIZED"}
+{"type":"code","text":"  native A matches PyTorch, reconstructs PyTorch, but not the bound gradients"}
+{"type":"code","text":""}
+{"type":"code","text":"UNRESOLVED"}
+{"type":"code","text":"  neither causal explanation passes the frozen 2e-6 gate"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Identity and decision"}
+{"type":"break"}
+{"type":"text","text":"Two executions must repeat the probe and named-gradient directories, reproduce"}
+{"type":"text","text":"the exact bound archive and trace, and leave all 18 source-named gradients"}
+{"type":"text","text":"byte-identical. Any violation is infrastructure failure. A unique localization"}
+{"type":"text","text":"authorizes only one exact miniature parity child. This diagnostic carries zero"}
+{"type":"text","text":"score and forecast credit; the planning forecast remains `109,389,323` bytes"}
+{"type":"text","text":"and the verified full-1G result remains unknown."}

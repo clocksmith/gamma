@@ -1,0 +1,59 @@
+{"type":"document","version":1,"sha256":"378b3369f0cf99b0f1ffbef87e614921330cae1199fe6f163c349f6194c1e690","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Results, round two, and the first counterexamples"}
+{"type":"break"}
+{"type":"field","key":"Round-two pre-registration","space":" ","value":"Gamma `49e251a3`, committed before the family was run. `results-round2.json`"}
+{"type":"text","text":"has the tallies. The counterexamples below were built afterwards by reasoning and then checked with the"}
+{"type":"text","text":"same evaluator; they are in `counterexamples-after-round2.json`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Both conjectures are false"}
+{"type":"break"}
+{"type":"columns","cells":[" Conjecture "," Counterexample "," Numbers "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" A\\* as first stated: the witness-rule minimum equals the block rank "," `axby`, `byax`, `aybx`, `bxay` "," block rank 3, minimum 4 "]}
+{"type":"row","cells":[" A\\* in its stronger form: the minimum equals the larger of block rank and disjoint bound "," `abd`, `abe`, `fbd`, `pxqy`, `qypx`, `pyqx`, `qxpy` "," block rank 8, disjoint bound 8, minimum 9 "]}
+{"type":"row","cells":[" B\\*: the unrestricted minimum equals the program rank whenever every program has a cuttable prefix "," `axby`, `byax`, `aybx`, `bxay` "," every program cuttable, program rank 3, minimum 4 "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Neither lower bound dominates.** In `abd`, `abe`, `fbd` the block rank is 5 and the disjoint bound 4."}
+{"type":"text","text":"  In the four-program corpus the disjoint bound is 4 and the block rank 3."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Their maximum is not tight either.** Both bounds add over corpora that share no character, and so does"}
+{"type":"text","text":"  the minimum. Joining a corpus where one bound is loose to a corpus where the other is loose leaves both"}
+{"type":"text","text":"  loose. The seven-program corpus is exactly that join, and it needs all 9 of its characters with neither"}
+{"type":"text","text":"  bound saying so."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**A cuttable prefix is necessary, not sufficient.** The proved half of B\\* (S5) stands. The other half"}
+{"type":"text","text":"  does not."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The counterexamples were not found by the frozen families. They came from asking why the two bounds"}
+{"type":"text","text":"  complement each other on the frozen instances."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Round two itself"}
+{"type":"break"}
+{"type":"text","text":"150 corpora of three or four programs built from shared two-character blocks."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**No proved claim fails** (S1 to S6) on any corpus."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**A\\* holds on 150 of 150** in its stronger form. The block rank alone equals the minimum on all 150; the"}
+{"type":"text","text":"  disjoint bound on 148; the forced singletons on 11."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B\\* holds on 150 of 150.** Nine corpora have a minimum above their program rank, and each has a"}
+{"type":"text","text":"  program with no cuttable prefix."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"144 of the 150 need every character under the witness rule. In two of those the disjoint bound is"}
+{"type":"text","text":"  smaller than the alphabet, for example `acbd`, `bdacb`, `cbdbd` (alphabet 4, disjoint bound 3)."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Expectations stated beforehand"}
+{"type":"break"}
+{"type":"columns","cells":[" Expectation "," Outcome "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" B\\* fails on at least one corpus "," **Wrong.** It held on all 150. "]}
+{"type":"row","cells":[" A\\* holds on at least nine in ten and fails on at least one "," **Half wrong.** It held on all 150. "]}
+{"type":"row","cells":[" Some corpus needs every character while its disjoint bound is smaller "," Right: two corpora. "]}
+{"type":"break"}
+{"type":"field","key":"The family was still easy","space":" ","value":"135 of 150 corpora have a minimum equal to the alphabet size under the witness"}
+{"type":"text","text":"rule and equal to the rank under the unrestricted rule. A random family of this kind does not reach the"}
+{"type":"text","text":"structures that break the conjectures."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What stands after both rounds"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The six proved claims held on all 368 corpora evaluated (18 frozen, 200 and 150 random)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The disjoint bound and the block rank are each valid, each sometimes strictly better than the other, and"}
+{"type":"text","text":"  their maximum can still be one short."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Under the unrestricted rule, \"every program has a cuttable prefix\" is a necessary condition for a"}
+{"type":"text","text":"  dictionary of rank size, and it is checkable without search. It is not a characterization."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A characterization of when the minimum equals the alphabet size is still open. The seven-program corpus"}
+{"type":"text","text":"  is the smallest example found so far that any proposed criterion must handle."}

@@ -1,0 +1,200 @@
+{"type":"document","version":1,"sha256":"27e152224122685f619f6441b3d22478dc629271a713d8279663380c5c072348","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CBM-1 Solution: Causal Block Expert Mixtures"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Posterior construction"}
+{"type":"break"}
+{"type":"text","text":"For a decoded prefix \\(x_{<t}\\), define the positive posterior numerators"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"W_{k,t}"}
+{"type":"text","text":"="}
+{"type":"text","text":"a_k\\prod_{s<t}p_{k,s}(x_s\\mid x_{<s})."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Set"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"q_t(b\\mid x_{<t})"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\frac{\\sum_k W_{k,t}p_{k,t}(b\\mid x_{<t})}"}
+{"type":"text","text":"     {\\sum_k W_{k,t}}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Positivity makes the denominator nonzero. Summing over \\(b\\) gives one, so"}
+{"type":"text","text":"\\(q_t\\) is a valid causal binary probability. It uses only the decoded prefix."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Telescoping identity"}
+{"type":"break"}
+{"type":"text","text":"Let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"Z_t=\\sum_k a_k\\prod_{s<t}p_{k,s}(x_s\\mid x_{<s})."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Then \\(Z_1=A\\), and for the observed bit,"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"q_t(x_t\\mid x_{<t})=\\frac{Z_{t+1}}{Z_t}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Multiplication telescopes:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\prod_{t=1}^nq_t(x_t\\mid x_{<t})"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\frac{Z_{n+1}}{Z_1}"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\frac1A\\sum_k a_kP_k(x_{1:n})."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Call this mass \\(Q(x_{1:n})\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Best-expert regret"}
+{"type":"break"}
+{"type":"text","text":"For every \\(k\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"Q(x_{1:n})\\ge \\frac{a_k}{A}P_k(x_{1:n})."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Taking negative logarithms gives"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"-\\log_2Q(x_{1:n})"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"-\\log_2P_k(x_{1:n})+\\log_2(A/a_k)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"With equal priors, the overhead against the best expert is at most"}
+{"type":"text","text":"\\(\\log_2K\\) ideal bits per block."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Independent block restarts"}
+{"type":"break"}
+{"type":"text","text":"For blocks \\(j=1,\\ldots,B\\), restart \\(W_{j,k,1}=a_k\\). Applying the preceding"}
+{"type":"text","text":"bound separately gives"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"-\\log_2 Q(x)"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\sum_{j=1}^B"}
+{"type":"text","text":"\\min_k\\left["}
+{"type":"text","text":"-\\log_2P_{j,k}(x_j)+\\log_2(A/a_k)"}
+{"type":"text","text":"\\right]."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For equal priors this is at most the sum of the best expert loss in each block"}
+{"type":"text","text":"plus \\(B\\log_2K\\)."}
+{"type":"break"}
+{"type":"text","text":"No chosen expert index is part of the stream. The decoder maintains the same"}
+{"type":"text","text":"posterior from the already decoded bits and therefore computes the same next"}
+{"type":"text","text":"probability. This is a single causal mixture, not an oracle selector."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Exact integer construction"}
+{"type":"break"}
+{"type":"text","text":"Assume every expert uses denominator \\(T\\). Before bit \\(t\\), let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"N_{k,t}=a_k\\prod_{s<t}r_{k,s}(x_s)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The common factor \\(T^{-(t-1)}\\) cancels from the posterior. Hence"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"q_t(1)"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\frac{\\sum_kN_{k,t}r_{k,t}(1)}"}
+{"type":"text","text":"     {T\\sum_kN_{k,t}},"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"q_t(0)=1-q_t(1)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"After observing \\(x_t\\), update"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"N_{k,t+1}=N_{k,t}r_{k,t}(x_t)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"These are finite integer operations. Let \\(d_t=\\gcd_kN_{k,t}\\). Replacing"}
+{"type":"text","text":"every \\(N_{k,t}\\) by \\(N_{k,t}/d_t\\) multiplies the numerator and denominator"}
+{"type":"text","text":"of every mixture probability by the same reciprocal factor. Future updates"}
+{"type":"text","text":"also preserve that common scaling. Therefore gcd reduction changes neither"}
+{"type":"text","text":"the current nor any future mixture probability."}
+{"type":"break"}
+{"type":"text","text":"A canonical procedure orders experts by identifier, uses arbitrary-precision"}
+{"type":"text","text":"nonnegative integers, computes the gcd after every observed bit, and resets to"}
+{"type":"text","text":"the prior integers at every block boundary."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"6. Quantization to the coder denominator"}
+{"type":"break"}
+{"type":"text","text":"Let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\widehat r_t(1)"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\operatorname{clip}_{[1,T-1]}"}
+{"type":"text","text":"\\left(\\operatorname{round}_{\\rm fixed}(Tq_t(1))\\right),"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"\\widehat p_t(1)=\\widehat r_t(1)/T."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Define the zero probability by complement. Because every expert frequency is"}
+{"type":"text","text":"between one and \\(T-1\\), the mixture is in the same closed interval. Nearest"}
+{"type":"text","text":"rounding changes either outcome probability by at most \\(1/(2T)\\)."}
+{"type":"break"}
+{"type":"text","text":"For the observed sequence, put"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\widehat Q(x)=\\prod_t\\widehat p_t(x_t)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The exact loss decomposition is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"-\\log_2\\widehat Q(x)"}
+{"type":"text","text":"="}
+{"type":"text","text":"-\\log_2Q(x)"}
+{"type":"text","text":"+"}
+{"type":"text","text":"\\sum_t\\log_2"}
+{"type":"text","text":"\\frac{q_t(x_t\\mid x_{<t})}{\\widehat p_t(x_t\\mid x_{<t})}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Since \\(q_t(x_t)\\ge1/T\\) and"}
+{"type":"text","text":"\\(\\widehat p_t(x_t)\\ge q_t(x_t)-1/(2T)\\), each summand is at most one bit."}
+{"type":"text","text":"The bound is deliberately universal and loose. The displayed sum is the"}
+{"type":"text","text":"exact, data-dependent quantization correction and is the relevant"}
+{"type":"text","text":"certificate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"7. Decoder induction"}
+{"type":"break"}
+{"type":"text","text":"At the start of a block, encoder and decoder have the same prior integers."}
+{"type":"text","text":"Assume they have the same decoded prefix and posterior numerators. They obtain"}
+{"type":"text","text":"the same expert frequencies, integer mixture fraction, tie-resolved quantized"}
+{"type":"text","text":"frequency, and arithmetic-coder interval. After the decoder recovers the bit,"}
+{"type":"text","text":"both multiply by the same expert frequencies and perform the same gcd"}
+{"type":"text","text":"reduction. Induction proves identical probabilities throughout the block."}
+{"type":"text","text":"Fixed block boundaries give the same resets."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"8. Transfer boundary"}
+{"type":"break"}
+{"type":"text","text":"The theorem guarantees:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a legal label-free causal mixture;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact ideal mixture mass;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a best-expert-plus-prior ideal regret bound;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a finite exact-integer posterior construction;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"deterministic encoder/decoder agreement under fixed quantization semantics."}
+{"type":"break"}
+{"type":"text","text":"It does not guarantee:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"that a supplied expert family beats its parent;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"that quantized finite-state arithmetic bytes equal ideal log loss;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"that arbitrary-precision posterior arithmetic is fast enough;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"that codebook and implementation bytes repay their cost;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"full-corpus score, runtime, or memory eligibility."}
+{"type":"break"}
+{"type":"text","text":"For Gamma, PBVC correction vectors may instantiate the experts only if their"}
+{"type":"text","text":"frozen causal-shadow gate first exposes target-scale gain. CBM-1 then requires"}
+{"type":"text","text":"an exact arithmetic replay and, if positive, a bounded native integer"}
+{"type":"text","text":"realization. Until those receipts exist, CBM-1 is a theorem-library module"}
+{"type":"text","text":"with zero Hutter score credit."}
+{"type":"break"}

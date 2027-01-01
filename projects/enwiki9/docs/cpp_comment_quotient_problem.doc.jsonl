@@ -1,0 +1,43 @@
+{"type":"document","version":1,"sha256":"35f5f594f219ef26d327f1b99ddec7a507fba69b8e1bdea9b121e7a15e4c9c16","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Independent Problem CQQ-1: C++ Comment Quotient"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"`FROZEN RESEARCH PROBLEM`"}
+{"type":"field","key":"Version","space":" ","value":"`CQQ-1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Given"}
+{"type":"break"}
+{"type":"text","text":"Let \\(S\\) be a finite sequence of well-formed UTF-8 C++14 translation-unit"}
+{"type":"text","text":"bytes with no raw string literal. Define \\(Q\\) by the following finite lexical"}
+{"type":"text","text":"scan outside ordinary string and character literals:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Replace each line comment by one space, preserve every physical newline,"}
+{"type":"text","text":"   and continue the comment across each backslash-newline splice."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Replace each block comment by one space and preserve every newline within"}
+{"type":"text","text":"   it."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Copy every other byte exactly."}
+{"type":"break"}
+{"type":"text","text":"The input supplies a fixed compiler, flags, source paths, and auxiliary files."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Construct the deterministic finite-state transducer \\(Q\\), including"}
+{"type":"text","text":"   escaped quotes, character literals, line splices, unterminated-input"}
+{"type":"text","text":"   rejection, and raw-string rejection."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Prove that \\(Q\\) preserves the preprocessing-token sequence and every"}
+{"type":"text","text":"   physical line number at which a retained token occurs."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Deduce equal preprocessing and compilation for programs whose observable"}
+{"type":"text","text":"   translation does not depend on comment spelling or removed columns."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Give a finite instance verifier that rebuilds both source sets and compares"}
+{"type":"text","text":"   complete output bytes and ELI-1 loader projections."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"If the rebuilt executable is byte-identical and the package shrinks from"}
+{"type":"text","text":"   \\(P\\) to \\(P'\\), prove that the conditional score delta is exactly \\(P'-P\\)."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Explain why native wrapper, resource, and full-corpus receipts remain"}
+{"type":"text","text":"   mandatory."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen enwiki9 transfer"}
+{"type":"break"}
+{"type":"text","text":"Apply \\(Q\\) to every `.cpp` and `.h` member in the canonical B2 SCC-1 closure,"}
+{"type":"text","text":"preserving paths and all other members. The only accepted construction is the"}
+{"type":"text","text":"one emitted by `tools/cpp_comment_quotient.py`. Promotion requires two"}
+{"type":"text","text":"byte-identical clean builds equal to B2 and the same native 250K gate as SCC-1."}
+{"type":"text","text":"No lexer, whitespace, or coder ladder is permitted."}

@@ -1,0 +1,23 @@
+{"type":"document","version":1,"sha256":"dce2b61621790647dc9f7531b3d0789c1fab297c97cfdcd626c8d35623eea60c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Isolate the implicit dictionary input"}
+{"type":"break"}
+{"type":"text","text":"The auxiliary-package parent decoded the opening250KB exactly in its native"}
+{"type":"text","text":"source directory, but crashed139 after embedding and extraction in a restricted"}
+{"type":"text","text":"filesystem. Source `fxcmv1.cpp` calls `dosym()` from its constructor; this reads"}
+{"type":"text","text":"`.dict` implicitly and activates a legacy reverse-dictionary model. The successful"}
+{"type":"text","text":"native directory has no `.dict`. The extracted directory does."}
+{"type":"break"}
+{"type":"text","text":"Freeze three decodes using the identical retained archive9, payload, model,"}
+{"type":"field","key":"dictionary and ELF providers","space":" ","value":"absent-A, present, absent-B. All use the same"}
+{"type":"text","text":"explicit `dictionary.bin` argument. Only present additionally exposes the exact"}
+{"type":"text","text":"same dictionary as `.dict`. Every arm uses a fresh sandbox and CPU2 guard. No"}
+{"type":"text","text":"source, parameters or scientific population change. No host directory is exposed."}
+{"type":"text","text":"Both absent arms must independently reproduce the canonical opening250KB; the"}
+{"type":"text","text":"present arm records success or the observed139 exit. Other failures invalidate"}
+{"type":"text","text":"this diagnosis. Byte equality across absent repeats is required."}
+{"type":"break"}
+{"type":"text","text":"If only presence changes correctness, this demonstrates an undeclared input"}
+{"type":"text","text":"boundary and authorizes a correction-only successor that makes the static-profile"}
+{"type":"text","text":"predictor independent of ambient dictionary lookup. It does not authorize merely"}
+{"type":"text","text":"renaming extracted files in a submitted package. Preserve the failed parent and"}
+{"type":"text","text":"its assets. No gain, full-corpus score or general package closure is claimed."}

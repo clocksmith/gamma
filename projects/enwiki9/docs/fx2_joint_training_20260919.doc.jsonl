@@ -1,0 +1,271 @@
+{"type":"document","version":1,"sha256":"afc8bdd73680827e8ca8f857cc277e5b275734ebb211bd0594f2fc2ec6780ef2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Joint data/model training for native FX2"}
+{"type":"break"}
+{"type":"text","text":"The primary attack is a competitive **single-stream** compressor whose compact"}
+{"type":"text","text":"predictor is jointly optimized for data and packed-weight cost. Test causal"}
+{"type":"text","text":"metadata inside that predictor. The target remains 96,000,000 complete bytes,"}
+{"type":"text","text":"with 95,000,000 as stretch; Gamma's verified full-corpus score remains unknown."}
+{"type":"break"}
+{"type":"text","text":"Preserve the [census and split result](xml_history_census_20260919.md)."}
+{"type":"text","text":"J=148,014 loses to B=142,449 and P=86,703. Its 61,311-byte deficit against P"}
+{"type":"text","text":"contains 39,627 additional framing bytes and 21,684 additional payload bytes."}
+{"type":"text","text":"J beating shifted S by 473 bytes does not establish a useful cross-stream"}
+{"type":"text","text":"predictor against B. Raw category shares and available references are not paid"}
+{"type":"text","text":"compression savings."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Comparison and decision authority"}
+{"type":"break"}
+{"type":"columns","cells":[" Checkpoint "," Change "," Required comparison "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" P "," Authenticated existing FX2 model and packing "," Exact competitive baseline "]}
+{"type":"row","cells":[" E "," Retrain the existing hidden representation with weight-description cost "," Final archive and actual packed bytes versus P "]}
+{"type":"row","cells":[" M "," Same training budget with causal metadata inside the predictor "," Paid gain versus E, not just P "]}
+{"type":"row","cells":[" S "," Same capacity and training budget with already decoded wrong donors "," Attribution control for M "]}
+{"type":"row","cells":[" K "," Zero metadata contribution "," Exact E behavior, including finite archives "]}
+{"type":"break"}
+{"type":"text","text":"Keep frontend, statistical bank, final mixer, arithmetic coder and native build"}
+{"type":"text","text":"profile fixed initially. Training loss is a surrogate; every selected checkpoint"}
+{"type":"text","text":"needs fresh native state replay, exact independent inverse and deterministic"}
+{"type":"text","text":"raw-input repeat. Do not certify a changed trajectory using frozen parent counts."}
+{"type":"text","text":"Metadata visibility follows complete WRT inverse emissions. No future raw-file"}
+{"type":"text","text":"indexing, transmitted donor ledger, separate stream or separate termination."}
+{"type":"text","text":"Share the existing embeddings before adding another complete model."}
+{"type":"break"}
+{"type":"text","text":"The acceptance deliverable is trained weights plus actual 250KB and 1MB native"}
+{"type":"text","text":"archives, packed model bytes/copies, source/executable/options differences, and"}
+{"type":"text","text":"encode/decode time and peak memory. Preserve all checkpoints and failed runs."}
+{"type":"text","text":"Do not charge the full fixed model once per small sample or extrapolate sampled"}
+{"type":"text","text":"gains into a full-corpus score. A separate frozen confirmation precedes 10MB,"}
+{"type":"text","text":"100MB and any full-corpus execution."}
+{"type":"break"}
+{"type":"text","text":"For the stated two-copy package layout, disjoint components satisfy"}
+{"type":"text","text":"`S = A + 2W + C + H`. Embedded weights cannot also be counted inside A."}
+{"type":"text","text":"The exact improvement is `delta A + 2 delta W + delta C + delta H`."}
+{"type":"text","text":"Neither the copy count nor package closure may be inferred from a workspace."}
+{"type":"break"}
+{"type":"text","text":"Metadata reconstructed from full history adds no information conditional on"}
+{"type":"text","text":"that full history. Its potential value is better access for a bounded model."}
+{"type":"text","text":"Price fixed opportunities against the parent's actual residual cost and retain"}
+{"type":"text","text":"common-word versus title/entity attribution. Do not infer achievable savings"}
+{"type":"text","text":"from the XML percentage or invoke a reconstruction induction as a size proof."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Implemented development substrate"}
+{"type":"break"}
+{"type":"text","text":"[Reference adaptation](../src/gamma_enwiki9/adapters/fx2_training_reference.py)"}
+{"type":"text","text":"authenticates six upstream Python sources, derives an isolated package, replaces"}
+{"type":"text","text":"FLA with the upstream FP32 reference kernels and selects PyTorch SDPA. Shape"}
+{"type":"text","text":"annotations are lowered to Tensor; no fake FLA/jaxtyping packages are installed."}
+{"type":"text","text":"The exporter config's missing `query_key_norm_gain=False` is supplied from the"}
+{"type":"text","text":"upstream save_outputs recipe. Strict loading retains all 5,923,228 tensor"}
+{"type":"text","text":"elements. Historical and external source files stay unchanged."}
+{"type":"break"}
+{"type":"text","text":"[Weight objective/export](../src/gamma_enwiki9/adapters/fx2_weight_training.py)"}
+{"type":"text","text":"uses exact signed half-even 15-level quantization and BF16 scales for forward"}
+{"type":"text","text":"histogram counts, with interpolated counts for gradients. Its smoothed global"}
+{"type":"text","text":"histogram rate is a differentiable **surrogate**, excluding scale, raw tensor,"}
+{"type":"text","text":"header and adaptive-coder costs. The actual packed file prices those terms."}
+{"type":"text","text":"Full-population normalization and model copy count must be declared explicitly;"}
+{"type":"text","text":"the minibatch size is not the fixed-model amortization denominator."}
+{"type":"break"}
+{"type":"text","text":"CPU export preserves the parent's authenticated RoPE tables and native config;"}
+{"type":"text","text":"unexpected tensor names/shapes/dtypes fail closed. All 434 exported parent"}
+{"type":"text","text":"tensors matched the existing native container in the local preflight. This"}
+{"type":"text","text":"establishes weight-format compatibility, not FP32/fused-kernel prediction"}
+{"type":"text","text":"identity or an archive gain. Export of additional metadata parameters needs its"}
+{"type":"text","text":"own explicit native tensor contract."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Runtime and remaining execution gates"}
+{"type":"break"}
+{"type":"text","text":"On this host, system Python has torch 2.11.0+cu130 and numpy but no usable GPU."}
+{"type":"text","text":"The separate ROCm environment sees one device but real compute fails: normal"}
+{"type":"text","text":"mode reports `invalid device function`; the prescribed gfx11 override reports"}
+{"type":"text","text":"`no kernel image is available`. Do not launch GPU training in that environment."}
+{"type":"text","text":"CPU reference forward/backward on eight synthetic tokens succeeds with finite"}
+{"type":"text","text":"gradients through 429 parameter tensors. These are synthetic implementation"}
+{"type":"text","text":"checks. The CPU P/E development run below now supplies an actual trained checkpoint and native archives."}
+{"type":"break"}
+{"type":"text","text":"No new dependencies or model downloads are needed for the implemented CPU"}
+{"type":"text","text":"preflight. The PyTorch reference profile differs from the original fused CUDA"}
+{"type":"text","text":"trainer and must be named in every future training receipt."}
+{"type":"break"}
+{"type":"text","text":"Before corpus optimization, freeze an adaptive experiment with the exact raw"}
+{"type":"text","text":"and WRT populations, PPMD rows, reset/warmup alignment, training steps, optimizer,"}
+{"type":"text","text":"regularization normalization, seed, metadata interface, controls, resource caps"}
+{"type":"text","text":"and stop rule. Publish ownership through the lab. The parent exposes probability"}
+{"type":"text","text":"and token extraction flags; article-boundary extraction is restricted to its"}
+{"type":"text","text":"full enwik9 preprocessing mode, so a bounded `-c` run needs its own verified"}
+{"type":"text","text":"reset-coordinate capture. Do not silently feed misaligned priors or artificial"}
+{"type":"text","text":"article boundaries into training."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Executed P/E development"}
+{"type":"break"}
+{"type":"text","text":"The [frozen P/E retry](../operations/adaptive/experiments/fx2_entropy_train250k_q0_v2.json)"}
+{"type":"text","text":"completed under the lab as `20260919T235340Z_dfd8692458`."}
+{"type":"text","text":"The [comparison](../results/fx2_entropy_train250k_q0_v2/comparison.json) records:"}
+{"type":"break"}
+{"type":"columns","cells":[" Component "," P "," E "," P minus E "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" Native 250KB archive "," 33,429 "," 39,639 "," -6,210 "]}
+{"type":"row","cells":[" Packed weights per copy "," 2,930,652 "," 2,903,502 "," 27,150 "]}
+{"type":"row","cells":[" Sample plus two copies of weights "," 5,894,733 "," 5,846,643 "," 48,090 "]}
+{"type":"break"}
+{"type":"text","text":"All 16 updates completed. The [training receipt](../results/fx2_entropy_train250k_q0_v2/native/E/training.json)"}
+{"type":"text","text":"records 2,048 loss-token exposures, 429 changed participating parameter tensors"}
+{"type":"text","text":"and 377 changed native exported tensors. Native inverse and raw-input repeat"}
+{"type":"text","text":"pass. Actual capture contains 151,210 modeled tokens, 98 first steps and 97"}
+{"type":"text","text":"piece-ending rows, independently matched to the retained WRT representation."}
+{"type":"break"}
+{"type":"text","text":"The smaller model comes with a worse payload on this prefix. The positive"}
+{"type":"text","text":"sample-plus-model difference does **not** establish a full-corpus improvement."}
+{"type":"text","text":"The [reflection](../operations/adaptive/reflections/20260919T235340Z_dfd8692458.json)"}
+{"type":"text","text":"holds E and records zero objective credit. No complete self-extracting delivery"}
+{"type":"text","text":"or full-corpus score has been constructed."}
+{"type":"break"}
+{"type":"text","text":"The [v1 failure](../operations/adaptive/reflections/20260919T234053Z_f45f995b34.json)"}
+{"type":"text","text":"remains preserved. PPMD requests a 14,680,064,000-byte sparse mapping, which cannot"}
+{"type":"text","text":"fit a 10GB virtual-address limit. V2 separates its 32GiB address allowance from"}
+{"type":"text","text":"the unchanged 9,999,998,976-byte resident cgroup and zero swap. A separately"}
+{"type":"text","text":"provisioned Linux fixture verifies a 256MiB mapping under a 64MiB resident cap."}
+{"type":"text","text":"This fixes execution admission; it grants no resource qualification."}
+{"type":"break"}
+{"type":"text","text":"Terminal reflection also exposed a framework-history defect after that fix:"}
+{"type":"text","text":"current framework bytes were being required for an old terminal's input check."}
+{"type":"text","text":"The corrected terminal-only interpretation resolves exact current or retained"}
+{"type":"text","text":"CAS input identities and reconstructs original Python import geometry. New"}
+{"type":"text","text":"launch validation still requires current bindings. This is not execution of the"}
+{"type":"text","text":"original validator and does not rewrite any historical digest."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen metadata comparison"}
+{"type":"break"}
+{"type":"text","text":"The [title experiment](../operations/adaptive/experiments/fx2_title_train250k_q0_v1.json)"}
+{"type":"text","text":"uses a bounded bag of the first 128 modeled tokens from a completed title."}
+{"type":"text","text":"Metadata becomes available only after complete WRT inverse emissions and the"}
+{"type":"text","text":"closing title tag. Inside text, M uses the current completed title and S the"}
+{"type":"text","text":"previous completed title, with the same prefix count and capacity. These donors"}
+{"type":"text","text":"can be related; this is a causal wrong-donor control, not random information."}
+{"type":"text","text":"Token order is deliberately discarded. This does not implement general XML or"}
+{"type":"text","text":"entity-reference modeling."}
+{"type":"break"}
+{"type":"text","text":"The model shares its existing normalized token embeddings. A counted 192-value"}
+{"type":"text","text":"FP32 gain vector injects their mean before block zero; M/S retrain all original"}
+{"type":"text","text":"parameters and gains from P with the same windows, seed and 16-update budget as"}
+{"type":"text","text":"E. Mode and gain are explicit packed tensors. K adds zero gains to E and must"}
+{"type":"text","text":"preserve E's native archive exactly. Synthetic tests verify zero behavior,"}
+{"type":"text","text":"nonzero gain gradients, future-feature causality, matched capacity, partial WRT"}
+{"type":"text","text":"emissions and deterministic introduced state. Native source builds successfully."}
+{"type":"break"}
+{"type":"text","text":"The [completed title comparison](../results/fx2_title_train250k_q0_v1/comparison.json)"}
+{"type":"text","text":"records P33,429, E/K39,639, M39,768 and S39,349 archive bytes. All192 added gains"}
+{"type":"text","text":"train in each M/S model;384 unique loss rows have active title features. M packs"}
+{"type":"text","text":"to2,904,379 bytes and S to2,904,419. M therefore loses129 archive bytes to E and"}
+{"type":"text","text":"419 to the wrong-title control, while adding877 packed bytes per copy over E."}
+{"type":"text","text":"The adapted executable adds20,480 bytes; the same deterministic source-only ZIP"}
+{"type":"text","text":"representation adds6,234 bytes. The declared option-byte delta is zero: metadata mode and gains are in the"}
+{"type":"text","text":"counted weights. These are separately priced alternatives, not an assembled"}
+{"type":"text","text":"submission package. Even before code cost, M loses1,883 bytes in"}
+{"type":"text","text":"the local archive-plus-two-copy-weight comparison against E."}
+{"type":"break"}
+{"type":"text","text":"K/M/S independent inverses, raw repeats, introduced-state traces, causal feature"}
+{"type":"text","text":"rows and raw WRT witnesses match exactly. The existing terminal recorder checked"}
+{"type":"text","text":"and published five [arm receipts](../results/fx2_title_train250k_q0_v1/terminal-index.json)."}
+{"type":"text","text":"P/E archive identity was freshly checked here; their independent inverse/repeat"}
+{"type":"text","text":"comes from the earlier P/E job, so the new P/E arm receipts leave those fresh-job"}
+{"type":"text","text":"fields null. The [reflection](../operations/adaptive/reflections/20260920T001912Z_ad57d1ee71.json)"}
+{"type":"text","text":"rejects this local title configuration as a gain. It does not reject general"}
+{"type":"text","text":"metadata or full-model retraining."}
+{"type":"break"}
+{"type":"text","text":"The [frozen1MB audit](../operations/adaptive/experiments/fx2_joint_replay1m_q0_v1.json)"}
+{"type":"text","text":"replays every trained model without fitting, selection or population rescue."}
+{"type":"text","text":"It uses the already retained raw interval713,000,000..713,999,999, with653,296"}
+{"type":"text","text":"modeled tokens and an exact131,238-byte P baseline. This is outside the current"}
+{"type":"text","text":"training windows and was exposed to earlier research. P/E/M/S receive fresh"}
+{"type":"text","text":"encode/decode/repeat; K receives an encode-equality check, retaining its250KB"}
+{"type":"text","text":"inverse/repeat evidence. Per-phase maximum process RSS and aggregate job cgroup"}
+{"type":"text","text":"peak are distinct observations. The audit does not promote the unfavorable"}
+{"type":"text","text":"local model or authorize10MB,100MB or full-corpus execution."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Completed 1MB replay"}
+{"type":"break"}
+{"type":"text","text":"The [closed comparison](../results/fx2_joint_replay1m_q0_v1/comparison.json) supplies"}
+{"type":"text","text":"fresh native archives without any additional fitting. All P/E/M/S inverses and"}
+{"type":"text","text":"raw-input repeats pass. K encodes identically to E; its inverse/repeat evidence"}
+{"type":"text","text":"remains the separately recorded 250KB check. The native rebuild and P archive"}
+{"type":"text","text":"match their exact retained baselines. Introduced metadata state, features and"}
+{"type":"text","text":"raw reconstruction agree across all seven captured phases."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," 250KB archive "," 1MB archive "," Packed model per copy "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" P "," 33,429 "," 131,238 "," 2,930,652 "]}
+{"type":"row","cells":[" E "," 39,639 "," 154,176 "," 2,903,502 "]}
+{"type":"row","cells":[" K "," 39,639 "," 154,176 "," 2,903,607 "]}
+{"type":"row","cells":[" M "," 39,768 "," 154,695 "," 2,904,379 "]}
+{"type":"row","cells":[" S "," 39,349 "," 153,231 "," 2,904,419 "]}
+{"type":"break"}
+{"type":"text","text":"M loses 519 archive bytes to E and 1,464 to S. With two copies of its additional"}
+{"type":"text","text":"877 model bytes, it loses 2,273 bytes before code; the inherited two-executable"}
+{"type":"text","text":"planning comparison loses 43,233 bytes. The [validated reflection](../operations/adaptive/reflections/20260920T003339Z_270e77a7ca.json)"}
+{"type":"text","text":"retires this fixed title configuration. It does not reject metadata in general."}
+{"type":"break"}
+{"type":"text","text":"E saves 27,150 packed bytes per copy and loses 22,938 payload bytes here. The"}
+{"type":"text","text":"31,362-byte difference for this sample plus two model copies is component"}
+{"type":"text","text":"arithmetic, not a full-corpus gain. No complete delivery or full-corpus score"}
+{"type":"text","text":"has been measured; the target remains 96M, stretch 95M, with zero earned credit."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Encode seconds "," Decode seconds "," Encode maximum process RSS (KiB) "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" P "," 127.84 "," 127.49 "," 5,809,336 "]}
+{"type":"row","cells":[" E "," 138.64 "," 143.91 "," 5,809,332 "]}
+{"type":"row","cells":[" K "," 147.02 "," not repeated "," 5,810,676 "]}
+{"type":"row","cells":[" M "," 154.17 "," 146.62 "," 5,810,680 "]}
+{"type":"row","cells":[" S "," 137.27 "," 138.63 "," 5,810,672 "]}
+{"type":"break"}
+{"type":"text","text":"Timings are shared-host diagnostics. The outer guard closed with return code"}
+{"type":"text","text":"zero, 6,730,424,320 bytes of aggregate cgroup peak memory and completed cleanup."}
+{"type":"text","text":"This differs from the per-process RSS observations above and grants no contest"}
+{"type":"text","text":"resource qualification. The existing recorder published five [arm receipts](../results/fx2_joint_replay1m_q0_v1/terminal-index.json)."}
+{"type":"text","text":"All 724 files across the three successful experiment manifests were rehashed;"}
+{"type":"text","text":"all six retained gzip witnesses reconstruct their recorded logical identities."}
+{"type":"text","text":"No 10MB, 100MB or full-corpus run was launched."}
+{"type":"break"}
+{"type":"text","text":"The [final handoff receipt](../operations/provenance/fx2_joint_training_final_20260919.json)"}
+{"type":"text","text":"binds validation, runtime limitations, component boundaries and the next"}
+{"type":"text","text":"experiment prerequisite to the retained evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Measured CPU/native numerical gap"}
+{"type":"break"}
+{"type":"text","text":"The [synthetic reference diagnostic](../operations/evidence/fx2_reference_synthetic_20260919/report.json)"}
+{"type":"text","text":"feeds tokens 0 through 7, a constant binary16 prior and one cold reset into both"}
+{"type":"text","text":"implementations. P's first five outputs agree within 0.000006 in absolute"}
+{"type":"text","text":"post-softcap logit value. Later differences reach 0.768214; E reaches 0.325458."}
+{"type":"text","text":"These are observations for eight synthetic tokens, not universal error bounds."}
+{"type":"text","text":"Native E and zero-title K remain bitwise identical on this fixture."}
+{"type":"break"}
+{"type":"text","text":"The [quantization diagnostic](../operations/evidence/fx2_quantization_synthetic_20260919/report.json)"}
+{"type":"text","text":"localizes P's first observed block divergence to block 3's MLP down-projection"}
+{"type":"text","text":"input at token index 5, coordinate 634. All nine inspected quantization stages"}
+{"type":"field","key":"in that block agree except this one bin","space":" ","value":"native's scaled value is"}
+{"type":"text","text":"3.4999985694885254 and rounds to 3, while the CPU reference's value is exactly"}
+{"type":"text","text":"3.5 and rounds to 4. This demonstrates a rounding discontinuity between the"}
+{"type":"text","text":"native folded integer computation and the CPU fake-quantized FP32 computation."}
+{"type":"text","text":"It does not establish how much of the measured archive regression it causes or"}
+{"type":"text","text":"exclude additional numerical differences elsewhere."}
+{"type":"break"}
+{"type":"text","text":"Both diagnostics have retained inputs, source adaptation identities, binary"}
+{"type":"text","text":"observations and explicit synthetic replay scripts under `tests/`. They do not"}
+{"type":"text","text":"read corpus data or update parameters. The training profile already declares"}
+{"type":"text","text":"native prediction parity unestablished; the new evidence measures that gap."}
+{"type":"text","text":"The trained archives remain valid observations of that profile. Before another"}
+{"type":"text","text":"training comparison, establish a native-aligned forward objective or explicitly"}
+{"type":"text","text":"measure and control its mismatch. Preserve these checkpoints and receipts;"}
+{"type":"text","text":"do not reinterpret surrogate loss as final-coder improvement."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"External evidence"}
+{"type":"break"}
+{"type":"text","text":"[Mahoney's September 2026 entry](https://mattmahoney.net/dc/text.html#0960)"}
+{"type":"text","text":"reproduces Zmix's author description of retraining with compressed-weight cost,"}
+{"type":"text","text":"packing and implementation changes. Zmix remains an external benchmark here,"}
+{"type":"text","text":"not source-audited or reproduced by Gamma; FX2 mutations inherit none of its"}
+{"type":"text","text":"reported gains. See the [dated frontier](../operations/provenance/competitive_frontier_20260919.json)."}
+{"type":"text","text":"[Entropy-penalized parameter compression](https://arxiv.org/abs/1906.06624) is"}
+{"type":"text","text":"prior work, not an enwik9 size theorem. A prize witness still needs the exact"}
+{"type":"text","text":"full-corpus package and the applicable independent eligibility checks."}

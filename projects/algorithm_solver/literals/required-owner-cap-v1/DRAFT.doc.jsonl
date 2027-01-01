@@ -1,0 +1,120 @@
+{"type":"document","version":1,"sha256":"055e227c0b6130a2eeb6ace105fec97c0d46b62e0cbfbf9607883bf70af52c22","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item 61: require a slot for every forced owner"}
+{"type":"break"}
+{"type":"text","text":"2026-10-24. Mathematical design and tiny supplied-input oracles only. No private"}
+{"type":"text","text":"input, production kernel, complexity measurement, binder, runner or launch."}
+{"type":"text","text":"Keep item 57's exact sources, global bans, ownership, fixed nonnegative q,"}
+{"type":"text","text":"denominator D, suffix potentials and full-DAG minimum L unchanged. This includes"}
+{"type":"text","text":"its application to item 53's fixed q; it is not a new multiplier optimization."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Required owners and scope"}
+{"type":"break"}
+{"type":"text","text":"Let S contain every allowed exact entry with at least two distinct source owners,"}
+{"type":"text","text":"including shared singletons. Let P* contain the sources that have no complete"}
+{"type":"text","text":"segmentation using S, allowing all shared entries without a cardinality limit."}
+{"type":"text","text":"Write r=|P*|. In every dictionary that covers all sources, each p in P* must own"}
+{"type":"text","text":"at least one selected one-owner entry. Such an entry cannot serve another source,"}
+{"type":"text","text":"so these r selections are distinct. This is stronger allocation information"}
+{"type":"text","text":"than only j>=r: the slots must go to these particular owners."}
+{"type":"break"}
+{"type":"text","text":"The forced set comes from full shared-only reachability. Private-character"}
+{"type":"text","text":"ownership is not an equivalent definition in general. Accepted item 56's equality"}
+{"type":"text","text":"requires its additional all-singletons-allowed authority. Banning a shared"}
+{"type":"text","text":"singleton can force a source without any private character; the tests retain"}
+{"type":"text","text":"that case. Sources with no path even in the full allowed graph are rejected by"}
+{"type":"text","text":"the supplied oracle, rather than assigned a finite path minimum."}
+{"type":"break"}
+{"type":"text","text":"Absent dictionary entries can be removed; they never cover a source or improve"}
+{"type":"text","text":"nonnegative charge and are excluded from occurring entry counts. Paid occurring"}
+{"type":"text","text":"singletons are classified by their actual distinct-source owners. Repeated"}
+{"type":"text","text":"occurrences in one source do not create shared ownership. No free decoding edge"}
+{"type":"text","text":"or source rewrite is introduced."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact constrained numerical allocation"}
+{"type":"break"}
+{"type":"text","text":"Keep item 57's per-owner prefixes A_p(t), full nonoverlap caps R_p and"}
+{"type":"text","text":"f_p(t)=min(A_p(t),R_p). Their finite increments are nonnegative and nonincreasing."}
+{"type":"text","text":"Let m_p be the actual number of occurring one-owner entries owned by p. For fixed"}
+{"type":"text","text":"j<=min(B,sum m_p), define"}
+{"type":"break"}
+{"type":"text","text":"    U61(j) = max sum_p f_p(t_p)"}
+{"type":"text","text":"              subject to sum_p t_p=j,"}
+{"type":"text","text":"              1<=t_p<=m_p for p in P*,"}
+{"type":"text","text":"              0<=t_p<=m_p otherwise."}
+{"type":"break"}
+{"type":"text","text":"For j>=r, assign each forced owner its first slot, paying its entire f_p(1) in"}
+{"type":"text","text":"the upper bound. The remaining marginal sequences start at rank 2 for forced"}
+{"type":"text","text":"owners and rank 1 for other owners. They remain nonincreasing. Select the largest"}
+{"type":"text","text":"j-r residual marginals, ordered by descending value, then string owner ID, then"}
+{"type":"text","text":"rank. That deterministic ordering is prefix-closed within every owner, including"}
+{"type":"text","text":"zero/tied marginals. It attains the unrestricted largest-marginal sum, hence the"}
+{"type":"text","text":"exact constrained numerical maximum. No claim is made that paths or actual"}
+{"type":"text","text":"dictionaries simultaneously attain these per-owner caps."}
+{"type":"break"}
+{"type":"text","text":"The equivalent sum t_p<=j version has the same value for j<=sum m_p, since all"}
+{"type":"text","text":"increments are nonnegative and unused available slots can extend an allocation."}
+{"type":"text","text":"For j beyond availability it saturates; this implementation simply restricts j"}
+{"type":"text","text":"to finite available entries. It never invents zero-valued entries to fill slots."}
+{"type":"text","text":"If r>B, every examined budget is empty. Top B weights per owner still suffice"}
+{"type":"text","text":"for all relevant prefixes, but the full scheduling computation cannot truncate"}
+{"type":"text","text":"its occurrence set. The prototype reuses item 57's explicit oracle quantities;"}
+{"type":"text","text":"it is not a scalable corpus implementation."}
+{"type":"break"}
+{"type":"text","text":"Let H(s) be the sum of the largest min(s,m_shared) shared entry weights. Define"}
+{"type":"break"}
+{"type":"text","text":"    T61(k) = max [ U61(j) + H(B-j) ]"}
+{"type":"text","text":"             over r<=j<=min(k,B,sum m_p)."}
+{"type":"break"}
+{"type":"text","text":"Choose fewer one-owner slots when charges tie, as before. For k<r the candidate"}
+{"type":"field","key":"class is empty by the coverage argument","space":" ","value":"publish an explicit empty marker and"}
+{"type":"text","text":"null charge/numerator/integer bound. Do not encode emptiness as a finite numerical"}
+{"type":"text","text":"certificate or report it as evidence of a feasible class. For k>=r, this necessary"}
+{"type":"text","text":"condition alone does not prove coverage or B-entry feasibility."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Weak duality and dominance"}
+{"type":"break"}
+{"type":"text","text":"Take any covering dictionary of at most B entries and at most k one-owner entries,"}
+{"type":"text","text":"and any complete encoding paths through it. Let t_p count its occurring selected"}
+{"type":"text","text":"one-owner entries, j=sum t_p. Every forced owner satisfies t_p>=1. Actual used"}
+{"type":"text","text":"one-owner q in p is at most f_p(t_p), and used shared q is at most H(B-j)."}
+{"type":"text","text":"Therefore total path penalty Q<=T61(k). The fixed full-DAG minimum obeys"}
+{"type":"text","text":"L<=D*F+Q, where F=10C-N. Thus"}
+{"type":"break"}
+{"type":"text","text":"    F >= ceil((L-T61(k))/D)."}
+{"type":"break"}
+{"type":"text","text":"The charge bounds actual path-used q, not all activation weights. Negative base"}
+{"type":"text","text":"costs are harmless in the advancing DAG. Nonnegative q is needed for the entry"}
+{"type":"text","text":"weight and schedule upper bounds. No canonical/min-N tie policy is assumed."}
+{"type":"break"}
+{"type":"text","text":"The constrained allocation set is a subset of item 57's allocation set, and its"}
+{"type":"text","text":"j range is also restricted. Hence T61(k)<=T57(k) whenever k>=r; the numerator and"}
+{"type":"text","text":"integer lower bound cannot worsen. Below r, item 61 instead proves emptiness."}
+{"type":"text","text":"As k increases through the defined range k>=r, the charge cannot decrease. Positive"}
+{"type":"text","text":"bounds exclude F<=0 only in the fixed-source/support class, without proving that"}
+{"type":"text","text":"class is feasible. A nonpositive result is inconclusive about other q or d."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Strict and null mechanisms"}
+{"type":"break"}
+{"type":"text","text":"A strict example uses sources `abba`, `cc`, `aa`, bans their complete source"}
+{"type":"text","text":"strings, character-only original edges with q=0 and D=1. Their old distances are"}
+{"type":"text","text":"9 times remaining length; q53 on a longer allowed edge of length l is 9l+1,"}
+{"type":"text","text":"and is zero on singleton edges. Only `a` is shared. The forced owners are the"}
+{"type":"text","text":"first two sources. At B=3,k=2, the dictionary {a,b,c} covers every source and"}
+{"type":"text","text":"uses exactly the minimum feasible two one-owner entries. Item 57 can instead"}
+{"type":"text","text":"allocate both charged slots to the first owner, reaching charge38; item 61 must"}
+{"type":"text","text":"reserve one slot for the second owner, reducing the maximum charge to28. This"}
+{"type":"text","text":"is a strict gain at a known feasible minimum k, with identical q and L, not a"}
+{"type":"text","text":"claim that the bound is tight or close to 10%."}
+{"type":"break"}
+{"type":"text","text":"If there are no forced owners, the allocation and all charges equal item 57."}
+{"type":"text","text":"If every residual marginal is zero or the unconstrained maximizer already"}
+{"type":"text","text":"satisfies all requirements, the numerical change can also be null. Even with"}
+{"type":"text","text":"r>0, larger k may erase a gain by supplying the previously omitted owner slot."}
+{"type":"text","text":"Tests compare exact integer owner allocations and enumerate every covering tiny"}
+{"type":"text","text":"dictionary and every path through it, including bans, repeated owners, shared"}
+{"type":"text","text":"singletons, zero/tied weights, capacity zero/excess and all budgets below r."}
+{"type":"break"}
+{"type":"text","text":"No corpus inference, complexity estimate, independent confirmation, source"}
+{"type":"text","text":"execution, fresh qualification, packet witness, M1 or current-best change is"}
+{"type":"text","text":"made. Gamma component intent and boundaries are preserved. A future supplied"}
+{"type":"text","text":"kernel and any measured protocol require their own review and authorization."}

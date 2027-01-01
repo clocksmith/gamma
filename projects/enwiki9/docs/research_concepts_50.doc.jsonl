@@ -1,0 +1,158 @@
+{"type":"document","version":1,"sha256":"66861adffd117123e32b2d67fb5c7ece1c8954b9bf1e9192b8e2c6b07b45309d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Compression research concepts"}
+{"type":"break"}
+{"type":"text","text":"Version 1, supplied by the user on 2026-09-12. This reference combines established"}
+{"type":"text","text":"mathematics, engineering principles and proposed design directions. None alone"}
+{"type":"text","text":"establishes a winning compressor. The active objective, frozen experiments and"}
+{"type":"text","text":"retained results remain authoritative; this document creates no queue, launch"}
+{"type":"text","text":"permission, score credit or obligation to implement all fifty ideas."}
+{"type":"break"}
+{"type":"text","text":"Use these concepts with the [discovery lenses](../workbench/PROMPTS.md#creative-discovery)."}
+{"type":"text","text":"Select a concrete information source or representation, inspect its prior local"}
+{"type":"text","text":"results, and name the smallest decisive experiment. Keep mathematical guarantees"}
+{"type":"text","text":"within their assumptions and distinguish them from proposed applications here."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Information and compression economics"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Minimum description length:** Minimize the combined cost of data, models, dictionaries, instructions and exceptions; better predictions alone do not suffice. [MDL tutorial][1]"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Conditional information gain:** Measure whether proposed context explains errors remaining after existing predictions, rather than identifying repetition already exploited."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Predictive sufficient state:** Search for the smallest retained history preserving useful future predictions, then test whether its maintenance costs pay."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Constructive size certificates:** Turn representations into explicit encoders, decoders and counted lengths; conditional mathematical bounds need corpus witnesses before promotion."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Resource constrained modeling:** Treat precision, architecture and training as choices jointly optimizing compressed data, transmitted parameters, memory and decoding time."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"**Causal availability:** Every prediction must use information reconstructed or transmitted; encode additional side information whenever an explanation requires future knowledge."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"**Sequence rather than counts:** Preserve ordering dependencies; identical histograms can describe sequences with different repetition, grammar and predictable continuation behavior."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"**Package amortization:** Amortize required program and dictionary copies across corpus bytes, while separately charging all recurring framing and reconstruction overhead."}
+{"type":"item","indent":"","marker":"9.","space":" ","text":"**Mechanism complementarity:** Seek experts correcting different residual errors; evaluate combinations jointly because improvements can overlap, cancel or change predictive state."}
+{"type":"item","indent":"","marker":"10.","space":" ","text":"**Scientific identifiability:** Design controls that disrupt the proposed information source, rather than merely renaming contexts while preserving useful predictive relationships."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Representations, structure and reuse"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"11.","space":" ","text":"**Recursive grammar induction:** Build phrase programs whose rules reference earlier rules, selecting definitions only when descriptions become smaller after encoding. [SEQUITUR][2]"}
+{"type":"item","indent":"","marker":"12.","space":" ","text":"**Parameterized templates:** Represent scaffolding as programs with arguments; reuse arguments across fields while transmitting every exception and original formatting distinction."}
+{"type":"item","indent":"","marker":"13.","space":" ","text":"**Copy edit transducers:** Predict records from earlier records using edit programs, charging donor selection, insertions, deletions, substitutions, lengths and instructions."}
+{"type":"item","indent":"","marker":"14.","space":" ","text":"**Reversible normalization:** Separate canonical forms from residual details, preserving capitalization, whitespace, entities, encoding anomalies and ordering through accounted correction streams."}
+{"type":"item","indent":"","marker":"15.","space":" ","text":"**Pushdown prediction:** Use nesting state to predict tags, delimiters and field transitions; retain escape paths for malformed or unrecognized input."}
+{"type":"item","indent":"","marker":"16.","space":" ","text":"**Semantic virtual time:** Advance histories only when matching roles recur, testing whether separated values become more predictable within alternate timelines."}
+{"type":"item","indent":"","marker":"17.","space":" ","text":"**Relational factorization:** Model dependencies between decoded attributes and later fields, learning shared relationships without assuming neighboring fields determine each other. [Squish][3]"}
+{"type":"item","indent":"","marker":"18.","space":" ","text":"**Morphological factorization:** Explore stems, affixes, casing and exceptions as reusable components; compare their representation against byte and word based alternatives."}
+{"type":"item","indent":"","marker":"19.","space":" ","text":"**Joint stream modeling:** Separate structure and content without severing statistical dependencies; let reconstructed structural state condition the next content prediction. [XMLPPM][4]"}
+{"type":"item","indent":"","marker":"20.","space":" ","text":"**String attractors:** Study position sets covering repeated substrings, then account for reconstructing references instead of assuming combinatorial repetition saves bytes. [Verification and optimization][5]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Probability models and adaptive combinations"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"21.","space":" ","text":"**Context tree weighting:** Combine history depths instead of committing to one, letting evidence balance predictions against shorter, better supported contexts. [Original CTW paper][14]; the user's [Data Compression Explained][6] link is explanatory background."}
+{"type":"item","indent":"","marker":"22.","space":" ","text":"**Context tree switching:** Allow context preferences to evolve as behavior changes, measuring switching redundancy and preserving deterministic decoder synchronized updates. [CTS publication][7]"}
+{"type":"item","indent":"","marker":"23.","space":" ","text":"**Hierarchical backoff:** Retain coarse predictions when fine contexts lack evidence; adding a structural key should not discard an effective predictor."}
+{"type":"item","indent":"","marker":"24.","space":" ","text":"**Bayesian expert mixtures:** Combine causal predictions using evidence weights, separately accounting for prior penalties, finite arithmetic, model storage and runtime. [Soft-Bayes][8]"}
+{"type":"item","indent":"","marker":"25.","space":" ","text":"**Sleeping specialists:** Activate experts when prerequisites are causally available; define inactive predictions and weight updates to preserve baseline behavior."}
+{"type":"item","indent":"","marker":"26.","space":" ","text":"**Probability calibration:** Improve confidence alongside correctness; test calibration families containing the identity so an accurate predictor need not be distorted by construction. [Beta calibration][9]"}
+{"type":"item","indent":"","marker":"27.","space":" ","text":"**Change point modeling:** Infer transitions from decoded evidence, balancing adaptation speed against reset cost and avoiding access to future boundaries."}
+{"type":"item","indent":"","marker":"28.","space":" ","text":"**Bits back coding:** Investigate latent explanations whose costs are partly recoverable, charging initialization, model storage, inference and finite stream termination. [Bit-Swap][10]"}
+{"type":"item","indent":"","marker":"29.","space":" ","text":"**Decoder built retrieval:** Construct indexes from reconstructed history, retrieving continuations without transmitted addresses while accounting for collisions, eviction and time."}
+{"type":"item","indent":"","marker":"30.","space":" ","text":"**Predictive state quotienting:** Merge states when future behavior is equivalent or acceptably approximated; quantify lost prediction quality and memory savings."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Compact learned memory and computation"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"31.","space":" ","text":"**Learned memory updates:** Treat a learner as recurrent state, adapting from decoded observations rather than accumulating a growing attention cache. [Test-time training][11]"}
+{"type":"item","indent":"","marker":"32.","space":" ","text":"**Fast and slow learning:** Separate persistent knowledge from temporary document adaptation, measuring interference, reset effects and decoder synchronized update cost."}
+{"type":"item","indent":"","marker":"33.","space":" ","text":"**Sparse attention:** Spend attention on causal positions, comparing learned retrieval against local windows and charging selection machinery and cache maintenance."}
+{"type":"item","indent":"","marker":"34.","space":" ","text":"**Cache validity:** After parameter updates, determine which activations remain valid; rebuild invalidated state identically instead of mixing incompatible model versions."}
+{"type":"item","indent":"","marker":"35.","space":" ","text":"**Compression aware distillation:** Train smaller predictors to preserve improvements affecting actual code length, rather than matching every hidden activation closely."}
+{"type":"item","indent":"","marker":"36.","space":" ","text":"**Quantization aware objectives:** Optimize storage and coding loss; fewer parameter bits help only when archive penalties remain smaller than savings. [ParetoQ][12]"}
+{"type":"item","indent":"","marker":"37.","space":" ","text":"**Exact residual packing:** Compress approximate parameters plus correction bits, reconstructing weights before inference to separate storage savings from prediction changes."}
+{"type":"item","indent":"","marker":"38.","space":" ","text":"**Curvature aware adaptation:** Use sensitivity and curvature to scale updates, testing directions against equally costly random or temporally misaligned corrections. [Online convex optimization][13]"}
+{"type":"item","indent":"","marker":"39.","space":" ","text":"**Functional sensitivity:** Measure how parameter changes affect truth probabilities, distinguishing useful predictive directions from gradients reflecting scaling rather than value."}
+{"type":"item","indent":"","marker":"40.","space":" ","text":"**Partial evaluation:** Compile fixed shapes, grammar instructions and tables into specialized code, eliminating machinery without changing reconstructed bytes or probabilities."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Turning ideas into decisive experiments"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"41.","space":" ","text":"**Working set locality:** Organize frequently accessed state for memory and cache reuse; reduced allocations can hide expensive paging and refaults."}
+{"type":"item","indent":"","marker":"42.","space":" ","text":"**Exact arithmetic contracts:** Specify rounding, overflow, normalization and update order; verify optimized implementations against an independent reference before trusting gains."}
+{"type":"item","indent":"","marker":"43.","space":" ","text":"**Prediction state invariants:** Prove both sides compute identical probabilities from synchronized states, including clocks, parser state, caches and dictionary updates."}
+{"type":"item","indent":"","marker":"44.","space":" ","text":"**Counterfactual error maps:** Locate expensive prediction failures and test explanations there, distinguishing opportunity from achievable causal gain after coding costs."}
+{"type":"item","indent":"","marker":"45.","space":" ","text":"**Matched component ablations:** Change one component while retaining others, measuring interactions before attributing improvements to semantics, optimization, representation or capacity."}
+{"type":"item","indent":"","marker":"46.","space":" ","text":"**Development selection discipline:** Tune within development budgets, choose candidates on validation data and reserve confirmation for frozen implementations without adjustments."}
+{"type":"item","indent":"","marker":"47.","space":" ","text":"**Cold and warm transfer:** Test samples and matured histories separately; mechanisms requiring distant repetition cannot demonstrate coverage before history exists."}
+{"type":"item","indent":"","marker":"48.","space":" ","text":"**Proof based futility:** Stop when certified remaining opportunity cannot recover cost; distinguish mathematical impossibility from budget exhaustion or incomplete evidence."}
+{"type":"item","indent":"","marker":"49.","space":" ","text":"**Bounded program synthesis:** Search small decoder programs under cost and runtime limits, retaining fallback and validating candidates through exact roundtrips."}
+{"type":"item","indent":"","marker":"50.","space":" ","text":"**Value of information:** Schedule experiments by decision value per resource cost, favoring tests that eliminate uncertainty rather than accumulating infrastructure."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Applying the context without overstating it"}
+{"type":"break"}
+{"type":"text","text":"The supplied source links were opened and their bibliographic identities checked"}
+{"type":"text","text":"on 2026-09-13 UTC. These are references for the concepts, not certifications of"}
+{"type":"text","text":"Gamma implementations. In particular:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Grammar induction does not by itself prove that a serialized grammar pays."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Relational-data and XML results do not establish gains on arbitrary Wiki bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Expert regret guarantees apply to their specified comparators and assumptions;"}
+{"type":"text","text":"  they do not provide free experts, finite-codec savings or prize qualification."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The online convex optimization paper does not establish those guarantees for"}
+{"type":"text","text":"  an arbitrary nonconvex recurrent model or a scalar approximation to its updates."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"TTT and ParetoQ motivate design directions; their titles do not prove lossless"}
+{"type":"text","text":"  decoder synchronization, runtime compliance or an enwik9 archive improvement."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A resource stop fails its execution gate. A state or inversion failure invalidates"}
+{"type":"text","text":"  the affected compression inference. Neither supplies missing compression results."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Discovery machinery and reproduction"}
+{"type":"break"}
+{"type":"text","text":"The user's follow-up distinguishes three claims: a package reproduces exact"}
+{"type":"text","text":"bytes; a descendant improves the counted compressor result under matched"}
+{"type":"text","text":"conditions; and improved research machinery actually helps produce a better"}
+{"type":"text","text":"descendant. The third requires matched search budgets and frozen confirmation,"}
+{"type":"text","text":"including evidence that the changed generator, analyzer or selector was used."}
+{"type":"text","text":"An unchanged model proposing another candidate does not establish recursive"}
+{"type":"text","text":"improvement. This context creates no additional framework or experiment queue."}
+{"type":"break"}
+{"type":"text","text":"Reploid could present proposals and evidence, but native jobs remain behind"}
+{"type":"text","text":"`tools/enwiki9_lab.py`. No authenticated Reploid job adapter is established by"}
+{"type":"text","text":"the evidence cited here. Peer coordination can support independent experiments"}
+{"type":"text","text":"and reproduction; it does not prove distributed adaptive decoding or isolated"}
+{"type":"text","text":"timing qualification. Doppler could assist permitted development analysis or"}
+{"type":"text","text":"teacher proposals, subject to model and execution authority. Neither tool's"}
+{"type":"text","text":"existence establishes useful residual information or compressor improvement."}
+{"type":"break"}
+{"type":"text","text":"Any final predictor needs decoder-available information and identical coding"}
+{"type":"text","text":"probabilities. Quantization alone is not a synchronization proof. The"}
+{"type":"text","text":"[competition rules](https://hutter1.net/prize/hrules.htm), checked 2026-09-13,"}
+{"type":"text","text":"charge software and archives according to the submitted arrangement, restrict"}
+{"type":"text","text":"external inputs and installations, and prohibit GPU use in the submitted runs."}
+{"type":"text","text":"Development tooling does not make required models or choices free."}
+{"type":"break"}
+{"type":"text","text":"Quines motivate explicit reconstruction dependencies, not compulsory replication."}
+{"type":"text","text":"A generator's recipe, seed, runtime and execution costs remain relevant. The"}
+{"type":"text","text":"[sign/magnitude package receipt](../operations/provenance/fx2_weight_sign_magnitude_zip_v1_terminal.json)"}
+{"type":"text","text":"records a scoped 456-byte package improvement and withholds full-corpus credit."}
+{"type":"text","text":"The [cold 1MB receipt](../operations/provenance/opcode_previous_word_confirmation_v4_terminal_20260912.json)"}
+{"type":"text","text":"records g_P=737 and g_S=313, with n_1=627 and n_2=517 as historical source-cost"}
+{"type":"text","text":"sensitivities; final packaging is unknown. These retained receipts were read,"}
+{"type":"text","text":"not rerun for this context addition. The cold comparator differs from the"}
+{"type":"text","text":"strongest counted forecast backend, so its savings do not transfer to that score."}
+{"type":"break"}
+{"type":"text","text":"The [suffix alphabet experiment](wrt_suffix_alphabet_20260912.md) tests"}
+{"type":"text","text":"concepts 18 and 45 while retaining the strong backend. Its original-dictionary"}
+{"type":"text","text":"pretraining control was fixed before execution. Exact archive/inverse/repeat"}
+{"type":"text","text":"checks are a bounded black-box screen; internal state witnesses and complete"}
+{"type":"text","text":"package qualification remain separate requirements. This context addition does"}
+{"type":"text","text":"not alter that frozen experiment or the previously closed cold 1MB comparison."}
+{"type":"break"}
+{"type":"text","text":"[1]: https://arxiv.org/abs/math/0406077 \"A tutorial introduction to the minimum description length principle\""}
+{"type":"text","text":"[2]: https://arxiv.org/abs/cs/9709102 \"Identifying Hierarchical Structure in Sequences: A linear-time algorithm\""}
+{"type":"text","text":"[3]: https://arxiv.org/abs/1602.04256 \"Squish: Near-Optimal Compression for Archival of Relational Datasets\""}
+{"type":"text","text":"[4]: https://xmlppm.sourceforge.net/paper/node6.html \"Multiplexed hierarchical modeling\""}
+{"type":"text","text":"[5]: https://arxiv.org/abs/1803.01695 \"String Attractors: Verification and Optimization\""}
+{"type":"text","text":"[6]: https://mattmahoney.net/dc/dce.html \"Data Compression Explained\""}
+{"type":"text","text":"[7]: https://webdocs.cs.ualberta.ca/~bowling/publications/b2hd-12dcc-cts.html \"Context Tree Switching\""}
+{"type":"text","text":"[8]: https://proceedings.mlr.press/v76/orseau17a.html \"Soft-Bayes: Prod for Mixtures of Experts with Log-Loss\""}
+{"type":"text","text":"[9]: https://proceedings.mlr.press/v54/kull17a.html \"Beta calibration\""}
+{"type":"text","text":"[10]: https://proceedings.mlr.press/v97/kingma19a.html \"Bit-Swap\""}
+{"type":"text","text":"[11]: https://arxiv.org/abs/2407.04620 \"Learning to (Learn at Test Time): RNNs with Expressive Hidden States\""}
+{"type":"text","text":"[12]: https://arxiv.org/abs/2502.02631 \"ParetoQ: Improving Scaling Laws in Extremely Low-bit LLM Quantization\""}
+{"type":"text","text":"[13]: https://www.microsoft.com/en-us/research/publication/logarithmic-regret-algorithms-online-convex-optimization/ \"Logarithmic Regret Algorithms for Online Convex Optimization\""}
+{"type":"text","text":"[14]: https://pure.tue.nl/ws/portalfiles/portal/1383848/Metis122608.pdf \"The Context-Tree Weighting Method: Basic Properties\""}
+{"type":"break"}
+{"type":"text","text":"The suffix screen has now closed its archive checks across two executions:"}
+{"type":"text","text":"g_P=-1165 and g_S=277 on the exposed opening250k. Its original filesystem failure"}
+{"type":"text","text":"remains separate from the successful control-completion resource gate. This is"}
+{"type":"text","text":"an observed loss for the fixed alphabet, not a rejection of morphological"}
+{"type":"text","text":"factorization or the other concepts. See the [completed evidence](../operations/provenance/wrt_suffix_alphabet_completed_evidence_20260912.json)."}

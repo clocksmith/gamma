@@ -1,0 +1,172 @@
+{"type":"document","version":1,"sha256":"73f525e7f324b413725cebfe5ab64bb6626919cec7ca45695dfcc2a1eb9cda01","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"structural-v1: frozen design (typed, parameterized components)"}
+{"type":"break"}
+{"type":"text","text":"Owner direction of 2026-10-22 with Amendment 1 (relayed from Mars): after the compaction"}
+{"type":"text","text":"control, test a small set of typed, parameterized components on a development-validation"}
+{"type":"text","text":"partition. Audit every parameter, callback, constant table, helper and dispatch rule, charge"}
+{"type":"text","text":"their complete representation, and reject problem-ID lookup or uncharged payloads. M1"}
+{"type":"text","text":"thresholds are unchanged. This is goal 2c (structured and parameterized languages): a separate"}
+{"type":"text","text":"representation with its own charged semantics. It is not a flat-literal result, and an offline"}
+{"type":"text","text":"representation result says nothing about M2 or M3."}
+{"type":"break"}
+{"type":"text","text":"This design replaces the draft, which was committed as `71fd3d4b5` and never frozen or run. It"}
+{"type":"text","text":"was written after [minify-control-v1](../minify-control-v1/README.md) reported (`51b0f434e`) and"}
+{"type":"text","text":"before any structural arm ran. The implementation, audit and inputs are pinned in"}
+{"type":"text","text":"`contract.json` in the same commit or a later one, before any arm runs. A 200-trial smoke run"}
+{"type":"text","text":"checks the plumbing first; its output is discarded."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Cohort, pools and partition"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Problems and pools:** minify-control-v1's pools (one source per problem, pinned there by"}
+{"type":"text","text":"  hash) on the frozen 500:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"O: admitted originals;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Om: terser-minified originals, 500/500 qualified;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"R: shared-style rewrites."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Partition:** minify-control-v1's split of the scale500 training 400. Every arm fits on"}
+{"type":"text","text":"  **dev-fit 300** and is measured unchanged on **dev-val 100**."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Final held-out 100** (scale500 split): **not opened in this stage.** Its sources never"}
+{"type":"text","text":"  pass through the matcher, and no measurement includes it. Using it needs a separately frozen"}
+{"type":"text","text":"  confirmation step and the owner's decision."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Representation"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**L:** the canonical flat-literal codec, unchanged."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**T:** L plus typed components from [components.json](components.json) and one END code, all"}
+{"type":"text","text":"  inside the same 2^w budget. There are 31 components in four families:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"counting, C1–C9;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"queue and stack operations, Q1–Q7;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"graph traversal, G1–G9;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"tree folds, T1–T7 (T7 is a list walk, the unary fold)."}
+{"type":"break"}
+{"type":"text","text":"  Each component states its holes, guards, inputs, effects, aliasing and numeric domain."}
+{"type":"break"}
+{"type":"text","text":"**Expansion.** A component code is followed by one operand per distinct hole, in first-use"}
+{"type":"text","text":"order."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"An `id` operand is exactly one identifier-shaped literal selection."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`pure`, `expr` and `stmts` operands are codes (literals and nested components) closed by END."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The decoder writes the template's fixed text with each operand's decoded bytes in place, and"}
+{"type":"text","text":"  repeats them for a hole named twice."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Expansion is byte-exact. There is no whitespace insertion, renaming, default operand or hidden"}
+{"type":"text","text":"  helper."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Nesting depth is at most 8, and every code consumes a field, so decoding terminates."}
+{"type":"break"}
+{"type":"text","text":"Each decoded program must equal its qualified source byte for byte (SHA-256)."}
+{"type":"text","text":"[decoder.mjs](decoder.mjs) checks every T packet, independently of the Python encoder in"}
+{"type":"text","text":"[typed.py](typed.py)."}
+{"type":"break"}
+{"type":"text","text":"**Matching** ([matcher.mjs](matcher.mjs)) uses the acorn 8.16.0 AST, the system package at"}
+{"type":"text","text":"`/usr/share/nodejs/acorn`, pinned by its package hash, with `preserveParens`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`id` holes cover exactly one Identifier."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`expr` and `pure` holes cover exactly one expression node, and `pure` holes contain no call,"}
+{"type":"text","text":"  `new`, assignment, update, `delete`, `await` or `yield`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`stmts` holes cover a contiguous run of zero or more statements of one block."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The fixed text must match the source bytes exactly, and the whole match must be the"}
+{"type":"text","text":"  component's declared node kind."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Guards: C1–C5 require a Map binding and G4 a Set binding (name-level, not scope-resolved, as"}
+{"type":"text","text":"  disclosed); a T7 body may not reassign its pointer; the single-if components (G3, G4, T1) must have no `else`."}
+{"type":"break"}
+{"type":"text","text":"**Whole-solution exclusion.** A match is not admissible if its free bytes are at least half of"}
+{"type":"text","text":"its program. Free bytes are fixed text plus repeated-hole copies, which operands do not charge."}
+{"type":"break"}
+{"type":"text","text":"**Charging.** Every code is one w-bit selection: literal, component and END codes alike."}
+{"type":"text","text":"Operands are charged for all their codes:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"identifiers;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"constants;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"sub-expressions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"nested components;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"END where their type needs one."}
+{"type":"break"}
+{"type":"text","text":"Wrappers (function headers, `solve`, constructor lines) and dependencies (helpers, and the Map"}
+{"type":"text","text":"or Set declarations a guard requires) are ordinary program text, charged where they occur."}
+{"type":"break"}
+{"type":"text","text":"The T dictionary is the LTD1 list of every code's bytes plus an LTC1 block holding the used"}
+{"type":"text","text":"components' templates and hole types. T packets mirror LTV1 framing (41 bytes: magic, width,"}
+{"type":"text","text":"dictionary hash, count). Package bytes are reported without and with the decoder's 3,986 source"}
+{"type":"text","text":"bytes; the canonical literal decoder is not charged, as in every earlier experiment."}
+{"type":"break"}
+{"type":"text","text":"**Parse.** The parse is the minimum number of codes over literal edges and admitted component"}
+{"type":"text","text":"instances, recursing into operand spans, memoized by span and depth. Within admitted matches it"}
+{"type":"text","text":"is exact. It is not a semantic optimum."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Audit (Amendment 1)"}
+{"type":"break"}
+{"type":"text","text":"Every component has been checked for each item. No component is disguised, problem-specific or"}
+{"type":"text","text":"uncharged."}
+{"type":"break"}
+{"type":"columns","cells":[" Item "," Finding "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" Parameters "," Every hole is typed; every operand is charged code by code; no default operands. "]}
+{"type":"row","cells":[" Callbacks "," No callback holes. G1's fixed `()=>[]` is stored template text allocating fresh empty lists, charged in dictionary bytes. "]}
+{"type":"row","cells":[" Constant tables "," G5 and G6 direction lists (four unit offsets), C9's 26 and 97 (lowercase alphabet), C8 and G9 fill values 0 and false: general constants stated in the contracts and stored in the dictionary. "]}
+{"type":"row","cells":[" Helpers "," None. No component expands to or requires an unlisted helper; required declarations are program text. "]}
+{"type":"row","cells":[" Dispatch rules "," None. No component selects behavior by problem identity or input. "]}
+{"type":"row","cells":[" Problem-ID lookup "," None. Expansion and guards read only the source's AST and bytes. "]}
+{"type":"row","cells":[" Uncharged payloads "," None beyond fixed template text (in the dictionary) and repeated-hole copies, which the whole-solution exclusion bounds. "]}
+{"type":"break"}
+{"type":"text","text":"**Cross-problem reuse.** The audit ([measure.py](measure.py) `audit`, dev-fit 300 only, sha"}
+{"type":"text","text":"`06fbd888...`) admits a component for a pool only if it has admissible matches in at least 2"}
+{"type":"text","text":"dev-fit problems of that pool. That leaves:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"O: 4 components (C6, C7, G9, Q7). Formatting blocks most fixed text."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Om: 10 (C1, C3, C5, C6, G1, G3, G9, Q3, Q6, Q7)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"R: 19 (C1, C3–C8, G1–G3, G9, Q1, Q3, Q5–Q7, T1, T5, T7)."}
+{"type":"break"}
+{"type":"text","text":"The most supported are Q7 push (101, 42 and 89 problems in O, Om and R), C8 count table (24 in"}
+{"type":"text","text":"R), C5 map get-or-zero (18 in R) and C1 map increment (16 in R). Graph and tree components reach"}
+{"type":"text","text":"at most 7 problems."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms (12)"}
+{"type":"break"}
+{"type":"text","text":"Each pool (O, Om, R) is crossed with each representation (L, T) at both widths (128 entries / 7"}
+{"type":"text","text":"bits and 256 / 8):"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Fit on dev-fit 300; measure unchanged on dev-val 100."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Start from the 96-character alphabet. T arms also start with END and the pool's admissible"}
+{"type":"text","text":"  components."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Greedy refill (shortlist 24), then matched80-v3 exact local search with the scale500"}
+{"type":"text","text":"  neighborhood, a 60,000-trial cap, a 6 h safety limit and `PYTHONHASHSEED=0`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"L proposes mined chosen-source spans only, exactly as minify-control-v1."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"T proposes the absent admissible components first, then the same span mining restricted to"}
+{"type":"text","text":"  text-contiguous literal runs. Search may delete components and END, and re-add them."}
+{"type":"break"}
+{"type":"text","text":"L arms must reproduce minify-control-v1's Fdev arms exactly (same procedure, delegated parse)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Metrics (M1 thresholds unchanged)"}
+{"type":"break"}
+{"type":"text","text":"Per arm on dev-val 100:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"selections (all codes), median, p95, worst;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"programs within 32 and within 96 selections;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the single-character selection and byte fractions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"component and END code fractions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"dictionary bytes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"package bytes without and with the decoder;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"trials and stop reason;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"per-component uses;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"per-problem counts."}
+{"type":"break"}
+{"type":"text","text":"Every packet is decoded; one failure fails the stage."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**E1:** at 256, T-R uses fewer dev-val selections than L-R, but less than 5% fewer."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**E2:** at 256, T's relative reduction over L is largest on R, then Om, then O. Support"}
+{"type":"text","text":"  follows the same order in the audit."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**E3:** every L arm reproduces the dev-val selections of the matching minify-control-v1 Fdev"}
+{"type":"text","text":"  arm exactly."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**E4:** in all 6 pool-and-width pairs, T's package bytes including the decoder exceed L's."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**E5:** no arm meets M1 on dev-val (median above 32)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**E6:** every packet decodes; zero failures."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**E7:** the T-R-256 final dictionary keeps components from at least 3 of the 4 families."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Selection rule (frozen before any confirmation)"}
+{"type":"break"}
+{"type":"text","text":"At each width, the candidate for any later confirmation is the arm with the fewest dev-val"}
+{"type":"text","text":"selections, with ties broken by package bytes including the decoder. A T candidate goes to"}
+{"type":"text","text":"confirmation only if it beats the L arm of its pool. Confirmation (the final held-out 100 or a"}
+{"type":"text","text":"new protected cohort) is a separate frozen step that needs the owner's decision."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Not in this stage"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No learned scorer and no training. A scorer needs stronger conventional search to show"}
+{"type":"text","text":"  headroom first, and training needs explicit approval."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No bit/hex model, no 400-step run and no BITS profile. A typed codec is not the canonical"}
+{"type":"text","text":"  codec, so it cannot enter the live literal slots."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No M2, M3 or assembly claim."}

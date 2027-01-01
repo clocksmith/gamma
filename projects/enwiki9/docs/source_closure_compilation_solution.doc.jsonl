@@ -1,0 +1,40 @@
+{"type":"document","version":1,"sha256":"ab5d449a10f73c9b533a3d315b44315e0a25f5b58c2e286da34e77630a24f799","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution to SCC-1: Source-Closure Compilation"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"complete constructive solution"}
+{"type":"field","key":"Version","space":" ","value":"`SCC-1-SOLUTION`"}
+{"type":"break"}
+{"type":"text","text":"The canonical archive is a finite sequence of fixed-format headers and file"}
+{"type":"text","text":"bytes in a supplied total order. Fixed paths, lengths, modes, owners, and"}
+{"type":"text","text":"times remove metadata ambiguity. Parsing those headers recovers each boundary"}
+{"type":"text","text":"and path. Injectivity of \\(C\\) and the identity"}
+{"type":"text","text":"\\(C^{-1}(C(U(F)))=U(F)\\) therefore recover every original byte string."}
+{"type":"break"}
+{"type":"text","text":"A verifier rejects absolute paths, parent components, duplicates, nonregular"}
+{"type":"text","text":"members, unexpected names, lengths, modes, owners, or times. It decodes the"}
+{"type":"text","text":"payload, compares the complete recovered manifest, creates two empty build"}
+{"type":"text","text":"directories, invokes the frozen build map in each, and computes ELI-1 loader"}
+{"type":"text","text":"projections of both outputs. Every operation ranges over finite files and"}
+{"type":"text","text":"terminating build receipts."}
+{"type":"break"}
+{"type":"text","text":"If a clean output has the same loader projection as \\(E\\), ELI-1 gives the"}
+{"type":"text","text":"same initial mapped process image and entry point. Under equal arguments,"}
+{"type":"text","text":"environment, libraries, inputs, deterministic execution, and nonintrospection,"}
+{"type":"text","text":"machine-state induction gives identical outputs and exit status. Two clean"}
+{"type":"text","text":"builds may differ in section tables or other nonprojected metadata; equality"}
+{"type":"text","text":"of both loader projections with \\(E\\) proves that such differences are outside"}
+{"type":"text","text":"the execution state admitted by the hypotheses."}
+{"type":"break"}
+{"type":"text","text":"Let parent and successor complete package lengths be \\(P\\) and \\(P'\\), and"}
+{"type":"text","text":"their common archive length be \\(A\\). Their counted totals are \\(A+P\\) and"}
+{"type":"text","text":"\\(A+P'\\), so the exact score delta is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"(A+P')-(A+P)=P'-P."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The theorem does not make a compiler available, bound its runtime, prove that"}
+{"type":"text","text":"the frozen source is a complete closure on another host, or establish native"}
+{"type":"text","text":"archive identity on its own. Build execution, exact encode/decode, deterministic"}
+{"type":"text","text":"re-encode, peak memory, runtime, and the final full-corpus count remain"}
+{"type":"text","text":"mandatory measured receipts."}

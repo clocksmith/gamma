@@ -5,7 +5,8 @@
 // No third-party Markdown dependency: the converter below covers exactly the
 // Markdown subset these documents use.
 
-import { mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, rename, rm, writeFile } from "node:fs/promises";
+import { readFile } from "./content/document-files.mjs";
 import { randomUUID } from "node:crypto";
 import { basename, dirname, relative, resolve } from "node:path";
 import { documentSources } from "./content/content-provenance.mjs";

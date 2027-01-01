@@ -1,6 +1,6 @@
 # Item 56: every positive small-support bound has an empty coverage class
 
-2026-10-24 UTC. The accepted [independent report](evidence/REPORT.md) finds a
+2026-10-24 UTC. The accepted [independent report](evidence/REPORT.doc.jsonl) finds a
 coverage floor of **three one-owner entries in both original 300-source fit
 cohorts**. Items 50 and 53 have positive fraction bounds only at budgets
 k=0,1,2. Those budgets cannot cover the sources at all. Their positive fraction
@@ -17,7 +17,7 @@ At k>=3, this floor no longer rules out coverage. It proves neither that a
 -393 for R and -6,137 for naming. The floor is not a proof that the minimum
 achievable one-owner budget under the capacity constraint is three.
 
-The [design](DRAFT.md) allows all shared entries simultaneously, relaxing the
+The [design](DRAFT.doc.jsonl) allows all shared entries simultaneously, relaxing the
 256-entry capacity. Every source failing shared-only reachability needs a
 one-owner entry, and one such entry cannot serve another source. On these
 accepted item 50 inputs all 96 paid alphabet singletons are allowed, so the
@@ -56,7 +56,7 @@ were opened. There were zero new multiplier searches, zero fresh qualification
 jobs and zero witness packets. Reuse is limited to original item 13 source-hash
 qualification; item 23's later unchanged-source exit 137 remains separate.
 No source execution, M1, semantic-reuse, minimum-support, global dual-optimality,
-current-best change or promotion claim follows. See the [review](REVIEW.md) for
+current-best change or promotion claim follows. See the [review](REVIEW.doc.jsonl) for
 lineage, bounded execution and the record-only audit.
 
 ## 2026-10-24 later cross-record coverage witness: minimum budget exactly three

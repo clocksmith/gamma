@@ -1,0 +1,81 @@
+{"type":"document","version":1,"sha256":"8fce332aa7b2043a7a124e99a3769b00b8ea68bf1ab1f1ed78bf33dc19878847","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Construction strategy diagnostic preregistration"}
+{"type":"break"}
+{"type":"text","text":"Registered before calibration or holdout results on 2026-09-06. This is a policy"}
+{"type":"text","text":"diagnostic, not a balance promotion or a human playtest. The user selected a"}
+{"type":"text","text":"two-through-five player limit; no other mechanics or numerical incentives change."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question and arms"}
+{"type":"break"}
+{"type":"text","text":"Can a deliberate infrastructure plan afford adjacent connected hosts, construct"}
+{"type":"text","text":"a Mega-Cluster early enough to produce, and convert that investment into score"}
+{"type":"text","text":"against the same rivals as a simpler Research/Deploy plan?"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Baseline: the existing `infrastructure_compounder` persona and weights."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`infrastructure_plan_v1`: budget a first Compute-producing Facility beside an"}
+{"type":"text","text":"  available Energy site, a second adjacent Facility plus ordinary Generator,"}
+{"type":"text","text":"  then a Mega-Cluster; consider Fusion in Era IV. Fund before selecting an"}
+{"type":"text","text":"  unaffordable construction. Continue ordinary Research and Deploy choices."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`research_deploy_plan_v1`: the same immediate action preferences, with one"}
+{"type":"text","text":"  Compute-producing Facility and priority on Research and Deploy thereafter."}
+{"type":"break"}
+{"type":"text","text":"The focal profile ID stays the same across arms, preserving the policy RNG key."}
+{"type":"text","text":"Both deliberate plans retain the baseline trade, Headline, Influence and Training"}
+{"type":"text","text":"stopping procedures. Plans inspect public observations and legal resolutions;"}
+{"type":"text","text":"they do not inspect secret selections, future cards, or inject resources. The"}
+{"type":"text","text":"planner budgets the current ordinary prices conservatively and leaves actual"}
+{"type":"text","text":"costs, discounts, occupancy and eligibility to the engine. It can fail; failure"}
+{"type":"text","text":"is retained. It is one bounded plan, not an exhaustive strategy search."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen sampling"}
+{"type":"break"}
+{"type":"field","key":"Command","space":" ","value":"`node lab/cli/construction-study.mjs calibration` or `holdout`."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Calibration root: `2038-construction-calibration-20260906-v2`; one focal"}
+{"type":"text","text":"  faction in seat one, four players, both homogeneous backends, three arms:"}
+{"type":"text","text":"  six games. Inspect policy validity before freezing the holdout. Any change"}
+{"type":"text","text":"  requires a new calibration identity and disclosure before the holdout."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Holdout root: `2038-construction-holdout-20260906-v1`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Primary: six focal factions × four focal seats × greedy/weighted homogeneous"}
+{"type":"text","text":"  backends × three arms = 144 four-player games, 48 matched blocks."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Completion guards: two, three and five players; six focal factions in seat"}
+{"type":"text","text":"  one × both backends × the two deliberate arms = 72 games. These sparse cells"}
+{"type":"text","text":"  establish completion only, not faction parity or balance. Two-player evidence"}
+{"type":"text","text":"  remains exploratory."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every block uses one identical seed and faction/seat roster across arms."}
+{"type":"text","text":"  Rival factions follow canonical order, excluding the focal faction; this"}
+{"type":"text","text":"  does not balance every possible omitted-faction combination."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Rival profiles in seat order are `balanced_operator`, `capability_rusher`,"}
+{"type":"text","text":"  `market_maximalist`, and (at five players) `trust_governor`, inserting the focal"}
+{"type":"text","text":"  profile at its assigned seat. Profile/faction rotation is explicit, not random."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Canonical rules overlay `{}`, variable Mandates, negotiation enabled, rich"}
+{"type":"text","text":"  projection, one worker, no LLM calls, no intervention scenario. Zero replay"}
+{"type":"text","text":"  samples; full raw outcomes and report envelopes are archived and hashed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Measurements and validity boundary"}
+{"type":"break"}
+{"type":"text","text":"Report focal project counts, actual first productive Mega-Cluster Era, productive"}
+{"type":"text","text":"project Eras, Compute actually received after caps, final score, paired score"}
+{"type":"text","text":"differences, win share, AGI recognition, and action counts. Separate weighted"}
+{"type":"text","text":"and greedy results. Check all games reach four Production snapshots. Fusion"}
+{"type":"text","text":"connects Facilities and grants its construction award; it does not directly"}
+{"type":"text","text":"produce Compute and must not be counted as a productive Mega-Cluster."}
+{"type":"break"}
+{"type":"text","text":"Common seeds reduce noise but trajectories consume the shared Training deck and"}
+{"type":"text","text":"policy RNG differently. These small, correlated policy samples do not establish"}
+{"type":"text","text":"optimal play, balance, human enjoyment, or causal value of each construction."}
+{"type":"text","text":"Do not tune prices or cut mechanics from this diagnostic. An unsuccessful plan"}
+{"type":"text","text":"does not prove no affordable strategy exists; a successful one does not prove"}
+{"type":"text","text":"people will prefer it. Preserve the earlier 24-game study as historical evidence."}
+{"type":"break"}
+{"type":"text","text":"Human reminders, meaningful presence sacrifices, and whether the ending feels"}
+{"type":"text","text":"earned require the blind protocol in `docs/playtesting-and-evidence.md`. No human"}
+{"type":"text","text":"session is scheduled or completed by this registration."}
+{"type":"break"}
+{"type":"field","key":"Calibration collector correction","space":" ","value":"v1 stopped after archiving its first baseline"}
+{"type":"text","text":"report because the collector expected an unwrapped outcome. The runner returns"}
+{"type":"text","text":"`{runIndex, outcome}`; the collector now reads that documented shape. Its empty"}
+{"type":"text","text":"index and raw report/outcome remain in the local archive. No policy was changed"}
+{"type":"text","text":"and no strategy result was used for tuning. Calibration restarts under v2."}
+{"type":"break"}
+{"type":"text","text":"Calibration completed all six games. Its index SHA-256 is `52909f3d6ed5f5a3ebd4b927a5b2c38ba3370271e855a1a0c9bc62089fb645f0`. Both deliberate infrastructure games produced a Mega-Cluster in Era III and built Fusion; greedy scores were baseline 12, infrastructure 23, Research/Deploy 17; weighted scores were 14, 20, and 21. These are validity observations, not holdout evidence. No policy or price was changed after calibration. The subsequent fixes concern report viewing, atomic document output, physical-kit protocol, and the card-count test."}

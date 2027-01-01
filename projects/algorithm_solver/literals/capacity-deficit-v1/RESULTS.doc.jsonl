@@ -1,0 +1,73 @@
+{"type":"document","version":1,"sha256":"72b7f2315dd997b9212a75c0fd1f4e856b0f44f3fcaff35d9911c9df06776c2b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Results: the deficit hierarchy at level 1"}
+{"type":"break"}
+{"type":"text","text":"Run on 2026-11-22 (UTC) by `claude-bits-1`. Not pre-registered: this is a new method being tried on corpora"}
+{"type":"text","text":"this project has already seen, checked against exhaustive search. An unseen test is still owed."}
+{"type":"break"}
+{"type":"text","text":"**The test now settles rank + 1 as well as rank. It is exact on 33 of 35 real corpora with no other method,"}
+{"type":"text","text":"and it gave no wrong answer in 8,736 exhaustive checks.**"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Against exhaustive search (`audit_deficit.py 1`)"}
+{"type":"break"}
+{"type":"text","text":"4,368 small corpora in five families, each under the witness rule and the unrestricted rule."}
+{"type":"break"}
+{"type":"columns","cells":[" Outcome "," Count "]}
+{"type":"alignment","cells":[" --- "," ---: "]}
+{"type":"row","cells":[" Checks "," 8,736 "]}
+{"type":"row","cells":[" Lower bound above the true minimum, or an illegal dictionary "," 0 "]}
+{"type":"row","cells":[" Exact (lower bound and built dictionary meet the true minimum) "," 8,355 "]}
+{"type":"row","cells":[" Proved \"at least rank + 2\", which the level-0 test cannot "," 519 "]}
+{"type":"row","cells":[" Cases whose minimum is rank + 1, settled exactly "," 2,152 of 2,172 "]}
+{"type":"break"}
+{"type":"text","text":"The 381 inexact cases have a minimum of rank + 2 or more without a matching dictionary, or a search that"}
+{"type":"text","text":"stopped at its limit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"On the 35 real corpora (`real_corpora.py`)"}
+{"type":"break"}
+{"type":"text","text":"Witness rule, threshold 2, 160-byte cap. Every dictionary is replayed with the capped checker of"}
+{"type":"text","text":"`capacity-boundary-v1`."}
+{"type":"break"}
+{"type":"columns","cells":[" What settles the minimum "," Corpora "]}
+{"type":"alignment","cells":[" --- "," ---: "]}
+{"type":"row","cells":[" Rank equals the alphabet "," 22 "]}
+{"type":"row","cells":[" Level 0 builds a dictionary of rank entries "," 9 "]}
+{"type":"row","cells":[" Level 1 builds a dictionary of rank + 1 entries, after level 0 rules rank out "," 2 "]}
+{"type":"row","cells":[" Open "," 2 "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Cairo headers (public):** rank 72, minimum exactly 73, with a 73-entry dictionary built here in 1.7 s."}
+{"type":"text","text":"  Before this the 73-entry dictionary came only from the Lagrangian baseline's integer-program fallback"}
+{"type":"text","text":"  (24 s); a flow search of mine reached 74."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**JS-2:** rank 64, minimum exactly 65, built here in 3.6 s. The Lagrangian baseline stalls at 64 on the"}
+{"type":"text","text":"  rejection (exploratory run, 3 s, \"stalled\"), though a linear-program solver does certify 65."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**PY-3:** lower bound 53 (rank 51; every one of the lines refuted, 379 s). Best dictionary known is 62."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B04:** lower bound 23 (rank 22). Level 1 was not attempted: 216,252 lines exceed the limit of 4,000."}
+{"type":"text","text":"  Best dictionary known is 60; the Lagrangian baseline's bound is 30."}
+{"type":"break"}
+{"type":"text","text":"With level 1 the three-arm race on the 12 public projects would read 34 of 34 for this method. That is a"}
+{"type":"text","text":"statement about the stored corpora, not a rerun of the pre-registered race."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scale (exploratory, `scale_probe.py`)"}
+{"type":"break"}
+{"type":"text","text":"Five large directories from this project's own repositories, files as programs, witness rule."}
+{"type":"break"}
+{"type":"columns","cells":[" Directory "," Files "," Bytes "," Alphabet "," Block rank "," Seconds "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" JavaScript sources "," 400 "," 3,378,529 "," 103 "," 103 "," 0.9 "]}
+{"type":"row","cells":[" Zig sources "," 400 "," 4,451,901 "," 116 "," 116 "," 1.2 "]}
+{"type":"row","cells":[" C headers "," 384 "," 1,503,113 "," 97 "," 97 "," 0.5 "]}
+{"type":"row","cells":[" WGSL shaders "," 400 "," 2,476,655 "," 107 "," 107 "," 0.7 "]}
+{"type":"row","cells":[" Python sources "," 177 "," 1,741,852 "," 186 "," 186 "," 0.6 "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"In all five the block rank equals the alphabet, so the exact minimum is one entry per character."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Taking the files in a shuffled order, the deficit is already zero at two files, in all five."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"So a deficit is a property of sibling files that share boilerplate, not of large code in general."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No flow-based method was run at this size. Its graph would hold every eligible occurrence, which is"}
+{"type":"text","text":"  hundreds of thousands at 6 KB; the comparison at megabytes is an expectation, not a measurement."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What this changes, and what it does not"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The test is no longer limited to \"+1\": it proves rank + 2 and builds rank + 1."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"It removes the one case where another method was needed on outside code (Cairo at 73)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"It does not reach the two high-deficit corpora, where the minimum is far above the rank."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"At scale the interesting answer so far is the plain one: the alphabet is optimal, and a rank computation"}
+{"type":"text","text":"  certifies that in about a second, although deciding it is co-NP-complete in the worst case."}

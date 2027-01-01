@@ -1,0 +1,310 @@
+{"type":"document","version":1,"sha256":"0ab4e0ddb341d2ebfa5133dfab80c400056fb6e1e26e44f1dbd34e21247a327a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"RATA-CMIX"}
+{"type":"break"}
+{"type":"text","text":"CPU-only enwik9 candidate. Built using fx4-cmix-transformer(https://github.com/naveenbijalwan/fx4-cmix-transformer) (Dharmesh Patel and Naveen"}
+{"type":"text","text":"Bijalwan) as its foundation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Ideas in this codec, by authors"}
+{"type":"break"}
+{"type":"text","text":"A summary, not a repeat of fx4-cmix-transformer's own technical writeup -- see that"}
+{"type":"text","text":"project for the full mechanism-level description of each item below."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**fx2-cmix** (Kaido Orav, Byron Knoll): the base codec -- PHDA9"}
+{"type":"text","text":"  preprocessing, article reordering, WRT, PPMd/FXCM/mixer/SSE, the"}
+{"type":"text","text":"  self-extracting `archive9` design."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**fx2-cmix-transformer** (Vladimir Ivanov), an extension of fx2-cmix: the"}
+{"type":"text","text":"  frozen 6M-parameter CPU transformer that replaces the online byte LSTM on"}
+{"type":"text","text":"  the main stream."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**fx-deepmix** (Halvor Yttredal): GrammarMatch, predicting Wikipedia"}
+{"type":"text","text":"  structural patterns (piped-link labels, title recurrences) directly from"}
+{"type":"text","text":"  the post-WRT stream."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**fx4-cmix-transformer** (Dharmesh Patel, Naveen Bijalwan), layered additively on the"}
+{"type":"text","text":"  above:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"a 2x200 online LSTM expert alongside the frozen transformer;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"v22++, an additive-only enhancement of Kaido Orav's fxcm_v22 -- a"}
+{"type":"text","text":"    stationary-map bank inspired by fxcm_v26/fx-deepmix, plus signals v22"}
+{"type":"text","text":"    already computed but had discarded, both exported without touching"}
+{"type":"text","text":"    v22's own internal path;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"disk-backed PPM (`ppm.temp`, `MADV_DONTNEED`/`MADV_RANDOM` discipline)"}
+{"type":"text","text":"    so the order-25 model's 14 GB sub-allocator fits the judging memory"}
+{"type":"text","text":"    limit;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"lossless v5 recompression of the transformer weights -- entropy-coded"}
+{"type":"text","text":"    Q4 symbols against per-tensor histograms and a causal column-local"}
+{"type":"text","text":"    count derived from the tensor's own shape, no side table stored;"}
+{"type":"text","text":"    2,930,652 -> 2,902,452 bytes (28,200 saved), via modified `pysrc/weights_compress`;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Scr2Match, a derived pattern table used as a probability expert;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"a zero-side-data morphology specialist for literal words the"}
+{"type":"text","text":"    dictionary has not seen;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"a zero-side-data causal donor specialist, matching already-decoded"}
+{"type":"text","text":"    history without ever touching another model's state."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**RATA-CMIX** (Dharmesh Patel), layered additively on fx4-cmix-transformer's v22++"}
+{"type":"text","text":"  and predictor; validated there with a byte-exact round trip:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"MATCHTRUST -- an 8-bit shift register of recent match-outcome history,"}
+{"type":"text","text":"    restoring evidence the match model destroys the instant a candidate"}
+{"type":"text","text":"    mispredicts, as a 4th StateMap context;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"SPECIALIST -- a small context-gated corrector applied after the SSE"}
+{"type":"text","text":"    chain, trained on its own error against the ppmd/byte-mixer/FXCM"}
+{"type":"text","text":"    logits."}
+{"type":"break"}
+{"type":"text","text":"The checked-in configuration is exactly:"}
+{"type":"break"}
+{"type":"text","text":"    v22p + 521 + T1 + T2 + T2-E + T2-ED + T2-EDG + Stationary"}
+{"type":"item","indent":"        ","marker":"+","space":" ","text":"GrammarMatch + the grammar mixer context + GM_ARM"}
+{"type":"item","indent":"        ","marker":"+","space":" ","text":"Scr2Match + MorphologyMatch + CausalDonor"}
+{"type":"item","indent":"        ","marker":"+","space":" ","text":"MATCHTRUST + SPECIALIST"}
+{"type":"break"}
+{"type":"text","text":"which is 575 mixed models, compiled in at a fixed value -- no environment"}
+{"type":"text","text":"variable or build flag on this branch changes a probability."}
+{"type":"break"}
+{"type":"text","text":"See [the architecture guide](docs/ARCHITECTURE.md) for the full model list,"}
+{"type":"text","text":"S1/S2 layout, and build details."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Status"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Branch: main. Tracks fx4-cmix-transformer"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Platform: Linux x86-64, Ubuntu 20.04 (focal)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Toolchain: clang++-17, LTO (`-flto=thin`), profile-guided (PGO), UPX 5.1.1"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"GPU: not used or linked"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Main entropy stream: 586,459,321-byte, 205-symbol post-WRT stream"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"PPMd: order 25, 14,000 MiB disk-backed heap (`ppm.temp`)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Online LSTM expert: 2 layers x 200 cells, BPTT horizon 128"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Mixed models: 575"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Frozen transformer: 6M CPU model, embedded in both S1 and archive9"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Hutter form: self-extracting"}
+{"type":"break"}
+{"type":"text","text":"target93 is the candidate name and research target. Compression against the"}
+{"type":"text","text":"real enwik9 has been run and judged; decompression has not yet been run, so"}
+{"type":"text","text":"the figures below for it are estimated, not measured. No score claim is final"}
+{"type":"text","text":"until the decompression run completes and `cmp` confirms a byte-exact"}
+{"type":"text","text":"round trip."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Result"}
+{"type":"break"}
+{"type":"columns","cells":[" Item "," Value "]}
+{"type":"alignment","cells":[" --- "," ---: "]}
+{"type":"row","cells":[" Previous LTCB best `archive9` (`fx2-cmix-transformer`, 21 Aug 2026) "," 96,994,188 bytes "]}
+{"type":"row","cells":[" RATA-CMIX `archive9` "," **96,849,689 bytes** "]}
+{"type":"row","cells":[" LTCB improvement "," **144,499 bytes (0.14898%)** "]}
+{"type":"row","cells":[" RATA-CMIX `cmix` "," 3,369,432 bytes "]}
+{"type":"row","cells":[" RATA-CMIX Hutter-style `S1 + S2` "," **100,219,121 bytes** "]}
+{"type":"break"}
+{"type":"text","text":"For the **Large Text Compression Benchmark (LTCB)**, the relevant score for this"}
+{"type":"text","text":"self-extracting entry is `archive9`, because the decompressor is contained in"}
+{"type":"text","text":"the archive itself. On that basis, RATA-CMIX's `archive9` of **96,849,689"}
+{"type":"text","text":"bytes** is **144,499 bytes (0.14898%) smaller** than the 21 August 2026"}
+{"type":"text","text":"`fx2-cmix-transformer` result of **96,994,188 bytes**."}
+{"type":"break"}
+{"type":"text","text":"For a separate Hutter-Prize-style size comparison, where the compressor is"}
+{"type":"text","text":"also counted, RATA-CMIX has:"}
+{"type":"break"}
+{"type":"text","text":"    96,849,689 + 3,369,432 = 100,219,121 bytes"}
+{"type":"break"}
+{"type":"text","text":"For context, its direct ancestor `fx2-cmix-transformer` by **Vladimir Ivanov**"}
+{"type":"text","text":"measured:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**24 July 2026:** `96,996,198 + 3,428,474 = 100,424,672 bytes`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**21 August 2026:** `96,994,188 + 3,426,642 = 100,420,830 bytes`"}
+{"type":"break"}
+{"type":"text","text":"Thus RATA-CMIX's Hutter-style total is **205,551 bytes smaller than the"}
+{"type":"text","text":"original 24 July version** and **201,709 bytes smaller than the 21 August"}
+{"type":"text","text":"version**."}
+{"type":"break"}
+{"type":"text","text":"This version is intended for **LTCB listing rather than a Hutter Prize claim**."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Platform"}
+{"type":"break"}
+{"type":"columns","cells":[" Metric "," Value "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" Machine type "," `n4d-highmem-2` (2 vCPU, 16 GiB RAM) "]}
+{"type":"row","cells":[" OS "," Ubuntu 20.04.6 LTS (focal), `ubuntu-2004-focal-v20240731` "]}
+{"type":"row","cells":[" Storage "," GCE persistent disk, 100 GB "]}
+{"type":"row","cells":[" Geekbench 5 `T` used for timing "," N/A "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Run Measurements"}
+{"type":"break"}
+{"type":"text","text":"Compression run:"}
+{"type":"break"}
+{"type":"columns","cells":[" Metric "," Value "]}
+{"type":"alignment","cells":[" --- "," ---: "]}
+{"type":"row","cells":[" Wall time "," 52:57:13 (190,633 s) "]}
+{"type":"row","cells":[" User + system CPU time "," 185,507.91 s (user 180,260.32 + system 5,247.59) "]}
+{"type":"row","cells":[" Maximum resident set size "," 9,537,136 kB (9.10 GiB) "]}
+{"type":"break"}
+{"type":"field","key":"Coder line","space":" ","value":"934,220,400 bytes -> 93,681,091 bytes in 185,394.87 s. Peak RSS is"}
+{"type":"text","text":"9.10 GiB against the 10 GB limit -- inside the rule, with roughly 9% margin."}
+{"type":"text","text":"In-run sampling showed only 6.5-8.5 GB, so the peak occurs late in the run and"}
+{"type":"text","text":"would be missed by periodic sampling."}
+{"type":"break"}
+{"type":"text","text":"Decompression run:"}
+{"type":"break"}
+{"type":"columns","cells":[" Metric "," Value "]}
+{"type":"alignment","cells":[" --- "," ---: "]}
+{"type":"row","cells":[" Wall time "," ~52 h  "]}
+{"type":"row","cells":[" User + system CPU time "," ~178,000 s "]}
+{"type":"row","cells":[" Maximum resident set size "," ~9.5 GiB  "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Artifacts and Hashes"}
+{"type":"break"}
+{"type":"columns","cells":[" Item "," Value "]}
+{"type":"alignment","cells":[" --- "," ---: "]}
+{"type":"row","cells":[" `cmix` (S1) "," 3,369,432 bytes "]}
+{"type":"row","cells":[" `cmix` SHA-256 "," `9b644dcaf37e03bc7803c07f0c36f7258d69a6e88043b6e61382712a4b88dc8d` "]}
+{"type":"row","cells":[" `archive9` (S2) "," 96,849,689 bytes "]}
+{"type":"row","cells":[" `archive9` SHA-256 "," `af1105ae1d11ced28b3b57e700b964a4f2969a8b7347cc65b039f1758b319a9a` "]}
+{"type":"row","cells":[" `payload.bin` (kept separately) "," 93,681,091 bytes "]}
+{"type":"row","cells":[" `payload.bin` SHA-256 "," `f4f960bf5c1460476fa6eb19f8c1357066d1eb1b8893867c7dd8beef710dbd31` "]}
+{"type":"row","cells":[" `enwik9` input MD5 "," `e206c3450ac99950df65bf70ef61a12d` "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Production Pipeline"}
+{"type":"break"}
+{"type":"text","text":"    enwik9"}
+{"type":"text","text":"      -> article reorder"}
+{"type":"text","text":"      -> PHDA9"}
+{"type":"text","text":"      -> WRT"}
+{"type":"text","text":"      -> PPMd + FXCM + frozen transformer + 2x200 online LSTM expert"}
+{"type":"item","indent":"         ","marker":"+","space":" ","text":"GrammarMatch + Scr2Match + MorphologyMatch + CausalDonor + MATCHTRUST + SPECIALIST"}
+{"type":"text","text":"      -> arithmetic coder"}
+{"type":"text","text":"      -> self-extracting archive9"}
+{"type":"break"}
+{"type":"text","text":"The predictors are mixed together; they are not serial compressors. See"}
+{"type":"text","text":"[the architecture guide](docs/ARCHITECTURE.md) for the exact model and archive"}
+{"type":"text","text":"layout."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Google Cloud Quick Start"}
+{"type":"break"}
+{"type":"text","text":"Use an Ubuntu 20.04 (focal) x86-64 VM with no GPU, at least 16 GiB RAM, and a"}
+{"type":"text","text":"local disk with at least 100 GB capacity -- matching the judging image"}
+{"type":"text","text":"(`ubuntu-2004-focal-v20240731`, `ubuntu-os-cloud`) and resource limits in"}
+{"type":"text","text":"[ENTRANT_INSTRUCTIONS.md](https://github.com/jabowery/HutterPrizeJudgingAssistant/blob/main/ENTRANT_INSTRUCTIONS.md)."}
+{"type":"text","text":"For example:"}
+{"type":"break"}
+{"type":"text","text":"    gcloud compute instances create fast-vm-decomp \\"}
+{"type":"text","text":"      --zone=us-central1-b \\"}
+{"type":"text","text":"      --machine-type=n4d-highmem-2 \\"}
+{"type":"text","text":"      --boot-disk-size=100GB \\"}
+{"type":"text","text":"      --boot-disk-type=hyperdisk-balanced \\"}
+{"type":"text","text":"      --image=ubuntu-2004-focal-v20240731 \\"}
+{"type":"text","text":"      --image-project=ubuntu-os-cloud"}
+{"type":"break"}
+{"type":"text","text":"Then, on the VM:"}
+{"type":"break"}
+{"type":"text","text":"    sudo ./install.sh"}
+{"type":"text","text":"    ./build_and_construct_comp.sh"}
+{"type":"text","text":"    ./tools/run_google_cloud_hutter.sh /data/enwik9 /data/ratarun 0"}
+{"type":"break"}
+{"type":"text","text":"From a second SSH session:"}
+{"type":"break"}
+{"type":"text","text":"    ./tools/monitor_hutter_run.sh /data/ratarun 60"}
+{"type":"break"}
+{"type":"text","text":"The run script pins the codec to one CPU, disables common GPU and threaded math"}
+{"type":"text","text":"runtimes, and refuses to reuse an existing run directory."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"How S1 Is Built"}
+{"type":"break"}
+{"type":"text","text":"`build_and_construct_comp.sh` is the single source of truth for turning this"}
+{"type":"text","text":"source tree into `cmix` (S1); `build.sh` runs the same steps inside the"}
+{"type":"text","text":"judging harness's offline, read-only-`/entry` sandbox. Both do:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`make target93` -- clang++-17, `-flto=thin`, and, when"}
+{"type":"text","text":"   `pgo/default.profdata` is present, `-fprofile-use`. Research profiles and"}
+{"type":"text","text":"   feature switches live only on `exp/selective-discovery`; this branch"}
+{"type":"text","text":"   compiles one fixed configuration."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Strip the binary and UPX-pack it (`--ultra-brute`, verified with `upx -t`)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Run the packed binary against itself to compress `dictionary/english.dic`"}
+{"type":"text","text":"   and the article-order file, then decompress each back and `cmp` against"}
+{"type":"text","text":"   the original -- a real reversibility check, not just a build check."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Append the compressed dictionary, compressed article order, the frozen"}
+{"type":"text","text":"   transformer weights, and a small header after the packed executable. See"}
+{"type":"text","text":"   [the architecture guide](docs/ARCHITECTURE.md#s1-layout) for the exact"}
+{"type":"text","text":"   byte layout."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"The PGO Profile"}
+{"type":"break"}
+{"type":"text","text":"`pgo/default.profdata` is generated once, ahead of time, and committed --"}
+{"type":"text","text":"`build.sh` runs offline and can't profile a fresh run itself. To regenerate"}
+{"type":"text","text":"it:"}
+{"type":"break"}
+{"type":"text","text":"    make pgo-instrumented"}
+{"type":"text","text":"    ./cmix_pgo_instrumented -e prof_input/input   profile_out_1"}
+{"type":"text","text":"    ./cmix_pgo_instrumented -e prof_input/input2  profile_out_2"}
+{"type":"text","text":"    make pgo-merge"}
+{"type":"text","text":"    make target93   # picks up pgo/default.profdata automatically"}
+{"type":"break"}
+{"type":"text","text":"`prof_input/` holds the exact inputs the committed profile was trained on, so"}
+{"type":"text","text":"the profile is reproducible from what's in the source package. A profile"}
+{"type":"text","text":"generated with a different clang++-17 build than the one `install.sh`"}
+{"type":"text","text":"provisions (for example, a distro-patched package instead of the"}
+{"type":"text","text":"`apt.llvm.org` build) can leave some functions' profile data unmatched at"}
+{"type":"text","text":"build time -- harmless (LLVM falls back to default heuristics for just that"}
+{"type":"text","text":"function, per-function, never a build failure), but for full effect the"}
+{"type":"text","text":"profile should be regenerated with the same toolchain `install.sh` installs."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Verify archive9"}
+{"type":"break"}
+{"type":"text","text":"Run decompression in a clean directory that does not contain enwik9:"}
+{"type":"break"}
+{"type":"text","text":"    mkdir /data/ratadecode"}
+{"type":"text","text":"    cp /data/ratarun/archive9 /data/ratadecode/"}
+{"type":"text","text":"    cd /data/ratadecode"}
+{"type":"text","text":"    /usr/bin/time -v taskset -c 0 ./archive9"}
+{"type":"text","text":"    cmp /data/enwik9 enwik9_uncompressed"}
+{"type":"text","text":"    sha256sum /data/enwik9 enwik9_uncompressed"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Build A Judging Entry"}
+{"type":"break"}
+{"type":"text","text":"After a successful full round trip:"}
+{"type":"break"}
+{"type":"text","text":"    ./tools/create_judging_entry.sh \\"}
+{"type":"text","text":"      /data/ratarun/archive9 /data/rata-entry RATA"}
+{"type":"break"}
+{"type":"text","text":"This creates:"}
+{"type":"break"}
+{"type":"text","text":"    /data/rata-entry/Entries/RATA/"}
+{"type":"text","text":"      entry.env"}
+{"type":"text","text":"      archive9"}
+{"type":"text","text":"      rata-cmix-source.tar.gz"}
+{"type":"break"}
+{"type":"text","text":"The source archive has exactly one top-level directory and contains only the"}
+{"type":"text","text":"production C++ codec, required assets (dictionary, transformer weights, the"}
+{"type":"text","text":"committed PGO profile and its generation inputs), licenses, documentation and"}
+{"type":"text","text":"build inputs -- copied by an explicit allowlist in the script, not a directory"}
+{"type":"text","text":"walk, so nothing else in a developer checkout can reach a submission."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Alpha Judging Assistant"}
+{"type":"break"}
+{"type":"text","text":"    git clone https://github.com/jabowery/HutterPrizeJudgingAssistant.git"}
+{"type":"text","text":"    cd HutterPrizeJudgingAssistant"}
+{"type":"text","text":"    cp -a /data/rata-entry/Entries/RATA Entries/"}
+{"type":"text","text":"    cp /data/enwik9 ./enwik9"}
+{"type":"text","text":"    ./judging_assistance.sh \\"}
+{"type":"text","text":"      --serial \\"}
+{"type":"text","text":"      --runtime-exec-policy process-tree \\"}
+{"type":"text","text":"      --work-root /mnt/large-disk/HutterPrizeJudging \\"}
+{"type":"text","text":"      Entries/RATA ./enwik9"}
+{"type":"break"}
+{"type":"text","text":"process-tree is required because S1 and archive9 execute a helper image"}
+{"type":"text","text":"extracted from their own already-counted bytes to decode the embedded"}
+{"type":"text","text":"dictionary and article order. The complete descendant tree remains within the"}
+{"type":"text","text":"judge's resource accounting."}
+{"type":"break"}
+{"type":"text","text":"See [the cloud and judging guide](docs/GOOGLE_CLOUD_AND_JUDGING.md) before"}
+{"type":"text","text":"starting the multiday run."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Official References"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[HutterPrizeJudgingAssistant](https://github.com/jabowery/HutterPrizeJudgingAssistant)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Entrant instructions](https://github.com/jabowery/HutterPrizeJudgingAssistant/blob/main/ENTRANT_INSTRUCTIONS.md)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Hutter Prize detailed rules](https://www.hutter1.net/prize/hrules.htm)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Acknowledgements"}
+{"type":"break"}
+{"type":"text","text":"Thanks to Matt Mahoney for creating and maintaining the Large Text Compression Benchmark (https://www.mattmahoney.net/dc/text.html) still after 20 years! as well as his online textbook Data Compression Explained (https://mattmahoney.net/dc/dce.html)!"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Copyright and License"}
+{"type":"break"}
+{"type":"text","text":"Copyright (C) Dharmesh Patel and Naveen Bijalwan."}
+{"type":"break"}
+{"type":"text","text":"Licensed under the GNU General Public License, version 3 -- see"}
+{"type":"text","text":"[LICENSE](LICENSE). This tree also incorporates GPLv3 code from other"}
+{"type":"text","text":"authors; see [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) for full"}
+{"type":"text","text":"attribution."}

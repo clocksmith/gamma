@@ -1,0 +1,164 @@
+{"type":"document","version":1,"sha256":"76d74a48deb674b7504d5635c17b34c3dc2df5d3cd0cdd8d4a221b894ed4fc91","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Executable exact known-spec service v1"}
+{"type":"break"}
+{"type":"text","text":"`known_spec_service.py` provides an in-process adapter and command-line interface"}
+{"type":"text","text":"over the **same** `KnownCatalogue`. It requires no informal classifier, embedding"}
+{"type":"text","text":"model, corpus loader, candidate execution or network service. Exact IDs such as"}
+{"type":"text","text":"`leetcode:10` return one identity with every separately qualified language slot."}
+{"type":"text","text":"Unknown, protected and wholly unqualified IDs abstain. A consumer can select a"}
+{"type":"text","text":"language without changing identity; a missing language abstains, never redirects."}
+{"type":"text","text":"All outcomes contain zero clarification questions."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Run"}
+{"type":"break"}
+{"type":"text","text":"From the Gamma repository root, with a trusted operator-provisioned configuration"}
+{"type":"text","text":"and its independently recorded SHA256:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 -m projects.algorithm_solver.catalogue.known_spec_service \\"}
+{"type":"code","text":"  --config /approved/config.json --config-sha256 \"$APPROVED_CONFIG_SHA256\" \\"}
+{"type":"code","text":"  --problem-id leetcode:10"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Add `--language python` or `--language javascript` for consumer selection while"}
+{"type":"text","text":"retaining the complete language-independent value. Add `--include-source` only"}
+{"type":"text","text":"for an authorized, local exact-artifact read; this also requires a language and"}
+{"type":"text","text":"source policy. Exit code 0 means a metadata match, not a query answer or execution"}
+{"type":"text","text":"success. Exit code 2 is abstention, including invalid configuration."}
+{"type":"break"}
+{"type":"text","text":"An application may use:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"service = KnownSpecService.from_config(config_path, approved_config_sha256)"}
+{"type":"code","text":"value = service.request('leetcode:10')"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Configuration is operator state, not part of an untrusted request. The only"}
+{"type":"text","text":"request inputs are identity, consumer language and artifact opt-in. This is not"}
+{"type":"text","text":"a deployed HTTP endpoint and does not authenticate users or grant source access."}
+{"type":"text","text":"Hashes bind bytes; they do not establish the trustworthiness of their supplier."}
+{"type":"text","text":"The external receipt verifier remains the existing trust boundary."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Pinned configuration contract"}
+{"type":"break"}
+{"type":"text","text":"The JSON configuration has schema `gamma.known-spec-service.v1`. Required"}
+{"type":"text","text":"`universe`, `catalogue` and `verified_receipts` each contain an absolute `path`"}
+{"type":"text","text":"and raw-file `sha256`. The loader checks every digest before using JSON and then"}
+{"type":"text","text":"constructs the existing validating `KnownCatalogue`. Metadata-only operation"}
+{"type":"text","text":"requires no source locators or access policy and never opens candidate files."}
+{"type":"break"}
+{"type":"text","text":"Optional `source_access` contains:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`aliases`, `locators`, `access_policy`: separate `{path, sha256}` records for the"}
+{"type":"text","text":"  independently anchored development400-to-global alias manifest, existing"}
+{"type":"text","text":"  permitted development source locators, and mandatory source-access policy."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`development_universe_sha256`: the independently recorded raw-file universe"}
+{"type":"text","text":"  anchor required by the aliases. Alias destination must equal the pinned global"}
+{"type":"text","text":"  universe **raw-file hash**, not its canonical JSON digest."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`authorized_problem_ids`: an explicit subset of the exact development alias"}
+{"type":"text","text":"  destinations, within the global universe and disjoint from its protected IDs."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`source_roots`: explicit absolute, operator-controlled immutable directories;"}
+{"type":"text","text":"  no empty/root-wide/traversal roots. Provision their parent directories as"}
+{"type":"text","text":"  trusted as well. Locator paths must remain under one of these roots."}
+{"type":"break"}
+{"type":"text","text":"The access policy must retain `new_source_access_authorized=false` and"}
+{"type":"text","text":"`source_publication_authorized=false`, and its existing-source authorization set"}
+{"type":"text","text":"must equal the alias destinations. Aliases must be one-to-one exact decimal"}
+{"type":"text","text":"`development400:N` to `leetcode:N`, never title/similarity inference. Thus metadata"}
+{"type":"text","text":"outside the previously authorized400 cannot request a source read, including IDs"}
+{"type":"text","text":"whose broader reservation membership is not fully represented by the known66."}
+{"type":"field","key":"A config update cannot manufacture new authority","space":" ","value":"new populations require a"}
+{"type":"text","text":"separately authorized policy/version, not editing this route's request fields."}
+{"type":"break"}
+{"type":"text","text":"The adapter authorizes before opening, builds locators bound to the validated"}
+{"type":"text","text":"selected receipt/source and global universe, then calls the existing"}
+{"type":"text","text":"`materialize.read_source`. Its no-symlink, regular-file, size and exact byte hash"}
+{"type":"text","text":"checks remain in force. Returned UTF-8 source is labeled `artifact.materialized`:"}
+{"type":"text","text":"**not executed, adapted, query-public verified, published or a serving release**."}
+{"type":"text","text":"Do not expose this local artifact result through a public endpoint under the"}
+{"type":"text","text":"current source-publication restriction. Runtime identity attestation is separate;"}
+{"type":"text","text":"this adapter deliberately does not import or invoke runtime/candidate executors."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Checks performed"}
+{"type":"break"}
+{"type":"text","text":"Eleven focused synthetic tests cover two-language metadata, unknown/invalid IDs,"}
+{"type":"text","text":"policy/language requirements, exact synthetic bytes, denied nondevelopment IDs,"}
+{"type":"text","text":"protected slots, roots, stale aliases/hashes, source mutation/symlink rejection,"}
+{"type":"text","text":"mandatory policy and runnable CLI behavior. Synthetic source text is never run."}
+{"type":"break"}
+{"type":"text","text":"A real metadata-only dry check on the frozen complete universe routed all **4,081"}
+{"type":"text","text":"IDs**: **400 matched, 3,681 abstained**, exposing **400 JavaScript +372 Python**"}
+{"type":"text","text":"slots; all66 explicitly marked protected IDs abstained. `read_source` was replaced"}
+{"type":"text","text":"with a failing sentinel for the complete check, proving that this path performed"}
+{"type":"text","text":"zero candidate reads; no cases, models or candidates were loaded/executed. The"}
+{"type":"text","text":"actual CLI was also run for `leetcode:10`, returning the two language slots."}
+{"type":"break"}
+{"type":"text","text":"Catalogue canonical digest:"}
+{"type":"text","text":"`448af90d5178c02a5090986b7b10906384e7764db8c7d124af17ee5860661041`."}
+{"type":"text","text":"Private checked-config raw SHA256:"}
+{"type":"text","text":"`b4f239461cd3c79dbf20b938104f574eac2c1d5e8977993e1ade846aba718061`."}
+{"type":"text","text":"The source-policy/artifact paths remain private operator configuration, not"}
+{"type":"text","text":"committed candidate source. This is exact-route mechanism evidence; it is not"}
+{"type":"text","text":"informal recognition, complete catalogue coverage or goal1c full-path latency."}
+{"type":"text","text":"Original frozen500 compact-library M1 remains unmet and separate."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 -m unittest projects.algorithm_solver.catalogue.test_known_spec_service"}
+{"type":"code","text":"python3 -m py_compile projects/algorithm_solver/catalogue/known_spec_service.py"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Historical informal recognizer: identified assets, not loaded"}
+{"type":"break"}
+{"type":"text","text":"Inspected public runtime/config **as data** at immutable GitHub commit"}
+{"type":"text","text":"`32b0e46bc2909cde11659bc2927737791a4a28a1` in `clocksmith/gamma`:"}
+{"type":"break"}
+{"type":"columns","cells":[" File under `projects/algorithm_solver/` "," Git blob identity "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" `algsolve/embed.py` "," `c78d3de57d6f92bc529dd380603348e5eab0a280` "]}
+{"type":"row","cells":[" `contracts/run_contract.json` "," `fe779b91cd31fdcbbdb68c06e7aee4dcfc54dd47` "]}
+{"type":"row","cells":[" `contracts/lookup_thresholds.json` "," `d3a38b9f9a601da42ad2fb168eb8bb5978c00743` "]}
+{"type":"row","cells":[" `contracts/statement_lookup_thresholds.json` "," `452c343dbadcb8d2a527678094034783f0b66552` "]}
+{"type":"break"}
+{"type":"text","text":"Embedding asset is **Qwen/Qwen3-Embedding-0.6B**, configured through"}
+{"type":"text","text":"`ALGSOLVE_EMBEDDING_DIR`. The code pins:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`model.safetensors` SHA256"}
+{"type":"text","text":"  `0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`tokenizer.json` SHA256"}
+{"type":"text","text":"  `def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a`."}
+{"type":"break"}
+{"type":"text","text":"`LazyCPUEmbedder` uses four torch threads, CPU float32, left padding, a1024-token"}
+{"type":"text","text":"limit and normalized final-token pooling. These settings, the exact query"}
+{"type":"text","text":"instruction in `embed.py`, tokenizer/model configuration files and their runtime"}
+{"type":"text","text":"versions must remain pinned for a safe future reproduction. A model repository"}
+{"type":"text","text":"name alone is insufficient; this inspection did **not** verify installed assets,"}
+{"type":"text","text":"all auxiliary configuration hashes or a complete Hugging Face revision."}
+{"type":"text","text":"No model was downloaded or instantiated."}
+{"type":"break"}
+{"type":"text","text":"The historical approved route requires a serving-runtime-bound approved manifest,"}
+{"type":"text","text":"`data/derived/corpus_embeddings.npy`, matching"}
+{"type":"text","text":"`data/derived/corpus_embedding_keys.json`, and index identity/statement/interface"}
+{"type":"text","text":"metadata. Legacy `data/derived/corpus_entries.jsonl` embeds references and must"}
+{"type":"text","text":"**not** be loaded wholesale. The alternative research index is"}
+{"type":"text","text":"`data/derived/index_embeddings.npy` with `index_embedding_keys.json`; it is a"}
+{"type":"text","text":"different population, not a drop-in replacement."}
+{"type":"break"}
+{"type":"field","key":"Keep both frozen threshold files unchanged","space":" ","value":"lookup score1.096599/margin0.0;"}
+{"type":"text","text":"statement score0.634824546178182/margin0.004102371987842357; the approved sibling"}
+{"type":"text","text":"guard additionally retains0.02. These values are historical configuration, not"}
+{"type":"text","text":"new estimates or an authorized fit. The run contract binds120-second route /"}
+{"type":"text","text":"30-second judge /10-second reserve budgets. No fallback generator is needed for"}
+{"type":"text","text":"qualified lookup, and no generation/training is enabled here."}
+{"type":"break"}
+{"type":"text","text":"**Remaining safe-context gap for1b:** obtain independently anchored metadata-only"}
+{"type":"text","text":"index rows with exact key/ID mapping and permitted statement/interface inputs;"}
+{"type":"text","text":"apply the existing family/member/near-duplicate exclusion closure before any"}
+{"type":"text","text":"source access; verify index vector/key order and hashes against that snapshot;"}
+{"type":"text","text":"provide the pinned encoder configuration and runtime; preserve existing confidence,"}
+{"type":"text","text":"identity, absence/ambiguity and query-public verification gates. Historical"}
+{"type":"text","text":"boundary inputs are named in `library_audit.py` as"}
+{"type":"text","text":"`contracts/typed_confirmation_v1.json`, metadata from `data/derived/problems.jsonl`"}
+{"type":"text","text":"and `data/derived/near_duplicates.json`; do not use full problem/source/case"}
+{"type":"text","text":"loaders to extract them. Their current safe projection and exact artifact hashes"}
+{"type":"text","text":"were **not** inspected or established here. No protected scoring or recognition"}
+{"type":"text","text":"release follows from the new exact-ID CLI."}

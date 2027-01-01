@@ -1,0 +1,132 @@
+{"type":"document","version":1,"sha256":"da4bcb9b329ac5ddb1feb9bd3e0a9b79133c0efb2f3605d48689ac11d158dfac","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CMIX-obias Scalar-MIDAS64 PPM0 q0 v1 Contract"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Claim boundary"}
+{"type":"break"}
+{"type":"text","text":"The deployed source-built parent uses a compiled constant output-logit prior:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"bias_t[j] = 0.15f * logf(max(ppmd_t[j], 1e-6f))"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This candidate tests whether the reliability of that PPMd prior varies within"}
+{"type":"text","text":"the transformed stream and can be adapted causally with one decoder-visible"}
+{"type":"text","text":"scalar per 64-byte segment. It does not claim that the parent is static: every"}
+{"type":"text","text":"ordinary PPMd, LSTM, mixer, SSE, and optimizer update remains active."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact population and timing"}
+{"type":"break"}
+{"type":"text","text":"Segments are consecutive, nonoverlapping groups of 64 bytes in the transformed"}
+{"type":"text","text":"stream entering CMIX. Segment byte indices are `0..63`."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Bytes `0..31`: use the exact parent gate `g0 = 0.15f` and collect gradient"}
+{"type":"text","text":"  and curvature after each byte truth is decoded."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Boundary after byte `31`: construct one correction `delta`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Bytes `32..63`: use `g = g0 + delta` without further episodic updates."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Boundary after byte `63`: discard all episodic state and restore `g0`."}
+{"type":"break"}
+{"type":"text","text":"The midpoint and reset are decoder-synchronized. The first adapted prediction"}
+{"type":"text","text":"is byte `32`; no statistic from byte `32` or later affects its own probability."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact learning signal"}
+{"type":"break"}
+{"type":"text","text":"For a completed first-half byte `t`, define `x_t[j]` as the exact FP32 value"}
+{"type":"text","text":"already used by the parent prior:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"x_t[j] = logf(max(ppmd_t[j], 1e-6f))"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Define `s_t[j]` as the exact normalized 256-way Byte-LSTM output used for that"}
+{"type":"text","text":"byte after adding the parent output bias and before the ordinary truth update."}
+{"type":"text","text":"The implementation must copy this row before `Lstm::Perceive` can overwrite or"}
+{"type":"text","text":"reuse it. Raw byte `y_t` is mapped through the existing `byte_map_`; no new"}
+{"type":"text","text":"vocabulary order is introduced."}
+{"type":"break"}
+{"type":"text","text":"The scalar loss derivative and exact softmax curvature are:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"mu_t   = sum(j=0..255) s_t[j] * x_t[j]"}
+{"type":"code","text":"grad_t = mu_t - x_t[y_t]"}
+{"type":"code","text":"var_t  = sum(j=0..255) s_t[j] * x_t[j] * x_t[j] - mu_t * mu_t"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Accumulate sequentially in increasing raw-byte order:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"G = sum(t=0..31) grad_t"}
+{"type":"code","text":"H = sum(t=0..31) max(var_t, 0.0f)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"At the midpoint:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"denom = max(H, 0x1p-12f)"}
+{"type":"code","text":"delta = clamp(-G / denom, -0.125f, +0.125f)"}
+{"type":"code","text":"g     = 0.15f + delta"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This is a one-dimensional clipped Newton step on the exact biased Byte-LSTM"}
+{"type":"text","text":"softmax surrogate. It is not presented as the derivative of downstream SSE or"}
+{"type":"text","text":"the final arithmetic probability."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen arms"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"P  untouched parent with constant gate 0.15f"}
+{"type":"code","text":"K  collect G/H and construct delta, but apply an exact zero correction"}
+{"type":"code","text":"G  persistent global online Newton control, separately specified before use"}
+{"type":"code","text":"D  target: first-half statistics adapt the second-half gate, then reset"}
+{"type":"code","text":"S  shifted control: apply the preceding segment's delta to the current segment"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"`G` is held until its persistent update/reset law is separately frozen. Opening"}
+{"type":"text","text":"execution is `P/K/D/S`; no missing `G` result may be represented as a pass."}
+{"type":"break"}
+{"type":"text","text":"For `S`, segment zero uses `delta=0`; at every later segment, the delta produced"}
+{"type":"text","text":"from the immediately preceding segment's first half is applied to bytes"}
+{"type":"text","text":"`32..63` of the current segment. This is causal but intentionally misaligned."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Parent and arithmetic invariants"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Ordinary persistent Byte-LSTM, CMIX mixer, SSE, PPMd, Bit-LSTM, optimizer,"}
+{"type":"text","text":"  memory, and coder updates execute at their exact parent call sites/cadence."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The candidate changes only the scalar multiplying the already existing PPMd"}
+{"type":"text","text":"  output-logit row during the second half of each segment."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`P` must be byte-identical to the clean parent. `K` must execute live G/H,"}
+{"type":"text","text":"  midpoint, clip, and reset arithmetic yet remain probability-, state-,"}
+{"type":"text","text":"  payload-, and archive-identical to `P`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Encoder, repeat encoder, and bare decoder must match segment index, G, H,"}
+{"type":"text","text":"  delta, gate, byte-LSTM output state, all parent state, and coder state."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The PPM0 disk-residency correction is infrastructure only and must first pass"}
+{"type":"text","text":"  its independent clean/treatment byte-identity joint decision."}
+{"type":"break"}
+{"type":"text","text":"Reference arithmetic is scalar IEEE-754 FP32 under `FE_TONEAREST`, precise"}
+{"type":"text","text":"floating-point compilation, FMA contraction disabled, fast-math disabled,"}
+{"type":"text","text":"FTZ/DAZ disabled, fixed reduction order, and one thread. It reuses the parent's"}
+{"type":"text","text":"`logf` values rather than recomputing them in another translation unit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Opening decision and accounting"}
+{"type":"break"}
+{"type":"text","text":"Run `P/K/D/S` serially on the frozen opening 250,000-byte population from clean"}
+{"type":"text","text":"disk-backed scratch. Every arm requires a finite terminal archive, exact bare"}
+{"type":"text","text":"inverse, deterministic repeat, complete probability/state receipts, process"}
+{"type":"text","text":"and process-tree RSS at most 9,765,625 KiB, allocated scratch at most"}
+{"type":"text","text":"100,000,000,000 bytes, complete cleanup, and complete package accounting."}
+{"type":"break"}
+{"type":"text","text":"Opening promotion requires:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"P payload == clean parent payload byte-for-byte"}
+{"type":"code","text":"P payload == K payload byte-for-byte"}
+{"type":"code","text":"K shadow update count > 0"}
+{"type":"code","text":"all encode/repeat/decode scalar state receipts identical within each arm"}
+{"type":"code","text":"D payload bytes < P payload bytes"}
+{"type":"code","text":"D payload bytes < S payload bytes"}
+{"type":"code","text":"incremental required package bytes <= 65,536"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Opening evidence is diagnostic. Promotion remains `250KB -> 1MB -> opening"}
+{"type":"text","text":"10MB -> two distant 10MB slices -> 100MB -> 1GB`, with the established 10MB"}
+{"type":"text","text":"gross gate of at least 40,793 payload bytes and 100MB gate of at least 407,925"}
+{"type":"text","text":"bytes. Separate gains cannot be added without a synchronized joint replay."}

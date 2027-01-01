@@ -1,0 +1,46 @@
+{"type":"document","version":1,"sha256":"9e9d05c88e6b46401a7fa5c4a34b9dbd2f6535e2efb14489e2eca9de59c28317","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"How much of the counted ambiguity must be carried?"}
+{"type":"break"}
+{"type":"text","text":"The minimum field depends on all three delivered matrices and the 32,514-word BF16 source alphabet. It has no header. Independent packing uses one field per coordinate. The ratio excludes the three 8-byte lengths and per-site byte padding. The last column includes both. Each alternative has the same 42,467,328-byte live weight allocation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"BF16 active"}
+{"type":"break"}
+{"type":"columns","cells":[" Active set "," Minimum bits "," Packed bits "," Ratio "," Minimum whole bytes "," Framed bytes "]}
+{"type":"alignment","cells":[":--","--:","--:","--:","--:","--:"]}
+{"type":"row","cells":[" C "," 796,517 "," 800,103 "," 1.00450 "," 99,565 "," 100,038 "]}
+{"type":"row","cells":[" D "," 538,939 "," 541,258 "," 1.00430 "," 67,368 "," 67,682 "]}
+{"type":"row","cells":[" H "," 996,159 "," 1,000,880 "," 1.00474 "," 124,520 "," 125,135 "]}
+{"type":"row","cells":[" V "," 915,168 "," 919,400 "," 1.00462 "," 114,396 "," 114,950 "]}
+{"type":"row","cells":[" CD "," 991,935 "," 996,633 "," 1.00474 "," 123,992 "," 124,604 "]}
+{"type":"row","cells":[" CV "," 1,193,164 "," 1,199,076 "," 1.00496 "," 149,146 "," 149,911 "]}
+{"type":"row","cells":[" HC "," 1,240,417 "," 1,246,588 "," 1.00497 "," 155,053 "," 155,849 "]}
+{"type":"row","cells":[" HD "," 1,102,528 "," 1,107,822 "," 1.00480 "," 137,816 "," 138,503 "]}
+{"type":"row","cells":[" HV "," 1,291,907 "," 1,298,421 "," 1.00504 "," 161,489 "," 162,328 "]}
+{"type":"row","cells":[" VD "," 1,142,297 "," 1,147,888 "," 1.00490 "," 142,788 "," 143,511 "]}
+{"type":"row","cells":[" CVD "," 1,378,414 "," 1,385,326 "," 1.00501 "," 172,302 "," 173,191 "]}
+{"type":"row","cells":[" HCD "," 1,332,815 "," 1,339,487 "," 1.00501 "," 166,602 "," 167,462 "]}
+{"type":"row","cells":[" HCV "," 1,484,100 "," 1,491,706 "," 1.00513 "," 185,513 "," 186,488 "]}
+{"type":"row","cells":[" HVD "," 1,428,297 "," 1,435,690 "," 1.00518 "," 178,538 "," 179,487 "]}
+{"type":"row","cells":[" HCVD "," 1,609,731 "," 1,618,250 "," 1.00529 "," 201,217 "," 202,307 "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"FP16 active"}
+{"type":"break"}
+{"type":"columns","cells":[" Active set "," Minimum bits "," Packed bits "," Ratio "," Minimum whole bytes "," Framed bytes "]}
+{"type":"alignment","cells":[":--","--:","--:","--:","--:","--:"]}
+{"type":"row","cells":[" C "," 36,268 "," 36,688 "," 1.01158 "," 4,534 "," 4,611 "]}
+{"type":"row","cells":[" D "," 26,924 "," 27,214 "," 1.01077 "," 3,366 "," 3,427 "]}
+{"type":"row","cells":[" H "," 45,724 "," 46,237 "," 1.01122 "," 5,716 "," 5,805 "]}
+{"type":"row","cells":[" V "," 42,097 "," 42,588 "," 1.01166 "," 5,263 "," 5,349 "]}
+{"type":"row","cells":[" CD "," 45,825 "," 46,349 "," 1.01144 "," 5,729 "," 5,819 "]}
+{"type":"row","cells":[" CV "," 56,284 "," 56,910 "," 1.01112 "," 7,036 "," 7,139 "]}
+{"type":"row","cells":[" HC "," 58,719 "," 59,399 "," 1.01158 "," 7,340 "," 7,450 "]}
+{"type":"row","cells":[" HD "," 51,542 "," 52,139 "," 1.01158 "," 6,443 "," 6,543 "]}
+{"type":"row","cells":[" HV "," 61,984 "," 62,672 "," 1.01110 "," 7,748 "," 7,859 "]}
+{"type":"row","cells":[" VD "," 54,266 "," 54,876 "," 1.01124 "," 6,784 "," 6,885 "]}
+{"type":"row","cells":[" CVD "," 67,165 "," 67,912 "," 1.01112 "," 8,396 "," 8,515 "]}
+{"type":"row","cells":[" HCD "," 64,053 "," 64,765 "," 1.01112 "," 8,007 "," 8,121 "]}
+{"type":"row","cells":[" HCV "," 72,980 "," 73,763 "," 1.01073 "," 9,123 "," 9,246 "]}
+{"type":"row","cells":[" HVD "," 70,022 "," 70,775 "," 1.01075 "," 8,753 "," 8,873 "]}
+{"type":"row","cells":[" HCVD "," 80,837 "," 81,791 "," 1.01180 "," 10,105 "," 10,250 "]}
+{"type":"break"}
+{"type":"text","text":"The storage minimum applies to a fixed field, given the output and shifts, over all compatible source tensors. It does not incorporate any distribution, registry, model file or weight sharing. A caller allowed to change the delivered numbers can use a different code."}

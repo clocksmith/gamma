@@ -1,0 +1,682 @@
+{"type":"document","version":1,"sha256":"f3c8b23339eb04c45de3aac77852ebdccedd67d9e543dcbeacf1e54a72b74830","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"enwiki9 Candidate Organization"}
+{"type":"break"}
+{"type":"text","text":"This project treats every compressor attempt as a candidate program with a"}
+{"type":"text","text":"tracked source contract, tracked metadata, and measured evidence. The goal is to"}
+{"type":"text","text":"make the candidate pool ready for open-ended search without allowing abandoned"}
+{"type":"text","text":"or undocumented experiments to pollute the active set."}
+{"type":"break"}
+{"type":"text","text":"For the broader project ownership map, active proof lane, and document routing,"}
+{"type":"text","text":"see `PROJECT_ORGANIZATION.md`. This file owns candidate lifecycle and evidence"}
+{"type":"text","text":"rules; it does not own the live cmix21 promotion queue or final proof claim."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Directory Contract"}
+{"type":"break"}
+{"type":"text","text":"Active candidates live under:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/enwiki9/programs/<candidate_id>/"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Every active candidate must have:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`program.py`: defines `compress(data: bytes) -> bytes` and `decompress(data: bytes) -> bytes`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`meta.json`: declares the candidate identity, provenance, dependencies, and genotype hints."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"An entry in `index.json`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"At least one valid roundtrip result before it can be used as training signal for search."}
+{"type":"break"}
+{"type":"text","text":"Generated and local-only artifacts stay outside the tracked candidate contract:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`projects/enwiki9/data/enwik9`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`projects/enwiki9/data/enwik9.zip`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`projects/enwiki9/build/`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`projects/enwiki9/results/`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`__pycache__/`"}
+{"type":"break"}
+{"type":"text","text":"Benchmark evidence is summarized in tracked reports and inventories instead of"}
+{"type":"text","text":"tracking every generated result file."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"External Source Boundary"}
+{"type":"break"}
+{"type":"text","text":"External compressor code must not remain as an undocumented untracked checkout."}
+{"type":"text","text":"Use one of these boundaries:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Direct vendoring: track the raw source files in the parent repository."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Submodule: track a fetchable commit through `.gitmodules`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Patch overlay: track the upstream commit plus a patch file that reconstructs"}
+{"type":"text","text":"  local modifications."}
+{"type":"break"}
+{"type":"text","text":"`external/fx2-cmix/` currently uses the patch overlay boundary:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`external/fx2-cmix.vendor.json` records upstream provenance."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`external/fx2-cmix.local.patch` records local source modifications."}
+{"type":"break"}
+{"type":"text","text":"This is a non-destructive holding pattern. It preserves local changes while"}
+{"type":"text","text":"leaving the nested checkout metadata intact. Convert it to direct vendoring only"}
+{"type":"text","text":"after deciding that the parent repository should own every raw `fx2-cmix` file."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Lifecycle"}
+{"type":"break"}
+{"type":"columns","cells":[" State "," Meaning "," Required action "]}
+{"type":"alignment","cells":["---","---","---"]}
+{"type":"row","cells":[" `draft` "," Source exists but the contract is incomplete. "," Add metadata and registry entry, or retire it. "]}
+{"type":"row","cells":[" `candidate` "," Contract is complete but benchmark evidence is missing. "," Run a same-scope roundtrip benchmark. "]}
+{"type":"row","cells":[" `active` "," Contract is complete and valid measured evidence exists. "," Eligible for search and crossover. "]}
+{"type":"row","cells":[" `measured_negative` "," Valid roundtrip loses on score but preserves distinct mechanism evidence. "," Keep as evidence; do not use as a winner. "]}
+{"type":"row","cells":[" `blocked_dependency` "," Contract exists but the local substrate is missing or broken. "," Fix dependency or retire. "]}
+{"type":"row","cells":[" `track_source_before_evolution` "," Source exists outside the safe Git boundary. "," Track or document source boundary before scoring. "]}
+{"type":"row","cells":[" `retired` "," Contract fails, roundtrip fails, or measured value is absent after audit. "," Keep only if documented as a negative result. "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence Basis"}
+{"type":"break"}
+{"type":"text","text":"Do not mix exact measurements with inherited or forecast frontier claims."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`measured`: exact `lib/driver.py` or equivalent same-scope result. It must"}
+{"type":"text","text":"  include `data_size`, archive bytes, counted program bytes, total S, roundtrip"}
+{"type":"text","text":"  status, and determinism status when available."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`inferred_frontier`: inherited or forecast rows. These may use measured"}
+{"type":"text","text":"  archive identity, measured program-size deltas, or calibrated full-corpus"}
+{"type":"text","text":"  forecasts, but they are not driver results at that scope."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`requires_driver_confirmation`: true whenever an inferred row is still"}
+{"type":"text","text":"  waiting for an exact same-scope run."}
+{"type":"break"}
+{"type":"text","text":"Packaging wins and model wins must be described separately. If archive bytes do"}
+{"type":"text","text":"not improve, the row is a container/program-size win, not an algorithmic"}
+{"type":"text","text":"compression improvement."}
+{"type":"break"}
+{"type":"text","text":"`candidate_audit.py` accepts both saved result JSON files and structured"}
+{"type":"text","text":"metadata evidence in `meta.json`. A metadata-backed gate must include a concrete"}
+{"type":"text","text":"scope, archive bytes, counted program bytes or total S, and either direct"}
+{"type":"text","text":"roundtrip/determinism fields or an inherited identity basis. Unstructured notes"}
+{"type":"text","text":"do not count as valid evidence."}
+{"type":"break"}
+{"type":"text","text":"For target accounting, run:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/frontier_target_report.py --target-percent 10.95"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The report ranks total projected `S = archive + program_size` and separates"}
+{"type":"field","key":"evidence quality","space":" ","value":"exact 1G, fx2-calibrated from exact 100M, fx2-calibrated from"}
+{"type":"text","text":"10M, generic forecasts, and speculative sub-10M extrapolations. A target hit is"}
+{"type":"text","text":"not a submission claim until an exact same-scope driver result confirms it."}
+{"type":"text","text":"Treat any 10M-calibrated target hit as a screening lead, especially when small"}
+{"type":"text","text":"sub-1M gates are mixed with inherited 10M metadata. Those rows choose the next"}
+{"type":"text","text":"locked experiment; they do not prove full-corpus performance."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Lane 0 Evidence Hygiene"}
+{"type":"break"}
+{"type":"text","text":"Lane 0 is the shared intake gate for the existing cleanup queue and every new"}
+{"type":"text","text":"Lane B candidate. It answers one question before a program can become a parent,"}
+{"type":"text","text":"control, or frontier point: does the candidate have a complete contract and"}
+{"type":"text","text":"valid same-scope evidence?"}
+{"type":"break"}
+{"type":"text","text":"Use the dry-run view first:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/candidate_triage.py --limit-candidates 10"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The dry-run reads `candidate_inventory.json`, selects `benchmark_or_retire`"}
+{"type":"text","text":"candidates by default, and prints the planned gated command sequence. It does not score or"}
+{"type":"text","text":"write metadata."}
+{"type":"break"}
+{"type":"text","text":"Before scoring, contract-only cleanup can validate the"}
+{"type":"text","text":"`program.py` API without compression:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/candidate_triage.py \\"}
+{"type":"code","text":"  --contract-check \\"}
+{"type":"code","text":"  --status benchmark_or_retire"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This check imports `program.py` in an isolated subprocess, matching"}
+{"type":"text","text":"`lib/driver.py` loader semantics. Do not replace this with AST-only inspection:"}
+{"type":"text","text":"many compact wrappers expose `compress` and `decompress` by unpacking a payload"}
+{"type":"text","text":"at import. To repair a false retired status after a loader change:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/candidate_triage.py \\"}
+{"type":"code","text":"  --contract-check \\"}
+{"type":"code","text":"  --update-meta \\"}
+{"type":"code","text":"  --restore-ok-status benchmark_or_retire \\"}
+{"type":"code","text":"  --candidate <candidate_id>"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Scoring requires an explicit bounded run:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/candidate_triage.py --run --limit-candidates 1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"To let the script update each candidate's `meta.json` with `lane0_triage`"}
+{"type":"text","text":"measurements and a proposed lifecycle status:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/candidate_triage.py --run --update-meta --limit-candidates 1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"When comparing against a baseline that already has deterministic same-scope"}
+{"type":"text","text":"evidence in result JSON or `meta.json`, add:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/candidate_triage.py \\"}
+{"type":"code","text":"  --run \\"}
+{"type":"code","text":"  --update-meta \\"}
+{"type":"code","text":"  --reuse-baseline-evidence \\"}
+{"type":"code","text":"  --baseline fx2_geometry_title_sort_dictcmix_xz_zlibpy_min_v1 \\"}
+{"type":"code","text":"  --candidate <candidate_id>"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"By default, `candidate_triage.py --run` runs each `lib/driver.py` gate directly."}
+{"type":"text","text":"To retain lock serialization, add `--respect-heavy-lock`. With that flag, the"}
+{"type":"text","text":"script runs each gate through:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"flock -n -E 75 /tmp/enwiki9-heavy.lock python3 projects/enwiki9/lib/driver.py ..."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"With `--respect-heavy-lock`, it also runs a process preflight before every gate"}
+{"type":"text","text":"using the heavy-process pattern `bench.py|lib/driver.py|cmix|qm_context|enwik9`."}
+{"type":"text","text":"If another scoring process is visible or the non-blocking lock is already owned,"}
+{"type":"text","text":"triage stops without launching a benchmark. A busy lock is treated as a"}
+{"type":"text","text":"transient scheduler block; `--update-meta` does not write candidate lifecycle"}
+{"type":"text","text":"changes for that lock-only outcome."}
+{"type":"break"}
+{"type":"text","text":"Default gates are:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"1 KiB deterministic roundtrip against `baseline_lzma`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"250000-byte deterministic roundtrip against the same baseline."}
+{"type":"break"}
+{"type":"text","text":"Outcomes:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Import, contract, roundtrip, or determinism failure: `retired`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Missing local substrate: `blocked_dependency`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Busy scoring slot: stop without changing candidate status."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Valid deterministic score win: `active`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Valid deterministic loser with useful evidence: `measured_negative`."}
+{"type":"break"}
+{"type":"text","text":"This is the pruning path for the `benchmark_or_retire` queue. It should run"}
+{"type":"text","text":"before any naming cleanup. Renaming should only touch candidates that Lane 0 has"}
+{"type":"text","text":"classified as `active`, `measured_negative`, or explicitly useful controls."}
+{"type":"break"}
+{"type":"text","text":"Current `benchmark_or_retire` cleanup should be consumed in mechanism groups:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`typed_opcode_custom`: opcode/typed-anchor candidates first, because they feed"}
+{"type":"text","text":"  Lane B structural-state extraction."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`schema_xml_title_lzma`: schema, title, and XML skeleton wrappers next,"}
+{"type":"text","text":"  because they are direct macro-residual controls."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`named_custom_family`: yellow_tucan and related standalone families, grouped"}
+{"type":"text","text":"  by shared mechanism."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`fx2_cmix_or_sidecar`: leave lock-heavy fx2/cmix wrappers to Lane A unless"}
+{"type":"text","text":"  Lane A explicitly asks for a cleanup gate."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`baseline_backend`: backend controls last."}
+{"type":"break"}
+{"type":"text","text":"The latest contract-only sweep found the remaining `benchmark_or_retire`"}
+{"type":"text","text":"wrappers import cleanly and expose both required callables. They still need"}
+{"type":"text","text":"locked roundtrip evidence before status changes."}
+{"type":"break"}
+{"type":"text","text":"Exact gates launched manually with `lib/driver.py` can be folded into a"}
+{"type":"text","text":"candidate contract without another benchmark run:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/record_driver_result.py <candidate_id> \\"}
+{"type":"code","text":"  --label 1m_driver_gate \\"}
+{"type":"code","text":"  --status active \\"}
+{"type":"code","text":"  --verdict \"Archive-positive exact 1M gate; promote to larger-scope screen.\""}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Lane B Core Tuning"}
+{"type":"break"}
+{"type":"text","text":"Core tuning candidates mutate the rebuilt `fx2-cmix` predictor rather than the"}
+{"type":"text","text":"outer wrapper. The current compile-time knobs are:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`FX2_MIXER_CONTEXT_LIMIT`: maximum learned contexts per mixer before falling"}
+{"type":"text","text":"  back to the shared base context."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`FX2_MIXER0_LR_SCALE`: layer-0 mixer learning-rate multiplier."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`FX2_MIXER1_LR_SCALE`: layer-1 mixer learning-rate multiplier."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`FX2_LSTM_LR_SCALE`: byte-mixer LSTM learning-rate multiplier."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`FX2_SSE_WR_SCALE_PPM`: integer parts-per-thousand scale for SSE write rates."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Residual Certificate Lane"}
+{"type":"break"}
+{"type":"text","text":"Residual candidates are only worth packaging after they satisfy a certificate"}
+{"type":"text","text":"gate. The target against the current calibrated production path is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"required_net_gain = 681,114 bytes = 5,448,912 bits"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Use this order:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Emit `FX2_RESIDUAL_ROW` traces from an unchanged-byte `fx2` run."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Run an oracle upper-bound scan for the proposed structural state family."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"If the oracle cannot clear the target after code/table cost, prune that state"}
+{"type":"text","text":"   family as `measured_negative` evidence."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"If the oracle can clear the target, build a causal extractor and score exact"}
+{"type":"text","text":"   residual gain with `fx2_residual_gain_certificate.py` or the shadow coder."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Package a decompressor candidate only after the causal extractor satisfies:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"residual_gain_bits - added_code_bits >= 5,448,912"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The first tested KT/APM coupling over `p_bucket,bit_pos,*` states is pruned from"}
+{"type":"text","text":"active search. It remains documented in `RESIDUAL_CERTIFICATE_REPORT.md`."}
+{"type":"break"}
+{"type":"text","text":"Use the package helper to build a normal candidate directory from those knobs:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/fx2_core_tune_package.py \\"}
+{"type":"code","text":"  --id fx2_core_tune_title_mctx20k_m0p95_m1p105_sse950_v1 \\"}
+{"type":"code","text":"  --mixer-context-limit 20000 \\"}
+{"type":"code","text":"  --mixer0-lr-scale 0.95 \\"}
+{"type":"code","text":"  --mixer1-lr-scale 1.05 \\"}
+{"type":"code","text":"  --sse-wr-scale-ppm 950 \\"}
+{"type":"code","text":"  --compiler g++"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The helper packages the tuned binary into the title-order wrapper template. It"}
+{"type":"text","text":"does not benchmark or promote the candidate. After creation, register and gate"}
+{"type":"text","text":"it through Lane 0 under `/tmp/enwiki9-heavy.lock`."}
+{"type":"break"}
+{"type":"text","text":"Core-tuning promotion is archive-first:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Same-scope archive bytes must improve against the parent/control."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Any program-size increase must be counted in `S`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Gains must hold when moving from the small gate to the next larger gate."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Deterministic roundtrip is mandatory."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Lane B Hybrid GEPA Ordering"}
+{"type":"break"}
+{"type":"text","text":"GEPA page-order work is a selector pipeline, not a score by itself. The hybrid"}
+{"type":"text","text":"screen combines deterministic feature enumeration with random mutation,"}
+{"type":"text","text":"crossover, and diversity selection over reversible order keys:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/page_order_gepa_hybrid.py \\"}
+{"type":"code","text":"  --limit 10000000 \\"}
+{"type":"code","text":"  --max-candidates 8000 \\"}
+{"type":"code","text":"  --top 60"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The screen does not run `cmix`, `xz`, `lzma`, `bench.py`, or `lib/driver.py`."}
+{"type":"text","text":"It ranks page-order genotypes using model-free adjacency continuity, so this"}
+{"type":"text","text":"work is safe while `/tmp/enwiki9-heavy.lock` is held by another scorer."}
+{"type":"break"}
+{"type":"text","text":"Promising genotypes become self-contained candidates through:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/fx2_gepa_order_package.py \\"}
+{"type":"code","text":"  --id fx2_gepa_template_topic_mh4_shape_dictcmix_zlibpy_v1 \\"}
+{"type":"code","text":"  --fields kind,template,topic,mh4,shape \\"}
+{"type":"code","text":"  --screen-json projects/enwiki9/results/page_order_gepa/hybrid_limit10000000_seed271828.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The package helper copies the counted backend assets and writes the reversible"}
+{"type":"text","text":"order key into the candidate payload. Register and gate the candidate through"}
+{"type":"text","text":"Lane 0 before promotion. GEPA screen rank is only admission evidence for exact"}
+{"type":"text","text":"measurement; it is never a Hutter score."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Retire Criteria"}
+{"type":"break"}
+{"type":"text","text":"Retire or repair a candidate when any of these are true:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`program.py` is missing."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`meta.json` is missing or its `id` does not match the directory name."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The candidate is absent from `index.json`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Source files are untracked."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No valid roundtrip evidence exists after an explicit benchmark or structured"}
+{"type":"text","text":"  inherited-identity proof."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"It duplicates another candidate without a measured improvement or a distinct mechanism."}
+{"type":"break"}
+{"type":"text","text":"Deletion is not the first step. First classify the candidate, preserve useful"}
+{"type":"text","text":"negative evidence in documentation, then remove or move the source only when the"}
+{"type":"text","text":"audit has a concrete reason."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"PGSG Mapping"}
+{"type":"break"}
+{"type":"text","text":"The Polymorphic Graph-Schema Genotype (PGSG) layer maps each compressor attempt"}
+{"type":"text","text":"onto a DAG-like candidate schema:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Nodes represent functional units: parser, transform, sort, sidecar, entropy"}
+{"type":"text","text":"  model, backend codec, dictionary, or parameter controller."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Edges represent byte streams, token streams, sidecars, receipts, dictionaries,"}
+{"type":"text","text":"  or execution dependencies."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Payloads carry continuous parameters, discrete options, and structural"}
+{"type":"text","text":"  subgraphs."}
+{"type":"break"}
+{"type":"text","text":"Recommended `meta.json` extension:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"json"}
+{"type":"code","text":"{"}
+{"type":"code","text":"  \"id\": \"example_candidate_v1\","}
+{"type":"code","text":"  \"description\": \"short mechanism description\","}
+{"type":"code","text":"  \"added\": \"2026-06-07\","}
+{"type":"code","text":"  \"deps\": [],"}
+{"type":"code","text":"  \"status\": \"candidate\","}
+{"type":"code","text":"  \"family\": \"fx2_sidecar\","}
+{"type":"code","text":"  \"pgsg\": {"}
+{"type":"code","text":"    \"nodes\": ["}
+{"type":"code","text":"      {"}
+{"type":"code","text":"        \"id\": \"preprocess\","}
+{"type":"code","text":"        \"type\": \"transform\","}
+{"type":"code","text":"        \"payload\": {"}
+{"type":"code","text":"          \"discrete\": {\"mode\": \"byte_split\"},"}
+{"type":"code","text":"          \"continuous\": {},"}
+{"type":"code","text":"          \"structural\": {}"}
+{"type":"code","text":"        }"}
+{"type":"code","text":"      },"}
+{"type":"code","text":"      {"}
+{"type":"code","text":"        \"id\": \"backend\","}
+{"type":"code","text":"        \"type\": \"codec\","}
+{"type":"code","text":"        \"payload\": {"}
+{"type":"code","text":"          \"discrete\": {\"codec\": \"xz\"},"}
+{"type":"code","text":"          \"continuous\": {\"preset\": 9},"}
+{"type":"code","text":"          \"structural\": {}"}
+{"type":"code","text":"        }"}
+{"type":"code","text":"      }"}
+{"type":"code","text":"    ],"}
+{"type":"code","text":"    \"edges\": ["}
+{"type":"code","text":"      {\"from\": \"preprocess\", \"to\": \"backend\", \"stream\": \"payload\"}"}
+{"type":"code","text":"    ]"}
+{"type":"code","text":"  }"}
+{"type":"code","text":"}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The PGSG block is descriptive until the search runner consumes it. The audit"}
+{"type":"text","text":"tool does not require it yet, but every new candidate should include enough"}
+{"type":"text","text":"family and mechanism metadata to let a future graph search compare structure"}
+{"type":"text","text":"rather than just directory names."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Lane B Intake"}
+{"type":"break"}
+{"type":"text","text":"Lane B is reserved for novel mechanisms such as macro-residual edit scripts,"}
+{"type":"text","text":"layout grammar templates, page-order selectors, VM-trace sidecars, and online"}
+{"type":"text","text":"prefix dictionaries. Each new Lane B program starts with:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`status: \"candidate\"`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a complete `program.py`/`meta.json` contract"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a `pgsg` block that names the mechanism and backend"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"registration in `index.json`"}
+{"type":"break"}
+{"type":"text","text":"After creation, Lane B candidates use Lane 0 triage before promotion:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/candidate_triage.py --candidate <id>"}
+{"type":"code","text":"python3 projects/enwiki9/tools/candidate_triage.py --run --update-meta --candidate <id>"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Only `active` or `measured_negative` Lane B outputs should become named"}
+{"type":"text","text":"frontier points or parents for later search."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Typed-Anchor Handoff"}
+{"type":"break"}
+{"type":"text","text":"`opcode_typed_anchor_bitmix_v1` is the strongest current Lane B structural"}
+{"type":"text","text":"signal. Its standalone archive beats `baseline_lzma` at the 1M gate, but it is"}
+{"type":"text","text":"not an fx2-class backend. Treat it as a state extractor, not as a replacement"}
+{"type":"text","text":"compressor. The evidence says the extractor has real density; it does not say"}
+{"type":"text","text":"the rewritten opcode stream should be fed to fx2."}
+{"type":"break"}
+{"type":"text","text":"Generate the Lane A handoff report with:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/typed_anchor_signal_report.py --limit 1000000"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The report writes:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/enwiki9/lane_b_typed_anchor_handoff.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"It records both streams:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`opcode_stream_state`: the state shape used by the standalone physical opcode"}
+{"type":"text","text":"  preprocessor."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`raw_stream_state`: the state shape Lane A should prefer when porting to fx2,"}
+{"type":"text","text":"  because fx2 should preserve the original byte stream."}
+{"type":"break"}
+{"type":"field","key":"Port only the compact soft state","space":" ","value":"field, wiki mode, slot, page kind, byte"}
+{"type":"text","text":"class, and column bucket. Do not port the physical opcode rewrite, hard context"}
+{"type":"text","text":"XORs, chain-copy opcodes, or direct final-probability clamps. The first fx2"}
+{"type":"text","text":"candidate is `fx2_typed_anchor_soft_sse_v1`: a narrow SSE/APM-side coordinate"}
+{"type":"text","text":"keyed by prediction bucket, bit position, field, and slot. Promotion is based"}
+{"type":"text","text":"on archive-byte improvement against the same fx2 parent at matching scope."}
+{"type":"break"}
+{"type":"text","text":"Build the first candidate package after Lane A releases the scorer:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/fx2_core_tune_package.py \\"}
+{"type":"code","text":"  --id fx2_typed_anchor_soft_sse_v1 \\"}
+{"type":"code","text":"  --mixer-context-limit 8000 \\"}
+{"type":"code","text":"  --mixer0-lr-scale 1.0 \\"}
+{"type":"code","text":"  --mixer1-lr-scale 0.95 \\"}
+{"type":"code","text":"  --lstm-lr-scale 1.0 \\"}
+{"type":"code","text":"  --sse-wr-scale-ppm 1000 \\"}
+{"type":"code","text":"  --mixer-decay-t0 500000 \\"}
+{"type":"code","text":"  --mixer-decay-t1 3000000 \\"}
+{"type":"code","text":"  --mixer-decay-t2 16000000 \\"}
+{"type":"code","text":"  --mixer-decay-p0 1000000 \\"}
+{"type":"code","text":"  --mixer-decay-p1 600000 \\"}
+{"type":"code","text":"  --mixer-decay-p2 250000 \\"}
+{"type":"code","text":"  --mixer-decay-p3 125000 \\"}
+{"type":"code","text":"  --typed-anchor-soft-sse \\"}
+{"type":"code","text":"  --typed-anchor-soft-sse-weight 0.0002"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This compiles `FX2_STRUCT_SIDECAR=5`, which updates raw-stream state without"}
+{"type":"text","text":"activating the older hard context mutations or broad sidecar mixer set."}
+{"type":"break"}
+{"type":"text","text":"To build and gate this family through the standard locked promotion path, use:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/fx2_typed_anchor_soft_queue.py \\"}
+{"type":"code","text":"  --run \\"}
+{"type":"code","text":"  --gate-size 1024 \\"}
+{"type":"code","text":"  --gate-size 250000 \\"}
+{"type":"code","text":"  --gate-size 1000000 \\"}
+{"type":"code","text":"  --archive-ceiling 250000:<same-parent-250k-archive> \\"}
+{"type":"code","text":"  --archive-ceiling 1000000:<same-parent-1m-archive>"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Explicit mutations use:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"--spec ID:WEIGHT"}
+{"type":"code","text":"--spec ID:WEIGHT:MODE"}
+{"type":"code","text":"--spec ID:WEIGHT:MODE:MCTX:M0:M1:LSTM:SSEPPM:T0:T1:T2:P0:P1:P2:P3"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The queue always passes `--typed-anchor-soft-sse`; it is not a route for the"}
+{"type":"text","text":"physical opcode rewrite."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Shadow Residual-Coder Certificate"}
+{"type":"break"}
+{"type":"text","text":"Do not promote new structural side-state by intuition. The stronger proof path"}
+{"type":"text","text":"is an exact shadow arithmetic certificate:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/fx2_shadow_residual_coder.py \\"}
+{"type":"code","text":"  <fx2_residual_log> \\"}
+{"type":"code","text":"  --key p_bucket,bit_pos,field,mode \\"}
+{"type":"code","text":"  --fx2-decoder-bytes <counted_decoder_bytes> \\"}
+{"type":"code","text":"  --patch-bytes <parser_and_coder_patch_bytes> \\"}
+{"type":"code","text":"  --print-summary"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This consumes per-bit fx2 residual rows containing `bit` and `p1`. If a row has"}
+{"type":"text","text":"`corrected_p1`, that exact probability is encoded. Otherwise the tool builds a"}
+{"type":"text","text":"tiny causal KT table keyed by the requested state and blends it with fx2's"}
+{"type":"text","text":"probability. The table updates only after the current bit is encoded, so the"}
+{"type":"text","text":"model is decoder-realizable."}
+{"type":"break"}
+{"type":"text","text":"The certificate theorem is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"S_new <= |D_fx2| + |D_patch| + exact_shadow_arithmetic_bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"`fx2_residual_gain_certificate.py` remains useful for log-loss screening."}
+{"type":"text","text":"`fx2_shadow_residual_coder.py` is stricter: it includes integer probability"}
+{"type":"text","text":"quantization, coder finalization overhead, cold-start cost, and finite decoder"}
+{"type":"text","text":"byte accounting. It labels a 10.95 result constructive only when the trace"}
+{"type":"text","text":"covers the asserted target stream and decoder bytes are supplied."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Manifold Outer SSE Search"}
+{"type":"break"}
+{"type":"text","text":"The current structural route is `fx2__manifold_outer_sse__sphere_torus_residual__v01`."}
+{"type":"text","text":"It treats stochastic search as an offline discovery step only. The online"}
+{"type":"text","text":"candidate must collapse to a fixed-point integer projection and a tiny causal"}
+{"type":"text","text":"outer SSE/APM table keyed by:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"p_bucket,bit_pos,manifold_bucket"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Generate raw residual rows with `FX2_RESIDUAL_LOG=1` and"}
+{"type":"text","text":"`FX2_STRUCT_SIDECAR=1`. The residual logger now emits causal page-manifold"}
+{"type":"text","text":"fields including `page_bucket`, `category_state`, `template_arg`,"}
+{"type":"text","text":"`link_recency`, `title_hash`, `template_hash`, `link_hash`, `entity_hash`,"}
+{"type":"text","text":"`word_hash`, and `pair_sig`. These are observational only; they must not alter"}
+{"type":"text","text":"baseline archive bytes."}
+{"type":"break"}
+{"type":"text","text":"Run the offline projection search with:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/fx2_manifold_outer_sse_search.py \\"}
+{"type":"code","text":"  <fx2_stderr_residual_log> \\"}
+{"type":"code","text":"  --output projects/enwiki9/results/fx2_manifold_outer_sse/search.json \\"}
+{"type":"code","text":"  --train-bytes <heldout_start_byte> \\"}
+{"type":"code","text":"  --trials 32 \\"}
+{"type":"code","text":"  --sphere-bins 4,8 \\"}
+{"type":"code","text":"  --torus-bins 4,8 \\"}
+{"type":"code","text":"  --pos-shifts 8,10,12 \\"}
+{"type":"code","text":"  --blend-ppm 25000,50000,125000 \\"}
+{"type":"code","text":"  --shadow-top 3 \\"}
+{"type":"code","text":"  --print-summary"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Promote only if exact shadow arithmetic, not just log-loss, shows enough"}
+{"type":"text","text":"out-of-sample slope to plausibly pay:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"archive_saved - program_added >= 681114 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Current evidence from `manifold_rich_64k_v1` is negative for the first"}
+{"type":"text","text":"KT/APM-style manifold form. The rich logger emitted the intended causal fields,"}
+{"type":"text","text":"and the focused split search found a tiny held-out qbit gain, but exact shadow"}
+{"type":"text","text":"arithmetic lost bytes:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"trace: projects/enwiki9/results/fx2_residual_probe/manifold_rich_64k_v1/stderr.log"}
+{"type":"code","text":"search: projects/enwiki9/results/fx2_residual_probe/manifold_rich_64k_v1/manifold_outer_sse_search_heldout_shadow.json"}
+{"type":"code","text":"rows: 120000"}
+{"type":"code","text":"best held-out proxy gain: 1.033203125 bytes"}
+{"type":"code","text":"exact full-prefix shadow result: baseline 5616 bytes, shadow 5620 bytes, net -4 bytes"}
+{"type":"code","text":"exact held-out shadow result: baseline 2720 bytes, shadow 2719 bytes, net +1 byte"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Do not package this projection. Its post-warm-up slope is real but too small:"}
+{"type":"text","text":"6 held-out bits across 54464 held-out rows is below the 10.95 requirement. The"}
+{"type":"field","key":"usable result is the apparatus","space":" ","value":"richer causal residual logging, fixed-point"}
+{"type":"text","text":"manifold projection search, exact shadow arithmetic, held-out shadow reranking,"}
+{"type":"text","text":"and a dormant C++ hook. The next manifold attempt must optimize against exact"}
+{"type":"text","text":"shadow bytes directly or use a different correction form."}
+{"type":"break"}
+{"type":"text","text":"The residual-bias correction is stronger than KT because it preserves fx2's"}
+{"type":"text","text":"base probability and learns only the signed residual. Low-cardinality bias"}
+{"type":"text","text":"search is exact-positive, but still too weak:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"search: projects/enwiki9/results/fx2_residual_probe/manifold_rich_64k_v1/manifold_outer_sse_search_bias_lowcard_full64k.json"}
+{"type":"code","text":"rows: 301808"}
+{"type":"code","text":"best exact full-prefix result: +62 bits"}
+{"type":"code","text":"best exact held-out result: +3 bits over 39664 held-out rows"}
+{"type":"code","text":"status: apparatus-positive, not candidate-positive"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The C++ hook supports this form with `FX2_MANIFOLD_CORRECTION_BIAS=1`, and the"}
+{"type":"text","text":"package helper exposes it as:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/fx2_core_tune_package.py \\"}
+{"type":"code","text":"  --id fx2__manifold_outer_sse__lowcard_bias__v01 \\"}
+{"type":"code","text":"  --manifold-outer-sse \\"}
+{"type":"code","text":"  --manifold-correction bias \\"}
+{"type":"code","text":"  --manifold-p-buckets 16 \\"}
+{"type":"code","text":"  --manifold-sphere-bins 4 \\"}
+{"type":"code","text":"  --manifold-torus-bins 4 \\"}
+{"type":"code","text":"  --manifold-blend-ppm 50000"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Do not gate that package until a larger residual trace shows target-scale"}
+{"type":"text","text":"exact shadow slope. The current signal projects below the 681114-byte debt."}
+{"type":"break"}
+{"type":"text","text":"Typed-anchor context modes are:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`0`: prediction bucket, bit context, field, slot"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`1`: prediction bucket, bit context, field, XML/wiki mode"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`2`: prediction bucket, bit context, word-length bucket, byte class"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`3`: prediction bucket, bit context, field, word-length bucket, byte class"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`4`: compact combined field, slot, mode, page kind, byte class, column bucket"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`5`: prediction bucket, bit context, field only"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`6`: prediction bucket, bit context, XML/wiki mode only"}
+{"type":"break"}
+{"type":"text","text":"Prefer modes `6` and `5` before retesting combined states. The first soft-SSE"}
+{"type":"text","text":"pass showed that combined typed-anchor coordinates can be valid and"}
+{"type":"text","text":"deterministic while still missing archive ceilings; isolated states test whether"}
+{"type":"text","text":"the signal survives without fragmenting the parent model."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Projection Rule"}
+{"type":"break"}
+{"type":"text","text":"Treat enwik9 as structured data projected onto a flat byte stream. Do not split"}
+{"type":"text","text":"primary model history with hard context mutations unless the archive bytes prove"}
+{"type":"text","text":"the split is worth the lost continuity. Prefer transformations that preserve"}
+{"type":"text","text":"the original stream or derive state from bytes already visible to both encoder"}
+{"type":"text","text":"and decoder:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Static or learned residual streams must be reversible and byte-exact."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Page or layout reordering must carry explicit order cost in the archive."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Mixer side state should be additive or softly gated, not a destructive hash"}
+{"type":"text","text":"  replacement."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every extra coordinate system must pay for its counted source bytes at the"}
+{"type":"text","text":"  same data scope."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Macro-Residual Token Search"}
+{"type":"break"}
+{"type":"text","text":"Static macro tables saturate at small table sizes, so token additions must be measured"}
+{"type":"text","text":"instead of guessed. Use the locked helper against a parent program that exposes"}
+{"type":"text","text":"its byte macro list as `S`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/macro_token_search.py \\"}
+{"type":"code","text":"  --parent xml_scaffold__macro_residual__wiki_layout__lzma_extreme__min__v03 \\"}
+{"type":"code","text":"  --limit 1000000 \\"}
+{"type":"code","text":"  --greedy"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The helper acquires `/tmp/enwiki9-heavy.lock` before running LZMA evaluations."}
+{"type":"text","text":"Rows are sorted by estimated net score delta (`archive_delta +"}
+{"type":"text","text":"source_cost_hint`). Greedy mode re-evaluates remaining tokens after each"}
+{"type":"text","text":"accepted addition so interacting tokens are measured against the updated table."}
+{"type":"text","text":"Only tokens whose archive savings exceed their added source bytes should become"}
+{"type":"text","text":"a new candidate table."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Audit Command"}
+{"type":"break"}
+{"type":"text","text":"Run:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/candidate_audit.py --write"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This refreshes:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`projects/enwiki9/candidate_inventory.json`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`projects/enwiki9/CANDIDATE_INVENTORY.md`"}
+{"type":"break"}
+{"type":"text","text":"Use the inventory before staging or deleting candidates. The action list tells"}
+{"type":"text","text":"you which candidates are active, which need benchmark evidence, which have"}
+{"type":"text","text":"untracked source, and which should be retired or repaired."}

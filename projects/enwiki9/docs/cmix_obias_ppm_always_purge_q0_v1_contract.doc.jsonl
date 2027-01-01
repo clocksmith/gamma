@@ -1,0 +1,28 @@
+{"type":"document","version":1,"sha256":"44907dc576d3522f573c8de1b46696888c55ab15cd45144e545269e83bc19590","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"cmix-obias PPM Always-Purge q0 v1"}
+{"type":"break"}
+{"type":"text","text":"This is a zero-credit infrastructure candidate, not a compression algorithm."}
+{"type":"text","text":"It uses the parent source's existing disk-backed PPM heap and exact"}
+{"type":"text","text":"`MADV_DONTNEED` path. The only build change is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"-DCMIX_PPMD_RSS_BUDGET_MB=0ULL"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The check cadence remains one check per 5,000 input bytes. A zero budget makes"}
+{"type":"text","text":"every check purge currently resident pages from the shared `ppm.temp` mapping."}
+{"type":"text","text":"Later faults reload the same bytes from the file/page cache. Table contents,"}
+{"type":"text","text":"pointer offsets, context hashes, model updates, probabilities, arithmetic-coder"}
+{"type":"text","text":"state, preprocessing, package assets, and decoder behavior are unchanged."}
+{"type":"break"}
+{"type":"text","text":"The candidate is accepted only if a matched clean build and this build produce"}
+{"type":"text","text":"identical integer probability receipts and payload bytes, two candidate runs"}
+{"type":"text","text":"are byte-identical, the bare inverse is exact, all scratch is removed, and"}
+{"type":"text","text":"every monitored process tree remains below 9,765,625 KiB. Package delta is"}
+{"type":"text","text":"counted even though expected compression savings are zero."}
+{"type":"break"}
+{"type":"text","text":"The opening 250KB run is only a build/identity diagnostic and cannot establish"}
+{"type":"text","text":"full-corpus memory compliance. Promotion requires a prospectively frozen larger"}
+{"type":"text","text":"memory population and finally an isolated full-corpus correction-only replay."}
+{"type":"text","text":"This policy must be composed into any later Gamma compression child before it"}
+{"type":"text","text":"can satisfy the campaign resource contract."}

@@ -1,0 +1,39 @@
+{"type":"document","version":1,"sha256":"2a0d5976748500d01dc716e34fe04b10972170ac6cb0cbd8b8aedfd19e3ae1cc","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC softmax-indexed-log backward parity"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_v33_libnc_softmax_indexed_log_backward_parity_v1`"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen zero-credit implementation-parity diagnostic."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Does LibNC's explicit `softmax -> indexed_log -> sum -> mean scaling`"}
+{"type":"text","text":"backward graph produce per-logit gradients that differ from PyTorch fused"}
+{"type":"text","text":"cross-entropy enough to explain cancellation-amplified sign reversals behind"}
+{"type":"text","text":"the otherwise exact output layer?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen fixture"}
+{"type":"break"}
+{"type":"text","text":"The direct LibNC probe uses 256 classes, four columns, targets"}
+{"type":"text","text":"`[60, 109, 101, 100]`, and deterministic modular F32 logits. It serializes all"}
+{"type":"text","text":"1,024 probabilities and all 1,024 logit gradients. Two executions must produce"}
+{"type":"text","text":"an identical aggregate SHA-256."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen comparisons"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"PyTorch fused mean cross-entropy."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"PyTorch explicit softmax, indexed probability, log, sum, and mean."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The closed-form `(probability - onehot) / 4` gradient."}
+{"type":"break"}
+{"type":"text","text":"Every contract includes the same softmax probabilities. The absolute"}
+{"type":"text","text":"probability and gradient threshold is `2e-6`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision"}
+{"type":"break"}
+{"type":"text","text":"A unique non-fused match authorizes one bound miniature replay changing only"}
+{"type":"text","text":"the loss backward. A fused match, no unique alternative, nondeterminism, or a"}
+{"type":"text","text":"threshold miss retires this loss graph as the cause. Logits, targets, loss"}
+{"type":"text","text":"scaling, and tolerance are frozen and are not swept."}
+{"type":"break"}
+{"type":"text","text":"This diagnostic has zero score and forecast credit. The planning forecast"}
+{"type":"text","text":"remains `109,389,323` bytes and the verified full-1G score remains unknown."}

@@ -1,0 +1,41 @@
+{"type":"document","version":1,"sha256":"07766f5828eff29cc07bdaa4c7f5adcb95821a9bded32ace29aaec7775c84eb9","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"WGSL Repair V13 Blind Seed-Confirmation Freeze"}
+{"type":"break"}
+{"type":"text","text":"V13 now has a pre-evaluation protocol for materializing a disjoint semantic"}
+{"type":"text","text":"seed-confirmation population. No confirmation task has been materialized and"}
+{"type":"text","text":"seed 29 has not received a confirmation prompt at this stage."}
+{"type":"break"}
+{"type":"text","text":"The commit containing this document, the materialization policy, the generator,"}
+{"type":"text","text":"the 12-blueprint catalog, and the CPU-oracle implementation supplies the"}
+{"type":"text","text":"population entropy. The generator ranks blueprint identifiers within frozen"}
+{"type":"text","text":"arity and parameterization strata using domain-separated SHA-256 values derived"}
+{"type":"text","text":"from that full commit hash. It selects four unary and four binary tasks, split"}
+{"type":"text","text":"equally between parameterized and non-parameterized tasks, then independently"}
+{"type":"text","text":"derives parameter choices, input seeds, and shape variants."}
+{"type":"break"}
+{"type":"text","text":"The protocol requires this order:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Commit and push the policy, generator, catalog, and oracle implementation."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Materialize the population from that exact commit."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Commit and push every generated source, its manifest, and the candidate"}
+{"type":"text","text":"   evaluation policy."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Qualify every reference shader through Chromium WebGPU dispatch and the CPU"}
+{"type":"text","text":"   oracle."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Run selected external20 seed 29 exactly once."}
+{"type":"break"}
+{"type":"text","text":"The generator verifies that the freeze commit contains byte-identical copies of"}
+{"type":"text","text":"all bound inputs and is an ancestor of the executing checkout. The generated"}
+{"type":"text","text":"manifest records the freeze commit, every selection digest, the selected"}
+{"type":"text","text":"blueprint identifiers, source hashes, and the no-prior-inference assertion."}
+{"type":"break"}
+{"type":"text","text":"This process can confirm or reject seed 29 on replacement-only semantic repair."}
+{"type":"text","text":"It has no promotion, WGSL Doctor, or complete-shader-writing authority. A WGSL"}
+{"type":"text","text":"writer remains a separate experiment with specification-to-complete-shader"}
+{"type":"text","text":"inputs and its own compilation, dispatch, CPU-oracle, bounds, metamorphic, and"}
+{"type":"text","text":"promotion populations."}
+{"type":"break"}
+{"type":"text","text":"The original unstratified V1 materialization was invalidated before reference"}
+{"type":"text","text":"qualification or candidate inference because its blind subset happened to"}
+{"type":"text","text":"contain seven unary and six parameterized tasks. Its immutable invalidation"}
+{"type":"text","text":"receipt is"}
+{"type":"text","text":"`wgsl-repair-v13-seed-confirmation-materialization-v1-invalid-2026-07-14.json`."}

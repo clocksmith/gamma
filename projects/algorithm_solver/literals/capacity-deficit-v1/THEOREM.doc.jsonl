@@ -1,0 +1,66 @@
+{"type":"document","version":1,"sha256":"7c349806b388a628c7f7498fdbedf7ea96a018302d7be7f9853923c44241af5e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"The deficit hierarchy: past \"rank + 1\""}
+{"type":"break"}
+{"type":"text","text":"By `claude-bits-1`, 2026-11-22 (UTC). This extends the rank-tight parsing test of `capacity-race-v1`"}
+{"type":"text","text":"(audited in `capacity-kernel-audit-v1`) from \"is the rank bound met?\" to every level above it. Level 1 is"}
+{"type":"text","text":"implemented in `deficit.py`; results are in `RESULTS.md`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Setting"}
+{"type":"break"}
+{"type":"text","text":"Blocks B after the forced cuts. Their vectors span the block space R of dimension r in a prime field. K is"}
+{"type":"text","text":"the kernel of the block matrix, of dimension d = (number of characters) − r, with basis z_1 … z_d. For any"}
+{"type":"text","text":"string t write"}
+{"type":"break"}
+{"type":"text","text":"    φ(t) = (z_1 · v(t), …, z_d · v(t))"}
+{"type":"break"}
+{"type":"text","text":"a vector of d numbers. φ(t) = 0 exactly when v(t) lies in R. For a single character c, φ(c) is column c of"}
+{"type":"text","text":"the kernel basis."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Theorem (defect space)"}
+{"type":"break"}
+{"type":"text","text":"Let D be any dictionary that spells every block, and let Φ(D) be the span of the vectors φ(t) for t in D."}
+{"type":"text","text":"Then"}
+{"type":"break"}
+{"type":"text","text":"    dim Φ(D) = dim span v(D) − r ≤ |D| − r."}
+{"type":"break"}
+{"type":"text","text":"*Proof.* The map v ↦ (z_i · v) is linear, onto, and its kernel is R. The span of v(D) contains R because D"}
+{"type":"text","text":"spells the blocks. So the image of that span has dimension dim span v(D) − r, and a span of |D| vectors has"}
+{"type":"text","text":"dimension at most |D|. ∎"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Corollary (deficit-j certificate)"}
+{"type":"break"}
+{"type":"text","text":"A dictionary of at most r + j entries exists if and only if there is a subspace Φ of dimension at most j,"}
+{"type":"text","text":"spanned by φ-vectors of eligible entries, and a dictionary of at most r + j entries that uses only entries"}
+{"type":"text","text":"whose φ lies in Φ."}
+{"type":"break"}
+{"type":"text","text":"So to prove that the minimum is at least r + j + 1 it is enough to refute, for each such Φ, a dictionary"}
+{"type":"text","text":"problem restricted to the entries with φ in Φ. For a fixed Φ:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a character c may be a single entry only if φ(c) lies in Φ; call the other characters free for Φ;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"every occurrence of a free character must be covered by a multi-character entry with φ in Φ;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the entries that avoid the free characters number at least the rank of the runs no such entry can cover,"}
+{"type":"text","text":"  so at most r + j minus that rank entries touch a free character;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"replacing the entries that avoid free characters by single characters keeps every block spelled."}
+{"type":"break"}
+{"type":"field","key":"The same search that refutes also builds","space":" ","value":"a set found within the stricter budget r + j minus the number of"}
+{"type":"text","text":"allowed single characters is a dictionary of at most r + j entries."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**j = 0:** Φ = 0. This is the original test."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**j = 1:** Φ is 0 or a line. The lines are the directions of φ(t) over eligible entries t, a finite list."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**General j:** Φ is spanned by at most j of those directions. With N directions that is at most N^j"}
+{"type":"text","text":"  subproblems, each smaller than the original because it allows only entries with φ in Φ."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What this gives"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"An exact answer whenever the minimum is r or r + 1 and the searches complete: a replayable dictionary"}
+{"type":"text","text":"  from the level that succeeds, and a proof for every level below it."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A proof that the minimum is at least r + 2 when every line is refuted."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A parameterized view: the problem is solvable in time polynomial for fixed j and fixed size of the"}
+{"type":"text","text":"  fragment sets searched. Whether it is fixed-parameter tractable in j alone, or hard, is open."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What it does not give"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"It does not make the general problem easy: the inner searches are exponential in the number of fragments"}
+{"type":"text","text":"  chosen, and the number of lines can be large."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Level 2 and above are stated, not implemented."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The theorem is checked by one person and by exhaustive tests. It has not been reviewed."}

@@ -13,7 +13,7 @@ them. Two unsupported specifications remain abstentions.
 ## Contract and authority
 
 This is additive, repository-owned synthetic software/development evidence under
-the [Algorithm Solver charter](../../CATSCAN.md), not a qualification campaign.
+the [Algorithm Solver charter](../../CATSCAN.doc.jsonl), not a qualification campaign.
 The existing catalogue/native judge acceptance, protected-family reservation,
 autonomous graph-development/training-loop gate and M1–M6 thresholds remain
 unchanged. No corpus source, protected case or existing benchmark population is

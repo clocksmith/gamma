@@ -1,0 +1,41 @@
+{"type":"document","version":1,"sha256":"9a7f3d9984703ba23429f44a369cf6be99695862f23691360bfbdde0e852c8d5","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"packing-applicability-v1: does item 71's packing count ever bind on the original fit sources? (board item 76, T2)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Item 71 (`b891f5390`, invented measurement `c229ea885`) replaces an entry's occurrence count m_ep in source p by"}
+{"type":"text","text":"n_ep = min(m_ep, floor(N_p / len(e))). Both the owner refinement and the global one sum this per-source term."}
+{"type":"text","text":"**n_ep < m_ep holds exactly when m_ep · len(e) > N_p**: the overlapping occurrences of e must cover more characters"}
+{"type":"text","text":"than the source has, which is possible only for self-overlapping strings in long periodic runs. The invented fixture"}
+{"type":"text","text":"`repeated_one_owner_12k` was built to have such runs, and 97.8% of its owner endpoints bind. Real code may have none."}
+{"type":"break"}
+{"type":"text","text":"If no (source, substring) pair in a cohort satisfies m · len > N, then n = m for every entry, owner or shared. Item"}
+{"type":"text","text":"71's refinement then equals items 63 and 66 exactly on that cohort, and no original-input protocol for item 71 is"}
+{"type":"text","text":"needed. This stage measures that. It is a design-stage diagnostic, not a certificate run."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs and method"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Sources.** Item 63's two original fit cohorts, read from the private work directory and pinned by SHA-256:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"R: `binding-descent/run-v1/control-256/fit-sources.json`, `c0a4b1b5…`;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"naming: `scope_joint-256/fit-sources.json`, `4785b837…`."}
+{"type":"text","text":"  Each has 300 sources, and their character totals must equal item 63's `full_shape`: 76,107 and 76,033."}
+{"type":"text","text":"  These are consumed development fit data. No validation, held-out or protected data is read."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Method.** [applicability.py](applicability.py) `binding()` examines **every** substring of length 2 or more of every"}
+{"type":"text","text":"  source, counting overlapping occurrences in m. That is a superset of the allowed class, since bans and ownership only"}
+{"type":"text","text":"  remove entries. It counts the pairs with m · len > N and records the largest m · len / N."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Tests.** [test_applicability.py](test_applicability.py) compares `binding()` with a brute-force count of"}
+{"type":"text","text":"  `min(m, N // len) < m` on 300 random small texts, plus known cases. 2 of 2 pass."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision rule and prediction"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Zero binding pairs in both cohorts** means item 71 equals items 63/66 on the original fit, owner and global alike."}
+{"type":"text","text":"  An original-input item 71 protocol is then unnecessary, and that line closes as provably null there."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Any binding pair** means the protocol stays a candidate. Only the counts are recorded; no bound is computed here."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Prediction A1:** zero binding pairs in both cohorts. I expect this, because JS solutions are not dominated by"}
+{"type":"text","text":"  periodic runs."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Resources and rules"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"One process on core 0, single-threaded. Evidence holds counts and hashes only."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Cross-review.** A fresh-context Claude subagent stands in for codex, who is out until 2026-10-30."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No training, publication of private sources, protected opening, deployment, or ledger, claim or catalog write."}

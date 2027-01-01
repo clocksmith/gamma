@@ -1,0 +1,146 @@
+{"type":"document","version":1,"sha256":"277342e357452085d2abbf2636ba553e9bf8cf9701d4372a5729c2dcd558ebc0","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Lane 0: fx2-cmix Public Reproduction"}
+{"type":"break"}
+{"type":"text","text":"Lane 0 is a control lane, not an optimization lane. Its job is to reproduce the"}
+{"type":"text","text":"published fx2-cmix package path on the local enwik9 file so later full-corpus"}
+{"type":"text","text":"claims have a known-good reference."}
+{"type":"break"}
+{"type":"text","text":"Public target recorded by the upstream repository:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Program: `fx2-cmix`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Total score: `110793128`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`archive9` size: `110351665`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Counted executable size: `441463`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Reported RAM max: `9523660 KiB`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Current Preflight State"}
+{"type":"break"}
+{"type":"text","text":"Latest lock-safe preflight command:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/fx2_public_repro_queue.py --preflight"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Current facts:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`projects/enwiki9/data/enwik9` exists at `1,000,000,000` bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Corpus SHA-256 is"}
+{"type":"text","text":"  `159b85351e5f76e60cbe32e04c677847a9ecba3adc79addab6f4c6c7aa3744bc`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`projects/enwiki9/external/fx2-cmix` exists."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Root binary `external/fx2-cmix/cmix` exists at `379,312` bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Dictionary `external/fx2-cmix/dictionary/english.dic` exists."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Article-order asset"}
+{"type":"text","text":"  `external/fx2-cmix/src/readalike_prepr/data/new_article_order` exists."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Build script `external/fx2-cmix/build_and_construct_comp.sh` exists."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exact upstream package `external/fx2-cmix/run/cmix` is absent."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Candidate root-binary control package"}
+{"type":"text","text":"  `programs/fx2cmix_public_repro_v1/cmix` exists at `680,876` bytes with"}
+{"type":"text","text":"  SHA-256 `6fdccda4b637dc07160378df82d96957db8e32e932152856d99feb664b987590`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Required exact-build tools reported absent: `clang++-17`,"}
+{"type":"text","text":"  `llvm-profdata-17`, `upx-ucl`."}
+{"type":"break"}
+{"type":"text","text":"Interpretation:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Lane 0 can validate local control packaging from the root binary. The control"}
+{"type":"code","text":"is `239,413` bytes larger than the public `441,463`-byte executable, so it"}
+{"type":"code","text":"cannot claim exact public executable-size reproduction until the upstream"}
+{"type":"code","text":"package or equivalent build-tool path is present and counted."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This lane must stay separate from:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Lane 1: experimental `cmix21` memory shaping."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Lane 2: residual, embedding-teacher, manifold, or soft-state probes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"No Exact Top-Three Prefix Matrix"}
+{"type":"break"}
+{"type":"text","text":"This checkout does not contain a clean exact `1M`/`10M` calibration matrix for"}
+{"type":"text","text":"the three published submission programs. In particular:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the local `fx2-cmix` lane has source and a `680,876`-byte control package,"}
+{"type":"text","text":"  but not the exact public `441,463`-byte executable package;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"an exact upstream `fx-cmix` submission package is not present as its own"}
+{"type":"text","text":"  local lane;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"an exact upstream `fast cmix` submission package is not present as its own"}
+{"type":"text","text":"  local lane."}
+{"type":"break"}
+{"type":"text","text":"Local `fx2cmix_recovered_*`, cmix21, geometry-order, and core-tune prefix rows"}
+{"type":"text","text":"are derivative experiments. They must not be labeled as exact prefix results"}
+{"type":"text","text":"for the published top-three submissions. The absence is not repaired by"}
+{"type":"text","text":"running the public fx2 full-corpus-specialized path on an arbitrary prefix."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Why Prefix Gates Are Invalid Here"}
+{"type":"break"}
+{"type":"text","text":"The upstream `cmix -e` path is specialized for full enwik9. It uses fixed"}
+{"type":"text","text":"split/reorder constants and a fixed article-order asset, then emits a"}
+{"type":"text","text":"self-extracting `archive9` binary. A 1K, 250K, 1M, or 10M prefix does not"}
+{"type":"text","text":"exercise the same package path and can fail for reasons unrelated to the public"}
+{"type":"text","text":"submission."}
+{"type":"break"}
+{"type":"text","text":"Lane 0 therefore has two valid stages:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Preflight: verify data size/hash, source checkout, package asset, and target"}
+{"type":"text","text":"   accounting."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Full reproduction: run `cmix -e`, execute `archive9`, verify restored bytes,"}
+{"type":"text","text":"   record archive size, program size, score, hashes, and RSS guard output."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Commands"}
+{"type":"break"}
+{"type":"text","text":"Preflight:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/fx2_public_repro_queue.py --preflight"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Attempt the exact upstream build path:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/fx2_public_repro_queue.py --build-upstream"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This command is expected to report `missing_exact_build_tools` unless"}
+{"type":"text","text":"`clang++-17`, `llvm-profdata-17`, and `upx-ucl` are available. A clean public"}
+{"type":"text","text":"reproduction should use the package emitted at"}
+{"type":"text","text":"`projects/enwiki9/external/fx2-cmix/run/cmix`."}
+{"type":"break"}
+{"type":"text","text":"Prepare the candidate package after the upstream `run/cmix` package exists:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/fx2_public_repro_queue.py --prepare"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"If the exact upstream package is absent, a local control package can be assembled"}
+{"type":"text","text":"from `projects/enwiki9/external/fx2-cmix/cmix`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/fx2_public_repro_queue.py --prepare-from-root-binary"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"That control validates the `-e/archive9` machinery, but it is not an exact"}
+{"type":"text","text":"public executable-size reproduction unless the reported package size matches the"}
+{"type":"text","text":"upstream target."}
+{"type":"break"}
+{"type":"text","text":"This command invokes cmix to compress package assets, so the helper now holds"}
+{"type":"text","text":"`/tmp/enwiki9-heavy.lock` and refuses to run while an active scorer owns the"}
+{"type":"text","text":"lock."}
+{"type":"break"}
+{"type":"text","text":"Run the guarded full reproduction:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/fx2_public_repro_queue.py --run-guarded"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The guarded runner enforces the official decimal `10GB` ceiling as"}
+{"type":"text","text":"`9,765,625` KiB over aggregate process-tree RSS. Its terminal metadata record"}
+{"type":"text","text":"attaches the guard JSON to the full result rather than relying on a separate"}
+{"type":"text","text":"unlinked memory receipt."}
+{"type":"break"}
+{"type":"text","text":"The success condition is not a forecast. The result must prove:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"restored bytes equal `projects/enwiki9/data/enwik9`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`compressed_size` equals the emitted `archive9` bytes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`program_size` equals the counted fx2-cmix executable/package bytes for this"}
+{"type":"text","text":"  lane;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`hutter_score = compressed_size + program_size`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"aggregate process-tree RSS stayed at or below `9,765,625` KiB."}

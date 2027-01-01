@@ -1,0 +1,81 @@
+{"type":"document","version":1,"sha256":"a254d302372d3f44c8986b4f1d461b6cbe387353ba18141bed5393638e1667e2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Exact source and selection examples"}
+{"type":"break"}
+{"type":"field","key":"Before","space":" ","value":"the previously qualified readable source. After: a sequence of exact dictionary IDs that reconstructs precisely those same bytes. This experiment does not rewrite these sources. The listed packet bits include framing and byte padding; no operands are free."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Keys and Rooms — javascript"}
+{"type":"break"}
+{"type":"field","key":"Dictionary SHA-256","space":" ","value":"`ded93fc6e9aad026bce6088abbf6a1981accfc2eb2d739126866385789a5f41a`. Source SHA-256: `655ee684718dcea651407a4ab7db7240d75ed7e07ba5075ad2f156b2d6546584`."}
+{"type":"break"}
+{"type":"text","text":"22 selections × 6 = 132 selection bits; 4 padding bits; 328 framing bits; total 464 packet bits."}
+{"type":"break"}
+{"type":"text","text":"Before and exact decoded after:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"javascript"}
+{"type":"code","text":"function canReachAllRooms(roomKeys) {"}
+{"type":"code","text":"  const visitedRooms = Array(roomKeys.length).fill(false);"}
+{"type":"code","text":"  visitedRooms[0] = true;"}
+{"type":"code","text":"  const pendingRooms = [0];"}
+{"type":"code","text":"  let visitedCount = 1;"}
+{"type":"code","text":"  while ((pendingRooms.length > 0)) {"}
+{"type":"code","text":"    const roomIndex = pendingRooms.pop();"}
+{"type":"code","text":"    for (const nextRoom of roomKeys[roomIndex]) {"}
+{"type":"code","text":"      if ((!visitedRooms[nextRoom])) {"}
+{"type":"code","text":"        visitedRooms[nextRoom] = true;"}
+{"type":"code","text":"        visitedCount += 1;"}
+{"type":"code","text":"        pendingRooms.push(nextRoom);"}
+{"type":"code","text":"      }"}
+{"type":"code","text":"    }"}
+{"type":"code","text":"  }"}
+{"type":"code","text":"  return (visitedCount === roomKeys.length);"}
+{"type":"code","text":"}"}
+{"type":"code","text":"class Solution {"}
+{"type":"code","text":"  canVisitAllRooms(rooms) {"}
+{"type":"code","text":"    return canReachAllRooms(rooms);"}
+{"type":"code","text":"  }"}
+{"type":"code","text":"}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"After, dictionary IDs:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"json"}
+{"type":"code","text":"[59, 41, 54, 38, 49, 55, 26, 27, 19, 12, 11, 10, 24, 34, 57, 51, 62, 58, 35, 30, 57, 62]"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"All string values are in [javascript-6-small-statements/dictionary.json](profiles/javascript-6-small-statements/dictionary.json). The original public fixture contract remains unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Keys and Rooms — python"}
+{"type":"break"}
+{"type":"field","key":"Dictionary SHA-256","space":" ","value":"`f109a07f52e2892f32b41c88ac6eadfa1a780198bb9012f1aeb645c1052bd671`. Source SHA-256: `65d9ab32e064ccd2e1e4aa5c9eddc65478dfd887b81bfdb2c429dae2e2772e49`."}
+{"type":"break"}
+{"type":"text","text":"17 selections × 6 = 102 selection bits; 2 padding bits; 328 framing bits; total 432 packet bits."}
+{"type":"break"}
+{"type":"text","text":"Before and exact decoded after:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"def can_reach_all_rooms(room_keys: list[list[int]]) -> bool:"}
+{"type":"code","text":"    visited_rooms = ([False] * len(room_keys))"}
+{"type":"code","text":"    visited_rooms[0] = True"}
+{"type":"code","text":"    pending_rooms = [0]"}
+{"type":"code","text":"    visited_count = 1"}
+{"type":"code","text":"    while pending_rooms:"}
+{"type":"code","text":"        room_index = pending_rooms.pop()"}
+{"type":"code","text":"        for next_room in room_keys[room_index]:"}
+{"type":"code","text":"            if (not visited_rooms[next_room]):"}
+{"type":"code","text":"                visited_rooms[next_room] = True"}
+{"type":"code","text":"                visited_count += 1"}
+{"type":"code","text":"                pending_rooms.append(next_room)"}
+{"type":"code","text":"    return (visited_count == len(room_keys))"}
+{"type":"code","text":""}
+{"type":"code","text":"class Solution:"}
+{"type":"code","text":"    def canVisitAllRooms(self, rooms: list[list[int]]) -> bool:"}
+{"type":"code","text":"        return can_reach_all_rooms(rooms)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"After, dictionary IDs:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"json"}
+{"type":"code","text":"[50, 45, 46, 37, 43, 48, 25, 18, 13, 8, 7, 6, 41, 0, 49, 28, 22]"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"All string values are in [python-6-small-statements/dictionary.json](profiles/python-6-small-statements/dictionary.json). The original public fixture contract remains unchanged."}

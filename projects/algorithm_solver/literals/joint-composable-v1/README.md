@@ -51,6 +51,6 @@ proof hashes only. The full immutable run is
 `/workspace/shared/gamma-joint-freeze-20261025-1502/`. Private sources, cases,
 selected literal strings and move traces are not published.
 
-[FREEZE.md](FREEZE.md) records the mechanism and limits. Eight focused synthetic
+[FREEZE.md](FREEZE.doc.jsonl) records the mechanism and limits. Eight focused synthetic
 tests check distinct-problem support, whole-body exclusions, cached exact scoring,
 canonical source selection, complementary adjacency and exact reconstruction.

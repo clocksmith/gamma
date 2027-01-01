@@ -1,0 +1,136 @@
+{"type":"document","version":1,"sha256":"95dce2726c530ced8e6021690b4dba8822d1303b2a5b274a2abe2e289a35e0fc","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Provisional Attribution Audit"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"**SOURCE MAPPING COMPLETE - package integration and clean rebuild pending**"}
+{"type":"break"}
+{"type":"text","text":"Audited snapshot:"}
+{"type":"text","text":"`/home/coolblack/hutter-fxcm-v26-auxmatch-anon-thp-build-20260720/src`"}
+{"type":"break"}
+{"type":"text","text":"This is an evidence inventory, not a legal conclusion. The final corresponding-source"}
+{"type":"text","text":"package must preserve every applicable notice and include verified upstream license texts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Confirmed Snapshot Evidence"}
+{"type":"break"}
+{"type":"columns","cells":[" Component "," Snapshot evidence "," Attribution or license signal "]}
+{"type":"alignment","cells":["---","---","---"]}
+{"type":"row","cells":[" fx3-cmix lineage "," `README.md:1-2`, `.git/config:8-10` "," Updated fx-cmix lineage; origin `https://github.com/kaitz/fx3-cmix.git` "]}
+{"type":"row","cells":[" fxcm/fxcm_v26 "," `src/models/fxcm_v26.cpp:1-24` "," Kaido Orav, 2024-2025; GPL version 2 or later "]}
+{"type":"row","cells":[" cmix-lex integration "," `src/models/fxcm_v26.cpp:1-8` "," Ibrahim Marcouch, 2026 "]}
+{"type":"row","cells":[" fxcmv1 "," `src/models/fxcmv1.cpp:1-17` "," Kaido Orav, 2024; GPL version 2 or later "]}
+{"type":"row","cells":[" Repository license "," `LICENSE:1-3` "," GNU GPL version 3 text "]}
+{"type":"row","cells":[" LLVM/ATen SmallVector "," `src/ds/SmallVector.h:1-18`, `src/ds/SmallVector.hpp:1-15` "," Apache-2.0 WITH LLVM-exception; ATen modifications identified "]}
+{"type":"row","cells":[" LLVM/ATen AlignOf "," `src/ds/AlignOf.h:1-15` "," LLVM code modified for ATen; references `LICENSE.TXT` "]}
+{"type":"row","cells":[" emhash "," `src/ds/emhash_map.hpp:1-22`, `src/ds/emhash_set.hpp:1-22` "," MIT; Huang Yuanbing and bailuzhou; ktprime source URL in headers "]}
+{"type":"row","cells":[" PAQ-family preprocessor "," `src/preprocess/preprocessor.cpp:1` "," Adapted from paq8l, paq8hp12any, and paq8px "]}
+{"type":"row","cells":[" PAQ/Porter-derived model code "," `src/models/fxcm_v26.cpp:2418-2420,4104-4105,6081` "," Porter2, paq8px v208, and paq8hp12 derivation comments "]}
+{"type":"break"}
+{"type":"text","text":"The snapshot contains only `LICENSE` and `README.md` among files conventionally named"}
+{"type":"text","text":"`LICENSE*`, `COPYING*`, `NOTICE*`, or `README*`. Its README lists Kaido Orav but does"}
+{"type":"text","text":"not list the cmix-lex integration author named in `fxcm_v26.cpp`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Verified Primary Upstream References"}
+{"type":"break"}
+{"type":"columns","cells":[" Component "," Primary source "," What it establishes "," Remaining check "]}
+{"type":"alignment","cells":["---","---","---","---"]}
+{"type":"row","cells":[" LLVM "," `https://llvm.org/LICENSE.txt` "," Current Apache-2.0 WITH LLVM-exception text referenced by the SmallVector headers "," Include the exact license text in the published source package "]}
+{"type":"row","cells":[" Snowball/Porter2 "," `https://snowballstem.org/license.html` "," Snowball software is generally BSD-3-Clause and credits Martin Porter and Richard Boulton "," Prove whether the incorporated implementation is Snowball code or a PAQ-derived rewrite before assigning this license to the copied block "]}
+{"type":"row","cells":[" PAQ family "," `https://www.mattmahoney.net/dc/paq.html` "," Matt Mahoney's PAQ history identifies paq8l and paq8hp12any lineage and distributes PAQ sources under GPL "," Primary archives are pinned below; finish the local range and modification map "]}
+{"type":"row","cells":[" paq8px "," `https://github.com/hxim/paq8px` "," The upstream project identifies Jan Ondrus, Marcio Pais, and Zoltan Gotthardt and declares the program free under GPL "," v208 is pinned below; finish file-level correspondence and modification mapping "]}
+{"type":"row","cells":[" fx-cmix "," `https://github.com/kaitz/fx-cmix` "," GPL-3.0 repository and prior fxcm lineage "," Preserve its license, notices, and modification history "]}
+{"type":"row","cells":[" fx3-cmix "," `https://github.com/kaitz/fx3-cmix/commit/220e174add056f49bbe14f26c926cd1878d0de7d` "," Concrete upstream `fxcmv1.cpp` anchor for two byte-identical blocks in the frozen local source "," Candidate remains a later modified branch; do not claim whole-file identity "]}
+{"type":"break"}
+{"type":"text","text":"These references narrow the likely license families but do not replace a file-level source"}
+{"type":"text","text":"comparison. In particular, the local wording \"based on Porter2\" and \"mostly from paq8px\""}
+{"type":"text","text":"does not by itself prove which upstream implementation or revision was copied."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Pinned paq8px v208 Reference"}
+{"type":"break"}
+{"type":"text","text":"The upstream release name `paq8px_v208` is an untagged Git commit, not a published"}
+{"type":"text","text":"Git tag:"}
+{"type":"break"}
+{"type":"columns","cells":[" Field "," Verified value "]}
+{"type":"alignment","cells":["---","---"]}
+{"type":"row","cells":[" Repository "," `https://github.com/hxim/paq8px` "]}
+{"type":"row","cells":[" Commit "," `d5d3af875f00a073023eeb081762f839ed19c9b8` "]}
+{"type":"row","cells":[" Subject "," `paq8px_v208` "]}
+{"type":"row","cells":[" Author and committer "," Zoltan Gotthardt `<gotty@freemail.hu>` "]}
+{"type":"row","cells":[" Commit time "," `2023-02-22T23:06:18+01:00` "]}
+{"type":"row","cells":[" `README` SHA-256 "," `a8bfce7d1ce8f3fcb68cca69cf91942e76a42cf3013829423dce1f99152aed4f` "]}
+{"type":"row","cells":[" `text/EnglishStemmer.cpp` SHA-256 "," `8eb023bc3210d1a9017f55e836f44090ebbfed16717081de59374ebad7d55825` "]}
+{"type":"row","cells":[" `text/Word.cpp` SHA-256 "," `cb5dd498747a8c6b26053a64e119f624b94d841459a5f416a62856ab5d9c5605` "]}
+{"type":"row","cells":[" `model/MatchModel.cpp` SHA-256 "," `c4a94eb0c8734e202339d4294ae58928a643f6f442b8b09dc6af4fec67f84b0a` "]}
+{"type":"row","cells":[" `HashElementForMatchPositions.hpp` SHA-256 "," `b89c8623e05f6d37da4ee4b3630495cb0dde72b38249c602ba14424f00f72c0d` "]}
+{"type":"break"}
+{"type":"text","text":"The pinned README names the PAQ8PX contributors and states GPL-2.0-or-later. The"}
+{"type":"text","text":"candidate's `fxcm_v26.cpp:2419-3326` has now been compared against the pinned v208"}
+{"type":"text","text":"`Word.cpp:1-121` and `EnglishStemmer.cpp:4-574` full texts. Its core `Word` methods and"}
+{"type":"text","text":"the region, prefix, superlative, and Porter2 step 0-5 sequence correspond structurally,"}
+{"type":"text","text":"while the candidate adds local fields, hashes, type/suffix flags, prefixes, exceptions,"}
+{"type":"text","text":"and integration changes. The commit-bound `EnglishStemmer.hpp:13-116`, SHA-256"}
+{"type":"text","text":"`1642e349b3717fa8e331db8718201768e7ad2d359be9ee4035fe6ff615f24816`, also maps the"}
+{"type":"text","text":"candidate vowel, suffix, and exception tables at lines `2560-2796`, with local grammar"}
+{"type":"text","text":"lists, type tables, and exception-value changes. This confirms paq8px/Porter2 as the"}
+{"type":"text","text":"algorithmic basis; it does not establish a copy of Snowball source code."}
+{"type":"break"}
+{"type":"text","text":"The candidate's `fxcm_v26.cpp:4104-4118` maps to v208"}
+{"type":"text","text":"`HashElementForMatchPositions.hpp:5-13`: history grows from three to four positions and"}
+{"type":"text","text":"`memmove` becomes a fixed four-entry shift. Candidate lines `4273-4276` similarly replace"}
+{"type":"text","text":"the v208 `MatchModel.cpp:24-35` update with a fixed small shift. These are confirmed"}
+{"type":"text","text":"range-level structural correspondences, not byte identity. The complete machine-readable"}
+{"type":"text","text":"map is `docs/submission-source-range-map-20260722.tsv`, SHA-256"}
+{"type":"text","text":"`c1e7ced98a60b308873358a75e85095b7f79f84677de540ca8878dfb075544f8`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Pinned PAQ And fx3-cmix References"}
+{"type":"break"}
+{"type":"text","text":"The primary PAQ archives and a concrete fx3-cmix source anchor are bound in"}
+{"type":"text","text":"`docs/paq-family-source-reference-20260722.tsv`, SHA-256"}
+{"type":"text","text":"`e0d3c609d1c8d0daf4e143d3948ffcb30aa41ff2df204a3ccbe42940592b76c0`."}
+{"type":"break"}
+{"type":"columns","cells":[" Reference "," Verified source and hash "," Confirmed correspondence "]}
+{"type":"alignment","cells":["---","---","---"]}
+{"type":"row","cells":[" fx3-cmix `fxcmv1.cpp` "," Commit `220e174add056f49bbe14f26c926cd1878d0de7d`; file SHA-256 `3b81f4b7903fb3e81a2c345726626fa19b8d62ac610bcf7b8d141633040f9274` "," Upstream lines 3366-3653 and frozen-local lines 3406-3693 are byte-identical (SHA `efe9d319...eed0`); the paq8hp12-labelled blocks at upstream 4756-4795 and local 4826-4865 are also byte-identical (SHA `bafc4b91...d3c1`) "]}
+{"type":"row","cells":[" paq8hp12any "," `https://mattmahoney.net/dc/paq8hp12any_src.zip`; ZIP SHA-256 `bd59419f9ad950771c9d591332cc55914d8db05200601be50f5595f04c976eb8` "," README states GPL and names Matt Mahoney, Alexander Ratushnyak, and Przemyslaw Skibinski as the main code authors; `paq8hp12.cpp` and `textfilter.hpp` hashes are recorded in the manifest "]}
+{"type":"row","cells":[" paq8l "," `https://mattmahoney.net/dc/paq8l.zip`; ZIP SHA-256 `fb72db122f89faedcc729fe1e3324cac57c9c48903e72107c8350cdbe5e374cf` "," `paq8l.cpp` SHA-256 `03273911...baa8` contains its GPL-2.0-or-later notice and copyright list "]}
+{"type":"break"}
+{"type":"text","text":"The candidate's `fxcm_v26.cpp:6081-6120` maps structurally to"}
+{"type":"text","text":"`paq8hp12.cpp:2698-2723`: failure history, `tri`/`trj` correction, APM cascade, and the"}
+{"type":"text","text":"failure-dependent mixture remain. The candidate changes the fixed `1820` threshold to"}
+{"type":"text","text":"`e_l[x.bpos]`, uses local model/APM/context objects, adds streams and a failure branch,"}
+{"type":"text","text":"and changes final weights from `5/11` to `7/9`. The local preprocessor maps its dispatch"}
+{"type":"text","text":"and framing to `paq8l.cpp:2847-2940,3034-3075`. The previously omitted"}
+{"type":"text","text":"`src/preprocess/dictionary.cpp` is now mapped by functional range: markers and variable"}
+{"type":"text","text":"codewords to `textfilter.hpp:20-26,824-896`, codebook loading to"}
+{"type":"text","text":"`1577-1592,1631-1768`, word encoding and substring fallback to"}
+{"type":"text","text":"`962-1089,1007-1038,3036-3220`, and decode/case restoration to"}
+{"type":"text","text":"`1092-1183,3475-3664`. Candidate hashes are `52e5ae9d...97af9` for"}
+{"type":"text","text":"`preprocessor.cpp` and `c0c3dcbf...1501f` for `dictionary.cpp`; both match the frozen,"}
+{"type":"text","text":"control, and AUX-Match source copies. These are confirmed non-byte-identical structural"}
+{"type":"text","text":"or algorithmic correspondences, not claims of whole-file identity with the PAQ archives."}
+{"type":"break"}
+{"type":"text","text":"The exact official LLVM and Snowball license texts and the confirmed PAQ-family notices"}
+{"type":"text","text":"are integrated in `licenses/` and bound by the final `SOURCE-MANIFEST.tsv`."}
+{"type":"text","text":"`licenses/LLVM-LICENSE.txt` is required by the embedded SPDX headers. The Snowball"}
+{"type":"field","key":"COPYING file is included conservatively","space":" ","value":"the Porter2 algorithmic basis through PAQ8PX"}
+{"type":"text","text":"is confirmed, but including it does not assert that Snowball source was copied. The"}
+{"type":"text","text":"`licenses/PAQ-FAMILY-NOTICES.txt` (`2881 B`, SHA-256"}
+{"type":"text","text":"`4603b1ffd23691af9cf439b1d2f796a9a2260c808e304b4a5ff5fb739f287207`)"}
+{"type":"text","text":"preserves the pinned PAQ8PX, PAQ8L, PAQ8HP12any and TextFilter/WRT attribution and GPL"}
+{"type":"text","text":"signals, including the complete PAQ8PX copyright-holder list."}
+{"type":"text","text":"`THIRD-PARTY-NOTICES.md` is the integrated final notice; the root GPL-3.0"}
+{"type":"text","text":"license and inherited GPL-2.0-or-later file notices are all preserved."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Integration Status"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The LLVM, PAQ-family, and conservative Snowball license files are present"}
+{"type":"text","text":"   in `licenses/`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"`THIRD-PARTY-NOTICES.md` names Kaido Orav, Ibrahim Marcouch,"}
+{"type":"text","text":"   fx-cmix/fx3-cmix, LLVM/ATen, emhash, and the confirmed PAQ/Porter sources."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Existing source headers are preserved and this project's changes and date"}
+{"type":"text","text":"   are recorded in `MODIFICATION-RECORD.md`."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"`build-manifest.tsv` and `canonical-build.log` bind the canonical build to"}
+{"type":"text","text":"   the submitted compressor wrapper; `SOURCE-MANIFEST.tsv` binds the final"}
+{"type":"text","text":"   source-package contents."}
+{"type":"break"}
+{"type":"field","key":"The remaining pre-submission item is not a missing license file","space":" ","value":"the"}
+{"type":"text","text":"authorship/prize-division declaration required by the Hutter Prize rules must"}
+{"type":"text","text":"be agreed and inserted as described in `MODIFICATION-RECORD.md`."}

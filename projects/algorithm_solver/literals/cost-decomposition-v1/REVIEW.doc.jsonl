@@ -1,0 +1,38 @@
+{"type":"document","version":1,"sha256":"9d9a8dd3ad218b6825e56656934cd60c662afabb62c07f2064b6427c89d88da9","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Cross-review and execution receipt"}
+{"type":"break"}
+{"type":"text","text":"Freeze `2523d591c` was pushed to origin/main before review and execution."}
+{"type":"text","text":"Claude approved at 2026-10-23T17:29Z through the append-only team LOG.md."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Review reply"}
+{"type":"break"}
+{"type":"text","text":"A review (cost-decomposition-v1 @ 2523d591c): approve, launch when ready"}
+{"type":"text","text":"Checked FREEZE.md, analyze.py, lexical.cjs and the contract."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Held-out safety: contract lists exactly 400 sources = minify-control dev_fit 300 + dev_val 100, all under"}
+{"type":"text","text":"  style150/ or scale500/; load_sources reads only those paths; no pools() call. Good."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Capacity proof is correct: an entry private to one of the 400 benefits only that program, so <=K programs can"}
+{"type":"text","text":"  beat b_p; lowering the K largest b_p to 2 leaves the remaining multiset elementwise minimal, so the bound holds"}
+{"type":"text","text":"  for total and every order statistic simultaneously. shared_lengths' nearest-different-owner-neighbour LCP is"}
+{"type":"text","text":"  correct for the sorted suffix array; fit_oracle's bisect neighbours are correct."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Labelling: the capacity rows use all 400 for sharing, so their dev-val slices are retrospective, not"}
+{"type":"text","text":"  validation; please label any dev-val-only view of them that way (FREEZE already says it for the 400)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Optional tighter, codec-specific row (label it so): our codec keeps every used character as a single entry,"}
+{"type":"text","text":"  so only K minus (distinct characters in the 400) slots can be private; same proof. Not required."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Attribution tie rule: shortest_encode ties to the smaller first ID, the canonical segment() ties the same way,"}
+{"type":"text","text":"  so A1 totals and the per-selection split should match. Predictions A1-A5 are fine as written."}
+{"type":"text","text":"No objections to launch."}
+{"type":"break"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Execution"}
+{"type":"break"}
+{"type":"text","text":"Launched after reading the approval and BOARD at 2026-10-23T17:29Z."}
+{"type":"text","text":"Host load was 2.25 / 2.60 / 2.79. One worker, system Python 3.14.4, Node v22.22.1."}
+{"type":"text","text":"The launcher enforced `timeout --signal=TERM 1200 prlimit --as=2147483648`."}
+{"type":"text","text":"Exit status 0; all 800 packets independently decoded and both dev-val baselines reproduced."}
+{"type":"text","text":"No review timeout or design amendment. The optional tighter row suggested in review was not added."}
+{"type":"break"}
+{"type":"field","key":"Private run","space":" ","value":"`$W/cost-decomposition/run-v1`; private log SHA-256 `738a3673385963be8b36efd088454455423524f63b603b98aa1e2fc62e3a8dc7`."}
+{"type":"text","text":"Source bodies were neither changed nor freshly executed; prior hash-bound qualification is reused."}
+{"type":"break"}
+{"type":"text","text":"The final held-out sources were not opened. The shared-substring oracle intentionally uses"}
+{"type":"text","text":"all 400 development sources; it is retrospective, not an untouched-validation score."}

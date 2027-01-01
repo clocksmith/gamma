@@ -1,0 +1,107 @@
+{"type":"document","version":1,"sha256":"5cdc1e7a06f8dc51538175aa3b0751683062ce686010ae3d84cd155446309166","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Attention-value error feedback: kernel boundary"}
+{"type":"break"}
+{"type":"text","text":"This is a proposed mutation of the paid native transformer, not an integrated"}
+{"type":"text","text":"codec or a compression result. The current 10MB trimming comparison is unchanged."}
+{"type":"break"}
+{"type":"text","text":"The bound source computes FP32 attention values `vf`, normalizes by each head's"}
+{"type":"text","text":"scale, clips to `[-128,127]`, and rounds to int8 before caching. The existing"}
+{"type":"text","text":"KVF32 option only expands those int8 values. It restores no discarded precision."}
+{"type":"text","text":"Instead, this candidate retains the rounding remainder in bounded causal state."}
+{"type":"break"}
+{"type":"text","text":"The principle is established error-feedback/sigma-delta quantization:"}
+{"type":"text","text":"[Ohno et al.](https://arxiv.org/abs/1609.01383) analyze feedback quantizers, and"}
+{"type":"text","text":"[O'Connor and Welling](https://arxiv.org/abs/1611.02024) apply sigma-delta ideas to"}
+{"type":"text","text":"neural activations. These papers supply neither enwik9 evidence nor novelty for"}
+{"type":"text","text":"this principle. The implementation and proposed native mutation are authored"}
+{"type":"text","text":"here; no external code, model or package is installed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact kernel"}
+{"type":"break"}
+{"type":"text","text":"Set `Q=65536`. Let `z_t` be the parent's clipped, normalized FP32 value, and"}
+{"type":"text","text":"`n_t=round_even(Q*z_t)`. Per value coordinate, initialize `r_0=0`, then compute"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"a_t = n_t + r_(t-1)"}
+{"type":"code","text":"q_t = clamp(round_even(a_t/Q), -128, 127)"}
+{"type":"code","text":"r_t = a_t - Q*q_t"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"All state updates are integer operations. Q16 conversion is explicit and rejects"}
+{"type":"text","text":"nonfinite inputs. It differs from the original quantizer through both feedback"}
+{"type":"text","text":"and at most half a Q16 unit of initial rounding. The prototype does not claim"}
+{"type":"text","text":"zero-feedback native parity; the proposed K arm must use the original quantizer."}
+{"type":"break"}
+{"type":"text","text":"For every finite sequence of valid integer inputs and initial"}
+{"type":"text","text":"`|r_0| <= Q/2`, induction gives `|r_t| <= Q/2`, including saturated endpoints."}
+{"type":"text","text":"The sum `a_t` lies in `[-128.5Q,127.5Q]`; nearest-even rounding leaves at most a"}
+{"type":"text","text":"half-unit remainder. Clamping at either endpoint preserves that bound. Every"}
+{"type":"text","text":"intermediate fits int32. Residual `+32768` is valid, so int16 is insufficient."}
+{"type":"break"}
+{"type":"text","text":"The exact conservation identity is"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"q_t - n_t/Q = (r_(t-1) - r_t)/Q."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For any fixed interval `[l,r]` and fixed real weights `w_t`, summation by parts"}
+{"type":"text","text":"therefore yields"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"sum w_t*(q_t-n_t/Q)"}
+{"type":"code","text":"  = (w_l*r_(l-1) - w_r*r_r"}
+{"type":"code","text":"     + sum_{t=l}^{r-1} (w_(t+1)-w_t)*r_t) / Q."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Its absolute value is bounded by"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"(|w_l| + |w_r| + sum |w_(t+1)-w_t|) / 2."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The first term disappears when the interval begins with zero residual. For a"}
+{"type":"text","text":"uniform mean over N positions, this gives `1/N`, or `1/(2N)` from reset. Q16"}
+{"type":"text","text":"input rounding adds at most `sum |w_t|/(2Q)` relative to `z_t`. Multiply these"}
+{"type":"text","text":"bounds by the head's positive value scale to recover value units."}
+{"type":"break"}
+{"type":"text","text":"These are local exact-arithmetic bounds for fixed values and weights. They do"}
+{"type":"text","text":"not bound the native floating-point attention implementation, clipping error"}
+{"type":"text","text":"relative to unclipped values, changed Q/K trajectories, neural loss, archive"}
+{"type":"text","text":"size, or full-corpus performance. They also do not imply that attention weights"}
+{"type":"text","text":"vary slowly in temporal order; that premise must be tested."}
+{"type":"break"}
+{"type":"field","key":"A counterexample is already in the tests","space":" ","value":"two inputs of `32113/Q` produce"}
+{"type":"text","text":"feedback outputs `[0,1]` instead of the parent's `[0,0]`. The uniform mean is"}
+{"type":"text","text":"closer to the inputs, but weights `[0,1]` produce a larger error. Better mean"}
+{"type":"text","text":"preservation is not universally better prediction."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Implementation evidence and next discriminator"}
+{"type":"break"}
+{"type":"text","text":"The C++ kernel and independent rational Python reference pass nine tests:"}
+{"type":"text","text":"20,077 general integer vectors; all 131,074 endpoint/residual combinations;"}
+{"type":"text","text":"20,018 FP32 conversions; four invalid states; one reset probe; 2,080 uniform"}
+{"type":"text","text":"subranges; 100 arbitrary weighted trajectories; causality, malformed-certificate"}
+{"type":"text","text":"rejection, and the explicit unfavorable-attention example."}
+{"type":"break"}
+{"type":"text","text":"The first test run incorrectly expected the endpoint `127` with residual"}
+{"type":"text","text":"`-1/2` to retain output `127`. Nearest-even correctly yields `126` and residual"}
+{"type":"text","text":"`+1/2`. The failed test, source snapshot and corrected passing run are retained."}
+{"type":"text","text":"No kernel, rounding rule, range or hypothesis was changed to repair that test."}
+{"type":"break"}
+{"type":"text","text":"The source profile has three attention layers with 192 values each. A future"}
+{"type":"text","text":"native integration needs 576 int32 residuals, or 2,304 runtime bytes; this is not"}
+{"type":"text","text":"transmitted model data. Source and executable additions still have to be priced."}
+{"type":"text","text":"It must update after decoded inputs, reset with the model, and preserve the"}
+{"type":"text","text":"existing int8 cache layout, paid weights, Q/K quantization, and parent learning."}
+{"type":"break"}
+{"type":"text","text":"Proposed controls are unchanged P; K computing discarded feedback bookkeeping"}
+{"type":"text","text":"while using the original quantizer; D using aligned per-coordinate feedback;"}
+{"type":"text","text":"and S borrowing the previous residual from the next coordinate within each"}
+{"type":"text","text":"64-value head. There is no refit that could undo S's misalignment. A synthetic"}
+{"type":"text","text":"example distinguishes D and S, but actual corpus control separation is unproved."}
+{"type":"break"}
+{"type":"text","text":"The next task is one native 250KB P/K/D/S mutation with exact inverse, repeat,"}
+{"type":"text","text":"P/K probability/archive parity, bounded residual-state observations, and actual"}
+{"type":"text","text":"archive/package comparison. Do not promote from this local theorem. Do not"}
+{"type":"text","text":"sweep feedback strengths, layer subsets or residual widths after results. The"}
+{"type":"text","text":"90,000,000-byte witness remains absent."}

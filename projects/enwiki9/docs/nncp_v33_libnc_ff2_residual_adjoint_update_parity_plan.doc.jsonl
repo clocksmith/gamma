@@ -1,0 +1,45 @@
+{"type":"document","version":1,"sha256":"ce7c55fcad3a81b76f73071a9dcbc079f33c86ff72bc8b8215b70d920a7889fa","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC FF2 residual-adjoint update parity"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_v33_libnc_ff2_residual_adjoint_update_parity_v1`"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen source-bound one-update diagnostic; zero score and forecast"}
+{"type":"text","text":"credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"The parent gradient gate showed that the exact source-captured adjoint, applied"}
+{"type":"text","text":"at the post-FF2 residual join, reproduces all 18 bound gradients within"}
+{"type":"text","text":"`8.940696716308594e-08` and with zero sign mismatches. This child applies"}
+{"type":"text","text":"that single confirmed backward contract inside the existing matched online"}
+{"type":"text","text":"update and compares the resulting parameter state with the source export."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen execution"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"baseline   existing four-state decoder graph and existing Adam replay"}
+{"type":"code","text":"repaired   identical graph, loss, clipping, and Adam replay;"}
+{"type":"code","text":"           replace only the four post-FF2 residual-join adjoints"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The repaired realization runs twice. Hooks affect backward only. The forward"}
+{"type":"text","text":"probability stream must therefore remain byte-identical to baseline."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gate"}
+{"type":"break"}
+{"type":"text","text":"Require:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"baseline maximum parameter error exactly repeats 0.00031999964267015457"}
+{"type":"code","text":"baseline remains outside the frozen 2e-5 tolerance"}
+{"type":"code","text":"repaired probabilities are byte-identical to baseline"}
+{"type":"code","text":"repaired probabilities remain within 2e-5 of the source trace"}
+{"type":"code","text":"every repaired final tensor is within 2e-5 of the source export"}
+{"type":"code","text":"two repaired model/probability/loss executions are byte-identical"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A pass authorizes only derivation and testing of a causal multi-update"}
+{"type":"text","text":"contract. The captured four-state adjoint is receipt-specific and cannot be"}
+{"type":"text","text":"used as a constructive compressor rule. A valid miss exits zero and retires"}
+{"type":"text","text":"the captured residual-adjoint contract as sufficient without optimizer,"}
+{"type":"text","text":"learning-rate, clipping, epsilon, or tolerance sweeps."}

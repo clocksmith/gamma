@@ -1,0 +1,76 @@
+{"type":"document","version":1,"sha256":"2a8db2fc35473c4bbf2a7759d3e9865dfc3c02077217f911df580f4e12089dbc","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Pre-Registration: Asymmetric-Clue Cooperative Repair (`bits-coop-repair-v1`)"}
+{"type":"break"}
+{"type":"field","key":"Date","space":" ","value":"2026-11-28 (UTC)"}
+{"type":"field","key":"Status","space":" ","value":"**CPU FIXTURE VERIFIED; MODEL TRAINING NOT STARTED (ZERO GPU SPEND).**"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Core Question"}
+{"type":"break"}
+{"type":"text","text":"When Model A sees **only** a failing test trace and Model B sees **only** candidate patches and"}
+{"type":"text","text":"their static prerequisites (neither sees the other's input), can a jointly learned compact message"}
+{"type":"text","text":"beat a **compact typed fact summary** at **equal transmitted wire bits** (including framing and"}
+{"type":"text","text":"padding) and **matched total compute** on held-out problem families and unseen fault-by-operand"}
+{"type":"text","text":"combinations?"}
+{"type":"break"}
+{"type":"text","text":"Both models keep their ordinary pretrained vocabularies intact. \"Secret\" means only that learned"}
+{"type":"text","text":"channel symbols have no published interpretation; any observer of messages and outcomes may learn"}
+{"type":"text","text":"the convention."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Mathematical & Measurement Locks (Frozen Before Any Model Training)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Canonical Unique Target Action & Chromatic-Number Boundary:**"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Every task item has an executable buggy Python function, 4 executable candidate patches, and"}
+{"type":"text","text":"     a **unique** canonical patch $f(x, y)$ that passes the independent executable test suite"}
+{"type":"text","text":"     (verified by `verifier.verify_unique_canonical_targets`)."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Because $f(x, y)$ is single-valued, the Witsenhausen (1976) / Orlitsky-Roche (2001)"}
+{"type":"text","text":"     zero-error one-way minimum message count equals $\\chi(G_f)$ exactly."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Where multiple actions pass a verifier ($\\mathcal{A}_{\\mathrm{ok}}(x, y)$), pairwise"}
+{"type":"text","text":"     confusability graphs undercount required messages (Helly failure: 3 states with pairwise"}
+{"type":"text","text":"     shared actions can have $\\chi(G) = 1$ while requiring $2$ messages). Both the exact"}
+{"type":"text","text":"     $\\chi(G_f)$ computation and the Helly counterexample are pinned in"}
+{"type":"text","text":"     [`test_coop_repair_fixture.py`](test_coop_repair_fixture.py)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Strict Participant Isolation (`verifier.py`):**"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Model A receives only `{task_id, family, fn_name, failing_trace}`."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Model B receives only `{task_id, family, fn_name, buggy_source, prerequisites, candidates, wire_channel, wire_bytes, wire_bits_total}`."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Both views pass fail-closed isolation checks before every model call."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Whole-Symbol Wire Accounting (`wire_codec.py`, Zero Fractional Steps):**"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Fixed-length hard integer messages at evaluation (`0` EOS bits, exact byte-alignment padding"}
+{"type":"text","text":"     counted explicitly):"}
+{"type":"item","indent":"     ","marker":"-","space":" ","text":"Matched-length arity test: `3 x 16-way` (`12` payload bits, `4,096` messages) vs"}
+{"type":"text","text":"       `3 x 32-way` (`15` payload bits, `32,768` messages); note at `12` bits whole-symbol"}
+{"type":"text","text":"       `32-way` holds only `2` symbols (`1,024` messages, `2` unused bits)."}
+{"type":"item","indent":"     ","marker":"-","space":" ","text":"Matched-payload-bit arity test (`20` payload bits, `1,048,576` messages, `24` padded wire"}
+{"type":"text","text":"       bits): **exact fixed length** `5 x 16-way` vs `4 x 32-way`."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Controls & Baselines at Matched Wire and Compute Budgets:**"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**Silence / B-unaided baseline (`wire_codec.encode_silence`):** true `0`-bit empty wire packet;"}
+{"type":"text","text":"     B chooses from prerequisites alone (verifies the split mixes `b_unaided_solvable` and"}
+{"type":"text","text":"     `trace_disambiguated` items)."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**Typed fact summary (`wire_codec.encode_typed_facts`):** canonical deduplication +"}
+{"type":"text","text":"     deterministic sorting prevents ordering side-channels; paired with a **deterministic complete"}
+{"type":"text","text":"     10-bit typed record** (`encode_fixed_typed_record`, zero omission channel) to isolate pure"}
+{"type":"text","text":"     schema meaning from omission signaling."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**Ordinary concise UTF-8 text (`encode_concise_text`):** 1-byte length header + UTF-8 bytes."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**Context-and-shape-matched message shuffle (`verifier.shuffle_packets_matched_context_shape`):**"}
+{"type":"text","text":"     shuffles messages strictly among cases sharing **identical receiver context** (`family`,"}
+{"type":"text","text":"     `prerequisites`, canonical candidate code pool) **and identical message shape** (`channel_kind`,"}
+{"type":"text","text":"     byte length, total wire bits) with guaranteed derangement on strata `>= 2` and `0` mismatches,"}
+{"type":"text","text":"     proving message content causally drives B's repair choice."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Evaluation Hygiene:**"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Separate timings recorded for sender decode, receiver processing, training, and executable"}
+{"type":"text","text":"     verification."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Identical task draws across arms, multiple training seeds, hard integer messages at eval,"}
+{"type":"text","text":"     family-level paired uncertainty, and **every refusal, timeout, syntax error, and failed"}
+{"type":"text","text":"     verification kept in the denominator**."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Predeclared equivalence margin before interpreting any tie: `|delta_pass_rate| <= 0.03` (3 pp)"}
+{"type":"text","text":"     at matched wire bits and matched total compute."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"**Gated Follow-On Stages (CPU Harness Ready; Training Not Started):**"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**Dynamic slot reassignment (Exp 3, [`dynamic_episode.py`](dynamic_episode.py), gated behind a"}
+{"type":"text","text":"     fixed learned channel beating the typed summary on unfamiliar families):** fork one trained pair"}
+{"type":"text","text":"     from the same checkpoint into a fixed-meaning branch and a dynamic-reassignment branch, require"}
+{"type":"text","text":"     explicit `<DEF>` (`42` info / `48` wire bits) + `ACK(epoch_mod_16)` (`6` info / `8` wire bits) +"}
+{"type":"text","text":"     fail-closed activation boundary, and deduct all definition, ACK, dud-definition, and compute"}
+{"type":"text","text":"     costs (`dynamic_reassignment_breakeven` verifies break-even shifts from `3` active reuses at"}
+{"type":"text","text":"     `0%` duds to `4` at `25%` duds and `6` at `50%` duds)."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**Shared 6-bit wire 75/25 (`64/0`, `48/16`, `32/32`, gated):** tie public wire IDs to frozen"}
+{"type":"text","text":"     pretrained token embeddings so `64/0` cannot secretly cipher non-literal public slots, and"}
+{"type":"text","text":"     measure loss on ordinary tasks alongside cooperative-task gain."}

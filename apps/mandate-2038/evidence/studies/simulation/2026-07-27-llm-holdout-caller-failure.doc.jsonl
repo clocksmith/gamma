@@ -1,0 +1,108 @@
+{"type":"document","version":1,"sha256":"bc16b718cf23075823040f703a7684ac87647bbc1ff5797a9237929784033c7c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Preregistered LLM holdout caller-failure receipt"}
+{"type":"break"}
+{"type":"field","key":"Date","space":" ","value":"2026-07-27  "}
+{"type":"field","key":"Evidence label","space":" ","value":"failed provider-boundary probe  "}
+{"type":"field","key":"Verdict","space":" ","value":"invalid as LLM behavioral evidence; valid as a reproduced caller defect"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Identity"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Raw local report:"}
+{"type":"text","text":"  `20260727T165746969Z-llm-negotiation-holdout-0-6-0-6715b70a972b-m3t4-llm-negotiation-holdout-20260727-1x4-llm-holdout-cli.json`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Report SHA-256:"}
+{"type":"text","text":"  `69b626288035adf4383ed055b2a5099c119a9f5668e2ce6960a6fda2f40a3b34`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Source commit:"}
+{"type":"text","text":"  `071c401ed63e8e4dd82022da6a3033be30ef0de1`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Source dirty: `false`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Executable game: `0.6.0`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Physical candidate: `0.4.0-rc.7-test`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Engine: `selected-rules` `0.8.0`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Coverage: `lean-grid-ready-v6`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Report schema: `6`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Preregistration:"}
+{"type":"text","text":"  `llm-negotiation-fresh-holdout-2026-07-27-v1`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Registration commit:"}
+{"type":"text","text":"  `d5c51c4d0c35dbfe45543c291922610703567d94`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Root seed:"}
+{"type":"text","text":"  `m3t4-llm-negotiation-holdout-20260727`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Backend roster:"}
+{"type":"text","text":"  `hybrid-codex`, `weighted`, `greedy`, `weighted`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Requested provider/model:"}
+{"type":"text","text":"  Codex CLI `0.145.0` / `gpt-5.6-sol`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Decision cap:"}
+{"type":"text","text":"  `16`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Results"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Matches: `1`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Provider-stage attempts: `13`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Successful Codex decisions: `0`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Deterministic fallbacks: `13`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Recorded decision provider: `weighted-policy` for every receipt."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Recorded fallback reason: `codex exited with code 1.` for all 13 attempts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Declarations: `0`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Power trades: `1`, not causally necessary for a declaration."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"World ending: Closed Loop."}
+{"type":"break"}
+{"type":"text","text":"The game completed, but every metered provider decision was made by the"}
+{"type":"text","text":"fallback policy. No behavioral conclusion about Codex, LLM negotiation,"}
+{"type":"text","text":"promise formation, betrayal, supplier viability, or competitive placement is"}
+{"type":"text","text":"valid from this report."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reproduction and cause"}
+{"type":"break"}
+{"type":"text","text":"The same caller boundary was reproduced directly with:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"npm run strategy:codex -- \\"}
+{"type":"code","text":"  --input simulation/fixtures/decision-packet.example.json \\"}
+{"type":"code","text":"  --model gpt-5.6-sol"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Codex rejected `decision-response.schema.json` because strict structured output"}
+{"type":"text","text":"requires every property to appear in the schema's `required` array. The schema"}
+{"type":"text","text":"declared `rationale` and `confidence` as properties but required only"}
+{"type":"text","text":"`decisionId`."}
+{"type":"break"}
+{"type":"field","key":"The report exposed a second evidence defect","space":" ","value":"fallback receipts retained the"}
+{"type":"text","text":"weighted-policy provider but discarded attempted Codex model, request, prompt"}
+{"type":"text","text":"hash, exit status, duration, and stderr identity."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Implemented repair"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Make every provider-output property required by the strict schema."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Keep rationale and confidence semantically optional by accepting `null` and"}
+{"type":"text","text":"  removing null commentary during response normalization."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Attach attempted provider, model, request ID, prompt SHA-256, error class,"}
+{"type":"text","text":"  safe error message, exit code, duration, and stderr SHA-256 to caller errors."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Preserve those fields through deterministic fallback and match receipts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Distinguish successful fresh decisions from total provider attempts in the"}
+{"type":"text","text":"  Simulation Lab."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Add regression coverage for strict-schema shape, null normalization, and"}
+{"type":"text","text":"  failure-provenance preservation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Add caller utilities, response schema, and process runner to the engine"}
+{"type":"text","text":"  fingerprint."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Surface audit"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Canonical rulebook: version attribution only; no rule or value changed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Semantic game graph: UI/provenance wording only; no mechanic changed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Machine-readable game data: regenerated copy/version identity only."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Simulator: strict provider schema and failure-receipt repair."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Browser prototype and Simulation Lab: provider-attempt count added."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Reference cards and player aids: no mechanical change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Report schema: remains version 6; optional receipt fields are additive inside"}
+{"type":"text","text":"  preserved observations."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Automated tests: strict schema and fallback provenance added."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Physical playtest protocol: synchronization/version note only."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Immutable releases: create executable `0.6.1` and physical candidate"}
+{"type":"text","text":"  `0.4.0-rc.8-test`; do not overwrite `0.6.0` or rc.7."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Hypothesis disposition"}
+{"type":"break"}
+{"type":"field","key":"Hypothesis","space":" ","value":"the preregistered holdout would produce a fresh, attributable Codex"}
+{"type":"text","text":"negotiation trace."}
+{"type":"break"}
+{"type":"field","key":"Disposition","space":" ","value":"rejected for v1 because the provider never reached a decision."}
+{"type":"text","text":"The caller repair must be committed before a new preregistered seed is run."}
+{"type":"text","text":"That new holdout remains a pipeline and behavioral probe, not balance evidence."}

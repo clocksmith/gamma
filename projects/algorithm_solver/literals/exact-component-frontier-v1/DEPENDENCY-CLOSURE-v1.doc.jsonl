@@ -1,0 +1,31 @@
+{"type":"document","version":1,"sha256":"f0ebaebe560642eb9789b3582962a951e33f82d0f42a4a47033dd2b97d1e57b8","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Minimal public dependency closure"}
+{"type":"break"}
+{"type":"text","text":"Publish these existing helper files **unchanged**, in addition to the R4 allowlist:"}
+{"type":"break"}
+{"type":"text","text":"-`../explicit-basis-v2/segmentation.py`: self-contained codepoint/UTF8-byte exact DPs."}
+{"type":"text","text":"-`../explicit-basis-v2/accelerator.py`: standard-library-only hash-bound ctypes"}
+{"type":"text","text":" scorer bridge; no corpus loader, candidate evaluator or registry."}
+{"type":"text","text":"-`../explicit-basis-v2/score_kernel.c`: trusted exact source-as-data trie scorer."}
+{"type":"text","text":" The source is required to reproduce a native scorer without distributing a binary."}
+{"type":"break"}
+{"type":"text","text":"Their exact SHA256s/provenance are pinned in`PUBLIC-CHECKPOINT-v2.json`. No edits"}
+{"type":"text","text":"were made to these dependencies. Existing historical result pins remain unchanged."}
+{"type":"text","text":"`test_kernel_dependency.py` builds this public C source into a temporary directory,"}
+{"type":"text","text":"checks synthetic Unicode/tie/unreachable cases against both Python DPs, and checks"}
+{"type":"text","text":"wrong-hash rejection. It executes **only the trusted scorer**, not JavaScript,"}
+{"type":"text","text":"Python candidate programs, cases, models or an untrusted harness. Both focused"}
+{"type":"text","text":"dependency tests pass under20CPU-seconds/512MiB; no binary is published."}
+{"type":"break"}
+{"type":"text","text":"The remaining external import closure is already tracked:"}
+{"type":"text","text":"-`../literals.py` and`../readable-v1/literal_codec.py`, standard library only."}
+{"type":"text","text":"-`../../catalogue/known_spec_service.py`, which imports tracked`catalogue.py`,"}
+{"type":"text","text":" `retrieval.py`, `materialize.py` and`boundary_policy.py`; these in turn use the"}
+{"type":"text","text":" standard library and each other. They preserve existing authority and gates."}
+{"type":"break"}
+{"type":"text","text":"Do **not** add`explicit-basis-v2/measure.py`, `search.py` or their legacy tests:"}
+{"type":"text","text":"those pull absent historical experiment helpers and are not imported by this"}
+{"type":"text","text":"checkpoint. The new focused tests cover the actual minimal helpers directly."}
+{"type":"text","text":"No private source pool, ledger payload, kernel binary or runtime artifact is part"}
+{"type":"text","text":"of the publication. Real diagnostics still require separately authorized local"}
+{"type":"text","text":"artifacts and live gates; synthetic controls run without them."}

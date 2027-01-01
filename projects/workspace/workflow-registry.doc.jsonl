@@ -1,0 +1,146 @@
+{"type":"document","version":1,"sha256":"7e9a9057a8c5d63628bb469545fcba2a3d53b7dc39d02449801d31f901e65cb4","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Shared private workflow registry"}
+{"type":"break"}
+{"type":"text","text":"The optional shared tier stores encrypted graphs and run receipts for trusted"}
+{"type":"text","text":"clients belonging to the same workspace. It does not run browsers, dispatch"}
+{"type":"text","text":"steps, infer website identity, or admit public recipes. The existing task-specific"}
+{"type":"text","text":"account verifier, disclosure policy, service grants, value settling, review oracle"}
+{"type":"text","text":"and submit exclusion still apply on every client."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Data and trust"}
+{"type":"break"}
+{"type":"text","text":"`WorkflowSync` takes a 32-byte hex workspace key, owner scope, HTTPS URL and"}
+{"type":"text","text":"per-client bearer credential. Optional Cloudflare Access service credentials are"}
+{"type":"text","text":"sent in their dedicated headers. Keep this configuration in an owner-only"}
+{"type":"text","text":"`*.private.json` file outside the repository. The registry receives only a hash"}
+{"type":"text","text":"of the application bearer token, never the workspace encryption key."}
+{"type":"break"}
+{"type":"text","text":"For `(ownerScope, accountScope, template)`, clients derive an opaque namespace ID"}
+{"type":"text","text":"and distinct encryption and trace keys using HMAC/HKDF-SHA256. Independent offline"}
+{"type":"text","text":"initialization therefore yields the same DAG key. AES-256-GCM envelopes use fresh"}
+{"type":"text","text":"96-bit nonces and bind format, namespace, record kind and record ID as associated"}
+{"type":"text","text":"data. Template, origin, labels, graph/key, source identities and detailed receipts"}
+{"type":"text","text":"remain encrypted. The server sees namespace IDs, versions, lengths, timings and"}
+{"type":"text","text":"uploading client IDs. This is confidentiality, not protection against a malicious"}
+{"type":"text","text":"client that holds the same workspace key. Revoke both its API access and shared"}
+{"type":"text","text":"key access when removing such a client; key rotation/migration is not automated."}
+{"type":"break"}
+{"type":"field","key":"The server maintains three collections","space":" ","value":"current workflow revision pointers,"}
+{"type":"text","text":"immutable sealed versions with parent/version metadata, and immutable sealed run"}
+{"type":"text","text":"receipts. A compare-and-swap publication checks `expectedRevision` under an"}
+{"type":"text","text":"exclusive cross-process file lock, reloads current state, and writes/fsyncs/renames"}
+{"type":"text","text":"before acknowledging. Its memory cache is invalidated when the state file changes."}
+{"type":"text","text":"Repeated run IDs retain the first receipt; a lost acknowledgment does not require"}
+{"type":"text","text":"replaying browser actions. The file is bounded by an explicit byte limit; no"}
+{"type":"text","text":"history is silently evicted. All versions/receipts currently share one state file,"}
+{"type":"text","text":"so writes rewrite the whole file. This is a small-store implementation, not a"}
+{"type":"text","text":"large-scale database or multi-host filesystem protocol."}
+{"type":"break"}
+{"type":"text","text":"Clients decrypt and validate before merging snapshots. A conflict causes a fresh"}
+{"type":"text","text":"checkout and same-key graph union (`TraceDag.merge`), capped at five attempts."}
+{"type":"text","text":"Version-3 snapshots reduce dominated click detours and reconverge shared screen"}
+{"type":"text","text":"suffixes deterministically so `merge(a, b)` equals `merge(b, a)`; equal-cost"}
+{"type":"text","text":"branches to distinct semantic terminals still stop as ambiguous. Publication"}
+{"type":"text","text":"attaches only to independently verified runs; public imports and unverified"}
+{"type":"text","text":"candidate promotion are not implemented."}
+{"type":"break"}
+{"type":"text","text":"A network outage allows local reuse; denied credentials or invalid ciphertext"}
+{"type":"text","text":"stop pre-run sync. Saving a completed browser result can return `pending` sync"}
+{"type":"text","text":"without repeating effects. Local receipts remain durable and are resent in bounded"}
+{"type":"text","text":"batches of 100 on the next synchronization; stable IDs deduplicate them centrally."}
+{"type":"text","text":"This first implementation resends historical receipts rather than maintaining a"}
+{"type":"text","text":"server cursor. Acknowledged local results and shared publication are distinct."}
+{"type":"text","text":"Receipts bind the client's base/result graph identities as well as local version"}
+{"type":"text","text":"IDs. The server cannot independently verify the encrypted graph or oracle claim."}
+{"type":"break"}
+{"type":"text","text":"Existing random-key personal caches cannot be rekeyed without their original"}
+{"type":"text","text":"structural tuples. Configure shared persistence in a new state directory and"}
+{"type":"text","text":"learn there; the old store stays readable and unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Host integration"}
+{"type":"break"}
+{"type":"text","text":"Pass a `sync` configuration into `workflowPersistence` in `openWorkspaceApp`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"js"}
+{"type":"code","text":"workflowPersistence: {"}
+{"type":"code","text":"  ownerScope: 'my-workspace',"}
+{"type":"code","text":"  limits: { maxNodes: 4096, maxEdges: 8192, maxSteps: 64 },"}
+{"type":"code","text":"  maxBytes: 16 * 1024 * 1024, lockWaitMs: 3000, lockRetryMs: 20,"}
+{"type":"code","text":"  sync: { url: 'https://workflows.example.com', workspaceKey, token,"}
+{"type":"code","text":"    accessClientId, accessClientSecret }"}
+{"type":"code","text":"}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Trusted `workflowTasks` must still supply the account/review verifiers and field"}
+{"type":"text","text":"policy described in [personal persistence](workflow-store.md). No UI command,"}
+{"type":"text","text":"network recipe or model response can install these trusted definitions."}
+{"type":"text","text":"`WorkflowStore.synchronize({accountScope, template})` explicitly flushes pending"}
+{"type":"text","text":"receipts and merges current graphs without executing browser work."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Server and network"}
+{"type":"break"}
+{"type":"text","text":"Run Node 22 or later with a private config file:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"node browser/workspace/src/client/workflow-registry-main.js /path/to/server.private.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Configuration shape:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"json"}
+{"type":"code","text":"{"}
+{"type":"code","text":"  \"directory\": \"/var/lib/fawn-workflows\","}
+{"type":"code","text":"  \"port\": 4871,"}
+{"type":"code","text":"  \"maxBytes\": 67108864,"}
+{"type":"code","text":"  \"clients\": [{\"clientId\": \"client-a\", \"workspaceId\": \"personal\", \"tokenHash\": \"SHA256_OF_RANDOM_CLIENT_TOKEN\"}]"}
+{"type":"code","text":"}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The API binds only `127.0.0.1`. A supervised `cloudflared` connector publishes that"}
+{"type":"text","text":"origin through a named Tunnel. Protect the hostname with an Access **Service Auth**"}
+{"type":"text","text":"policy limited to the enrolled service tokens. Do not enable browser challenges or"}
+{"type":"text","text":"CDN caching on this machine API. Keep the application credential check enabled"}
+{"type":"text","text":"behind Access; incoming proxy headers are not application authorization. Serve"}
+{"type":"text","text":"`Cache-Control: no-store`. The existing website and mail records need no change"}
+{"type":"text","text":"other than preserving them if DNS authority is moved to Cloudflare."}
+{"type":"break"}
+{"type":"field","key":"Routes","space":" ","value":"authenticated `GET /health`, `GET /v1/workflows/:namespaceId`, and"}
+{"type":"text","text":"`PUT /v1/workflows/:namespaceId` with `{expectedRevision,versionId,blob,runs}`."}
+{"type":"text","text":"A run is `{id,blob}`. No listing, browser-control, deletion or public import route"}
+{"type":"text","text":"exists. HTTP bodies and responses are bounded, credentials are not logged, and"}
+{"type":"text","text":"requests with a browser Origin are refused. Cloudflare terminates TLS; the graph"}
+{"type":"text","text":"remains application-encrypted through it."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Operations and recovery"}
+{"type":"break"}
+{"type":"text","text":"Run as a dedicated unprivileged account, with configuration and state owner-only."}
+{"type":"text","text":"Use a supervised service with restart-on-failure and a private state directory."}
+{"type":"text","text":"Back up the committed state file by reading its open descriptor (atomic rename"}
+{"type":"text","text":"provides a complete old or new file). Store copies off-host too. Workspace keys"}
+{"type":"text","text":"must be backed up separately by their owner; ciphertext without the key is not"}
+{"type":"text","text":"recoverable. Restoring an old backup can roll back the server pointer; retained"}
+{"type":"text","text":"client graphs/receipts can republish by union, but deleted client history cannot"}
+{"type":"text","text":"be reconstructed automatically."}
+{"type":"break"}
+{"type":"text","text":"A killed publisher may leave `registry.private.json.lock`. Do not steal a live"}
+{"type":"text","text":"lock. Stop **all** registry writers, validate the committed file, remove only the"}
+{"type":"text","text":"abandoned lock/temp files, then restart. Backups and service supervision do not"}
+{"type":"text","text":"provide high availability when the single host or its network is down."}
+{"type":"break"}
+{"type":"field","key":"Rollback","space":" ","value":"stop the Tunnel connector to remove external access, stop the registry"}
+{"type":"text","text":"service, retain its state/configuration, and point clients at their local cache."}
+{"type":"text","text":"Never roll back by deleting receipts or changing website-action outcomes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Focused evidence"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"node browser/workspace/test/unit/workflow-sync.test.js"}
+{"type":"code","text":"node browser/workspace/test/browser/workflow-sync.test.js"}
+{"type":"code","text":"node browser/workspace/test/unit/workflow-store.test.js"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"These tests cover encrypted HTTP synchronization across independent processes and"}
+{"type":"text","text":"cache directories, concurrent branch union, idempotent receipt retry, account and"}
+{"type":"text","text":"workspace isolation, authentication failure, ciphertext binding, offline reuse,"}
+{"type":"text","text":"restart and synthetic Chromium replay with fresh grants. No live ATS coverage,"}
+{"type":"text","text":"cloud uptime or product-advantage claim follows from these checks."}

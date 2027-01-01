@@ -18,7 +18,7 @@ stopped. All 27 pending jobs are held; the lab refuses new research, queue relea
 and execution while archived. Source and evidence remain available for inspection.
 Reopening requires explicit user authorization. See the
 [retirement record](operations/runtime/project_status.json) and
-[research register](docs/research_register.md). The descriptions below preserve
+[research register](docs/research_register.doc.jsonl). The descriptions below preserve
 the historical objective and workbench; they are not instructions to resume.
 
 **Retired on 2026-11-26.** The track is retired: artifacts stay read-only and no
@@ -30,7 +30,7 @@ withdrawn. See the `retirement` entry in the
 Compression research toward exact reconstruction of canonical enwik9's
 1,000,000,000 bytes with a fully counted score at or below 96,000,000 bytes.
 The stretch target is 95,000,000 complete bytes. Research prioritizes
-[causal relational bindings](docs/causal_relational_grammar_20260920.md) between
+[causal relational bindings](docs/causal_relational_grammar_20260920.doc.jsonl) between
 decoder-built structure and content histories, with one native coding sequence.
 The earlier 25%/75% working split is not an established composition or savings claim.
 The [active objective](contracts/research/v4/objective-contract.json) defines the
@@ -47,11 +47,11 @@ python3 tools/enwiki9_lab.py start
 | Start here | Purpose |
 | --- | --- |
 | [Agent rules](AGENTS.md) | Permissions, evidence invariants, and ownership |
-| [Command manual](ADAPTIVE_WORKFLOW.md) | Find records, research, create, benchmark, simulate, review, and publish |
+| [Command manual](ADAPTIVE_WORKFLOW.doc.jsonl) | Find records, research, create, benchmark, simulate, review, and publish |
 | [Ledger](ledger/README.md) · [browser](ledger/index.html) | Algorithms, mixes, lineage, jobs, results, and source links |
-| [Workbench](workbench/README.md) · [task prompts](workbench/PROMPTS.md) | Choose a concrete task or begin with “go” |
-| [Tool catalogue](docs/tooling_inventory.md) | Discover existing implementations and utilities |
-| [Research concepts](docs/research_concepts_50.md) | Fifty user-supplied concepts, source links and evidence boundaries |
+| [Workbench](workbench/README.md) · [task prompts](workbench/PROMPTS.doc.jsonl) | Choose a concrete task or begin with “go” |
+| [Tool catalogue](docs/tooling_inventory.doc.jsonl) | Discover existing implementations and utilities |
+| [Research concepts](docs/research_concepts_50.doc.jsonl) | Fifty user-supplied concepts, source links and evidence boundaries |
 
 ```text
 programs/     candidate implementations and metadata
@@ -66,10 +66,10 @@ ledger/       generated browser and JSON projection of canonical records
 workbench/    reusable task prompts and workflow pointers
 ```
 
-Read the [algorithm guide](ALGORITHMS.md), [research register](docs/research_register.md),
-or [historical technical reference](docs/reference/project_manual.md) as needed.
+Read the [algorithm guide](ALGORITHMS.doc.jsonl), [research register](docs/research_register.doc.jsonl),
+or [historical technical reference](docs/reference/project_manual.doc.jsonl) as needed.
 Current status and results belong in linked records and generated views. The
-[component charter](CATSCAN.md) defines the project's authority and proof boundary.
+[component charter](CATSCAN.doc.jsonl) defines the project's authority and proof boundary.
 
 The [architecture guide](docs/architecture/README.md) describes maintained source
 roles, explicit closure resolution, historical verification, and the separate

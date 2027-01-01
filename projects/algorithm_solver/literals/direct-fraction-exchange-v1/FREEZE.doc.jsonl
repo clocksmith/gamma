@@ -1,0 +1,145 @@
+{"type":"document","version":1,"sha256":"beb2bcc397aa2d0faaa5c447e117c7483e3537134947612b66644f4ff9efbccd","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"44: Direct fraction exchange, proposed inactive freeze"}
+{"type":"break"}
+{"type":"text","text":"2026-10-23. Prepared implementation; **not activated**. Root and Claude review,"}
+{"type":"text","text":"then exact-match activation of the public-only pending contract, are required"}
+{"type":"text","text":"before any private input is opened. The original pinned synthetic mechanism,"}
+{"type":"text","text":"tests, benchmark and receipts remain byte-identical. Production time checks and"}
+{"type":"text","text":"decoder charging are added in `search.CheckedGraph`, without changing them."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scope and inherited evidence"}
+{"type":"break"}
+{"type":"text","text":"Run separate original-R and naming fixed-300-fit cohorts using exactly item 40's"}
+{"type":"text","text":"ordered pool and measured seed. Rebuild the pool through the frozen item 35"}
+{"type":"text","text":"certificate and item 40 extraction procedure, then compare its content/hash,"}
+{"type":"text","text":"counts and occurrence graph with the recorded item 40 artifacts. Hash-bind the"}
+{"type":"text","text":"parent private result and seed/warm/cold dictionaries through public item 40"}
+{"type":"text","text":"metadata. Verify the original item 13 source qualification hashes; claim no new"}
+{"type":"text","text":"source execution or repaired item 23 qualification."}
+{"type":"break"}
+{"type":"text","text":"Capacity 256 includes every singleton, with no implicit fallback. Inherit exact"}
+{"type":"text","text":"whole-source and solve-definition/body bans. Retain item 40's construction caps:"}
+{"type":"text","text":"2048 candidate entries, 2 million pool characters, 20 million trie transitions,"}
+{"type":"text","text":"1 million occurrence arcs. Any mismatch or limit violation fails; no pruning,"}
+{"type":"text","text":"pool enlargement, source change, or retry is allowed. Both observed seeds have"}
+{"type":"text","text":"249 entries; verify that fact and seven free slots at execution."}
+{"type":"break"}
+{"type":"text","text":"No validation, held-out or protected input, source execution, description work,"}
+{"type":"text","text":"training, block search, or new representation is included. One-owner and"}
+{"type":"text","text":"near-whole words remain semantic-reuse relaxation witnesses, not M1 candidates."}
+{"type":"text","text":"Nearest-rank selection quantiles count N excluding Finish; actions=N+1. F=10C-N"}
+{"type":"text","text":"tests the threshold C/N<=10%, but lower F need not reduce C/N or selections."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed algorithm and opportunity set"}
+{"type":"break"}
+{"type":"text","text":"Use exact minimum-F paths, ties by minimum N then lexical entry sequence."}
+{"type":"text","text":"Verify original reference identities first, then sort literals consistently for"}
+{"type":"text","text":"seed, warm, cold and direct packets. Preserve original dictionary hashes and"}
+{"type":"text","text":"identify sorted reserialization separately. Cache word strings, never mutable"}
+{"type":"text","text":"subset IDs. Adding words invalidates their occurrence owners; removing words"}
+{"type":"text","text":"invalidates sources using them in the current canonical path. Recompute the"}
+{"type":"text","text":"union for swaps; do not reject a swap merely because removal alone is uncovered."}
+{"type":"break"}
+{"type":"text","text":"Maintain a covering incumbent and accept only strict lexicographic improvement"}
+{"type":"text","text":"in `(F,total N,full package including decoder sources)`. Exact sorted word order"}
+{"type":"text","text":"breaks proposal ties but cannot alone justify acceptance. Fixed eight-bit packet"}
+{"type":"text","text":"costs apply even below 256 entries. Temporary 257-entry addition scores are"}
+{"type":"field","key":"ranking-only relaxations","space":" ","value":"their package value is algebraic, no such packet is"}
+{"type":"text","text":"serialized, and the state cannot be retained or reported as a feasible witness."}
+{"type":"break"}
+{"type":"field","key":"Phase A","space":" ","value":"up to seven complete best-addition sweeps, stopping early if no improving"}
+{"type":"text","text":"eligible addition exists. At each sweep score all currently inactive pool words."}
+{"type":"field","key":"Phase B","space":" ","value":"at most twelve epochs. Score all inactive words as additions (ranking"}
+{"type":"text","text":"only if already at 256); score all selected words as removals; shortlist the four"}
+{"type":"text","text":"best added words by exact addition objective then stable sorted pool ID; score"}
+{"type":"text","text":"every selected removal jointly with each shortlisted addition. Choose the best"}
+{"type":"text","text":"eligible neighbor across those three stages. No two-entry block moves run."}
+{"type":"break"}
+{"type":"text","text":"Every new best eligible proposal receives a full graph rescore before it can"}
+{"type":"text","text":"become the best retained neighbor. Rescores count against the same search"}
+{"type":"text","text":"budget as additions, ranking probes, removals, swaps and coverage failures."}
+{"type":"field","key":"No source-plan cache is retained for historical dictionaries","space":" ","value":"keep only the"}
+{"type":"text","text":"current state, trial and best neighbor, plus scalar proposal scores. Checkpoints"}
+{"type":"text","text":"store sorted dictionaries and scalar identity; packets are built after search."}
+{"type":"break"}
+{"type":"field","key":"Search budget per cohort","space":" ","value":"600 seconds, 50000 attempted evaluations including"}
+{"type":"text","text":"rescores, Phase A's verified free-slot limit, and twelve Phase B epochs. Check the"}
+{"type":"text","text":"search clock before each evaluation and before/after each per-source DP. No new"}
+{"type":"text","text":"probe or source recomputation starts after the search deadline. An interrupted"}
+{"type":"text","text":"probe counts as attempted, not completed. Once the budget is reached, only"}
+{"type":"text","text":"retention of an already fully evaluated/rescored best neighbor and final"}
+{"type":"text","text":"bookkeeping continue under the whole-job guard. No incomplete trial is retained."}
+{"type":"text","text":"The measured search elapsed includes trace/checkpoint bookkeeping; any deadline"}
+{"type":"text","text":"crossing and unfinished sweep remain explicit, rather than being described as"}
+{"type":"text","text":"a completed search neighborhood."}
+{"type":"break"}
+{"type":"text","text":"An already checked best from a partial sweep may be the final incumbent. Record"}
+{"type":"text","text":"its original evaluation and rescore IDs, and mark partial-sweep selection."}
+{"type":"text","text":"Completed opportunities and omitted opportunities are separate. Even a fully"}
+{"type":"text","text":"completed no-improvement epoch is reported only as no improving evaluated"}
+{"type":"text","text":"neighbor; no full-pool, global, or mathematical local-optimality claim follows."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Resource and failure controls"}
+{"type":"break"}
+{"type":"text","text":"R uses core 6; naming uses core 7. Each worker and supervisor has an 8 GiB address"}
+{"type":"text","text":"space limit. One numerical thread; OMP/OPENBLAS/MKL all 1. Install affinity,"}
+{"type":"text","text":"memory and whole-job alarms before input, pool or graph setup. A fixed alarm"}
+{"type":"text","text":"is already armed before contract reads and filesystem preflight. Hard deadline"}
+{"type":"text","text":"exceptions inherit directly from BaseException so ordinary exception recovery"}
+{"type":"text","text":"cannot swallow them; final handlers preserve failure/no-verdict receipts and"}
+{"type":"text","text":"disable the alarm before bounded process-group cleanup. The production"}
+{"type":"text","text":"supervisor enforces 1200 seconds for the entire job, including all preflight,"}
+{"type":"text","text":"pool reconstruction, search, independent final min-F verification, reference"}
+{"type":"text","text":"and retained-incumbent packet writing, and collection. Independent reporting"}
+{"type":"text","text":"receives a separate 1200-second cap on the same two cores. Process groups are"}
+{"type":"text","text":"killed on worker failure or timeout; cleanup is separately recorded with a"}
+{"type":"text","text":"maximum 10-second tolerance. No automatic retry or budget enlargement."}
+{"type":"break"}
+{"type":"text","text":"Seed cache construction is setup. Final independent min-F rescoring and packet"}
+{"type":"text","text":"verification are separately measured verification costs under the whole-job"}
+{"type":"text","text":"cap, not additional move proposals. The 600-second search opportunity budget"}
+{"type":"text","text":"includes all in-search acceptance rescoring. The latter cannot silently be"}
+{"type":"text","text":"moved into uncharged verification work."}
+{"type":"break"}
+{"type":"text","text":"Any full-job timeout, uncovered seed, lost incumbent, failed decode, input drift,"}
+{"type":"text","text":"or independent reporter failure leaves retained failure receipts and no accepted"}
+{"type":"text","text":"overall result. Seed retention is intentional from initialization, not a"}
+{"type":"text","text":"substituted fallback. Each phase requires a fresh output directory. A refused"}
+{"type":"text","text":"report rerun into an existing directory archives its old summary/report and"}
+{"type":"text","text":"writes an explicit incomplete/no-verdict summary."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Independent report and metadata"}
+{"type":"break"}
+{"type":"text","text":"Reconstruct source, exact pool, original references, bans and parent evidence"}
+{"type":"text","text":"independently. Independently decode and minimum-F rescore every reference and"}
+{"type":"text","text":"retained dictionary, including the seed and final pointer. Recheck capacity,"}
+{"type":"text","text":"full coverage, sorted ID order, F/C/N, packet framing/Finish, dictionary and"}
+{"type":"text","text":"decoder bytes. Verify trace order, declared opportunities, exact probe IDs and"}
+{"type":"text","text":"enumeration, attempted/completed counters, coverage-failure source witnesses,"}
+{"type":"text","text":"acceptance/rescore links and strict monotonicity. Rejected proposal objectives"}
+{"type":"text","text":"are search diagnostics, not independently certified optima."}
+{"type":"break"}
+{"type":"text","text":"The reporter exports only metadata/hashes and fixed enums. No source, pool"}
+{"type":"text","text":"string, dictionary key, q, plan, packet, or arbitrary exception text is public."}
+{"type":"text","text":"Report seed/warm/cold/direct F,C,N,C/N, actions, median/p90/p95 selections,"}
+{"type":"text","text":"dictionary/packet/decoder package costs, one-owner share, near-whole share and"}
+{"type":"text","text":"their overlap. Near-whole is length>=90% of any containing source; all entries,"}
+{"type":"text","text":"including unused entries and singletons, remain in share denominators. The"}
+{"type":"text","text":"statistics describe support and size, not reuse legality. Retain both observed"}
+{"type":"text","text":"coverage failures on interrupted probes and completed-failure counts distinctly."}
+{"type":"break"}
+{"type":"text","text":"The original parent full-substring lower bounds remain separately labeled."}
+{"type":"text","text":"Neither a better witness nor an unsuccessful bounded search changes those"}
+{"type":"text","text":"bounds, proves solver optimality, or implies M1 or larger-population acceptance."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Falsifiable predictions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Both cohorts finish with full coverage and no worse F than their seed"}
+{"type":"text","text":"   (expected true; failed jobs remain failures)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"The direct final F is strictly below item 40 seed/warm F in both cohorts"}
+{"type":"text","text":"   (expected true)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"At least one retained direct witness reaches F<=0 (expected false)."}
+{"type":"break"}
+{"type":"text","text":"No directional prediction is registered for C/N, N or selection quantiles;"}
+{"type":"text","text":"report their signed changes explicitly. Prediction outcomes require complete"}
+{"type":"text","text":"independent replay, and are null on an incomplete overall result."}

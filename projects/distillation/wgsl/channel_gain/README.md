@@ -14,9 +14,9 @@ missing the compute annotation). All 16 adapter outputs compiled and dispatched.
 This measures failure to produce compliant shaders; the untrained arms did not
 reach an executed numeric-accuracy comparison. Their shared zero floor limits
 what these tasks can reveal about changes in numeric shader behavior. The
-[independent confirmation audit](CONFIRMATION-AUDIT-04.md) records that boundary.
+[independent confirmation audit](CONFIRMATION-AUDIT-04.doc.jsonl) records that boundary.
 
-The [final report](CONFIRMATION-RESULTS-04.md), [machine-readable results](confirmation-results-04.json),
+The [final report](CONFIRMATION-RESULTS-04.doc.jsonl), [machine-readable results](confirmation-results-04.json),
 [authenticated evidence](confirmation-evidence-04.json) and
 [byte-preserving archive](archive-04/archive-manifest.json) are the current evidence.
 [execution-status.json](execution-status.json) records the completed state.
@@ -103,8 +103,8 @@ at that point both candidates were **untested**, with no winner and no confirmat
 This outcome applies to this implementation and budget, not every gain rule or
 reconfiguration architecture.
 
-The historical attempt-03 state is retained in [RESULTS-03.md](RESULTS-03.md). Detailed
-request, cost, cache, reset and memory tables are in [RESULTS-03.md](RESULTS-03.md)
+The historical attempt-03 state is retained in [RESULTS-03.md](RESULTS-03.doc.jsonl). Detailed
+request, cost, cache, reset and memory tables are in [RESULTS-03.md](RESULTS-03.doc.jsonl)
 and [results-03.json](results-03.json). The [selection receipt](native-selection-03/selection-receipt.json)
 is the historical admission decision source of truth.
 
@@ -253,6 +253,6 @@ python3 projects/distillation/wgsl/channel_gain/report_native_smoke.py \
 
 A confirmation study would need a separately frozen feasible execution plan; this
 run does not relax its cap or borrow smoke outcomes as confirmation. The broader
-[nine-rung roadmap](../RECONFIGURATION-ROADMAP.md), [shared standard](../EXPERIMENT-PROTOCOL.md),
-[registry](../EXPERIMENTS.md) and [template](../EXPERIMENT-TEMPLATE.md) remain separate
+[nine-rung roadmap](../RECONFIGURATION-ROADMAP.doc.jsonl), [shared standard](../EXPERIMENT-PROTOCOL.doc.jsonl),
+[registry](../EXPERIMENTS.doc.jsonl) and [template](../EXPERIMENT-TEMPLATE.doc.jsonl) remain separate
 from this run's immutable records.

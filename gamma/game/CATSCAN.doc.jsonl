@@ -1,0 +1,41 @@
+{"type":"document","version":1,"sha256":"057af774558fd6588e6d2e9bc62c615504f7ed83bb412fe7abf82e2e00e67fbd","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CATSCAN: Token-prediction game"}
+{"type":"break"}
+{"type":"field","key":"Parent","space":" ","value":"[Gamma Python runtime](../CATSCAN.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target"}
+{"type":"break"}
+{"type":"text","text":"Let people inspect and interact with next-token choices without obscuring the selected model or decoding behavior."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authority"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Owns game state, turns, scoring, explanations, and game-facing orchestration."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Does not own engine inference semantics or benchmark promotion."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scope"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Applies to game state, turns, scoring, explanations, and game-facing orchestration."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Contracts"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Input: Engine capabilities from [model engines](../engines/CATSCAN.md) and interaction behavior from [game documentation](README.md)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Output: Reconstructible game state, choices, scores, and explanations."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Invariants"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Displayed choices derive from the recorded engine response."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Game state transitions are explicit and replayable."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Missing probability capability cannot be represented as measured probability."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Acceptance"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Turn, scoring, explanation, and interaction behavior remain coherent."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Evidence: [game tests](../../tests/test_game.py), [explanation tests](../../tests/test_explanations.py), and [interactive prompt tests](../../tests/test_interactive_prompts.py)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Non-goals"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Treating player success as a general model-quality evaluation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Freedom"}
+{"type":"break"}
+{"type":"text","text":"Any mechanism is permitted if it preserves these boundaries and passes the acceptance evidence."}

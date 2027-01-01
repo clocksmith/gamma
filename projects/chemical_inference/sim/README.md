@@ -1,6 +1,6 @@
 # Simulators (seat 6A)
 
-Models A and F as [PROTOCOL.md](../PROTOCOL.md) defines them. Standard library only. Every result here is about a model, not about a laboratory.
+Models A and F as [PROTOCOL.md](../PROTOCOL.doc.jsonl) defines them. Standard library only. Every result here is about a model, not about a laboratory.
 
 ```bash
 python3 sim/run.py ising   CASE.json OUT.json

@@ -1,0 +1,48 @@
+{"type":"document","version":1,"sha256":"5044c9852daeba9f55a2b0ce12186eece535dbdfa6226e5a400ad21bb3b6218c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution: Dependency-Closure Package"}
+{"type":"break"}
+{"type":"text","text":"Let `C` be the set of vertices reachable from `R`."}
+{"type":"break"}
+{"type":"text","text":"Every root reaches itself by a path of length zero, so `R` is contained in"}
+{"type":"text","text":"`C`. If `u` is in `C` and `(u,v)` is an edge, append that edge to a path from"}
+{"type":"text","text":"`R` to `u`; this gives a path from `R` to `v`. Hence `v` is in `C`, proving"}
+{"type":"text","text":"that `C` is dependency-closed."}
+{"type":"break"}
+{"type":"text","text":"Now let `S` be any dependency-closed package containing `R`. Induct on path"}
+{"type":"text","text":"length. Every length-zero reachable vertex is a root and lies in `S`. If a"}
+{"type":"text","text":"reachable vertex `v` has a path ending in `(u,v)`, the induction hypothesis"}
+{"type":"text","text":"places `u` in `S`, and closure places `v` in `S`. Therefore `C` is a subset of"}
+{"type":"text","text":"every valid `S`."}
+{"type":"break"}
+{"type":"text","text":"Thus `C` is valid and contained in every valid package. It is the unique"}
+{"type":"text","text":"inclusion-minimal package. If all vertex costs are strictly positive, every"}
+{"type":"text","text":"proper superset has strictly larger cost, so `C` is also the unique"}
+{"type":"text","text":"minimum-cost package."}
+{"type":"break"}
+{"type":"text","text":"A canonical construction performs breadth-first search from roots in their"}
+{"type":"text","text":"supplied order, visiting outgoing neighbors in identifier order. The emitted"}
+{"type":"text","text":"package list is sorted by identifier. A verifier recomputes reachability,"}
+{"type":"text","text":"checks equality with the submitted list, and then checks the canonical"}
+{"type":"text","text":"serialization."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen NC5 result"}
+{"type":"break"}
+{"type":"text","text":"The stated CPU closure was serialized from the SHA-256-pinned official source"}
+{"type":"text","text":"using:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"followed by gzip. The result is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"311,289 bytes"}
+{"type":"code","text":"SHA-256 79e5e7152ef2b419528157ae86e14570b0a87a4cb12765628963d415522f0102"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Extracting this package and running its Makefile produced a 468,184-byte CPU"}
+{"type":"text","text":"binary successfully. The 311,289-byte package leaves 388,711 bytes under"}
+{"type":"text","text":"NC5's provisional 700,000-byte package cap for launch wrappers and any"}
+{"type":"text","text":"submission framing. It receives zero score credit before the complete"}
+{"type":"text","text":"candidate is frozen and measured."}

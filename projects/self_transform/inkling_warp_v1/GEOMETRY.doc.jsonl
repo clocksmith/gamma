@@ -1,0 +1,73 @@
+{"type":"document","version":1,"sha256":"1c3e58793ec9835423c9fbabe0e8395dc32a74eb0a70058041b2dc13c07f83c8","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"What the weight projection can and cannot establish"}
+{"type":"break"}
+{"type":"text","text":"Compare fitted rank-one targets D = b aᵀ on their original matrices W."}
+{"type":"text","text":"Fit each matrix independently under squared Frobenius distance. Across"}
+{"type":"text","text":"all 120 sites, report"}
+{"type":"break"}
+{"type":"text","text":"    1 − Σ ‖D − X‖² / Σ ‖D‖²"}
+{"type":"break"}
+{"type":"text","text":"for the generated change X. Zero is the unedited baseline. A negative"}
+{"type":"text","text":"value is possible after rounding. This number is not accuracy or a"}
+{"type":"text","text":"fraction of corrected answers. No prompt or generation label goes into"}
+{"type":"text","text":"the projection. Prior LoRA training has already used task examples."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Spectral curve"}
+{"type":"break"}
+{"type":"text","text":"For W = U diag(s) Vᵀ the implemented map sends s to (1+α)s+βs³."}
+{"type":"text","text":"Compute the same matrix as (1+α)W + β WWᵀW. Regress D on the two"}
+{"type":"text","text":"orthogonalized columns W and WWᵀW−cW with c = ⟨W,WWᵀW⟩/‖W‖²."}
+{"type":"text","text":"Round α and β to binary16 and check the derivative lower bound using"}
+{"type":"text","text":"‖W‖₂² ≤ ‖W‖₁ ‖W‖∞. This certifies monotonicity on the original"}
+{"type":"text","text":"spectral interval only. It does not guarantee an exact inverse after"}
+{"type":"text","text":"BF16 and FP16 conversion."}
+{"type":"break"}
+{"type":"text","text":"Changing only singular values cannot generally reproduce a rank-one"}
+{"type":"text","text":"target. Even with unrestricted coefficients, in a fixed thin SVD the"}
+{"type":"text","text":"best projection captures exactly Σᵢ (uᵢᵀb)²(vᵢᵀa)² of its energy because"}
+{"type":"text","text":"the matrices uᵢvᵢᵀ are orthonormal. The cubic family is more restricted."}
+{"type":"text","text":"For example, b=u₁ and a=v₂ give zero capture at any choice of curve."}
+{"type":"text","text":"Conversely a matched singular pair admits a perfect unrestricted fit."}
+{"type":"text","text":"The experiment measured the cubic, not the unrestricted upper bound."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Two rotations"}
+{"type":"break"}
+{"type":"text","text":"The adjacent-column family shares one angle per matrix. Write J for the"}
+{"type":"text","text":"quarter-turn of every adjacent pair. The fitted angle is"}
+{"type":"text","text":"atan2(⟨D,JW⟩, ‖W‖² + ⟨D,W⟩). Separately, project.py checks a three-shear"}
+{"type":"text","text":"nearest-integer rotation on a row lattice using bounded signed arithmetic."}
+{"type":"text","text":"The integer test undoes the shears and checks each original integer matrix"}
+{"type":"text","text":"hash. That diagnostic is separate from the floating rotation used to generate."}
+{"type":"break"}
+{"type":"text","text":"The stronger rotation acts on the output plane spanned by b and Wa,"}
+{"type":"text","text":"orthonormalized to u,v. The rotated portion is P W with P = uuᵀ+vvᵀ."}
+{"type":"text","text":"Set J W = (uvᵀ−vuᵀ)W, substitute P W for W in the angle formula and"}
+{"type":"text","text":"rotate only the plane. Skip zero targets. This preserves the column Gram"}
+{"type":"text","text":"matrix in real arithmetic. To reproduce D exactly would require"}
+{"type":"text","text":"(Wᵀb)aᵀ + a(Wᵀb)ᵀ + ‖b‖²aaᵀ = 0. For a nonzero rank-one target this"}
+{"type":"text","text":"requires Wᵀb = −‖b‖²a/2. A rotation can change the model without meeting"}
+{"type":"text","text":"that restrictive condition. Geometry alone does not decide behavior."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Storage and reset"}
+{"type":"break"}
+{"type":"text","text":"Each 512-byte projection record carries 120 four-byte parameters or pairs"}
+{"type":"text","text":"plus a 16-byte header and 16-byte integrity trailer. The first WG01 plane"}
+{"type":"text","text":"record omits the fitted B sign and scale codes. WG02 repacks four header"}
+{"type":"text","text":"bytes with the ten signed steps. The 480-byte angle payload stays unchanged."}
+{"type":"text","text":"Only WG02 is used to claim independent reconstruction of the plane. All"}
+{"type":"text","text":"decoders need the exact original W and shared decoder code. Checkpoint"}
+{"type":"text","text":"identity is checked against the full pinned manifest digest separately."}
+{"type":"text","text":"Recorded decode fingerprints cover the compiled BF16 tensors. Upload"}
+{"type":"text","text":"fingerprints cover the FP16 buffers read back on the device."}
+{"type":"break"}
+{"type":"text","text":"LR01 encodes the exact fitted LoRA in 32 bytes. It uses a 4-byte format"}
+{"type":"text","text":"tag, 4-byte PRNG seed, ten 3-bit codes packed in 4 bytes, 4-byte model"}
+{"type":"text","text":"fingerprint and 16-byte checksum. The decoder fixes the site order,"}
+{"type":"text","text":"parity sharing and 0.04 scale grid. This is specific to these two seeded"}
+{"type":"text","text":"training runs. It does not compress arbitrary trained adapters to 32 bytes."}
+{"type":"break"}
+{"type":"text","text":"The expanded files and runtime buffers still cost memory. The projection"}
+{"type":"text","text":"run stages six sets of rewritten matrices on disk. Restoring reads the"}
+{"type":"text","text":"original checkpoint. Neither the plane nor the spectral replay demonstrates"}
+{"type":"text","text":"a standalone inverse from a mutated BF16 checkpoint. The row-lattice"}
+{"type":"text","text":"diagnostic changes the representation once before checking exact reversal."}

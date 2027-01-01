@@ -1,0 +1,57 @@
+{"type":"document","version":1,"sha256":"c4d2472665422aea6d52c7506eeee14ab0be750a9104dd64dee9b7610aaf02ba","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 ROCm constructive causal-replay Q0"}
+{"type":"break"}
+{"type":"text","text":"Proposal and candidate:"}
+{"type":"text","text":"`nncp_v33_rocm_constructive_causal_replay_q0_v1`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Parent failure"}
+{"type":"break"}
+{"type":"text","text":"The parent Q0 reached the declared ROCm runtime and repeated identical inputs"}
+{"type":"text","text":"exactly, but changing segment input position 9 changed earlier logits by"}
+{"type":"text","text":"`0.009521484375`. Intermediate localization showed that the masked attention"}
+{"type":"text","text":"probabilities were byte-identical while the BF16 attended-value reduction"}
+{"type":"text","text":"changed by `7.62939453125e-06`; the difference first became visible in block"}
+{"type":"text","text":"10 and amplified through later blocks. This reproduces the already recorded"}
+{"type":"text","text":"failure of full-segment BF16 scoring. No arithmetic encode began, so it is a"}
+{"type":"text","text":"malformed realization rather than a compression rejection."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"One frozen change"}
+{"type":"break"}
+{"type":"text","text":"Retain the parent's model, weights, data, 32 contiguous streams, 64-symbol"}
+{"type":"text","text":"segment, learned relative attention, optimizer, range coder, update, inverse,"}
+{"type":"text","text":"and memory gate. Change only inference scheduling."}
+{"type":"break"}
+{"type":"text","text":"Before state `s`, encoder and decoder both construct the same length-64 input:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"positions 1..s       decoded symbols 0..s-1"}
+{"type":"code","text":"position 0           frozen zero start symbol"}
+{"type":"code","text":"positions s+1..63    frozen zero future filler"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"They then evaluate the model and use only logits at state `s`. Future truth is"}
+{"type":"text","text":"never materialized. After all 64 states are reconstructed, both sides perform"}
+{"type":"text","text":"one identical differentiable full-segment update using the now-complete"}
+{"type":"text","text":"shifted input. The update may depend numerically on the complete segment"}
+{"type":"text","text":"because it occurs only after that segment is decoded; it cannot affect symbols"}
+{"type":"text","text":"inside the completed segment."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact gate"}
+{"type":"break"}
+{"type":"text","text":"Use the same first 2,048 receipt-bound official NNCP-preprocessed symbols as"}
+{"type":"text","text":"the parent. Require:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"real ROCm compute under `rocm_gfx_override`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"zero future-perturbation error under the state-major schedule;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"two seeded encoder archives and branch-frequency streams byte-identical;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"independent decoder branch frequencies identical to both encoders;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact decoded symbol identity;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact final model-state and loss identity after one update;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact official preprocessor inverse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"legal nonzero 15-bit branch frequencies;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"peak allocated memory below decimal 10 GB."}
+{"type":"break"}
+{"type":"text","text":"A pass authorizes exactly one frozen 65,536-symbol headroom run. It earns zero"}
+{"type":"text","text":"score credit and inherits neither LibNC equivalence nor NNCP's published score."}
+{"type":"text","text":"A valid identity or memory miss retires this causal-replay realization without"}
+{"type":"text","text":"architecture, precision, stream-count, optimizer, or future-filler sweeps."}

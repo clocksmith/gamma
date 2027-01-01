@@ -1,0 +1,41 @@
+{"type":"document","version":1,"sha256":"48c4bf1c48c2a72d6c8fbc446def5f32be54f1b9e93e69ef861b7ba98166b5c5","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CATSCAN: Gamma web client"}
+{"type":"break"}
+{"type":"field","key":"Parent","space":" ","value":"[Gamma](../../CATSCAN.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target"}
+{"type":"break"}
+{"type":"text","text":"Present Gamma's supported interactive surfaces in the browser without changing engine, game, or evidence semantics."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authority"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Owns browser UI composition, client state, accessibility, and web-specific integration."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Does not own model execution truth or redefine Python-side contracts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scope"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Applies to browser UI composition, client state, accessibility, and web-specific integration."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Contracts"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Input: Supported runtime data and behavior from [web documentation](README.md)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Output: Accessible browser interactions and visible state consistent with runtime responses."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Invariants"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"UI state never fabricates backend success or measured values."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Browser and Python surfaces use compatible command and data meanings."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"User-visible fallback and failure remain explicit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Acceptance"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"UI components and documented CLI/browser navigation remain aligned."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Evidence: [UI component tests](../../tests/test_ui_components.py) and [CLI parity tests](../../tests/test_docs_cli_parity.py)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Non-goals"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Reimplementing engine inference inside presentation code."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Freedom"}
+{"type":"break"}
+{"type":"text","text":"Any mechanism is permitted if it preserves these boundaries and passes the acceptance evidence."}

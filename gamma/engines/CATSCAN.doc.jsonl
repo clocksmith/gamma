@@ -1,0 +1,41 @@
+{"type":"document","version":1,"sha256":"f9257f61dcceadecc99d040fa329768004fda037c533dc4b3b449eb6adf1f9d2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CATSCAN: Model engines"}
+{"type":"break"}
+{"type":"field","key":"Parent","space":" ","value":"[Gamma Python runtime](../CATSCAN.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target"}
+{"type":"break"}
+{"type":"text","text":"Present compatible, capability-explicit model execution across supported local and remote engine backends."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authority"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Owns engine interfaces, backend selection, capability reporting, and backend-specific execution."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Does not own game rules, benchmark claims, or model provisioning."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scope"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Applies to engine interfaces, backend selection, capability reporting, and backend execution under this directory."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Contracts"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Input: Model, device, decoding, and backend settings described in [engine documentation](README.md)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Output: Normalized generation, token, probability, timing, and capability results."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Invariants"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Backends never fabricate unsupported logits, tokenization, streaming, or timing."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Selection and fallback are observable and preserve requested semantics."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Model weights are never installed implicitly."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Acceptance"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every backend satisfies the shared interface and sampling contracts it claims."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Evidence: [engine interface test](../../tests/test_engine_interface.py), [factory test](../../tests/test_engine_factory.py), and [sampling tests](../../tests/engines/test_sampling_utils_phase1.py)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Non-goals"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Guaranteeing identical numerical output across inherently different model implementations."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Freedom"}
+{"type":"break"}
+{"type":"text","text":"Any mechanism is permitted if it preserves these boundaries and passes the acceptance evidence."}

@@ -1,0 +1,62 @@
+{"type":"document","version":1,"sha256":"eb4fb3ff82c7499e7445ad0e8a113ecdb0538e6b7a3e2d065e4ebaf740fd55c5","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 ROCm constructive 65,536-symbol headroom Q1"}
+{"type":"break"}
+{"type":"text","text":"Proposal and candidate:"}
+{"type":"text","text":"`nncp_v33_rocm_constructive_65536_headroom_q1_v1`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authorization"}
+{"type":"break"}
+{"type":"text","text":"The causal-replay Q0 passed on one complete 2,048-symbol update block. Two"}
+{"type":"text","text":"encoders and an independently seeded model decoder emitted identical branch"}
+{"type":"text","text":"frequencies, archives, decoded symbols, post-update model hashes, and losses."}
+{"type":"text","text":"The official inverse was exact and peak allocated ROCm memory was"}
+{"type":"text","text":"7,229,241,344 bytes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen population and layout"}
+{"type":"break"}
+{"type":"text","text":"Use exactly the first 65,536 symbols of the receipt-bound official NNCP"}
+{"type":"text","text":"preprocessed stream. Treat them as one block divided into 32 contiguous"}
+{"type":"text","text":"streams of 2,048 symbols. Each stream advances through 32 consecutive"}
+{"type":"text","text":"64-symbol update segments. Arithmetic order is segment, state, then stream,"}
+{"type":"text","text":"matching the native `process_block()` order."}
+{"type":"break"}
+{"type":"text","text":"For every state, both encoder and decoder recompute from completed per-stream"}
+{"type":"text","text":"history plus zero future fillers. Persistent 256-symbol layer memories advance"}
+{"type":"text","text":"only after a complete 64-symbol segment. The Adam update occurs after that"}
+{"type":"text","text":"segment is fully reconstructed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact controls"}
+{"type":"break"}
+{"type":"text","text":"Run two independently initialized encoders and one independently initialized"}
+{"type":"text","text":"model-driven decoder. Require identity of:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"branch-frequency stream"}
+{"type":"code","text":"terminated arithmetic archive"}
+{"type":"code","text":"all decoded preprocessed symbols"}
+{"type":"code","text":"per-segment losses"}
+{"type":"code","text":"final model parameters"}
+{"type":"code","text":"final Adam state"}
+{"type":"code","text":"final persistent memories"}
+{"type":"code","text":"official raw inverse"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"All branch frequencies must remain in `[1, 32767]`, and peak allocated memory"}
+{"type":"text","text":"must remain below decimal 10 GB."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Same-population reference"}
+{"type":"break"}
+{"type":"text","text":"Map the last preprocessed symbol to its exact raw boundary. The boundary must"}
+{"type":"text","text":"also be a complete WRT emission-group boundary in the recovered canonical 10M"}
+{"type":"text","text":"JANUS-plus-quotient trace. Terminate a new joint arithmetic payload at exactly"}
+{"type":"text","text":"that boundary and verify its decoder. This makes the primary gross comparison:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"terminated joint prefix bytes - terminated NNCP prefix bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"No source, model, dictionary, framing, runtime, or forecast credit is granted"}
+{"type":"text","text":"at Q1. Promotion requires an exact gross gain of at least 3,000 bytes per raw"}
+{"type":"text","text":"million and every integrity/resource gate above. A miss retires this"}
+{"type":"text","text":"self-consistent faithful-profile ROCm realization without architecture,"}
+{"type":"text","text":"precision, stream-count, optimizer, block-layout, or future-filler sweeps."}

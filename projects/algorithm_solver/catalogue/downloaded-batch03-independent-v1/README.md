@@ -9,7 +9,7 @@ inputs and expectations, not observed candidate passes.
 The original `delivery/report.json` says `execution_status: unexecuted` and
 `passed: false`. The original `delivery/replay.json` verifies preparation hashes
 and case regeneration; it does not replay physical candidate observations.
-The corrected [results](RESULTS.md) and hash-bound
+The corrected [results](RESULTS.doc.jsonl) and hash-bound
 [evidence classification](EVIDENCE-CLASSIFICATION-20261028.json) supersede the
 unsupported public summary, without rewriting original delivery artifacts.
 
@@ -36,7 +36,7 @@ zero start, uniqueness, adjacency and cyclic-closure predicates. Predicate373
 checks available index-pair multiplicity and the optimal sum threshold while
 allowing legitimate ties and repeated values supported by distinct indices.
 These are host checks; they do not establish candidate execution or complexity.
-See [the comparator review](REVIEW-20261028.md) for exact historical defects.
+See [the comparator review](REVIEW-20261028.doc.jsonl) for exact historical defects.
 Other existing policies, including 50's floating-point tolerance, remain scoped
 to their original contracts rather than being promoted into broader acceptance.
 

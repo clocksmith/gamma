@@ -1,6 +1,6 @@
 # Item 58: historical item 51 comparison resolves with no successor
 
-2026-10-24 UTC. The separately reviewed [carrier replay](FREEZE.md) resolves
+2026-10-24 UTC. The separately reviewed [carrier replay](FREEZE.doc.jsonl) resolves
 item 54's historical comparison against **fixed item 51 flat, commit
 `5389ce575`**. No item 54 spelling candidate passes the complete successor rules
 under either policy. This is a historical comparison, not a claim about today's
@@ -11,7 +11,7 @@ are true. Restated item 54 P1–P4 are true; P4 means no candidate passes. **The
 original item 54 report-v2 remains preserved with P4=null.** Its unresolved
 record was not patched or overwritten. The new result is in
 [evidence/results.json](evidence/results.json), with a compact generated
-[report](evidence/REPORT.md) and [review](REVIEW.md).
+[report](evidence/REPORT.doc.jsonl) and [review](REVIEW.doc.jsonl).
 
 ## Fixed comparator and candidate effects
 

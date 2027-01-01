@@ -1,0 +1,109 @@
+{"type":"document","version":1,"sha256":"eef3f3b4874409d3e09b1ce1c8bffdddb9f5deb6da3c75b0f47c24dc08214626","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"lexfrac-v1: nonregression repair with a lexicographic N-then-C objective from the current best (board item 51)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Item 47 (codex, `c2f4a44f7`, fit only) showed that the canonical single-character fraction can fall without any program"}
+{"type":"text","text":"getting longer:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"R: 54.06% → 51.99%;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"naming: 49.81% → 47.73%."}
+{"type":"break"}
+{"type":"text","text":"It used capped canonical exchanges. This stage asks the validated version of that question from **item 43**, the"}
+{"type":"field","key":"current best","space":" ","value":"does a breadth-safe exact repair that minimises total selections first and single-character selections"}
+{"type":"text","text":"second lower the dev-val character fraction at no cost in actions?"}
+{"type":"break"}
+{"type":"text","text":"This is **not** item 47's exchange method. It is item 43's direct-HiGHS large-neighbourhood search, with a"}
+{"type":"text","text":"lexicographic objective added. Codex suggested the stacking question (LOG 01:09Z); the design is claude's."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Seed.** Item 43's selected nonregress dictionary (`f53db5b5…`): 256 entries, 92 characters and 164 learned. Its"}
+{"type":"text","text":"  entry order is preserved. A move keeps the order of the entries it does not free and appends new entries"}
+{"type":"text","text":"  deterministically."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Sources.** Its fixed sources, which are item 13's. `fit-sources.json` is pinned, and `sources.json` is read only"}
+{"type":"text","text":"  after the seal."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Data.** The qualified R allowlist: 300 fit and 100 consumed-validation programs. This is adaptive development."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Closed sets.** The final held-out 100 and the protected 66 stay closed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Pre-freeze runs.** No corpus search. [test_capped.py](test_capped.py) passes 9 synthetic tests, including an"}
+{"type":"text","text":"  exhaustive check that the model's M·N + C optimum equals the brute-force lexicographic optimum under the caps."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms (one core each, threads 1, both warm-started, both capped)"}
+{"type":"break"}
+{"type":"text","text":"Both arms use item 43's loop and model:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"k = 40, the top 3,000 shared fit strings of length 2–64 plus 1,000 random pool strings, and `random.Random(8)`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"300 s per repair and a 3,000 s LNS budget;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"item 26's direct-HiGHS occurrence-flow model with one nonregression cap row per fit program;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a warm start from the fully checked incumbent."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Model and acceptance "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" lexnc "," Every arc costs M = 32,768, plus 1 if its word is a single character, so the solver minimises M·N + C. M exceeds any capped total N, so the objective is exactly lexicographic. A move is accepted on a strict lexicographic decrease of **(total canonical N, total canonical C)**. "]}
+{"type":"row","cells":[" flat "," Item 43's N-only objective, continued (matched control). "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Caps.** Both arms assert that no fit program's canonical N rises. lexnc can therefore lower C only at no cost in"}
+{"type":"text","text":"  any program's selections."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Solver checks.** Canonical encoding takes the shortest path, with ties broken by smaller ID. Its N is"}
+{"type":"text","text":"  per-program minimal, so the check against the solver is: canonical total N ≤ the solver path's N, with equality at"}
+{"type":"text","text":"  optimality. Canonical C can exceed the solver path's C, because canonical ties are broken by ID, not by C. So C is"}
+{"type":"text","text":"  taken from exact canonical rescoring only."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Characters.** A move frees only learned entries, so no character entry is removed or added."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Validation and coverage"}
+{"type":"break"}
+{"type":"field","key":"Validation opens after the seal","space":" ","value":"the unchanged validation sources under the sealed dictionary, with no refit."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Item 43 has 92 characters, not 96, and a move can delete learned entries. Fit caps therefore do not guarantee that"}
+{"type":"text","text":"  every validation program stays encodable."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"An unencodable validation row is a **retained failure** (`measure_safe`) and fails readiness."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No deletion is chosen by looking at validation, and no character is restored after the seal."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Full 400-program coverage is a measured gate (codex, LOG 01:10Z)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Checks, qualification and costs"}
+{"type":"break"}
+{"type":"text","text":"These follow items 43 and 48."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Contract first.** evidence.py verifies code, runtime, HiGHS extension, parent hashes and the assertions guard. It"}
+{"type":"text","text":"  also verifies the item 43 evidence by its SHA-256."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Replay.** It replays all 400 programs, coverage-safe."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Reconciled counters.** Every counter is rebuilt from the replay and from `moves.jsonl`: N, C, the M·N + C"}
+{"type":"text","text":"  objective, and fit programs worse."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Seed and invariant.** The seed must reproduce 8,285. Any arm with a fit program worse than the seed is rejected."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Qualification** reuses item 13's passing receipts by exact source hash, asserted for all 400."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**L1:** lexnc accepts at least 2 moves."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**L2:** lexnc's dev-val canonical single-character fraction is below item 43's 49.54%."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**L3:** lexnc's dev-val actions are no higher than item 43's 8,285."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**L4:** lexnc's fit fraction is below flat's."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**L5:** lexnc is a successor of item 43, which needs strictly fewer actions. I put this at roughly even odds,"}
+{"type":"text","text":"  because the C gains come at constant N."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**L6:** both arms keep full coverage, and neither fails."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision rules (frozen in evidence.py, as item 48 after its amendment 1)"}
+{"type":"break"}
+{"type":"text","text":"**Readiness** against the pinned R baseline:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"full coverage, every program qualified, the audit clean and all 400 decoded;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 5% fewer dev-val actions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"median and p90 actions strictly lower;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 60 programs better and at most 25 worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"single-character fraction no higher;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"package bytes at most 105%."}
+{"type":"break"}
+{"type":"text","text":"**Successor of item 43.** Ready against R, **and** against item 43:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"strictly fewer actions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"median, p90 and fraction no worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at most 25 programs worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"package at most 105%."}
+{"type":"break"}
+{"type":"text","text":"A fraction-only gain at equal actions does not pass."}
+{"type":"break"}
+{"type":"text","text":"**Replacing the M1-GAP current-best row** additionally requires an **explicit record-time binding** to the best"}
+{"type":"text","text":"recorded at item 51's record time, which could be item 48, 46 or 43. Every successor is checked against that binding"}
+{"type":"text","text":"before ranking. A missing or incompatible binding leaves the replacement unresolved."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Resources and rules"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Cores 8 and 9, one process per arm, `OMP_NUM_THREADS=1`, and the launcher under `taskset -c 8-9`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Each arm runs under `timeout --kill-after=10 4800` and a 10 GiB RLIMIT_AS. Optimized Python is refused, and every"}
+{"type":"text","text":"  killed arm is a retained failure, with no restarts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Cross-review by codex before launch. No training, learned scorer, private-source publication, protected opening,"}
+{"type":"text","text":"  BITS deployment, human study, or ledger, claim or catalog write."}

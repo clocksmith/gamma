@@ -1,0 +1,211 @@
+{"type":"document","version":1,"sha256":"8405104e01d7cc4fcc3f1926b8e6529a752000f52b63b8aa956f62d6f38ab7e9","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item 47: canonical fraction exchange with per-program seed caps"}
+{"type":"break"}
+{"type":"text","text":"Initial design and supplied-input proof; root subsequently authorized production"}
+{"type":"text","text":"preparation under the envelope below. [FREEZE.md](FREEZE.md) governs the pending"}
+{"type":"text","text":"implementation review. Private input and launch remain unauthorized until review. The proposed two cohorts reuse item 40's fixed 300-fit"}
+{"type":"text","text":"R/naming sources, exact bounded pools and measured 249-entry seed dictionaries."}
+{"type":"text","text":"No validation or new qualification is proposed. Binding awaits a separate review."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question and motivation"}
+{"type":"break"}
+{"type":"text","text":"Item 44 optimized minimum-F paths, F=10C−N, and found fraction gains. Its canonical"}
+{"type":"text","text":"shadow increased total selections by 1,132 for R and 1,167 for naming, with median"}
+{"type":"text","text":"increases of 3 and 4.5. That tradeoff does not answer whether fraction can improve"}
+{"type":"text","text":"without worsening any source's canonical action count. Item 47 changes the scored"}
+{"type":"text","text":"path policy and constrains every program, rather than relying on aggregate gain."}
+{"type":"text","text":"These deltas are in the accepted [item 44 record](../direct-fraction-exchange-v1/README.md)"}
+{"type":"text","text":"and [canonical shadow](../direct-fraction-exchange-v1/evidence/canonical-shadow.json),"}
+{"type":"text","text":"recorded in 07d99f2f2. Its sorted-subset canonical seed N values are 26,108 R and"}
+{"type":"text","text":"24,750 naming; these exact per-ID views, not historical original-order ties, must"}
+{"type":"text","text":"bind the later cap vector. Pin both public records before any experiment contract."}
+{"type":"break"}
+{"type":"text","text":"For each program p, encode the seed canonically and freeze its selection cap"}
+{"type":"text","text":"K_p=N_p(seed). Every retained candidate must cover every source and satisfy"}
+{"type":"text","text":"N_p(candidate)<=K_p. This implies nonincrease in every paired action count and"}
+{"type":"text","text":"all order-statistic selection/action quantiles relative to the seed. These are"}
+{"type":"text","text":"seed-relative caps, not monotonically tightening incumbent caps: a later move may"}
+{"type":"text","text":"increase one program from below its cap while still satisfying the original cap."}
+{"type":"text","text":"Report both seed-relative and adjacent-incumbent changes. No average may hide a"}
+{"type":"text","text":"seed-relative regression. N counts selections excluding the single Finish action."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact canonical policy and objective"}
+{"type":"break"}
+{"type":"text","text":"Give the whole bounded pool fixed IDs in sorted-string order. Every dictionary is"}
+{"type":"text","text":"a sorted subset. Encode by minimum (N, complete pool-ID sequence), with no C tie"}
+{"type":"text","text":"break and no minimum-F path. Dense transmitted IDs preserve relative pool order;"}
+{"type":"text","text":"cache word identities or pool IDs, never dense subset IDs that change after moves."}
+{"type":"text","text":"A final packet reassigns dense sorted-subset IDs and reconstructs exact source bytes."}
+{"type":"break"}
+{"type":"text","text":"On the occurrence DAG use reverse DP. At each position compare"}
+{"type":"text","text":"(1+best_N[end], first_pool_ID). The entry's fixed word and start determine its end;"}
+{"type":"text","text":"there cannot be two different suffix states with the same first entry. The retained"}
+{"type":"text","text":"suffix is already canonically minimal, proving the complete-sequence tie rule by"}
+{"type":"text","text":"induction. Count C only after choosing the canonical path. In particular, two"}
+{"type":"text","text":"shortest paths can have different C and canonical encoding can choose the higher C."}
+{"type":"break"}
+{"type":"text","text":"Among covered, within-cap dictionaries of at most 256 paid entries, admit only a"}
+{"type":"text","text":"strict improvement in (C_total/N_total, N_total, full_package_bytes). Compare the"}
+{"type":"field","key":"ratio exactly","space":" ","value":"C' * N < C * N', with arbitrary-precision integers. On equality,"}
+{"type":"text","text":"compare N and then complete package bytes. No floating ratio or averaged per-source"}
+{"type":"text","text":"fraction decides admission. Fixed decoder bytes are charged and do not change ties."}
+{"type":"text","text":"All character entries consume capacity and dictionary bytes; no character fallback."}
+{"type":"text","text":"Characters may be removed only if the resulting complete candidate remains covered"}
+{"type":"text","text":"and within every cap. Do not restore missing seed characters for convenience."}
+{"type":"break"}
+{"type":"text","text":"A strict ratio gain need not lower raw C if N grows inside its seed caps; exact"}
+{"type":"text","text":"N/C/fraction and per-program changes remain visible. A strict package or N gain at"}
+{"type":"text","text":"equal ratio is an admitted plateau, not a claimed fraction improvement. The seed"}
+{"type":"text","text":"has no claim to joint median/p95 feasibility or full-class optimality."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact incremental cache proof"}
+{"type":"break"}
+{"type":"text","text":"For a move adding A and removing R, recompute every program containing any added"}
+{"type":"text","text":"entry anywhere, plus every program whose current canonical path uses a removed"}
+{"type":"text","text":"entry. All other paths are exact cache hits. An added entry absent from the source"}
+{"type":"text","text":"cannot add an edge. Removing an unused edge leaves the selected canonical path"}
+{"type":"text","text":"feasible; deleting competitors cannot make a remaining path beat it. Fixed relative"}
+{"type":"text","text":"ID order preserves the lexicographic comparison. The union rule remains valid for"}
+{"type":"text","text":"swaps, including when an isolated removal was uncovered or violated a cap."}
+{"type":"break"}
+{"type":"text","text":"Replace affected C_p/N_p contributions by exact integer deltas, then compare the"}
+{"type":"text","text":"new aggregate ratio by cross multiplication. Caps remain the seed vector and are"}
+{"type":"text","text":"checked for every affected row; unaffected rows inherit checked validity. Dictionary"}
+{"type":"text","text":"storage changes for all moves even if no path changes. A final full canonical"}
+{"type":"text","text":"rescore must match all cached paths, N/C, ratio and package before retention."}
+{"type":"text","text":"Independent reporting later uses a separate sliced-string/full-sequence reference"}
+{"type":"text","text":"DP and packet decoding, never the search cache or minimum-F paths."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed opportunities and non-exhaustive scope"}
+{"type":"break"}
+{"type":"text","text":"Retain item 44's procedure as a structural control: fill at most the seed's seven"}
+{"type":"text","text":"free slots with complete single-addition sweeps; then bounded exchange epochs."}
+{"type":"field","key":"Each epoch starts from one immutable incumbent","space":" ","value":"score all absent pool entries,"}
+{"type":"text","text":"all current-entry removals, and top-four addition candidates crossed with every"}
+{"type":"text","text":"current-entry removal. Addition ranking at full capacity may temporarily contain"}
+{"type":"text","text":"257 entries, but cannot be accepted or serialized. Its canonical fraction score"}
+{"type":"text","text":"is a heuristic ranking only, not a lower bound on a repaired swap's ratio."}
+{"type":"text","text":"Rank by exact (ratio,N,package), then fixed added pool ID. No removal is omitted"}
+{"type":"text","text":"because its standalone trial is uncovered or violates a cap; every shortlisted"}
+{"type":"text","text":"joint swap is directly evaluated from the immutable incumbent. A new incumbent"}
+{"type":"text","text":"only starts after choosing and fully rescoring a strict winner from the sweep."}
+{"type":"break"}
+{"type":"text","text":"Freeze each phase's opportunity list/hash and cardinality before evaluation,"}
+{"type":"text","text":"including the addition shortlist and full Cartesian swap order. Count every probe,"}
+{"type":"text","text":"coverage/cap failure and retention rescore against the same evaluation budget."}
+{"type":"text","text":"Record attempted/completed/recomputed rows, separate coverage/cap violations,"}
+{"type":"text","text":"interrupted trial, sweep completeness and omitted opportunities. Deduplication,"}
+{"type":"text","text":"if used, must be declared and preserve an explicit map to original opportunities;"}
+{"type":"text","text":"no silent filtering from failed singleton probes. Ties among strict winners use"}
+{"type":"text","text":"fixed dictionary pool-ID sequence after the objective, not a mutable history."}
+{"type":"break"}
+{"type":"text","text":"Adopt item 44's partial-sweep rule: a bounded partial sweep may retain only a"}
+{"type":"text","text":"winner already fully rescored by the search-side scorer within both the search"}
+{"type":"text","text":"and whole-job budgets. This is a cache check, not the independent reporter"}
+{"type":"text","text":"algorithm; that separate replay is required before acceptance of the final record."}
+{"type":"text","text":"A partial sweep cannot establish no improving neighbor or local optimality."}
+{"type":"text","text":"A whole-job failure never promotes a checkpoint. No decision based on corpus"}
+{"type":"text","text":"runtime is permitted. Top-four ranking itself leaves many swaps untested;"}
+{"type":"text","text":"even a complete sweep is not exhaustive dictionary search."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Legality, costs and evidence boundary"}
+{"type":"break"}
+{"type":"text","text":"Rebuild item 40's exact bounded pool from its pinned inputs and compare identities,"}
+{"type":"text","text":"seed entries and all global full-source/solve-body bans. Preserve its pool cap and"}
+{"type":"text","text":"one-million-arc and 20-million-trie-transition construction caps; fail closed"}
+{"type":"text","text":"without truncation. Pool support,"}
+{"type":"text","text":"one-owner and near-whole shares are reported, not treated as semantic reuse proof."}
+{"type":"text","text":"All source contents remain unchanged and exact qualification hashes inherited."}
+{"type":"text","text":"No whole-body entry, free escape, source rewrite, validation choice or private case."}
+{"type":"break"}
+{"type":"text","text":"The later comparison reports both seed/final canonical policy on the same 300 IDs:"}
+{"type":"text","text":"all N_p<=K_p, fraction, C, N, selections/actions quantiles, packet/dictionary/framing/"}
+{"type":"text","text":"padding/full decoder costs, exact changed-per-ID counts, support/entry lengths,"}
+{"type":"text","text":"phase budgets and retained/rejected opportunity counts. The old minimum-F witness"}
+{"type":"text","text":"may appear only as a labeled historical comparator, never as the optimized policy."}
+{"type":"text","text":"This remains a one-owner/full-substring relaxation on bounded pools, not an M1"}
+{"type":"text","text":"candidate, default promotion, 400/500 exclusion or full-class infeasibility claim."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Proof and complexity work before a budget proposal"}
+{"type":"break"}
+{"type":"text","text":"Synthetic checks must exhaust small dictionary subsets and direct moves against"}
+{"type":"text","text":"an independent enumerator, prove canonical ties can differ from min-character and"}
+{"type":"text","text":"minimum-F choices, reject per-source cap violations even when total N falls,"}
+{"type":"text","text":"accept a feasible swap whose standalone removal was uncovered, preserve exact"}
+{"type":"text","text":"ratios with integers beyond floating precision, and validate cache/full-rescore"}
+{"type":"text","text":"identity after additions/removals and subset renumbering."}
+{"type":"break"}
+{"type":"text","text":"Measure an invented full opportunity sweep including all addition rankings,"}
+{"type":"text","text":"all removals, all top-four swaps, cap checks, exact ratio comparison and a complete"}
+{"type":"text","text":"winner rescore. Pin prototype/test/measurement/interpreter hashes before running."}
+{"type":"text","text":"Report graph size, source lengths, completed and failed opportunity counts, time"}
+{"type":"text","text":"and peak memory. No budget or corpus runtime forecast is selected before that"}
+{"type":"text","text":"measurement. No production runner, input binder, freeze or launch in this task."}
+{"type":"break"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Invented proof results and proposed bounded follow-up"}
+{"type":"break"}
+{"type":"field","key":"Six supplied-input tests pass (0.024 seconds)","space":" ","value":"exhaustive tiny dictionaries and"}
+{"type":"text","text":"all single additions/removals/swaps; canonical higher-character ties versus"}
+{"type":"text","text":"minimum-F; per-program cap rejection despite lower aggregate N; an uncovered"}
+{"type":"text","text":"standalone removal repaired by a joint swap; exact ratios beyond floating-point"}
+{"type":"text","text":"precision and secondary ties; and randomized cache/full-enumerator agreement."}
+{"type":"text","text":"One initial test invocation used the repository directory and could not import"}
+{"type":"text","text":"the test module; the corrected directory invocation ran all six. No test corpus"}
+{"type":"text","text":"or experiment input was opened."}
+{"type":"break"}
+{"type":"text","text":"The measurement spec was written before execution and pins the prototype, tests,"}
+{"type":"text","text":"measurement code and resolved interpreter, plus the verified parent 44 contract"}
+{"type":"text","text":"and its 144 frozen code/10 runtime pins. The three measured Python files remain"}
+{"type":"text","text":"immutable for interpreting this receipt. One invented fixture uses 300 strings,"}
+{"type":"text","text":"75,000 characters, maximum length 400, 2,048 pool entries and a 249-entry seed."}
+{"type":"text","text":"It is the same disclosed random-text fixture as item 44, not real source input."}
+{"type":"text","text":"The graph has 188,961 occurrence arcs and 263,211 trie transitions."}
+{"type":"break"}
+{"type":"columns","cells":[" Probe "," Completed evaluations "," Coverage failures "," Cap failures "," Program recomputations "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" Addition "," 1,799 "," 0 "," 0 "," 41,600 "]}
+{"type":"row","cells":[" Removal "," 249 "," 14 "," 233 "," 27,539 "]}
+{"type":"row","cells":[" Top-four joint swap "," 996 "," 56 "," 932 "," 204,706 "]}
+{"type":"row","cells":[" Winner full rescore "," 1 "," 0 "," 0 "," 300 "]}
+{"type":"break"}
+{"type":"field","key":"Coverage failures and cap failures are disjoint here","space":" ","value":"uncovered trials stop before"}
+{"type":"text","text":"cap assessment. There are 3,044 declared move opportunities and 3,045 total"}
+{"type":"text","text":"completed evaluations including the rescore. Failed standalone removals do not"}
+{"type":"text","text":"filter the swap product. The seed has C=3,332, N=39,166 and full package 65,962;"}
+{"type":"text","text":"the selected winner has C=3,150, N=39,075 and full package 65,872. All 300 seed caps"}
+{"type":"text","text":"hold. These artificial ratios are not evidence toward the corpus 10% target."}
+{"type":"break"}
+{"type":"text","text":"Graph construction took 0.163 seconds; the complete sweep and rescore took 47.019"}
+{"type":"text","text":"seconds; whole guarded measurement took 48.252 seconds. Peak RSS was 144,040 KiB."}
+{"type":"text","text":"Core 4, 8 GiB, 55-second signal guard and outer 60-second timeout plus 5-second"}
+{"type":"text","text":"kill-after were used; execution exited 0. See [specification](synthetic-spec.json)"}
+{"type":"text","text":"and [measurement](synthetic-results.json). This establishes feasibility of this"}
+{"type":"text","text":"invented sweep only, with no extrapolated corpus ETA or parameter tuning. The"}
+{"type":"text","text":"measurement performs exactly one final-winner rescore. A production wrapper must"}
+{"type":"text","text":"fully rescore each newly best proposal before it becomes retainable, as item 44"}
+{"type":"text","text":"does, and charge all those rescores; its work can therefore exceed this fixture"}
+{"type":"text","text":"even with the same move count. Preserve the measured code byte-for-byte and add"}
+{"type":"text","text":"time checks in a new wrapper, not by rewriting this measurement."}
+{"type":"break"}
+{"type":"field","key":"Propose the same finite production envelope as item 44","space":" ","value":"seven free-slot sweeps,"}
+{"type":"text","text":"then at most twelve exchange epochs; all additions and removals, top four swaps;"}
+{"type":"text","text":"600 search seconds and 50,000 attempted evaluations per cohort, including every"}
+{"type":"text","text":"winner rescore. Use cores 4/5 when root schedules them, one thread and 8 GiB per"}
+{"type":"text","text":"worker, 1,200 seconds for whole production and a separate 1,200 seconds for"}
+{"type":"text","text":"independent replay, with separately bounded ten-second process-group cleanup."}
+{"type":"text","text":"Timing tests for that later wrapper must cover early coverage and cap failures"}
+{"type":"text","text":"as charged attempts, and interruption during a new-best full rescore. An expired"}
+{"type":"text","text":"rescore cannot replace the last already fully checked incumbent."}
+{"type":"text","text":"The two phases must use fresh output folders and include setup, input/pool checks,"}
+{"type":"text","text":"output and failure publication in their hard guards. The measured mechanism does"}
+{"type":"text","text":"not justify increasing these limits to force a result. Keep parent construction"}
+{"type":"text","text":"caps of one million arcs, twenty million transitions and two million pool characters."}
+{"type":"break"}
+{"type":"text","text":"Retain only an already fully search-rescored improvement if the soft search budget"}
+{"type":"text","text":"interrupts a sweep; report every omitted opportunity. A hard phase failure or"}
+{"type":"text","text":"independent replay failure yields no accepted witness and no retry. The proposed"}
+{"type":"text","text":"budget allows an intentionally incomplete neighborhood search, not a promised"}
+{"type":"text","text":"number of completed epochs. Root subsequently approved production wrapper, binder and freeze preparation"}
+{"type":"text","text":"under this exact envelope. No private inputs, activation or launch precede the"}
+{"type":"text","text":"separate root/Claude review; the measured prototype files remain unchanged."}

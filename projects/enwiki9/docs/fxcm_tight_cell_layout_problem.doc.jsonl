@@ -1,0 +1,113 @@
+{"type":"document","version":1,"sha256":"500fef2259fabde5c606fef90f412de6535dbc7f30440f2b6aabac399afa6bd4","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Tight State-Cell Layout"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Independent finite problem SLC-1"}
+{"type":"break"}
+{"type":"text","text":"Fix the following record-layout machine:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"an unsigned 16-bit object has size and alignment \\(2\\);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"an unsigned 8-bit object has size and alignment \\(1\\);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"array elements are contiguous;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"members are placed in declaration order at the least offset satisfying their"}
+{"type":"text","text":"  alignment;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a record's size is rounded up to its maximum member alignment;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a union's size is the rounded-up maximum of its member sizes."}
+{"type":"break"}
+{"type":"text","text":"For an integer \\(A\\ge1\\), define the logical record"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\mathcal R_A="}
+{"type":"text","text":"\\bigl("}
+{"type":"text","text":"\\operatorname{chk}[A]:U16,\\ "}
+{"type":"text","text":"\\operatorname{last}:U8,\\ "}
+{"type":"text","text":"\\operatorname{bh}[A][7]:U8"}
+{"type":"text","text":"\\bigr)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For \\(B\\ge1\\), define a union \\(\\mathcal E_{A,B}\\) containing"}
+{"type":"text","text":"\\(\\mathcal R_A\\) and a byte array \\(\\operatorname{pad}[B]\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"A. Exact layout"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Determine the offsets of `chk`, `last`, and `bh`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Derive exact closed forms for"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   |\\mathcal R_A|"}
+{"type":"text","text":"   \\quad\\text{and}\\quad"}
+{"type":"text","text":"   |\\mathcal E_{A,B}|."}
+{"type":"text","text":"   \\]"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Evaluate the formulas for \\((A,B)=(10,96),(10,92),(14,128)\\)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Prove that \\(92\\) is the minimum union width for \\(A=10\\) that preserves"}
+{"type":"text","text":"   the declared logical record on this machine."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"B. Array alignment and addressability"}
+{"type":"break"}
+{"type":"text","text":"Let an array of \\(\\mathcal E_{10,92}\\) begin at an address divisible by \\(128\\)."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Prove that every `chk` element remains 2-byte aligned."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Prove that every `bh` byte is addressable by the same within-record offset"}
+{"type":"text","text":"   as in \\(\\mathcal E_{10,96}\\)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Give the exact memory reduction for \\(N\\) cells when replacing width 96 by"}
+{"type":"text","text":"   width 92 without changing \\(N\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"C. State-equivalence theorem"}
+{"type":"break"}
+{"type":"text","text":"Two deterministic machines have the same:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"number \\(N\\) of cells;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"initial logical field values;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"table-index function;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"lookup, replacement, update, and probability rules;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"already-decoded input history."}
+{"type":"break"}
+{"type":"text","text":"One stores each cell as \\(\\mathcal E_{10,96}\\); the other uses"}
+{"type":"text","text":"\\(\\mathcal E_{10,92}\\). Neither machine reads padding bytes or derives model"}
+{"type":"text","text":"state from object addresses."}
+{"type":"break"}
+{"type":"text","text":"Prove by induction that their logical cell fields, emitted integer"}
+{"type":"text","text":"probabilities, arithmetic-coder states, and decoded outputs are identical at"}
+{"type":"text","text":"every step."}
+{"type":"break"}
+{"type":"text","text":"State precisely why reading padding, hashing addresses, serializing raw object"}
+{"type":"text","text":"representations, or using an ABI that violates the frozen layout hypotheses"}
+{"type":"text","text":"invalidates the theorem."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"D. Dense reinvestment"}
+{"type":"break"}
+{"type":"text","text":"Let the former byte budget be \\(M=128N_0\\), where \\(N_0=2^k\\)."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Derive the exact capacities"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   N_{96}=\\lfloor M/96\\rfloor,"}
+{"type":"text","text":"   \\qquad"}
+{"type":"text","text":"   N_{92}=\\lfloor M/92\\rfloor."}
+{"type":"text","text":"   \\]"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Express both ratios to \\(N_0\\) in lowest terms before flooring."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Derive an exact formula and a sharp floor-error bound for"}
+{"type":"text","text":"   \\(N_{92}-N_{96}\\)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Give complete memory accounting when each table has \\(g\\) guard cells and"}
+{"type":"text","text":"   \\(a\\) alignment bytes outside the usable budget."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"E. Finite ABI certificate"}
+{"type":"break"}
+{"type":"text","text":"Specify a finite compile-and-run certificate that checks:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"sizes and alignments of the scalar types;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"all three member offsets;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"record and union sizes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"alignment of `chk` in a finite array;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"equality of logical values after deterministic writes through both layouts."}
+{"type":"break"}
+{"type":"text","text":"The certificate must not claim compressed-size improvement."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Organizer-owned transfer reduction"}
+{"type":"break"}
+{"type":"text","text":"The current A10 FXCM cell is `E1<10,96>`. SLC-1 licenses a separate"}
+{"type":"text","text":"archive-identity candidate using `E1<10,92>` at the same cell count. Only after"}
+{"type":"text","text":"exact identity passes may the 92-byte layout be composed with DRB-1 to allocate"}
+{"type":"text","text":"\\(\\lfloor128N_0/92\\rfloor\\) range-indexed cells."}
+{"type":"break"}
+{"type":"text","text":"SLC-1 proves representation equivalence and capacity arithmetic. A composed"}
+{"type":"text","text":"dense candidate receives score credit only from exact native codelength,"}
+{"type":"text","text":"roundtrip, deterministic replay, package, runtime, and memory receipts."}
+{"type":"break"}

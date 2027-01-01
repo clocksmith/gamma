@@ -1,0 +1,131 @@
+{"type":"document","version":1,"sha256":"5f4b60a67e653954cfdb9d577f2cadf0b2ec138486fb08847b2cc0911fdc405b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Family-first semantic target preparation"}
+{"type":"break"}
+{"type":"text","text":"`semantic_target_pipeline.py` adds a development-label workflow alongside the"}
+{"type":"text","text":"historical exporters. It does not replace their datasets, change a reservation,"}
+{"type":"text","text":"train a student, open protected evaluation, or claim unseen-family performance."}
+{"type":"text","text":"Algorithm Solver component intent and acceptance thresholds are unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Freeze before generation"}
+{"type":"break"}
+{"type":"text","text":"The planner accepts a JSON array containing only these metadata fields:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`uid`, `key`, `family`: stable identities and a reviewed semantic family."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`aliases`: other known problem UIDs or catalogue keys, including cross-source"}
+{"type":"text","text":"  aliases and alternative implementations of the same problem."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`structural_groups`: known shared patterns declared before target generation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`problem_sha256`: `semantic_target_pipeline.digest(json.loads(problem.to_json()))`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`independent_tests_sha256`: the same canonical digest of the authorized"}
+{"type":"text","text":"  independent development test array, before teacher generation."}
+{"type":"break"}
+{"type":"text","text":"Metadata must be prepared through an authorized source adapter. Producing these"}
+{"type":"text","text":"digests is not permission to open any protected payload. Reuse existing metadata"}
+{"type":"text","text":"and authority hashes for reserved records. Statements, source, tests and target"}
+{"type":"text","text":"programs are rejected by the planner's metadata schema."}
+{"type":"break"}
+{"type":"text","text":"The boundary JSON must contain `uids`, `keys`, `families`, `structural_groups`"}
+{"type":"text","text":"(arrays) and `sources_sha256` (a nonempty mapping of existing boundary authority"}
+{"type":"text","text":"names to SHA-256 digests). The caller must supply the complete metadata-only union"}
+{"type":"text","text":"of existing protected solving, recognition, confirmation, alias and structural"}
+{"type":"text","text":"reservations. Hashes bind that declared union; they do not establish its"}
+{"type":"text","text":"completeness or confer access authority. Existing reservation files are never"}
+{"type":"text","text":"rewritten. This module does not read the full corpus to reconstruct a boundary."}
+{"type":"break"}
+{"type":"text","text":"From the repository root:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"PYTHONPATH=projects/algorithm_solver python3 -m algsolve.synth.semantic_target_pipeline \\"}
+{"type":"code","text":"  --metadata /authorized/identity-metadata.json \\"}
+{"type":"code","text":"  --boundary /authorized/existing-reservation-union.json \\"}
+{"type":"code","text":"  --allowlist /authorized/development-allowlist.json \\"}
+{"type":"code","text":"  --holdout-family selected-family \\"}
+{"type":"code","text":"  --recombination-uid lcd:selected-combination-uid \\"}
+{"type":"code","text":"  --output /new-run/family-plan.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"All aliases, same-family problems and declared shared structures stay in one"}
+{"type":"text","text":"connected component. Existing protection (`excluded_existing`) takes precedence"}
+{"type":"text","text":"over all other splits. When `--allowlist` (`uids`, `keys`, `sources_sha256`) is"}
+{"type":"text","text":"supplied, any unallowlisted entry or unallowlisted alias marks its entire"}
+{"type":"text","text":"connected alias, family and structural-group component `excluded_unallowlisted`"}
+{"type":"text","text":"so unknown entries, non-allowlisted catalogue rows and cross-family aliases stay"}
+{"type":"text","text":"excluded. When `--recombination-uid` is supplied, selected fitting UIDs within"}
+{"type":"text","text":"seen families become `heldout_combination`. The explicit selection must include"}
+{"type":"text","text":"all metadata rows connected by exact problem identities (UIDs, keys or aliases),"}
+{"type":"text","text":"including transitive aliases; a partial selection fails closed rather than"}
+{"type":"text","text":"silently expanding the holdout. Every such family must retain at least one"}
+{"type":"text","text":"distinct `development_fit` problem. Other components become"}
+{"type":"text","text":"`development_fit`. There must be at least one fitting component and one new"}
+{"type":"text","text":"held-out component (`heldout_family`). The plan is deterministic, hash-bound"}
+{"type":"text","text":"and write-once. Slug sibling closure is additional protection, not a substitute"}
+{"type":"text","text":"for semantic family review. Do not discover held-out structure by generating or"}
+{"type":"text","text":"inspecting targets after the split."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Build through authorized offline adapters"}
+{"type":"break"}
+{"type":"text","text":"Call `build_targets(plan_path, output, codec_path=..., teacher_identity=...,"}
+{"type":"text","text":"load_problem=..., propose=..., load_independent_tests=...,"}
+{"type":"text","text":"reviewed_requirements=..., authorizations=...)` from a local driver:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`load_problem(row)` returns a normalized `Problem` matching the frozen UID and"}
+{"type":"text","text":"  complete payload digest. Only `development_fit` rows are passed to it."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`propose(uid, public_input, plan_sha256)` returns between one and"}
+{"type":"text","text":"  `max_proposals` proposals, four by default. Each proposal has exactly `variant`,"}
+{"type":"text","text":"  `program`, `requirements`, and `bound_probe`. `program` uses the existing typed"}
+{"type":"text","text":"  AST schema; `requirements.unsupported_requirements` must be an empty array;"}
+{"type":"text","text":"  `bound_probe` is one declared test with `args` and `expected`. Both are the"}
+{"type":"text","text":"  teacher's claims and are kept as claims; neither qualifies a target."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`reviewed_requirements` is the path of a separately reviewed file"}
+{"type":"text","text":"  (`algsolve.reviewed-requirements.v1`), written after the plan is frozen and"}
+{"type":"text","text":"  before generation: `plan_sha256`, `review` (`reviewer`, `method`) and `rows`"}
+{"type":"text","text":"  keyed by exactly the `development_fit` UIDs. Each row has the frozen"}
+{"type":"text","text":"  `problem_sha256`, the reviewer's `unsupported_requirements` (requirements the"}
+{"type":"text","text":"  target language cannot meet, such as a complexity bound) and at least one"}
+{"type":"text","text":"  `boundary_cases` entry (`args`, `expected`, `reason`). A row the reviewer marks"}
+{"type":"text","text":"  unsupported is blocked before the teacher is called, whatever the teacher"}
+{"type":"text","text":"  would declare. Reviewed boundary cases run in the judge after the independent"}
+{"type":"text","text":"  tests and before the teacher's probe, and are loaded only after the raw"}
+{"type":"text","text":"  proposals are retained. The file's hash and reviewer are bound into the"}
+{"type":"text","text":"  contract and every pair; changing it during a build aborts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`authorizations` records the dataset and teacher authorization evidence the"}
+{"type":"text","text":"  caller holds; it is bound into `contract.json` as given."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The teacher receives only statement, starter, parameter types and public"}
+{"type":"text","text":"  examples, along with the identity and frozen plan hash. It does not receive"}
+{"type":"text","text":"  reference solutions, independent tests, or qualification feedback. Supply"}
+{"type":"text","text":"  already authorized local teacher output or separately authorized offline"}
+{"type":"text","text":"  compute. This builder neither downloads weights nor invokes a remote provider."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`load_independent_tests(row)` runs only after raw proposals are recorded. Its"}
+{"type":"text","text":"  nonempty test list must match the pre-generation digest. Tests and detailed"}
+{"type":"text","text":"  failure receipts stay outside the model input. No teacher retry sees them."}
+{"type":"break"}
+{"type":"text","text":"The existing frozen typed codec validates bindings and expands the AST. Python"}
+{"type":"text","text":"compilation checks syntax without executing the target. Public, independent,"}
+{"type":"text","text":"reviewed boundary and declared-bound tests then run through the existing"}
+{"type":"text","text":"repository sandbox judge;"}
+{"type":"text","text":"incomplete or failed receipts emit no target. Native qualification (`judge=None`)"}
+{"type":"text","text":"requires Linux with the unchanged `bwrap` and `prlimit` sandbox and fails closed"}
+{"type":"text","text":"before creating an output directory on macOS or hosts missing those tools; no"}
+{"type":"text","text":"direct-execution fallback is provided when the teacher or sandbox is missing. The"}
+{"type":"text","text":"declared bound probe is not independent evidence of asymptotic complexity, and"}
+{"type":"text","text":"reviewed boundary cases are finite review evidence, not a complexity proof."}
+{"type":"break"}
+{"type":"text","text":"Successful pairs retain all family/group identities, feature and pattern hashes,"}
+{"type":"text","text":"source attribution, codec, teacher, implementation and plan bindings. Every raw"}
+{"type":"text","text":"proposal and rejection is retained separately. Output directories are new-only."}
+{"type":"text","text":"Plan, codec or implementation drift aborts before the final pairs file is"}
+{"type":"text","text":"published. Generated variants never cause post-generation repartitioning."}
+{"type":"break"}
+{"type":"text","text":"The optional `judge` injection exists for unit tests: its pairs are explicitly"}
+{"type":"text","text":"`training_eligible: false` and use `qualified_test_double`, never real sandbox"}
+{"type":"text","text":"qualification. A new consumer must check `training_eligible`, the summary and"}
+{"type":"text","text":"its artifact hashes. Do not pass test-double output to legacy training consumers"}
+{"type":"text","text":"that ignore that field. This builder does not update an existing training corpus."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence limits"}
+{"type":"break"}
+{"type":"text","text":"Focused tests exercise synthetic metadata, lazy access boundaries, compiler"}
+{"type":"text","text":"rejection, independent-test failure, unavailable services, immutable artifacts and"}
+{"type":"text","text":"input isolation. They do not qualify a new model, real target corpus or protected"}
+{"type":"text","text":"benchmark. Real preparation requires the authorized metadata/boundary union,"}
+{"type":"text","text":"teacher adapter and functioning sandbox. Future training and reserved scoring"}
+{"type":"text","text":"retain their separate authorization and frozen acceptance gates."}

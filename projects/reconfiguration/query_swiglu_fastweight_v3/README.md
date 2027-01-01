@@ -1,6 +1,6 @@
 # B1 Study v3: Key-Verified, Multi-Hop & Engine-Parity SwiGLU Fast-Weight (`query_swiglu_fastweight_v3`)
 
-Charter: [CATSCAN.md](CATSCAN.md) | Runtime Package: [gamma/fastweight/CATSCAN.md](../../../gamma/fastweight/CATSCAN.md)
+Charter: [CATSCAN.md](CATSCAN.doc.jsonl) | Runtime Package: [gamma/fastweight/CATSCAN.md](../../../gamma/fastweight/CATSCAN.doc.jsonl)
 
 > **Track B1 Status: NOT MET.** Sealed `.work/` receipts remain untouched for auditability, and all reported headline claims are corrected below to match what the receipts actually support. A 50-line model-free regex lookup scores `92/96` on the MPS task set (`vs 83/96` for `focal_fastweight`) and `46/48` on the WebGPU task set (`vs 12/48, 36/48, 32/48`); the mechanism adds sparse output-token copy logit biases (`ΔW = 0`) combined with two literal string/regex rules (`str.startswith` and a `key => value` delimiter regex); and cross-engine WebGPU gains disappear once the two string-rule domains are excluded (`55/96 vs 51/96`, `+11/-7`, `p = 0.4807`).
 
@@ -18,7 +18,7 @@ Key implementation behaviors and audit findings:
    - Complete-request latency is **indistinguishable from `base` on MPS** (`2001.22 ms` vs `2042.69 ms`, within repeat variance) and **`2.57%–5.17%` slower than `base` on Doppler WebGPU** (`756.0 vs 718.8 ms` on `Gemma-3-270M-IT`, `5745.3 vs 5537.4 ms` on `Qwen3.5-0.8B`, `12436.5 vs 12125.1 ms` on `Qwen3.5-2B`).
    - Reported WebGPU `setup_ms` (`22.35–137.25 ms`, `1.13%–3.11%`) started the timer *after* `extractFullHiddenStates` (omitting GPU hidden-state extraction and CPU readback) and stopped it *before* an extra `decodeStepLogits` pass.
 3. **Harness Violation of the `zero_fastweight` Identity Invariant**:
-   - The runtime charter ([gamma/fastweight/CATSCAN.md](../../../gamma/fastweight/CATSCAN.md)) requires zero-scaled adapters to produce `0.0` logit change relative to unmodified decoding. That invariant was **violated by the evaluation harnesses**, not verified: on MPS, logit differences were not recorded in the receipt and `zero_fastweight` emitted a different output from `base` on `1/96` tasks (`env-990001-4`: `'VALU'` vs `'VAL_PE_79F26E'`); on Doppler WebGPU `Gemma-3-270M-IT`, `zero_fastweight` diverged from `base` on **`10/48` tasks** (`9/48` vs `10/48` correct) because `evaluate_doppler_v3.mjs` compared `zero` against `focal` on the split-prefill/snapshot-restore path rather than against `base` (`prefillWithLogits`).
+   - The runtime charter ([gamma/fastweight/CATSCAN.md](../../../gamma/fastweight/CATSCAN.doc.jsonl)) requires zero-scaled adapters to produce `0.0` logit change relative to unmodified decoding. That invariant was **violated by the evaluation harnesses**, not verified: on MPS, logit differences were not recorded in the receipt and `zero_fastweight` emitted a different output from `base` on `1/96` tasks (`env-990001-4`: `'VALU'` vs `'VAL_PE_79F26E'`); on Doppler WebGPU `Gemma-3-270M-IT`, `zero_fastweight` diverged from `base` on **`10/48` tasks** (`9/48` vs `10/48` correct) because `evaluate_doppler_v3.mjs` compared `zero` against `focal` on the split-prefill/snapshot-restore path rather than against `base` (`prefillWithLogits`).
 
 ## Artifacts and Hashes
 
@@ -90,7 +90,7 @@ Track B1 is met only when **`focal_neural_only`** (strictly neural primary, with
 2. **Required arms**: Report `focal_neural_only` (without `resolve_bpe_boundary_healed_tokens` or `resolve_hop_continuation_tokens`), `focal_hybrid`, and `base_plus_string_lookup`.
 3. **Non-copy task design & stock models**: Build new domains where a regex/string lookup baseline scores `<= 50%` (vs `92/96` in `v3`), evaluate on stock `Qwen3-0.6B` (plus a second stock scale), and include a chat-formatted prompt baseline.
 4. **Powered per-model WebGPU tests**: Run `N >= 96` tasks per WebGPU model with pre-registered per-model McNemar gates; do not pool insignificant models.
-5. **Harness & invariant fixes**: Assert exact `zero == base` logits on the identical execution path (restoring the [gamma/fastweight/CATSCAN.md](../../../gamma/fastweight/CATSCAN.md) invariant on `Gemma-3-270M-IT` and MPS), start the setup timer before hidden-state extraction/readback, execute `full2pass` as an independent run, and diagnose/fix the `!` (token ID `0`) generation runs.
+5. **Harness & invariant fixes**: Assert exact `zero == base` logits on the identical execution path (restoring the [gamma/fastweight/CATSCAN.md](../../../gamma/fastweight/CATSCAN.doc.jsonl) invariant on `Gemma-3-270M-IT` and MPS), start the setup timer before hidden-state extraction/readback, execute `full2pass` as an independent run, and diagnose/fix the `!` (token ID `0`) generation runs.
 
 ## Reproduction
 

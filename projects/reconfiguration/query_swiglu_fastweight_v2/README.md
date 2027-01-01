@@ -1,6 +1,6 @@
 # B1 Study v2: Standardized & LOO-Calibrated SwiGLU Fast-Weight (`query_swiglu_fastweight_v2`)
 
-Charter: [CATSCAN.md](CATSCAN.md)
+Charter: [CATSCAN.md](CATSCAN.doc.jsonl)
 
 ## Summary
 

@@ -1,0 +1,62 @@
+{"type":"document","version":1,"sha256":"564c0632f63cd2845ed636a871e232063327ce5cc7832e53a49678b4eba5847b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Independent Problem ED-1: Enumerative Exception Dictionaries"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"`FROZEN RESEARCH PROBLEM`"}
+{"type":"field","key":"Version","space":" ","value":"`ED-1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Definitions"}
+{"type":"break"}
+{"type":"text","text":"Let a decoder-visible context \\(c\\) occur \\(n_c\\) times in a finite sequence."}
+{"type":"text","text":"A dictionary assigns one prototype symbol \\(a_c\\). Let \\(e_c\\) occurrences"}
+{"type":"text","text":"have a different true symbol. Their ordered correctness mask is a binary word"}
+{"type":"text","text":"of length \\(n_c\\) and Hamming weight \\(e_c\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"text","text":"Prove all of the following."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"There are exactly"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\binom{n}{e}"}
+{"type":"text","text":"   \\]"}
+{"type":"text","text":"   binary masks of length \\(n\\) and weight \\(e\\)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Lexicographic ranking and unranking give a canonical bijection between these"}
+{"type":"text","text":"   masks and"}
+{"type":"text","text":"   \\(\\{0,\\ldots,\\binom ne-1\\}\\)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"An injective fixed-length representation requires and suffices with"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\left\\lceil\\log_2\\binom ne\\right\\rceil"}
+{"type":"text","text":"   \\]"}
+{"type":"text","text":"   bits."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Give finite rank and unrank algorithms using Pascal binomial counts, and"}
+{"type":"text","text":"   prove they are mutual inverses."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"If contexts partition occurrences and every dictionary entry has an exact"}
+{"type":"text","text":"   description cost, prove that selecting exactly the entries with positive"}
+{"type":"text","text":"   omitted-cost-minus-description-minus-mask benefit maximizes total ideal"}
+{"type":"text","text":"   savings."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Prove causal reversible decoding when the current context depends only on"}
+{"type":"text","text":"   previously reconstructed symbols, the mask bit is consumed before the"}
+{"type":"text","text":"   current symbol, prototype hits omit the literal, and exceptions retain it."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen application"}
+{"type":"break"}
+{"type":"text","text":"The context is exactly the preceding four WRT bytes. For every context, the"}
+{"type":"text","text":"prototype is its most frequent next byte, with smaller byte breaking ties."}
+{"type":"text","text":"Each selected entry stores:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"context:         4 bytes"}
+{"type":"code","text":"prototype:       1 byte"}
+{"type":"code","text":"occurrence count:3 bytes"}
+{"type":"code","text":"exception count: 3 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"All fixed-weight masks are pooled at their exact combinatorial bit lengths and"}
+{"type":"text","text":"rounded once to bytes. A four-byte dictionary-count header is charged."}
+{"type":"text","text":"Prototype hits are omitted from exact parent range replay; exceptions remain"}
+{"type":"text","text":"literal."}
+{"type":"break"}
+{"type":"text","text":"Promotion requires exact parent payload identity, exact reconstruction, and at"}
+{"type":"text","text":"least 2,000 net bytes per million raw bytes. Failure retires this exact"}
+{"type":"text","text":"context-four enumerative dictionary without context-length, entry-format, or"}
+{"type":"text","text":"mask-code sweeps."}

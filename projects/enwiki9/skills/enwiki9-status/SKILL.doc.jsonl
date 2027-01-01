@@ -1,0 +1,51 @@
+{"type":"document","version":1,"sha256":"d21b091ca1858b30ce97bb9e86fdcf0097434ea5cafffb30877f776337821e01","eol":"\n"}
+{"type":"startMetadata"}
+{"type":"metadata","key":"name","space":" ","value":"enwiki9-status"}
+{"type":"metadata","key":"description","space":" ","value":"Generate a read-only, source-bound enwiki9 status when asked for verified score, forecast distance, candidate evidence, or live gate state."}
+{"type":"endMetadata"}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"enwiki9 Status"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Prerequisites"}
+{"type":"break"}
+{"type":"text","text":"Follow [AGENTS.md](../../AGENTS.md) and its CATSCAN chain. The"}
+{"type":"text","text":"[workflow](../../ADAPTIVE_WORKFLOW.md) owns commands and evidence rules; the"}
+{"type":"text","text":"[ledger](../../ledger/README.md) maps canonical records."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Procedure"}
+{"type":"break"}
+{"type":"text","text":"From the Gamma repository root, run the strict status reporter (and use"}
+{"type":"text","text":"`enwiki9_lab.py records` when bounded history is needed; this skill does not"}
+{"type":"text","text":"choose a gate):"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/skills/enwiki9-status/scripts/report.py \\"}
+{"type":"code","text":"  --project-root projects/enwiki9 --strict"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The reporter reads the active objective through the contract validator, reprices"}
+{"type":"text","text":"forecasts, and preserves each historical source binding. It separates measured"}
+{"type":"text","text":"full-corpus proof, forecasts, and observed process state. A low forecast or a"}
+{"type":"text","text":"roundtrip without complete proof cannot establish the engineering target."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Validation"}
+{"type":"break"}
+{"type":"text","text":"Publish only when strict validation passes. Resolve missing sources, conflicting"}
+{"type":"text","text":"metrics, and ambiguous process identities through the linked records."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Stop Conditions"}
+{"type":"break"}
+{"type":"text","text":"Stop on strict validation failure, missing sources, conflicting metrics, or"}
+{"type":"text","text":"ambiguous process identities until resolved through the linked records."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Outputs"}
+{"type":"break"}
+{"type":"text","text":"Source-bound enwiki9 status report separating measured full-corpus proof,"}
+{"type":"text","text":"forecasts, and observed process state (written to stdout, or to explicit paths"}
+{"type":"text","text":"when `--json-output PATH --markdown-output PATH` is requested)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Side Effects"}
+{"type":"break"}
+{"type":"text","text":"The command is read-only. `--json-output PATH --markdown-output PATH` writes only"}
+{"type":"text","text":"explicit report destinations when a durable report is requested. It does not"}
+{"type":"text","text":"refresh canonical records, launch jobs, or change ownership."}

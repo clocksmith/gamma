@@ -1,0 +1,39 @@
+{"type":"document","version":1,"sha256":"a9e0449cc0c65ed04d9d0698fbb5eecb9b878ae58f3f10ff164b9fd02ffaf29a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Release identity correction — 2026-07-31"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scope"}
+{"type":"break"}
+{"type":"text","text":"This receipt corrects release attribution only. It changes no game rule, player"}
+{"type":"text","text":"profile, simulation result, or archived report."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Issue"}
+{"type":"break"}
+{"type":"text","text":"The two reports below were produced while canonical content and runtime files"}
+{"type":"text","text":"had changed but `data/game-version.json` still declared executable `0.8.23`."}
+{"type":"text","text":"They therefore record the migrated ruleset fingerprint"}
+{"type":"text","text":"`sha256:566df3a53efcb0c093e7397a2fb28a0f153928ba800350e11a1c4273598f93fd`"}
+{"type":"text","text":"under `0.8.23`, whose immutable manifest instead records"}
+{"type":"text","text":"`sha256:9efa959dbfbaebb23f4985872e148f0122b60ec31ff43a8957be0f7e2b31cb46`."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`20260731T230206857Z-tournament-0-8-23-566df3a53efc-codex-personas-3p-full-progress-20260731-1x3-cli.json`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`20260731T233955860Z-tournament-0-8-23-566df3a53efc-codex-personas-4p-full-progress-20260731-1x4-cli.json`"}
+{"type":"break"}
+{"type":"text","text":"Their recorded engine fingerprints also do not match a single immutable"}
+{"type":"text","text":"release artifact. The reports must not be relabeled as `0.8.24`: a later"}
+{"type":"text","text":"release cannot retroactively make a dirty-tree engine reproducible."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Disposition"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The raw reports remain unchanged."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Treat both reports as descriptive historical evidence only; exclude them"}
+{"type":"text","text":"  from exact comparisons, balance promotion, and rules-change selection."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`versions/0.8.23/` and `versions/0.5.0-rc.24-test/` retain their original"}
+{"type":"text","text":"  bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`0.8.24` and `0.5.0-rc.25-test` are newly generated snapshots for the live"}
+{"type":"text","text":"  tree after the source reorganization. New reports may use those identities."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Verification"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`git diff --quiet -- versions/0.8.23 versions/0.5.0-rc.24-test`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`npm run game:release:verify`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`npm test`"}

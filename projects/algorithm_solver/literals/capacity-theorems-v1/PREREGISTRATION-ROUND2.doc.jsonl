@@ -1,0 +1,41 @@
+{"type":"document","version":1,"sha256":"fd2d0c510825f3b799c2e5b0b7ed1c0ff2746cacf8e48f13d9234372c771d286","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Pre-registration, round two: a search family with shared blocks"}
+{"type":"break"}
+{"type":"text","text":"Committed on 2026-11-22 (UTC) before any quantity was computed on these corpora. Definitions, rules and"}
+{"type":"text","text":"claims S1 to S6 are those of `PREREGISTRATION.md`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Why"}
+{"type":"break"}
+{"type":"text","text":"Round one's random family could not have falsified either conjecture: three short random strings over"}
+{"type":"text","text":"three letters almost always need every letter. This family is built so that programs share fragments,"}
+{"type":"text","text":"overlap, and have private ends."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The family"}
+{"type":"break"}
+{"type":"text","text":"`instances-round2.json`: 150 corpora of three or four programs over `a`, `b`, `c`, `d`, from a fixed"}
+{"type":"text","text":"stream (`freeze_round2.py`). Each corpus draws three two-character blocks. Each program is two of those"}
+{"type":"text","text":"blocks, with one random character appended a third of the time and one prepended a third of the time."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What is tested"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**S1 to S6 must hold on all 150.** One failure means a theorem or a checker is wrong, and work stops."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**A\\*.** The witness-rule minimum equals the larger of block rank and disjoint bound."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B\\*.** The unrestricted minimum equals the program rank exactly when every program has a cuttable"}
+{"type":"text","text":"  prefix."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Expectations, stated before running"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"B\\* fails on at least one corpus, in the direction not proved: every program has a cuttable prefix and"}
+{"type":"text","text":"  the minimum is still above the rank."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A\\* holds on at least nine corpora in ten and fails on at least one."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"At least one corpus needs every character under the witness rule while its disjoint bound is smaller."}
+{"type":"break"}
+{"type":"text","text":"No prediction is made for an individual corpus."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reporting"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The number of corpora where each claim and each conjecture holds."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The first counterexample to A\\* and to B\\*, with its programs and numbers, beside the wins."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Whether each expectation above was right."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The evaluator's change for this round (it reads this family and tries shorter entries first) is"}
+{"type":"text","text":"  committed before it is run here. It does not change any round-one result."}

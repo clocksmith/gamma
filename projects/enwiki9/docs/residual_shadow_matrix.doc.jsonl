@@ -1,0 +1,35 @@
+{"type":"document","version":1,"sha256":"12201c73850ce0ea5e95a2adff161a59fd3c2f3bb598d46fa90545beef44406b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"FX2 Residual Shadow Matrix"}
+{"type":"break"}
+{"type":"text","text":"Generated from cached residual/SSE JSON receipts under `results/fx2_residual_probe/`"}
+{"type":"text","text":"`results/hierarchical_retrieval_shadow/`, and"}
+{"type":"text","text":"`results/streaming_retrieval_shadow/`."}
+{"type":"break"}
+{"type":"text","text":"Claim rule:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Positive shadow bytes are not a Hutter proof."}
+{"type":"code","text":"A residual/SSE lane promotes only after full coverage, counted decoder bytes,"}
+{"type":"code","text":"roundtrip, determinism, and official accounting all pass."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Summary"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Cached JSON receipts scanned into rows: `0`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Rows with positive measured or held-out shadow bytes: `0`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Constructive residual certificates: `0`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Best cached shadow-only byte delta: `n/a`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Current interpretation: useful signal exists, but no cached residual row is complete enough to become a Hutter-target candidate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Rows"}
+{"type":"break"}
+{"type":"columns","cells":[" Family "," Model "," Key "," Encoded rows "," Coverage "," Saved bytes "," Held-out saved bytes "," Code bytes "," Verdict "," Receipt "]}
+{"type":"alignment","cells":["---","---","---","---:","---:","---:","---:","---:","---","---"]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reading The Matrix"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`positive_shadow_only` means the cached same-coder or held-out shadow result saved bytes, but the row still lacks full target coverage and counted decoder bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`negative_shadow` means the causal correction hurt the measured shadow coder and should not be promoted as-is."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`constructive` is reserved for a full-coverage, counted-byte residual certificate. No current row has that status unless the source receipt says so."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A displayed code-byte value of `0` means the source receipt reported no extra patch/table bytes; it is not an official decompressor-size audit."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Coverage is the coverage reported by the cached source receipt. It should not be read as full `enwik9` coverage unless the receipt explicitly asserts that."}

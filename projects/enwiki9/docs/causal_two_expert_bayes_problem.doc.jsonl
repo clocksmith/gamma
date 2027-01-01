@@ -1,0 +1,37 @@
+{"type":"document","version":1,"sha256":"eedde8c88d8d5e12f2360d9b885ab2488fd43b5a60b4240eb7100ab1a4bd8d38","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"BX-1: Causal Two-Expert Bayes Switching"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Problem"}
+{"type":"break"}
+{"type":"text","text":"Two causal binary experts assign probabilities \\(p_t\\) and \\(r_t\\) before"}
+{"type":"text","text":"truth \\(y_t\\). Give expert 1 prior mass \\(1-\\pi\\) and expert 2 prior mass"}
+{"type":"text","text":"\\(\\pi\\), where \\(0<\\pi<1\\). Define the Bayesian mixture probability and"}
+{"type":"text","text":"posterior update."}
+{"type":"break"}
+{"type":"text","text":"Prove:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The sequential mixture probability equals the conditional probability"}
+{"type":"text","text":"   induced by"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   (1-\\pi)\\prod_t P_{p_t}(y_t)+"}
+{"type":"text","text":"   \\pi\\prod_t P_{r_t}(y_t)."}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Its cumulative binary log loss satisfies"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   L_{\\rm mix}\\le"}
+{"type":"text","text":"   \\min\\left("}
+{"type":"text","text":"   L_p-\\log_2(1-\\pi),"}
+{"type":"text","text":"   L_r-\\log_2\\pi"}
+{"type":"text","text":"   \\right)."}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Independent mixtures on a finite decoder-visible state partition pay the"}
+{"type":"text","text":"   corresponding prior regret once per visited state, not once per symbol."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"A fixed-point posterior update performed only after truth remains causal"}
+{"type":"text","text":"   and deterministic, though the exact real-valued regret inequality then"}
+{"type":"text","text":"   requires an additional rounding bound."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Exact arithmetic replay, rather than the real-valued theorem alone, decides"}
+{"type":"text","text":"   whether a fixed-point implementation compresses."}

@@ -1,0 +1,134 @@
+{"type":"document","version":1,"sha256":"c479690bda990340d8fa62476619ffa8aa3971341f3be6148095bb35ccaaf71a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item41 execution freeze: atomic naming and paid literal entries"}
+{"type":"break"}
+{"type":"text","text":"Prelaunch draft. Requires root review, pushed immutable commit and Claude cross-review."}
+{"type":"text","text":"No private source, test, baseline-observation or corpus performance input has been"}
+{"type":"text","text":"opened to prepare this implementation. Contract preparation uses only existing"}
+{"type":"text","text":"public metadata and opaque inherited input hashes. This document grants no launch. The binder writes pending-contract.json with"}
+{"type":"text","text":"active=false. After review, --activate must rebuild an exactly identical pending"}
+{"type":"text","text":"contract before flipping only active to true; any drift is rejected. Runner, worker"}
+{"type":"text","text":"input boundary, qualifier and supervisor reject inactive contracts before private"}
+{"type":"text","text":"input hashing/loading. Root activates and pushes the immutable active freeze."}
+{"type":"break"}
+{"type":"text","text":"The detailed scientific design and disclosed adaptive basis are in [DRAFT.md](DRAFT.md)."}
+{"type":"text","text":"Item30 D10 is fixed before probes:256 entries,92 actual character entries; all400"}
+{"type":"text","text":"D10/D11 per-ID public source hashes and300/100 partitions agree. The six existing"}
+{"type":"text","text":"item32 source-carrier file hashes are inherited; those D11 files supply byte-identical"}
+{"type":"text","text":"**source bytes only**, while the dictionary is actual D10 with its separately pinned"}
+{"type":"text","text":"JSON/binary hashes. No D11 dictionary is selected. All closed final100/protected66"}
+{"type":"text","text":"sources and cases remain closed. No new cases, production changes or M1 relaxation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed search and decisions"}
+{"type":"break"}
+{"type":"text","text":"D/S/A/J and untouched D10 are mandatory. D changes dictionary only; S changes safe"}
+{"type":"text","text":"binding spellings only; A admits those separately; J adds atomic source+paid-entry"}
+{"type":"text","text":"transactions. Every searched arm uses exact min(N,C,complete IDs) segmentation and"}
+{"type":"text","text":"strict lex(N,C,raw package) admission. Canonical policy is a complete shadow, never"}
+{"type":"text","text":"an alternative selected after results. Item18 already used lex plateaus; the new"}
+{"type":"text","text":"hypothesis is atomic source/dictionary admission, not lex ordering."}
+{"type":"break"}
+{"type":"field","key":"Names","space":" ","value":"first four from the frozen item27 palette rule plus eight fixed names"}
+{"type":"text","text":"`aa,ab,ac,ad,ae,af,ag,ah`, deduplicated. Contexts: top16 normalized windows of2–6"}
+{"type":"text","text":"selected pieces and at most160 bytes, with complete occurrences of one eligible"}
+{"type":"text","text":"binding, support at least2 IDs, ranking fixed in DRAFT. Groups: at most one legal"}
+{"type":"text","text":"binding per program, all of its declaration/reference spans; at most192 groups."}
+{"type":"field","key":"No non-ASCII source is renamed","space":" ","value":"inherited Acorn UTF-16 versus Python offset safety"}
+{"type":"text","text":"retention applies at both fit and validation boundaries. Unsafe/capture guards are"}
+{"type":"text","text":"unchanged. An arbitrary identifier substring or literal string occurrence is never"}
+{"type":"text","text":"renamed."}
+{"type":"break"}
+{"type":"field","key":"Paid entries","space":" ","value":"target alone or target plus rendered context, at most384 possibilities."}
+{"type":"field","key":"Ordinary dictionary control","space":" ","value":"top24 selected-piece merges plus first8 adjacent pairs."}
+{"type":"text","text":"Protect exactly initial92 character entries. Probe all other single deletions,"}
+{"type":"text","text":"rank top12 by full lex loss, enumerate at most12 ranked removal combinations for"}
+{"type":"text","text":"capacity256. Every complete state evaluation, deletion probe and coverage failure"}
+{"type":"text","text":"counts toward the same10,000 trial cap. Same round-robin proposal procedure and"}
+{"type":"text","text":"caps, not identical opportunities after trajectories diverge. A comparison has no"}
+{"type":"text","text":"posthoc reduced comparator set."}
+{"type":"break"}
+{"type":"text","text":"All encountered source/body bans, including rejected/ineligible rendered variants,"}
+{"type":"text","text":"remain. If a new ban makes the incumbent dictionary illegal, preserve the variant,"}
+{"type":"text","text":"trace and incumbent; stop with legality failure and no matched verdict. Do not"}
+{"type":"text","text":"remove an entry, undo the ban, substitute an arm or rescue an uncovered source."}
+{"type":"text","text":"Per-menu rendered-group IDs include ineligible groups and partial prefixes."}
+{"type":"break"}
+{"type":"text","text":"Four single-core workers use0/1/2/3. Each has8GiB RLIMIT_AS applied before fit input"}
+{"type":"text","text":"loading,600-second between-work soft budget including menu/deletion probes and"}
+{"type":"text","text":"finalization in measured elapsed,10,000 counted full evaluations, and a900-second"}
+{"type":"text","text":"hard signal deadline covering setup, parser calls, in-flight trial and finalization."}
+{"type":"text","text":"A trial/finalization may overrun600; report actual elapsed and overrun. The parent"}
+{"type":"text","text":"also has8GiB before input preflight. The supervisor binds0–3, OMP/BLAS1, normal"}
+{"type":"text","text":"Python assertions (reject -O/PYTHONOPTIMIZE), and kills the full runner process"}
+{"type":"text","text":"group after3,600 seconds or termination, preserving status/failure receipts and"}
+{"type":"text","text":"partial artifacts. The same four cores are reused by at most four qualification"}
+{"type":"text","text":"workers, each with the same memory and900-second per-source hard guard. No retries."}
+{"type":"text","text":"Root schedules execution only when its core allocation is free."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exposure, qualification and independent replay"}
+{"type":"break"}
+{"type":"text","text":"Verify public runtime/code pins and fit-carrier files first. The combined source"}
+{"type":"text","text":"carrier containing validation is neither content-hashed nor loaded until all four"}
+{"type":"text","text":"fit-seals exist. Each seal binds fit sources, dictionary, name list, context list,"}
+{"type":"text","text":"full trace, menus and accumulated bans. Names must agree across all arms."}
+{"type":"text","text":"Validation applies only the sealed name/context rule and fixed dictionary, at most"}
+{"type":"text","text":"two passes per source. Local exact cost choice uses consumed validation inputs;"}
+{"type":"text","text":"this is disclosed development adaptation, not independent confirmation. No aggregate"}
+{"type":"text","text":"validation choice changes fit names, contexts, sources or dictionaries."}
+{"type":"break"}
+{"type":"text","text":"Seal every final validation source choice before hashing/opening case contents or"}
+{"type":"text","text":"baseline observations. Reuse only exact(ID,source hash) passing receipts from pinned"}
+{"type":"text","text":"public item30 evidence. Every new selected hash executes all pinned cases once with"}
+{"type":"text","text":"unchanged strict return/observation parity and sandbox limits. Keep raw sandbox"}
+{"type":"text","text":"stdout/stderr, offset/count, input/harness/source digests, command/limits and"}
+{"type":"text","text":"exit/signal/timeout/output-limit metadata for every batch, including failure."}
+{"type":"text","text":"Independent reporting must rejudge those observations without executing candidates."}
+{"type":"text","text":"The report has its own900-second hard signal guard,8GiB and cores0–3; a report"}
+{"type":"text","text":"timeout writes a no-verdict failure receipt and does not launch experiments."}
+{"type":"text","text":"Unqualified, uncovered or timed-out sources stay in every denominator; a failure"}
+{"type":"text","text":"cannot be replaced by a parent hash."}
+{"type":"break"}
+{"type":"text","text":"The separate report reconstructs both exact policy packet sequences, decoder output,"}
+{"type":"text","text":"N/C/actions, all quantiles and charges (partial covered-only quantiles are explicitly"}
+{"type":"text","text":"labeled and never satisfy full-coverage gates), source hashes, body bans, geometry and every"}
+{"type":"text","text":"accepted fit/validation transition. Check source spelling length distributions,"}
+{"type":"text","text":"source-byte deltas and introduced names. Dictionary/header/payload/padding and"}
+{"type":"text","text":"per-program raw plus decoder-inclusive cost are charged;13,010 decoder bytes are"}
+{"type":"text","text":"required from exactly literals.py and pass2/working/bitpack.py. Offline tool source"}
+{"type":"text","text":"bytes are reported separately; model bytes/training steps are zero. Complete failure"}
+{"type":"text","text":"receipts block any readiness verdict; reporting failures get an explicit no-verdict"}
+{"type":"text","text":"receipt rather than only an assertion traceback."}
+{"type":"break"}
+{"type":"field","key":"Preserve R readiness","space":" ","value":"all400 covered/qualified, clean <=256 dictionaries, at least60"}
+{"type":"text","text":"validation improvements and at most25 regressions, at least5% fewer actions,"}
+{"type":"text","text":"strictly lower median/p90, nonincreasing C/N fraction, raw package <=105% of R."}
+{"type":"text","text":"Preserve strict incremental actions/nonworse median,p90,C/N, <=25 regressions and"}
+{"type":"text","text":"package <=105% against seed13,best24,N,NCP. Additionally require the same incremental"}
+{"type":"text","text":"checks for J versus D10,D,S,A; every comparison arm must qualify. Only J is eligible;"}
+{"type":"text","text":"C-only gains and alternative-arm wins cannot pass the strict-action checks. M1 stays"}
+{"type":"text","text":"400/500 admitted,<=256 entries,median<=32,p95<=96,<=10%C,zero whole-body entries."}
+{"type":"text","text":"Consumed-development success does not authorize default promotion or confirmation."}
+{"type":"break"}
+{"type":"field","key":"Predictions disclosed after27/18/30","space":" ","value":"P1 all final views decode and qualify;"}
+{"type":"text","text":"P2 J accepts at least one atomic source+entry transaction on fit; P3 J validation"}
+{"type":"text","text":"actions are fewer than A; P4 J fails at least one successor gate. Evaluate separately."}
+{"type":"text","text":"Conditional attribution marks untested singleton/companion subsets unknown and"}
+{"type":"text","text":"records differing removals; no atomic admission alone proves a universal barrier"}
+{"type":"text","text":"or that every paid entry was necessary."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Commands after reviewed freeze"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"/home/x/deco/gamma/.venv_rocm/bin/python -B projects/algorithm_solver/literals/atomic-naming-entry-v1/launch.py --source-run /home/x/Documents/Codex/2026-10-19/task/literal-admission500-v1/stacking/run-v1 --output /home/x/Documents/Codex/2026-10-19/task/literal-admission500-v1/atomic-naming-entry/run-v1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Output directory must be new; a refused repeat launch cannot overwrite its failure"}
+{"type":"text","text":"metadata. After successful execution, root runs:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"/home/x/deco/gamma/.venv_rocm/bin/python -B projects/algorithm_solver/literals/atomic-naming-entry-v1/report.py --run /home/x/Documents/Codex/2026-10-19/task/literal-admission500-v1/atomic-naming-entry/run-v1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Root runs the independent report after completion,"}
+{"type":"text","text":"retains all failed predicates and receipts, then records evidence under team policy."}
+{"type":"text","text":"This prelaunch draft and contract are finalized only after runner/report focused"}
+{"type":"text","text":"synthetic checks and cross-review; do not change frozen files after launch."}

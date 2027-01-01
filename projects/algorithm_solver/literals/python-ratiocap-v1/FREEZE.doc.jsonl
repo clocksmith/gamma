@@ -1,0 +1,100 @@
+{"type":"document","version":1,"sha256":"c8a29d0b3270540e83e49c419d715f3400c28d12537522562a6fa0796864b89c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"python-ratiocap-v1: an aggregate fit-fraction constraint for the Python repair (board item 69, T4)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Items 65 and 67 showed that on Python, breadth-safe exact repair lowers validation actions with 0 programs worse:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"w8: 935 → 927 actions (item 67);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"w7: 1,420 → 1,402, with all 9 programs better (item 67)."}
+{"type":"break"}
+{"type":"text","text":"Every arm failed the successor rule only on the single-character fraction, which rose because the removed selections"}
+{"type":"text","text":"were mostly multi-character. Item 67's lexicographic C objective cut the drift but did not reverse it."}
+{"type":"break"}
+{"type":"text","text":"This stage adds an explicit **fraction constraint** and asks whether actions can still fall while the aggregate fit"}
+{"type":"text","text":"fraction does not rise."}
+{"type":"break"}
+{"type":"text","text":"Codex corrected my earlier suggestion of per-program C caps (LOG 04:49Z): C_new ≤ C_old beside N_new ≤ N_old does not"}
+{"type":"text","text":"imply C_new/N_new ≤ C_old/N_old. The constraint here is the cross-multiplied one, at aggregate fit scope."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Population, partition, entries, bans, evaluation and qualification.** As in items 65 and 67, unchanged:"}
+{"type":"text","text":"  36 Python problems, 27 fit and 9 consumed validation. Qualification is reused by exact source hash from item 31's"}
+{"type":"text","text":"  receipts; sources never change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Seeds.** **Every arm starts from its own-width item 31 anchor**: w8 is scope_joint at 935 actions, and w7 is R at"}
+{"type":"text","text":"  1,420. Items 65 and 67 are descriptive only."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Pre-freeze runs.** No search on the corpus. [test_python.py](test_python.py) passes 5 synthetic tests. One of them"}
+{"type":"text","text":"  is an exhaustive check that the model's optimum with the ratio row equals the brute-force optimum over every"}
+{"type":"text","text":"  dictionary and every path combination, under per-program N caps and the aggregate ratio constraint. One disclosed"}
+{"type":"text","text":"  seed stand-in may exercise evidence.py and would be recorded in an amendment."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms (one core each, threads 1, warm, per-program N caps, canonical set-determined order, characters never freed)"}
+{"type":"break"}
+{"type":"text","text":"All four arms use item 67's lexicographic model:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"each arc costs M = 32,768, plus 1 if its word is a single character;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"acceptance needs a strict lexicographic decrease of (total canonical N, total canonical C)."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Width / k "," Additional constraint "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" w8ratio "," 8 / 48 "," The aggregate ratio row (below), enforced on the solver path and on the canonical trial. "]}
+{"type":"row","cells":[" w8lex "," 8 / 48 "," None (matched control). "]}
+{"type":"row","cells":[" w7ratio "," 7 / 8 "," The aggregate ratio row. "]}
+{"type":"row","cells":[" w7lex "," 7 / 8 "," None (matched control). "]}
+{"type":"break"}
+{"type":"text","text":"**The ratio row.** N_inc and C_inc are the current incumbent's canonical total fit selections and single-character"}
+{"type":"text","text":"selections. The model gets one row:"}
+{"type":"break"}
+{"type":"text","text":"`sum over arcs of (N_inc · [single character] − C_inc) ≤ 0`"}
+{"type":"break"}
+{"type":"text","text":"This is exactly N_inc · C_path ≤ C_inc · N_path for the solver's path."}
+{"type":"break"}
+{"type":"text","text":"**Canonical enforcement.** Canonical decoding breaks ties by smaller ID, not by C, so a canonical trial's C can exceed"}
+{"type":"text","text":"the path's. Acceptance therefore also requires N_inc · C_canon ≤ C_inc · N_canon. A solver-feasible, lex-improving"}
+{"type":"text","text":"trial that fails this is rejected and counted as `ratio_rejected`. That rejection is not evidence that no feasible"}
+{"type":"text","text":"canonical dictionary exists."}
+{"type":"break"}
+{"type":"text","text":"Each accepted move is thus canonically fraction-nonincreasing at aggregate fit scope, so a ratio arm's final fit"}
+{"type":"text","text":"fraction is at most the anchor's. evidence.py rejects any ratio arm whose end state breaks this."}
+{"type":"break"}
+{"type":"text","text":"**Shared settings.** Item 65's settings: item 34's Python bans, a pool of 2–64 character strings shared by at least"}
+{"type":"text","text":"two fit programs, candidates from the top 3,000 and 1,000 random strings, `random.Random(8)`, 120 s per repair and a"}
+{"type":"text","text":"900 s LNS budget per arm. **Validation** opens only after each seal, and it is never used in acceptance."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision rules (frozen in evidence.py; actions unless labelled selections; thresholds unchanged)"}
+{"type":"break"}
+{"type":"text","text":"**Readiness against own-width R** (item 31's rule)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Full coverage, every program qualified, and no illegal entry."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"At least 5% fewer validation actions."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Strictly lower median and p90 actions."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"At least 6 programs better and at most 2 worse."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Single-character fraction no higher."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Package bytes at most 105%."}
+{"type":"break"}
+{"type":"text","text":"**Incremental against the own-width item 31 anchor.**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Strictly fewer actions."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Median, p90 and fraction no worse."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"At most 2 programs worse."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Package bytes at most 105%."}
+{"type":"break"}
+{"type":"text","text":"A **successor** needs both. The 5% readiness bar is part of every successor requirement; meeting the fraction"}
+{"type":"text","text":"condition alone is not enough. Each ratio arm is also reported against its matched lexicographic control."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions (three-valued; None when the arms they need did not fully replay)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**R1:** some ratio arm accepts at least 1 move."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**R2:** some ratio arm's validation fraction is no higher than its anchor's. The fit fraction is constrained;"}
+{"type":"text","text":"  validation is not."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**R3:** some ratio arm passes every incremental check against its anchor."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**R4:** at both widths, the matched lexicographic control reaches no more validation actions than the ratio arm."}
+{"type":"text","text":"  This is the cost of the constraint."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**R5:** no arm is ready against R."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Resources and rules"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Cores 8–11, one process per arm, the launcher under `taskset -c 8-11`, and `OMP`, `OPENBLAS` and `MKL` threads set"}
+{"type":"text","text":"  to 1."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Each arm runs under `timeout --kill-after=10 1800` and an 8 GiB RLIMIT_AS. Optimized Python is refused."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A killed arm is a retained failure, and there are no restarts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Cross-review by codex before launch. Nine validation programs are a small development sample, so a Python"}
+{"type":"text","text":"  successor does not touch the JS M1-GAP rows. No training, publication, protected opening, deployment, human study,"}
+{"type":"text","text":"  or ledger, claim or catalog write."}

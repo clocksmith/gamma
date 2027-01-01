@@ -1,9 +1,9 @@
 # Matched 80, iteration 3: wide polish, seeded search and readable units
 
 Goal v2:2a, compression-first and human-readable policies on separate scorecards. The
-design, budgets, seeds and predictions were frozen in [FREEZE.md](FREEZE.md) and
+design, budgets, seeds and predictions were frozen in [FREEZE.md](FREEZE.doc.jsonl) and
 [contract.json](contract.json) at `a24b8c0f3` before any arm ran. Generated tables are in
-[RESULTS.md](RESULTS.md); every per-problem count is in [results.json](results.json).
+[RESULTS.md](RESULTS.doc.jsonl); every per-problem count is in [results.json](results.json).
 
 ## Outcome (2026-10-22)
 
@@ -74,7 +74,7 @@ R3.
 
 ## Promotion
 
-The 8-bit candidate meets [BITS_PROMOTION.md](../BITS_PROMOTION.md)'s selection and
+The 8-bit candidate meets [BITS_PROMOTION.md](../BITS_PROMOTION.doc.jsonl)'s selection and
 package rules. It is packaged and independently verified in
 [guides-joint80-8-v2](../guides-joint80-8-v2/README.md) as `bits-literal-joint80-8-v2`
 (superseding `bits-literal-joint80-8-v1`). BITS export, focused BITS checks and

@@ -1,0 +1,176 @@
+{"type":"document","version":1,"sha256":"2801c825b342d7758faf38db24d85deaf6101c61e8e91fb99c6691e6783b9694","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item49: conditional support-budget certificates"}
+{"type":"break"}
+{"type":"text","text":"2026-10-24, design and supplied-input prototype only. No execution contract,"}
+{"type":"text","text":"corpus loader, binder, optimizer, witness search or launch is authorized here."}
+{"type":"break"}
+{"type":"text","text":"**Preflight disposition:** stop before complexity benchmarking or corpus work."}
+{"type":"text","text":"Independent public-metadata review proved that both proposed q points give"}
+{"type":"text","text":"nonpositive bounds at every k, without computing any support-budget trajectory."}
+{"type":"text","text":"See [README](README.md) and [public-preflight.json](public-preflight.json)."}
+{"type":"text","text":"The derivation below remains valid; its proposed fixed-q experiment is not"}
+{"type":"text","text":"informative for positive exclusion. Support-specific q optimization is untested"}
+{"type":"text","text":"and would require a different design, not an implicit extension of this one."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question and population"}
+{"type":"break"}
+{"type":"text","text":"For each of the two unchanged item35 fixed **300 fit source** populations"}
+{"type":"text","text":"(R and naming), can a dictionary of at most256 paid literal entries achieve"}
+{"type":"text","text":"`F = 10C - N <= 0` if at most k entries occur in exactly one distinct fit source?"}
+{"type":"text","text":"`C` counts singleton selections and `N` counts all literal selections, excluding"}
+{"type":"text","text":"Finish; actions are `N + 1` per program. This is the same fraction relaxation as"}
+{"type":"item","indent":"","marker":"35.","space":" ","text":"It imposes no compactness gate. The definition counts **all paid entries**,"}
+{"type":"text","text":"including unused entries and singletons; it is not a count of owners in chosen"}
+{"type":"text","text":"paths, occurrences, families, or semantically reusable components."}
+{"type":"break"}
+{"type":"text","text":"The universe is exactly35's nonempty occurring substrings, with its unchanged"}
+{"type":"text","text":"whole-source/body exclusions, optional paid characters, and256 capacity. An"}
+{"type":"text","text":"absent character is not a free fallback. All repeated occurrences within one"}
+{"type":"text","text":"source still give support one; identical bytes in two distinct source IDs give"}
+{"type":"text","text":"support at least two. Source spelling, population and bans remain fixed."}
+{"type":"break"}
+{"type":"text","text":"This is conditional representation evidence only. It does not establish M1,"}
+{"type":"text","text":"exclude the full400 or500 population, establish semantic reuse, or constrain"}
+{"type":"text","text":"other sources, typed representations or dictionaries outside the defined model."}
+{"type":"text","text":"A nonpositive bound is inconclusive, not a positive witness. Positive bounds"}
+{"type":"text","text":"at small k do not show that allowing more one-owner entries is sufficient."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Original fixed proposal, stopped at public preflight"}
+{"type":"break"}
+{"type":"text","text":"Use k in `(0,1,2,4,8,16,32,64,128,256)`, and exactly two q points per population:"}
+{"type":"text","text":"all zero, and the exact recorded-best item35 integer q with its denominator."}
+{"type":"text","text":"No multiplier optimization, rescaling, data-dependent ladder, extra q point,"}
+{"type":"text","text":"source probe, validation input or qualification is proposed. Report both q"}
+{"type":"text","text":"curves and their pointwise maximum, preserving every result. Later binding must"}
+{"type":"text","text":"identify35's accepted independent evidence, exact source/ban/index identities,"}
+{"type":"text","text":"recorded q digest and denominator. No private binding is performed in this draft."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Proof"}
+{"type":"break"}
+{"type":"text","text":"Let U1 be allowed words occurring in exactly one source, and U2 those occurring"}
+{"type":"text","text":"in at least two. Every allowed word belongs to exactly one class. Let D be a"}
+{"type":"text","text":"positive integer denominator. For each occurrence e, of word v at source p/start"}
+{"type":"text","text":"s, set nonnegative integer multiplier `q_e = q[p,s,length_bin(v)]`. Its base"}
+{"type":"text","text":"integer cost is `b_e = 9` for a singleton, otherwise `-1`."}
+{"type":"break"}
+{"type":"text","text":"Let `L(q)` sum the independently shortest full-pool source paths with edge"}
+{"type":"text","text":"numerator `D*b_e + q_e`. Let `W(v)` sum q over **every** occurrence of v,"}
+{"type":"text","text":"including overlapping occurrences. For any feasible dictionary V and any"}
+{"type":"text","text":"complete paths using it, each occurrence is used at most once. Therefore"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"D*F = sum_used(D*b_e + q_e) - sum_used(q_e)"}
+{"type":"code","text":"    >= L(q) - sum_{v in V} W(v)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Nonnegativity is necessary for the second inequality. Let A(j) sum the top j"}
+{"type":"text","text":"weights in U1, and B(h) sum the top h in U2. With m1/m2 their actual sizes and"}
+{"type":"text","text":"capacity B0=256, the **exact** largest dictionary charge is"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"T_k(q) = max_{0 <= j <= min(k,B0,m1)}"}
+{"type":"code","text":"             A(j) + B(min(B0-j,m2))."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For each exact one-owner count j, nonnegative weights permit taking as many"}
+{"type":"text","text":"shared slots as available; zeros need not be taken, but taking them is legal."}
+{"type":"text","text":"This does not invent unavailable entries or require exactly256 entries. Empty"}
+{"type":"text","text":"classes, fewer than256 total entries, zero weights and ties are covered. Ties"}
+{"type":"text","text":"use fewer one-owner slots, then piece order within each class; this is only a"}
+{"type":"text","text":"deterministic maximum-charge receipt, not a proposed dictionary or packet."}
+{"type":"break"}
+{"type":"text","text":"Thus every permitted dictionary satisfies"}
+{"type":"text","text":"`F >= ceil((L(q)-T_k(q))/D)`, calculated with integer arithmetic as"}
+{"type":"text","text":"`-(-numerator // D)`, including negative numerators. A positive integer lower"}
+{"type":"text","text":"bound excludes `C/N <= 0.1` in this conditional model (nonempty full sources"}
+{"type":"text","text":"give N>0). Neither package bytes nor Finish are silently added to F; their"}
+{"type":"text","text":"absence is the existing relaxation, not permission to omit them in M1."}
+{"type":"break"}
+{"type":"text","text":"As k increases the activation set grows, T_k cannot decrease and this lower"}
+{"type":"text","text":"bound cannot increase. At k256, T equals35's unrestricted top256 weight sum"}
+{"type":"text","text":"exactly; selected tie identities may differ, but the numerical bound must not."}
+{"type":"text","text":"At q0 every capacity term is zero, so all k give the same zero-q bound. The"}
+{"type":"text","text":"pointwise maximum of the two nonincreasing curves is also nonincreasing. Its"}
+{"type":"text","text":"k256 endpoint equals the maximum of those two35 points; claim equality to the"}
+{"type":"text","text":"recorded35 best only after replay establishes that it dominates q0."}
+{"type":"break"}
+{"type":"text","text":"Do not use a seed F as a conditional upper bound unless its full paid"}
+{"type":"text","text":"dictionary satisfies k. The public35 seed has three one-owner entries, so it"}
+{"type":"text","text":"cannot certify feasibility at k0/1/2. No new seed feasibility probe is needed"}
+{"type":"text","text":"for this certificate question."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Implicit classification and exact capacity computation"}
+{"type":"break"}
+{"type":"text","text":"Each33 compressed suffix-trie edge group represents a contiguous interval of"}
+{"type":"text","text":"suffix occurrence ranks and a range of word lengths. All represented lengths"}
+{"type":"text","text":"have exactly the same occurrence interval. Removing banned lengths does not"}
+{"type":"text","text":"change the remaining words' support. Each35 length-bin piece inherits that"}
+{"type":"text","text":"interval, so all words in it have the same support class and weight."}
+{"type":"break"}
+{"type":"text","text":"In suffix-rank order, prefix-sum adjacent changes of source ID. A nonempty"}
+{"type":"text","text":"interval `[lo,hi)` has support one exactly when the transition prefix at"}
+{"type":"text","text":"`hi-1` equals that at `lo`. Construction costs O(total source characters) and"}
+{"type":"text","text":"each group classification costs O(1). No distinct-owner set per substring or"}
+{"type":"text","text":"quadratic word inventory is needed. An independent checker can instead compute"}
+{"type":"text","text":"same-owner run endpoints and test `hi <= run_end[lo]`, alongside35's independent"}
+{"type":"text","text":"universe/bans checker. Small tests explicitly enumerate words and owners."}
+{"type":"break"}
+{"type":"text","text":"Compute each piece weight with35's per-bin suffix-rank q prefix sums. For each"}
+{"type":"text","text":"support class, retain only its best256 nonempty pieces by `(descending weight,"}
+{"type":"text","text":"piece index)` using a bounded heap. These suffice for its best256 entries:"}
+{"type":"text","text":"every earlier piece has at least one entry, so a later piece cannot be needed"}
+{"type":"text","text":"before capacity is exhausted. Expand at most256 **scalar weights** per class,"}
+{"type":"text","text":"respecting each piece's multiplicity; materialize no word strings. Compute"}
+{"type":"text","text":"prefix sums and all k allocation maxima exactly. The prototype stores a"}
+{"type":"text","text":"linear list of piece records, not a quadratic string pool."}
+{"type":"break"}
+{"type":"text","text":"Additional work beyond35's index/path calculation is O(n + P log256 + 256*10)"}
+{"type":"text","text":"time and O(n + P + 256) memory for n suffix positions and P pieces. The eleven"}
+{"type":"text","text":"q prefix scans remain O(11n + P); full-path cost is unchanged35. A future checker"}
+{"type":"text","text":"should independently sort compressed class records and consume multiplicities"}
+{"type":"text","text":"instead of sharing the bounded-heap selector. It must reconcile class counts,"}
+{"type":"text","text":"all allocation rows, exact integer arithmetic, monotonicity and k256 equality."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Prior evidence and interpretation"}
+{"type":"break"}
+{"type":"text","text":"[25](../fraction-capacity-v1/README.md) and"}
+{"type":"text","text":"[28](../all-length-fraction-v1/README.md) gave positive bounds in narrower"}
+{"type":"text","text":"shared-string pools with explicit seed/character exceptions."}
+{"type":"text","text":"[33](../all-substring-fraction-v1/README.md) admitted every allowed substring;"}
+{"type":"text","text":"[35](../length-sensitive-fraction-v1/README.md) sharpened that bound using"}
+{"type":"text","text":"length bins, but its lower bounds remained negative (R−27266, naming−28259)."}
+{"type":"text","text":"This question tests a missing conditional axis. It does not relabel those"}
+{"type":"text","text":"negative bounds or claim any q optimization exhausted the full dual."}
+{"type":"break"}
+{"type":"text","text":"k0 is **not** identical to25/28: those pools retain specific one-owner seed or"}
+{"type":"text","text":"character exceptions. Here even singletons obey support accounting, while the"}
+{"type":"text","text":"path relaxation still permits every35 edge and charges its activation in T_k."}
+{"type":"text","text":"No semantic-reuse inference follows from either support class. A unique"}
+{"type":"text","text":"character may already make a small-k model infeasible; the interpretation must"}
+{"type":"text","text":"remain representation feasibility, not a claim that program logic needs"}
+{"type":"text","text":"problem-specific chunks."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Supplied-input verification and deferred complexity exercise"}
+{"type":"break"}
+{"type":"text","text":"`prototype.py` has only supplied-input functions. `test_prototype.py` uses tiny"}
+{"type":"text","text":"invented sources to compare interval classes against explicit word owners,"}
+{"type":"text","text":"compressed activation maxima against exhaustive dictionary subsets, independent"}
+{"type":"text","text":"explicit path costs, integer weak duality, bans, singleton ownership, ties,"}
+{"type":"text","text":"empty classes, multiplicities, small pools, bin boundaries and k256 replay."}
+{"type":"text","text":"No production report or independent full-scale checker is claimed by these tests."}
+{"type":"break"}
+{"type":"text","text":"The initial design proposed one deterministic invented300-source fixture"}
+{"type":"text","text":"of75000 total characters, with repeated blocks and source-specific suffixes,"}
+{"type":"text","text":"plus small distinct-character stress cases. Measure index construction,"}
+{"type":"text","text":"classification, each q's path and activation steps separately, peak RSS, group/"}
+{"type":"text","text":"piece/class counts, and verify compressed versus independently sorted capacity"}
+{"type":"text","text":"terms. Its proposed hard cap was120 seconds on one assigned CPU,8GiB, all timing failures"}
+{"type":"text","text":"retained. This is a proposed synthetic mechanism exercise, not a measured runtime"}
+{"type":"text","text":"or an engineering estimate. **This exercise was not run and is no longer"}
+{"type":"text","text":"proposed for the fixed-q question**, because the public preflight already settles"}
+{"type":"text","text":"its inability to exclude. Any support-optimized extension needs its own design,"}
+{"type":"text","text":"synthetic evidence, budgets and freeze; no launch is authorized."}
+{"type":"break"}
+{"type":"field","key":"Component intent is preserved","space":" ","value":"exact fixed-source literal evidence, distinct"}
+{"type":"text","text":"representation and semantic claims, retained failures, and closed protected"}
+{"type":"text","text":"populations. No component boundary changes are proposed."}

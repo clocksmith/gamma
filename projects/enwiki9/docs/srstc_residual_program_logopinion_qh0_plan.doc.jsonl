@@ -1,0 +1,143 @@
+{"type":"document","version":1,"sha256":"0b8bfeb65fb363d19275eea02548fa3afd9b48c9dc9c3ce93dee529e84a13dc4","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"SRSTC residual-program log-opinion consensus QH0"}
+{"type":"break"}
+{"type":"field","key":"Proposal","space":" ","value":"`srstc_residual_program_logopinion_v1`"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`srstc_residual_program_logopinion_qh0_v1`"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"exact zero-credit causal rejection. Forecast credit remains zero."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Claim boundary"}
+{"type":"break"}
+{"type":"text","text":"The terminal residual-program selector gate found real pre-selector"}
+{"type":"text","text":"information but insufficient command economics. Its exact residual payload"}
+{"type":"text","text":"saved `3,026 B/M` on development, `4,581 B/M` on selection, and `4,784 B/M`"}
+{"type":"text","text":"on sealed pages before the frozen four-bit selector. The selector then made all"}
+{"type":"text","text":"three populations strongly negative."}
+{"type":"break"}
+{"type":"text","text":"This successor removes the per-block command. It does not choose a prior"}
+{"type":"text","text":"program after seeing the current block and does not transmit a candidate"}
+{"type":"text","text":"index. Instead, all causally retrieved programs contribute to one deterministic"}
+{"type":"text","text":"current-bit odds correction."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen information source"}
+{"type":"break"}
+{"type":"text","text":"Reuse only the causal program observations needed to test the new operation:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"consecutive complete 16-byte WRT blocks after the six-byte segment header;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"128 residual symbols in `[-3, 3]`, quantized at 8,192 P1 units and packed in"}
+{"type":"text","text":"  three bits;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"eight-program residual SimHash;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"K0/K1/K2 decoder-visible keys;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"65,536-key FIFO live table with four references per key;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"65,536-WRT-byte preceding-epoch snapshots;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at most the eight newest distinct retrieved programs and support at least"}
+{"type":"text","text":"  three."}
+{"type":"break"}
+{"type":"text","text":"The current block, current truth, eventual event length, future raw expansion,"}
+{"type":"text","text":"and encoder-only neighbors remain excluded. A program is inserted only after"}
+{"type":"text","text":"all 128 of its truth bits have been decoded. A snapshot may expose only"}
+{"type":"text","text":"programs complete at or before its epoch boundary."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"New coding operation"}
+{"type":"break"}
+{"type":"text","text":"For relative bit `h`, let the retrieved residual symbols be"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"q_1[h], ..., q_n[h], n in [3, 8]."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The log-opinion consensus exponent is"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"r[h] = trunc_toward_zero((q_1[h] + ... + q_n[h]) / n)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"If `r[h] = 0`, emit the exact endpoint428 P1. Otherwise multiply the parent"}
+{"type":"text","text":"odds by `(5/4)^r` using the same unsigned-64-bit rational arithmetic, nearest"}
+{"type":"text","text":"integer with ties upward, and clamp to `[1, 65,535]`."}
+{"type":"break"}
+{"type":"text","text":"This is the geometric mean of the candidate odds multipliers projected back"}
+{"type":"text","text":"onto the frozen integer exponent alphabet. It has no action symbol, index"}
+{"type":"text","text":"stream, event framing, or future-informed decision. Every decoded truth still"}
+{"type":"text","text":"updates the ordinary parent trajectory and the residual-program observer."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Controls"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"B0  exact endpoint428 parent"}
+{"type":"code","text":""}
+{"type":"code","text":"F0  flat consensus"}
+{"type":"code","text":"    Use the eight globally newest distinct programs visible in the same"}
+{"type":"code","text":"    preceding-epoch snapshot, with identical support and log-opinion math."}
+{"type":"code","text":""}
+{"type":"code","text":"R0  keyed log-opinion consensus"}
+{"type":"code","text":"    Use the K0/K1/K2 deduplicated newest-eight candidate union."}
+{"type":"code","text":""}
+{"type":"code","text":"RB  support-matched blind keys"}
+{"type":"code","text":"    At each snapshot, redirect each key to the next serialized key in the"}
+{"type":"code","text":"    same key-family and exact resident-reference-count stratum. Singleton"}
+{"type":"code","text":"    strata map to themselves and are reported separately."}
+{"type":"code","text":""}
+{"type":"code","text":"RS  rotated programs"}
+{"type":"code","text":"    Use the exact R0 candidates but read q[(h + 37) mod 128]."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"R0 must beat B0, F0, RB, and RS. There is no post-result selector, strength,"}
+{"type":"text","text":"support, or consensus-rule sweep."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact population and gates"}
+{"type":"break"}
+{"type":"text","text":"Use the receipt-bound opening-1M endpoint428 P1, WRT store, raw input,"}
+{"type":"text","text":"dictionary, archive, and 171-page map. State remains continuous. Attribution"}
+{"type":"text","text":"uses the frozen 102/34/35 development, selection, and sealed page split."}
+{"type":"break"}
+{"type":"text","text":"Require:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"parent payload identity                     exact"}
+{"type":"code","text":"all five arithmetic decodes                 exact"}
+{"type":"code","text":"complete WRT reconstruction                 exact"}
+{"type":"code","text":"official raw inverse                        exact"}
+{"type":"code","text":"second R0 state, P1, and payload             byte-identical"}
+{"type":"code","text":"all probabilities                           legal and nonzero"}
+{"type":"code","text":"all retrieved programs                      preceding-epoch causal"}
+{"type":"code","text":""}
+{"type":"code","text":"development R0 gain                         positive"}
+{"type":"code","text":"selection R0 gain                           positive"}
+{"type":"code","text":"sealed R0 gain                              >= 3,000 B/M"}
+{"type":"code","text":"full R0 gain                                >= 3,000 B/M"}
+{"type":"code","text":"R0 payload                                  < F0 payload"}
+{"type":"code","text":"R0 payload                                  < RB payload"}
+{"type":"code","text":"R0 payload                                  < RS payload"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"QH0 temporarily supplies the observer implementation and online tables for"}
+{"type":"text","text":"free. Actual residual arithmetic and termination are exact. A pass authorizes"}
+{"type":"text","text":"only a paid source/model allowance gate requiring at least `2,100 B/M` after"}
+{"type":"text","text":"the complete package. It does not alter the forecast or authorize native 10M."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"One-shot retirement"}
+{"type":"break"}
+{"type":"text","text":"A valid miss retires this componentwise mean log-opinion operation over this"}
+{"type":"text","text":"causal residual-program source. Do not sweep mean versus median, support,"}
+{"type":"text","text":"candidate count, exponent scale, odds base, signature, table size, epoch,"}
+{"type":"text","text":"rotation, or key language. A successor must change the information source or"}
+{"type":"text","text":"the coded representation again."}
+{"type":"break"}
+{"type":"text","text":"Forecast remains `109,389,323` bytes, target debt remains `1,389,323`, score"}
+{"type":"text","text":"credit is zero, and verified full-1G remains unknown."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Terminal result"}
+{"type":"break"}
+{"type":"text","text":"R0 produced a 174,042-byte payload versus the 173,865-byte parent, losing 177"}
+{"type":"field","key":"bytes. It was negative on every split","space":" ","value":"`-160.041 B/M` development,"}
+{"type":"text","text":"`-197.337 B/M` selection, and `-185.882 B/M` sealed. It also lost to flat F0,"}
+{"type":"text","text":"blind-key RB, and rotated RS. All input identities, preceding-epoch causality,"}
+{"type":"text","text":"five arithmetic decodes, WRT reconstruction, official raw inverse,"}
+{"type":"text","text":"probability legality, and duplicate replay checks passed."}
+{"type":"break"}
+{"type":"text","text":"This is a scientific rejection. Retire the componentwise mean log-opinion"}
+{"type":"text","text":"operation over this residual-program source without the forbidden rescue"}
+{"type":"text","text":"sweeps. Decision:"}
+{"type":"text","text":"`results/srstc_residual_program_logopinion_qh0_v1/decision.json`."}

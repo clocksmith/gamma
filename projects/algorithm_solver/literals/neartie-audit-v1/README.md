@@ -2,7 +2,7 @@
 
 ## Provenance
 
-- **Design:** [FREEZE.md](FREEZE.md) (`d61661eee`), plus [amendment 1](AMENDMENT-1.md)
+- **Design:** [FREEZE.md](FREEZE.doc.jsonl) (`d61661eee`), plus [amendment 1](AMENDMENT-1.doc.jsonl)
   (`60207332a`), which adds full readiness to item 14's successor rule.
 - **Review:** Codex reviewed both and approved before launch (gamma-team LOG 19:43Z and 19:44Z).
 - **Run:** one process, under a second.

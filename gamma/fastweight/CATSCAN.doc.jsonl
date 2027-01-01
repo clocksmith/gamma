@@ -1,0 +1,41 @@
+{"type":"document","version":1,"sha256":"3b73167b37cbd67e07910290aefa0eaf9c54d420cd41703b9537ae416a6b934a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CATSCAN: Prompt-conditioned fast-weight runtime"}
+{"type":"break"}
+{"type":"field","key":"Parent","space":" ","value":"[Gamma Python runtime](../CATSCAN.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target"}
+{"type":"break"}
+{"type":"text","text":"Provide an explicit, opt-in prompt-conditioned fast-weight session (`FastWeightSession`) for frozen causal language models across PyTorch and Doppler WebGPU without modifying base weights."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authority"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Owns `gamma/fastweight/` (`adapter.py`, `doppler_fastweight.mjs`) and its opt-in session contract used by `PyTorchEngine` and cross-engine callers."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Does not alter default decoding when `fastweight` is disabled."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scope"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Single-prefill associative key verification, dynamic multi-hop decode-step resolution, and leave-one-out calibrated SwiGLU rule kernels from `(prompt_ids, embed_tokens, h_last, lm_head)`, with string/boundary heuristics explicitly gatable (`enable_string_heuristics`)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Forward-only closed-form reversible per-layer MLP `down_proj` LoRA compilation (`compile_closed_form_layer_lora` / `compileClosedFormLayerLoRA`, `W_l(alpha) = W_l + alpha * B_l A_l`) and continuous-cache kNN output-logit baseline helpers across PyTorch and quantized Doppler WebGPU."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Contracts"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Input: Tokenized prompt or support context, frozen embedding/unembedding/norm weights, and final hidden states or per-layer MLP `ffn_act` pre-activations."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Output: Step-indexed sparse vocabulary logit deltas `(token_ids, delta_logits)` or reversible per-layer `down_proj` low-rank weight factors `(A_l, B_l)` controlled by scalar `alpha >= 0`, plus measured setup/memory telemetry."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Invariants"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Base model weights remain bit-for-bit unchanged."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Zero-scaled adapters produce `0.0` logit change relative to unmodified decoding."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Python (`adapter.py`) and Doppler JS (`doppler_fastweight.mjs`) implementations agree numerically on identical inputs."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Acceptance"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Evidence: [cross-engine parity and engine integration tests](../../tests/test_fastweight_parity.py)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Non-goals"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Implicitly enabling fast-weights on engines without raw hidden-state and logit access."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Freedom"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Vectorized CPU/GPU layouts that preserve numerical parity and `< 5%` setup overhead."}

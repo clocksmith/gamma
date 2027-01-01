@@ -10,14 +10,14 @@ code; writers do not need to navigate them to change prose or mechanics.
 
 | Change | Author here |
 | --- | --- |
-| Game procedures, map setup/control, component states, inventory prose | [rules.md](../rules.md) |
+| Game procedures, map setup/control, component states, inventory prose | [rules.md](../rules.doc.jsonl) |
 | A card, faction, action, ending, or district's exact effect | [components/](../components/) |
 | Board geometry and component supply records | [components/game.json](../components/game.json) |
 | Shared terminology and numeric variables | [data/variables.json](data/variables.json) |
-| Lore, endings, token/box copy, research, and all scenario definitions | [world.md](../world.md) |
+| Lore, endings, token/box copy, research, and all scenario definitions | [world.md](../world.doc.jsonl) |
 | Browser labels and first-game tutorial | [ui.json](../ui.json) |
 | Component form, dimensions, and state encoding | [physical/](../physical/README.md) |
-| Rationale and open design questions | [docs/design-decisions.md](../docs/design-decisions.md) |
+| Rationale and open design questions | [docs/design-decisions.md](../docs/design-decisions.doc.jsonl) |
 
 Each component record owns its mechanics, rule wording, title, and scenario
 references. One `loreRef` selects its labeled player copy in the internal `world.md` bible.

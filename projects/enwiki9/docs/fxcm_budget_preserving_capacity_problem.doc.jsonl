@@ -1,0 +1,53 @@
+{"type":"document","version":1,"sha256":"c5945e9d511505d26bcd957cad2b9514e57a48433217db5307f24fd287c878b0","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Budget-Preserving Capacity Problem"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Problem"}
+{"type":"break"}
+{"type":"text","text":"Let there be `r` independent finite tables. Table `i` currently stores `n_i`"}
+{"type":"text","text":"records of `a` bytes each, so its immutable payload budget is"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"B_i = a n_i."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A representation theorem replaces every record by an observationally"}
+{"type":"text","text":"equivalent record of `b` bytes, where `0 < b < a`. No byte may move between"}
+{"type":"text","text":"tables. Choose integer capacities `m_i >= n_i` satisfying"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"b m_i <= B_i"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"and maximize the total capacity `sum_i m_i`."}
+{"type":"break"}
+{"type":"text","text":"Prove:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The unique coordinatewise maximal feasible capacity is"}
+{"type":"text","text":"   `m_i = floor(a n_i / b)`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"This vector maximizes total capacity and every nonnegative"}
+{"type":"text","text":"   coordinatewise objective."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"The exact added capacity is"}
+{"type":"text","text":"   `sum_i floor((a-b)n_i/b)`."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"The unused payload in table `i` is the unique residue"}
+{"type":"text","text":"   `(a n_i) mod b`, hence is smaller than `b`."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Give a canonical finite construction and an exact verifier."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen FXCM instance"}
+{"type":"break"}
+{"type":"text","text":"Use `a=96`, `b=92`, and the 18 capacities:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"2097152 4194304 2097152 2097152 2097152 2097152"}
+{"type":"code","text":"4096 524288 1048576 2097152 2097152 2097152"}
+{"type":"code","text":"2097152 2097152 524288 32768 131072 524288"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Report every new capacity, total added capacity, original payload, new"}
+{"type":"text","text":"payload, and residual slack."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Transfer boundary"}
+{"type":"break"}
+{"type":"text","text":"The theorem licenses only a budget-preserving capacity vector. It does not"}
+{"type":"text","text":"prove that the additional records improve prediction, that an index mapping"}
+{"type":"text","text":"is correct, or that virtual payload equals measured RSS. Those require the"}
+{"type":"text","text":"dense-range theorem and native codec receipts."}

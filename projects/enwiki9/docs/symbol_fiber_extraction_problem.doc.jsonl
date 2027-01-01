@@ -1,0 +1,61 @@
+{"type":"document","version":1,"sha256":"40be1b5c6545b02a0128d32143a33361b5629f90e20d6d9dd07df16ef334de56","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"FE-1: Paid Symbol-Fiber Extraction"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Problem"}
+{"type":"break"}
+{"type":"text","text":"Let \\(x=x_1\\ldots x_n\\) be a word over a finite alphabet \\(A\\). For each"}
+{"type":"text","text":"\\(a\\in A\\), define its fiber"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"F_a=\\{i\\in\\{1,\\ldots,n\\}:x_i=a\\},"}
+{"type":"text","text":"\\qquad n_a=|F_a|."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Suppose a baseline code assigns a nonnegative integer cost \\(c_i\\) to"}
+{"type":"text","text":"position \\(i\\). A selected symbol \\(a\\) is removed from the baseline stream."}
+{"type":"text","text":"Its value is transmitted once, and its complete fiber is transmitted by the"}
+{"type":"text","text":"lexicographic rank of \\(F_a\\) among all \\(n_a\\)-subsets of"}
+{"type":"text","text":"\\(\\{1,\\ldots,n\\}\\)."}
+{"type":"break"}
+{"type":"text","text":"For each selected symbol, charge a fixed description price \\(d_a\\) bits and"}
+{"type":"text","text":"the exact fixed-length fiber price"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"r_a=\\left\\lceil\\log_2 {n\\choose n_a}\\right\\rceil."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For a selected set \\(S\\subseteq A\\), define the net ideal gain"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"G(S)="}
+{"type":"text","text":"\\sum_{a\\in S}"}
+{"type":"text","text":"\\left("}
+{"type":"text","text":"\\sum_{i\\in F_a}c_i-d_a-r_a"}
+{"type":"text","text":"\\right)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Prove:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The fibers \\(F_a\\) form a unique disjoint partition of"}
+{"type":"text","text":"   \\(\\{1,\\ldots,n\\}\\)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"A fiber of known cardinality \\(n_a\\) has a canonical rank in"}
+{"type":"text","text":"   \\(\\{0,\\ldots,{n\\choose n_a}-1\\}\\), and"}
+{"type":"text","text":"   \\(\\lceil\\log_2{n\\choose n_a}\\rceil\\) fixed-length bits are necessary and"}
+{"type":"text","text":"   sufficient in the worst case."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"The unique inclusion-minimal maximizing set is"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   S^*="}
+{"type":"text","text":"   \\left\\{"}
+{"type":"text","text":"   a:"}
+{"type":"text","text":"   \\sum_{i\\in F_a}c_i>d_a+r_a"}
+{"type":"text","text":"   \\right\\}."}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Given the selected values, cardinalities, fiber ranks, and the residual"}
+{"type":"text","text":"   unselected subsequence, reconstruct \\(x\\) exactly by a deterministic"}
+{"type":"text","text":"   left-to-right procedure."}
+{"type":"break"}
+{"type":"text","text":"The theorem concerns the stated independent fixed-length fiber code. It does"}
+{"type":"text","text":"not claim optimality among joint multinomial, arithmetic, or distributional"}
+{"type":"text","text":"codes."}

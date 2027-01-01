@@ -1,6 +1,6 @@
 # Full-substring character-fraction certificate
 
-[Freeze](FREEZE.md); [resource amendment](AMENDMENT-1.md); [review](REVIEW.md); [derivation](DRAFT.md); [metadata evidence](evidence/results.json).
+[Freeze](FREEZE.doc.jsonl); [resource amendment](AMENDMENT-1.doc.jsonl); [review](REVIEW.doc.jsonl); [derivation](DRAFT.doc.jsonl); [metadata evidence](evidence/results.json).
 
 Private sources, substring pools, multipliers, dictionaries and packet sequences are not published.
 

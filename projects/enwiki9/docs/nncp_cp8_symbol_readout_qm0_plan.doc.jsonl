@@ -1,0 +1,39 @@
+{"type":"document","version":1,"sha256":"5ccab016889060681b7289ae2de7bf713a71a9e7c53ea0a46e33d4c6de489ea0","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP CP8 Symbol Readout Qm0"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen exact constructive representation gate"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Hypothesis"}
+{"type":"break"}
+{"type":"text","text":"NNCP currently predicts `16,392` symbols with an independent"}
+{"type":"text","text":"`16,392 × 1,024` BF16 output matrix. Symbol IDs decompose exactly into 65 high"}
+{"type":"text","text":"bytes and 256 low bytes. A readout that shares high-class, low-identity, and a"}
+{"type":"text","text":"rank-8 high/low interaction may learn faster and removes most output parameters"}
+{"type":"text","text":"and Adam state without tying the input representation."}
+{"type":"break"}
+{"type":"text","text":"For hidden vector `x`, symbol `s = 256h + l` receives"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"dot(x, A[h]) + dot(x, B[l])"}
+{"type":"code","text":"+ sum_r dot(x, W[r]) U[h,r] V[l,r]"}
+{"type":"code","text":"+ bias[s]"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The exact symbol-specific bias, input embedding, transformer, online update"}
+{"type":"text","text":"schedule, arithmetic alphabet, and official inverse remain unchanged. No"}
+{"type":"text","text":"table or label is transmitted; encoder and decoder construct the factorization"}
+{"type":"text","text":"from the same fixed dimensions and seed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen gate"}
+{"type":"break"}
+{"type":"text","text":"Use high=`id >> 8`, low=`id & 255`, rank=`8`, BF16 factors, and the faithful"}
+{"type":"text","text":"initialization scale. Run the existing exact 65,536-symbol harness twice for"}
+{"type":"text","text":"encoding and once for decoding. Require archive identity, decoded symbol and"}
+{"type":"text","text":"complete-state identity, official raw inversion, decimal-memory compliance,"}
+{"type":"text","text":"positive ideal gain in every true chronological third, at least `800` actual"}
+{"type":"text","text":"bytes over the faithful `96,142`-byte archive, and no more than `65,536` bytes"}
+{"type":"text","text":"of compressed incremental source."}
+{"type":"break"}
+{"type":"text","text":"A miss retires this factorization without rank, partition, dtype, bias,"}
+{"type":"text","text":"initialization, or interaction-form sweeps. It does not reopen tied embeddings"}
+{"type":"text","text":"or hierarchical PPM."}

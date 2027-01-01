@@ -2,7 +2,7 @@
 
 All **198** changes restored the exact starting Q16 codes and row scales. **None of the nine layer-23 targets** met the improvement criterion. An untrained, rounded SVD approximation won every one of the 18 matrix comparisons. The selected rotation had 34.6813% relative error on the second site. Trained translation also had 34.6813% to this precision. The best control by site averaged 29.6874%.
 
-[Design before fitting](PLAN.md) · [Full results](TABLES.md) · [Nine public sources and their spectra](../peft_live/SPECTRA.md) · [Function coefficients and measurements](measured) · [Transfer calculation](verdict.json)
+[Design before fitting](PLAN.doc.jsonl) · [Full results](TABLES.doc.jsonl) · [Nine public sources and their spectra](../peft_live/SPECTRA.doc.jsonl) · [Function coefficients and measurements](measured) · [Transfer calculation](verdict.json)
 
 ## What did we learn?
 

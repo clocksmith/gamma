@@ -1,0 +1,102 @@
+{"type":"document","version":1,"sha256":"25e621e1b24caf16a4e72283f2f8ff813262af83b11ecbb31fe13709854ebac3","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"FX2 Residual/XML Ledger"}
+{"type":"break"}
+{"type":"text","text":"This ledger is the target-substrate screen for compact Wiki/XML residual"}
+{"type":"text","text":"mechanisms. It reads the exact cached FX2 probability trace and does not launch"}
+{"type":"text","text":"the native compressor."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target Contract"}
+{"type":"break"}
+{"type":"text","text":"The calibrated target gate for a component with `12,000` added program bytes"}
+{"type":"text","text":"is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"required_10M_gain"}
+{"type":"code","text":"  = (110,181,114 - 109,500,000 + 12,000) / 66.95533418670768"}
+{"type":"code","text":"  = 10,351.886200 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The trace is split chronologically:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"0..199,999 bytes       warmup"}
+{"type":"code","text":"200,000..399,999       selection"}
+{"type":"code","text":"400,000..600,741       untouched confirmation"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Models use current FX2 `p1`, bit position, and decoder-visible causal state."}
+{"type":"text","text":"Residual counters and hypothetical regret update only after the current bit."}
+{"type":"text","text":"A context abstains until it has minimum support and positive prior correction"}
+{"type":"text","text":"regret. Selection ranks families; confirmation is not used for ranking."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact Result"}
+{"type":"break"}
+{"type":"text","text":"Receipt:"}
+{"type":"text","text":"`results/fx2_residual_xml_ledger/apm1m_causal_xml_v1.json`"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Receipt SHA-256: `c528b9542621ebe3fd064c13a9d3ff784c9fffa9040b5d244763aae860587201`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"FX2 rows: `4,805,936`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"State models ranked: `30`, plus two calibration controls"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"State winners exact-replayed: `3`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Promotion candidates: `0`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Verdict: `no_state_family_clears_counted_target_gate`"}
+{"type":"break"}
+{"type":"text","text":"Top selection-ranked state:"}
+{"type":"break"}
+{"type":"columns","cells":[" State "," Blend "," Selection gain over calibration "," Confirmation gain over calibration "," Exact gross selection "," Exact gross confirmation "," Confirmation regressions "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:","---:","---:"]}
+{"type":"row","cells":[" `tag` "," `25,000 ppm` "," `0.129394` bytes "," `0.084961` bytes "," `0` bytes "," `0` bytes "," `0` "]}
+{"type":"row","cells":[" `lexer_char` "," `50,000 ppm` "," `0.127930` bytes "," `-0.274902` bytes "," `1` byte "," `1` byte "," `0` "]}
+{"type":"row","cells":[" `xml_compact` "," `50,000 ppm` "," `0.127930` bytes "," `-0.274902` bytes "," `1` byte "," `1` byte "," `0` "]}
+{"type":"break"}
+{"type":"text","text":"The `lexer_char` and `xml_compact` gross exact byte is not state gain: the"}
+{"type":"text","text":"matching calibration control also saved one exact confirmation byte. No tested"}
+{"type":"text","text":"state family approaches the `10,351.886200`-byte calibrated `10M` requirement,"}
+{"type":"text","text":"so none earns native compilation or a `10M` compressor gate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Trace Observability"}
+{"type":"break"}
+{"type":"text","text":"The current cache can evaluate lexer/tag, character class, template depth,"}
+{"type":"text","text":"numeric class, word length, and coarse layout buckets. It cannot evaluate the"}
+{"type":"text","text":"full requested Wiki/XML family:"}
+{"type":"break"}
+{"type":"columns","cells":[" Requested state "," Observable in current exact trace "]}
+{"type":"alignment","cells":["---","---"]}
+{"type":"row","cells":[" tag "," yes "]}
+{"type":"row","cells":[" template depth "," yes "]}
+{"type":"row","cells":[" section "," no "]}
+{"type":"row","cells":[" ref "," no; always zero "]}
+{"type":"row","cells":[" URL "," no; always zero "]}
+{"type":"row","cells":[" table "," no "]}
+{"type":"row","cells":[" list "," no "]}
+{"type":"row","cells":[" title echo "," no; title/word hashes do not vary "]}
+{"type":"row","cells":[" page kind "," no; always zero "]}
+{"type":"row","cells":[" template argument "," no; always zero "]}
+{"type":"break"}
+{"type":"text","text":"This is an instrumentation boundary, not negative evidence about the"}
+{"type":"text","text":"unobservable algorithms. FX2 predicts the WRT-preprocessed stream, where tag"}
+{"type":"text","text":"names and words are tokenized. The next residual mechanism must reconstruct"}
+{"type":"text","text":"those semantic states causally from the WRT stream and counted dictionary, then"}
+{"type":"text","text":"emit them at the final probability boundary. Re-running more blends over the"}
+{"type":"text","text":"current constant coordinates cannot test the intended hypothesis."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Promotion Rule"}
+{"type":"break"}
+{"type":"text","text":"Do not compile a native candidate from this receipt. A replacement state trace"}
+{"type":"text","text":"or mechanism must:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"expose WRT-reconstructible section/ref/URL/table/list/title-echo state;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"retain the calibration control and chronological selection/confirmation"}
+{"type":"text","text":"   split;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"clear `required_10M_gain` after counted program bytes;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"show bounded or zero confirmation-block regressions;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"only then earn a native canonical `10M` archive gate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"WRT-Aware Follow-up"}
+{"type":"break"}
+{"type":"text","text":"`docs/wrt_wiki_shell_v1.md` records the completed instrumentation follow-up."}
+{"type":"text","text":"The observer is archive-identical and now exposes page/title/prose/ref/URL/"}
+{"type":"text","text":"list/template/number/section state plus decoder-built memory hashes. The first"}
+{"type":"text","text":"combined SSE and shallow retrieval experts remain non-promotable, so the next"}
+{"type":"text","text":"candidate is a page-scoped WRT token trie/copy model rather than another sweep"}
+{"type":"text","text":"over either the legacy trace or the negative hash buckets."}

@@ -1,6 +1,6 @@
 # style150-v2: the style150 search arms with chosen-source proposals
 
-Frozen design: [FREEZE.md](FREEZE.md), [contract.json](contract.json) (commit `172f9868d`, plus
+Frozen design: [FREEZE.md](FREEZE.doc.jsonl), [contract.json](contract.json) (commit `172f9868d`, plus
 the disclosed plumbing amendment `862b53d87`, before any arm ran). Public evidence:
 [evidence/results.json](evidence/results.json). The single change from
 [style150-v1](../style150-v1/README.md) is that candidate spans are scored on each problem's

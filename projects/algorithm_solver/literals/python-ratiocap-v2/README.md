@@ -1,6 +1,6 @@
 # python-ratiocap-v2: continuing item 69 from its best Python development dictionaries (board item 70, T4)
 
-[Freeze](FREEZE.md) `299c96e17` and [amendment 1](AMENDMENT-1.md) (codex-approved). The run started at 05:17Z on cores
+[Freeze](FREEZE.doc.jsonl) `299c96e17` and [amendment 1](AMENDMENT-1.doc.jsonl) (codex-approved). The run started at 05:17Z on cores
 8–11, one per arm, with LNS seed 9. Each arm used its 900 s budget, and all exited 0.
 
 [evidence.py](evidence.py) checked the following, and no arm failed any of it:

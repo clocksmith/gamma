@@ -1,6 +1,6 @@
 # Direct products from the integer array
 
-The [two-byte bridge](../integer_bridge/README.md) tests integer arithmetic, including what ordinary quantization discards. [This experiment](PLAN.md) separately asks whether the changed coordinates alter what Inkling says.
+The [two-byte bridge](../integer_bridge/README.md) tests integer arithmetic, including what ordinary quantization discards. [This experiment](PLAN.doc.jsonl) separately asks whether the changed coordinates alter what Inkling says.
 
 ## Numerical qualification
 
@@ -10,6 +10,6 @@ The [second fixture](fixture.json) uses the two-bit rank-one H program and the e
 
 ## Conditions for a model result
 
-Only the actual four frozen programs on the [second development panel](../speech_tasks/SECOND.md) can enter this comparison. Run the independent arithmetic check again before loading them. Reusing the earlier numerical packets would invalidate the test. The original native session, conventional integer grid with a separate recovery index, integer grid with embedded recovery and both unmerged products have distinct costs. Count all of them. The [grading code](judge_grid.py) reuses the independent task evaluators and opens development keys only after hashes for all 1,160 responses have been checked. No reserved case belongs to this run.
+Only the actual four frozen programs on the [second development panel](../speech_tasks/SECOND.doc.jsonl) can enter this comparison. Run the independent arithmetic check again before loading them. Reusing the earlier numerical packets would invalidate the test. The original native session, conventional integer grid with a separate recovery index, integer grid with embedded recovery and both unmerged products have distinct costs. Count all of them. The [grading code](judge_grid.py) reuses the independent task evaluators and opens development keys only after hashes for all 1,160 responses have been checked. No reserved case belongs to this run.
 
 Run `WITH_TENSORS=1 bash verify.sh` to check these records, the native test on extreme words and the rejection fixtures. The arithmetic reference and the worker use different processes. Model prompts and full completions remain with the authorized replay host. Replaying the model requires the pinned checkpoint, tokenizer and the locked predecessors.

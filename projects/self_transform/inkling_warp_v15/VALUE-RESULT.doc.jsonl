@@ -1,0 +1,21 @@
+{"type":"document","version":1,"sha256":"768df61265131839b59b199c5d36dc08a5103ea63eda3654b731c22a86f34724","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"A 3,440-byte specialist, with a counterexample to combining shortcuts"}
+{"type":"break"}
+{"type":"text","text":"**Exporting just the learned values preserved 15/16 correct functions and 15/15 factual answers. Transferring the best full attention schedule to the smaller program dropped it to 9/16.** All seven failures were syntax failures. This is a case where choosing a location and choosing a schedule independently gives the wrong answer."}
+{"type":"break"}
+{"type":"columns","cells":[" Target of the rank-one correction "," Original visits "," First and third at √1.5 "," Difference "]}
+{"type":"alignment","cells":["---","---:","---:","---:"]}
+{"type":"row","cells":[" Query, key and value "," 15 "," 16 "," +1 "]}
+{"type":"row","cells":[" Value alone "," 15 "," 9 "," −6 "]}
+{"type":"break"}
+{"type":"text","text":"The smaller program kept `star` but lost `signal` at the original strength compared with full attention. The transferred schedule also lost `amber`, `boulder`, `cliff`, `field`, `park` and `yacht`. Both programs kept the 15 originally correct facts in both schedules. The seven-function interaction describes the four cells on these requests. It does not identify a particular query or key as the cause, and it is not a held-out effect estimate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What shrank?"}
+{"type":"break"}
+{"type":"text","text":"The [standalone file](value.bin) is 12,504 bytes smaller than the 15,944-byte source, a 78.4% reduction in the **learned packet**. That comparison includes the source's unused router parameters and site metadata. It is a post-training extraction from the original joint fit, with no saving demonstrated for training. Recurrent timing is selected by the caller and costs one additional byte if included in a packet. The base checkpoint, fixed implementation, deployment manifest and request histories are separate. The two unpacked FP32 vectors occupy 13,312 bytes plus gains and interpreter overhead. This is a standard external additive operation. Any identical implementation has the same opportunity."}
+{"type":"break"}
+{"type":"text","text":"The source file was needed for export. The worker applied the smaller file directly. Unpacking it reproduced the original [value mask](BREADTH-A-RESULT.md) exactly in a fresh process. The generated tokens, output text, two batches of first-token logits and full active factual logits all matched by digest. Both schedules recovered the original model and logits. There is no claim about timing from the single decode clocks."}
+{"type":"break"}
+{"type":"text","text":"[Plan and layout](VALUE.md) · [Replayed results](VALUE-TABLE.md) · [Events](receipts/value01.jsonl) · [Full attention controls](AMPLITUDE-RESULT.md)"}
+{"type":"break"}
+{"type":"text","text":"Check VALUE-RESULT.sha256 and run `python3 -B value_report.py value01`. This recount verifies the export from the original, the reference mask and both grades. The [exporter](value_code.py) can also recreate the file directly. Four examples still solve every request on this development task. No reserve was used."}

@@ -1,0 +1,65 @@
+{"type":"document","version":1,"sha256":"b83cd9a287ec775c67f36bbd0ba3e1a9c8d26200ac65d45aa16092985d868eae","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"BPDQ-1: Bounded Adjacent-Prefix Dictionary Coding"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Status"}
+{"type":"break"}
+{"type":"text","text":"This is an independent finite coding problem. It concerns exact representation"}
+{"type":"text","text":"of an ordered list and does not assume that the representation compresses"}
+{"type":"text","text":"better after an outer coder."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Given"}
+{"type":"break"}
+{"type":"text","text":"Let"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"D = (w_1, ..., w_n)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"be a finite ordered list of byte strings containing no line-feed byte. Let"}
+{"type":"text","text":"`lcp(w_{i-1}, w_i)` be the adjacent longest-common-prefix length, with"}
+{"type":"text","text":"`w_0` empty. Assume"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"0 <= lcp(w_{i-1}, w_i) <= 223."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Let `t` be one bit recording whether the original line serialization ends in"}
+{"type":"text","text":"a line feed."}
+{"type":"break"}
+{"type":"text","text":"Define the record for `w_i` as:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"byte(32 + lcp(w_{i-1}, w_i))"}
+{"type":"code","text":"suffix after that prefix"}
+{"type":"code","text":"line feed"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The complete representation is the four-byte magic `BPD1`, the byte `t`, and"}
+{"type":"text","text":"the records in order."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Construct deterministic encoders and decoders and prove they are mutual"}
+{"type":"text","text":"   inverses."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Prove that record boundaries are unambiguous."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Derive the exact encoded length."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Prove that the maximum-LCP condition is a finite certificate verifiable"}
+{"type":"text","text":"   while encoding."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Prove that replacing one member of a canonical USTAR closure by this"}
+{"type":"text","text":"   representation and restoring it before use preserves every other member."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"If the restored closure, wrapper, build flags, executable, and dictionary"}
+{"type":"text","text":"   equal a parent codec package exactly, prove exact equality of compression"}
+{"type":"text","text":"   and decompression functions and derive the score difference from package"}
+{"type":"text","text":"   lengths alone."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen-transfer acceptance"}
+{"type":"break"}
+{"type":"text","text":"The enwiki9 instance must additionally provide:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"exact dictionary and encoded hashes;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"exact decode identity;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"complete transformed-payload and wrapper accounting;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"exact restored-closure identity;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"exact runtime artifact identity;"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"a native deterministic roundtrip receipt before score credit."}
+{"type":"break"}

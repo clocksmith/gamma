@@ -1,0 +1,73 @@
+{"type":"document","version":1,"sha256":"de75eccd128893da043cef5f7f988e970b9785356352bd58808a07368975b7be","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Reproducing the development study"}
+{"type":"break"}
+{"type":"text","text":"Run `bash verify.sh` in this folder with Node 22, Python 3.10+ and"}
+{"type":"text","text":"shasum. This recounts development decisions, fits, checks the recorded"}
+{"type":"text","text":"state transitions and verifies the files. It does not remeasure time,"}
+{"type":"text","text":"the GPU or derivatives. The holdout is not needed. SEALED.sha256 lists"}
+{"type":"text","text":"the external author's hashes. Its 72 questions and keys remain outside"}
+{"type":"text","text":"the project. SCORER.sha256 separately identifies the external scorers."}
+{"type":"text","text":"The sealed scorer requires all sixteen questions per skill. The"}
+{"type":"text","text":"development scorer is a separate program for eight per skill."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Device reproduction"}
+{"type":"break"}
+{"type":"text","text":"Use fresh directories and unused log names. Never point patch.py at"}
+{"type":"text","text":"the live service. The user-provisioned model is required. On the approved"}
+{"type":"text","text":"Jupiter WebGPU host the paths and service guard follow the"}
+{"type":"text","text":"[previous protocol](../inkling_warp_v7/REPLAY.md). Work only when"}
+{"type":"text","text":"the service is idle. No checkpoint writes, provider changes or"}
+{"type":"text","text":"external training are required."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Use the v7 instrumented runtime with runtime.sha256. Copy screen.sh,"}
+{"type":"text","text":"   screen.mjs, screen.sha256 and cases.json into a private directory."}
+{"type":"text","text":"   Export MODEL and WATCH_GPU_PID. Run `bash screen.sh base raw1.jsonl`"}
+{"type":"text","text":"   and `python3 screen.py`. Keep the original screen record for a"}
+{"type":"text","text":"   byte-pinned replay. Recollection changes timestamps, so generate a"}
+{"type":"text","text":"   new private manifest when using the new log. Never revise thresholds."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"In a second, independent local copy of that runtime verify"}
+{"type":"text","text":"   runtime.sha256. Run patch.py once and verify patch.sha256."}
+{"type":"text","text":"   The shared schedule must originally hash to"}
+{"type":"text","text":"   800c64e60908351f159c11532ac380761b73d29deffd68c446e12427642ba936."}
+{"type":"text","text":"   The changes add a layer-23 cutoff for repeated inference and allow"}
+{"type":"text","text":"   a fused dot product on the actual code buffer. Rebuild the entry"}
+{"type":"text","text":"   points in the Gamma tree with `bash build.sh`, `bash build.sh study`"}
+{"type":"text","text":"   and `bash fused-build.sh`. Stage the checked files listed in each"}
+{"type":"text","text":"   manifest. The optional native adapter uses local PEFT weight bytes."}
+{"type":"text","text":"   No download is made."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"On the idle device run `bash smoke.sh check s3.jsonl`. Inspect the"}
+{"type":"text","text":"   complete log before `bash study.sh check d1.jsonl`. This is a"}
+{"type":"text","text":"   single resident process from original scoring to Q16 conversion,"}
+{"type":"text","text":"   fitting, 100 transitions, inference and final verification. The"}
+{"type":"text","text":"   primary run logs every intermediate state. For the original two"}
+{"type":"text","text":"   startup attempts see early/. Service activity stopped s1 during"}
+{"type":"text","text":"   loading. A missing JS binding stopped s2 before writing. The"}
+{"type":"text","text":"   corrected smoke source and both source hashes are retained."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"For CPU sensitivity analysis, after closing the GPU study, stage"}
+{"type":"text","text":"   the pinned cpu.py and expert.c of inkling_cpu_v1 and tail_probe.py"}
+{"type":"text","text":"   of inkling_warp_v1 with the recorded fitting tensors in the same"}
+{"type":"text","text":"   private workspace. Run `bash jvp.sh d1.jsonl slopes.json` with"}
+{"type":"text","text":"   CPU PyTorch, tokenizers and OpenMP. offline.mjs regenerates the"}
+{"type":"text","text":"   quantized projection and all packet targets from disk. Its dense"}
+{"type":"text","text":"   arrays belong only to this subsequent offline audit. They did not"}
+{"type":"text","text":"   exist as backups during native switching. Each trailing tensor"}
+{"type":"text","text":"   is bound by a SHA in the main device record. Recreate these temporary"}
+{"type":"text","text":"   files on device by rerunning the study. The small CPU derivative"}
+{"type":"text","text":"   measures binary loss along the positive integer displacement in"}
+{"type":"text","text":"   a floating-point approximation, separately from live sign selection."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"To repeat the second timing test, copy the completed primary log"}
+{"type":"text","text":"   to origin.jsonl and run `bash fused.sh check f1.jsonl` in the private"}
+{"type":"text","text":"   runtime. The trace SHA and each target digest must agree. This"}
+{"type":"text","text":"   is a separate cold process and cannot replace a failing primary"}
+{"type":"text","text":"   result. Summarize with replay-transaction.py and use verify.sh as"}
+{"type":"text","text":"   the reference for file names and argument order. The GPU counters"}
+{"type":"text","text":"   include guard activity where the timers enclose it. Times are"}
+{"type":"text","text":"   individual observations on one shared host."}
+{"type":"break"}
+{"type":"text","text":"The independent author used only the task contract. The development"}
+{"type":"text","text":"questions and gold were created locally. The screen was frozen at"}
+{"type":"text","text":"10caa31bc. Study code and the first complete GPU smoke are at be2ad438a."}
+{"type":"text","text":"The supplementary timing test was pinned at 701311c79 before the"}
+{"type":"text","text":"primary 100-transition trace finished. It addresses readback cost"}
+{"type":"text","text":"observed in the smoke. Report both attempts. Independent scripts"}
+{"type":"text","text":"verify the logs and decisions. This is not an independent GPU rerun."}

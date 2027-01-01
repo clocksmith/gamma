@@ -1,0 +1,59 @@
+{"type":"document","version":1,"sha256":"18f942bde3b915a112f9066454d90361eb1fdbe364b5ed25abdcea189a86c939","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"FXCM-v26 transfer gate"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"authorized zero-credit external-substrate falsification."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Does the public `cmix-lex` predictor, including its `fxcm_v26` lexical model,"}
+{"type":"text","text":"beat Gamma's exact B2 parent by a target-scale amount on the same canonical"}
+{"type":"text","text":"opening prefix before any native port is attempted?"}
+{"type":"break"}
+{"type":"text","text":"The public source is pinned to:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"repository  https://github.com/blahem/cmix-lex"}
+{"type":"code","text":"commit      370e698f7ea62168cc64326ff97950c3dc212691"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This is a mechanism-changing test. Gamma's pinned cmix21 substrate contains"}
+{"type":"text","text":"`fxcm VERSION 22` with 431 outputs. The public source contains `VERSION 26`"}
+{"type":"text","text":"with 560 outputs, decoded dictionary-word identities, word types, sentence"}
+{"type":"text","text":"memory, partial-sentence contexts, and section-specific gating."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen gate"}
+{"type":"break"}
+{"type":"text","text":"The tool builds the pinned external source in an isolated temporary directory"}
+{"type":"text","text":"and compresses the canonical first 250,000 raw bytes with:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"cmix -c dictionary/english.dic input.raw archive.bin"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The complete cmix-lex `-e` path is deliberately excluded. In particular, this"}
+{"type":"text","text":"gate does not use the full-corpus article order or the fixed-offset"}
+{"type":"text","text":"`payload_lex` tail permutation. It asks only whether the predictor stack"}
+{"type":"text","text":"contains transferable target-scale information on a shared raw population."}
+{"type":"break"}
+{"type":"text","text":"Gamma's exact B2 archive at this scope is 45,178 bytes. The frozen promotion"}
+{"type":"text","text":"ceiling is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"44,678 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"That is a 500-byte gain at 250K, or 2,000 bytes per million raw bytes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decisions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"If the first archive exceeds 44,678 bytes, stop before deterministic"}
+{"type":"text","text":"  re-encoding and reject the unchanged transfer."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"If it is at or below 44,678 bytes, require exact decompression, identical raw"}
+{"type":"text","text":"  SHA-256, and an identical second archive."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A passing external gate authorizes a native `fxcm_v26` port into the selected"}
+{"type":"text","text":"  Gamma substrate. It grants no score credit itself."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A failure retires the unchanged `fxcm_v26` predictor-stack transfer. It does"}
+{"type":"text","text":"  not evaluate cmix-lex's full-corpus `payload_lex` transform."}
+{"type":"break"}
+{"type":"text","text":"Every run is memory guarded against the official decimal-10GB single-process"}
+{"type":"text","text":"limit. No full-corpus execution is authorized by this plan."}

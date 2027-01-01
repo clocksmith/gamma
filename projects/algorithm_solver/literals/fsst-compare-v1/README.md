@@ -1,6 +1,6 @@
 # FSST and fully charged Gamma adapters
 
-[Freeze](FREEZE.md) pushed as `c787f18fa`; [review/run receipt](REVIEW.md); [evidence](evidence/results.json). All sources, fitted tables, sequences and traces remain private.
+[Freeze](FREEZE.doc.jsonl) pushed as `c787f18fa`; [review/run receipt](REVIEW.doc.jsonl); [evidence](evidence/results.json). All sources, fitted tables, sequences and traces remain private.
 
 Pinned [author implementation](https://github.com/cwida/fsst/tree/e638d4cf8c26129d73c242a4127b42b975de5b63) under the MIT license. Native-author uses its unchanged table builder/encoder. Native-optimal is Gamma’s exact parser over that same table; Gamma-adapter/polish change the table/format and are not the author algorithm or a run of OptFSST.
 

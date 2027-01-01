@@ -1,0 +1,36 @@
+{"type":"document","version":1,"sha256":"11e40306ee4f33f904b59b112b3ea6cb9de81ad050279667badaac940203d48b","eol":"\n"}
+{"type":"field","key":"North-star link","space":" ","value":"[G4, replace one specialist](../README.md#replace-one-specialist) needs a skill that cheaper help doesn't give stock Inkling. Odd-one-out is on the owner's shortlist."}
+{"type":"field","key":"Headroom check","space":" ","value":"[measured](RESULT.md). A thought gets 219 of 236 puzzles right and an answer at once 191. The room is in cost: the thought takes 106 tokens on average."}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Do solved puzzles in the prompt replace the thought?"}
+{"type":"break"}
+{"type":"text","text":"**Published before any of these answers exists.** The [weak-spot audit](../weak_spots/PLAN.md) says that cheap help comes before any LoRA. Here stock Inkling answers the same 236 puzzles at once, in four ways:"}
+{"type":"break"}
+{"type":"columns","cells":[" Way "," Eight solved puzzles first "," What it writes "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" `once` "," no "," the word "]}
+{"type":"row","cells":[" `shown` "," yes "," the word "]}
+{"type":"row","cells":[" `told` "," no "," the category in a few words, then the word "]}
+{"type":"row","cells":[" `named` "," yes, with their categories "," the category in a few words, then the word "]}
+{"type":"break"}
+{"type":"text","text":"Naming the category is a very short thought, and the shortlist asks for it anyway. Puzzles of set C are shown solved puzzles of set D, and D puzzles of C. A hash draws them: two easy, three medium, three hard. The prompt names effort 0.2, as in the first run, but the answer is opened, so no thought can begin. An answer has at most 48 tokens."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The rule"}
+{"type":"break"}
+{"type":"text","text":"The best of `shown`, `told` and `named` counts, of 236:"}
+{"type":"break"}
+{"type":"columns","cells":[" Right "," Means "," What follows "]}
+{"type":"alignment","cells":[" ---: "," --- "," --- "]}
+{"type":"row","cells":[" 215 or more "," **Enough.** At most 4 behind the thought "," No LoRA for this. The prompt gives the skill "]}
+{"type":"row","cells":[" 205 to 214 "," Too little room to show "," Nothing now "]}
+{"type":"row","cells":[" 204 or fewer "," **Room.** More than half of the thought's gain is still missing "," A LoRA that answers at once as well as the thought may be planned, with new puzzles "]}
+{"type":"break"}
+{"type":"text","text":"An answer counts if it names exactly one of the five words. What stands after the last colon decides, and if no word stands there, the whole answer does. [cheap.py](cheap.py) asks, marks and applies the rule. The hashes of the answers are pushed before they are marked. [CHEAP-MADE.sha256](CHEAP-MADE.sha256) names the engine, the questions and the solved puzzles."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Limits"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The puzzles were asked before, so this is development. It picks the next step and claims nothing."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The solved puzzles make a prompt longer. They are read once for each way and set, and the result gives the prompts' length."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Taking the best of three ways favours \"enough\" a little."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The thought was stopped at 400 tokens. Of its 17 misses, 9 were cut there, so a longer thought may get more than 219."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`once` isn't quite the earlier answer at once. That one was read as the likeliest of the five words, and here Inkling writes freely."}

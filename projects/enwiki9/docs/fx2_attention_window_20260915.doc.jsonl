@@ -1,0 +1,87 @@
+{"type":"document","version":1,"sha256":"96e114ae787e4412512a437c8bd4a331e9d81a09bb2e5cc20903aa20240416b7","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Native attention-window mutation"}
+{"type":"break"}
+{"type":"text","text":"The hidden-signature cache activated but saved no archive bytes. Its configuration"}
+{"type":"text","text":"is retired. The next experiment changes information available inside the native"}
+{"type":"field","key":"predictor","space":" ","value":"the three attention layers retain 2,048 prior input tokens instead of"}
+{"type":"text","text":"1,024. Nine KDA layers, trained weights, positional encoding, PPMd, mixer learning,"}
+{"type":"text","text":"preprocessing, and arithmetic coding remain as authored in the trimmed parent."}
+{"type":"text","text":"Changed neural predictions can intentionally change later mixer state."}
+{"type":"break"}
+{"type":"text","text":"This is an unmeasured mutation of an existing architecture, not a novelty theorem"}
+{"type":"text","text":"or a claimed Hutter result. Longer context could be redundant with recurrent"}
+{"type":"text","text":"memory or harm a model trained with the original window."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact implementation boundary"}
+{"type":"break"}
+{"type":"field","key":"Only two source constants change","space":" ","value":"optimized `model_opt.cpp`'s `WIN` and"}
+{"type":"text","text":"`opt/attn.h`'s `ATTN_WIN`, both from 1024 to 2048. Source preimage hashes are checked."}
+{"type":"text","text":"The original trained-model header and weights stay byte-identical. Literal 1024"}
+{"type":"text","text":"byte strides inside the blocked matrix kernel are untouched. The header's old"}
+{"type":"text","text":"performance comments describe the upstream 1024-window benchmark; this document"}
+{"type":"text","text":"describes the changed runtime geometry."}
+{"type":"break"}
+{"type":"text","text":"The existing reset receipt identifies 98 pieces, eight longer than 1,025 inputs."}
+{"type":"text","text":"Summing `max(0,L-1025)` gives 117,352 modeled positions beyond 1,024 prior inputs,"}
+{"type":"text","text":"out of 151,210. This is exposure, not measured information gain. Use the entire"}
+{"type":"text","text":"already exposed opening raw `[0,250000)` population, unchanged cold initialization,"}
+{"type":"text","text":"and no window-length sweep. Independent confirmation remains sealed and unread."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Controls and executable evidence"}
+{"type":"break"}
+{"type":"text","text":"P is rebuilt from the 127-member trimmed source ZIP and must reproduce its exact"}
+{"type":"text","text":"binary and 33,429-byte archive. D has the two changed constants. Rebuild both"}
+{"type":"text","text":"after `make clean`, requiring identical repeated binaries within each arm. No"}
+{"type":"text","text":"new required compile/run option or fitted parameter is introduced."}
+{"type":"break"}
+{"type":"text","text":"For each arm, encode with the built-in `--save-transformer-probs` observation,"}
+{"type":"text","text":"independently decode without that option, encode again from restored raw input"}
+{"type":"text","text":"with the observation, and encode unobserved from the original raw input. Require"}
+{"type":"text","text":"all three archives identical within arm, raw equality, and both exported neural"}
+{"type":"text","text":"streams identical. The observer is excluded from required execution options only"}
+{"type":"text","text":"after unobserved archive identity is demonstrated."}
+{"type":"break"}
+{"type":"text","text":"The export records 205 half-precision probabilities after each completed input"}
+{"type":"text","text":"byte. Row i predicts byte i+1; its final row predicts beyond the sample. Validate"}
+{"type":"text","text":"exact row population and finite values. Across P/D, require row identity before"}
+{"type":"text","text":"1,024 preceding inputs within every reset piece, and record the first changed"}
+{"type":"text","text":"row and total changed rows. The 1,024th step can use different fixed/variable"}
+{"type":"text","text":"kernel specialization, so the guaranteed comparison is the first 1,023 steps."}
+{"type":"field","key":"Do not claim complete model-state or decoder-tensor identity","space":" ","value":"those states are"}
+{"type":"text","text":"not serialized. Independent native inverse, repeated neural output, fixed source"}
+{"type":"text","text":"changes, and synthetic kernel tests establish the declared evidence boundary."}
+{"type":"break"}
+{"type":"text","text":"P/D is the controlled window-size ablation. Trace-on/off identity supplies the"}
+{"type":"text","text":"bookkeeping control. No wrong-label specialist or output mixture is part of this"}
+{"type":"text","text":"architecture experiment; no gains from those older candidates are inherited."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Economics and execution"}
+{"type":"break"}
+{"type":"text","text":"Measure actual native archives, rebuilt executable bytes, and reproducible source"}
+{"type":"text","text":"ZIP bytes. Source and executable deltas are alternative component accounting"}
+{"type":"text","text":"forms, never added together. Weights/dictionary are unchanged and remain counted"}
+{"type":"text","text":"assets. Required option delta is zero. Complete submission form, platform and"}
+{"type":"text","text":"licensing closure remain inherited unresolved questions, not a complete score."}
+{"type":"break"}
+{"type":"text","text":"Define `g=P.archive-D.archive`, `s=D.zip-P.zip`, `b=D.binary-P.binary`."}
+{"type":"text","text":"Report `g`, `g-s`, and `g-b` separately. Positive `g` and `g-s`, with all checks"}
+{"type":"text","text":"passing, authorize an unchanged independent confirmation, not 1G. A loss closes"}
+{"type":"text","text":"this 2048-window configuration without another length or retraining rescue."}
+{"type":"text","text":"Resource/evidence failures do not establish a compression loss."}
+{"type":"break"}
+{"type":"field","key":"There are sixteen native phases","space":" ","value":"four builds, three clean commands, one exact"}
+{"type":"text","text":"preprocessing check, and four codec operations for each of P and D. CPU 2,"}
+{"type":"text","text":"9,999,998,976 memory bytes, zero swap, 12,000,000,000 scratch bytes, and a"}
+{"type":"text","text":"1,800-second total stop are the frozen discovery envelope. Timing is diagnostic."}
+{"type":"text","text":"The same native transient-file cleanup and process-tree checks apply per phase."}
+{"type":"break"}
+{"type":"text","text":"Six synthetic tests cover exact changed members and model preservation, source"}
+{"type":"text","text":"ZIP reproduction, bit-identical prefix kernels, independent sliding averages"}
+{"type":"text","text":"through fill/eviction, repeated random trajectories, and neural-stream boundary"}
+{"type":"text","text":"validation. The initial probe passed an unaligned foreign output buffer into an"}
+{"type":"text","text":"aligned-store kernel and crashed; a probe-local aligned temporary plus memcpy"}
+{"type":"text","text":"fixes that ABI boundary. Its failed log is retained. Final tests deliberately"}
+{"type":"text","text":"use unaligned foreign outputs. No corpus execution occurred during that repair."}
+{"type":"break"}
+{"type":"text","text":"The active objective is still 90,000,000 complete bytes. Full-corpus score is"}
+{"type":"text","text":"unknown. No predicted saving is assigned to this mutation."}

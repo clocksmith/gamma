@@ -1,0 +1,107 @@
+{"type":"document","version":1,"sha256":"0f6c31cb4cd82936dbbf70d3f7bbed4a56d760da2bcb2475d8bf59b238fb377d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Pre-registration: two reductions and the potential certificate"}
+{"type":"break"}
+{"type":"text","text":"Committed on 2026-11-22 (UTC), before the evaluator existed and before any minimum, rank or certificate"}
+{"type":"text","text":"was computed on the instances below, except for the eight corpora listed under \"What was already known\"."}
+{"type":"text","text":"Every predicted number in `instances.json` was derived by hand. `freeze_instances.py` builds strings and"}
+{"type":"text","text":"copies those numbers; it solves nothing."}
+{"type":"break"}
+{"type":"text","text":"Definitions and proofs are in `README.md`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Proved claims. A single violation means a proof or the checker is wrong, and work stops."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**T1.** For the words of a graph (Theorem 1), the unrestricted minimum is |E| + τ(G)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**T2.** For the corpus built from a word set X with t copies (Theorem 2), the witness-rule minimum under"}
+{"type":"text","text":"  threshold t is t·|X| + r(X). Tested for t = 2 and t = 3."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**T3.** The value of a valid potential certificate never exceeds the minimum."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**T4.** For the words of a graph, the linear program has value |E| plus the fractional vertex cover"}
+{"type":"text","text":"  number. Checked from both sides with exact fractions: a fractional dictionary of that size built from the"}
+{"type":"text","text":"  hand-derived cover in `instances.json`, and a stored certificate of the same value."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Graphs, unrestricted rule"}
+{"type":"break"}
+{"type":"columns","cells":[" Graph "," Edges "," Smallest cover "," Minimum "," Linear program "," Certificate reaches the minimum "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," --- "]}
+{"type":"row","cells":[" edge "," 1 "," 1 "," 2 "," 2 "," yes "]}
+{"type":"row","cells":[" path3, path4 "," 2, 3 "," 1, 2 "," 3, 5 "," 3, 5 "," yes "]}
+{"type":"row","cells":[" star3 "," 3 "," 1 "," 4 "," 4 "," yes "]}
+{"type":"row","cells":[" triangle "," 3 "," 2 "," 5 "," 4½ "," yes, after rounding up "]}
+{"type":"row","cells":[" cycle4 "," 4 "," 2 "," 6 "," 6 "," yes "]}
+{"type":"row","cells":[" cycle5 "," 5 "," 3 "," 8 "," 7½ "," yes, after rounding up "]}
+{"type":"row","cells":[" paw "," 4 "," 2 "," 6 "," 6 "," yes "]}
+{"type":"row","cells":[" diamond "," 5 "," 2 "," 7 "," 7 "," yes "]}
+{"type":"row","cells":[" bowtie "," 6 "," 3 "," 9 "," 8½ "," yes, after rounding up "]}
+{"type":"row","cells":[" K33 "," 9 "," 3 "," 12 "," 12 "," yes "]}
+{"type":"row","cells":[" **K4** "," 6 "," 3 "," 9 "," 8 "," **no** "]}
+{"type":"row","cells":[" **K5** "," 10 "," 4 "," 14 "," 12½ "," **no** "]}
+{"type":"row","cells":[" **prism** "," 9 "," 4 "," 13 "," 12 "," **no** "]}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Word sets, witness rule"}
+{"type":"break"}
+{"type":"columns","cells":[" Name "," Words "," Rank "," Minimum, t = 2 "," Minimum, t = 3 "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" N1 "," `a`, `abc`, `bca` "," 2 "," 8 "," 11 "]}
+{"type":"row","cells":[" N2 "," `aba`, `bba`, `abb`, `baa` "," 2 "," 10 "," 14 "]}
+{"type":"row","cells":[" N3 "," `a`, `abc`, `cba` "," 3 "," 9 "," 12 "]}
+{"type":"row","cells":[" E1 "," `abc`, `bca` "," 2 "," 6 "," 8 "]}
+{"type":"row","cells":[" R1 "," `ab`, `abab`, `ababab` "," 1 "," 7 "," 10 "]}
+{"type":"row","cells":[" R2 "," `ab`, `ba`, `abab` "," 2 "," 8 "," 11 "]}
+{"type":"row","cells":[" R3 "," `a`, `aa`, `b` "," 2 "," 8 "," 11 "]}
+{"type":"row","cells":[" R4 "," `abc`, `abd`, `cd`, `ab` "," 3 "," 11 "," 15 "]}
+{"type":"row","cells":[" Zedge "," Néraud's slices of the edge words "," 4 "," 12 "," 16 "]}
+{"type":"row","cells":[" Zpath3 "," slices of the path3 words "," 7 "," 23 "," 31 "]}
+{"type":"row","cells":[" Ztriangle "," slices of the triangle words "," 11 "," 35 "," 47 "]}
+{"type":"break"}
+{"type":"text","text":"N1, N2, N3 and E1 are examples from [N] and [C]. The slice ranks use [N, Theorem 4.2]: 2n plus the"}
+{"type":"text","text":"strong-factorization minimum of the n words, which Theorem 1 gives as |E| + τ(G)."}
+{"type":"break"}
+{"type":"text","text":"`instances.json` also holds 60 random sets of two to four words of one to four letters over `a`, `b`, `c`,"}
+{"type":"text","text":"from a fixed stream. No number is predicted for an individual set; T2 must hold on all 60, for both t."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Conjectures. Expected to hold on these easy families; the first failure is published."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**L\\*.** The potential certificate, rounded up, equals the minimum under both rules on each of the 18"}
+{"type":"text","text":"  frozen instances of `capacity-theorems-v1`, on the four counterexample corpora, and on all 350 corpora of"}
+{"type":"text","text":"  its two search families. K4, K5 and the prism show L\\* is false in general."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**R\\*.** On those same corpora the rank bound (program rank under the unrestricted rule, block rank under"}
+{"type":"text","text":"  the witness rule) never exceeds the rounded certificate value."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What falsifies what"}
+{"type":"break"}
+{"type":"columns","cells":[" Outcome "," Consequence "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" T1, T2, T3 or T4 fails anywhere "," A proof or the checker is wrong. Stop and report before anything else. "]}
+{"type":"row","cells":[" A predicted number differs from exhaustive search "," Published as a miss with the instance. `instances.json` is not edited. "]}
+{"type":"row","cells":[" The certificate reaches the minimum on K4, K5 or the prism "," T4 is wrong for that graph. "]}
+{"type":"row","cells":[" The certificate falls short on a corpus named in L\\* "," L\\* is false there. The corpus is published. "]}
+{"type":"row","cells":[" A rank bound exceeds the rounded certificate value "," R\\* is false. The corpus is published; the two bounds are then incomparable. "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"How it will be checked"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Minimums by exhaustive search over spellings, with a second, plain enumeration of dictionaries on the"}
+{"type":"text","text":"  smaller instances."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Certificates are found with a linear-programming solver and stored as fractions. The checker reads the"}
+{"type":"text","text":"  fractions and uses no solver."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Where the search for a certificate returns a value below the linear-program optimum, the stored value is"}
+{"type":"text","text":"  what is reported."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The evaluator is committed before it is run on any instance here. Its own tests use other corpora."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What was already known when this was written"}
+{"type":"break"}
+{"type":"text","text":"An exploratory run printed floating-point linear-program values for eight corpora under both rules. They"}
+{"type":"text","text":"are recorded in `instances.json` under `seenBeforeFreezing`:"}
+{"type":"break"}
+{"type":"columns","cells":[" Corpus "," Unrestricted "," Witness rule "," Minimum, witness rule "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" C1, C2, C4 "," 2, 3, 4 "," 2, 3, 4 "," 2, 3, 4 "]}
+{"type":"row","cells":[" O1 "," 4 "," 4½ "," 5 "]}
+{"type":"row","cells":[" four rotations "," 4 "," 4 "," 4 "]}
+{"type":"row","cells":[" seven-program union "," 8 "," 8½ "," 9 "]}
+{"type":"row","cells":[" six-program connected "," 7 "," 7½ "," 8 "]}
+{"type":"row","cells":[" five-program connected "," 6 "," 6½ "," 7 "]}
+{"type":"break"}
+{"type":"text","text":"So L\\* was already seen to hold on those eight. The minimums of the 18 frozen instances, the search"}
+{"type":"text","text":"families and the counterexamples were known from `capacity-theorems-v1` and `capacity-diagnostic-v1`."}
+{"type":"text","text":"Nothing was run on the graphs or the word sets."}

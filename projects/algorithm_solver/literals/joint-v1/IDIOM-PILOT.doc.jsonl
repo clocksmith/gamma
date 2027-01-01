@@ -1,0 +1,321 @@
+{"type":"document","version":1,"sha256":"b12bcb1cffde849aacedf358c1ca77cb813c826fae33d4fe26bed8e56334dc19","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Exact idiom development fitting"}
+{"type":"break"}
+{"type":"text","text":"The [coverage diagnostic](COVERAGE-DIAGNOSTIC.md) distinguishes unavailable text,"}
+{"type":"text","text":"lexical boundaries, disconnected paths and dictionary capacity before another fit."}
+{"type":"break"}
+{"type":"text","text":"`idiom_pilot.py` reuses this directory's joint source/dictionary evaluator. It"}
+{"type":"text","text":"compares language-specific assistant-authored concrete strings, exact syntactic"}
+{"type":"text","text":"spans, their union, and a separate arbitrary-substring compression control."}
+{"type":"text","text":"Python uses its AST; JavaScript uses the explicitly pinned Node runtime's Acorn."}
+{"type":"text","text":"Parsing never imports or executes a candidate. Expressions, statements and"}
+{"type":"text","text":"contiguous two/three-statement spans retain original names, operands, whitespace"}
+{"type":"text","text":"and punctuation, up to 160 UTF-8 bytes. Whole source programs, complete function"}
+{"type":"text","text":"units/bodies (including whitespace-disguised copies), and whitespace-only"}
+{"type":"text","text":"multicharacter entries are excluded. Every candidate must occur in at least two"}
+{"type":"text","text":"distinct canonical problems; multiple variants do not count as reuse. Occurrence"}
+{"type":"text","text":"ranking uses nonoverlapping counts, maximized across variants per problem."}
+{"type":"text","text":"Human-oriented pools require lexical-boundary reuse across problems and enforce"}
+{"type":"text","text":"those boundaries in each exact segmentation. Strict arms forbid all singleton"}
+{"type":"text","text":"entries. Fallback arms permit only charged punctuation, operators and whitespace,"}
+{"type":"text","text":"never letters or digits. Complementary source-path bundles seed the dictionary;"}
+{"type":"text","text":"no alphabet receives slots first. The strict initializer also competes in the"}
+{"type":"text","text":"fallback arm. Empty pools remain explicit zero-coverage, unserializable states."}
+{"type":"break"}
+{"type":"text","text":"`--widths 6 7 8 9 10 11 12` selects a matched coverage experiment with up to"}
+{"type":"text","text":"4096 entries. The default remains 4–8 bits for historical command compatibility."}
+{"type":"text","text":"Duplicate widths or widths outside 4–12 fail before materializing sources. The"}
+{"type":"text","text":"existing LTV1 codec supports the larger IDs without changing historical packet"}
+{"type":"text","text":"bytes; width, payload padding, dictionary identity and out-of-range IDs are still"}
+{"type":"text","text":"checked. `--objective input` orders complete-program coverage before selection"}
+{"type":"text","text":"cost; the default `compact` retains its original constrained ordering. Both keep"}
+{"type":"text","text":"all supplied problems in the denominator. Widths above eight are outside original"}
+{"type":"text","text":"M1, even if their covered-program selection statistics meet its numerical targets."}
+{"type":"text","text":"The packet extension is research support, not a change to the BITS browser decoder."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Wider coverage measurement (2026-10-27)"}
+{"type":"break"}
+{"type":"text","text":"The [retained aggregate](development-replay-v1/wide-coverage-summary.json) compares"}
+{"type":"text","text":"56 arms on the same 250 historically authorized JavaScript fitting sources, using"}
+{"type":"text","text":"the coverage-first `input` objective. It then checks the combined-pool dictionaries,"}
+{"type":"text","text":"without refitting, against all 943 qualified JavaScript sources in the pinned"}
+{"type":"text","text":"active catalogue. This diagnostic is exposed development evidence, not fresh"}
+{"type":"text","text":"confirmation. No source alternatives were rewritten or executed."}
+{"type":"break"}
+{"type":"columns","cells":[" Width / entry budget "," Strict fitting coverage / 250 "," Strict catalogue coverage / 943 "," Catalogue median / p95 selections "]}
+{"type":"alignment","cells":["---","---:","---:","---:"]}
+{"type":"row","cells":[" 6 / 64 "," 11 "," 11 "," 7 / 11 "]}
+{"type":"row","cells":[" 7 / 128 "," 21 "," 21 "," 10 / 15 "]}
+{"type":"row","cells":[" 8 / 256 "," 38 "," 38 "," 12 / 17 "]}
+{"type":"row","cells":[" 9 / 512 "," 63 "," 64 "," 14.5 / 23 "]}
+{"type":"row","cells":[" 10 / 1024 "," 107 "," 112 "," 19.5 / 32 "]}
+{"type":"row","cells":[" 11 / 2048 "," 175 "," 196 "," 26 / 56 "]}
+{"type":"row","cells":[" 12 / 4096 "," 195 "," 223 "," 28 / 73 "]}
+{"type":"break"}
+{"type":"text","text":"Every strict row uses zero single-character entries/selections. Percentiles cover"}
+{"type":"text","text":"only reconstructable programs; the complete denominator remains visible. The"}
+{"type":"text","text":"12-bit strict dictionary uses 2509 entries, so its 720 uncovered catalogue programs"}
+{"type":"text","text":"are not evidence that 4096 slots are exhausted. Punctuation fallback uses 2559"}
+{"type":"text","text":"entries and covers 240/943, with median 28, p95 76 and 1.89% singleton bits. The"}
+{"type":"text","text":"remaining 703 programs are still uncovered. Neither result meets near-total coverage."}
+{"type":"break"}
+{"type":"text","text":"A bounded full-pool diagnostic verified the normalized pool hash against the"}
+{"type":"field","key":"actual fit","space":" ","value":"strict reachability is 195/250; punctuation fallback is 201/250, even"}
+{"type":"text","text":"with every candidate available. Thus the 12-bit combined dictionaries attain this"}
+{"type":"text","text":"pool's coverage ceiling on the fitting control. The remaining fallback cases are"}
+{"type":"text","text":"47 missing-text and two boundary-only failures. Missing identifiers, constants,"}
+{"type":"text","text":"strings, regexps and some keywords remain explicit; widening alone cannot repair"}
+{"type":"text","text":"them. This is a bound for this pool, not for other literals or qualified source"}
+{"type":"text","text":"alternatives, and it is not a 943-source feasibility result."}
+{"type":"break"}
+{"type":"text","text":"The separate arbitrary-fragment compression control reaches 214/250 at 12 bits"}
+{"type":"text","text":"with fallback; it was not audited on all 943 and does not establish human usability."}
+{"type":"text","text":"The fit verified 7108 initial/final packet round trips under a hard 2 GiB/420-second"}
+{"type":"text","text":"cgroup limit (246.640 seconds observed); the 943-source audit used a hard"}
+{"type":"text","text":"2 GiB/180-second limit (19.039 seconds observed). No Python wide-profile run,"}
+{"type":"text","text":"browser admission or publication occurred. Original M1 remains unmet."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Historical exposed development replay"}
+{"type":"break"}
+{"type":"text","text":"An existing fit contract is sufficient authority for its exact source bytes;"}
+{"type":"text","text":"optional modern authoring records are not a retroactive requirement. The"}
+{"type":"text","text":"`gamma.idiom-development-replay-config.v1` route has exactly `schema`, `language`"}
+{"type":"text","text":"(`javascript`), `service`, `source_contract` and `qualification_contract`. The last"}
+{"type":"text","text":"three are absolute path/SHA256 descriptors. It consumes the existing"}
+{"type":"text","text":"cost-decomposition source contract and name-search qualification contract, checks"}
+{"type":"text","text":"their parent hash, identical complete fit/validation partition, exact numeric"}
+{"type":"text","text":"aliases and source/case commitments, and joins current qualified canonical bytes."}
+{"type":"text","text":"Changed sources and Python cannot inherit this JavaScript exact-source grant."}
+{"type":"break"}
+{"type":"text","text":"`guide_admission.reconcile_development_replay` owns this metadata join. It preserves"}
+{"type":"text","text":"canonical variant IDs and current receipt problem-contract/semantics bindings;"}
+{"type":"text","text":"no new variant registry, sidecar hash, qualification or split is invented. Both"}
+{"type":"text","text":"language slots share canonical problem grouping. Existing corpus-key aliases and"}
+{"type":"text","text":"the recognition owner's roman-suffix sibling rule identify known group conflicts;"}
+{"type":"text","text":"fit members linked to validation, reserved or unknown/outside members are excluded"}
+{"type":"text","text":"without reallocation. Missing full near-duplicate closure remains explicit."}
+{"type":"break"}
+{"type":"text","text":"This reruns an already exposed development fit. It creates neither a new grouped"}
+{"type":"text","text":"corpus assignment nor independent confirmation, and cannot establish unseen"}
+{"type":"text","text":"generalization. Unknown closure still blocks a fresh confirmation claim; it does"}
+{"type":"text","text":"not retroactively revoke the historical exact-source fitting authority. The full"}
+{"type":"text","text":"historical denominator and per-record exclusions remain in the private contract."}
+{"type":"text","text":"All source opens still use the live existing service boundary and exact hashes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Modern authoring input contract"}
+{"type":"break"}
+{"type":"text","text":"The modern larger-corpus route requires an"}
+{"type":"text","text":"absolute hash-pinned `gamma.idiom-fitting-config.v1` JSON file with exactly these"}
+{"type":"field","key":"fields","space":" ","value":"`schema`, `language` (`python` or `javascript`), `service`, `admission`,"}
+{"type":"text","text":"`authoring_catalog`, and `fitting_policy`. Each of the last four fields is an"}
+{"type":"text","text":"existing service-style descriptor `{ \"path\": \"/absolute/path\", \"sha256\": \"...\" }`."}
+{"type":"text","text":"The service and its existing receipts, canonical metadata and source boundary"}
+{"type":"text","text":"remain authoritative. Admission is the existing"}
+{"type":"text","text":"`gamma.source-to-guide-inventory.v1`; authoring variants use the existing"}
+{"type":"text","text":"`algsolve/authoring_variants.py` owner and its unchanged stable identities."}
+{"type":"text","text":"Authoring provenance paths are never followed."}
+{"type":"break"}
+{"type":"text","text":"The externally reviewed fitting policy has exactly `schema`"}
+{"type":"text","text":"(`gamma.idiom-fitting-policy.v1`), nonempty `authority` and `reference`, `purpose`"}
+{"type":"text","text":"(`development-fitting`), `inputs`, and `variants`. Its `inputs` binds the exact"}
+{"type":"text","text":"`service_sha256`, `admission_sha256` and `authoring_catalog_sha256`. Each selected"}
+{"type":"text","text":"variant has exactly integer `problem_id`, `language`, `variant_id`, `membership`"}
+{"type":"text","text":"(`development_fit`), and `group_id`. These are trusted operator inputs requiring"}
+{"type":"text","text":"actual reviewed records; writing a policy or hash does not create permission."}
+{"type":"break"}
+{"type":"text","text":"All selected metadata is preflighted before the first source request:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Preserve the complete admission denominator and exact service binding."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Require the live boundary's exact source permission binding, already-exposed"}
+{"type":"text","text":"  status and explicit existing `development_fit` membership."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Require reviewed near-duplicate closure, a preserved group ID and languages"}
+{"type":"text","text":"  kept together. Reject groups crossing heldout, unknown or closed membership."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Recompute the existing authoring identity without changing its unknown"}
+{"type":"text","text":"  qualification status. Require its exact source/contract to join a currently"}
+{"type":"text","text":"  qualified canonical slot and the admission row's six bindings and receipt."}
+{"type":"text","text":"  Source availability alone never establishes qualification."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Require completed development admission, no outstanding blockers, and joined"}
+{"type":"text","text":"  license/adapter records. A qualification receipt alone is insufficient."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Reject duplicate variants/bytes. Request source only through the existing"}
+{"type":"text","text":"  service, which repeats its live boundary before opening. Recheck exact bytes."}
+{"type":"break"}
+{"type":"text","text":"The current prospective admission projection defaults to unknown memberships/"}
+{"type":"text","text":"unreviewed closure. This route therefore needs authentic exposure, grouping,"}
+{"type":"text","text":"variant and policy joins. Existing historical replay uses the route above rather"}
+{"type":"text","text":"than treating optional new records as a retroactive gate. This tool assigns no joins, qualifies"}
+{"type":"text","text":"new variants, establish licenses, admit browser guides or grant publication."}
+{"type":"text","text":"The bounded loader accepts up to 4096 selected variants per language and 32 MiB"}
+{"type":"text","text":"of source text; this is capacity, not a claim that a population is eligible."}
+{"type":"text","text":"Mining also caps distinct proposals at 250000 and spans at 2048 per source."}
+{"type":"text","text":"Exceeding a bound fails explicitly; it does not silently sample or regroup."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 projects/algorithm_solver/literals/joint-v1/idiom_pilot.py \\"}
+{"type":"code","text":"  --config /absolute/private/fitting-config.json --config-sha256 EXPECTED_SHA256 \\"}
+{"type":"code","text":"  --objective compact \\"}
+{"type":"code","text":"  --output /absolute/private/new-run"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For JavaScript also supply `--node /absolute/pinned/node --node-sha256 SHA256`."}
+{"type":"text","text":"Python records its actual runtime version and executable hash. Outputs bind all"}
+{"type":"text","text":"metadata/code/runtime pins, exact memberships and source hashes. Output contains"}
+{"type":"text","text":"reconstructable development text and must remain in the authorized private"}
+{"type":"text","text":"location; only aggregate measurements and already-public historical controls are retained in Git."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Accounting and acceptance"}
+{"type":"break"}
+{"type":"text","text":"The evaluator's historical default still includes its 96-entry alphabet."}
+{"type":"text","text":"Explicit `alphabet=[]` enables charged 4–8-bit experiments without that floor."}
+{"type":"field","key":"Unrepresentable text never skips a gap","space":" ","value":"its longest reachable prefix and minimum"}
+{"type":"text","text":"path are retained, and the entire remaining suffix is uncovered. Only complete"}
+{"type":"text","text":"sources count toward coverage, selections or percentiles. Equal-cost paths use"}
+{"type":"text","text":"lower dictionary IDs; source ties use UTF-8 byte length then stable variant ID."}
+{"type":"text","text":"Cache reuse binds source bytes, lexical boundaries and shared literal order. The historical"}
+{"type":"text","text":"`search.py` scale80 CLI remains available for reproducing its old experiments."}
+{"type":"break"}
+{"type":"text","text":"The default `compact` objective prefers dictionaries meeting the aggregate"}
+{"type":"text","text":"10% singleton, median 32 and p95 96 constraints before comparing compliant"}
+{"type":"text","text":"program counts, coverage, reachable prefixes and costs. Every denominator stays"}
+{"type":"text","text":"fixed; incomplete sources and constraint failures remain in the report. Prefix"}
+{"type":"text","text":"progress is a search signal, never complete coverage. Qualified source"}
+{"type":"text","text":"alternatives compete on those limits while each retains its minimum path."}
+{"type":"text","text":"No padding is permitted. The `singleton` control orders coverage, absolute"}
+{"type":"text","text":"singleton bits, literal bits and storage; `input` and `storage` remain explicit"}
+{"type":"text","text":"controls. Pareto dimensions use absolute singleton bits, never a ratio that"}
+{"type":"text","text":"can reward a larger denominator. Selections and encoded bits are not measured"}
+{"type":"text","text":"interaction presses or human effort."}
+{"type":"break"}
+{"type":"text","text":"Both arms of all four pools share each width's entry budget and search bounds. Reports retain"}
+{"type":"text","text":"coverage/denominator at each width, absolute singleton bits and selections,"}
+{"type":"text","text":"p50/p95, dictionary bytes, packet headers, payload padding, complete packet and"}
+{"type":"text","text":"package bytes, source UTF-8 size, whitespace use, exact paths, and per-problem"}
+{"type":"text","text":"regressions. Selected codec source sizes are reported separately from complete"}
+{"type":"text","text":"installed runtime footprint. Helpers and operands receive no free expansion."}
+{"type":"text","text":"No editor-control cost, human fluency or readability score is inferred."}
+{"type":"break"}
+{"type":"text","text":"Historical scale80 pilot findings remain unchanged and unsuccessful. Larger"}
+{"type":"text","text":"synthetic fixtures test plumbing and accounting, not real problem coverage."}
+{"type":"text","text":"Repeated exposure cannot supply independent confirmation. No result changes the"}
+{"type":"text","text":"original population, coverage, median 32, p95 96 or 10% singleton-bit gates."}
+{"type":"text","text":"`pilot_numeric_thresholds_met` describes only the supplied development population;"}
+{"type":"text","text":"`original_population_gate_evaluated` and `milestone_qualified` remain false."}
+{"type":"text","text":"No fitted profile is promoted or deployed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Historical development replay result"}
+{"type":"break"}
+{"type":"text","text":"The [pre-integration character-floor comparator](development-replay-v1/summary.json)"}
+{"type":"text","text":"retains its original code pins and measured implementation identity. It predates"}
+{"type":"text","text":"the upstream strict/punctuation lexical policy integrated below; its full-coverage"}
+{"type":"text","text":"results are not results under that newer policy. It uses 250 exposed,"}
+{"type":"text","text":"byte-identical JavaScript fit sources from the historical 300/100 split. Of 287"}
+{"type":"text","text":"matching fit sources, 37 are excluded by known cross-membership alias/sibling"}
+{"type":"text","text":"groups; 13 other current canonical fit sources differ from the historical bytes."}
+{"type":"text","text":"The 100 validation members remain excluded. No optional authoring ledger is"}
+{"type":"text","text":"required retroactively, and this JavaScript authority is not transferred to Python."}
+{"type":"break"}
+{"type":"text","text":"One matched round per pool/width completed in 32.71 seconds. The final run's"}
+{"type":"text","text":"sampled peak process-group RSS was 317816832 bytes, below its 2 GiB sampled guard;"}
+{"type":"text","text":"the wall limit was 180 seconds. This is sampled monitoring, not an OS memory-limit"}
+{"type":"text","text":"or between-poll peak claim. Initial/final packets passed 5544 canonical round trips."}
+{"type":"text","text":"The report preserves prior attempts and all 20 arms; no source strings, dictionary"}
+{"type":"text","text":"entries, literal-ID sequences or private membership lists are published."}
+{"type":"break"}
+{"type":"text","text":"Best final arm at each width, ordered by coverage then absolute singleton bits,"}
+{"type":"text","text":"total literal bits and package bytes:"}
+{"type":"break"}
+{"type":"columns","cells":[" Width "," Pool "," Coverage "," Selections "," Singleton bits "," Median / p95 "," Package bytes "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" 4 "," seed "," 0/250 "," 0 "," 0 "," unavailable "," 83 "]}
+{"type":"row","cells":[" 5 "," seed "," 0/250 "," 0 "," 0 "," unavailable "," 163 "]}
+{"type":"row","cells":[" 6 "," seed "," 193/250 "," 41168 "," 247008 "," 193 / 432 "," 39189 "]}
+{"type":"row","cells":[" 7 "," seed "," 250/250 "," 38801 "," 224210 "," 126 / 323 "," 45160 "]}
+{"type":"row","cells":[" 8 "," seed + AST "," 250/250 "," 32219 "," 203400 "," 99.5 / 301 "," 45660 "]}
+{"type":"break"}
+{"type":"text","text":"At width 8, seed-only uses 38116 selections, 249496 singleton bits and 49408"}
+{"type":"text","text":"package bytes. The combined arm improves those costs but still has 78.91%"}
+{"type":"text","text":"singleton bits. Machine-only spans are worse than seeds at both full-coverage"}
+{"type":"text","text":"widths. No arm passes the unchanged 32/96/10% gates; the original frozen-population"}
+{"type":"text","text":"gate is not evaluated. Low-width zero/partial coverage is failure, not cheap"}
+{"type":"text","text":"complete representation. This limited search is not an infeasibility result."}
+{"type":"break"}
+{"type":"text","text":"The [integrated constrained comparison](development-replay-v1/constrained-summary.json)"}
+{"type":"text","text":"preserves both upstream singleton arms and complete lexical boundaries on the"}
+{"type":"text","text":"same 250 sources. All 40 matched arms completed in 85.92 seconds, sampled peak"}
+{"type":"text","text":"process-group RSS 318324736 bytes, with 526 initial/final canonical packet round"}
+{"type":"text","text":"trips. Strict human-oriented pools cover **0/250 at every width**. Highest human"}
+{"type":"text","text":"pool coverage with punctuation-only fallback is:"}
+{"type":"break"}
+{"type":"columns","cells":[" Width "," Pool "," Coverage "," Selections "," Singleton bits "," Median / p95 "," Package bytes "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" 4 "," AST "," 3/250 "," 19 "," 20 "," 5 / 9 "," 544 "]}
+{"type":"row","cells":[" 5 "," seed + AST "," 6/250 "," 45 "," 60 "," 8 / 10 "," 889 "]}
+{"type":"row","cells":[" 6 "," seed + AST "," 12/250 "," 140 "," 276 "," 10.5 / 31 "," 1607 "]}
+{"type":"row","cells":[" 7 "," seed + AST "," 23/250 "," 297 "," 539 "," 13 / 19 "," 2949 "]}
+{"type":"row","cells":[" 8 "," seed + AST "," 43/250 "," 694 "," 1296 "," 16 / 23 "," 5770 "]}
+{"type":"break"}
+{"type":"text","text":"These percentiles describe covered programs only. Every arm fails supplied-"}
+{"type":"text","text":"population qualification; the denominator remains 250, with exclusions against"}
+{"type":"text","text":"the historical 400 also retained. Compression-only fragments remain a separate"}
+{"type":"text","text":"unrestricted-boundary control. This is a measured coverage bottleneck under the"}
+{"type":"text","text":"bounded proposal/initializer policy, not evidence that larger vocabularies or"}
+{"type":"text","text":"all equivalent programs are impossible. The candidate pools contain 57 seeds,"}
+{"type":"text","text":"3686 syntactic spans, 3716 union entries and 29465 compression fragments."}
+{"type":"break"}
+{"type":"text","text":"Focused checks (set `GAMMA_TEST_NODE` to an existing Node path to include its"}
+{"type":"text","text":"parse-only integration check):"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"GAMMA_TEST_NODE=/absolute/existing/node python3 -m unittest discover \\"}
+{"type":"code","text":"  -s projects/algorithm_solver/literals/joint-v1 -v"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Historical control and retained failures"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Complete-token joins, 250-source replay"}
+{"type":"break"}
+{"type":"text","text":"The [token-join replay](development-replay-v1/token-joins-summary.json) retains"}
+{"type":"text","text":"the same 250 exact, previously exposed JavaScript fitting sources. Machine"}
+{"type":"text","text":"proposals now include windows of one through three complete lexer tokens, with"}
+{"type":"text","text":"their exact intervening/trailing whitespace. These fill gaps between AST nodes;"}
+{"type":"text","text":"they do not rewrite sources or substitute parameters. Human-oriented pools also"}
+{"type":"text","text":"reject whitespace-padded single characters. All existing reuse, token-boundary,"}
+{"type":"text","text":"complete-answer exclusion and exact-decoding checks remain in force."}
+{"type":"break"}
+{"type":"text","text":"The combined strict arm produced these fitted results:"}
+{"type":"break"}
+{"type":"columns","cells":[" Entries "," Complete programs "," Median / p95 selections "," Singleton bits "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" 64 "," 11/250 "," 7 / 11 "," 0 "]}
+{"type":"row","cells":[" 128 "," 21/250 "," 10 / 15 "," 0 "]}
+{"type":"row","cells":[" 256 "," 38/250 "," 12 / 17 "," 0 "]}
+{"type":"break"}
+{"type":"text","text":"Percentiles describe covered programs only; all uncovered programs remain in the"}
+{"type":"text","text":"250 denominator. The preceding strict replay covered zero at each width. Its"}
+{"type":"text","text":"restricted-fallback 256-entry result covered 43 but used 23.34% singleton bits;"}
+{"type":"text","text":"the new result is a tradeoff, not a claim of higher coverage than that result."}
+{"type":"text","text":"All supplied-population and original milestone claims remain false."}
+{"type":"break"}
+{"type":"text","text":"Forty bounded comparisons completed with 882 successful initial/final packet"}
+{"type":"text","text":"round trips. Search elapsed time was 56.91 seconds; the entire systemd unit ran"}
+{"type":"text","text":"62.63 seconds with a 214.3M reported peak under a 2 GiB memory limit and 360-second"}
+{"type":"text","text":"runtime limit. The report binds code, inputs and private full traces."}
+{"type":"break"}
+{"type":"text","text":"A separate development probe weighted seed paths by cross-problem reuse before"}
+{"type":"text","text":"evaluating their genuine minimum-cost encodings. Its best 256-entry candidate"}
+{"type":"text","text":"covered 41/250 with median 16, p95 30 and zero singleton bits. Stronger reuse"}
+{"type":"text","text":"weights increased selection costs without improving coverage. This probe is"}
+{"type":"text","text":"retained separately, not installed as the optimizer default. Neither run creates"}
+{"type":"text","text":"source qualification, Python fitting authority, browser admission, publication,"}
+{"type":"text","text":"fresh confirmation or evidence of human usability."}
+{"type":"break"}
+{"type":"text","text":"An explicit `--legacy-scale80-control` flag reproduces only the hash-pinned,"}
+{"type":"text","text":"already-exposed 80-problem control. It is mutually exclusive with `--config` and"}
+{"type":"text","text":"does not admit a larger corpus or confer fresh evaluation status. The control"}
+{"type":"text","text":"keeps its historical finite evidence and unresolved modern variant joins."}
+{"type":"break"}
+{"type":"text","text":"`idiom-results-20261027.json` retains aggregate failed comparisons, binding each"}
+{"type":"text","text":"attempt to its actual code and inputs. Earlier attempts predate the integration"}
+{"type":"text","text":"of larger spans and complete-function exclusions; do not attribute them to a"}
+{"type":"text","text":"later implementation. The integrated replay is recorded separately. None of"}
+{"type":"text","text":"these results qualifies the original compact-library milestone or establishes"}
+{"type":"text","text":"human usability. No vocabulary was deployed from these runs."}

@@ -1,0 +1,46 @@
+{"type":"document","version":1,"sha256":"50d16d884227622e9c7a7bbe0d7d40d3292dc65c9f437e951249b47127940d8c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution: Slack-Funded Capacity Restoration"}
+{"type":"break"}
+{"type":"text","text":"Replacing every baseline record saves `a-b` bytes, hence releases"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"R=(a-b)N."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Restoring `M` records at the compact width costs"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"C=bM."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"All other payload terms are unchanged, so subtraction gives the exact net"}
+{"type":"text","text":"difference:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Delta=C-R=bM-(a-b)N."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"If `Delta<=0`, the restored construction is payload-nonincreasing. If"}
+{"type":"text","text":"`Delta>0`, any certified headroom `H>=Delta` covers the increase by direct"}
+{"type":"text","text":"addition. This proves only the stated resource model; it does not identify"}
+{"type":"text","text":"payload with resident memory."}
+{"type":"break"}
+{"type":"text","text":"A canonical verifier computes `R`, `C`, and `Delta`, checks both component"}
+{"type":"text","text":"equalities, and checks the final payload identity."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen result"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"released by SLC:"}
+{"type":"code","text":"  4 * 27,955,200 = 111,820,800 bytes"}
+{"type":"code","text":""}
+{"type":"code","text":"idx13 restoration:"}
+{"type":"code","text":"  92 * 2,097,152 = 192,937,984 bytes"}
+{"type":"code","text":""}
+{"type":"code","text":"net declared increase:"}
+{"type":"code","text":"  192,937,984 - 111,820,800 = 81,117,184 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The restored total ContextMap2 capacity is 30,052,352 cells and its compact"}
+{"type":"text","text":"payload is 2,764,816,384 bytes. This receives zero resource and score credit"}
+{"type":"text","text":"until native gates pass."}

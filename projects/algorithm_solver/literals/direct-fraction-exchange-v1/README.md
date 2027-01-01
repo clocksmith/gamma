@@ -1,6 +1,6 @@
 # Direct fraction exchange improves fraction at a canonical action cost
 
-[Freeze](FREEZE.md), [prelaunch amendment](AMENDMENT-1.md), [review](REVIEW.md), [primary metadata](evidence/results.json), [canonical shadow](evidence/canonical-shadow.json).
+[Freeze](FREEZE.doc.jsonl), [prelaunch amendment](AMENDMENT-1.doc.jsonl), [review](REVIEW.doc.jsonl), [primary metadata](evidence/results.json), [canonical shadow](evidence/canonical-shadow.json).
 
 Both fixed-300 fit cohorts improve F=10C−N and character fraction after 19 accepted exchanges. Neither reaches 10%. The independent canonical shadow shows that both final dictionaries require **more minimum selections**, with worse median and p95 than their seeds. This is a coverage-preserving fraction improvement, not a compactness or M1 success.
 

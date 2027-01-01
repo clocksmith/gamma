@@ -34,7 +34,7 @@ These packages include dictionary serialization, byte padding and **41 header
 bytes per program**. They exclude the shared codec implementation, which is
 unchanged and explicitly hash-bound; they are not complete installed-system
 footprints. No whole-program entries or hidden adapters are admitted. This
-result does not meet [Milestone 1](../MILESTONES.md).
+result does not meet [Milestone 1](../MILESTONES.doc.jsonl).
 
 ## Implemented comparison
 

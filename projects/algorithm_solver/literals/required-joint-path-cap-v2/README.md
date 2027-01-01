@@ -1,6 +1,6 @@
 # Item64: corrected required joint path cap transport
 
-The [freeze](FREEZE.md) preserves item62 mathematics and all authority/reader
+The [freeze](FREEZE.doc.jsonl) preserves item62 mathematics and all authority/reader
 checks while fixing its integer-key digest mismatch. Allocation values are
 JSON-normalized before sorted hashing; actual multi-digit budget fixtures
 exercise the producer, reader, independent replay and public report.
@@ -36,7 +36,7 @@ of these splits. It does not establish that every individual source cap is
 inactive. Required-owner allocation is strictly stronger than60 at29 R splits
 and27 naming splits. No private pre-freeze inspection selected these diagnostics.
 
-[Full numerical report](evidence/REPORT.md), [metadata and all curves](evidence/results.json),
+[Full numerical report](evidence/REPORT.doc.jsonl), [metadata and all curves](evidence/results.json),
 [production supervisor](evidence/production-supervisor.json),
 [report supervisor](evidence/report-supervisor.json).
 Result SHA256:e4abdb30bd4a08980f8b4c79f178cb460e18fe93b6d4a409ff9bdd27c643cf39.

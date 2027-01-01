@@ -40,7 +40,7 @@ qualification counts, and seed/source/pool/ban commitments. Its SHA256 is
 It contains no source text, dictionary entries, per-source identities or cases.
 Root and a separate agent verified the lineage. Claude subsequently confirmed
 the proof at2026-10-24T02:38Z; the artifact preserves its earlier review-status
-snapshot. See the [review](REVIEW.md).
+snapshot. See the [review](REVIEW.doc.jsonl).
 
 No new source execution, qualification, private read, dictionary, packet or
 multiplier calculation occurred. Original item 13 qualification is reused by

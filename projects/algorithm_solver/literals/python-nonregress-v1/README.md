@@ -1,6 +1,6 @@
 # python-nonregress-v1: the JS current-best pipeline on the Python panel (board item 65, T4)
 
-[Freeze](FREEZE.md) `f19e17692` and [amendment 1](AMENDMENT-1.md) (codex-approved). The run started at 04:06Z on cores 8
+[Freeze](FREEZE.doc.jsonl) `f19e17692` and [amendment 1](AMENDMENT-1.doc.jsonl) (codex-approved). The run started at 04:06Z on cores 8
 and 9, one per width. Each arm used its 900 s LNS budget, and both exited 0.
 
 [evidence.py](evidence.py):

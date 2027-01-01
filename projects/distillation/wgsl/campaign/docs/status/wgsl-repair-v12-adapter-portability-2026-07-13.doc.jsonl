@@ -1,0 +1,37 @@
+{"type":"document","version":1,"sha256":"052953f3c5ed97ea54ef4fbcba3489065cb58a99e6bfafc59e556a7786f1a531","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"WGSL Repair V12 Adapter Portability"}
+{"type":"break"}
+{"type":"text","text":"The three external20 adapters are preserved at revision-pinned Git LFS URLs."}
+{"type":"text","text":"The reusable PEFT-to-Doppler bridge reproduces the frozen 628-token prompt,"}
+{"type":"text","text":"validates adapter identity, and activates native PEFT LoRA matrix layouts. The"}
+{"type":"text","text":"base and all three adapters now pass the unchanged V1 portability gate."}
+{"type":"break"}
+{"type":"text","text":"Matched layer-zero captures located the prior divergence in the split gated"}
+{"type":"text","text":"SiLU operation. Doppler applied SiLU to both branches, computing"}
+{"type":"text","text":"`SiLU(gate) * SiLU(up)`, while Qwen requires `SiLU(gate) * up`. Commit"}
+{"type":"text","text":"`358653e7` corrects dense and MoE split callers and makes gated SiLU fail closed"}
+{"type":"text","text":"unless the input-branch activation is explicit. The Qwen weights, tokenizer,"}
+{"type":"text","text":"RDRR artifact, and LoRA adapter bytes were not changed."}
+{"type":"break"}
+{"type":"text","text":"The committed-code rerun produced exact deterministic completions and ten of"}
+{"type":"text","text":"ten top-token overlap for the base and every adapter:"}
+{"type":"break"}
+{"type":"columns","cells":[" Lane "," Exact completion "," Logit cosine "," Delta cosine "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "," ---: "]}
+{"type":"row","cells":[" Base "," yes "," 0.9997408 "," n/a "]}
+{"type":"row","cells":[" Seed 11 "," yes "," 0.9998451 "," 0.9996244 "]}
+{"type":"row","cells":[" Seed 29 "," yes "," 0.9998452 "," 0.9995723 "]}
+{"type":"row","cells":[" Seed 47 "," yes "," 0.9997632 "," 0.9996530 "]}
+{"type":"break"}
+{"type":"text","text":"The failed attempts remain evidence. The float32 Transformers control rejected"}
+{"type":"text","text":"reference precision as the cause, and the component capture then isolated the"}
+{"type":"text","text":"runtime arithmetic defect. The passing receipt is bound to Doppler commit"}
+{"type":"text","text":"`358653e78f0628c227b22edb32acfbd45220a67a` and has receipt hash"}
+{"type":"text","text":"`629e4329923ab772ca050c4ad755794836b2d6a6612ed70af3b86d9fad09d9ab`."}
+{"type":"break"}
+{"type":"text","text":"No seed is selected because the frozen V1 policy has portability authority,"}
+{"type":"text","text":"not checkpoint-selection authority. Semantic WGSL evaluation still lacks its"}
+{"type":"text","text":"dispatch, CPU-oracle, numerical, metamorphic, bounds, and historical-regression"}
+{"type":"text","text":"contract. WGSL Doctor remains unauthorized. The next step is a new frozen seed"}
+{"type":"text","text":"selection policy on unexamined evidence, followed by the separately governed"}
+{"type":"text","text":"semantic campaign."}

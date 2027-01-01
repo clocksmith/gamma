@@ -1,0 +1,45 @@
+{"type":"document","version":1,"sha256":"5cd962a2dc1cdb4dc0fb0c0dd9bdc1f66981b81fbe5fd79c54adfa21430b900e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution to the ELF Load-Image Equivalence Problem"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"complete constructive solution"}
+{"type":"field","key":"Version","space":" ","value":"`ELI-1-SOLUTION`"}
+{"type":"break"}
+{"type":"text","text":"The ELF loader uses the ELF identification and machine fields, entry point,"}
+{"type":"text","text":"and program header table. For each mapped segment it uses the header's type,"}
+{"type":"text","text":"flags, virtual address, file size, memory size, and alignment, copies the"}
+{"type":"text","text":"referenced payload bytes, and zero-fills any remaining memory extent."}
+{"type":"break"}
+{"type":"text","text":"Equality of \\(\\Lambda\\) therefore gives equal mapped bytes, zero-filled bytes,"}
+{"type":"text","text":"permissions, interpreter request, dynamic segment, auxiliary loader segments,"}
+{"type":"text","text":"and entry point. File offsets may differ without consequence because the"}
+{"type":"text","text":"payload selected by each offset is compared directly."}
+{"type":"break"}
+{"type":"text","text":"With equal initial process image, arguments, environment, shared libraries,"}
+{"type":"text","text":"and external inputs, deterministic transition semantics imply equal machine"}
+{"type":"text","text":"states by induction. The base states are equal. If states through step \\(t\\)"}
+{"type":"text","text":"are equal, the next instruction and all visible inputs are equal, so states"}
+{"type":"text","text":"and side effects at step \\(t+1\\) are equal. Hence output files and exit status"}
+{"type":"text","text":"are equal."}
+{"type":"break"}
+{"type":"text","text":"A compressor invocation consequently emits the identical archive, and a"}
+{"type":"text","text":"decompressor invocation emits the identical reconstruction. Static symbols,"}
+{"type":"text","text":"debug data, and section tables are irrelevant only under the explicit"}
+{"type":"text","text":"non-introspection hypothesis."}
+{"type":"break"}
+{"type":"text","text":"A finite verifier parses the fixed ELF header and finite program header table,"}
+{"type":"text","text":"records the stated fields, extracts each finite segment payload, and compares"}
+{"type":"text","text":"the resulting tuples. It rejects malformed bounds, classes, endianness, or"}
+{"type":"text","text":"machines."}
+{"type":"break"}
+{"type":"text","text":"EPT-1 then applies to any package encoding of \\(E'\\) and its auxiliary"}
+{"type":"text","text":"payloads. Since archive length is unchanged, counted score changes by exactly"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"P'-P."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The theorem is conditional on the loader and non-introspection model. A native"}
+{"type":"text","text":"gate remains mandatory to catch unsupported loader behavior, wrapper errors,"}
+{"type":"text","text":"library differences, startup overhead, memory changes, and violations of the"}
+{"type":"text","text":"assumptions on the actual submission host."}
+{"type":"break"}

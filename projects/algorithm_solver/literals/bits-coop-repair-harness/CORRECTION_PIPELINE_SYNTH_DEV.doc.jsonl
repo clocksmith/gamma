@@ -1,0 +1,29 @@
+{"type":"document","version":1,"sha256":"523159f018b600039ae94b1adb85afe5dacdf7485b2746c374ded11581b88ef2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Correction Alongside Frozen `786c09d1c` Receipt (`pipeline_synth_dev`)"}
+{"type":"break"}
+{"type":"field","key":"Date","space":" ","value":"2026-11-29 (UTC)"}
+{"type":"field","key":"Frozen receipt preserved untouched","space":" ","value":"[`option_b_dev_audit_receipt.json`](option_b_dev_audit_receipt.json), [`SHA256SUMS-OPTION-B-SCORER-FREEZE`](SHA256SUMS-OPTION-B-SCORER-FREEZE)."}
+{"type":"text","text":"Reproducible `128/128` fixed CPU baseline: [`pipeline_synth_fixed_128_baseline.py`](pipeline_synth_fixed_128_baseline.py), [`pipeline_synth_fixed_128_receipt.json`](pipeline_synth_fixed_128_receipt.json)."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Correction Summary"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Zero Remaining Solve-Rate Headroom on `pipeline_synth_dev`:**"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"The `66/128 -> 126/128` (`51.6% -> 98.4%`) delta reported in [`OPTION_B_FREEZE_SPEC.md`](OPTION_B_FREEZE_SPEC.md) compared two handwritten encoders (`typed_direct_op_operands_20b` vs `coupled_joint_5x16_upper_bound`) rather than measuring headroom above the strongest fixed CPU encoder."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Note also that the committed frozen receipt [`option_b_dev_audit_receipt.json`](option_b_dev_audit_receipt.json) already recorded `\"has_genuine_room_to_improve\": false` (`0.9844 < 0.99`)."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Using ONLY the public repair rules, the identical `sym_5x16_wire24b` channel (`20` payload bits in `3` serialized bytes), the unchanged `OptionBCoupled16bJointCodecReceiver`, and the `60 s` wall-clock budget (charging `0.47 s` up front for indexing the `65,536` public coupled rules), [`pipeline_synth_fixed_128_baseline.py`](pipeline_synth_fixed_128_baseline.py) achieves:"}
+{"type":"item","indent":"     ","marker":"-","space":" ","text":"**`128 / 128` (`100.0%`)** on `trace_disambiguated`"}
+{"type":"item","indent":"     ","marker":"-","space":" ","text":"**`16 / 16` (`100.0%`)** on `b_unaided_sanity`"}
+{"type":"item","indent":"     ","marker":"-","space":" ","text":"**`1.49 s` total wall time** (`0.47 s` index setup + `1.02 s` sender/receiver/verifier) out of `60.0 s`, `0` budget-exhausted cases, `0` late completions, `0` noncanonical rejections."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Remaining solve-rate headroom over the strongest tested fixed encoder on `pipeline_synth_dev` is therefore **`0.0 pp`**."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Narrow Scope of the `pipeline_synth_dev` Rung 2 Gate:**"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"The `pipeline_synth_dev` Rung 2 gate checked for an explicit `SELF_CONTAINED_SPEC:` marker in Receiver B's instructions. That verifies the utility accounting (`evaluate_rung2_channel_gate_utility`), **not** predicting when communication helps on unfamiliar families."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**What Remains Valid and Retained from `786c09d1c`:**"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"The constructive executable **`4,096 / 4,096` (`>= 12`-bit minimum)** pairwise-incompatibility proof under one identical B view."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Exact `$2^{20}$` codeword / `3`-serialized-byte wire accounting and noncanonical rejection (`channels.py`)."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Late-completion deadline enforcement and controlled-clock regression tests (`budget_runner.py`, `test_hardened_harness.py`)."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"`pipeline_synth_dev` + `FixedIndexed128Sender` are retained strictly as a **CPU regression & fixed-code achievability baseline**, NOT as evidence of headroom for learned communication."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Independent sealed holdout authoring remains deferred until the new asymmetric development family (`asymmetric_context_dev`) demonstrates genuine headroom above the strongest fixed public-rule encoder under identical tools and budget."}

@@ -14,4 +14,4 @@ The complex method pairs low bits on a square and chooses quarter turns using a 
 
 Every active weight preserved the BF16 cast of the ordinary FP16 merge. The FP16 weights themselves changed. This checks a numerical representation. It does not establish token agreement, task improvement, restoration of a higher-precision source, or a switching-speed advantage. The 1,245,708,288-byte figure covers the selected matrices only. Encoding used 24,293,196 compressed adapter bytes, 22,691 index bytes and 440,832 framing bytes inside them. There is no 512-byte specialist claim here.
 
-[Protocol](PLAN.md) · [Finite map](FORMAT.md) · [Search](TRAIN.md) · [Measurements](TABLES.md) · [Independent scoring](joint_grade.py) · [Reproduction](REPLAY.md)
+[Protocol](PLAN.doc.jsonl) · [Finite map](FORMAT.doc.jsonl) · [Search](TRAIN.doc.jsonl) · [Measurements](TABLES.doc.jsonl) · [Independent scoring](joint_grade.py) · [Reproduction](REPLAY.doc.jsonl)

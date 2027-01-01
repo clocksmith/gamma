@@ -1,0 +1,187 @@
+{"type":"document","version":1,"sha256":"5095fd9ac6e66a57b9591d8cd784946e07d07bbd9d30ad029ea9ca3d225ec405","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Atlas-Clockwork Seal Version and Errata Ledger"}
+{"type":"break"}
+{"type":"text","text":"This ledger records immutable problem hashes, solution-triggered errata, and"}
+{"type":"text","text":"version evolution. It does not authorize candidate distribution or Seal"}
+{"type":"text","text":"binding."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"ACS-MATH-DRAFT-1"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"artifact:"}
+{"type":"code","text":"  docs/atlas_clockwork_seal_problem_set.md"}
+{"type":"code","text":"sha256:"}
+{"type":"code","text":"  3813484e6a0e035c9c8141d332d039ffaa36831e3f1efda460e9e52027a8926f"}
+{"type":"code","text":"source_bound_gamma_commit:"}
+{"type":"code","text":"  a13f7250"}
+{"type":"code","text":"state:"}
+{"type":"code","text":"  FROZEN_FOR_RECORDED_SUBMISSIONS"}
+{"type":"code","text":"seal_state:"}
+{"type":"code","text":"  UNBOUND"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This hash, rather than the mutable filename alone, identifies the problem"}
+{"type":"text","text":"version governing the registered Problem D submission."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Erratum D3"}
+{"type":"break"}
+{"type":"text","text":"The phrase \"arbitrary finite \\(B\\)\" permits \\(B=\\varnothing\\). For that case,"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"B-B=\\varnothing"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and the equality"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\ker H\\cap(B-B)=\\{0\\}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"is false even though every kernel coset meets \\(B\\) at most once."}
+{"type":"break"}
+{"type":"text","text":"The universally valid statement is:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\ker H\\cap(B-B)\\subseteq\\{0\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Alternatively, retain equality and add the hypothesis \\(B\\ne\\varnothing\\)."}
+{"type":"text","text":"This is a semantic correction and requires a new problem version."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Erratum D4"}
+{"type":"break"}
+{"type":"text","text":"Exactly \\(j\\) matrix-vector evaluations are required by the specified"}
+{"type":"text","text":"candidate-by-candidate direct scan. This is not a universal lower bound for"}
+{"type":"text","text":"arbitrary verifiers, which may exploit linear dependence or a specialized"}
+{"type":"text","text":"representation of \\(H\\)."}
+{"type":"break"}
+{"type":"text","text":"The next problem version must explicitly bind the claim to the canonical direct"}
+{"type":"text","text":"verifier or define a computational model strong enough to support a lower"}
+{"type":"text","text":"bound. This is a semantic clarification and requires a new problem version."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"ACS-MATH-DRAFT-2"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"artifact:"}
+{"type":"code","text":"  docs/atlas_clockwork_seal_problem_set.md"}
+{"type":"code","text":"sha256:"}
+{"type":"code","text":"  c1a6f63d94f8568ecd7b56968ad849977edfcd2c94a9c5ba11f24073f0055fa2"}
+{"type":"code","text":"source_bound_gamma_commit:"}
+{"type":"code","text":"  3824395f"}
+{"type":"code","text":"state:"}
+{"type":"code","text":"  FROZEN_MATHEMATICAL_ARTIFACT"}
+{"type":"code","text":"seal_state:"}
+{"type":"code","text":"  UNBOUND"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This frozen mathematical draft:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Replaces C1's unconditional exact-attainment demand with exact attainment"}
+{"type":"text","text":"   for admissible rational contraction factors and supremal sharpness for every"}
+{"type":"text","text":"   real contraction bound."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Replaces D3's equality by the universally valid subset condition and"}
+{"type":"text","text":"   recovers equality under the explicit hypothesis \\(B\\ne\\varnothing\\)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Binds D4's \\(j\\)-evaluation count to the canonical sequential verifier and"}
+{"type":"text","text":"   disclaims an unrestricted verifier lower bound."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Preserves the remaining statements from `ACS-MATH-DRAFT-1`."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Draft 2 adversarial audit"}
+{"type":"break"}
+{"type":"text","text":"An expert audit after the initial C1, D3, and D4 corrections found no new"}
+{"type":"text","text":"counterexample to the substantive A-D theorems. It identified seven formal"}
+{"type":"text","text":"issues that are incorporated into the working draft:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"C4 now distinguishes nearest-rounded initial state from an externally fixed"}
+{"type":"text","text":"   error floor and requires explicit finite-precision feasibility."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"D3 now defines Hamming balls and restricts all radii to integers."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"D4 now defines the domains of \\(B\\) and \\(j\\), including empty search."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"B2 and B3 now define continuation endpoint sets, require integer depth, and"}
+{"type":"text","text":"   make the unfolding relative to a supplied state order."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"D's energy has a finite exact representation and decidable comparator."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"C3 removes qualitative, unused sparsity terminology."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"The Route C transfer map now treats the factorization as a frozen supplied"}
+{"type":"text","text":"   antecedent rather than a theorem-generated optimum."}
+{"type":"break"}
+{"type":"text","text":"These corrections do not alter the Seal decision or provide compression-score"}
+{"type":"text","text":"credit."}
+{"type":"break"}
+{"type":"text","text":"The exact SHA-256 and source lineage are recorded above. The mathematical audit"}
+{"type":"text","text":"is complete, but this artifact cannot govern a candidate examination unless an"}
+{"type":"text","text":"independent future Seal decision reports `BOUND`. No existing submission is"}
+{"type":"text","text":"retroactively graded against this draft."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"ACS-MATH-DRAFT-3-WORKING"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"artifact:"}
+{"type":"code","text":"  docs/atlas_clockwork_seal_problem_set_v3.md"}
+{"type":"code","text":"state:"}
+{"type":"code","text":"  EXPERT_REVIEW_WORKING_COPY"}
+{"type":"code","text":"seal_state:"}
+{"type":"code","text":"  UNBOUND"}
+{"type":"code","text":"governs_existing_submissions:"}
+{"type":"code","text":"  false"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Draft 3 is a separate successor problem bank. It preserves Draft 2 and makes"}
+{"type":"text","text":"four mathematical upgrades:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"A2 asks for asymptotic sharpness of the one-bit-per-block integer penalty,"}
+{"type":"text","text":"   and A4 identifies the exact finite prefix price with canonical Huffman"}
+{"type":"text","text":"   merging."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"B4 uses the sharper nonempty-interval count valid for total systems."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"C2 requires exact equality only for an explicit compatible scalar lattice"}
+{"type":"text","text":"   construction and uses supremal sharpness for arbitrary real contraction"}
+{"type":"text","text":"   bounds. It does not overstate exact attainment for every rational"}
+{"type":"text","text":"   contraction."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"D3 replaces the previous loose `+1` depth estimate by"}
+{"type":"text","text":"   \\(\\lceil\\log_2r_E(x)\\rceil\\) and requests an extremal family proving the"}
+{"type":"text","text":"   universal bound sharp."}
+{"type":"break"}
+{"type":"text","text":"This working copy has no frozen hash, receives no Seal status, and cannot be"}
+{"type":"text","text":"distributed as a candidate examination before independent adversarial review."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Submission ACS-ABC-20260726T203531Z-b7dd49a0"}
+{"type":"break"}
+{"type":"text","text":"`ACS-MATH-DRAFT-1` received a normalized combined solution for Problems A,"}
+{"type":"text","text":"B, and C at `2026-07-26T20:35:31Z`."}
+{"type":"break"}
+{"type":"text","text":"`A` and `B` are mathematically complete as written. `C` is complete"}
+{"type":"text","text":"with the following semantic qualification."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Erratum C1"}
+{"type":"break"}
+{"type":"text","text":"Under the requirement that scalar recurrence coefficients are rational, an"}
+{"type":"text","text":"arbitrary irrational bound \\(\\rho\\) cannot generally be attained exactly in"}
+{"type":"text","text":"dimension one. Replace unconditional exact attainability with:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\text{exact attainment for attainable }\\rho,"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"\\text{supremal sharpness for every real }\\rho\\in[0,1)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"This changes the literal sharpness requirement and must be incorporated into"}
+{"type":"text","text":"`ACS-MATH-DRAFT-2`. Existing submissions remain governed by the original"}
+{"type":"text","text":"problem hash."}
+{"type":"break"}
+{"type":"text","text":"The submission and review are recorded at:"}
+{"type":"break"}
+{"type":"text","text":"`docs/atlas_clockwork_seal_problems_abc_solution.md`"}
+{"type":"break"}
+{"type":"text","text":"`docs/atlas_clockwork_seal_problems_abc_solution.review.md`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Solver-confirmed corrigendum C1/D3/D4"}
+{"type":"break"}
+{"type":"text","text":"Received at `2026-07-26T21:21:37Z` and recorded as"}
+{"type":"text","text":"`ACS-CORRIGENDUM-20260726T212137Z-282aaa6a`."}
+{"type":"break"}
+{"type":"text","text":"The solver formally confirmed the C1 admissible-attainment interpretation, the"}
+{"type":"text","text":"D3 nonempty-set/inclusion correction, and the D4 canonical-sequential-verifier"}
+{"type":"text","text":"scope. The confirmation applies to submissions"}
+{"type":"text","text":"`ACS-ABC-20260726T203531Z-b7dd49a0` and"}
+{"type":"text","text":"`ACS-D-20260726T202536Z-273dbe2f`."}
+{"type":"break"}
+{"type":"text","text":"This closes the mathematical errata review for `ACS-MATH-DRAFT-1`. It does"}
+{"type":"text","text":"not create a target-bearing antecedent, authorize distribution, change Seal-2"}
+{"type":"text","text":"from `UNBOUND`, or receive compression-score credit."}

@@ -1,0 +1,141 @@
+{"type":"document","version":1,"sha256":"7f2e82e42e955036e8b702245337b689f1085550f08f7eb4967ce313938c213b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Three-player Coalition competent-negotiation isolation"}
+{"type":"break"}
+{"type":"text","text":"**Date:** 2026-08-01"}
+{"type":"break"}
+{"type":"text","text":"**Evidence label:** Simulation / strict LLM paired policy isolation"}
+{"type":"break"}
+{"type":"text","text":"**Status:** Valid completed Look 1 with one quarantined task; mixed and"}
+{"type":"text","text":"insufficiently precise; no rule candidate and no canonical rule change."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Registered execution"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Preregistration: `p3-coalition-competent-negotiation-v1`, committed before"}
+{"type":"text","text":"  results at `d4389e34`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exact frozen source: commit"}
+{"type":"text","text":"  `d4389e34b8d7d50c71fdd8abbd73c6fa2de92b75`, `sourceDirty: false`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Executable game `0.8.32`; physical rules candidate"}
+{"type":"text","text":"  `0.5.0-rc.32-test`; selected-rules engine `0.10.31`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Ruleset fingerprint:"}
+{"type":"text","text":"  `sha256:fc8bd0450b923b4b613ad9f5f855ea1f3832d1468b9be7496ba7f439e0d3ac4d`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Engine fingerprint:"}
+{"type":"text","text":"  `sha256:59291cbb2eb776c63e4329db23b29c46d22f3ffc3590484d5c6e97198cbdb83c`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Root seed:"}
+{"type":"text","text":"  `frontier-2038-p3-coalition-competent-negotiation-2026-08-01-v1-look-1`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The field scheduled 60 strict three-player LLM games: five comparator"}
+{"type":"text","text":"  factions by three Coalition seats by baseline/follow-through policy by"}
+{"type":"text","text":"  Coalition/comparator faction arm. Every LLM-controlled focal seat used"}
+{"type":"text","text":"  Codex `gpt-5.6-terra` at `xhigh` reasoning. Opponents used the frozen"}
+{"type":"text","text":"  deterministic profiles and backends in the preregistration."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Eight worker threads and eight global/provider Codex calls were permitted"}
+{"type":"text","text":"  concurrently. Peak active provider calls was eight."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The provider broker issued 4,971 requests. It completed 4,970, failed one"}
+{"type":"text","text":"  after its registered retry, cancelled none, and reported no throttling."}
+{"type":"text","text":"  All completed games had zero policy fallbacks."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"One right-arm game in"}
+{"type":"text","text":"  `platform_empire:seat:1:follow_through` failed strictly and was quarantined."}
+{"type":"text","text":"  The run therefore retained 59 clean completed games, 58 paired-evidence"}
+{"type":"text","text":"  games, 29 complete faction pairs, and 14 complete baseline/follow-through"}
+{"type":"text","text":"  seed-group contrasts. The successful counterpart of the failed task is"}
+{"type":"text","text":"  archived but excluded from paired inference."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Raw local report:"}
+{"type":"text","text":"  `evidence/studies/simulation/2026-08-01-p3-coalition-competent-negotiation-v1.look-1.raw.json`."}
+{"type":"text","text":"  SHA-256:"}
+{"type":"text","text":"  `d5dabd7e90c14379dcf5ac230e4f7cfa1cf93f8a16ecad78521e00c1e8abfe03`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Immutable local archive:"}
+{"type":"text","text":"  `evidence/studies/simulation/20260802T004943278Z-balance-audit-0-8-32-fc8bd0450b92-frontier-2038-p3-coalition-competent-negotiation-2026-08-01-v1-l-59x3-faction-swap-cli.json`."}
+{"type":"text","text":"  SHA-256:"}
+{"type":"text","text":"  `d5dabd7e90c14379dcf5ac230e4f7cfa1cf93f8a16ecad78521e00c1e8abfe03`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen primary analysis"}
+{"type":"break"}
+{"type":"text","text":"The registered unit is the comparator-by-seat seed group. For each of the 14"}
+{"type":"text","text":"groups with both policy treatments, the estimator subtracts the baseline"}
+{"type":"text","text":"Coalition-minus-comparator result from the follow-through"}
+{"type":"text","text":"Coalition-minus-comparator result. Two-sided 98% Student-t intervals use 13"}
+{"type":"text","text":"degrees of freedom, matching Look 1's preassigned alpha of `0.02`."}
+{"type":"break"}
+{"type":"columns","cells":[" Outcome "," Baseline Coalition minus comparator "," Follow-through Coalition minus comparator "," Follow-through effect "," 98% interval "," Required half-width "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" Mandate "," -1.857 "," -2.214 "," -0.357 "," [-6.479, +5.765] "," <= 2.000 "]}
+{"type":"row","cells":[" Rank advantage "," -0.357 "," -0.357 "," 0.000 "," [-0.786, +0.786] "," <= 0.250 "]}
+{"type":"break"}
+{"type":"text","text":"The Mandate interval half-width is `6.122`; the rank interval half-width is"}
+{"type":"text","text":"`0.786`. Both precision gates fail. The Mandate interval intersects zero and"}
+{"type":"text","text":"the positive 4-Mandate practical threshold. The mean treatment effect also"}
+{"type":"field","key":"changes sign by seat","space":" ","value":"`-1.0` at seat 0, `-2.75` at seat 1, and `+2.2` at seat"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Comparator-family mean effects range from `-2.0` against Vertical Empire"}
+{"type":"text","text":"to `+2.5` against Platform Empire. These families are descriptive and are not"}
+{"type":"text","text":"multiplicity-adjusted claims."}
+{"type":"break"}
+{"type":"field","key":"The practical-effect gate fails","space":" ","value":"baseline Coalition was behind on average,"}
+{"type":"text","text":"but follow-through did not improve its comparator-relative Mandate by at"}
+{"type":"text","text":"least 4, did not bring the follow-through contrast to at least `-1`, and"}
+{"type":"text","text":"produced no rank improvement. The mixed gate applies because the effect"}
+{"type":"text","text":"changes sign by seat and comparator and misses both precision requirements."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Negotiation and conversion traces"}
+{"type":"break"}
+{"type":"text","text":"The following descriptive telemetry uses only the same 14 complete treatment"}
+{"type":"text","text":"groups and the Coalition-controlled left games."}
+{"type":"break"}
+{"type":"columns","cells":[" Coalition trace "," Baseline "," Follow-through "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "]}
+{"type":"row","cells":[" Absolute final score, mean "," 15.000 "," 16.786 "]}
+{"type":"row","cells":[" Promises made "," 67 "," 52 "]}
+{"type":"row","cells":[" Promises fulfilled "," 2 "," 1 "]}
+{"type":"row","cells":[" Fulfillment per promise "," 2.99% "," 1.92% "]}
+{"type":"row","cells":[" Deal Flow triggers / completed trades "," 55 "," 51 "]}
+{"type":"row","cells":[" Deal Flow Runway gained "," 55 "," 51 "]}
+{"type":"row","cells":[" Recorded Mandate-event points, mean "," 15.357 "," 17.357 "]}
+{"type":"break"}
+{"type":"text","text":"The explicit prompt reduced promise volume but did not increase promise"}
+{"type":"text","text":"fulfillment. It also did not increase Deal Flow activation. Absolute Coalition"}
+{"type":"text","text":"score and recorded Mandate events rose descriptively, while the registered"}
+{"type":"text","text":"comparator-relative outcome slightly worsened because the independently"}
+{"type":"text","text":"controlled comparator arms also varied. The report preserves offers,"}
+{"type":"text","text":"promises, terminal promise status, Deal Flow value, action traces, Mandate"}
+{"type":"text","text":"sources, and final outcomes. It does not uniquely attribute fungible Runway to"}
+{"type":"text","text":"a later resource spend, so a full transaction-level"}
+{"type":"text","text":"Deal-Flow-to-spend-to-Mandate causal chain is not identifiable from this"}
+{"type":"text","text":"artifact."}
+{"type":"break"}
+{"type":"field","key":"The persistent-weakness gate therefore cannot pass","space":" ","value":"follow-through did not"}
+{"type":"text","text":"measurably improve fulfillment, and the outcome is far too imprecise to show"}
+{"type":"text","text":"an aggregate deficit of at least 4 Mandate. This study does not establish that"}
+{"type":"text","text":"Coalition rules are weak, nor does it establish that improved prompting fixes"}
+{"type":"text","text":"Coalition conversion."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision and version boundary"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Look 1 is **mixed and inconclusive**. It supports no Coalition rule change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The registered confirmation trigger fired, but its original analysis plan"}
+{"type":"text","text":"  would pool Look 2 with this source population. After this run launched, the"}
+{"type":"text","text":"  documentation-only release was published as commit `5ba48511`, executable"}
+{"type":"text","text":"  `0.8.33`, physical candidate `0.5.0-rc.33-test`. Per the version boundary,"}
+{"type":"text","text":"  no new simulation may be silently pooled with this `d4389e34` population."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Any continued LLM isolation must launch from the published post-update"}
+{"type":"text","text":"  source, use a tracked preregistration that treats this Look 1 as prior"}
+{"type":"text","text":"  evidence rather than pooled evidence, and preserve a disjoint seed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Four- and five-player LLM guards do not trigger because the practical-effect"}
+{"type":"text","text":"  gate did not pass."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Deterministic evidence remains the primary balance instrument. This strict"}
+{"type":"text","text":"  LLM field is robustness evidence only and cannot promote a physical rule."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Affected-surface audit"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Canonical rulebook and faction card: no change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"World/lore and optional Tactics documentation: no change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Physical semantics, balance constants, setup, and scoring: no change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Semantic content and generated gameplay data: no change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Simulator and deterministic policies: no change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Browser prototype: no change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Reference cards and player aids: no change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Tests: no gameplay implementation changed in response to this study; the"}
+{"type":"text","text":"  current project validation is recorded with the receipt commit."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"LLM evidence archive: the aggregate raw report, immutable aggregate archive,"}
+{"type":"text","text":"  and 59 completed-game archives are retained locally; only this receipt is"}
+{"type":"text","text":"  tracked."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Playtest protocol: continue recording Coalition trades, promise fulfillment,"}
+{"type":"text","text":"  and resource-to-Mandate conversion, but do not introduce a Coalition rule"}
+{"type":"text","text":"  variant from this field."}

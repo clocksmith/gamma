@@ -26,4 +26,4 @@ semantic.py run --lane jk|boundary --gate G --gate-sha256 H --statements DIR --f
 semantic.py replay (same arguments)
 ```
 
-Expected shape, from host simulations of each defect using independent reimplementations rather than the variant files: the original cases accept every variant except `single-shrink`, which they already reject. The boundary cases reject all of them. Results are in [RESULTS.md](RESULTS.md) once runs complete.
+Expected shape, from host simulations of each defect using independent reimplementations rather than the variant files: the original cases accept every variant except `single-shrink`, which they already reject. The boundary cases reject all of them. Results are in [RESULTS.md](RESULTS.doc.jsonl) once runs complete.

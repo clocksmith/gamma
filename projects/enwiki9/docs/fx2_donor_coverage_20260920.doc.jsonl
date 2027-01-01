@@ -1,0 +1,152 @@
+{"type":"document","version":1,"sha256":"cc2c9db2998b06300cc839b149079e6822fa32fb386081bc7ed8f573c6cc0ad9","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Development-only donor coverage attribution"}
+{"type":"break"}
+{"type":"text","text":"The proposed retrieval transfer does not pay on the declared development data."}
+{"type":"text","text":"Searching the same retained pool finds additional donors, but those opportunities"}
+{"type":"text","text":"have little cost left under FX2 and the tested continuations make prediction worse."}
+{"type":"text","text":"This closes a bounded selection diagnostic, not the broader cross-history idea."}
+{"type":"break"}
+{"type":"text","text":"Candidate `fx2_donor_coverage250k_q0_v1`, source `b860b886c`, job"}
+{"type":"text","text":"`20260920T185146Z_aebb847936`, completed 2026-09-20 at 18:52:24 UTC."}
+{"type":"text","text":"The [frozen plan](../operations/provenance/fx2_donor_coverage250k_q0_v1_plan.json),"}
+{"type":"text","text":"[comparison](../results/fx2_donor_coverage250k_q0_v1/comparison.json),"}
+{"type":"text","text":"[independent cost checks](../results/fx2_donor_coverage250k_q0_v1/verification.json)"}
+{"type":"text","text":"and [validated reflection](../operations/adaptive/reflections/20260920T185146Z_aebb847936.json)"}
+{"type":"text","text":"are authoritative for this scope. Imports and measured parent sources are unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Controlled comparison"}
+{"type":"break"}
+{"type":"field","key":"Only the retained development population was opened","space":" ","value":"raw `[0,250000)`, represented"}
+{"type":"text","text":"by 151,210 WRT bytes and 1,209,680 binary predictions. Validation and confirmation"}
+{"type":"text","text":"were not used. The original parent probabilities, truths, initialization, update"}
+{"type":"text","text":"schedule, dictionary, parser and histories are fixed. No training or codec run."}
+{"type":"break"}
+{"type":"text","text":"The sealed v2 implementation supplies exact decoded prefixes and completed donor"}
+{"type":"text","text":"records. All arms use its FIFO capacity of 64 words per role, 32 modeled/64 raw"}
+{"type":"text","text":"bytes per word, and 4,096-modeled-byte frozen epochs. The selectors are:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Early four:** the original first four eligible paired right donors."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**All paired:** continue the identical greedy pairing beyond four donors."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Full pool:** search every retained donor, including those excluded by pairing."}
+{"type":"break"}
+{"type":"text","text":"Thus early versus all-paired isolates the cap. Full-pool search also removes the"}
+{"type":"text","text":"pairing constraint; its difference must not all be attributed to four slots."}
+{"type":"break"}
+{"type":"text","text":"At every prediction, a donor must match the already emitted raw word prefix,"}
+{"type":"text","text":"the completed modeled spelling, and preceding bits of the current modeled byte."}
+{"type":"text","text":"It must have remaining raw and modeled spelling. Selection receives no target"}
+{"type":"text","text":"bit. Each matching donor emits the same rounded half-parent/half-copy binary"}
+{"type":"text","text":"distribution; donors have uniform weight, and an empty set returns the parent."}
+{"type":"text","text":"All distributions are normalized and nonzero."}
+{"type":"break"}
+{"type":"text","text":"There are no persistent donor weights or outer mixtures in these new shadow arms."}
+{"type":"text","text":"The new early arm is consequently a selection control, not a replay of the old"}
+{"type":"text","text":"I/S scientific treatment. Separately, the original S model is replayed to verify"}
+{"type":"text","text":"the retained state and inverse. This diagnostic neither explains the old archive"}
+{"type":"text","text":"loss completely nor substitutes for a later finite-codec comparison."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Additional coverage and its cost"}
+{"type":"break"}
+{"type":"text","text":"Positive values in the last column mean the expert costs more than the parent."}
+{"type":"text","text":"Each row compares identical prospectively selected bit events."}
+{"type":"break"}
+{"type":"columns","cells":[" Opportunity set "," Events "," Parent cost / perfect-prediction ceiling, bits "," Expert used "," Expert cost, bits "," Expert loss, bits "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," --- "," ---: "," ---: "]}
+{"type":"row","cells":[" Additional pair-eligible donors beyond four "," 444 "," 64.182211 "," All paired "," 84.118184 "," 19.935973 "]}
+{"type":"row","cells":[" Additional donors excluded by pairing "," 905 "," 192.409656 "," Full pool "," 252.928427 "," 60.518772 "]}
+{"type":"row","cells":[" Union of all additional donors "," 1,178 "," 210.390918 "," Full pool "," 281.792679 "," 71.401761 "]}
+{"type":"break"}
+{"type":"text","text":"The first two sets overlap on 171 events; their costs cannot be added. On the"}
+{"type":"text","text":"union, the full-pool expert also loses 59.199018 bits against the early control."}
+{"type":"text","text":"The four-slot expansion alone loses 11.331566 bits against that control."}
+{"type":"break"}
+{"type":"text","text":"There are **379 additional donor discoveries**, counted once per donor occurrence"}
+{"type":"text","text":"within a mention and epoch, not 379 globally distinct spellings. Their union's"}
+{"type":"text","text":"optimistic ceiling is **26.298865 ideal bytes on this sample**; the cap-only"}
+{"type":"text","text":"ceiling is 8.022776 ideal bytes. These are not finite-archive savings and must not"}
+{"type":"text","text":"be multiplied into a full-corpus forecast. Wrong continuations and predictions"}
+{"type":"text","text":"at actual word endings remain in the prospective event population."}
+{"type":"break"}
+{"type":"text","text":"Both chronological directions lose on the additional events:"}
+{"type":"break"}
+{"type":"columns","cells":[" Direction "," Events "," Parent ceiling, bits "," Full-pool expert loss, bits "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" Decoded title history to body "," 299 "," 77.148001 "," 42.716850 "]}
+{"type":"row","cells":[" Decoded body history to later link text "," 879 "," 133.242917 "," 28.684911 "]}
+{"type":"break"}
+{"type":"text","text":"Across the complete modeled population, the early, all-paired and full-pool"}
+{"type":"text","text":"experts lose **20.324100**, **31.655666** and **79.523118** bits respectively to"}
+{"type":"text","text":"the unchanged parent. No global average is being used to hide a measured gain"}
+{"type":"field","key":"on the declared additional-event set","space":" ","value":"that matched conditional set also loses."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"WRT geometry and resource price"}
+{"type":"break"}
+{"type":"text","text":"Of 24,860 completed title/body words of at least three letters, **23,124** arrive"}
+{"type":"text","text":"in a single inverse emission and **1,736** span multiple emissions. This is an"}
+{"type":"text","text":"ex-post geometry census, not a rule selecting profitable targets. The spelling"}
+{"type":"text","text":"inside a completed dictionary-word emission is already known before its raw"}
+{"type":"text","text":"prefix could be queried."}
+{"type":"break"}
+{"type":"text","text":"The [event ledger](../results/fx2_donor_coverage250k_q0_v1/work/replay.tsv) retains"}
+{"type":"text","text":"each additional event's modeled coordinate, role, parent and all three expert"}
+{"type":"text","text":"probabilities, candidate counts, truth, and remaining candidate suffix bounds."}
+{"type":"text","text":"Those suffix bounds range from **1 to 192 still-unknown modeled bits**. They"}
+{"type":"text","text":"describe candidate continuations, not future-confirmed lengths of actual words."}
+{"type":"text","text":"Some continuations are wrong; the diagnostic charges their losses rather than"}
+{"type":"text","text":"discarding them after observing the target."}
+{"type":"break"}
+{"type":"text","text":"The scan performs 11,854,920 donor examinations and 9,773,240 explicit byte"}
+{"type":"text","text":"comparisons, plus 57,078,792 pairing-loop checks. Of 74,240 raw-prefix match"}
+{"type":"text","text":"incidences, 71,116 fail modeled-coordinate compatibility. These are repeated"}
+{"type":"text","text":"donor/event checks, not unique words. The diagnostic recomputes selection and"}
+{"type":"text","text":"serializes reference state; it is not an optimized index benchmark."}
+{"type":"break"}
+{"type":"text","text":"At most 64 frozen records per role were retained; the largest serialized original"}
+{"type":"text","text":"state inspected was 6,318 bytes. That number excludes duplicate frozen pools,"}
+{"type":"text","text":"dictionary, allocator overhead, trace buffers and other process memory."}
+{"type":"text","text":"The [guard](../run_logs/adaptive/20260920T185146Z_aebb847936.resources/guard.json)"}
+{"type":"text","text":"records a 224,030,720-byte cgroup peak including compilation and 5,545,984 peak"}
+{"type":"text","text":"allocated scratch bytes. CPU 2 was assigned under a 1 GiB memory, 128 MiB scratch,"}
+{"type":"text","text":"240-second job envelope. All guard flags are false and cleanup is complete."}
+{"type":"text","text":"Shared-host diagnostic timing supplies no prize qualification."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Acceptance and stopping decision"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Four targeted pytest tests pass, including native undefined-behavior checks,"}
+{"type":"text","text":"  prospective donor selection, complete-emission boundaries and the existing"}
+{"type":"text","text":"  relational state/posterior fixtures."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The explicit native CI group passes all 14 tests with this fixture included;"}
+{"type":"text","text":"  [the check receipt](../operations/evidence/fx2_donor_coverage_20260920_tests.json)"}
+{"type":"text","text":"  binds the commands and changed test sources."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The 250,000-byte raw inverse and retained original introduced-state witnesses"}
+{"type":"text","text":"  match exactly. Original accumulated costs agree within the declared 1e-6-bit"}
+{"type":"text","text":"  floating-point tolerance; this is not a claim of bit-identical floating sums."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Replaying twice produces identical measurements, event ledgers and state files."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"All 46 original output-manifest artifacts were rehashed. An independent Python"}
+{"type":"text","text":"  summation checks all 1,178 ledger rows against retained trace probabilities and"}
+{"type":"text","text":"  truths, recomputes the conditional costs, and confirms the overlapping sets."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A canonical terminal index and one diagnostic run-ledger row are published."}
+{"type":"text","text":"  Archive bytes, package bytes, compression roundtrip and prize score remain null."}
+{"type":"break"}
+{"type":"text","text":"The frozen discriminator required at least 256 bits of prospective parent cost"}
+{"type":"text","text":"and an all-pool distribution beating both parent and early control. Neither"}
+{"type":"text","text":"condition passes. The 256-bit cutoff is an explicit planning threshold, not an"}
+{"type":"text","text":"information-theoretic impossibility result."}
+{"type":"break"}
+{"type":"text","text":"**Stop this particular transfer before implementing another native predictor.**"}
+{"type":"text","text":"Preserve both imports as implementation references and keep the broader relation"}
+{"type":"text","text":"hypothesis open. A partial modeled-codeword signal, different representation or"}
+{"type":"text","text":"other relationship would require a separately justified experiment; none is"}
+{"type":"text","text":"selected here. The 96M target and 95M stretch are unchanged, and Gamma's verified"}
+{"type":"text","text":"full-corpus score remains unknown."}
+{"type":"break"}
+{"type":"field","key":"Component intent is preserved","space":" ","value":"the new adapter owns analysis policy and uses"}
+{"type":"text","text":"existing execution, closure and publication services. The source charter now"}
+{"type":"text","text":"explicitly includes adapter-owned native diagnostics while preserving execution"}
+{"type":"text","text":"and lifecycle authority. The coverage fixture is included in the explicit native"}
+{"type":"text","text":"CI group. It changes no codec. Revalidation uses the existing entrance:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/research_contracts.py operations/adaptive/reflections/20260920T185146Z_aebb847936.json"}
+{"type":"code","text":"python3 tools/record_driver_result.py fx2_donor_coverage250k_q0_v1 --terminal-index results/fx2_donor_coverage250k_q0_v1/terminal-index.json --check"}
+{"type":"endCode","marker":"```"}

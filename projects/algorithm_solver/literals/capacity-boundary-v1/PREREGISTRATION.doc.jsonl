@@ -1,0 +1,84 @@
+{"type":"document","version":1,"sha256":"f2d1e888746e170e47486e05943e63a891f7fab6603a82a418ae9a29b6738c49","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Pre-registration: cheap checks against the flow method on unseen projects near 64 characters"}
+{"type":"break"}
+{"type":"text","text":"Committed on 2026-11-22 (UTC), before any method was run on the nine corpora below. Only their sizes were"}
+{"type":"field","key":"measured","space":" ","value":"files, bytes, alphabet and the number of eligible occurrences."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"A grid of 64 keys has room for 64 dictionary entries. For a project that uses more than 64 distinct"}
+{"type":"text","text":"characters, one key per character does not fit. Shared fragments can still make it fit. Which method tells"}
+{"type":"text","text":"you, how fast, and does the answer change which grid you would build?"}
+{"type":"break"}
+{"type":"text","text":"This says nothing about how many presses a grid takes to use. That is a separate comparison."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Corpora"}
+{"type":"break"}
+{"type":"text","text":"Chosen by the seeded rule in `select_corpora.py` from four public repositories at pinned commits. A corpus"}
+{"type":"field","key":"is four files of one language from one directory. Rule","space":" ","value":"witness rule, threshold 2; the four files are the"}
+{"type":"text","text":"programs. Directories used by the earlier independent evaluation are excluded."}
+{"type":"break"}
+{"type":"columns","cells":[" Corpus "," Repository "," Directory "," Bytes "," Alphabet "," Eligible occurrences "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" JS-1 "," doppler "," `src/inference/tokenizers` "," 3,844 "," 69 "," 30,833 "]}
+{"type":"row","cells":[" JS-2 "," doppler "," `src/config/schema/platform` "," 3,446 "," 66 "," 117,084 "]}
+{"type":"row","cells":[" JS-3 "," fawn "," `bench/external-projects/wgsl-fns` "," 2,517 "," 70 "," 94,337 "]}
+{"type":"row","cells":[" PY-1 "," fawn "," `runtime/c/compiler/independent_tests_m5` "," 4,840 "," 69 "," 59,542 "]}
+{"type":"row","cells":[" PY-2 "," gamma "," `tools` "," 3,894 "," 69 "," 58,785 "]}
+{"type":"row","cells":[" PY-3 "," fawn "," `runtime/c/compiler/independent_tests_m10/postdisclosure` "," 5,892 "," 68 "," 2,522,013 "]}
+{"type":"row","cells":[" C-1 "," gamma "," `projects/enwiki9/results/fx2_expert_confirm1m_v1/work/P/src/mixer` "," 3,307 "," 69 "," 25,241 "]}
+{"type":"row","cells":[" C-2 "," gamma "," `projects/enwiki9/results/fx2_weight_native_fixture50051_q0_v1/work/source/external/fx2-cmix-transformer-v1/src/coder` "," 2,500 "," 67 "," 65,129 "]}
+{"type":"row","cells":[" C-3 "," fawn "," `runtime/c/compiler/targets/metal/tests/host` "," 3,848 "," 70 "," 41,389 "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The rule asked for four corpora per language. Nine exist under its limits."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every alphabet is above 64, so one key per character fits none of them."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The first run of the rule chose two corpora that duplicated others. A no-shared-file condition was added,"}
+{"type":"text","text":"  before any method was run. It is stated in the script."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The rule's author also wrote the methods. The rule is mechanical and can be rerun from the pins."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Methods, under identical entry rules"}
+{"type":"break"}
+{"type":"columns","cells":[" Method "," What it returns "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" Cheap checks "," Forced single characters and the rank of the forced blocks: a lower bound. Recomputed by `evaluate.py`. "]}
+{"type":"row","cells":[" Shipped diagnostic "," `capacity-diagnostic-v1/diagnostic.py` at budget 64: `IMPOSSIBLE`, `FEASIBLE` or `UNRESOLVED`. "]}
+{"type":"row","cells":[" Flow method "," The flow formulation of Canzar et al. (2012) on a general solver: a linear program for a lower bound, an integer program for a dictionary. "]}
+{"type":"break"}
+{"type":"text","text":"The flow method here is a reimplementation of the published formulation on HiGHS. It is not the authors'"}
+{"type":"text","text":"software and does not use their Lagrangian search."}
+{"type":"break"}
+{"type":"text","text":"Limits, fixed here: 600 seconds per linear program and per integer program; 900 seconds for the diagnostic."}
+{"type":"text","text":"Above 500,000 eligible occurrences the linear program is not attempted and the dictionary search uses only"}
+{"type":"text","text":"entries of at most 40 characters. PY-3 is over that limit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What counts as an answer"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Lower bound:** forced single characters, block rank, or a stored certificate checked in exact fractions."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Upper bound:** the alphabet, or a stored dictionary replayed against the frozen bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Fits 64:** a replayed dictionary of at most 64 entries. **Does not fit:** a lower bound above 64."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**The grid decision changes** when the alphabet is above 64 and the project fits."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A solver's claim of optimality is recorded and not used."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B1.** Block rank equals the minimum on every corpus whose minimum is established."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B2.** The flow method establishes the minimum on at least 7 of the 8 corpora under the size limit."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B3.** Between 2 and 4 of the 9 corpora fit 64 entries, and JS-2 is one of them."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B4.** Every corpus shown not to fit is certified by block rank alone. No corpus shown to fit is"}
+{"type":"text","text":"  certified by the cheap checks or by the shipped diagnostic; each needs a dictionary from the search."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B5.** The cheap checks take under 1 second on every corpus. The flow method takes at least 50 times as"}
+{"type":"text","text":"  long on every corpus it finishes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B6.** The alphabet exceeds the minimum by 1 to 8 on every corpus whose minimum is established."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Proved claims. A violation means a checker is wrong, and work stops."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A stored certificate is valid and no lower bound exceeds the size of a replayed dictionary."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A stored dictionary has only eligible entries and spells every file byte for byte."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What was known when this was written"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"On the two C corpora settled in `capacity-complexity-v1`, block rank was exact (61 and 65) and the alphabet"}
+{"type":"text","text":"  exceeded the minimum by 3 and 2."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The runner was tried on those two corpora only: 12 and 45 seconds for the flow method, 0.03 and 0.06"}
+{"type":"text","text":"  seconds for the cheap checks."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Nothing was run on the nine corpora above."}

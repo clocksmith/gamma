@@ -1,0 +1,197 @@
+{"type":"document","version":1,"sha256":"572681dc1a579a517edd172154500733aa7ed30c6926e4530e2da973d2c67103","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item 66: price every entry across all source paths"}
+{"type":"break"}
+{"type":"text","text":"Mathematical-only draft, 2026-10-24. This is a separate refinement of the"}
+{"type":"text","text":"character-fraction certificate, not an item63 owner-price implementation or"}
+{"type":"field","key":"measurement. Component intent is preserved","space":" ","value":"exact allowed substrings, complete"}
+{"type":"text","text":"paid dictionary cardinality, fixed source geometry and existing M1 gates remain"}
+{"type":"text","text":"unchanged. No private input, source changes, qualification, corpus experiment,"}
+{"type":"text","text":"price-grid fitting or scalable kernel is authorized by these files."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed objects and target"}
+{"type":"break"}
+{"type":"text","text":"Fix nonempty finite source strings indexed by distinct source IDs, a global set"}
+{"type":"text","text":"of banned exact strings, and every allowed occurrence `(source,start,end)` of"}
+{"type":"text","text":"every nonempty substring. A banned string has no allowed occurrences anywhere,"}
+{"type":"text","text":"including when it occurs inside another source. Let `q_o` be a nonnegative"}
+{"type":"text","text":"integer for **every** allowed occurrence, including those with zero penalty."}
+{"type":"text","text":"The input must contain exactly these occurrences; missing, fake, banned,"}
+{"type":"text","text":"negative or boolean values are rejected."}
+{"type":"break"}
+{"type":"text","text":"A dictionary contains at most B distinct paid strings. Each source has one"}
+{"type":"text","text":"complete forward path using its entries. Paths cannot use a particular source"}
+{"type":"text","text":"occurrence twice. Distinct source IDs count separately even when their strings"}
+{"type":"text","text":"are identical. An entry can occur many times in one source and across sources."}
+{"type":"text","text":"All these possible occurrences count, including overlapping occurrences that"}
+{"type":"text","text":"cannot simultaneously lie on a path."}
+{"type":"break"}
+{"type":"text","text":"Write Q for the total original q penalty of the chosen paths. As in the prior"}
+{"type":"text","text":"certificate, fix positive integer D and define"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"F = 10 C - N"}
+{"type":"code","text":"L = sum_p min_complete_path sum_o [D * (9 if length(o)=1 else -1) + q_o]."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Thus `L <= D*F + Q` for any dictionary and its covering paths. A bound `Q <= T`"}
+{"type":"text","text":"implies `F >= ceil((L-T)/D)`. Integer ceiling is `-(-(L-T)//D)`, including for"}
+{"type":"text","text":"negative numerators. No dictionary, path or coverage witness follows merely"}
+{"type":"text","text":"from a positive lower bound; an empty dictionary class also satisfies it"}
+{"type":"text","text":"vacuously. The tiny oracle requires the unrestricted allowed graph to cover"}
+{"type":"text","text":"all sources, but does not assume that B entries can do so."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Global multiplicity lemma"}
+{"type":"break"}
+{"type":"text","text":"For every occurring allowed entry e let"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"m_e = number of ALL allowed occurrences of e across ALL source IDs"}
+{"type":"code","text":"      (shared and one-owner, overlapping and zero-q occurrences included)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For a nonnegative integer price lambda, define"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"a_e(lambda) = floor(lambda / m_e)"}
+{"type":"code","text":"r_o(lambda) = max(q_o - a_e(lambda), 0)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For each source p, `R_p(lambda)` is the maximum sum of residual penalties on"}
+{"type":"text","text":"any nonoverlapping set of allowed arcs, with free skips. It includes every"}
+{"type":"text","text":"allowed entry, not just one-owner entries or highly ranked entries. Free skips"}
+{"type":"text","text":"relax the requirement to cover; they do not provide free encoding actions."}
+{"type":"break"}
+{"type":"text","text":"For a fixed dictionary and all its chosen source paths, let `U_e` be the set"}
+{"type":"text","text":"of used occurrences of e. It is a subset of the m_e allowed occurrences. Then"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"sum_{o in U_e} [q_o-r_o(lambda)]"}
+{"type":"code","text":"  = sum_{o in U_e} min(q_o, a_e(lambda))"}
+{"type":"code","text":" <= |U_e| * a_e(lambda)"}
+{"type":"code","text":" <= m_e * floor(lambda/m_e)"}
+{"type":"code","text":" <= lambda."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Summing over selected entries removes at most `lambda * |dictionary|`, which"}
+{"type":"text","text":"is at most `lambda * B` since lambda is nonnegative. The used residuals in each"}
+{"type":"text","text":"source form a permissible nonoverlapping schedule. Consequently"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"Q <= G(lambda) = lambda * B + sum_p R_p(lambda)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The entry charge is paid **once globally**, not once per source. In particular,"}
+{"type":"text","text":"using within-source multiplicity for a shared entry can undercharge removal."}
+{"type":"text","text":"Replacing floor with ceiling can also violate the bound. The chosen protocol"}
+{"type":"text","text":"counts all allowed occurrences; it is sufficient without claiming that this is"}
+{"type":"text","text":"the only mathematically possible safe denominator. An entry with no allowed"}
+{"type":"text","text":"occurrences contributes no used penalty and needs no division. Unused entries"}
+{"type":"text","text":"still consume paid dictionary capacity; ignoring them in the removal sum does"}
+{"type":"text","text":"not grant free slots. Unused or nonoccurring dictionary entries can be dropped"}
+{"type":"text","text":"without changing any chosen path and without increasing cardinality. Therefore"}
+{"type":"text","text":"exhaustive tests over occurring allowed words cover every useful dictionary;"}
+{"type":"text","text":"the original lambda*B bound remains valid even if unused entries are retained."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Finite prices and explicit baseline combination"}
+{"type":"break"}
+{"type":"text","text":"Supply a finite sorted distinct family Lambda of nonnegative integer prices"}
+{"type":"text","text":"including zero. The theorem oracle evaluates exactly that family, with no"}
+{"type":"text","text":"adaptive additions, tuning or grid search. Since every price bounds the same Q,"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"G = min_{lambda in Lambda} G(lambda)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"is valid. Ties choose the smaller price only to make the receipt deterministic."}
+{"type":"text","text":"At zero, the new bound is the sum of **all-entry** maximum schedules. It is not"}
+{"type":"text","text":"the item57 owner/shared allocation and is not the item63 owner-price bound."}
+{"type":"text","text":"There is no equality or universal domination claim for zero price or for the"}
+{"type":"text","text":"uncombined global family."}
+{"type":"break"}
+{"type":"text","text":"If an existing certificate T_old bounds the same Q for the same fixed q,"}
+{"type":"text","text":"allowed geometry and feasible dictionary class, `min(T_old,G)` is safe. The"}
+{"type":"text","text":"prototype computes the unchanged tiny item57 certificate and, for every"}
+{"type":"text","text":"one-owner budget k, returns"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"T66(k) = min(T57(k), G)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The global bound applies to all B-entry dictionaries, so it also applies to the"}
+{"type":"text","text":"subclass with at most k one-owner entries. This explicit minimum establishes"}
+{"type":"text","text":"weak domination of item57. It does not require assuming G itself dominates"}
+{"type":"text","text":"item57 or item63. Combining with another valid same-q bound, including item60"}
+{"type":"text","text":"or item63, is mathematically safe but is not silently performed by this API."}
+{"type":"text","text":"Different q systems cannot have their Q charges mixed; independently valid"}
+{"type":"text","text":"lower bounds could instead be compared as lower bounds."}
+{"type":"break"}
+{"type":"text","text":"The k curve remains nondecreasing in charge and nonincreasing in lower bound,"}
+{"type":"text","text":"as inherited57 charges are nondecreasing and G is constant in k. A negative"}
+{"type":"text","text":"bound is inconclusive about the character gate, not a violating dictionary."}
+{"type":"text","text":"A finite price family need not span a penalty range to be valid; range adequacy"}
+{"type":"text","text":"would be a separate diagnostic, not an assumption in this proof."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Strict covering examples"}
+{"type":"break"}
+{"type":"text","text":"These are supplied fixed-q mathematical examples, not q53 instances, optimized"}
+{"type":"text","text":"potentials or corpus measurements. Attainment is asserted only where an"}
+{"type":"text","text":"explicit dictionary and path calculation establishes it below."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Positive price improves the new zero-price bound.** One source `abab`,"}
+{"type":"text","text":"   whole source banned, B=1. Give q=10 only to occurrences `(0,1)` (`a`),"}
+{"type":"text","text":"   `(1,3)` (`ba`) and `(3,4)` (`b`), and zero to every other allowed arc."}
+{"type":"text","text":"   Prices `[0,2]` give charges30 and28. The entry `ab` covers the source."}
+{"type":"text","text":"   Item57 already gives10, so the combined result stays10; this is not a gain"}
+{"type":"text","text":"   over item57."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Zero price alone can improve item57.** Two separate sources `abc`, whole"}
+{"type":"text","text":"   source banned, B=2. Give q=10 to every `ab` and `bc` occurrence, zero"}
+{"type":"text","text":"   elsewhere. All entries are shared. Item57's charge is40, while the global"}
+{"type":"text","text":"   zero-price charge is20 because the two positive arcs overlap in each"}
+{"type":"text","text":"   source. Dictionary `{a,bc}` covers both and has Q=20. With D=3 the resulting"}
+{"type":"text","text":"   integer bound is16, exactly the example's F; this invented identity is not"}
+{"type":"text","text":"   an M1 or corpus result."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Positive price can improve both item57 and item60.** Two separate sources"}
+{"type":"text","text":"   `aaabaaab`, whole source banned, B=1. Give q=10 to every `aa` occurrence,"}
+{"type":"text","text":"   q=5 to every `b` occurrence, and zero elsewhere. Global counts are"}
+{"type":"text","text":"   `m_aa=8`, `m_b=4`. Item57 gives80. Both item60 and the new zero-price bound"}
+{"type":"text","text":"   give60. At lambda16 the residuals are8 for `aa` and1 for `b`; each source's"}
+{"type":"text","text":"   maximum residual schedule has value18. Thus the new charge is"}
+{"type":"text","text":"   `16 + 18 + 18 = 52`, strictly below both baselines. The single entry `aaab`"}
+{"type":"text","text":"   covers each source twice, with Q=0. L=-6 at D=1, so the resulting lower"}
+{"type":"text","text":"   bound is -58: strict improvement, still no positive certificate. The"}
+{"type":"text","text":"   unchanged tiny item60 oracle explicitly confirms its charge60. This is an"}
+{"type":"text","text":"   example-specific comparison, not universal domination of item60 by G."}
+{"type":"break"}
+{"type":"text","text":"Conversely, with two separate `ab` sources, no bans, B=1, q=1 on every singleton"}
+{"type":"text","text":"and zero otherwise, the zero-price global charge4 exceeds item57's2. The whole"}
+{"type":"text","text":"entry `ab` covers. This tests why the baseline minimum must be explicit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Prototype and independent exhaustive checks"}
+{"type":"break"}
+{"type":"text","text":"`proof.certificate(texts,banned,q,lambdas,capacity=256,denominator=1)` enumerates"}
+{"type":"text","text":"the complete tiny allowed graph and global counts. It evaluates residual"}
+{"type":"text","text":"interval scheduling by end-position dynamic programming, with a free-skip"}
+{"type":"text","text":"transition at every position. It returns all occurrence rows/residuals,"}
+{"type":"text","text":"list-indexed price schedules and caps, each price's charge and ceiling, the"}
+{"type":"text","text":"selected global bound, the inherited57 certificate and combined k rows."}
+{"type":"text","text":"List-indexed prices avoid introducing integer dictionary-key axes. This is"}
+{"type":"text","text":"not a corpus representation or a resource-qualified execution path."}
+{"type":"break"}
+{"type":"text","text":"The only implementation dependency is the unchanged item57 **tiny** proof"}
+{"type":"text","text":"oracle for L and its baseline bound. The new global counts and scheduling do"}
+{"type":"text","text":"not call item63. Tests separately enumerate every allowed nonoverlapping"}
+{"type":"text","text":"interval schedule, every dictionary up to B, and every joint choice of complete"}
+{"type":"text","text":"paths for every covering dictionary. They verify the per-entry removal lemma,"}
+{"type":"text","text":"all residual schedule positions, every price charge, the global minimum,"}
+{"type":"text","text":"combined weak duality, exact positive and negative ceilings, and complete"}
+{"type":"text","text":"unrestricted shortest paths. The explicit item60 oracle is an additional"}
+{"type":"text","text":"comparison in the third example, not a production dependency."}
+{"type":"break"}
+{"type":"text","text":"Seven focused tests passed in0.126 seconds. They include the three distinct"}
+{"type":"text","text":"strictness examples, twelve deterministic random tiny two-source populations,"}
+{"type":"text","text":"shared overlapping/zero-q counts, global bans, iterator normalization, unsafe"}
+{"type":"text","text":"ceil/local-count counterexamples, empty B=0 classes, and rejected missing/fake/"}
+{"type":"text","text":"banned/bool/negative inputs and optimized Python. Both files compile/import."}
+{"type":"text","text":"The tests do not establish corpus runtime, scalability, qualification, a"}
+{"type":"text","text":"positive full256 certificate, or a dictionary witness. No frozen ancestor or"}
+{"type":"text","text":"item63 file changed. No private inputs, pins, measurement or Git action occurred."}

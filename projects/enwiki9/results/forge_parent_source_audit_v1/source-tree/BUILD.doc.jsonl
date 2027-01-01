@@ -1,0 +1,56 @@
+{"type":"document","version":1,"sha256":"697fea806a241dc5a8666b25b6afaef1937797b5a527cec6c891f91abd663f77","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"BUILD — exact reproduction of the submitted binaries"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Toolchain (as used for the submitted build)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Ubuntu 24.04.4 LTS, kernel 6.17.0-35-generic, x86_64"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"clang++ 17.0.6 (Ubuntu), llvm-profdata-17 (PGO)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"upx 4.2.2 (`upx-ucl`)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"GNU make"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact candidate build"}
+{"type":"break"}
+{"type":"text","text":"The build script `build_and_construct_comp.sh` defaults to a different"}
+{"type":"text","text":"baseline configuration. From the source-directory root, the submitted"}
+{"type":"text","text":"candidate was built with this environment:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"export EXTRA_CFLAGS_DEFINES='-DFX3_LSTM_CELLS=300 -DFX3_LAYER1_LR=0.0001 -DFX3_LSTMEX_BIT_HINT_SCALE=256 -DFX3_LAYER1_BYTE_MIXER_INPUT_SCALE=0 -DFX3_ENABLE_FXCM_V26=1 -DFX3_FXCM_V26_GROUP_MASK=23 -DFX3_FXCM_V26_AUX_MASK=1 -DFX3_FXCM_V26_COMPACT_OUTPUTS=1 -DFX3_FXCM_V26_AUDIT_INPUT_COUNT=1 -DARCHIVE9_DYNAMIC_SPLIT_HEADER -DFX3_ENABLE_HEAP_THP_ADVISE=0 -DFX3_ENABLE_ANON_THP_ADVISE=1'"}
+{"type":"code","text":"export FX3_FINAL_CFLAGS_DEFINES='-UFX3_LSTM_CELLS -DFX3_LSTM_CELLS=270'"}
+{"type":"code","text":"export FX3_UPX_MODE=9"}
+{"type":"code","text":"FX3_SEED=923 FX3_UPDATE_LIMIT=3000 bash ./build_and_construct_comp.sh"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The seemingly redundant LSTM definitions are intentional and reproduce the"}
+{"type":"field","key":"recorded compiler command","space":" ","value":"the inherited v26 configuration first supplies"}
+{"type":"text","text":"300 cells, then `FX3_FINAL_CFLAGS_DEFINES` replaces that value with the"}
+{"type":"text","text":"effective candidate value of 270. Do not simplify this sequence when trying"}
+{"type":"text","text":"to reproduce the recorded build."}
+{"type":"break"}
+{"type":"text","text":"The build performs PGO (`prof_gen` -> training run -> `prof_use`) and packs"}
+{"type":"text","text":"the final binary with `upx-ucl -9`. The authoritative machine-readable build"}
+{"type":"text","text":"record is `build-manifest.tsv`; the exact expanded compiler commands are in"}
+{"type":"text","text":"`canonical-build.log`, both in the same directory as this file. These two"}
+{"type":"text","text":"files contain the candidate markers `group_mask=23`, `aux_mask=1`, and"}
+{"type":"text","text":"`effective_lstm_cells=270`."}
+{"type":"break"}
+{"type":"text","text":"The files `build.log`, `build-fixed.log`, their stderr companions, and"}
+{"type":"text","text":"`docs/canonical-build-historical-full-v26.log` are retained historical build"}
+{"type":"text","text":"records. They are not the canonical provenance for this submission."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reproducibility notes (honest)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The recorded canonical build produced the submitted wrapper byte-for-byte:"}
+{"type":"text","text":"  `candidate_wrapper_bytes=462290`,"}
+{"type":"text","text":"  `candidate_wrapper_sha256=d11595b6...88294fd`. `build-manifest.tsv` also"}
+{"type":"text","text":"  binds the cumulative source patch as"}
+{"type":"text","text":"  `source_patch_sha256=d19eed8e...dcaa0`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The makefile uses `-march=native` by default. Bit-identical binary"}
+{"type":"text","text":"  reproduction therefore requires the same microarchitecture (Comet Lake);"}
+{"type":"text","text":"  `COREI7=1` (`-march=corei7`) is provided as a portable alternative and is"}
+{"type":"text","text":"  the recommended setting for verification machines. Functional behaviour"}
+{"type":"text","text":"  (compression output) is architecture-independent; the canonical-build log"}
+{"type":"text","text":"  documents the exact flags used for the submitted binary."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"PGO profiles introduce build nondeterminism across environments; the"}
+{"type":"text","text":"  authoritative binary identity is the shipped `cmix`/`archive9` pair and"}
+{"type":"text","text":"  their SHA-256 values, not a re-build hash."}

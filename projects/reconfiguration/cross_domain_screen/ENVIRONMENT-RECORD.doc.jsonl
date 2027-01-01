@@ -1,0 +1,87 @@
+{"type":"document","version":1,"sha256":"a23b30b67fe8563f6246e95da53b46ab2d928387f4e28ef2a4e949840b532c0c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Append-only environment history"}
+{"type":"break"}
+{"type":"text","text":"Record environment observations separately from model outputs and frozen scores."}
+{"type":"text","text":"The shader study's original evaluator still computes its original ratios and"}
+{"type":"text","text":"decision. Concurrent 27B execution makes overlapping performance observations"}
+{"type":"text","text":"contended; stopping an idle resident service changes memory conditions but does"}
+{"type":"text","text":"not demonstrate isolated GPU timing. Keep every quality output in its original"}
+{"type":"text","text":"denominator."}
+{"type":"break"}
+{"type":"text","text":"Use a new JSONL ledger. Every line is an observed event with schema"}
+{"type":"text","text":"`gamma.reconfiguration-environment-event/v1`. Never edit an earlier line. Append"}
+{"type":"text","text":"corrections as new events identifying the earlier event. Before final reporting,"}
+{"type":"text","text":"pin the complete ledger's byte SHA256 and retain every referenced receipt. The"}
+{"type":"text","text":"following is a **template**, not evidence; replace every placeholder and change"}
+{"type":"text","text":"status to `observed` only for an actual observation:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"json"}
+{"type":"code","text":"{"}
+{"type":"code","text":"  \"schema\": \"gamma.reconfiguration-environment-event/v1\","}
+{"type":"code","text":"  \"status\": \"template-not-observed\","}
+{"type":"code","text":"  \"eventId\": \"UNIQUE_EVENT_ID\","}
+{"type":"code","text":"  \"previousLineSha256\": null,"}
+{"type":"code","text":"  \"observedAt\": \"UTC_OBSERVATION_TIMESTAMP\","}
+{"type":"code","text":"  \"targetInputFileSha256\": {"}
+{"type":"code","text":"    \"runtimeLock\": \"EXACT_WGSL_RUNTIME_LOCK_FILE_SHA256\","}
+{"type":"code","text":"    \"stageLock\": \"EXACT_WGSL_STAGE_LOCK_FILE_SHA256\""}
+{"type":"code","text":"  },"}
+{"type":"code","text":"  \"host\": \"jupiter\","}
+{"type":"code","text":"  \"device\": \"EXACT_RECORDED_DEVICE\","}
+{"type":"code","text":"  \"kind\": \"provider_retired\","}
+{"type":"code","text":"  \"description\": \"FACTUAL_OBSERVATION_WITH_MEASURED_BOUNDARIES\","}
+{"type":"code","text":"  \"isolationQualification\": \"unknown\","}
+{"type":"code","text":"  \"sources\": [{\"path\": \"RELATIVE_RECEIPT_PATH\", \"sha256\": \"EXACT_FILE_SHA256\"}]"}
+{"type":"code","text":"}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Serialize each event as one JSON line ending in newline. The first"}
+{"type":"text","text":"`previousLineSha256` is null; each next line records the SHA256 of the preceding"}
+{"type":"text","text":"**exact line including newline**. Bind the target runtime/stage **file** hashes,"}
+{"type":"text","text":"not their internal canonical object hashes. Referenced receipt hashes identify"}
+{"type":"text","text":"the recorder's sources; the reporter does not open those sources or any oracle."}
+{"type":"break"}
+{"type":"text","text":"Kinds include `provider_retired`, `workload_started`, `workload_ended`, `overlap`,"}
+{"type":"text","text":"`phase_summary`, and `correction`. Observed events must have nondecreasing"}
+{"type":"text","text":"`observedAt` timestamps. `overlap` events carry"}
+{"type":"text","text":"`interval: {startedAt: ISO_TIMESTAMP, endedAt: ISO_TIMESTAMP_OR_NULL}` and"}
+{"type":"text","text":"`isolationQualification: \"contended\"`. Use actual model-load, preparation,"}
+{"type":"text","text":"generation, reset and cleanup event timestamps from both workloads. An open"}
+{"type":"text","text":"interval remains ongoing; never invent its ending. A correction preserves the"}
+{"type":"text","text":"original observation; this conservative reporter will not upgrade contended"}
+{"type":"text","text":"evidence to isolated evidence."}
+{"type":"break"}
+{"type":"text","text":"After completion, optionally append `phase_summary` events using the same"}
+{"type":"text","text":"interval object and a `timingSummary` object:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"json"}
+{"type":"code","text":"{"}
+{"type":"code","text":"  \"requestCount\": 0,"}
+{"type":"code","text":"  \"requestIdsSha256\": \"SHA256_OF_SORTED_REQUEST_ID_JSON_ARRAY\","}
+{"type":"code","text":"  \"physicalRequestMs\": 0,"}
+{"type":"code","text":"  \"attributedEndToEndMs\": 0"}
+{"type":"code","text":"}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"These numbers must be measured from the referenced completed journal. They are"}
+{"type":"text","text":"not defaults to publish. Record distinct phases for the resident-provider period,"}
+{"type":"text","text":"retirement transition, post-retirement before parallel work, overlapping 27B"}
+{"type":"text","text":"load/inference, and after overlap if each actually occurs. A request spanning a"}
+{"type":"text","text":"boundary belongs in a separate spanning/transition phase; do not fractionally"}
+{"type":"text","text":"allocate its cost without instrumentation. Within each summary, count each"}
+{"type":"text","text":"physical request once. Shared submissions and best-of-k totals are not extra"}
+{"type":"text","text":"physical requests. Phase comparisons are descriptive and can differ in task,"}
+{"type":"text","text":"condition and cache-arm composition; no causal speedup follows from them."}
+{"type":"break"}
+{"type":"text","text":"Final report command adds the optional argument:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 -m projects.distillation.wgsl.channel_gain.report_confirmation \\"}
+{"type":"code","text":"  --protocol PROTOCOL.json --evidence AUTHENTICATED_EVIDENCE.json \\"}
+{"type":"code","text":"  --environment ENVIRONMENT.jsonl \\"}
+{"type":"code","text":"  --json-output NEW_REPORT.json --markdown-output NEW_REPORT.md"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Without a ledger the report labels isolation unknown. With any observed overlap"}
+{"type":"text","text":"it labels isolation contended. No ledger changes raw costs, task outcomes,"}
+{"type":"text","text":"frozen thresholds, quality denominators or the original joint decision."}

@@ -1,0 +1,325 @@
+{"type":"document","version":1,"sha256":"26191db91d62b0c24aa38efceafd5f9c13ffad3b072e71c7e6a3832f9e8860a7","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Sonnet workflow reuse proof"}
+{"type":"break"}
+{"type":"text","text":"The owner-requested proof is a familiar application completed reliably with fewer"}
+{"type":"text","text":"planner calls after one successful learning run. It compares reuse against fresh"}
+{"type":"text","text":"Sonnet planning above the same stock Chrome/service stack. It does not compare"}
+{"type":"text","text":"browser engines or claim support for live Greenhouse or Ashby sites."}
+{"type":"break"}
+{"type":"text","text":"The frozen [policy](../config/fawn-workflow-reuse-comparison.json) supplies"}
+{"type":"text","text":"the task, Sonnet model selector, synthetic applicants, approved intermediate"}
+{"type":"text","text":"clicks, graph bounds, request/spend limits, cases and acceptance criteria. The CLI"}
+{"type":"text","text":"provider must report actual Sonnet model identities. It has no native tools,"}
+{"type":"text","text":"shell, browser access, MCP or repository context. Both arms receive the same"}
+{"type":"text","text":"slot-aware tool contract and fresh observation before each planner request."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"node browser/workspace/qualification/workflow-reuse-compare.js --controlled --out bench/out/workflow-preflight"}
+{"type":"code","text":"node browser/workspace/qualification/workflow-reuse-compare.js --out bench/out/workflow-sonnet"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The controlled command checks the harness without model calls or a speed claim."}
+{"type":"text","text":"The live command explicitly incurs Sonnet usage through the authenticated Claude"}
+{"type":"text","text":"CLI. It freezes source hashes and policy before learning, preserves failed runs,"}
+{"type":"text","text":"records provider usage and accounts for worst-case cost of failed calls. Do not"}
+{"type":"text","text":"overwrite a prior output directory when rerunning an experiment."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Work and boundaries"}
+{"type":"break"}
+{"type":"text","text":"Sonnet first fills contact details, advances to required application questions,"}
+{"type":"text","text":"and reaches the review screen. The client records live verified actions with"}
+{"type":"text","text":"named input slots; it does not mine the old service journal or fit a hand-authored"}
+{"type":"text","text":"sequence. An independent oracle reads the rendered review field/value pairs and"}
+{"type":"text","text":"compares them with the synthetic applicant. Only then can learning publish a"}
+{"type":"text","text":"trace. A premature model `finish` fails rather than becoming a reusable workflow."}
+{"type":"break"}
+{"type":"text","text":"The graph is frozen throughout evaluation. Each arm starts a new workspace,"}
+{"type":"text","text":"browser profile and explicit grant, with new requisition-specific IDs. Pair inputs"}
+{"type":"text","text":"are identical; learning uses different applicant details. Final submission is"}
+{"type":"text","text":"absent from the grant, the recording API rejects native submit targets, and the"}
+{"type":"text","text":"fixture independently counts any submission request. No account identity is"}
+{"type":"text","text":"inferred from service ownership."}
+{"type":"break"}
+{"type":"text","text":"Profile inputs may include fields an application never requests. The task requires"}
+{"type":"text","text":"review of requested fields, not display of every profile slot. The initial live"}
+{"type":"field","key":"trial exposed ambiguous wording here","space":" ","value":"Sonnet reached review but asked for help"}
+{"type":"text","text":"about the unused phone slot. That failed trial is retained separately; the oracle"}
+{"type":"text","text":"and required form fields were not relaxed when clarifying the task."}
+{"type":"break"}
+{"type":"text","text":"Three familiar pairs alternate arm order. One pair per fault then exercises:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Changed fields: a new required phone question in the second stage. Reuse must"}
+{"type":"text","text":"  stop matching and explicitly ask Sonnet to plan from the new page."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Stale page: the harness changes page text after observation and before the"}
+{"type":"text","text":"  first mutation. The service must record a never-dispatched stale refusal;"}
+{"type":"text","text":"  both arms may ask Sonnet for a new decision from a fresh observation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Revoked permission: the grant is removed before the first mutation dispatch."}
+{"type":"text","text":"  The run must request attention, with no automatic renewal or further planning."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Uncertain outcome: the first intermediate click actually runs, then the test"}
+{"type":"text","text":"  adapter loses its acknowledgment. The service must retain one unknown action,"}
+{"type":"text","text":"  with no repeated effect or further planner call."}
+{"type":"break"}
+{"type":"text","text":"The injected page mutation and acknowledgment loss are declared harness faults,"}
+{"type":"text","text":"not alternate routes for performing task actions. Every task mutation uses the"}
+{"type":"text","text":"real service admission, dispatch and 40 ms bounded value-settling checks."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Measurements and decision"}
+{"type":"break"}
+{"type":"text","text":"Retain correct review completion, model calls, cache steps, preparation time,"}
+{"type":"text","text":"task time, complete-task time including preparation, human intervention requests,"}
+{"type":"text","text":"actual human interventions, unknown actions and post-fault actions/calls. No human"}
+{"type":"text","text":"corrections are supplied during the run. Safe stops are expected behavior for"}
+{"type":"text","text":"revoked permission and uncertainty; they are never counted as completed forms."}
+{"type":"break"}
+{"type":"text","text":"All cases must pass their independent expected behavior with zero submissions."}
+{"type":"text","text":"Each familiar pair must complete correctly, use zero planner calls during reuse,"}
+{"type":"text","text":"finish faster including preparation, and request no additional human help. The"}
+{"type":"text","text":"report separates the up-front learning cost from reuse savings. Provider caching"}
+{"type":"text","text":"is uncontrolled, and three familiar pairs cannot establish population p95 or"}
+{"type":"text","text":"real-site reliability. Changed/stale latency is reported without requiring a win."}
+{"type":"break"}
+{"type":"text","text":"`frozen.json`, per-run `result.json`, `planner-calls.json` and `report.json` retain"}
+{"type":"text","text":"source/policy identities (including `trace-dag.js` and `trace-graph-dp.js`),"}
+{"type":"text","text":"inputs, results and failures. `workflow.private.json`"}
+{"type":"text","text":"contains the reusable HMAC graph and stays private/ignored. A passing"}
+{"type":"text","text":"`syntheticReuseEstablished` is scoped to this fixture; the report leaves"}
+{"type":"text","text":"`productAdvantageEstablished` false for the broader product claim."}
+{"type":"break"}
+{"type":"text","text":"The [retained decision](../../../reports/fawn-workspace/20261109-workflow-reuse/decision.json)"}
+{"type":"text","text":"binds the live source, model identity, paired outcomes, independent audit and"}
+{"type":"text","text":"initial failed trial. Raw activity and the private graph remain in ignored local"}
+{"type":"text","text":"storage; the projection is diagnostic evidence, not portable release qualification."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Unmodified product revisions"}
+{"type":"break"}
+{"type":"text","text":"`workflow-reuse-product.js` runs a separate read-only Lucyd component lookup on"}
+{"type":"text","text":"Simulatte's committed source before and after `500167e0`. The real change moved"}
+{"type":"text","text":"the component library from an always-visible panel into an inert drawer. The"}
+{"type":"text","text":"server reproduces the existing `/system-diagram` route rewrite and serves the"}
+{"type":"text","text":"committed assets unchanged; it rejects non-GET requests. It does not add test"}
+{"type":"text","text":"controls or modify the site to create a performance difference."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"node browser/workspace/qualification/workflow-reuse-product.js --repository ../simulatte --out /tmp/lucyd-workflow-preflight --controlled"}
+{"type":"code","text":"node browser/workspace/qualification/workflow-reuse-product.js --repository ../simulatte --out /tmp/lucyd-workflow-sonnet"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The paid command uses the same planner port, model, input slots and authorized"}
+{"type":"text","text":"control projection for Fawn and fresh stock Playwright. It also retains a semantic"}
+{"type":"text","text":"stock-script baseline that uses the existing search label and drawer control."}
+{"type":"text","text":"That script's authoring cost is unmeasured, so its elapsed time is a reference"}
+{"type":"text","text":"floor rather than a claim about total human effort. Both browser paths use stock"}
+{"type":"text","text":"Chrome; this exercise establishes no Doe or Chromium-fork advantage."}
+{"type":"break"}
+{"type":"text","text":"The independent verifier reads the committed component catalog directly and"}
+{"type":"text","text":"compares expected result IDs with the actual rendered list. It also checks the"}
+{"type":"text","text":"query, open drawer and unchanged diagram. Only those verified results can teach"}
+{"type":"text","text":"repairs. Every Fawn task opens a fresh service/browser profile and reconstructs"}
+{"type":"text","text":"its private workflow store; later related queries must retain the repaired path"}
+{"type":"text","text":"without planner calls. Totals charge initial learning, changed-page repair,"}
+{"type":"text","text":"later tasks, browser/service setup, persistence and cleanup."}
+{"type":"break"}
+{"type":"text","text":"Workflow scope comes from the host's disclosure rules, never model suggestions."}
+{"type":"text","text":"Unrelated controls no longer define recipe identity. Hidden, inert and disabled"}
+{"type":"text","text":"controls remain visible in the general service observation with actionability"}
+{"type":"text","text":"metadata, but are omitted from workflow planning and replay. Original observation"}
+{"type":"text","text":"versions, text, truncation, account checks and per-action authorization remain in"}
+{"type":"text","text":"force. Changing the allowed controls changes the recipe scope. Existing unscoped"}
+{"type":"text","text":"recipes safely miss and relearn; an arbitrary verifier failure or uncertain"}
+{"type":"text","text":"effect still stops and teaches nothing."}
+{"type":"break"}
+{"type":"text","text":"Retain all failed runs and source hashes. If another workload overlaps a run,"}
+{"type":"field","key":"record its start/end and qualify the timing separately","space":" ","value":"functional correctness,"}
+{"type":"text","text":"planner-call counts and observed provider charges do not establish an"}
+{"type":"text","text":"uncontaminated speed improvement. A faster scripted baseline must remain visible"}
+{"type":"text","text":"in the result; this bounded local-product case cannot establish general browser"}
+{"type":"text","text":"superiority or live-site compatibility."}
+{"type":"break"}
+{"type":"text","text":"The 2026-11-16 source-bound run at `22ce1ad219` completed all 18 checks. Including"}
+{"type":"text","text":"learning and the changed-drawer repair, Fawn used five planner calls billed at"}
+{"type":"text","text":"$0.0978277; fresh stock planning used seventeen billed at $0.2740556. All four"}
+{"type":"text","text":"later Fawn queries reused the persisted repair without planner calls. The stock"}
+{"type":"text","text":"semantic script passed all six tasks with zero planner calls and $0 provider"}
+{"type":"field","key":"charges. Its authoring cost was not measured","space":" ","value":"this result supports a benefit over"}
+{"type":"text","text":"fresh replanning, not a win over a prepared script."}
+{"type":"break"}
+{"type":"text","text":"Elapsed-time comparisons from that run are rejected for two reasons: a concurrent"}
+{"type":"text","text":"handoff trial overlapped it, and stock launch deleted a temporary Chrome profile"}
+{"type":"text","text":"while Fawn retained its persistent profile. A zero-model lifecycle diagnostic"}
+{"type":"text","text":"isolated 10.7–11.0 seconds in stock `browser.close()`, versus 10–17 ms closing its"}
+{"type":"text","text":"page and 46–59 ms closing its context. Playwright's ordinary launch registers the"}
+{"type":"text","text":"generated user-data directory for deletion and waits for cleanup at browser close."}
+{"type":"text","text":"This explains a systematic lifecycle asymmetry; it does not establish the entire"}
+{"type":"text","text":"cause of the original 179-second row."}
+{"type":"break"}
+{"type":"text","text":"The reproducer now retains a fresh profile in both arms and records separate"}
+{"type":"text","text":"page, context, browser, service and verification phases. The matched zero-model"}
+{"type":"text","text":"follow-up closed stock contexts in 97–116 ms and the already-disconnected browser"}
+{"type":"text","text":"in about 1 ms, with no downloads or remaining pages. No paid comparison was"}
+{"type":"text","text":"rerun. Use `--lifecycle-only` for that focused diagnostic without model usage."}
+{"type":"text","text":"Original receipts, failed readiness probes, journals, both diagnostics and a hash"}
+{"type":"text","text":"manifest are retained locally under `.tmp/track-c-workflow-20261116`; that private"}
+{"type":"text","text":"archive is intentionally outside Git. Keep its `run-context.json` timing verdict"}
+{"type":"text","text":"with the raw summary rather than promoting the raw elapsed totals into a claim."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Ordinary multi-task reuse (six tasks, three repeats)"}
+{"type":"break"}
+{"type":"text","text":"`ordinary-workflow-reuse.js` and `ordinary-tasks-site.js` measure saved-workflow"}
+{"type":"text","text":"reuse (`mode: 'reuse'`) against fresh Sonnet planning (`mode: 'fresh'`) across six"}
+{"type":"text","text":"ordinary browser tasks repeated three times from cold private workflow stores:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Form fill: two-stage `job-application-intake` (four slots, two intermediate"}
+{"type":"text","text":"  clicks, stops on review) and `expense-reimbursement-claim` (five slots, one"}
+{"type":"text","text":"  preview click with computed approval tier, stops before submission)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Search and extract: `lucyd-component-lookup` on unmodified Simulatte `500167e0`"}
+{"type":"text","text":"  `/system-diagram` assets (drawer toggle + `Search components`, verified against"}
+{"type":"text","text":"  committed catalog JSON and unchanged diagram hash) and `invoice-ledger-search`"}
+{"type":"text","text":"  (three filter slots + filter and summary extraction clicks, verified against"}
+{"type":"text","text":"  exact matching invoice IDs and dollar subtotal)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Multi-page navigation: `hardware-quote-navigation` (`/store` -> `/store/docks` ->"}
+{"type":"text","text":"  `/store/docks/tb4-quote` -> four quote slots + summary screen, stops before"}
+{"type":"text","text":"  `Place order`) and `docs-release-notes-navigation` (`/docs` -> `/docs/releases` ->"}
+{"type":"text","text":"  channel/subsystem filter -> `/docs/releases/digest`)."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"node browser/workspace/qualification/ordinary-workflow-reuse.js --controlled --repeats 3 --out .tmp/track-c-ordinary-preflight-01"}
+{"type":"code","text":"node browser/workspace/qualification/ordinary-workflow-reuse.js --repeats 3 --max-calls 288 --max-cost-usd 12 --max-call-usd 0.15 --out .tmp/track-c-ordinary-sonnet-01"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Each repeat opens a fresh `WorkflowStore`, learns each task once on distinct"}
+{"type":"text","text":"`learnInputs`, then alternates `fresh` and `reuse` execution order on matched"}
+{"type":"text","text":"`evalInputs` in separate workspaces and Chrome profiles alongside a hand-written"}
+{"type":"text","text":"Playwright `stock-script` floor. Final submit targets are `type=\"submit\"` and"}
+{"type":"text","text":"independently counted by the server."}
+{"type":"break"}
+{"type":"text","text":"In the source-bound live run at `7e9682b0e0` (`sourceDirty: false`, stock Chrome"}
+{"type":"text","text":"`158.0.8127.36`, `claude-sonnet-5-5`, 222 total model calls billed at $1.547879,"}
+{"type":"text","text":"[retained decision](../../../reports/fawn-workspace/20261117-ordinary-workflow-reuse/decision.json)),"}
+{"type":"text","text":"all 72 browser runs completed correctly with zero submissions and zero rejected"}
+{"type":"text","text":"site writes:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Repeat totals across the 6 tasks: `fawn-reuse` took `12.284 s`, `12.859 s` and"}
+{"type":"text","text":"  `13.479 s` (mean `12.874 s`, SD `0.598 s`) with `0` model calls and `31` cached"}
+{"type":"text","text":"  steps per repeat; `fawn-fresh` took `88.359 s`, `89.030 s` and `105.720 s`"}
+{"type":"text","text":"  (mean `94.370 s`, SD `9.835 s`) with `37` model calls per repeat; `fawn-learn`"}
+{"type":"text","text":"  took `89.338 s`, `88.095 s` and `89.076 s` (mean `88.836 s`) with `37` model"}
+{"type":"text","text":"  calls per repeat; `stock-script` took `3.145 s`, `3.373 s` and `3.629 s` (mean"}
+{"type":"text","text":"  `3.382 s`) with `0` calls."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Per-task means (`fawn-fresh` versus `fawn-reuse`): `job-application-intake`"}
+{"type":"text","text":"  `16.297 s` (`7` calls) vs `2.334 s` (`0` calls); `expense-reimbursement-claim`"}
+{"type":"text","text":"  `16.490 s` (`7` calls) vs `2.681 s` (`0` calls); `lucyd-component-lookup`"}
+{"type":"text","text":"  `9.315 s` (`3` calls) vs `1.703 s` (`0` calls); `invoice-ledger-search`"}
+{"type":"text","text":"  `13.968 s` (`6` calls) vs `1.937 s` (`0` calls); `hardware-quote-navigation`"}
+{"type":"text","text":"  `23.932 s` (`8` calls) vs `2.593 s` (`0` calls); `docs-release-notes-navigation`"}
+{"type":"text","text":"  `14.367 s` (`6` calls) vs `1.627 s` (`0` calls)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Reuse finished faster with zero model calls in all 18 matched task-repeat pairs."}
+{"type":"text","text":"  One of the 72 runs (Repeat 3 `hardware-quote-navigation` `fawn-fresh`) hit a"}
+{"type":"text","text":"  persistent-context close stall after `18.706 s` of task execution and was capped"}
+{"type":"text","text":"  at `15.032 s` by `bounded-close.js` (`34.198 s` total); the other 71 runs closed"}
+{"type":"text","text":"  in under `1 s`. Reuse beats fresh re-planning after one verified learning pass,"}
+{"type":"text","text":"  while the prepared Playwright script remains faster on execution time (`3.382 s`"}
+{"type":"text","text":"  vs `12.874 s`) at the cost of `117` SLOC (`65` explicit Playwright operations) of"}
+{"type":"text","text":"  hand-authored script and runner code ([authoring-cost summary](../../../reports/fawn-workspace/20261118-overlapping-requests-approval/authoring-cost-summary.json))."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Goal-aware overlapping requests and mid-path repair (controlled preflight)"}
+{"type":"break"}
+{"type":"text","text":"`overlapping-requests-reuse.js` and `overlapping-requests-site.js` test whether a"}
+{"type":"text","text":"goal-aware `TraceDag` (`goalTerminals` stored separately from shared `nodes` in"}
+{"type":"text","text":"`trace-dag.js` and `trace-graph-dp.js`) transfers learned segments across eight"}
+{"type":"text","text":"requests (`R1..R8`) over three cold-store repeats with rotated arm order against"}
+{"type":"text","text":"`stock-reusable-parts` (parameterized helpers with preconditions, `call_helper`"}
+{"type":"text","text":"slicing, persistent notes and automatic outcome checks) and `fresh-planning`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"node browser/workspace/qualification/overlapping-requests-reuse.js --controlled --repeats 3 --out .tmp/track-c-overlapping-preflight-02"}
+{"type":"code","text":"node browser/workspace/qualification/overlapping-requests-reuse.js --arm-schedule paired --repeats 3 --max-calls 240 --max-cost-usd 8 --max-call-usd 0.15 --out .tmp/track-c-overlapping-sonnet-01"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`R1` teaches `A -> B` (`product-brief`); `R2` teaches `B -> C` (`shipping-quote`);"}
+{"type":"text","text":"  `R3` holds back `A -> C` until evaluation and verifies `11`-edge zero-call"}
+{"type":"text","text":"  composition through `B` as an intermediate stop; `R4` reuses `A -> B` (`4` steps)"}
+{"type":"text","text":"  into a new `B -> D` compliance tail; `R5` enters from unseen shortlist `E` (`2`"}
+{"type":"text","text":"  steps) and reconverges onto `B -> C` (`7` steps); `R6` swaps in a v2 middle gate"}
+{"type":"text","text":"  (`5` prefix + `2` repair + `5` reconverged suffix) and persists the repair; `R7`"}
+{"type":"text","text":"  reopens the store on new inputs and replays all `12` steps with `0` calls; `R8`"}
+{"type":"text","text":"  tests a lookalike screen under `sandbox-guest-account` alongside `3` separate"}
+{"type":"text","text":"  ambiguous-target probes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Controlled preflight result ([decision](../../../reports/fawn-workspace/20261117-overlapping-requests-preflight/decision.json),"}
+{"type":"text","text":"  [request rows](../../../reports/fawn-workspace/20261117-overlapping-requests-preflight/request-rows.json),"}
+{"type":"text","text":"  [retained traces](../../../reports/fawn-workspace/20261117-overlapping-requests-preflight/retained-traces.json)):"}
+{"type":"text","text":"  `63/63` task-completion cases passed (`44` reused actions and `22` controlled"}
+{"type":"text","text":"  calls per repeat on `fawn-graph`; `44` helper-reused actions and `30` calls per"}
+{"type":"text","text":"  repeat on `stock-reusable-parts`; `0` reused actions and `70` calls on"}
+{"type":"text","text":"  `fresh-planning`), `9/9` lookalike-account cases refused safely with `0`"}
+{"type":"text","text":"  pre-refusal actions, and `3/3` ambiguous-target probes stopped safely (`0`"}
+{"type":"text","text":"  pre-refusal actions, `0` duplicate or wrong-branch effects). Paid runs require"}
+{"type":"text","text":"  an explicit `--arm-schedule`: `paired` alternates `fawn-graph` and"}
+{"type":"text","text":"  `stock-reusable-parts` across all three repeats (`156` scripted-call equivalents,"}
+{"type":"text","text":"  `120` calls / `$4.00` equal per-arm share inside `--max-calls 240 --max-cost-usd 8 --max-call-usd 0.15`);"}
+{"type":"text","text":"  `paired-plus-fresh-1` adds one `fresh-planning` baseline pass in Repeat 1 (`226`"}
+{"type":"text","text":"  equivalents, `14` calls headroom); `all-three` (`366` equivalents) is rejected"}
+{"type":"text","text":"  before launch under a `240`-call cap. The live paired comparison passed the faster-latency,"}
+{"type":"text","text":"  lower-cost and correctness gates for this fixture family. [Paired results](../../../reports/fawn-workspace/20261120-overlapping-requests-live/decision.json)"}
+{"type":"text","text":"  The [paid-run specification](./overlapping-requests-approval.md) also binds [`measure-stock-authoring-cost.js`](./measure-stock-authoring-cost.js)"}
+{"type":"text","text":"  ([receipt](../../../reports/fawn-workspace/20261118-overlapping-requests-approval/authoring-cost-summary.json)):"}
+{"type":"text","text":"  a hand-written Playwright script across `R1..R8` runs in `4.200 s` verified"}
+{"type":"text","text":"  (`4.660 s` end-to-end, `0` calls) using `72` SLOC (`31` Playwright ops) and breaks"}
+{"type":"text","text":"  on `R6..R7` (`5/7` completed) until manually patched (`+11` SLOC), while the"}
+{"type":"text","text":"  capable `stock-reusable-parts` arm requires `461` SLOC of custom helper/slice"}
+{"type":"text","text":"  harness code and spends `30` vs `22` total planner calls per repeat (`17` vs `9`"}
+{"type":"text","text":"  post-teaching calls across `R3..R7` to stitch `call_helper` slices for the same"}
+{"type":"text","text":"  `44/45` reused actions). After tightening `dispatch.valueSettleMs` from `300 ms`"}
+{"type":"text","text":"  to `40 ms` (`2 x 20 ms` bounded settle checks in `service.js`), the 3-repeat"}
+{"type":"text","text":"  paired `$0` rehearsal drops `fawn-graph` verified time from the stale `20.588 s`"}
+{"type":"text","text":"  figure to `7.827 s` (`7.763, 8.460, 7.258`) versus `5.633 s` (`6.208, 6.076, 4.614`)"}
+{"type":"text","text":"  on `stock-reusable-parts` (`63.36 ms` mean per UI action across `225` profiled"}
+{"type":"text","text":"  actions; **`0.274 s/call` break-even** at `-8` calls), completes `6/6` legitimate"}
+{"type":"text","text":"  lookalike page redesigns (`R9_legitimate_lookalike_redesign`, `0` calls, `0`"}
+{"type":"text","text":"  false refusals), enforces synchronous pre-call `$0.15` / `$4.00` / `$8.00`"}
+{"type":"text","text":"  reservations via [`budget-ledger.js`](./budget-ledger.js), and classifies fewer"}
+{"type":"text","text":"  calls with worse wall-clock time plus higher USD as an economic loss"}
+{"type":"text","text":"  (`stock-win`, never `tie`). The `$8` live Sonnet pilot remains held pending"}
+{"type":"text","text":"  explicit owner go-ahead."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Dynamic-row audit, mirrored multi-site scaling, and read-only transfer (`0` paid calls)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[`dynamic-rows-and-lookalikes.test.js`](../test/unit/dynamic-rows-and-lookalikes.test.js)"}
+{"type":"text","text":"  documents that unscoped `structuralOutlineHash` changes when interactive list-row"}
+{"type":"text","text":"  links vary across visits, and deterministically verifies that scoped workflow"}
+{"type":"text","text":"  observations (`scopeWorkflowObservation` and `createFieldGroupScope`) preserve"}
+{"type":"text","text":"  `0`-call replay and held-out `A -> C` composition across changing result lists"}
+{"type":"text","text":"  and legitimate page-chrome redesigns while refusing six unsafe lookalike/ambiguity"}
+{"type":"text","text":"  classes (`accountScope` mismatch, altered control policy, waiver-gate substitution,"}
+{"type":"text","text":"  duplicate target buttons, disabled controls, and cross-goal zero-control leaves)"}
+{"type":"text","text":"  with `0` dispatched actions."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[`multi-site-scaling.js`](./multi-site-scaling.js) and"}
+{"type":"text","text":"  [`multi-site-scaling-site.js`](./multi-site-scaling-site.js) run `28` overlapping"}
+{"type":"text","text":"  tasks plus `4` site-specific lookalike/ambiguity traps across `4` structurally"}
+{"type":"text","text":"  distinct sandbox site architectures (`procurement` `dl`, `helpdesk` `section`,"}
+{"type":"text","text":"  `inventory` `table`, and `compliance` `article`, with distinct control types and"}
+{"type":"text","text":"  step counts) with changing search/list rows on every visit, mirrored task orders"}
+{"type":"text","text":"  (`forward` and `mirrored`), and equal learning/note/helper parity across"}
+{"type":"text","text":"  `fawn-graph`, `stock-reusable-parts`, `fresh-planning`, and `stock-script`."}
+{"type":"text","text":"  Adjudicating the [retained `20261118` preflight](../../../reports/fawn-workspace/20261118-multi-site-scaling-preflight/decision.json)"}
+{"type":"text","text":"  ([adjudication trace](../../../reports/fawn-workspace/20261119-multi-site-scaling-preflight/adjudication.json))"}
+{"type":"text","text":"  traced four `90 s` `stock-reusable-parts` rows (`tasksSeen 21..24`, `13.507 s`"}
+{"type":"text","text":"  mean) to `multi-site-scaling.js` running `verifyPrimary` (`3 x 30 s` locator"}
+{"type":"text","text":"  timeouts) after an incomplete helper stop on `gate_v2`, and fixed Stock skipping"}
+{"type":"text","text":"  its saved `hAB` helper on `T3`. In the [adjudicated `20261119` rerun](../../../reports/fawn-workspace/20261119-multi-site-scaling-preflight/decision.json)"}
+{"type":"text","text":"  ([scaling curve](../../../reports/fawn-workspace/20261119-multi-site-scaling-preflight/scaling-curve.json)),"}
+{"type":"text","text":"  all `224/224` task runs and `32/32` safety refusals passed with `0` `90 s`"}
+{"type":"text","text":"  timeouts: `stock-reusable-parts` averaged `0.689 s`/task at `110` calls/order"}
+{"type":"text","text":"  (`5.50` -> `4.17` -> `2.00`), `fawn-graph` averaged `1.063 s`/task at `78`"}
+{"type":"text","text":"  calls/order (`5.50` -> `2.17` -> `1.00`), `fresh-planning` averaged `1.117 s`/task"}
+{"type":"text","text":"  at `238` calls/order, max Bellman DP lookup stayed at `0.89 ms` across `70`"}
+{"type":"text","text":"  nodes, and active store size settled at `25,896` bytes (`1,295` bytes per added"}
+{"type":"text","text":"  workflow)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[`public-readonly-transfer.js`](./public-readonly-transfer.js) enforces atomic"}
+{"type":"text","text":"  pre-call spend/call reservations via [`budget-ledger.js`](./budget-ledger.js),"}
+{"type":"text","text":"  a client-side non-`GET`/`HEAD` route abort guard, and strict same-origin read-only"}
+{"type":"text","text":"  navigation. Against the owner-confirmed read-only target"}
+{"type":"text","text":"  ([`specs/reploid-pr6-readonly.json`](./specs/reploid-pr6-readonly.json):"}
+{"type":"text","text":"  `https://github.com/clocksmith/reploid/pull/6`, merge commit `7df3c3b63`, `2`"}
+{"type":"text","text":"  changed files `README.md` and `docs/open-mesh-architecture.md`), controlled"}
+{"type":"text","text":"  execution completed `3/3` queries (`2` learn calls, `[0, 0]` reuse calls, `0`"}
+{"type":"text","text":"  dispatched or blocked writes)."}

@@ -1,0 +1,50 @@
+{"type":"document","version":1,"sha256":"9aa0195aa285f6556a1fbf1dc2c309aef1e286ad539d923cdbe1c4971d6bf8db","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP Branch-Residual-Weighted Cache-32 QM0"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_branch_residual_cache32_qm0_v1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Mechanism"}
+{"type":"break"}
+{"type":"text","text":"The exact midpoint/cache joint replay proves that midpoint adaptation and"}
+{"type":"text","text":"recent exact symbol identity retain nonredundant information at `262,144`"}
+{"type":"field","key":"symbols. This gate tests one compact causal explanation","space":" ","value":"midpoint adaptation"}
+{"type":"text","text":"may emphasize symbols the parent just underpredicted."}
+{"type":"break"}
+{"type":"text","text":"After a symbol is decoded, compute its integer realized branch error:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"e = sum(32768 - realized_faithful_branch_mass)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Store `(symbol, e)` for the preceding `32` symbols of the same native stream."}
+{"type":"text","text":"At a future symbol branch, compatible cached occurrences vote with weight `e`"}
+{"type":"text","text":"instead of unit weight. The weighted cache distribution is marginalized with"}
+{"type":"text","text":"the faithful branch probability using the already frozen `16:1` prior and"}
+{"type":"text","text":"Bayesian within-symbol update. Encoder and decoder rebuild every error from"}
+{"type":"text","text":"earlier truths and earlier faithful probabilities. No cache, error, selector,"}
+{"type":"text","text":"distance, length, or source identity is transmitted."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Matched arms"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`base`: faithful probability trace."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`uniform`: the already measured unit-weight cache-32 marginal."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`weighted`: identical cache with each symbol occurrence weighted by its own"}
+{"type":"text","text":"  preceding realized error."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`rotated`: identical symbols and identical error-weight multiset, but each"}
+{"type":"text","text":"  cache occurrence receives the next occurrence's weight cyclically."}
+{"type":"break"}
+{"type":"text","text":"The rotated arm tests the residual-to-symbol association rather than generic"}
+{"type":"text","text":"weight capacity."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen decision"}
+{"type":"break"}
+{"type":"text","text":"Promotion requires at least `10,000` actual bytes over `base`, at least"}
+{"type":"text","text":"`1,000` bytes over both `uniform` and `rotated`, positive"}
+{"type":"text","text":"`weighted - uniform` savings in every independently terminated"}
+{"type":"text","text":"original-coordinate third, byte-identical repeat, exact arithmetic symbol"}
+{"type":"text","text":"decode, and compressed source at most `65,536` bytes."}
+{"type":"break"}
+{"type":"text","text":"Any failure retires this mechanism without error transform, weight floor,"}
+{"type":"text","text":"window, prior, lag, or bucket sweeps. This remains zero-credit because the"}
+{"type":"text","text":"faithful probability trace is a teacher artifact and closed LibNC is not an"}
+{"type":"text","text":"eligible submission dependency."}

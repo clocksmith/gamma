@@ -1,0 +1,51 @@
+{"type":"document","version":1,"sha256":"58894ff965ed15ee5afb73231763d95a71765c8346490c16e7f4420b2872b7d9","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"FLP-1: Factorized Dyadic-Logit Projection"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Independent problem"}
+{"type":"break"}
+{"type":"text","text":"Let \\(A=\\{0,\\ldots,V-1\\}\\). For each time \\(t\\), let"}
+{"type":"text","text":"\\(x_t\\in A\\), let \\(r_t\\) be a positive teacher distribution, and let"}
+{"type":"text","text":"\\(F_t\\) be a fixed set of feature identifiers computed only from"}
+{"type":"text","text":"\\(x_0,\\ldots,x_{t-1}\\)."}
+{"type":"break"}
+{"type":"text","text":"For real table entries \\(w_{f,a}\\), define bit logits and probabilities"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"z_t(a)=\\sum_{f\\in F_t}w_{f,a},"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"p_t(a)=\\frac{2^{z_t(a)}}{\\sum_b2^{z_t(b)}}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Solve the following."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Prove that teacher cross entropy"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   L(w)=-\\sum_t\\sum_a r_t(a)\\log_2p_t(a)"}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"text","text":"   is convex in \\(w\\), and derive its gradient."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"If every active table entry is quantized with error at most"}
+{"type":"text","text":"   \\(\\eta\\) and every row has at most \\(m\\) active features, prove an"}
+{"type":"text","text":"   upper bound on per-row excess teacher cross entropy."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Give a deterministic finite training schedule, fixed tie rules, and"}
+{"type":"text","text":"   an int8 model serialization. The mathematical claim is about the"}
+{"type":"text","text":"   specified finite construction, not global optimality of its finite"}
+{"type":"text","text":"   iteration count."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Construct exact positive integer probabilities from integer bit"}
+{"type":"text","text":"   logits using a serialized dyadic exponential table and largest"}
+{"type":"text","text":"   remainders."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Prove encoder/decoder feature, probability, arithmetic interval, and"}
+{"type":"text","text":"   state agreement by induction."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Construct a hard-label control using the same features, training"}
+{"type":"text","text":"   schedule, quantization, serialization, and coder. Count model,"}
+{"type":"text","text":"   seed-history, framing, and arithmetic payload bytes."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"State the transfer boundary: teacher loss is an oracle; only the"}
+{"type":"text","text":"   shipped integer model and exact payload are constructive."}
+{"type":"break"}

@@ -1,0 +1,22 @@
+{"type":"document","version":1,"sha256":"6ce711d06b2ec2423d4c646a7e355ed92113aebe7001a5f6bdeda7cd94f4e03a","eol":"\n"}
+{"type":"startMetadata"}
+{"type":"metadata","key":"description","space":" ","value":"Run the same lint rules as CI"}
+{"type":"metadata","key":"allowed-tools","space":" ","value":"Bash"}
+{"type":"metadata","key":"argument-hint","space":" ","value":"[path]"}
+{"type":"endMetadata"}
+{"type":"break"}
+{"type":"text","text":"Use the active Python environment with Ruff installed. Run the same syntax and"}
+{"type":"text","text":"undefined-name rules as CI; `ruff.toml` owns the rules and archive exclusions."}
+{"type":"break"}
+{"type":"text","text":"If `$ARGUMENTS` is empty:"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 -m ruff check ."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Otherwise lint the requested paths:"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 -m ruff check $ARGUMENTS"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Run matching behavioral tests only when the changed behavior needs them, using"}
+{"type":"text","text":"`/test` with the relevant scope or file."}

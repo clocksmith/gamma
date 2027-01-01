@@ -1,0 +1,90 @@
+{"type":"document","version":1,"sha256":"3320c77ea99764ae86c35dbe079b017134065f691220b2b406e2ab4d46768c5a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Character-aware dictionary objectives"}
+{"type":"break"}
+{"type":"text","text":"Board18, goal2a. Item16 found1.60% character-count tie headroom for control256 and"}
+{"type":"text","text":"similar headroom for scope_joint256, with no128headroom. Test whether explicitly"}
+{"type":"text","text":"penalizing fallback codes during dictionary search improves the action/character"}
+{"type":"text","text":"tradeoff. This changes an offline search/encoder objective, not M1 or input charges."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen population and arms"}
+{"type":"break"}
+{"type":"text","text":"Fix all sources to item13 scope_joint256's selected fit300/validation100 bytes;"}
+{"type":"text","text":"reuse its hash-bound qualification without new source execution. This seed was"}
+{"type":"text","text":"selected using consumed validation outcomes; this is adaptive development, not"}
+{"type":"text","text":"confirmation. No new source naming or alternatives under the new dictionaries."}
+{"type":"text","text":"Final held-out100/protected66 stay closed. No corpus searches/measurements before"}
+{"type":"text","text":"this freeze. Six focused tests cover100 exhaustive tiny encodings x4weights,"}
+{"type":"text","text":"weight tradeoffs, zero-weight ties, exact-cache parity, pruning, proposal legality,"}
+{"type":"text","text":"bounded refill/search and retained incumbents."}
+{"type":"break"}
+{"type":"field","key":"Five dictionaries","space":" ","value":"`seed` fixed item13 dictionary and four equal-budget searches"}
+{"type":"text","text":"`w0`,`w1`,`w4`,`w16`. Each starts from the same seed and fixed fit sources. Minimize"}
+{"type":"text","text":"integer objective4N+wC (lambda=w/4), tie by N,C,raw package bytes. Each source is"}
+{"type":"text","text":"exactly segmented for (4N+wC,N,C), then lexicographic dictionary IDs. Thus w0 uses"}
+{"type":"text","text":"minimum selections with minimum characters as secondary criterion; it is a new"}
+{"type":"text","text":"matched continuation, not an assertion of identical canonical tie paths."}
+{"type":"break"}
+{"type":"text","text":"Keep96fallback characters and at most256entries, using the existing alphabet"}
+{"type":"text","text":"then lexically sorted learned entries. Prune only unused learned entries, retaining"}
+{"type":"text","text":"objective/N/C. Refill then the matched80-v3-style exact deletion/addition/swap/pair"}
+{"type":"text","text":"neighborhood:96additions,500swaps,16pair-addition shortlist,8pair-removal shortlist,"}
+{"type":"text","text":"150pairs; refill shortlist24. Candidate strings merge2–6current selected parts,"}
+{"type":"text","text":"<=160bytes, witnessed by at least two distinct fit owners, excluding every complete"}
+{"type":"text","text":"source/solve definition/body/trimmed body. Rank by summed weighted merge gain,"}
+{"type":"text","text":"then byte length and text. Exact deletion harm/addition gain screens swaps/pairs;"}
+{"type":"text","text":"all accepted moves are full-fit exact objective improvements, or lexicographic"}
+{"type":"text","text":"ties improving N,C,package. Rank used for screening is not a proof of global search"}
+{"type":"text","text":"optimality. Reuse cached parses only if no changed dictionary fragment occurs in"}
+{"type":"text","text":"the fixed source. No training or learned scorer."}
+{"type":"break"}
+{"type":"text","text":"Each searched arm has12000dictionary evaluations or600seconds; retain the legal"}
+{"type":"text","text":"incumbent at caps and report stop/trial/time/move counts. Four workers oncores0–7,"}
+{"type":"text","text":"4GiBperprocess,1800-second global ceiling,PYTHONHASHSEED0. The seed runs no search."}
+{"type":"text","text":"Seal dictionary/fit hashes before loading validation values. No validation refit,"}
+{"type":"text","text":"source choice or repair. Audit whole-source/body entries against both splits;"}
+{"type":"text","text":"an illegal validation overlap invalidates that arm without repair."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Three charged views per dictionary"}
+{"type":"break"}
+{"type":"text","text":"Encode all400programs with canonical minimumN/ID, shortest_min_char, and its own"}
+{"type":"text","text":"weighted policy; the seed's weighted policy hasw0. Independently decode all6000"}
+{"type":"text","text":"packets. Assert canonical sequence parity with the current encoder and weighted"}
+{"type":"text","text":"fit objective equals the optimization receipt. Source qualification is reused by"}
+{"type":"text","text":"exact hash; output packet hashes bind each distinct encoder policy. No existing"}
+{"type":"text","text":"canonical encoder or packet is overwritten. All dictionaries/sources/sequences/"}
+{"type":"text","text":"traces stay private; public reports contain only aggregate and per-ID metadata."}
+{"type":"break"}
+{"type":"text","text":"Report source bytes, qualification, coverage, selection/action distributions,"}
+{"type":"text","text":"<=32/96, absoluteC and code/payload-bit fraction, paired better/same/worse,"}
+{"type":"text","text":"dictionary/packet/framing/padding,raw/decoder-inclusive package and offline encoder"}
+{"type":"text","text":"source bytes. One Finish per program; fixed eight-bit codes; full runtime footprint"}
+{"type":"text","text":"unmeasured. The weighted encoder can spend more actions to reduceC; its result"}
+{"type":"text","text":"must never be reported as a canonical minimum-selection improvement. The canonical"}
+{"type":"text","text":"and shortest_min_char views isolate the resulting dictionary's behavior under"}
+{"type":"text","text":"common encoders. AbsoluteC minimization differs from minimizing C/N."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions and decisions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"W1: seed canonical reproduces item13 scope_joint256; all6000packets decode,"}
+{"type":"text","text":"  hashes/qualification match and body audits are clean."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"W2: w0 does not increase fit minimum selections versus seed, and does not improve"}
+{"type":"text","text":"  validation total actions by as much as1% under shortest_min_char."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"W3: at least one positive weight reduces validation absoluteC by at least10%"}
+{"type":"text","text":"  versus w0 using each arm's weighted encoder, at no more than5% additional actions."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"W4: w16 weighted has fewer validation character codes and more actions thanw0."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"W5: no dictionary/policy meets every M1 cost indicator on consumed validation."}
+{"type":"break"}
+{"type":"text","text":"Report the validation Pareto frontier of total actions, absoluteC and package"}
+{"type":"text","text":"bytes, including dominated arms and all failures. This frontier is descriptive"}
+{"type":"text","text":"and does not replace medians,p95 or character-fraction thresholds. Keep existing"}
+{"type":"text","text":"input readiness against pinned R/L-R256:100validation decode/qualify, clean audit,"}
+{"type":"text","text":">=5%actiongain,lower median/p90,>=60better and<=25worse,nonincreasingC/N,"}
+{"type":"text","text":"package<=105%. Also report the same-policy seed contrasts, so a policy change"}
+{"type":"text","text":"cannot masquerade as dictionary gain. Rank ready pairs by actions,package,arm,"}
+{"type":"text","text":"policy, but any ready pair only motivates owner-approved separately frozen"}
+{"type":"text","text":"confirmation. No M1 qualification or new independent-generalization claim."}
+{"type":"break"}
+{"type":"text","text":"Freeze/code/contract pushed then Claude review (or recorded PLAN30-minute timeout)"}
+{"type":"text","text":"before launch. Component intent preserved; no production boundary, canonical codec,"}
+{"type":"text","text":"ledger/catalog/claim change. Training,protected opening,publication,BITS deployment,"}
+{"type":"text","text":"independent confirmation and human study remain owner-gated."}

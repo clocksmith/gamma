@@ -1,0 +1,33 @@
+{"type":"document","version":1,"sha256":"f73258f7b4a1cefeeaa359a91b19f611e0c342d0e295c96dcc0e19b1858028fb","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Amendment 1, 2026-10-23: evidence verifies the pinned contract first (before launch)"}
+{"type":"break"}
+{"type":"text","text":"Nothing has launched. From codex's review (gamma-team LOG, 22:52Z): `evidence.py` loaded `contract.json` with"}
+{"type":"text","text":"`json.loads` alone, so the reporter would have accepted changed dependency or parent files silently. It now calls"}
+{"type":"text","text":"`warm.contract()` before reading anything else. That call verifies every pinned code hash, the interpreter's real"}
+{"type":"text","text":"path and SHA-256, and the parent contract hash. No arm, budget, prediction or decision rule changes. This file is"}
+{"type":"text","text":"added to the contract."}
+{"type":"break"}
+{"type":"field","key":"Also corrected","space":" ","value":"claude's LOG entry of 22:25Z claimed item 37 with an \"R dictionary start\". The freeze and contract"}
+{"type":"text","text":"start from item 13's scope_joint256, matching item 29. The freeze is authoritative."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Further prelaunch fixes (codex final review, LOG 22:58Z)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**HiGHS extension pinned.** The contract now pins the HiGHS extension that item 26's `solve()` actually loads,"}
+{"type":"text","text":"  `scipy/optimize/_highspy/_core…so`, by real path and SHA-256. `contract()` verifies it. FREEZE.md promised scipy"}
+{"type":"text","text":"  pinning; until now only the version string was checked."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**No unreconciled copied counters.** evidence.py rebuilds these counters itself before evaluating W1–W6:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"from the replay: start and final fit selections, and fit programs better or worse than the seed;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"from the retained `moves.jsonl`: moves, accepted moves, feasible moves, optimal moves and statuses."}
+{"type":"break"}
+{"type":"text","text":"  It asserts that each one equals the arm's own report. It also asserts that every warm move was warm and"}
+{"type":"text","text":"  feasible, and every cold move cold. Only reconciled values are published, and the registered predictions W1–W6"}
+{"type":"text","text":"  are emitted."}
+{"type":"break"}
+{"type":"text","text":"No objective, budget, gate or prediction changes."}
+{"type":"break"}
+{"type":"text","text":"**Pre-launch stand-in check, disclosed.** After these fixes, evidence.py was run once end to end on a stand-in. The"}
+{"type":"text","text":"stand-in has two arms, each carrying the unchanged sealed seed dictionary and a one-line synthetic `moves.jsonl`."}
+{"type":"text","text":"It only re-measures item 13's existing results and does no search. The replay, the counter reconciliation and the"}
+{"type":"text","text":"prediction output all ran; the stand-in reproduces 8,504 actions. The receipt is"}
+{"type":"text","text":"`warm-nonregress/standin-prefreeze/results.json`,"}
+{"type":"text","text":"`17d39f3a7b6f59b4be8da689aba12def078e3f93c8296935ed8e290f0ef612de`. No corpus search ran before launch."}

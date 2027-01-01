@@ -1,0 +1,137 @@
+{"type":"document","version":1,"sha256":"953fe08f00de50b93ad15a932684b2a6def5d75e4fde8ef9e8838bc550399503","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution to Independent Problem MC-1"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"`COMPLETE INTERNAL SOLUTION`"}
+{"type":"break"}
+{"type":"text","text":"This solution predates any external distribution of MC-1 and is not an"}
+{"type":"text","text":"independent examination submission."}
+{"type":"break"}
+{"type":"text","text":"Multiply the objective by \\(\\ln2\\); this does not change minimizers. Put"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\varphi_i(p)=-a_i\\ln(1-p)-b_i\\ln p."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Existence and block values"}
+{"type":"break"}
+{"type":"text","text":"The feasible monotone set is compact. Each \\(\\varphi_i\\) is lower"}
+{"type":"text","text":"semicontinuous as an extended-real function, so their sum attains a minimum."}
+{"type":"break"}
+{"type":"text","text":"If a consecutive block \\(I\\) is constrained to use one common probability,"}
+{"type":"text","text":"its loss is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\varphi_I(p)=-A_I\\ln(1-p)-B_I\\ln p."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"It is strictly convex on the finite part of its domain and has its unique"}
+{"type":"text","text":"minimum at"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"p=\\mu_I=\\frac{B_I}{A_I+B_I},"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"including the endpoint cases \\(B_I=0\\) and \\(A_I=0\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Pool-adjacent-violators"}
+{"type":"break"}
+{"type":"text","text":"Start with singleton blocks. Give every current block its empirical mean."}
+{"type":"text","text":"Whenever adjacent blocks \\(I,J\\) satisfy"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\mu_I\\ge\\mu_J,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"replace them by \\(I\\cup J\\). Each merge reduces the number of blocks, so the"}
+{"type":"text","text":"procedure terminates. Merging equality makes the final representation"}
+{"type":"text","text":"coarsest; final means are strictly increasing."}
+{"type":"break"}
+{"type":"text","text":"We prove optimality through cumulative score conditions. Let the final fitted"}
+{"type":"text","text":"vector be \\(\\widehat p\\), and let \\(I=[r,s]\\) be one of its blocks with fitted"}
+{"type":"text","text":"value \\(\\mu_I\\). The PAVA stack invariant implies"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{\\sum_{i=r}^t b_i}{\\sum_{i=r}^t(a_i+b_i)}"}
+{"type":"text","text":"\\ge\\mu_I"}
+{"type":"text","text":"\\quad(r\\le t<s),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and equivalently every proper suffix mean is at most \\(\\mu_I\\). Otherwise the"}
+{"type":"text","text":"stack would have admitted a strictly increasing split inside \\(I\\)."}
+{"type":"break"}
+{"type":"text","text":"These inequalities are exactly the one-sided derivative conditions for every"}
+{"type":"text","text":"feasible monotone perturbation that splits a constant block. The derivative"}
+{"type":"text","text":"of a block loss is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\varphi_I'(p)"}
+{"type":"text","text":"=\\frac{A_I}{1-p}-\\frac{B_I}{p},"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and vanishes at \\(\\mu_I\\). The prefix and suffix inequalities say that moving"}
+{"type":"text","text":"any feasible prefix down or suffix up cannot decrease loss. Between final"}
+{"type":"text","text":"blocks, strict increase makes the monotonicity constraint inactive. Convexity"}
+{"type":"text","text":"then makes the conditions sufficient for global optimality."}
+{"type":"break"}
+{"type":"text","text":"Conversely, if a proposed contiguous block partition has block probabilities"}
+{"type":"text","text":"equal to block means, strictly increasing between blocks, and satisfies the"}
+{"type":"text","text":"same prefix inequalities inside every block, then all feasible directional"}
+{"type":"text","text":"derivatives are nonnegative. Convexity proves optimality. These are necessary"}
+{"type":"text","text":"as well, since a violated prefix condition supplies a loss-decreasing split."}
+{"type":"break"}
+{"type":"text","text":"Strict convexity of the total loss on every coordinate that has both outcomes,"}
+{"type":"text","text":"together with the endpoint behavior in pure cells and monotonic coupling,"}
+{"type":"text","text":"implies that the fitted vector is unique. Different merge orders can only"}
+{"type":"text","text":"produce that unique vector. Merging adjacent equal fitted blocks yields the"}
+{"type":"text","text":"unique coarsest block representation, so the canonical result is independent"}
+{"type":"text","text":"of merge order."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Certificate"}
+{"type":"break"}
+{"type":"text","text":"A certificate lists contiguous final blocks in order, with:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"first and last cell;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"summed zero and one counts;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"fitted rational mean."}
+{"type":"break"}
+{"type":"text","text":"A verifier checks:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The blocks partition \\(1,\\ldots,m\\)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Stored counts equal input count sums."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Every fitted value is the stored empirical mean."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Block values are strictly increasing."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Every proper prefix of each block has mean at least the block mean."}
+{"type":"break"}
+{"type":"text","text":"The suffix conditions follow from the full-block equality and prefix"}
+{"type":"text","text":"conditions. These checks are necessary and sufficient by the preceding"}
+{"type":"text","text":"optimality proof."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Grid quantization"}
+{"type":"break"}
+{"type":"text","text":"For a block with empirical mean \\(\\mu\\), minimizing its loss over \\(Q_M\\) is"}
+{"type":"text","text":"equivalent to minimizing Bernoulli cross-entropy with target \\(\\mu\\). The"}
+{"type":"text","text":"continuous function decreases on \\(p<\\mu\\) and increases on \\(p>\\mu\\)."}
+{"type":"text","text":"Therefore only the clipped grid points immediately below and above \\(\\mu\\)"}
+{"type":"text","text":"need be compared. Choose the smaller grid point when their losses tie."}
+{"type":"break"}
+{"type":"text","text":"If \\(\\mu\\le\\nu\\), the smallest minimizing grid point for \\(\\mu\\) cannot exceed"}
+{"type":"text","text":"the smallest minimizing grid point for \\(\\nu\\). This follows from the"}
+{"type":"text","text":"single-crossing identity"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"[\\ell_\\nu(q)-\\ell_\\nu(p)]"}
+{"type":"text","text":"-[\\ell_\\mu(q)-\\ell_\\mu(p)]"}
+{"type":"text","text":"=-(\\nu-\\mu)\\log\\frac{q(1-p)}{p(1-q)}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"for \\(p<q\\), whose right side is nonpositive. Thus quantization preserves"}
+{"type":"text","text":"monotonicity."}
+{"type":"break"}
+{"type":"text","text":"If adjacent blocks quantize to the same value \\(q\\), their separate loss is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\ell_I(q)+\\ell_J(q)=\\ell_{I\\cup J}(q)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Merging them changes neither loss nor monotonicity and gives the canonical"}
+{"type":"text","text":"coarsest quantized table."}

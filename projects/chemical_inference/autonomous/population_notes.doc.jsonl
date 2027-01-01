@@ -1,0 +1,164 @@
+{"type":"document","version":1,"sha256":"63322f56440cd6933ad0664defabede49faf0fa00dbb861a4bd44ec97204d19e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Write-once population inference audit"}
+{"type":"break"}
+{"type":"text","text":"Shared-checkout development only. The simulator tests recovery of whole"}
+{"type":"text","text":"abstract states from a fixed learned score. The cases and settings are"}
+{"type":"text","text":"inspectable development fixtures, and score regret measures fidelity to the"}
+{"type":"text","text":"fitted objective. Independent task utility and physical performance remain"}
+{"type":"text","text":"unmeasured."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Matched task and controls"}
+{"type":"break"}
+{"type":"text","text":"The input is a 24-bit observation and the answer is one complete 24-bit latent"}
+{"type":"text","text":"state. The fixed scorer gives two points for an observation match and three"}
+{"type":"text","text":"for an equal adjacent pair. These weights come from Laplace-smoothed log odds"}
+{"type":"text","text":"on eight separate synthetic labeled training pairs, quantized to integers."}
+{"type":"text","text":"The write copies each input bit to its own site. It performs no search and"}
+{"type":"text","text":"contains no candidate. The weights stay fixed across cases."}
+{"type":"break"}
+{"type":"text","text":"The autonomous path initializes 16 random founders, advances each for the"}
+{"type":"text","text":"first half of the update budget, and branches each into eight descendants."}
+{"type":"text","text":"Each then advances independently using local heat-bath updates. Terminal"}
+{"type":"text","text":"selection and one batched read follow. Intermediate states stay internal."}
+{"type":"text","text":"The standard and long runs use 96 and 384 updates per lineage, respectively."}
+{"type":"text","text":"The settings assume inverse temperature 1, 2% update-choice reversal, 75%"}
+{"type":"text","text":"independent endpoint survival, selector noise with standard deviation 3"}
+{"type":"text","text":"score points, and 1% independent read error per bit. These are simulator"}
+{"type":"text","text":"inputs without physical calibration."}
+{"type":"break"}
+{"type":"text","text":"Uniform selection samples surviving slots without replacement. Ideal selection"}
+{"type":"text","text":"ranks by exact pre-read score. Score-biased selection ranks by exact pre-read"}
+{"type":"text","text":"score plus independent Gaussian jitter. This assumes access to an internal"}
+{"type":"text","text":"score signal and requires ranking nearly the whole surviving population. The"}
+{"type":"text","text":"digital verifier recomputes the full score of each distinct decoded payload"}
+{"type":"text","text":"and returns the highest-scoring decoded state. Identical latent states still"}
+{"type":"text","text":"consume separate slots, can decode differently, and are charged separately"}
+{"type":"text","text":"at the interface. The neutral control sets inverse temperature to zero while"}
+{"type":"text","text":"keeping the same generation and selector budgets."}
+{"type":"break"}
+{"type":"text","text":"The digital rival uses max-sum dynamic programming with two states per site"}
+{"type":"text","text":"and a backtrace. It finds an exact optimum in linear time and independently"}
+{"type":"text","text":"rescores the returned state with the same whole-candidate verifier. The"}
+{"type":"text","text":"reference optimum labels utility offline. The population readout needs only"}
+{"type":"text","text":"the scores of decoded candidates. At zero regret, useful means exact MAP,"}
+{"type":"text","text":"including ties. At regret three, exact MAP remains an applicable digital"}
+{"type":"text","text":"rival and a digital method specialized for approximation could be faster."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Replayed output"}
+{"type":"break"}
+{"type":"text","text":"Each cell uses the same four inputs and 32 paired seeds per input. Counts are"}
+{"type":"text","text":"verified useful outputs out of 128 attempts. Operation counts and traffic are"}
+{"type":"text","text":"measured in the simulator's abstract ledger."}
+{"type":"break"}
+{"type":"columns","cells":[" Control "," Ideal "," Random "," Biased "," Exact digital "," Population bits/attempt "," Population record crossings/attempt "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" Neutral dynamics, 96 updates, cap 4 "," 0 "," 0 "," 0 "," 128 "," 172 "," 8 "]}
+{"type":"row","cells":[" 96 updates, cap 4 "," 84 "," 10 "," 63 "," 128 "," 172 "," 8 "]}
+{"type":"row","cells":[" 384 updates, cap 4 "," 119 "," 30 "," 96 "," 128 "," 172 "," 8 "]}
+{"type":"row","cells":[" 384 updates, cap 1 "," 98 "," 9 "," 59 "," 128 "," 98 "," 5 "]}
+{"type":"row","cells":[" 384 updates, cap 4, regret at most 3 "," 128 "," 71 "," 125 "," 128 "," 172 "," 8 "]}
+{"type":"break"}
+{"type":"text","text":"At 384 updates and cap 4, a useful state existed before survival in 125"}
+{"type":"text","text":"attempts and after survival in 122. Biased selection included one in 105 and"}
+{"type":"text","text":"recovered one after read errors in 96. By input, biased recovery was"}
+{"type":"text","text":"29, 14, 21, and 32 out of 32. Uniform selection's exact conditional clean-read"}
+{"type":"text","text":"mean was 27.85%. The simulator observed 38 of 128 uniform selections hit before"}
+{"type":"text","text":"read errors and 30 after errors. The longer run therefore improves useful"}
+{"type":"text","text":"generation and retrieval at the same interface budget. Capture remains"}
+{"type":"text","text":"sensitive to selector quality and the input."}
+{"type":"break"}
+{"type":"text","text":"In that long run, 128 endpoints averaged 103.90 distinct states. Equality"}
+{"type":"text","text":"rates were 1.78% within families and 0.99% between families. The biased"}
+{"type":"text","text":"selector spent 90 of 512 records on repeated pre-read states. On average it"}
+{"type":"text","text":"ranked 95.75 survivor keys with 373 comparisons, decoded 96 bits, and executed"}
+{"type":"text","text":"165.23 verifier terms after caching identical decoded candidates. Generation"}
+{"type":"text","text":"used 384 founder bits, 752 founder score terms, 3,072 copied bits, 27,648"}
+{"type":"text","text":"local updates, about 161,278 local score terms, and 128 survival checks per"}
+{"type":"text","text":"attempt. The digital rival used 140 DP terms, 47 DP comparisons, 23 backtrace"}
+{"type":"text","text":"edges, and 47 verifier terms per attempt. These units specify work to price."}
+{"type":"text","text":"They do not assign equal time or energy to different operations."}
+{"type":"break"}
+{"type":"text","text":"A record crossing counts the two common service frames, one medium write,"}
+{"type":"text","text":"one terminal count header and each read candidate. A batched phase groups the"}
+{"type":"text","text":"header and all records, giving four phases for the population and two for"}
+{"type":"text","text":"digital. The bit ledger charges a 24-bit request and 25-bit response on both"}
+{"type":"text","text":"paths, including a status bit and padding on failure. It adds a 24-bit write,"}
+{"type":"text","text":"at least one count-header bit, and 24 bits per read record for the population."}
+{"type":"text","text":"Reads are scheduled with the initial request."}
+{"type":"break"}
+{"type":"columns","cells":[" Path at zero regret "," Useful/record crossing "," Useful/batched phase "," Useful/bit "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" Long biased, cap 4 "," 0.09375 "," 0.18750 "," 0.00436 "]}
+{"type":"row","cells":[" Long biased, cap 1 "," 0.09219 "," 0.11523 "," 0.00470 "]}
+{"type":"row","cells":[" Exact digital "," 0.50000 "," 0.50000 "," 0.02041 "]}
+{"type":"break"}
+{"type":"text","text":"The single record buys a small improvement in yield per bit and drops recovery"}
+{"type":"text","text":"from 96 to 59 while using the same number of phases. Even a perfect one-read"}
+{"type":"text","text":"population uses five record crossings and four phases to return one answer,"}
+{"type":"text","text":"compared with two for digital. The traffic result therefore survives"}
+{"type":"text","text":"improvements to the trajectory generator and selector under this interface."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Analytic checks and break-even"}
+{"type":"break"}
+{"type":"text","text":"For a fixed survivor pool with `m` slots, `u` useful slots, and"}
+{"type":"text","text":"`r = min(cap,m)`, uniform clean-read hit probability is"}
+{"type":"text","text":"`1 - choose(m-u,r)/choose(m,r)`. This applies to slot counts even when"}
+{"type":"text","text":"states repeat. A six-slot pool with two useful slots and two reads has hit"}
+{"type":"text","text":"probability 0.6. For `g` independent families of `c` exact copies, each founder"}
+{"type":"text","text":"useful with probability `p` and each copy independently surviving with"}
+{"type":"text","text":"probability `s`, ideal clean-read hit with a positive cap is"}
+{"type":"text","text":"`1 - (1 - p*(1 - (1-s)^c))^g`. Two families of two copies at"}
+{"type":"text","text":"`p = s = 0.5` yield 39/64. Four independent initial states with the same"}
+{"type":"text","text":"marginals yield 175/256. The tests check both controls by exact enumeration"}
+{"type":"text","text":"and compare the digital solver to all candidates for every input up to five"}
+{"type":"text","text":"bits. A pre-read oracle is a clean-read ceiling. With noisy decode, an"}
+{"type":"text","text":"unqualified pre-read ceiling would be wrong because a flip can rescue a bad"}
+{"type":"text","text":"state. Given clean availability indicator `a`, a conservative noisy-read"}
+{"type":"text","text":"ceiling is `a + (1-a)*(1-(1-e)^(n*r))`, where `e` is the bit error rate and"}
+{"type":"text","text":"`n` the candidate length. The default long-run mean of this loose ceiling is"}
+{"type":"text","text":"0.98214 under the simulator assumptions."}
+{"type":"break"}
+{"type":"text","text":"For a fixed workload mix, let `p_A` and `p_D` be useful outputs per attempt."}
+{"type":"text","text":"Let average digital attempt cost be `C_D`, and let population cost be"}
+{"type":"text","text":"`C_fixed + C_gen` in one unit such as dollars or joules. Include the common"}
+{"type":"text","text":"inputs and outputs, write, terminal sensing and selection, read, digital"}
+{"type":"text","text":"decoding and verification, setup amortization, and any incurred resources."}
+{"type":"text","text":"Strict population break-even requires"}
+{"type":"text","text":"`C_gen < (p_A/p_D)*C_D - C_fixed`. Count failed attempts in both averages."}
+{"type":"text","text":"For guaranteed delivery through per-input independent retries, instead"}
+{"type":"text","text":"evaluate each input's `C(x)/p(x)` before averaging across the workload."}
+{"type":"text","text":"Every retry pays the write and read again. For time, use end-to-end"}
+{"type":"text","text":"attempt time for serial service or sustained attempts per second at matched"}
+{"type":"text","text":"concurrency. Local update counts cannot price parallel latency."}
+{"type":"break"}
+{"type":"text","text":"**Falsifier.** If a defensible success upper bound is `p_max` and a measured"}
+{"type":"text","text":"non-generation cost floor satisfies `C_fixed >= (p_max/p_D)*C_D`, even free"}
+{"type":"text","text":"internal generation cannot beat digital in that unit. The simulated long"}
+{"type":"text","text":"biased point would require its entire attempt to cost strictly less than"}
+{"type":"text","text":"0.75 of the digital attempt at the recorded MAP yields. Costs in dollars,"}
+{"type":"text","text":"energy, and elapsed time are unmeasured. The record and batch floors already"}
+{"type":"text","text":"falsify a traffic advantage for this chain even with `p_max = 1`."}
+{"type":"break"}
+{"type":"text","text":"**Next decision.** Keep the chain as a control for learned autonomous"}
+{"type":"text","text":"generation and terminal enrichment. Retire it as a whole-system advantage"}
+{"type":"text","text":"candidate. A successor should use a fixed learned objective whose strongest"}
+{"type":"text","text":"digital generator is materially more expensive than verification, with"}
+{"type":"text","text":"independently useful outputs and input-dependent difficulty. Require a"}
+{"type":"text","text":"plausible terminal yield and an overhead budget against that rival before"}
+{"type":"text","text":"spending more effort on trajectory tuning."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Replay"}
+{"type":"break"}
+{"type":"text","text":"From the Gamma root, use single-threaded CPU-only Python 3.12."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1"}
+{"type":"code","text":"export CUDA_VISIBLE_DEVICES= HIP_VISIBLE_DEVICES= ROCR_VISIBLE_DEVICES="}
+{"type":"code","text":"population_python=\"$HOME/.local/share/uv/python/cpython-3.12-linux-aarch64-gnu/bin/python3.12\""}
+{"type":"code","text":"\"$population_python\" -B -m unittest projects.chemical_inference.autonomous.test_population"}
+{"type":"code","text":"\"$population_python\" -B -m projects.chemical_inference.autonomous.population --control neutral"}
+{"type":"code","text":"\"$population_python\" -B -m projects.chemical_inference.autonomous.population"}
+{"type":"code","text":"\"$population_python\" -B -m projects.chemical_inference.autonomous.population --control long"}
+{"type":"code","text":"\"$population_python\" -B -m projects.chemical_inference.autonomous.population --control long --read-cap 1"}
+{"type":"code","text":"\"$population_python\" -B -m projects.chemical_inference.autonomous.population --control long --gap 3"}
+{"type":"endCode","marker":"```"}

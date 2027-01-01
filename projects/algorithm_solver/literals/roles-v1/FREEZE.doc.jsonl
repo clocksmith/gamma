@@ -1,0 +1,266 @@
+{"type":"document","version":1,"sha256":"8deea9da73c88983759d3c61aa84ab98285e3b5ef83428e973175c9e866d56dc","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"roles-v1: frozen design (declare each identifier once, reference it by role)"}
+{"type":"break"}
+{"type":"text","text":"Owner direction of 2026-10-23, relayed from Mars"}
+{"type":"text","text":"(`~/.local/state/deco-goals/gamma-20261023-operand-direction.md`):"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"reduce operand-selection cost, not add more components;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"declare each identifier once per program, then reference it by role;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"count every action;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"compare against the shared-style and minified baselines on untouched programs;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"keep correctness fixed through independent execution tests;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"test unfamiliar human users separately;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"predeclare promotion criteria."}
+{"type":"break"}
+{"type":"text","text":"Rename-only is a secondary attribution control. The weak structural-v1 256-entry candidate"}
+{"type":"text","text":"(T-R-256) is not confirmed or shipped, and BITS is not updated until a candidate beats the live"}
+{"type":"text","text":"profiles."}
+{"type":"break"}
+{"type":"text","text":"This is goal 2c (structured languages with charged bindings, operands and decoder semantics). It"}
+{"type":"text","text":"is a separate representation, not a flat-literal result, and it says nothing about M2 or M3. This"}
+{"type":"text","text":"design, the code and the audit are pinned in [contract.json](contract.json) in the same commit,"}
+{"type":"text","text":"before any arm runs. A 200-trial smoke run of all 12 arms has already checked the plumbing. It"}
+{"type":"text","text":"was measured on 40 dev-fit problems, never on dev-val, and its output was discarded."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Programs"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Pools:** [minify-control-v1](../minify-control-v1/FREEZE.md)'s sources, pinned there by hash."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"**Om:** terser-minified originals, 500/500 qualified. This is the minified baseline's source."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"**R:** shared-style rewrites. This is the shared-style baseline's source."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Partition:** minify-control-v1's split of the scale500 training 400. Every arm fits on"}
+{"type":"text","text":"  **dev-fit 300** and is measured unchanged on **dev-val 100**."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Untouched** means that no dictionary, slot set or role rule in this stage is fitted on or tuned"}
+{"type":"text","text":"  to dev-val. Dev-val has been measured before, as aggregates in minify-control-v1 and"}
+{"type":"text","text":"  structural-v1, but it has never been fitted."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Final held-out 100:** not opened. Its sources never pass through the role classifier, and no"}
+{"type":"text","text":"  measurement includes them. Opening it needs a separately frozen confirmation step and the"}
+{"type":"text","text":"  owner's decision."}
+{"type":"break"}
+{"type":"text","text":"**Disclosed inspection.** While checking entry forms during design, I printed the first 1,200"}
+{"type":"text","text":"bytes of one dev-val minified source (problem 121, a class-method entry), and the manifest entry"}
+{"type":"text","text":"string of one final held-out problem (136). That was the entry string only, not its source. No"}
+{"type":"text","text":"rule was tuned on either. The role rules below were written from dev-fit sources and the"}
+{"type":"text","text":"interface metadata."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Representation"}
+{"type":"break"}
+{"type":"text","text":"**Bound names.** A program's bound names are every name it declares:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"variables;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"functions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"parameters;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"classes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"catch parameters."}
+{"type":"break"}
+{"type":"text","text":"Binding is by name, not by scope. Each occurrence of a bound name is an Identifier node, except:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"member properties;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"property, method and field keys;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"labels;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"meta-properties."}
+{"type":"break"}
+{"type":"text","text":"Some names stay unbound and are spelled as text:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the names the entry interface fixes: the entry function, or the class an entry like"}
+{"type":"text","text":"  `new Solution().f(...)` builds;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"names used as shorthand properties, where renaming would change a key;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"every name in a program with `with` or a direct `eval`. Dev-fit has none."}
+{"type":"break"}
+{"type":"text","text":"[roles.mjs](roles.mjs) does the classification on the acorn 8.16.0 AST"}
+{"type":"text","text":"(`/usr/share/nodejs/acorn`, pinned by its package hash)."}
+{"type":"break"}
+{"type":"text","text":"**Roles.** These are the owner's five roles plus a residual. They are encoder-side labels, and"}
+{"type":"text","text":"decoding never needs them. Each name takes the first role that applies:"}
+{"type":"break"}
+{"type":"columns","cells":[" Role "," Rule "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" input "," a parameter of the entry function or method "]}
+{"type":"row","cells":[" output "," returned as a bare identifier from the entry function's own body "]}
+{"type":"row","cells":[" index "," declared in a `for(...;...;...)` initializer "]}
+{"type":"row","cells":[" queue "," receives both an insertion (`push`/`unshift`) and a removal (`pop`/`shift`) call "]}
+{"type":"row","cells":[" accumulator "," any other reassigned name (assignment or update) "]}
+{"type":"row","cells":[" other "," everything else (helpers, constants, elements, callback parameters, tables) "]}
+{"type":"break"}
+{"type":"text","text":"**Slots.** A slot is a role and an ordinal, with ordinals numbered by first occurrence within the"}
+{"type":"text","text":"program. Each slot is one private-use character, and its single-character code is a dictionary"}
+{"type":"text","text":"entry inside the same 2^w budget."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A slot is **active** while its code is in the dictionary. In B it must also have the END code."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every occurrence of a name whose slot is active becomes that slot's character. Literal entries"}
+{"type":"text","text":"  may therefore contain slots, for example `for(let ⟨index 0⟩=0;⟨index 0⟩<`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Names whose slot is inactive stay spelled as text at every use."}
+{"type":"break"}
+{"type":"text","text":"**B (bind).** The body is the abstracted text. The code holding a slot's first occurrence is"}
+{"type":"text","text":"followed by the name's own literal codes and then END: this is the declaration, made once per"}
+{"type":"text","text":"program. Every later use is part of a body code. [decoder.mjs](decoder.mjs) substitutes the"}
+{"type":"text","text":"declared names, and the output must equal the source byte for byte (SHA-256)."}
+{"type":"break"}
+{"type":"text","text":"**N (rename-only control).** The same abstracted body, with no declarations and no END. Each slot"}
+{"type":"text","text":"decodes to the fixed identifier `$$` + role letter + ordinal, so the output is a renamed program."}
+{"type":"text","text":"No dev-fit or dev-val source contains `$$`, a `\\x01` byte or a non-ASCII character; these were"}
+{"type":"text","text":"counted, and nothing else was read. N separates the naming effect from the declaration cost:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"L to N is the naming effect;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"N to B is the declaration cost."}
+{"type":"break"}
+{"type":"text","text":"**L.** The canonical flat-literal codec, unchanged. L arms must reproduce minify-control-v1's Fdev"}
+{"type":"text","text":"arms exactly."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Charging: every action counts"}
+{"type":"break"}
+{"type":"field","key":"Each code is one w-bit selection","space":" ","value":"literal, slot-bearing, name and END codes alike. Per program:"}
+{"type":"break"}
+{"type":"columns","cells":[" Action "," B "," N "," L "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" literal: body codes with no slot "," yes "," yes "," all codes "]}
+{"type":"row","cells":[" reference: body codes containing a slot (the first one binds the slot) "," yes "," yes "," 0 "]}
+{"type":"row","cells":[" declaration: the codes that spell each name, once "," yes "," 0 "," 0 "]}
+{"type":"row","cells":[" binding: END closing each declaration "," yes "," 0 "," 0 "]}
+{"type":"row","cells":[" navigation "," 0 "," 0 "," 0 "]}
+{"type":"row","cells":[" correction "," 0 "," 0 "," 0 "]}
+{"type":"row","cells":[" submission (Finish) "," 1 "," 1 "," 1 "]}
+{"type":"break"}
+{"type":"text","text":"The solver's stream is entered strictly in order, with no cursor movement, and it is final, so"}
+{"type":"text","text":"navigation and corrections are zero by construction. The human study measures both for real."}
+{"type":"break"}
+{"type":"text","text":"There are no hidden setup savings:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"declarations sit in each program's own stream;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"slot codes and END take dictionary entries and dictionary bytes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the decoder's substitution rule is charged as [decoder.mjs](decoder.mjs)'s source bytes in"}
+{"type":"text","text":"  B and N."}
+{"type":"break"}
+{"type":"text","text":"Package bytes are reported with and without the decoder:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"LTD1 dictionary;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"41-byte packet headers (magic `LTB1`/`LTN1`, width, dictionary hash, count);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"payload."}
+{"type":"break"}
+{"type":"text","text":"The canonical literal decoder is not charged for L, as in every earlier experiment."}
+{"type":"break"}
+{"type":"text","text":"**Parse.** Given a dictionary, the body and each name are segmented exactly (minimum codes, the"}
+{"type":"text","text":"canonical tie rule). This is exact for the fixed abstraction. It is not a joint optimum over"}
+{"type":"field","key":"which slots to activate per program","space":" ","value":"every active slot a program uses is bound."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Audit (dev-fit 300 only)"}
+{"type":"break"}
+{"type":"text","text":"Produced by [measure.py](measure.py) `audit` (sha `94a1f992...`):"}
+{"type":"break"}
+{"type":"columns","cells":[" "," Om "," R "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "]}
+{"type":"row","cells":[" Bound names "," 3,177 "," 2,364 "]}
+{"type":"row","cells":[" Bound occurrences "," 13,958 "," 11,731 "]}
+{"type":"row","cells":[" Share of source characters inside bound names "," 58.8% "," 15.6% "]}
+{"type":"row","cells":[" Characters to spell each name once "," 27,989 "," 2,436 "]}
+{"type":"row","cells":[" Slots used by at least 2 problems "," 49 "," 34 "]}
+{"type":"row","cells":[" Programs passing every frozen case with every bound name renamed "," 300/300 "," 300/300 "]}
+{"type":"break"}
+{"type":"text","text":"Interface exclusions are 300 per pool, one per program; no shorthand or unsafe exclusions."}
+{"type":"break"}
+{"type":"text","text":"**Disclosed rerun.** The first audit ran the rename check with 24 parallel sandbox workers. Five"}
+{"type":"text","text":"programs were killed with exit 137, with no parity mismatch: 1015, 1079 and 1088 in Om, and 1015"}
+{"type":"text","text":"and 1079 in R. Run serially, all five and their originals pass. The pinned audit reran at the"}
+{"type":"text","text":"standard 4 qualification workers, and all 600 passed without a retry."}
+{"type":"break"}
+{"type":"text","text":"Execution checks now use 4 workers. A sandbox kill with no parity mismatch is rerun once,"}
+{"type":"text","text":"serially, and both attempts are kept."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms (12)"}
+{"type":"break"}
+{"type":"text","text":"Each pool (Om, R) is crossed with each representation (L, B, N) at both widths (128 entries / 7"}
+{"type":"text","text":"bits and 256 / 8):"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Fit on dev-fit 300; measure unchanged on dev-val 100."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Start from the 96-character fallback alphabet. B also starts with END."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Greedy refill (shortlist 24), then matched80-v3 exact local search with the scale500"}
+{"type":"text","text":"  neighborhood, a 60,000-trial cap, a 6 h safety limit and `PYTHONHASHSEED=0`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"L uses minify-control-v1's proposer: chosen-source spans only."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"B and N propose, first:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"END if it is absent (B only);"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"the 16 absent slots with the most dev-fit occurrences (support of at least 2 problems)."}
+{"type":"break"}
+{"type":"text","text":"  Then they propose chosen-source spans mined from text-contiguous runs: the body, and each name"}
+{"type":"text","text":"  on its own."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The search may add or delete slots and END. Pruning never removes them as unused, because a slot"}
+{"type":"text","text":"  can be needed only inside longer entries."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Correctness: independent execution tests"}
+{"type":"break"}
+{"type":"text","text":"Every decoded dev-val program in every arm is run against every frozen case of its problem:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"B and N: the files [decoder.mjs](decoder.mjs) wrote;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"L: the canonical codec's verified decoded text."}
+{"type":"break"}
+{"type":"text","text":"The check is strict parity with the original's baseline outputs, using the existing qualification"}
+{"type":"text","text":"sandbox and harness (`style.parity`), deduplicated by program hash. This is separate from the"}
+{"type":"text","text":"encoder, the decoder and the hash checks. A failing program fails P1 for its arm and is reported."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Metrics"}
+{"type":"break"}
+{"type":"text","text":"Per arm on dev-val 100:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"total actions and their categories;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"selections;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"median, p90, p95 and worst actions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"programs within 32 and within 96 actions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"fallback fraction: codes that are one of the 96 alphabet characters, over all codes. For L this"}
+{"type":"text","text":"  is M1's single-character selection fraction;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"bytes per selection;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"dictionary, packet and package bytes, with and without the decoder;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"slots kept and entries containing slots;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"trials and stop reason;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"per-problem actions."}
+{"type":"break"}
+{"type":"field","key":"Paired per-problem comparisons on actions","space":" ","value":"B-Om and N-Om against L-Om and L-R; B-R and N-R against"}
+{"type":"text","text":"L-R; B against N. Each gives the change, the relative change, the median and p90 against the"}
+{"type":"text","text":"baseline's, improved / same / worse counts and the per-problem range."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Promotion criteria (frozen before any arm runs)"}
+{"type":"break"}
+{"type":"text","text":"At each width, a B arm is **promoted** only if all four hold against **both** current baselines,"}
+{"type":"text","text":"L-R (shared style) and L-Om (minified), at that width:"}
+{"type":"break"}
+{"type":"columns","cells":[" "," Criterion "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" P1 "," All 100 dev-val programs decode exactly and pass every frozen case "]}
+{"type":"row","cells":[" P2 "," Total actions at least 5% below the baseline "]}
+{"type":"row","cells":[" P3 "," Median and p90 actions both below the baseline's "]}
+{"type":"row","cells":[" P4 "," At least 60 of 100 programs improve and at most 25 worsen "]}
+{"type":"break"}
+{"type":"text","text":"If both B arms pass, the one with fewer actions is promoted, with ties broken by package bytes"}
+{"type":"text","text":"including the decoder."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A small median gain that worsens most programs fails P4."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A total gain carried by a few long programs fails P3 or P4."}
+{"type":"break"}
+{"type":"text","text":"A **conditional gain** is the same test against the same-pool L arm only: B-Om against L-Om, and"}
+{"type":"text","text":"B-R against L-R. It is reported, and it promotes nothing."}
+{"type":"break"}
+{"type":"text","text":"What promotion permits:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"proposing a separately frozen confirmation (the final held-out 100 or a new protected cohort);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the human study."}
+{"type":"break"}
+{"type":"text","text":"Both need the owner's decision. Promotion is not M1. M1 still requires 400 of the frozen 500,"}
+{"type":"text","text":"median ≤32, p95 ≤96, fallback ≤10% and no whole-solution entry, with thresholds unchanged. It is"}
+{"type":"field","key":"not a BITS candidate","space":" ","value":"a binding codec is not the canonical codec, and BITS stays unchanged until"}
+{"type":"text","text":"a candidate beats the live profiles under [BITS_PROMOTION.md](../BITS_PROMOTION.md)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**R1:** L arms reproduce the minify-control-v1 Fdev dev-val selections exactly (41,394; 27,098;"}
+{"type":"text","text":"  14,014; 8,948)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**R2:** at both widths B-Om uses at least 15% fewer dev-val actions than L-Om, and more than"}
+{"type":"text","text":"  80 of 100 programs improve."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**R3:** at both widths B-R is not more than 1% below L-R in actions. R already names by role"}
+{"type":"text","text":"  with single characters, so a declaration costs more than it saves."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**R4:** no B arm is promoted at either width."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**R5:** at both widths declarations cost actions (B-Om above N-Om), and N-Om stays above L-R. R's"}
+{"type":"text","text":"  other style rules matter beyond naming."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**R6:** every decoded dev-val program in every arm decodes exactly and passes every frozen case."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**R7:** no arm meets the M1 indicator on dev-val (median ≤32, p95 ≤96, fallback ≤10%)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Human users (separate step, not run here)"}
+{"type":"break"}
+{"type":"text","text":"Solver compression and human use are separate evidence classes. [HUMAN_STUDY.md](HUMAN_STUDY.md)"}
+{"type":"text","text":"plans a study with real, unfamiliar participants. It is not simulated, and nothing in this stage"}
+{"type":"field","key":"stands in for it","space":" ","value":"no playback, scripted users or model-as-user. Running it needs the owner to"}
+{"type":"text","text":"recruit participants and to approve the prototype interface."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Not in this stage"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No learned scorer and no training."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No bit/hex model and no 400-step run."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No BITS or 256one change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No M2, M3 or assembly claim."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No ledger, claim or catalog writes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Sources, dictionaries, names and sequences stay private. Public evidence holds IDs, counts,"}
+{"type":"text","text":"  hashes and aggregates only."}

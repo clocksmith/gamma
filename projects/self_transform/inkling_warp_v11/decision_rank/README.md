@@ -2,7 +2,7 @@
 
 For the 512 archived CLINC150 fitting states and the unmodified 64 output rows of Inkling 2 Mini, the minimum **real rank of an additive correction** that gets all assigned winners right is two. This is a fact about fitting labels on given inputs. It provides no guarantee about training, numerics or generalization.
 
-[Argument](PROOF.md) · [Exact checks](recomputed.json) · [Replay](REPLAY.md) · [What happens after rounding](../finite_rank/README.md) · [Question fixed before calculation](PLAN.md)
+[Argument](PROOF.doc.jsonl) · [Exact checks](recomputed.json) · [Replay](REPLAY.doc.jsonl) · [What happens after rounding](../finite_rank/README.md) · [Question fixed before calculation](PLAN.doc.jsonl)
 
 ## Why rank one is insufficient
 

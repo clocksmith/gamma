@@ -2,7 +2,7 @@
 
 This directory owns canonical serialized object shapes for SAME-R.
 Use the schema and synthetic fixture below rather than copying payload shapes
-into prose. The [specification ownership map](../SPEC.md#specification-ownership)
+into prose. The [specification ownership map](../SPEC.doc.jsonl#specification-ownership)
 identifies the authoritative owner of each policy topic.
 
 ## Files
@@ -16,10 +16,10 @@ identifies the authoritative owner of each policy topic.
 
 The normative prose is in:
 
-- [`../SPEC.md`](../SPEC.md);
-- [`../CAUSAL_AND_EVIDENCE_CONTRACTS.md`](../CAUSAL_AND_EVIDENCE_CONTRACTS.md);
+- [`../SPEC.md`](../SPEC.doc.jsonl);
+- [`../CAUSAL_AND_EVIDENCE_CONTRACTS.md`](../CAUSAL_AND_EVIDENCE_CONTRACTS.doc.jsonl);
   and
-- [`../SELECTOR_AND_SATURATION.md`](../SELECTOR_AND_SATURATION.md).
+- [`../SELECTOR_AND_SATURATION.md`](../SELECTOR_AND_SATURATION.doc.jsonl).
 
 ## Validation
 

@@ -7,7 +7,7 @@ bindings, invalid operators, and valid-but-wrong programs.
 
 ## Result
 
-[The retained report](evidence/report.md) and [complete receipt](evidence/diagnostic.json)
+[The retained report](evidence/report.doc.jsonl) and [complete receipt](evidence/diagnostic.json)
 contain 14 cases constructed from two tiny authored programs. They are not 14
 independent problems or a representative sample of predictor failures.
 

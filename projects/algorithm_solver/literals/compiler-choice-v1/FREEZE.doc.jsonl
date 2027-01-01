@@ -1,0 +1,124 @@
+{"type":"document","version":1,"sha256":"6cfc2bb1ca9b1872d0bac39479e2c236bfb7c3e08481c41eb991621b41ccdb2e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Compiler alternatives under literal selection costs"}
+{"type":"break"}
+{"type":"text","text":"Board item 10, goal 2b. The minify-control stage disabled compression and"}
+{"type":"text","text":"mangling; name-search changed bound identifiers. This stage tests a fixed small"}
+{"type":"text","text":"family of ordinary compiler simplifications, followed by exact-string vocabulary"}
+{"type":"text","text":"selection. It is offline source optimization supplied with known programs."}
+{"type":"text","text":"It does not measure autonomous assembly, unseen solving or a learned scorer."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Population and compiler family"}
+{"type":"break"}
+{"type":"text","text":"Use only cost-decomposition-v1's hash-bound qualified R dev-fit 300/dev-val 100"}
+{"type":"text","text":"and L-R 128/256 dictionaries. The final held-out 100 and protected 66 stay closed."}
+{"type":"text","text":"Validation is consumed development. No corpus compiler run preceded this freeze."}
+{"type":"break"}
+{"type":"text","text":"The installed, hash-pinned Terser package generates three alternatives alongside"}
+{"type":"text","text":"the original. The same frozen generator is applied to validation only after each"}
+{"type":"text","text":"arm's dictionary seals. No per-problem options or result-driven rewrite repairs."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`original`: unchanged R."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`layout`: Terser printer, compression and mangling off."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`syntax`: defaults off; booleans, conditionals, if-return simplification,"}
+{"type":"text","text":"  declaration joining and sequences enabled, one pass."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`standard`: default compression, two passes, with the conservative overrides"}
+{"type":"text","text":"  below. This can remove dead code, simplify expressions, inline local functions"}
+{"type":"text","text":"  and combine statements; it is not a layout-only transformation."}
+{"type":"break"}
+{"type":"text","text":"All profiles disable mangling. Compression profiles disable every `unsafe*`"}
+{"type":"text","text":"option, pure-getter assumptions, pure-function lists, pure-new assumptions,"}
+{"type":"text","text":"console/debugger dropping, top-level removal and module mode. They retain function"}
+{"type":"text","text":"and class names, argument lists and Infinity spelling. Output is ECMAScript 2022,"}
+{"type":"text","text":"ASCII escaped, semicolon-delimited, without comments. Code and options are pinned."}
+{"type":"break"}
+{"type":"text","text":"Any program with `with`, an `eval` or `Function` identifier, or a literal `.name`"}
+{"type":"text","text":"or `.toString` property access retains only the original under a conservative"}
+{"type":"text","text":"reflection guard. This also skips ordinary numeric/string toString calls; skips"}
+{"type":"text","text":"stay in the denominator. Compiler/parse failure or output over twice the input"}
+{"type":"text","text":"bytes removes only that generated candidate and records the failure. It never"}
+{"type":"text","text":"removes the original. No exception or test result triggers a repair."}
+{"type":"break"}
+{"type":"text","text":"These options are a candidate-generation policy, not a proof of equivalence."}
+{"type":"text","text":"All final changed choices must independently pass every original frozen case"}
+{"type":"text","text":"and strict observation parity, including the existing value/type and mutation"}
+{"type":"text","text":"checks. Complete source and solve definitions/bodies are excluded from dictionaries."}
+{"type":"text","text":"No helper code, runtime table or source payload is external to the encoded source."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Eight arms"}
+{"type":"break"}
+{"type":"text","text":"At 128/seven bits and 256/eight bits:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`control`: original R only; continue the exact local dictionary search from L-R."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`bytes`: choose the candidate with minimum UTF-8 bytes (then profile name);"}
+{"type":"text","text":"  keep the initial L-R dictionary fixed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`select`: choose minimum literal selections under the initial fixed L-R"}
+{"type":"text","text":"  dictionary, then source bytes and profile name."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`joint`: same candidate family, choose the exact lowest-cost source after"}
+{"type":"text","text":"  every dictionary trial and continue dictionary search from L-R."}
+{"type":"break"}
+{"type":"text","text":"`select` versus `bytes` isolates source choice objective with a fixed dictionary."}
+{"type":"text","text":"`joint` versus `select` adds dictionary adaptation. `joint` versus searched"}
+{"type":"text","text":"`control` is the full source-plus-dictionary comparison. Report pinned R baseline"}
+{"type":"text","text":"separately, so control drift is visible. Bytes and selections can disagree."}
+{"type":"break"}
+{"type":"text","text":"Use the existing matched80-v3 exact-cost evaluator and refill/swap/pair search,"}
+{"type":"text","text":"style150-v2's chosen-source span proposer, the pinned minify-control neighborhood"}
+{"type":"text","text":"and refill shortlist 24. Proposals require two selected source owners and exclude"}
+{"type":"text","text":"all complete sources and solve bodies in the candidate family. Mandatory 96"}
+{"type":"text","text":"fallback characters remain. Width, framing and canonical decoder are unchanged."}
+{"type":"break"}
+{"type":"field","key":"Per searched arm","space":" ","value":"60,000 trials or 900 seconds. Four search workers, then four"}
+{"type":"text","text":"sandbox workers, address-space ceiling 4 GiB per process, global cap 5,400 seconds,"}
+{"type":"text","text":"PYTHONHASHSEED=0. Retain stop reasons and bounded-search limitations. No learned"}
+{"type":"text","text":"ranking or new model/provider dependency."}
+{"type":"break"}
+{"type":"text","text":"Seal private fit variants, selected fit sources and dictionaries before reading"}
+{"type":"text","text":"validation. Generate validation candidates once under the fixed policy and choose"}
+{"type":"text","text":"under the sealed dictionary; no refitting. Persist all candidates and failures"}
+{"type":"text","text":"privately. Independently decode every final packet to its selected source hash."}
+{"type":"text","text":"After all choices are sealed, qualify distinct final changed source/ID pairs in"}
+{"type":"text","text":"four sandbox workers. Failures remain failed choices and invalidate readiness;"}
+{"type":"text","text":"there is no fallback selection after seeing tests. Unchanged sources reuse their"}
+{"type":"text","text":"hash-bound qualification. Record candidate generation skips separately from"}
+{"type":"text","text":"qualification failures. All 400 source choices remain in each arm's denominator."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Costs and predictions"}
+{"type":"break"}
+{"type":"field","key":"Report both splits","space":" ","value":"source bytes; selections/actions with median, p90, p95,"}
+{"type":"text","text":"worst and <=32/96 counts; coverage and qualification; single-character fraction;"}
+{"type":"text","text":"chosen profiles, skips/errors, paired better/same/worse; dictionary, packets,"}
+{"type":"text","text":"41-byte headers, padding, raw packages and canonical decoder dependency bytes."}
+{"type":"text","text":"One Finish per program is included. Compiler and source-generator package bytes"}
+{"type":"text","text":"are reported separately as offline encoder tooling, not charged to decoder input."}
+{"type":"text","text":"Complete installed Node/CPython/stdlib footprints remain unmeasured."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"C1: searched controls reproduce pinned fit and validation selection totals."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"C2: byte-minimizing choice reduces validation source bytes by at least 5% but"}
+{"type":"text","text":"  saves fewer than 5% validation actions at both widths versus pinned R."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"C3: `select` never costs more actions than `bytes` on any validation program,"}
+{"type":"text","text":"  and strictly improves at least 20 at each width."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"C4: `joint` saves at least 5% validation actions versus searched `control` at"}
+{"type":"text","text":"  256 entries, with at least 60 better and at most 25 worse programs."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"C5: all 3,200 final choices independently decode and qualify; whole-solution"}
+{"type":"text","text":"  audits are clean. Compilation failures/skips are retained separately."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"C6: no arm meets all M1 cost indicators on consumed validation."}
+{"type":"break"}
+{"type":"text","text":"An arm other than control is an input candidate only if all 100 validation"}
+{"type":"text","text":"choices decode and qualify; audits are clean; total actions fall at least 5%"}
+{"type":"text","text":"versus searched control; median and p90 actions are lower; at least 60 improve"}
+{"type":"text","text":"and at most 25 worsen; single-character fraction does not increase; and raw"}
+{"type":"text","text":"package bytes are within 105% of control. Rank by actions, full package bytes,"}
+{"type":"text","text":"width and arm name. Report every predicate. This is readiness for a separately"}
+{"type":"text","text":"proposed confirmation, not M1 qualification or storage/solving superiority."}
+{"type":"break"}
+{"type":"text","text":"Seven synthetic compiler checks and three source-choice checks pass before the"}
+{"type":"text","text":"freeze; they cover getter side effects, short circuiting, negative zero/NaN,"}
+{"type":"text","text":"arguments, closure/alias mutation, reflection retention and disagreement between"}
+{"type":"text","text":"byte and input objectives. Python compilation/import passes. The unchanged"}
+{"type":"text","text":"judge/lane infrastructure retains A's 37 checks. Cross-review precedes launch"}
+{"type":"text","text":"under PLAN's review/timeout rule; all run code is committed and pushed first."}
+{"type":"break"}
+{"type":"text","text":"No training, source publication, protected opening, BITS deployment, human study,"}
+{"type":"field","key":"ledger/catalog/claim write or threshold change. Component","space":" ","value":"algorithm_solver"}
+{"type":"text","text":"literal research; intent preserved. Compiler alternatives stay private; production"}
+{"type":"text","text":"interfaces and the canonical literal decoder are unchanged."}

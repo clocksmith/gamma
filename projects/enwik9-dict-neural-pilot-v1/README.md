@@ -47,7 +47,7 @@ projected payload alone would exceed the ceiling. The plan ends here.
 ## Contract
 
 Independent Gate 0 review passed on 2026-12-26. Commit `953dd9093` freezes the
-[reviewed plan](PLAN.md) and [experiment](experiment.json) byte for byte.
+[reviewed plan](PLAN.doc.jsonl) and [experiment](experiment.json) byte for byte.
 Their draft labels describe the submitted copies. The frozen SHA-256 values are
 
 - PLAN.md `7e430f235e5f1b03e9dfa9f831e204ba268b52f1f645ba72d3ed399ff87579cc`

@@ -1,0 +1,31 @@
+{"type":"document","version":1,"sha256":"bd7be613f9c80c6744559420a5e23530b91a9c7302d4c858070e868fe4b28eec","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Reproduce the selected removal check"}
+{"type":"break"}
+{"type":"text","text":"Public verification requires Python 3.11 or later and shasum. Run these commands in this directory. They check earlier study records, reconstruct the selection, regenerate the worker in temporary storage and verify both response logs. No model is started."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"shasum -a 256 -c -s FREEZE.sha256"}
+{"type":"code","text":"shasum -a 256 -c -s RESULT.sha256"}
+{"type":"code","text":"python3 -B -m unittest discover"}
+{"type":"code","text":"python3 -B verify.py"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The [main verifier](verify.py) regenerates each prompt. It compares the recorded gaps, token counts and prompt hashes against both earlier studies, then checks all affected and unaffected files and recorded conversation states. The [separate grader](independent.py) reconstructs the first change in each job using the original measurement files and recounts the effects. The grader uses labels only after it has chosen the cases and checked the two execution logs."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Physical reproduction"}
+{"type":"break"}
+{"type":"text","text":"Use the same [CPU setup](../lesson_rewind/REPLAY.md#physical-reproduction) with the model and verifier already present. The [staging script](stage.py) creates an isolated copy of the earlier worker with one or zero examples per job. It checks byte-for-byte source pins. Each execution starts with a separate model load. For a literal replay of the two input sets run the following commands."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"set -eu"}
+{"type":"code","text":"umask 077"}
+{"type":"code","text":"root=$(mktemp -d)"}
+{"type":"code","text":"python3 -B stage.py \"$root/first\" live"}
+{"type":"code","text":"(cd \"$root/first\" && bash worker.sh live)"}
+{"type":"code","text":"python3 -B stage.py \"$root/second\" cold"}
+{"type":"code","text":"(cd \"$root/second\" && bash worker.sh cold)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The first directory receives 20 one-example files as a single job dictionary and 20 requests. The second receives the same tasks with empty example lists, plus the ten visible replies. No answer key or precomputed result enters either model process. To derive new cold inputs, use a fresh copy of the study with a new evidence directory. Run `python3 -B inputs.py evidence live` before staging the first worker. Copy back its `live/out` and use `python3 -B inputs.py evidence cold` before staging the second. Save its `cold/out` too, then run `python3 -B verify.py --save`. The original result manifest applies only to the original files. Timers and their dependent hashes will differ."}
+{"type":"break"}
+{"type":"text","text":"The [unit tests](test_toggle.py) exercise the same session code with synthetic states, including refusals for invalid deletions and detection of changes to an active file, conversation or score. They cannot substitute for two physical runs."}

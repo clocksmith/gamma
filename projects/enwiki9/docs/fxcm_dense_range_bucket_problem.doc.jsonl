@@ -1,0 +1,155 @@
+{"type":"document","version":1,"sha256":"e7b097b071ad501609547884e77fe24852bf905bf8a837f239c304f41ade2038","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Dense Range Buckets"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Independent finite problem DRB-1"}
+{"type":"break"}
+{"type":"text","text":"This problem concerns finite permutations, balanced maps, and deterministic"}
+{"type":"text","text":"state machines. It does not assume a compression corpus or a probabilistic"}
+{"type":"text","text":"model."}
+{"type":"break"}
+{"type":"text","text":"Let \\(w\\ge 1\\), \\(Q=2^w\\), and identify the word space with"}
+{"type":"text","text":"\\(\\mathbb Z/Q\\mathbb Z\\). For an integer \\(N\\) with \\(1\\le N\\le Q\\), define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"R_N(x)=\\left\\lfloor \\frac{Nx}{Q}\\right\\rfloor"}
+{"type":"text","text":"\\in\\{0,\\ldots,N-1\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For odd constants \\(a,c\\), positive integers \\(r_1,r_2,r_3<w\\), and arbitrary"}
+{"type":"text","text":"\\(b\\), define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\begin{aligned}"}
+{"type":"text","text":"u_0&=x+b \\pmod Q,\\\\"}
+{"type":"text","text":"u_1&=u_0\\mathbin{\\mathtt{xor}}(u_0\\mathbin{\\mathtt{shr}}r_1),\\\\"}
+{"type":"text","text":"u_2&=a u_1\\pmod Q,\\\\"}
+{"type":"text","text":"u_3&=u_2\\mathbin{\\mathtt{xor}}(u_2\\mathbin{\\mathtt{shr}}r_2),\\\\"}
+{"type":"text","text":"u_4&=c u_3\\pmod Q,\\\\"}
+{"type":"text","text":"P(x)&=u_4\\mathbin{\\mathtt{xor}}(u_4\\mathbin{\\mathtt{shr}}r_3)."}
+{"type":"text","text":"\\end{aligned}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For a salt \\(s\\in\\mathbb Z/Q\\mathbb Z\\), put"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"H_{N,s}(x)=R_N(P(x+s))."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"All arithmetic has the exact fixed-width semantics above."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"A. Dense allocation"}
+{"type":"break"}
+{"type":"text","text":"Let a table have a usable byte budget \\(M\\) and fixed cell width \\(B\\)."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Prove that the maximum number of complete cells is"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   C(M,B)=\\left\\lfloor M/B\\right\\rfloor"}
+{"type":"text","text":"   \\]"}
+{"type":"text","text":"   and that the unused budget is in \\(\\{0,\\ldots,B-1\\}\\)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Suppose an old table has \\(2^k\\) cells of width \\(128\\), while a new cell"}
+{"type":"text","text":"   holding the same logical fields has width \\(96\\). Under the unchanged"}
+{"type":"text","text":"   budget \\(M=128\\cdot2^k\\), derive the exact new capacity and a sharp lower"}
+{"type":"text","text":"   bound on its ratio to \\(2^k\\)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Separate the usable budget from alignment and guard cells. Give the exact"}
+{"type":"text","text":"   allocation formula when \\(g\\) guard cells and \\(A\\) alignment bytes are"}
+{"type":"text","text":"   charged outside \\(M\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"B. Permutation and balance"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Prove that \\(P\\) is a permutation of the \\(Q\\) words."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Write"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   Q=qN+r,\\qquad 0\\le r<N."}
+{"type":"text","text":"   \\]"}
+{"type":"text","text":"   Prove that exactly \\(r\\) buckets of \\(R_N\\) have \\(q+1\\) preimages and the"}
+{"type":"text","text":"   remaining \\(N-r\\) buckets have \\(q\\) preimages."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Prove that the same statement holds for every \\(H_{N,s}\\)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Prove that no map from \\(Q\\) words to \\(N\\) buckets can have a smaller"}
+{"type":"text","text":"   maximum-minus-minimum preimage count."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"C. Exact collision law"}
+{"type":"break"}
+{"type":"text","text":"Let \\(X,Y\\) be independent uniform words. Prove"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\Pr[H_{N,s}(X)=H_{N,s}(Y)]"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\frac{r(q+1)^2+(N-r)q^2}{Q^2}"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\frac1N+\\frac{r(N-r)}{NQ^2}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Deduce"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac1N"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\Pr[H_{N,s}(X)=H_{N,s}(Y)]"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\frac1N+\\frac{N}{4Q^2}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"When \\(N_0=2^k\\mid Q\\) and"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"N_1=\\left\\lfloor\\frac{4N_0}{3}\\right\\rfloor,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"give an exact comparison between the collision laws for \\(N_0\\) and \\(N_1\\)."}
+{"type":"text","text":"Do not assume that two differently salted hashes are independent."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"D. Deterministic state equivalence"}
+{"type":"break"}
+{"type":"text","text":"Consider two machines with identical:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"initial arrays of \\(N\\) cells;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"word arithmetic;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"permutation constants;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"salts;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"update, replacement, and probability rules;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"arithmetic-coder semantics."}
+{"type":"break"}
+{"type":"text","text":"At step \\(t\\), both machines receive the same already-decoded symbol and use"}
+{"type":"text","text":"only that symbol and their current state to form all table keys."}
+{"type":"break"}
+{"type":"text","text":"Prove by induction that both machines select the same cells, make the same"}
+{"type":"text","text":"replacements, emit the same integer probability, and reach the same state at"}
+{"type":"text","text":"every step. Conclude that replacing a power-of-two mask by \\(H_{N,s}\\) cannot"}
+{"type":"text","text":"by itself compromise losslessness, although it can change compressed length."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"E. Finite certificate"}
+{"type":"break"}
+{"type":"text","text":"Specify a finite certificate and verifier for an implementation claiming this"}
+{"type":"text","text":"construction. It must bind:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"\\(w,N,B,M,g,A\\);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"all constants and salts;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"allocated and usable byte counts;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the exact index routine;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a finite set of index test vectors including \\(0,Q-1\\), wraparound, every"}
+{"type":"text","text":"  bucket boundary, and every table offset used by the machine."}
+{"type":"break"}
+{"type":"text","text":"Give exact verifier work in terms of the number of test vectors."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Organizer-owned transfer reduction"}
+{"type":"break"}
+{"type":"text","text":"The current FXCM cmC2 realization uses \\(2^k\\) cells and mask indexing even"}
+{"type":"text","text":"when `CMIX_FXCM_CMC2_ASSOC=10` makes each cell 96 bytes. It therefore uses"}
+{"type":"text","text":"only \\(96\\cdot2^k\\) bytes from the former \\(128\\cdot2^k\\) budget."}
+{"type":"break"}
+{"type":"text","text":"A DRB-1 transfer may:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"retain associativity ten;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"allocate"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\left\\lfloor128\\cdot2^k/96\\right\\rfloor"}
+{"type":"text","text":"   \\]"}
+{"type":"text","text":"   cells within each frozen cmC2 budget;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"replace every cmC2 mask access by the certified salted range index;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"leave all other predictor mechanisms unchanged."}
+{"type":"break"}
+{"type":"text","text":"The theorem certifies allocation, index balance, and encoder/decoder agreement."}
+{"type":"text","text":"It does not certify that changed collisions improve codelength. Promotion"}
+{"type":"text","text":"requires exact native roundtrip, deterministic second archive, decimal-10GB"}
+{"type":"text","text":"memory compliance, complete program accounting, and positive held-out bytes."}
+{"type":"break"}

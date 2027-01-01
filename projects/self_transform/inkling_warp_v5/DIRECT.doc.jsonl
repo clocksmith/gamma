@@ -1,0 +1,13 @@
+{"type":"document","version":1,"sha256":"8154995e4c40861d902d621db66b324ddcccad3c15b2130515ec5f12831f3f10","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CPU reference timing, post hoc"}
+{"type":"break"}
+{"type":"text","text":"Run direct_cost.py on Jupiter after the GPU work finishes, in a separate"}
+{"type":"text","text":"CPU process. This check measures whether a simple structured policy and"}
+{"type":"text","text":"arithmetic have any meaningful inference cost on the tested inputs."}
+{"type":"text","text":"Time all 12 records together, including building a dictionary from the"}
+{"type":"text","text":"four examples, parsing each JSON request, applying the learned mapping"}
+{"type":"text","text":"and returning the exact reply string. Exclude interpreter startup, file"}
+{"type":"text","text":"I/O and transport. Record 20 warmups then 31 blocks of 100 batches each,"}
+{"type":"text","text":"reporting the median of the block means. Check all outputs against the"}
+{"type":"text","text":"locked key after the run. Reject the timing if any differs. This diagnostic"}
+{"type":"text","text":"does not change the original endpoints, ranking or promotion criteria."}

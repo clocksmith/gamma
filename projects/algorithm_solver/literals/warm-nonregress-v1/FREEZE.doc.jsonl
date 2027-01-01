@@ -1,0 +1,118 @@
+{"type":"document","version":1,"sha256":"50263456523df83d2c71514f836c54dcbe4e6f8e84d50f97065824b080e9929a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"warm-nonregress-v1: does a checked warm start make the nonregression repair productive? (board item 37)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"In items 22 and 29, the nonregression exact repair forbids any fit program from getting worse, and it protects"}
+{"type":"field","key":"breadth","space":" ","value":"in item 22, 0 programs were worse. But it barely moves:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Item 22**, from R: 16 of 18 repairs ended at the 300 s limit with no feasible point found, and 1 move was"}
+{"type":"text","text":"  accepted."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Item 29**, from item 13: 0 of 8 moves were accepted at 22:41Z, while the run was still going. That is a live"}
+{"type":"text","text":"  count, not a result."}
+{"type":"break"}
+{"type":"text","text":"These repairs are never infeasible. The removed entries stay among the candidates, so the current dictionary with"}
+{"type":"text","text":"its canonical paths is always a feasible point. Both runs cold-started SciPy's `milp`, which cannot accept a start."}
+{"type":"break"}
+{"type":"text","text":"Item 26 (seeded-repair-v1) added a checked warm start to a direct-HiGHS model. On unconstrained repairs, the warm"}
+{"type":"text","text":"start preserved the incumbent but never improved on it within 90 s. This stage asks whether a warm start, plus the"}
+{"type":"text","text":"nonregression rows, turns the breadth-protecting constraint into real gains. Codex suggested it in its review of"}
+{"type":"text","text":"item 22 (LOG, 22:21Z)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Seed.** Item 13's scope_joint256, the same seed as item 29. Its dictionary and `fit-sources.json` are pinned"}
+{"type":"text","text":"  by private SHA-256; `sources.json` is read only after the seal."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Data.** The qualified R allowlist: 300 fit and 100 consumed-validation programs."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Exposure.** This is adaptive development: the seed was selected on these dev-val outcomes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Closed sets.** The final held-out 100 and the protected 66 stay closed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Sources are fixed.** No rewrite happens in this stage; only the dictionary changes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Pre-freeze runs.** None on the corpus. Only the synthetic tests in [test_capped.py](test_capped.py) ran."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms (256 entries, one core each, threads 1)"}
+{"type":"break"}
+{"type":"text","text":"Both arms run the same LNS loop as item 29's `succ.py`, adapted here in [warm.py](warm.py):"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"k = 40 learned entries removed per move, using `random.Random(8)`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"candidates are the removed entries, the top 3,000 shared fit strings of length 2–64 ranked by"}
+{"type":"text","text":"  occurrence × (length − 1), and 1,000 random pool strings;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"each repair has 300 s, and each arm has a 3,600 s LNS budget."}
+{"type":"break"}
+{"type":"text","text":"Each repair solves [capped.py](capped.py)'s model. This is item 26's occurrence-flow model: unit arc costs,"}
+{"type":"text","text":"activation links, and a capacity row. It is rebuilt with arc owners, plus one row per fit program,"}
+{"type":"text","text":"`sum(arcs of p) <= cap_p`, where cap_p is p's exact cost under the current incumbent. Both arms use item 26's"}
+{"type":"text","text":"unchanged `solve()` with `threads=1`, `mip_rel_gap=0` and `random_seed=8`."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Difference "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" warm "," Before each solve, the current incumbent is passed with `setSolution`: every incumbent candidate is active, and its canonical shortest paths are the 0/1 flows. It is first checked against every row, the cap rows included, and against the exact objective identity. "]}
+{"type":"row","cells":[" cold "," The same model, solved without a start. "]}
+{"type":"break"}
+{"type":"text","text":"**Acceptance** needs a strict decrease of exact rescored fit selections, with no fit program worse (asserted) and"}
+{"type":"text","text":"no banned entry. The rescored total must not exceed the solver's objective (tolerance 0.25), and must equal it"}
+{"type":"text","text":"when the solver reports optimal."}
+{"type":"break"}
+{"type":"text","text":"After the first accepted move the two arms' incumbents diverge, so they are matched procedures, not identical"}
+{"type":"text","text":"models. The first snapshot is identical in both arms."}
+{"type":"break"}
+{"type":"text","text":"**Validation** opens only after the arm's dictionary and fit seal are written. It uses item 13's unchanged"}
+{"type":"text","text":"validation sources under the sealed dictionary, with no refit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Checks, qualification and costs"}
+{"type":"break"}
+{"type":"text","text":"These follow item 29 (breadth13-v1 after amendment 1)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[evidence.py](evidence.py) re-reads each sealed dictionary, checks its hash against the fit seal, and"}
+{"type":"text","text":"  re-measures all 400 sources through the canonical codec. It asserts that the replay equals the arm's own report,"}
+{"type":"text","text":"  and all decision rules use the replay."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A missing arm or a nonzero exit is recorded under `failed_arms`. An illegal entry fails readiness."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Qualification.** All sources are byte-identical to item 13's, so qualification reuses item 13's passing"}
+{"type":"text","text":"  receipts by exact source hash, asserted for all 400."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Charges.** Every literal selection, one Finish per program, dictionary bytes, eight-bit payload, frames and"}
+{"type":"text","text":"  padding. Decoder and offline inventories are reported separately."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Reported per arm.**"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Solver outcomes: moves, feasible, optimal and improving moves, and statuses."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Program changes: fit programs better or worse."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Dev-val: selections and actions (total, median, p90, p95, worst, counts within 32 and 96), the"}
+{"type":"text","text":"    single-character fraction and package bytes."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Paired counts against the pinned R, the seed and item 24."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Warm against cold: paired counts on fit and on dev-val."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**W1:** cold accepts at most 2 moves, reproducing the stall."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**W2:** warm returns a feasible point on every repair. A warm start that is not preserved is an assertion"}
+{"type":"text","text":"  failure, so this is a machinery check."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**W3:** warm accepts more improving moves than cold."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**W4:** warm lowers fit selections by less than 1% from 24,750. Item 26 never improved an incumbent within"}
+{"type":"text","text":"  90 s, so I expect small gains."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**W5:** warm ends with 0 fit programs worse (by construction) and at most 5 dev-val programs worse than the seed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**W6:** neither arm becomes the new current best against item 24."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision rules (frozen in evidence.py; the same as item 29's)"}
+{"type":"break"}
+{"type":"text","text":"**Readiness** against the pinned R baseline:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"every program qualified, the audit clean and all 400 decoded;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 5% fewer dev-val actions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"median and p90 actions strictly lower;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 60 programs better and at most 25 worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the single-character fraction no higher;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"package bytes at most 105%."}
+{"type":"break"}
+{"type":"text","text":"**Successor of item 13.** Ready against R, **and** against the seed:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"strictly fewer actions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"median, p90 and fraction no worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at most 25 programs worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"package at most 105%."}
+{"type":"break"}
+{"type":"text","text":"**New current best.** A successor that also passes the same incremental predicates against item 24's optional arm"}
+{"type":"text","text":"(8,336 actions; pinned by evidence hash). Rank by actions, then package bytes, then arm name. A successor only"}
+{"type":"text","text":"motivates an owner-approved, separately frozen confirmation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Resources and rules"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Cores 8 and 9, one process per arm, `OMP_NUM_THREADS=1`, and the launcher under `taskset -c 8-9`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Each arm runs under `timeout 5400` and a 10 GiB RLIMIT_AS. The 3,600 s LNS budget is inside that cap; the cap"}
+{"type":"text","text":"  also covers setup and validation measurement. An arm killed by a cap is a retained failure, and there are no"}
+{"type":"text","text":"  restarts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Interpreter and scipy are pinned by real path and SHA-256, and verified in `contract()`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Cross-review by codex before launch. No training, learned scorer, private-source publication, protected"}
+{"type":"text","text":"  opening, BITS deployment, human study, or ledger, claim or catalog write. Component intent is preserved:"}
+{"type":"text","text":"  development measurement only."}

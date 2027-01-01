@@ -2,7 +2,7 @@
 
 **Closed at development. Neither Rung 3 nor Rung 4.** The evolving basis beat both full-space random probes and coordinate probes on all 24 streams. Fixed Walsh beat it on 17 streams and had the lowest mean log loss. The basis frozen at the fork split the streams 12–12 with evolution. There was no retune, new holdout or Inkling run.
 
-[Pre-run contract](PROTOCOL.md) · [Frozen source](FREEZE.sha256) · [Results](first/result.json) · [All support budgets and query scores](first/streams.json) · [Clock and checkpoint](first/run.json)
+[Pre-run contract](PROTOCOL.doc.jsonl) · [Frozen source](FREEZE.sha256) · [Results](first/result.json) · [All support budgets and query scores](first/streams.json) · [Clock and checkpoint](first/run.json)
 
 ## What changed after the fork
 

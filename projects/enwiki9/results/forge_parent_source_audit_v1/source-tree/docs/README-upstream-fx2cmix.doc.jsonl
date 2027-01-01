@@ -1,0 +1,122 @@
+{"type":"document","version":1,"sha256":"6ce6ee925649d8beaa0547ce0fe34d0fb29657bc4dcd4ff85d6d17b38b185ad4","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"forge-cmix"}
+{"type":"text","text":"forge-cmix is an updated implementation based on the [fx2-cmix](https://github.com/kaitz/fx-cmix) lineage by Kaido Orav."}
+{"type":"text","text":"(The name fx3-cmix is intentionally NOT used: it refers to Kaido Orav's own unpublished follow-up work.)"}
+{"type":"text","text":"See MODIFICATION-RECORD.md and THIRD-PARTY-NOTICES.md for this project's changes and attributions."}
+{"type":"break"}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Submission Description"}
+{"type":"break"}
+{"type":"field","key":"Hutter Prize submission","space":" ","value":"S = 462,290 (cmix) + 109,079,791 (archive9) = 109,542,081 bytes; 1.1292% below fx2-cmix (L = 110,793,128). Independent 28-check audit: lossless enwik9 restore, normalized time products 67,698.6/68,162.1 < 70,000 (Geekbench 5 single-core 1478), peak RSS < 9 GB."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"More detailed changes"}
+{"type":"text","text":"The changes below are not 100% accurate."}
+{"type":"heading","level":3,"space":" ","title":"cmix changes:"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Adjusted WUS (weight update skipping). Around ~10% of updates are skipped."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Windows SFX for testing (PPM in memory)"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Generates 6 predictions"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Uses 16 mixers"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"PPM model is in memory. Memory size reduced to 1,750MB"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"fxcm changes (not up to date):"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Add ~487 predictions to cmix fp mixers"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"fxcm has about ~610 predictions"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Known dictionary words are compared with their codeword. Previously, text strings were compared."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Adjusted global StateMap prediction."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"ContextMap (HT 128) reduced predictions from 6/5 to 5/4 per context. Use single internal StateMap. All context states are update with that."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"ContextMap (HT 32) reduced predictions from 5/4 to 4/3 per context. Removed StateMap based predictions."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"StationaryMap for 2 context"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"In WordsContext use also codeword for dictionary word."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Added SentenceContext for sentance managment. Max 64 sentances (WordsContexts). Search for similarity is performed by compareing codewords (default 53% means match found)."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"In stemmer add Pronoun word type."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Add InDirectStateMap with order-w mixing of primary predictions (similar to Paq9a/zpaq)"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Partial sentance contexts."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Group of SentenceContexts for: lists ('*'), table, wikilinks and regular sentances. Total 4."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Removed SparseMatchModel."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Removed 4 SmallStationaryContextMap contexts"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Mixer count from 12 to 24"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Added 7 new ContextMap's"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Added 22 new InDirectStateMap contexts"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Adjusted mixer parameters and contexts"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Adjusted ContextMap memory usage"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"There are 3 mixers layers (+1 in every InDirectStateMap)."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"For layer 0 mixers about ~40% of updates are skipped."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Some predictions are skipped if line is Category link, after topic 'See also', 'References', 'Bibliography' or 'External links'."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Some low memory ContextMaps are reset after every page (wikipedia article). The StateMap is preserved if it exists."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Article order:"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Moved all articles with title 'Wikipedia:' after images."}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Authors"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Kaido Orav"}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Google Cloud Compute Engine parameters"}
+{"type":"text","text":"Not tested."}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Results"}
+{"type":"text","text":"Below is the fx3-cmix result (Windows executable):"}
+{"type":"break"}
+{"type":"columns","cells":[" Metric "," Value "]}
+{"type":"alignment","cells":[" --- "," ----------- "]}
+{"type":"row","cells":[" fx3-cmix compressor's executable file size (S1)"," 437663 bytes "]}
+{"type":"row","cells":[" [fx3-cmix self-extracting archive]() size (S2)"," 109297964 bytes "]}
+{"type":"row","cells":[" Total size (S) "," 109735627 bytes "]}
+{"type":"row","cells":[" Previous record (L) "," 110793128 bytes "]}
+{"type":"columns","cells":[" fx3-cmix improvement (1 - S/L) "," 0,954482% "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":["Running time","\t46,532 hours (adjusted from score 800 time 81,43h)"]}
+{"type":"row","cells":["RAM max usage","\t~10058856 kB"]}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Time"}
+{"type":"text","text":"Table above."}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Instructions"}
+{"type":"text","text":"The installation and usage instructions for fx3-cmix are the same as for fast-cmix."}
+{"type":"break"}
+{"type":"field","key":"One important note","space":" ","value":"it is recommended to change one variable in the source code for PPM. From line 26 in src/models/ppmd.cpp:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"// If mmap_to_disk is set to false (recommended setting), PPM will only use RAM"}
+{"type":"code","text":"// for memory."}
+{"type":"code","text":"// If mmap_to_disk is set to true, PPM memory will be saved to disk using mmap."}
+{"type":"code","text":"// This will reduce RAM usage, but will be slower as well. *Warning*: this will"}
+{"type":"code","text":"// write a *lot* of data to disk, so can reduce the lifespan of SSDs. Not"}
+{"type":"code","text":"// recommended for normal usage."}
+{"type":"code","text":"bool mmap_to_disk = true;"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This variable is set to true by default, to comply with the Hutter Prize RAM limit."}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Installing packages required for compiling fx3-cmix compressor from sources on Ubuntu"}
+{"type":"text","text":"Building fx3-cmix compressor from sources requires clang-17, upx-ucl, and make packages."}
+{"type":"text","text":"On Ubuntu, these packages can be installed by running the following scripts:"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"./install_tools/install_upx.sh"}
+{"type":"code","text":"./install_tools/install_clang-17.sh"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Compiling fx3-cmix compressor from sources"}
+{"type":"text","text":"A bash script is provided for compiling fx3-cmix compressor from sources on Ubuntu. This script places the fx3-cmix executable file named as `cmix` in `./run` directory. The script can be run as"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"./build_and_construct_comp.sh"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Running fx3-cmix compressor"}
+{"type":"text","text":"To run the cmix-hp compressor use"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"cd ./run"}
+{"type":"code","text":"cmix -e <PATH_TO_ENWIK9> enwik9.comp"}
+{"type":"endCode","marker":"```"}
+{"type":"text","text":"`enwik9.comp` is used to store intermediate data output. The final decompressor will be created as a file named `archive9`."}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Running fx3-cmix decompressor"}
+{"type":"text","text":"The compressor is expected to output an executable file named `archive9` in the same directory (`./run`). The file `archive9` when executed is expected to reproduce the original enwik9 as a file named `enwik9_restored`. The executable file `archive9` should be launched without argments from the directory containing it."}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"cd ./run"}
+{"type":"code","text":"./archive9"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Expected output on compression"}
+{"type":"break"}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Expected output on decompression"}

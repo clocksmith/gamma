@@ -1,0 +1,123 @@
+{"type":"document","version":1,"sha256":"4e915a292bbaeea689870bdc76f4af1e5155daf6b1f013c84bd0d2ce18069d39","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Research loop: completed development checkpoints"}
+{"type":"break"}
+{"type":"text","text":"These results motivate the [continuous feedback loop](../RESEARCH_LOOP.md) and"}
+{"type":"text","text":"[matched baseline protocol](../BASELINE_PROTOCOL.md). They measure offline"}
+{"type":"text","text":"representation of supplied correct source. No autonomous synthesis, protected"}
+{"type":"text","text":"generalization, M1 achievement or literature-superiority claim follows."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Language-specific matched width comparison"}
+{"type":"break"}
+{"type":"columns","cells":[" Language / exposed population "," Entries / bits "," Selections "," Median / p95 / worst "," Payload bits "," Character selections "," Dictionary + packet bytes "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:","---:","---:"]}
+{"type":"row","cells":[" JavaScript 150 "," 128 / 7 "," 20,155 "," 117.5 / 292 / 431 "," 141,085 "," 79.087% "," 1,675 + 23,857 = 25,532 "]}
+{"type":"row","cells":[" JavaScript 150, shared-helper candidate "," 256 / 8 "," 12,325 "," 72.5 / 198 / 305 "," 98,600 "," 58.037% "," 3,900 + 18,475 = 22,375 "]}
+{"type":"row","cells":[" Python 25 "," 128 / 7 "," 4,568 "," 158 / 296 / 324 "," 31,976 "," 64.864% "," 808 + 5,031 = 5,839 "]}
+{"type":"row","cells":[" Python 25 "," 256 / 8 "," 2,684 "," 90 / 193 / 205 "," 21,472 "," 45.417% "," 2,044 + 3,709 = 5,753 "]}
+{"type":"break"}
+{"type":"text","text":"All rows retain their full language-specific denominators, with zero whole-solution"}
+{"type":"text","text":"entries. Eight bits wins input cost in both matched comparisons. JavaScript's"}
+{"type":"text","text":"separate smaller-package 256-entry control is 12,337 selections, median 74,"}
+{"type":"text","text":"p95 198 and 22,296 bytes: the helper saves 12 selections but adds 79 package bytes."}
+{"type":"text","text":"Preserve both tradeoffs. Python's eight-bit package saves 86 bytes versus seven-bit;"}
+{"type":"text","text":"that small storage difference should not be confused with its larger input gain."}
+{"type":"text","text":"Every packet charges 41 framing bytes. Python seven-bit padding is 72 bits;"}
+{"type":"text","text":"eight-bit padding is zero. Full numeric metrics are in"}
+{"type":"text","text":"[language-aggregate.json](evidence/language-aggregate.json)."}
+{"type":"break"}
+{"type":"text","text":"Difficulty is versioned metadata, not inferred from source length or case count."}
+{"type":"text","text":"JavaScript has **79 easy, 54 medium and 17 hard**. The downloaded"}
+{"type":"text","text":"[Doocs snapshot](https://github.com/doocs/leetcode/blob/88c8c2c29f19c186d7cc05c9db17245d9ae3df43/solution/result.json)"}
+{"type":"text","text":"(commit `88c8c2c29f19c186d7cc05c9db17245d9ae3df43`) and"}
+{"type":"text","text":"[newfacade snapshot](https://huggingface.co/datasets/newfacade/LeetCodeDataset/tree/215604aeed660029df7de2fea5a4d7b6ed476a08)"}
+{"type":"text","text":"(revision `215604aeed660029df7de2fea5a4d7b6ed476a08`) agree on difficulty"}
+{"type":"text","text":"and slug for all 150 IDs, with no missing matches. This is snapshot-canonical"}
+{"type":"text","text":"verification, not a fresh live LeetCode check. Exact downloaded-file SHA-256,"}
+{"type":"text","text":"fetch-receipt provenance and the verification commitment are in"}
+{"type":"text","text":"[language-aggregate.json](evidence/language-aggregate.json)."}
+{"type":"break"}
+{"type":"field","key":"A versioned discrepancy is preserved","space":" ","value":"the last 50 experiment annotations counted"}
+{"type":"text","text":"9 easy / 29 medium / 12 hard; canonical snapshots give **8 / 30 / 12**."}
+{"type":"text","text":"Problem 122, Best Time to Buy and Sell Stock II, was annotated easy in that"}
+{"type":"text","text":"experiment and is medium in both pinned snapshots. Historical freezes and"}
+{"type":"text","text":"admission ledgers were not rewritten. The full 150-program canonical count above"}
+{"type":"text","text":"is unchanged; this corrects the stage annotation, not a source or measurement."}
+{"type":"break"}
+{"type":"text","text":"Python's separate 25-program metadata panel has **5 easy, 15 medium and 5 hard**."}
+{"type":"text","text":"These exposed samples are not representative random benchmark samples. The two"}
+{"type":"text","text":"languages use different populations, so do not compare their averages as a"}
+{"type":"text","text":"matched cross-language result. Only aggregate metadata provenance is released;"}
+{"type":"text","text":"no downloaded program source or case records accompany this update."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Rewrites and qualification"}
+{"type":"break"}
+{"type":"text","text":"The JS experiment starts from 1,006 qualified alternatives on 150 problems and"}
+{"type":"text","text":"adds 12 bounded postorder-fold alternatives across four tree problems. The complete"}
+{"type":"text","text":"runtime helper source, callbacks, names and punctuation are counted. The"}
+{"type":"text","text":"supported rewrite applies to finite acyclic ordinary trees with the original"}
+{"type":"text","text":"numeric constraints; proxies, getters, cycles, arbitrary side effects and"}
+{"type":"text","text":"exception-sensitive reflection are outside the contract. It retains O(n) work"}
+{"type":"text","text":"and O(h) stack, with different constants; maximum-stack behavior is not proved."}
+{"type":"text","text":"The four original controls and 12 variants pass 1,584 execution checks on 396"}
+{"type":"text","text":"independent cases. Across primary/follow-up arms, 1,500 packets independently"}
+{"type":"text","text":"decode and their source choices are re-minimized. Generic candidate shortlisting"}
+{"type":"text","text":"misses the shared helper; an explicitly frozen helper-priority swap finds the"}
+{"type":"text","text":"small tradeoff. This identifies candidate starvation rather than solver failure."}
+{"type":"break"}
+{"type":"text","text":"Python independently qualifies 25 problems and 100 variants on 10,260 checks over"}
+{"type":"text","text":"2,565 cases, plus 36 Unicode/large-integer probes; 250 packets independently audit."}
+{"type":"text","text":"Rewrites use AST formatting, nonoperational annotation removal, bijective local"}
+{"type":"text","text":"binding renaming and optional compact indentation. No algorithm/helper rewrite"}
+{"type":"text","text":"is implemented by this baseline. All imports, indentation and wrappers remain"}
+{"type":"text","text":"counted. Annotation reflection/tracing/source introspection are outside its"}
+{"type":"field","key":"call-level contract. Original 256 control","space":" ","value":"3,624 selections; source-only: 3,219;"}
+{"type":"field","key":"dictionary-only","space":" ","value":"3,247; joint: 2,684. The initial all-variant search plateau is"}
+{"type":"text","text":"retained; selected-path proposal repair produces the reported joint successor."}
+{"type":"text","text":"Finite tests are evidence over the declared domain, not universal equivalence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Restricted occurrence-flow comparator: negative result"}
+{"type":"break"}
+{"type":"text","text":"The first completed diagnostic freezes four previously qualified JavaScript"}
+{"type":"text","text":"originals, 1,269 UTF-8 bytes, 45 mandatory observed characters and 320 optional"}
+{"type":"text","text":"shared substrings. Candidates span 2–32 characters and require support in two"}
+{"type":"text","text":"distinct problems. This is an independently written restricted adaptation of"}
+{"type":"text","text":"[ConvexTok](https://arxiv.org/html/2605.22821v1), not the original implementation."}
+{"type":"text","text":"The original paper optimizes token count over its own token/alphabet construction;"}
+{"type":"text","text":"Gamma's observed-character pool, whole-body exclusions and package objective are"}
+{"type":"text","text":"different. No author code was copied; an original-code license was not verified."}
+{"type":"text","text":"The paper is CC BY 4.0. [Casel et al.](https://link.springer.com/article/10.1007/s00224-020-10013-w)"}
+{"type":"text","text":"provides the separate one-level grammar-cost context, not a transplanted theorem"}
+{"type":"text","text":"for these packets or equivalent-source search."}
+{"type":"break"}
+{"type":"text","text":"At 128/7 and 256/8, exact-flow LP/MIP, rounded dictionaries and exact-marginal"}
+{"type":"text","text":"add-only greedy all reach 1,021 selections in this pool. Only two noncharacter"}
+{"type":"text","text":"entries are useful; 47 entries suffice, with 99.216% character selections. The"}
+{"type":"text","text":"restricted package optima are 1,364 bytes at7 bits and 1,490 at8 bits. Full-capacity"}
+{"type":"text","text":"Det/Bias rounding stores unused entries and wastes bytes. LP/MIP objective and"}
+{"type":"text","text":"constraint checks are numerical to stated tolerances; they are not formal"}
+{"type":"text","text":"rational certificates or a bound over all possible strings/equivalent programs."}
+{"type":"break"}
+{"type":"text","text":"The run used one thread, 11.71 seconds solver/search time and 87.3 MiB peak RSS,"}
+{"type":"text","text":"within its 320-second/1-GiB budget. Twelve enumerable fixture cells and 36 rounding"}
+{"type":"text","text":"checks passed; 96 packets and eight flow vectors were independently audited."}
+{"type":"text","text":"The [numeric report](evidence/flow-aggregate.json) retains every arm, lower bound,"}
+{"type":"text","text":"incumbent, padding/storage cost and limitation. The result motivates a stronger"}
+{"type":"text","text":"candidate-generation comparison, not a claim that Gamma beats ConvexTok."}
+{"type":"break"}
+{"type":"text","text":"[model.py](model.py) and [test_model.py](test_model.py) are independent method code"}
+{"type":"text","text":"and small synthetic fixtures. With an existing Python environment containing"}
+{"type":"text","text":"NumPy and SciPy 1.15.2, run `python test_model.py`; it writes fixture-tests.json"}
+{"type":"text","text":"beside the test. No model download is needed. The unchanged decoder/deployment"}
+{"type":"text","text":"footprint is not measured here and is not silently included in package bytes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Publication and reproducibility boundary"}
+{"type":"break"}
+{"type":"text","text":"This release contains only docs, method code, synthetic fixtures, aggregates and"}
+{"type":"text","text":"[SHA-256 commitments](evidence/private-receipt-hashes.json). Private programs,"}
+{"type":"text","text":"inputs, dictionaries, packet selections and detailed source traces are omitted."}
+{"type":"text","text":"Consequently the public package can reproduce synthetic solver checks but cannot"}
+{"type":"text","text":"reproduce the corpus measurements by itself. Hashes are not substitute data."}
+{"type":"text","text":"Permitted reproducible corpus artifacts and independent review remain unmet M6"}
+{"type":"text","text":"requirements. M1 still requires at least 400 of a frozen 500, median at most 32,"}
+{"type":"text","text":"p95 at most 96 and character bits at most 10%, with the exact existing constraints."}
+{"type":"text","text":"Neither language qualifies, and protected data/admission ownership are unchanged."}

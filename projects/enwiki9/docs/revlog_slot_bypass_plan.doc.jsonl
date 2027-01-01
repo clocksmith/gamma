@@ -1,0 +1,121 @@
+{"type":"document","version":1,"sha256":"8f6f15dd32bf2440a863d1a6077ca5da7ecef43f181b487279b5438eaa474e1a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"REVLOG Slot-Bypass Research Plan"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Status"}
+{"type":"break"}
+{"type":"text","text":"REVLOG is the sole authorized successor to the terminal negative"}
+{"type":"text","text":"RADIX-ISLAND result. It is an oracle-only experiment and receives zero score"}
+{"type":"text","text":"credit until a native, counted, deterministic codec exists."}
+{"type":"break"}
+{"type":"text","text":"Generic numeric extraction, STC variants, separator changes, context-key"}
+{"type":"text","text":"sweeps, numeric-island extensions, and Rice-parameter sweeps remain retired."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Hypothesis"}
+{"type":"break"}
+{"type":"text","text":"Four outer-XML fields may contain relational redundancy absent from generic"}
+{"type":"text","text":"numeric coding:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"/page/id"}
+{"type":"code","text":"/page/revision/id"}
+{"type":"code","text":"/page/revision/timestamp"}
+{"type":"code","text":"/page/revision/contributor/id"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The XML path identifies each slot without a marker. A future native codec could"}
+{"type":"text","text":"code the slot through a separate REVLOG stream while replaying every original"}
+{"type":"text","text":"WRT event through the parent predictor's update path. If replay is exact, the"}
+{"type":"text","text":"parent state and every later non-slot probability remain identical."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Opening Oracle"}
+{"type":"break"}
+{"type":"text","text":"`tools/revlog_slot_bypass_oracle.py` performs the only authorized first test."}
+{"type":"text","text":"It:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Parses complete outer-XML pages with an exact tag stack."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Accepts only canonical digit IDs and canonical"}
+{"type":"text","text":"   `YYYY-MM-DDThh:mm:ssZ` timestamps."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Maps every raw slot to whole WRT emission groups."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Rejects any slot that does not align exactly."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Attributes parent cost from the certified pre-truth endpoint P1 trace."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Computes a deterministic 32-bit arithmetic shadow length for diagnostics."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Charges explicit integer side-code, count, and finalization lengths."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"Runs fixed seeded timestamp and username relationship controls."}
+{"type":"break"}
+{"type":"text","text":"The shadow arithmetic length is not an additive native archive contribution."}
+{"type":"text","text":"The integer qbit total is the primary parent information ceiling."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed Side Models"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"C1: Page IDs"}
+{"type":"break"}
+{"type":"text","text":"Strictly increasing IDs use Elias-Fano. A deterministic greedy monotone"}
+{"type":"text","text":"subsequence plus explicitly enumerated exceptions handles violations. A signed"}
+{"type":"text","text":"delta/Rice fallback is chosen only when its complete integer length is smaller."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"C2: Timestamps"}
+{"type":"break"}
+{"type":"text","text":"Canonical timestamp components map injectively to a 40-bit mixed-radix scalar."}
+{"type":"text","text":"The first value is direct. Later values use one transmitted mode bit followed"}
+{"type":"text","text":"by either a 40-bit direct scalar or an adaptive Rice-coded delta-of-delta."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"C3: Revision IDs"}
+{"type":"break"}
+{"type":"text","text":"Records are stably ordered by:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"(decoded timestamp scalar, original page ordinal)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Revision IDs use the same Elias-Fano-with-exceptions versus signed-delta"}
+{"type":"text","text":"decision as page IDs. `CS` deterministically shuffles timestamps before sorting"}
+{"type":"text","text":"and receives no score credit."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"C4: Contributor IDs"}
+{"type":"break"}
+{"type":"text","text":"The decoded username keys a block-local functional-dependency table. A new"}
+{"type":"text","text":"username transmits its ID. An unchanged repeated username transmits no value"}
+{"type":"text","text":"bits. Contradictions are carried by a predecoded enumerative exception set and"}
+{"type":"text","text":"exact replacement IDs."}
+{"type":"break"}
+{"type":"text","text":"`CU` deterministically shuffles usernames among the same records before"}
+{"type":"text","text":"applying the identical model. It is a future-informed adversarial control and"}
+{"type":"text","text":"receives no score credit."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"C5: Combined"}
+{"type":"break"}
+{"type":"text","text":"C5 combines C1 through C4, charges four 32-bit field counts and one 128-bit"}
+{"type":"text","text":"side-stream finalization allowance, and compares the complete result with the"}
+{"type":"text","text":"sum of exact parent qbits for disjoint selected WRT rows."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gates"}
+{"type":"break"}
+{"type":"text","text":"Gate 0 requires a combined zero-bit parent ceiling of at least 4,000 B/M."}
+{"type":"break"}
+{"type":"text","text":"Gate 1 requires:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"combined fully charged gain >= 3,000 B/M"}
+{"type":"code","text":"every selected class positive"}
+{"type":"code","text":"C3 side bits < CS side bits"}
+{"type":"code","text":"C4 side bits < CU side bits"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Failure retires REVLOG unchanged and closes numeric research. Success freezes"}
+{"type":"text","text":"all modes for identical page-complete windows near 250M, 500M, and 750M."}
+{"type":"break"}
+{"type":"text","text":"No native dual-range implementation is authorized until the disjoint aggregate"}
+{"type":"text","text":"also clears 3,000 B/M, every retained class remains positive in aggregate, and"}
+{"type":"text","text":"no individual window regresses by more than 128 B/M."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Native Contract After All Oracle Gates"}
+{"type":"break"}
+{"type":"text","text":"A future encoder would code selected slot values through REVLOG but still call"}
+{"type":"text","text":"the ordinary parent prediction and update operations for every original WRT"}
+{"type":"text","text":"bit. A future decoder would reconstruct the exact WRT events from REVLOG,"}
+{"type":"text","text":"replay the same updates, and verify parent-state hashes after every field."}
+{"type":"break"}
+{"type":"text","text":"Required native evidence includes exact WRT and raw reconstruction, equality of"}
+{"type":"text","text":"all non-slot probabilities with the parent trace, deterministic re-encoding,"}
+{"type":"text","text":"complete source and framing accounting, memory, and runtime. Until those"}
+{"type":"text","text":"receipts exist, REVLOG contributes zero bytes to the Hutter frontier."}

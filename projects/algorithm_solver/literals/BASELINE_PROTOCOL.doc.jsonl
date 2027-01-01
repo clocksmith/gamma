@@ -1,0 +1,124 @@
+{"type":"document","version":1,"sha256":"546f01ae17fd1aec7365d99cbb19d1cc0632ca776828d964af0a66ec9b7baa43","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Matched literal research protocol"}
+{"type":"break"}
+{"type":"text","text":"Research protocol, 2026-10-21. Public methods and aggregate evidence only; no paper submission is authorized."}
+{"type":"text","text":"Read with [research map](RESEARCH.md) and [milestones](MILESTONES.md)."}
+{"type":"text","text":"This specifies comparisons; an arm is implemented only when its immutable run"}
+{"type":"text","text":"receipt names code, data hashes and measured results."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Literature and adaptation boundary"}
+{"type":"break"}
+{"type":"text","text":"[ConvexTok, Tempus et al., v1](https://arxiv.org/html/2605.22821v1), sections"}
+{"type":"text","text":"3.2–3.3, minimizes token count using occurrence-edge flow and shared token"}
+{"type":"text","text":"activation under a vocabulary budget. Its LP relaxation supplies a lower bound;"}
+{"type":"text","text":"Det, Bias and Int rounding produce dictionaries followed by shortest-path parsing."}
+{"type":"text","text":"The reported near-optimality concerns its objective and data, not Gamma."}
+{"type":"text","text":"Our restricted adaptation uses a frozen candidate pool, valid UTF-8 string"}
+{"type":"text","text":"boundaries, mandatory observed characters, no whole-program entries, and"}
+{"type":"text","text":"separate full-package optimization. It is not the original system."}
+{"type":"text","text":"The paper is CC BY 4.0. Its [code repository](https://github.com/JanTempus/tokenisation_lp)"}
+{"type":"text","text":"was inspected, but a code license was not verified. No author code is copied or"}
+{"type":"text","text":"installed; pin a permitted version/license before any original-system comparison."}
+{"type":"break"}
+{"type":"text","text":"[Casel et al.](https://link.springer.com/article/10.1007/s00224-020-10013-w),"}
+{"type":"text","text":"section 2.2, measures grammar size by right-hand-side symbol count, optionally"}
+{"type":"text","text":"adding rule count. Theorems 2 and 5 establish NP-completeness for one-level"}
+{"type":"text","text":"grammars over five symbols under those measures. Their grammar is acyclic."}
+{"type":"text","text":"This supports careful dictionary-cost accounting, not a transferred hardness"}
+{"type":"text","text":"theorem for Gamma's multi-program UTF-8 packets or equivalent-source search."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen comparison unit"}
+{"type":"break"}
+{"type":"text","text":"Keep JS and Python separate. Freeze problem IDs, exposure, family/interface,"}
+{"type":"text","text":"original and independently qualified alternative source hashes, oracle and"}
+{"type":"text","text":"mutation/alias/type/numeric/exception observations, complexity obligations,"}
+{"type":"text","text":"candidate strings, whole-body exclusions and support by distinct problems."}
+{"type":"text","text":"Hash inputs before running. Do not mine protected 66 or any reserved heldback."}
+{"type":"text","text":"The current 150 JS and initial 25 Python programs are exposed development data;"}
+{"type":"text","text":"neither is a frozen 500-problem M1 qualification population."}
+{"type":"break"}
+{"type":"text","text":"For each language, define S0 (one fixed control source per problem), S1 (same"}
+{"type":"text","text":"problems plus qualified alternatives), and D0 (frozen control dictionary)."}
+{"type":"text","text":"All methods within a comparison receive the identical frozen candidate pool;"}
+{"type":"text","text":"candidate mining is a separately charged factor, not hidden extra information."}
+{"type":"text","text":"For source ablation, pool candidates across S1 once and give that same pool even"}
+{"type":"text","text":"to fixed-source methods. Report distinct-problem support, not variant inflation."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Source choices "," Dictionary choices "," Purpose "]}
+{"type":"alignment","cells":["---","---","---","---"]}
+{"type":"row","cells":[" A "," S0 "," D0 "," Exact parsing control "]}
+{"type":"row","cells":[" B "," S1 "," D0 "," Source-only effect "]}
+{"type":"row","cells":[" C "," S0 "," Same frozen candidates "," Dictionary-only effect "]}
+{"type":"row","cells":[" D "," S1 "," Same frozen candidates "," Joint effect "]}
+{"type":"break"}
+{"type":"text","text":"Within C/D compare Gamma exact-marginal local search with an independently"}
+{"type":"text","text":"implemented restricted occurrence-flow LP, Det/Bias/Int rounding and exact DP."}
+{"type":"text","text":"Use bounded integer optimization where feasible. A small BPE implementation"}
+{"type":"text","text":"may be an additional clearly labeled restricted baseline, not a substitute for"}
+{"type":"text","text":"the stronger flow baseline. Whole-program memorization remains diagnostic only."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Objectives and bounds"}
+{"type":"break"}
+{"type":"text","text":"Run 128-entry/7-bit and 256-entry/8-bit arms with the same corpus and source pool."}
+{"type":"text","text":"Primary objectives are reported separately, with the Pareto alternatives retained:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Selection count N; payload b*N bits at fixed width b."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Actual package bytes: 8 + sum(4 + UTF8_bytes(entry)) +"}
+{"type":"text","text":"   sum_programs(41 + ceil(b*N_program/8))."}
+{"type":"break"}
+{"type":"text","text":"Decoder/runtime/model storage, controls, navigation, selector bits and offline"}
+{"type":"text","text":"source/candidate search time are additional explicit columns, not zero-cost"}
+{"type":"text","text":"assumptions. No cluster selector exists in a single shared dictionary. Source"}
+{"type":"field","key":"variant choice is offline","space":" ","value":"the chosen packet itself fully specifies the result."}
+{"type":"text","text":"Seven-bit wins payload unless eight-bit uses less than 7/8 as many selections."}
+{"type":"break"}
+{"type":"text","text":"For each literal t use activation y_t; for each source-offset occurrence edge"}
+{"type":"text","text":"use flow x_e. Unit source-to-end flow reconstructs the source, x_e <= y_t,"}
+{"type":"text","text":"sum(y_t) <= cap. Mandatory characters consume cap and bytes. In a finite-source"}
+{"type":"text","text":"extension, choose exactly one variant z per problem and gate its flow by z."}
+{"type":"text","text":"Integer packet-size variables q_p with b*sum(x_e for p) <= 8*q_p charge padding."}
+{"type":"text","text":"Minimize either sum(x_e) or dictionary activation bytes plus sum(q_p)."}
+{"type":"text","text":"Relax integer variables to [0,1] (q nonnegative continuous) for the LP bound."}
+{"type":"text","text":"This is our cost extension, not ConvexTok's published objective."}
+{"type":"break"}
+{"type":"text","text":"Report feasible incumbent U, solver bound L, U-L and (U-L)/U, time limit,"}
+{"type":"text","text":"termination, residuals and integrality tolerance. These concern only the frozen"}
+{"type":"text","text":"candidate/source pool. LP values are numerical bounds subject to solver"}
+{"type":"text","text":"tolerances, not formal rational certificates. No bound proves global optimality"}
+{"type":"text","text":"over all equivalent JS/Python, unmined strings or alternative representations."}
+{"type":"text","text":"Never compare a selection lower bound with a package incumbent as one gap."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"First bounded experiment and acceptance"}
+{"type":"break"}
+{"type":"text","text":"Start with the already qualified JS tree problems 104/110/111/124, original"}
+{"type":"field","key":"complete sources","space":" ","value":"a small four-program fixed-source solver diagnostic. Mine"}
+{"type":"text","text":"length 2–32 character substrings shared by at least two distinct problems;"}
+{"type":"text","text":"retain top 320 by support*(length-1), deterministic lexical tie-break, plus"}
+{"type":"text","text":"all observed characters. Exclude complete sources and complete solve bodies."}
+{"type":"text","text":"Freeze exact pool/source hashes before solving. This deliberately restricted"}
+{"type":"text","text":"pool makes a valid local bound, not a 150-program or M1 result."}
+{"type":"break"}
+{"type":"text","text":"At each width and objective use at most 20 seconds LP, 30 seconds MIP, and"}
+{"type":"text","text":"30 seconds exact-marginal greedy search, one CPU thread. Retain all rounded"}
+{"type":"text","text":"arms, including underfilled dictionaries. Maximum four width/objective cells,"}
+{"type":"text","text":"320 seconds solver/search time, 1 GiB RAM, 256 MiB artifacts. No installations."}
+{"type":"text","text":"Existing SciPy 1.15.2/HiGHS runtime is available. Do not overlap resource limits"}
+{"type":"text","text":"of the two language workers. If a solver times out, preserve its incumbent/bound."}
+{"type":"break"}
+{"type":"text","text":"Independently reconstruct every packet, verify every source hash and objective,"}
+{"type":"text","text":"and compare fixed-dictionary DP against flow paths. Small enumerable fixtures"}
+{"type":"text","text":"must test integer optimum and LP ordering before corpus execution. Source bytes"}
+{"type":"text","text":"are unchanged, so reuse pinned native qualification; any rewrite requires fresh"}
+{"type":"text","text":"execution. Preserve failed arms and unsupported inputs. Then extend the same"}
+{"type":"text","text":"method to the frozen Python baseline and JS finite variants only after this"}
+{"type":"text","text":"diagnostic passes, with a new contract and fair compute budget."}
+{"type":"break"}
+{"type":"text","text":"Report coverage, total/median/p95/worst selections, character-bit fraction,"}
+{"type":"text","text":"dictionary/payload/padding/framing/package bytes, reuse, whole-solution count,"}
+{"type":"text","text":"decode/native correctness, time/memory and shared-subset regressions. Success is"}
+{"type":"text","text":"a reproducible stronger baseline or measured gap, not an assumed Gamma win."}
+{"type":"text","text":"No autonomous solving or generalization claim follows from offline encoding."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Diagnostic status"}
+{"type":"break"}
+{"type":"text","text":"The first four-source diagnostic is completed; [results and limitations](research-loop-v1/RESULTS.md) and [numeric receipts](research-loop-v1/evidence/flow-aggregate.json) distinguish it from the broader planned joint-source comparator. No matched superiority over the original ConvexTok implementation is established."}

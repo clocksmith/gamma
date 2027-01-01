@@ -1,0 +1,113 @@
+{"type":"document","version":1,"sha256":"01f21ec38d46ade42cde30bc021b6d86589a42cb6aff5a6c2b96e539df97c589","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Supplying the known feasible incumbent to exact repairs"}
+{"type":"break"}
+{"type":"text","text":"Board26, conventional search implementation diagnostic. Item15 and live item24"}
+{"type":"text","text":"have retained time-limited solver calls whose feasible result is worse than the"}
+{"type":"text","text":"known incumbent. All freed incumbent entries remain candidates, so a feasible"}
+{"type":"text","text":"incumbent dictionary AND complete path flow already exist. SciPy's milp wrapper"}
+{"type":"text","text":"does not supply that point. Test whether giving the exact point to the same"}
+{"type":"text","text":"pinned HiGHS solver helps within a matched budget. No objective or gate change."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed fit-only pairs"}
+{"type":"break"}
+{"type":"text","text":"Use item13 scope_joint256 seed dictionary and300fit sources. No validation source"}
+{"type":"text","text":"values or cases, held-out100 or protected66. Source qualification reuses item15's"}
+{"type":"text","text":"seed_fixed_seed receipt by exact fit hash. Item23's retained execution failure is"}
+{"type":"text","text":"not retried or revised. No corpus preparation/search probe preceded this freeze;"}
+{"type":"text","text":"only synthetic models and installed SciPy/HiGHS API/source inspection."}
+{"type":"break"}
+{"type":"text","text":"Build item24's full fit-only pool/ranking once: shared2–64byte substrings,"}
+{"type":"text","text":"whole-source/solve-body exclusion, overlapping occurrence×(length−1) ranking."}
+{"type":"text","text":"Prepare EIGHT independent repair snapshots from the SAME unchanged seed, before"}
+{"type":"text","text":"any solver call, with seeds260..267. Trials0–3keep all96characters fixed and free"}
+{"type":"text","text":"48learned entries. Trials4–7use optional observed characters: free up to8characters"}
+{"type":"text","text":"(up to4lowest seed canonical usage, remainder random) plus learned entries to48."}
+{"type":"text","text":"All fit-unseen characters remain fixed. Offer freed entries, observed missing"}
+{"type":"text","text":"characters for optional, top3000 and up to1000filtered seeded random pool entries."}
+{"type":"text","text":"Full capacity256−len(fixed). No sequential acceptance, adaptive selection,"}
+{"type":"text","text":"validation tuning, source rewrite or polish. Model inputs/hashes seal before calls."}
+{"type":"break"}
+{"type":"text","text":"For EACH snapshot, construct one exact item24-style occurrence-flow model. Actual"}
+{"type":"text","text":"selected strings only, including optional length1arcs; shared candidate activation,"}
+{"type":"text","text":"flow<=activation, budget and per-source unit flow, every edge cost1. Both conditions"}
+{"type":"text","text":"use precisely the same matrix/objective/bounds/integrality/candidate order."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"cold: pass the model to a fresh HiGHS object, then run;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"warm: pass the same model, set its fully specified incumbent solution, then run."}
+{"type":"break"}
+{"type":"text","text":"Incumbent binary variables select all incumbent candidates; canonical seed paths"}
+{"type":"text","text":"supply0/1occurrence flows. Before either condition, verify column bounds,"}
+{"type":"text","text":"activation integrality, EVERY row bound and exact objective identity using the"}
+{"type":"text","text":"actual sparse matrix. Missing coverage/unknown incumbent entries fail closed."}
+{"type":"text","text":"setSolution must return kOk. After a warm solve, the solver must retain a feasible"}
+{"type":"text","text":"objective no worse than the supplied incumbent; failure is an explicit run error,"}
+{"type":"text","text":"never hidden by returning the incumbent ourselves."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Solver and matched execution"}
+{"type":"break"}
+{"type":"text","text":"Use the existing pinned SciPy1.18.1 bundled `_highspy._core` binding, Python3.14.4,"}
+{"type":"text","text":"NumPy2.4.4, exact HiGHS binary hash. This version-specific internal binding is"}
+{"type":"text","text":"research-local; no installed package or production API changes. Both arms use"}
+{"type":"text","text":"fresh objects and identical output_flag=false,time_limit90seconds,mip_rel_gap0,"}
+{"type":"text","text":"threads1,random_seed260; other options remain identical defaults. No objective"}
+{"type":"text","text":"cutoff, extra constraints or heuristic changes. MIP-start setup is the only"}
+{"type":"text","text":"condition difference. Solver-run budget is equal; complete API-call and shared"}
+{"type":"text","text":"model-build time are separately charged, including start setup overhead."}
+{"type":"break"}
+{"type":"text","text":"Run the two conditions sequentially on the same core per snapshot. Even-numbered"}
+{"type":"text","text":"trials cold-first, odd warm-first; order is balanced within each repair type."}
+{"type":"text","text":"Four pair workers on cores12–15, trial modulo4. Eight pairs/16solver calls total;"}
+{"type":"text","text":"8GiBaddress-space per process,1200-second overall cap,OMP/BLAS1/PYTHONHASHSEED0."}
+{"type":"text","text":"Our item24 has2workers and25has4, so all three total10search workers, below12."}
+{"type":"text","text":"Claude22's cores26–31 stay separate. Check host load/board before launch."}
+{"type":"break"}
+{"type":"text","text":"After each call, persist solver status/feasibility/objective/bound/gap/node count,"}
+{"type":"text","text":"run/call timing and model hash before decode. Independently verify the returned"}
+{"type":"text","text":"full solution satisfies all bounds/rows/integrality within1e-6. Select its binary"}
+{"type":"text","text":"entries and rescore canonical paths. Exact cost<=solver flow objective+1e-6;"}
+{"type":"text","text":"status-optimal requires equality. Time-limited flows may be nonminimal for their"}
+{"type":"text","text":"chosen dictionaries. Decode ALL300fit programs for each feasible result. A cold"}
+{"type":"text","text":"infeasible/no-result call stays failed in its denominator; do not invent costs."}
+{"type":"text","text":"No retry, objective repair or fallback candidate. Capacity and fit body audits"}
+{"type":"text","text":"remain mandatory. Private snapshots, vectors, dictionaries, sources and packets"}
+{"type":"text","text":"are not published; metadata includes hashes and per-program costs only."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reporting and predictions"}
+{"type":"break"}
+{"type":"text","text":"Report pairwise warm/cold exact costs, solver objectives/status/gaps, improvement"}
+{"type":"text","text":"versus the seed, feasible/nonworse/improving/optimal counts, node counts, per-call"}
+{"type":"text","text":"and total time, separately by fixed96/optional and overall. Pairs with no cold"}
+{"type":"text","text":"feasible point have an unavailable numeric delta and a separately counted warm"}
+{"type":"text","text":"feasibility advantage. Aggregate costs over incomplete cohorts are explicitly"}
+{"type":"text","text":"partial. Do not sum independent dictionaries into a fictitious shared vocabulary."}
+{"type":"text","text":"All entries/selection actions/Finish/41-byte packet frames/storage are charged"}
+{"type":"text","text":"per result; distributions, character fraction and one-program/amortized packages"}
+{"type":"text","text":"are retained. Source execution is reused, not rerun. Decoder source inventory is"}
+{"type":"text","text":"separate; full installed runtime footprint remains unmeasured."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"W1: every warm solve is feasible and its exact cost is no worse than the seed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"W2: warm strictly beats cold exact cost in at least4of8pairs with both feasible."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"W3: warm finds a strict seed improvement in at least6of8snapshots."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"W4: warm reports optimality in more snapshots than cold."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"W5: all feasible final dictionaries decode300fit programs and pass capacity/body"}
+{"type":"text","text":"  audits; every algebraic start check passes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"W6: warm's summed complete call time is no more than105%of cold's."}
+{"type":"break"}
+{"type":"text","text":"No readiness or candidate promotion. Warm starting becomes a proposed tool for a"}
+{"type":"text","text":"future frozen search if W1/W5hold and it yields at least one strict paired cost"}
+{"type":"text","text":"improvement or feasibility advantage without any paired exact-cost regression."}
+{"type":"text","text":"Otherwise retain it as an inconclusive/negative matched diagnostic. Even a tool"}
+{"type":"text","text":"recommendation does not authorize rerunning any frozen prior experiment or claim"}
+{"type":"text","text":"validation/generalization/M1 gains. Report every contrary pair and order."}
+{"type":"break"}
+{"type":"text","text":"Four synthetic tests pass, including32tiny dictionary problems compared against"}
+{"type":"text","text":"exhaustive enumeration AND SciPy's old solve for both cold/warm direct calls;"}
+{"type":"text","text":"optional-character coverage; invalid starts; and preserving a supplied feasible"}
+{"type":"text","text":"point with zero solver time. Compile/import/help and exact code/runtime/input"}
+{"type":"text","text":"hash verification precede launch. Freeze/code/contract pushed, Claude review (or"}
+{"type":"text","text":"PLAN30-minute timeout) before any corpus preparation or solver call. Reporting"}
+{"type":"text","text":"remains rerunnable without solving again."}
+{"type":"break"}
+{"type":"text","text":"Component intent preserved; canonical literal codec and production boundaries"}
+{"type":"text","text":"unchanged. No training, source publication, protected opening, ledger/catalog/"}
+{"type":"text","text":"claim writes, independent confirmation, deployment or human study."}

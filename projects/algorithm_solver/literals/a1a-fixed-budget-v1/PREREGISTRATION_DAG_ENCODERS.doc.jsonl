@@ -1,0 +1,66 @@
+{"type":"document","version":1,"sha256":"e6dfb5ab9b072243feafded005f3bf98f835241d1c19112f49d488bf5fc08389","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Preregistration: `A1AD` Construction-DAG Headers & Native Deployment Encoder Controls"}
+{"type":"break"}
+{"type":"text","text":"**Status:** Preregistered from A1a CPU development evidence ([`DEV_REPORT.md`](DEV_REPORT.md), [`dev_summary.json`](dev_summary.json)). No sealed test corpus or fresh holdout has been opened. The tested multi-node bundle arm (`A1AB` / `B_A`/`B_B`/`B_C`) is **closed** (`FAIL` on CodeNet `primary`) and is explicitly excluded from holdout advancement."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Scope & Motivation"}
+{"type":"break"}
+{"type":"text","text":"A1a development isolated two verifiable, non-bundle mechanisms worth testing on fresh held-out corpora:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**`A1AD` Construction-DAG Headers (25.0%–51.1% header reduction in dev):**"}
+{"type":"text","text":"   Replacing flat literal dictionaries (`A1AF`, `1 + |e|` per entry) with the self-contained construction-DAG header (`A1AD`, dynamic bit-width pair edges `2 * ceil(log2(i))` for closed vocabularies, hybrid pair/literal/list tags for open vocabularies) keeps the emitted vocabulary, canonical Huffman code table, and coded payload **identical** while reducing header bytes by 25.0%–30.6% for open vocabularies and 35.9%–51.1% for closed vocabularies."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Native Deployment Encoder Controls:**"}
+{"type":"text","text":"   Development validation proved that constituent closure alone does not guarantee reachability under greedy rank-ordered encoders: live `tiktoken==0.14.0` confirmed `236 / 3,861` UTF-8 tokens (`237 / 3,924` full-table; `274 / 3,924` prefix-monotone) in `closed-K4096` are shadowed and unreachable under `byte_pair_merge`, whereas `bpe-K4096` has `0` shadowed tokens (`3,843 / 3,843` live UTF-8; `3,924 / 3,924` full-table)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Frozen Specification, Code, and Dependency Hashes"}
+{"type":"break"}
+{"type":"text","text":"Every verification run on fresh corpora MUST verify exact SHA-256 identity of the frozen serializer, standalone decoder, specification, encoder validator, and pinned `tiktoken` dependency manifest before touching any fresh corpus:"}
+{"type":"break"}
+{"type":"columns","cells":[" Artifact "," Frozen SHA-256 "," Role "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" `FORMAT.md` "," `1be36803ea554b16f46a1db95225b56ec832c5e843ef9cf2519b2eafde3203f3` "," Complete binary specification of `A1AF` and `A1AD` "]}
+{"type":"row","cells":[" `headers.py` "," `5a14f0d5d2e46b20060c8b4b2541c804a0f0b95b465789730c30f7e45a4e6a53` "," Dual `A1AF`/`A1AD` serializer and train-only Huffman table fitter "]}
+{"type":"row","cells":[" `independent_decode.py` "," `03ec092b5dad49cc33531af5dea72ef2fcc80f402860b947904256ad57fbe114` "," Standalone stdlib-only decoder (zero shared code with `headers.py`) "]}
+{"type":"row","cells":[" `validate_encoders.py` "," `a689744e473a15818b7342a280b7233b2c5dddfd56d69991e9fab24e97ccd5f9` "," Live HF `tokenizers` + live `tiktoken` + pure-Python `byte_ranks` validator "]}
+{"type":"row","cells":[" `requirements-tiktoken.txt` "," `5ef7c35fecdb702f6b599aa7b096e6e891143258aadd7bf1df0389c6d40d0020` "," Exact pinned `tiktoken==0.14.0` environment manifest "]}
+{"type":"break"}
+{"type":"text","text":"Vocabularies and canonical Huffman code tables remain frozen from CodeNet `primary` training only (`closure-holdout-v1` / `a1a-fixed-budget-v1/out/chains/`); NO parameter, code length, or merge rank may be fitted on any fresh corpus."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Preregistered Arms"}
+{"type":"break"}
+{"type":"text","text":"Evaluated on fresh held-out corpora (disjoint from CodeNet `primary`, `dev`, `fresh`, `fresh2`, `Express`, `ramda`, and `TheAlgorithms/Python`):"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Vocabulary arms (frozen from CodeNet `primary`):**"}
+{"type":"item","indent":"  ","marker":"1.","space":" ","text":"`open` (`exact-entry-s1-whole`), serialized under `A1AF` and `A1AD` (hybrid mode)"}
+{"type":"item","indent":"  ","marker":"2.","space":" ","text":"`open-byte` (`open-byte-ext`), serialized under `A1AF` and `A1AD` (hybrid mode)"}
+{"type":"item","indent":"  ","marker":"3.","space":" ","text":"`exact-closed` (`exact-closed-s1-whole` / `pair-ext`), serialized under `A1AF` and `A1AD` (pure-pair mode)"}
+{"type":"item","indent":"  ","marker":"4.","space":" ","text":"`pair-byte` (`pair-byte-exact-full`), serialized under `A1AF` and `A1AD` (pure-pair mode)"}
+{"type":"item","indent":"  ","marker":"5.","space":" ","text":"`bpe` (`bpe-ext` with exact `M` merges), serialized under `A1AF` and `A1AD` (pure-pair mode)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Codec & deployment encoder controls:**"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"`zstd -19` lean-framed (`--no-dictID --no-check`, content size present) with primary-trained 8 KiB dict, 32 KiB dict, and no-dict, measuring sequential complete bytes, random-access complete bytes, and in-process C `libzstd` per-record decode latency (p50/p95/p99)."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Native encoders scored separately alongside common minimum-token DP:"}
+{"type":"item","indent":"    ","marker":"-","space":" ","text":"Hugging Face `tokenizers` BPE (`ByteLevel` bijective byte alphabet and stock GPT-2 `ByteLevel` pre-tokenizer)"}
+{"type":"item","indent":"    ","marker":"-","space":" ","text":"`sentencepiece` Unigram (`byte_fallback=True`, native Viterbi vs common DP)"}
+{"type":"item","indent":"    ","marker":"-","space":" ","text":"Live pinned `tiktoken==0.14.0` `tiktoken.Encoding` (`byte_pair_merge` reachability/shadowing audit + byte-exact UTF-8 round-trip + exact token-stream parity with pure-Python `byte_ranks`)"}
+{"type":"item","indent":"    ","marker":"-","space":" ","text":"Greedy left-to-right longest-match (AC/trie)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Operating Budgets & Complete-Bits Comparator"}
+{"type":"break"}
+{"type":"text","text":"All vocabulary arms are evaluated at TWO frozen primary-determined header budgets (matching `open@84` and `open@3924`) plus matched emitted slots:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Common `A1AD` header budgets:** `<= 878 B` (small) and `<= 33,241 B` (large)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Matched emitted slots (secondary comparator):** `84` and `3,924` fragments."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Primary archive comparator:** `complete_bits = 8 * len(archive)` (sequential self-contained archive counting every header, DAG, table, framing, and payload byte) AND `random_access_complete_bits` (per-file byte padding + per-file length varint)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Break-even horizon $M^*$:** Reported in both bytes and equivalent file counts on every fresh corpus for `A1AD` vs `A1AF`, `exact-closed` vs `open`/`open-byte`, and `A1AD` vs lean-framed `zstd-19`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Pass / Fail Gates for Fresh-Corpus Verification"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Exact Round-Trip & Structural Integrity Gate (hard gate):**"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"`independent_decode.py` recovers **100% of files byte-for-byte** across every `A1AF` and `A1AD` archive (`0` mismatches, `< 8` zero padding bits, exact Kraft sum `== 1`)."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"All 6 negative corruption controls (`dag_self_edge`, `dag_edge_swap`, `rank_inversion`, `rank_duplicate`, `huffman_length_corrupt`, `flat_payload_bitflip`) fail replay with `FormatError`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**`A1AD` Header & Complete-Bits Gate:**"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"For every fixed vocabulary and corpus, `A1AD` matches `A1AF` payload bytes identically (`0` payload difference) and strictly reduces `complete_bits` (`A1AD < A1AF`)."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"At the large `A1AD` budget (`<= 33,241 B`), test whether `exact-closed` (`A1AD`) achieves strictly lower `complete_bits` and fewer min-DP tokens than `open` (`A1AD`) across fresh corpora, with two-sided paired per-unit sign test (`p < 0.05`)."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Report honest distance to lean-framed `zstd-19` (8 KiB dict) in `complete_bits`, p95 per-record decode latency, and break-even horizon $M^*$ without claiming codec dominance unless `complete_bits` is actually lower at the tested corpus size."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Deployment Encoder Controls Gate:**"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Live `tokenizers` and live pinned `tiktoken==0.14.0` pass 100% byte-exact round-trip on all valid UTF-8 fresh files and 100% token-stream parity with reference replay (`0` mismatches)."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Live `tiktoken` reachability/shadowing counts match `validate_encoders.py`'s full-table `byte_ranks` validator identically (`0` discrepancies), reporting realized native-encoder token inflation vs common minimum-token DP for every encoder control."}

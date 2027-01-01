@@ -1,0 +1,95 @@
+{"type":"document","version":1,"sha256":"e84df9c8ebdabd78a826b40b8fb3ba6ae156bd04eaf69a73a5e83f606a7917c6","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution: Slack-Carrier Literal Embedding"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"In-place construction"}
+{"type":"break"}
+{"type":"text","text":"Let the member data block begin at offset \\(d\\) and its header at offset \\(h\\)."}
+{"type":"text","text":"Write \\(E(M,L)\\) at \\(d\\), fill the remainder of the already allocated payload"}
+{"type":"text","text":"block with zero padding, replace the logical size field in the header, and"}
+{"type":"text","text":"recompute the header checksum with the checksum field treated as spaces."}
+{"type":"text","text":"Every byte before \\(h\\), between the header and data block as prescribed by the"}
+{"type":"text","text":"format, and after the existing allocated data block remains unchanged."}
+{"type":"break"}
+{"type":"text","text":"Because \\(|E(M,L)|\\le s+p\\), no later member moves and total container length"}
+{"type":"text","text":"is unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decoding and semantic identity"}
+{"type":"break"}
+{"type":"text","text":"A conforming container reader uses the updated size and checksum, returns"}
+{"type":"text","text":"exactly \\(E(M,L)\\), skips the remaining block padding, and reaches every later"}
+{"type":"text","text":"member at its original offset. A unique marker and fixed parsing rule recover"}
+{"type":"text","text":"\\(L\\) exactly."}
+{"type":"break"}
+{"type":"text","text":"Require the original consumer to treat the extension as semantically ignored."}
+{"type":"text","text":"For a Makefile carrier, a fresh line beginning with `#` is a comment; require"}
+{"type":"text","text":"the marker not to continue a prior recipe or escaped line. Then the effective"}
+{"type":"text","text":"build graph and commands are unchanged."}
+{"type":"break"}
+{"type":"text","text":"Relate parent and child wrapper states after extraction. The child Makefile has"}
+{"type":"text","text":"the ignored extension, all other files agree, and the child reads exactly"}
+{"type":"text","text":"\\(L\\). Replacing the source literal by those recovered bytes preserves the"}
+{"type":"text","text":"effective build label. Deterministic build and run transitions therefore"}
+{"type":"text","text":"produce equal executable and output bytes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact economics"}
+{"type":"break"}
+{"type":"text","text":"Although raw container length is unchanged, a global codec can assign a"}
+{"type":"text","text":"different length to any byte change. Let parent and child wrappers be"}
+{"type":"text","text":"\\(W,W'\\), and parent and child compressed containers be \\(C(A),C(A')\\). Then"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\Delta P="}
+{"type":"text","text":"(|W'|-|W|)"}
+{"type":"text","text":"+(|C(A')|-|C(A)|)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The construction is beneficial exactly when \\(\\Delta P<0\\). The slack theorem"}
+{"type":"text","text":"removes a framing-growth term but does not predict the global codec delta."}
+{"type":"text","text":"That delta must be measured by exact re-encoding. If a finite codec family is"}
+{"type":"text","text":"allowed, every committed family member must be evaluated again on \\(A'\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Certificate"}
+{"type":"break"}
+{"type":"text","text":"The certificate contains:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"parent and child raw-container hashes and equal lengths;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"member header/data offsets, old and new logical lengths, and slack;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"literal and marker hashes;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"proof that all bytes outside the allocated carrier regions agree;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"codec-family commitment, every re-encoding result, selected member, and"}
+{"type":"text","text":"   exact decode;"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"wrapper lengths and hashes;"}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"restored executable and model hashes."}
+{"type":"break"}
+{"type":"text","text":"This proves a constructive package reduction. Native archive identity,"}
+{"type":"text","text":"roundtrip, deterministic replay, runtime, memory, and full score remain"}
+{"type":"text","text":"separate obligations."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen NNCP result"}
+{"type":"break"}
+{"type":"text","text":"The `788`-byte Makefile occupies a `1024`-byte tar data block. Appending the"}
+{"type":"text","text":"`145`-byte marker and evaluated flags leaves `91` slack bytes, changes no byte"}
+{"type":"text","text":"outside that member's header and allocated data block, and preserves the raw"}
+{"type":"text","text":"tar length at `819200` bytes."}
+{"type":"break"}
+{"type":"text","text":"All `377` committed XZ family members were re-evaluated. The new exact minimum"}
+{"type":"text","text":"is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"dict=800KiB,lc=4,lp=0,pb=0,mode=normal,nice=112,mf=bt2,depth=256"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Its payload is `233012` bytes, only `12` bytes above the parent. The wrapper"}
+{"type":"text","text":"falls from `1099` to `1007` bytes, so the complete package falls from `234099`"}
+{"type":"text","text":"to `234019` bytes, an exact `80`-byte saving."}
+{"type":"break"}
+{"type":"text","text":"The restored normalized artifacts remain identical:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`nncp`: `144904` bytes,"}
+{"type":"text","text":"  SHA-256 `fed2ef59612c08077572983d70278211b76755d67910b293bb23aa11f1252fe5`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`libnc.so`: `565336` bytes,"}
+{"type":"text","text":"  SHA-256 `1836cdfde987885e542cb88847cc58c9abefb0ef59a511ea9540dcbe46ac6d3e`."}
+{"type":"break"}
+{"type":"text","text":"This is a constructive package proxy. The smaller successor replaces the"}
+{"type":"text","text":"parent's pending native T4 gate and retains zero score credit until that gate"}
+{"type":"text","text":"passes."}

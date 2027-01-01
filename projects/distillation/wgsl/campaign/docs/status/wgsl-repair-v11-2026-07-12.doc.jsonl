@@ -1,0 +1,129 @@
+{"type":"document","version":1,"sha256":"bf5c96198196bd2395f69bac07db4d5aaf6f379d23f62b6a1588421bac192cd9","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"WGSL Repair V11 Optimizer Result"}
+{"type":"break"}
+{"type":"text","text":"V11 establishes a narrow Qwen 3.5 9B GRPO-RLVR result for family-disjoint"}
+{"type":"text","text":"WGSL compiler repair. One verifier-driven update improved the frozen seed-11"}
+{"type":"text","text":"SFT policy on the untouched public diagnostic. The matched DPO lane"}
+{"type":"text","text":"catastrophically regressed and is rejected. Neither result establishes semantic"}
+{"type":"text","text":"kernel correctness or promotes an adapter."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen causal comparison"}
+{"type":"break"}
+{"type":"text","text":"All optimizer data came from the 285-task diagnostic split. The 299-task"}
+{"type":"text","text":"public split was evaluation-only and did not select a checkpoint, pair budget,"}
+{"type":"text","text":"learning rate, or stopping rule. SFT, DPO, and GRPO used the same Qwen"}
+{"type":"text","text":"`Qwen/Qwen3.5-9B` revision"}
+{"type":"text","text":"`c202236235762e1c871ad0ccb60c8ee5ba337b9a`, replacement-only response"}
+{"type":"text","text":"contract, eight-sample task groups, per-sample seeds, temperature `0.8`, top-p"}
+{"type":"text","text":"`0.95`, and 64-token ceiling."}
+{"type":"break"}
+{"type":"text","text":"The public SFT reference was reverified under the same verifier bundle"}
+{"type":"text","text":"`5ce6e5bf580307664a6a0afb95deb52aab3413e0e79d780a8c3862de6a0a252e`"}
+{"type":"text","text":"and runtime"}
+{"type":"text","text":"`90b5aa881a018c12ceba56d5c7b15018e9f5b9f8fa6f07911419ac2bde4e7bbd`"}
+{"type":"text","text":"used for both optimizer candidates. The SFT parent policy is"}
+{"type":"text","text":"`fcba6cbbfee3b52de597be8df7400ae601f6fdbc15989946da543cb299eebc87`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Diagnostic reward signal"}
+{"type":"break"}
+{"type":"text","text":"The SFT policy sampled 2,280 diagnostic completions in 285 groups. Radeon"}
+{"type":"text","text":"WebGPU verification produced:"}
+{"type":"break"}
+{"type":"columns","cells":[" Group class "," Groups "," Group-relative update signal "]}
+{"type":"alignment","cells":[" --- "," ---: "," --- "]}
+{"type":"row","cells":[" All pass "," 243 "," none "]}
+{"type":"row","cells":[" All fail "," 36 "," none "]}
+{"type":"row","cells":[" Mixed pass/fail "," 6 "," constructive "]}
+{"type":"row","cells":[" Additional varying groups "," 6 "," five constructive, one exact-only "]}
+{"type":"row","cells":[" Total varying "," 12 "," 96 nonzero-advantage samples "]}
+{"type":"break"}
+{"type":"text","text":"The constructive classifier therefore records 11 varying groups and one"}
+{"type":"text","text":"exact-reference-only group. An exact-only difference is formatting preference,"}
+{"type":"text","text":"not evidence that a different repair compiled. All-pass and all-fail groups"}
+{"type":"text","text":"remain in the receipt but receive zero group-relative advantages."}
+{"type":"break"}
+{"type":"text","text":"The source split explains the signal concentration. All 145 Doppler groups"}
+{"type":"text","text":"passed every sample. Among 140 Zero-TVM groups, 98 were all-pass, 36 were"}
+{"type":"text","text":"all-fail, and six had mixed compile outcomes; pass@1 was 72.14% and pass@8 was"}
+{"type":"text","text":"74.29%."}
+{"type":"break"}
+{"type":"text","text":"Derivation emitted 249 rejection-SFT rows, 11 ordinary on-policy DPO pairs,"}
+{"type":"text","text":"and 36 reference-anchored corrective pairs for the all-fail groups. The"}
+{"type":"text","text":"corrective pairs were excluded from V11 because their chosen responses are"}
+{"type":"text","text":"off-policy compiler-qualified references. Mixing them into GRPO or ordinary"}
+{"type":"text","text":"DPO would change the causal treatment."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Optimizer mechanics"}
+{"type":"break"}
+{"type":"text","text":"The DPO lane trained all 11 ordinary pairs for 400 steps. Its preference"}
+{"type":"text","text":"margin moved from `-29.3499` at step 1 to `79.6811` at step 25 and `113.8226`"}
+{"type":"text","text":"at step 400, while final loss fell to `1.1396e-5`. That is memorization of a"}
+{"type":"text","text":"tiny pair bank, not capability evidence. The output policy is"}
+{"type":"text","text":"`a2dbde4f0218ce641e41063462c20f3bda2b40fccc3cbae3c2fbad36823a1ace`."}
+{"type":"break"}
+{"type":"text","text":"The GRPO lane consumed only the 96 nonzero-advantage samples. It disabled LoRA"}
+{"type":"text","text":"dropout, seed-shuffled the signal samples, accumulated 400 declared"}
+{"type":"text","text":"microsteps against the frozen rollout policy, and made exactly one optimizer"}
+{"type":"text","text":"update with zero stale-policy updates. Gradient norm was `40.5938`; final"}
+{"type":"text","text":"loss was `0.8737`. The clipped objective, group-relative advantage formula,"}
+{"type":"text","text":"and KL coefficient `0.02` are frozen in the V11 policy. The output policy is"}
+{"type":"text","text":"`2019fd617a2f586b134e7d38893c1ebbd983c6d2bee2c61db8967a5581d88cfe`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Public paired result"}
+{"type":"break"}
+{"type":"text","text":"Each policy generated 2,392 public samples. Every sample was compiled"}
+{"type":"text","text":"independently through `GPUShaderModule.getCompilationInfo()` on AMD RDNA 3."}
+{"type":"break"}
+{"type":"columns","cells":[" Metric "," SFT parent "," DPO "," GRPO "," GRPO effect vs SFT "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" Sample compile pass "," 88.8378% "," 36.1622% "," 95.2759% "," +6.4381 points "]}
+{"type":"row","cells":[" Pass@1 "," 88.2943% "," 36.7893% "," 94.9833% "," +6.6890 points "]}
+{"type":"row","cells":[" Pass@8 "," 90.3010% "," 53.8462% "," 96.3211% "," +6.0201 points "]}
+{"type":"row","cells":[" Exact-reference samples "," 2,124 "," 649 "," 2,269 "," +145 "]}
+{"type":"row","cells":[" Blocked samples "," 216 "," 0 "," 11 "," -205 "]}
+{"type":"break"}
+{"type":"text","text":"GRPO added 20 task-level pass@1 wins with zero SFT-only wins. The exact paired"}
+{"type":"text","text":"McNemar value is `p = 1.9073486328125e-6`. Pass@8 added 18 wins with zero"}
+{"type":"text","text":"losses (`p = 7.62939453125e-6`). At sample level, GRPO added 154 passing"}
+{"type":"text","text":"repairs with zero losses (`p = 8.758115402030098e-47`)."}
+{"type":"break"}
+{"type":"text","text":"DPO lost 171 pass@1 tasks while gaining 17, an effect of -51.5050 points"}
+{"type":"text","text":"(`p = 3.4521150515178205e-33`). Its low training loss is therefore a rejected"}
+{"type":"text","text":"surrogate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Source and length effects"}
+{"type":"break"}
+{"type":"columns","cells":[" Stratum "," Tasks "," SFT pass@1 "," GRPO pass@1 "," Effect "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" Doppler "," 186 "," 98.3871% "," 100.0000% "," +1.6129 points "]}
+{"type":"row","cells":[" Zero-TVM "," 113 "," 71.6814% "," 86.7257% "," +15.0442 points "]}
+{"type":"row","cells":[" Short repair "," 290 "," 91.0345% "," 97.5862% "," +6.5517 points "]}
+{"type":"row","cells":[" Long repair "," 9 "," 0.0000% "," 11.1111% "," +11.1111 points "]}
+{"type":"break"}
+{"type":"text","text":"The external source accounts for 17 of the 20 pass@1 gains and has zero"}
+{"type":"text","text":"paired regressions. This is stronger than an in-domain formatting-only effect."}
+{"type":"field","key":"The long stratum remains unresolved","space":" ","value":"GRPO repaired only one of nine tasks, and"}
+{"type":"text","text":"none of its 72 long samples exactly matched the references. V12's separately"}
+{"type":"text","text":"frozen 640-token long decoder remains necessary."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence boundary and next gates"}
+{"type":"break"}
+{"type":"text","text":"V11 is `capability_proven` only for one seed of public, family-disjoint WGSL"}
+{"type":"text","text":"compiler repair under one sampler and one Radeon runtime. It is the first"}
+{"type":"text","text":"primary Doppler RLVR capability result because verifiable rewards generated"}
+{"type":"text","text":"group-relative advantages that drove the accepted policy update. It does not"}
+{"type":"text","text":"show that GRPO beats SFT across seeds, that the generated shaders compute the"}
+{"type":"text","text":"right values, or that the adapter is safe to ship."}
+{"type":"break"}
+{"type":"text","text":"The next optimizer work is a multi-seed confirmation and a semantic reward"}
+{"type":"text","text":"curriculum with dispatch, CPU-oracle, numerical, metamorphic, bounds, and"}
+{"type":"text","text":"historical-regression checks. DPO should return only with a disjoint"}
+{"type":"text","text":"optimizer-selection partition and early checkpoints. Reference-anchored"}
+{"type":"text","text":"corrective DPO remains a separate, preregistered off-policy lane."}
+{"type":"break"}
+{"type":"text","text":"The separate V12 experiment tests data composition from base initialization."}
+{"type":"text","text":"It must run the full anchor, external20, and random20 lanes without treating"}
+{"type":"text","text":"this GRPO result as evidence that external SFT curation caused the gain."}
+{"type":"break"}
+{"type":"text","text":"The machine-readable receipt is"}
+{"type":"text","text":"[wgsl-repair-v11-2026-07-12.json](wgsl-repair-v11-2026-07-12.json)."}

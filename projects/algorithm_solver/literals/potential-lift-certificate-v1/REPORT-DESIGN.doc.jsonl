@@ -1,0 +1,242 @@
+{"type":"document","version":1,"sha256":"b3ebec952524d1263af4a5a900de5abe95e10e13399e8ece38948d59a7a8b748","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item 50 independent production report design"}
+{"type":"break"}
+{"type":"text","text":"2026-10-24. **Unpinned auxiliary design only.** This file is outside the measured"}
+{"type":"text","text":"synthetic specification. It authorizes no private access, implementation,"}
+{"type":"text","text":"activation, or execution. The measured prototype, checker, tests and synthetic"}
+{"type":"text","text":"specification remain unchanged. Root review of the production design and the"}
+{"type":"text","text":"public synthetic record precedes any implementation authorization."}
+{"type":"break"}
+{"type":"text","text":"The proposed reporter independently checks the certificate described in"}
+{"type":"text","text":"[DRAFT.md](DRAFT.md), using the frozen supplied-input"}
+{"type":"text","text":"[checker](independent.py). It does not optimize multipliers, choose source"}
+{"type":"text","text":"alternatives, search for dictionaries, or execute programs. Its proof target is"}
+{"type":"text","text":"the exact fixed-source lower-bound curve for F=10C-N under at most 256 paid"}
+{"type":"text","text":"entries and at most k one-owner entries, for **every k from 0 through 256**."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Input authority and ordering"}
+{"type":"break"}
+{"type":"text","text":"The future contract must explicitly enumerate all permitted paths and expected"}
+{"type":"text","text":"hashes. A recursive private-directory inventory is not allowed. Public binding"}
+{"type":"text","text":"preparation may read public contracts and evidence only. Private paths below"}
+{"type":"text","text":"are opened only after a frozen, reviewed, active contract and successful"}
+{"type":"text","text":"production receipt have been verified."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Pin the exact item 28 public"}
+{"type":"text","text":"   [contract](../all-length-fraction-v1/contract.json) and accepted"}
+{"type":"text","text":"   [evidence](../all-length-fraction-v1/evidence/results.json). Verify the public"}
+{"type":"text","text":"   evidence's `contract_sha256`, its exact two R/naming flex256 arms, 300 fit"}
+{"type":"text","text":"   IDs, zero mandatory entries, capacity 256, denominator, and accepted"}
+{"type":"text","text":"   `pool_rebuilt`, `body_audit_clean`, `certificate_replayed` and qualification"}
+{"type":"text","text":"   identity flags. These flags establish which parent record is intended; they"}
+{"type":"text","text":"   do not replace the new scalar replay."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Pin item 28's private top-level `results.json` to the public"}
+{"type":"text","text":"   `private_results_sha256`. Bind the selected arm metadata exactly to the"}
+{"type":"text","text":"   corresponding raw parent arm. If the arm's separate `results.json` is also"}
+{"type":"text","text":"   read, require its parsed value to equal that raw arm; do not accept a second"}
+{"type":"text","text":"   independent arm record merely because its cohort label matches. Preserve"}
+{"type":"text","text":"   original parent hashes separately from any normalized report serialization."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Read only each permitted `fit-sources.json` and original `dictionary.json`"}
+{"type":"text","text":"   identified by item 28's `cohorts` and `private_files`. Hash exact file bytes"}
+{"type":"text","text":"   against those pins before parsing. Verify unique 300-ID membership and"}
+{"type":"text","text":"   exact per-ID UTF-8 hashes against the pinned original item 13 control or"}
+{"type":"text","text":"   scope_joint qualification evidence. Seed dictionary order and file hash"}
+{"type":"text","text":"   remain unchanged even though old-pool construction uses a sorted set."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Read the parent's exact `pool.json` and `certificate-q.npy` from the selected"}
+{"type":"text","text":"   arm. Check their byte hashes against parent `pool_sha256` and certificate"}
+{"type":"text","text":"   `q_sha256`, plus metadata length/count. Load q with `allow_pickle=False`;"}
+{"type":"text","text":"   require one-dimensional signed 64-bit integer storage, nonnegative values,"}
+{"type":"text","text":"   and the exact occurrence count. Convert to Python integers only after those"}
+{"type":"text","text":"   checks. There is no float conversion, new quantization, q scaling, or repair."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Bind the accepted item 35 public"}
+{"type":"text","text":"   [contract](../length-sensitive-fraction-v1/contract.json) and"}
+{"type":"text","text":"   [evidence](../length-sensitive-fraction-v1/evidence/results.json). Verify its"}
+{"type":"text","text":"   contract identity, accepted complete R/naming arms, fixed cohort IDs, source"}
+{"type":"text","text":"   file pins, full-pool definition, and exact geometry counts. No private item"}
+{"type":"text","text":"   35 q, witness, validation source, or packet file is needed or permitted."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Bind item 50's active contract, production top-level and arm results, retained"}
+{"type":"text","text":"   certificate metadata, and production supervisor receipt. Require both arms"}
+{"type":"text","text":"   complete, exact expected hashes and cohort identities, no failure artifact,"}
+{"type":"text","text":"   and exactly two integer-zero child return codes. `False` is not an exit code"}
+{"type":"text","text":"   zero. A missing, partial, mismatched, or failed production result stops replay"}
+{"type":"text","text":"   before loading any parent private input."}
+{"type":"break"}
+{"type":"text","text":"Original item 28 q ordering is **lexicographically sorted string source ID,"}
+{"type":"text","text":"increasing start, increasing end**, with sorted-pool entry ID. It is not numeric"}
+{"type":"text","text":"source-ID order. The fresh checker's Aho–Corasick end-order matches are regrouped"}
+{"type":"text","text":"at each start without changing end order; it produces the same canonical"}
+{"type":"text","text":"occurrence digest as production. Original public"}
+{"type":"text","text":"`per_program_path_numerators` is a list in this sorted source-ID order. The"}
+{"type":"text","text":"reporter must compare it to that explicit ordered list, retaining the ID-keyed"}
+{"type":"text","text":"reconstruction separately. A dictionary iteration order is not an authority."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Source, ban and pool reconciliation"}
+{"type":"break"}
+{"type":"text","text":"The item 28, 33 and 35 public contracts currently pin the same fit IDs, R/naming"}
+{"type":"text","text":"source-file hashes, and exact `lagrange-select-v2/selection.py` plus"}
+{"type":"text","text":"`tail-search-v1/structure.cjs` files. Verify this equality from the frozen"}
+{"type":"text","text":"contracts; do not infer it from matching names."}
+{"type":"break"}
+{"type":"text","text":"Re-derive bans from the exact permitted fit sources with the pinned structure"}
+{"type":"text","text":"helper, under the report deadline and process-group guard. Include complete"}
+{"type":"text","text":"sources, complete top-level solve definitions, block bodies, trimmed block"}
+{"type":"text","text":"interiors, and exact expression bodies as the helper specifies. **Primitive"}
+{"type":"text","text":"arrow bodies are included**, even if they are single characters. Empty or"}
+{"type":"text","text":"unsupported solve structures fail closed. The ban universe is a global union"}
+{"type":"field","key":"over the cohort","space":" ","value":"an entry forbidden by one source is forbidden everywhere."}
+{"type":"text","text":"Do not filter bans by minimum length or classify a short body as harmless."}
+{"type":"break"}
+{"type":"text","text":"The parser/helper is a shared, explicitly disclosed dependency. The reporter"}
+{"type":"text","text":"recomputes its output from source bytes; it does not claim an independently"}
+{"type":"text","text":"implemented JavaScript parser. It compares the derived sorted-ban digest to"}
+{"type":"text","text":"production, verifies that the parent and full-pool contracts bind the same"}
+{"type":"text","text":"helper and source identities, and independently checks each exclusion in the"}
+{"type":"text","text":"full substring index. A newly incompatible ban is a failure, not permission to"}
+{"type":"text","text":"delete an old edge or reinterpret the potential proof."}
+{"type":"break"}
+{"type":"text","text":"Reconstruct the exact old item 28 pool as all allowed length>=2 strings present"}
+{"type":"text","text":"in at least two distinct source IDs, union pinned seed learned extras, union"}
+{"type":"text","text":"all 96 optional ASCII/newline characters. Check complete equality to the"}
+{"type":"text","text":"parent's sorted pool and the original cardinality, maximum length, shared count,"}
+{"type":"text","text":"seed-extra count and seed-extra digest. Check ban disjointness **after** adding"}
+{"type":"text","text":"all 96 characters. A banned primitive body that collides with a character must"}
+{"type":"text","text":"fail; it cannot become a free character edge. Both recorded parent arms report"}
+{"type":"text","text":"zero seed learned extras, but retain the general reconstruction and check that"}
+{"type":"text","text":"recorded zero rather than hard-coding it."}
+{"type":"break"}
+{"type":"text","text":"Absent old characters or seed entries keep their original old-pool IDs and have"}
+{"type":"text","text":"zero occurrence weight. They do not become fictitious full-pool entries. Omitting"}
+{"type":"text","text":"these zero-weight entries from the full occurring-substring universe does not"}
+{"type":"text","text":"alter a maximum charge under an at-most-256 capacity. Every occurring singleton"}
+{"type":"text","text":"remains a paid entry, and its actual owner count participates in the support"}
+{"type":"text","text":"constraint. No coverage shortcut supplies free characters."}
+{"type":"break"}
+{"type":"text","text":"Rebuild the full item 35 substring geometry from these exact sources and bans."}
+{"type":"text","text":"Reconcile source characters, distinct allowed words, compressed group count,"}
+{"type":"text","text":"and exact banned-occurrence count against accepted item 35 public metadata and"}
+{"type":"text","text":"item 50 production. There is no length cutoff, owner cutoff, or omitted"}
+{"type":"text","text":"one-owner suffix range. The source geometry and ban policy are reused from 35;"}
+{"type":"text","text":"the lifted arbitrary occurrence multipliers are **not** restricted to its"}
+{"type":"text","text":"start/length-bin parameter family."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Independent scalar replay"}
+{"type":"break"}
+{"type":"text","text":"Each report worker constructs fresh checker state from authenticated inputs."}
+{"type":"text","text":"It must not reuse production potentials, entry weights, support classes,"}
+{"type":"text","text":"interval selection, range-minimum results, or previously cached certificate"}
+{"type":"text","text":"rows. Production values are comparison targets only."}
+{"type":"break"}
+{"type":"text","text":"The measured checker shares item 33's compressed index and accepted suffix"}
+{"type":"text","text":"order/LCP/interval-partition/ban verifier. It then uses Aho–Corasick old matching,"}
+{"type":"text","text":"forward end-order path calculation, reversed-DAG relaxation for all suffix"}
+{"type":"text","text":"potentials, contiguous owner-run endpoints for support classification, and an"}
+{"type":"text","text":"exact traversal of **every allowed group depth**, including unique occurrences."}
+{"type":"text","text":"It sums each new occurrence penalty and retains bounded sorted top lists. This"}
+{"type":"text","text":"is separate from production's unique-occurrence range-minimum extraction;"}
+{"type":"text","text":"shared index/parser dependencies remain visible in the public report."}
+{"type":"break"}
+{"type":"text","text":"Reconcile the following without tolerances or floating arithmetic:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Original old occurrence count and order digest; every nonnegative q value is"}
+{"type":"text","text":"  assigned by that order. Preserve old penalties even when larger than the new"}
+{"type":"text","text":"  edge potential formula."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"All 300 old source-start path numerators, their sum L, old entry top-256 charge,"}
+{"type":"text","text":"  old numerator, denominator and integer ceiling against the original item 28"}
+{"type":"text","text":"  public certificate terms. Check every old Bellman inequality and a tight"}
+{"type":"text","text":"  terminating suffix path at every source position. New-edge penalties establish"}
+{"type":"text","text":"  the same inequality, so all lifted suffix distances equal their old values."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Complete one-owner/shared class sizes; bounded top entries including exact"}
+{"type":"text","text":"  weights, deterministic `(group ID, length)` identities and tie order. The"}
+{"type":"text","text":"  cardinality in each retained list is `min(256, class size)`. Zero-weight and"}
+{"type":"text","text":"  unused paid entries are included where their rank requires them. Ownership is"}
+{"type":"text","text":"  distinct source-ID presence, not selected-path use or occurrence count."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"All 257 exact allocation rows: k, maximum charge, one-owner/shared slot counts,"}
+{"type":"text","text":"  numerator, denominator and integer ceiling. Match production exactly,"}
+{"type":"text","text":"  including its fewer-one-owner allocation tie rule. Require monotonicity and"}
+{"type":"text","text":"  equality of k256 to the unrestricted full-pool top-256 charge."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The k0 numerator is at least the freshly replayed old numerator. The public"}
+{"type":"text","text":"  old arithmetic currently gives ceilings 22196 for R and 13725 for naming;"}
+{"type":"text","text":"  recompute them from the pinned terms. These are conditional proof checks,"}
+{"type":"text","text":"  not a substitute for a newly computed k0 row."}
+{"type":"break"}
+{"type":"text","text":"Compare work counters only when their definitions agree. Production RMQ query"}
+{"type":"text","text":"counts and independent all-depth contribution counts intentionally differ."}
+{"type":"text","text":"Record each method's actual work, elapsed time and peak memory separately;"}
+{"type":"text","text":"never infer a corpus runtime from synthetic elapsed time."}
+{"type":"break"}
+{"type":"text","text":"The public report may show the fixed display ladder"}
+{"type":"text","text":"0,1,2,4,8,16,32,64,128,256, but its machine-readable evidence must retain all 257"}
+{"type":"text","text":"rows and the full numerical reconciliation. Public entry diagnostics may expose"}
+{"type":"text","text":"group/depth IDs, lengths, weights and hashes, never source strings, q vectors,"}
+{"type":"text","text":"or entry text. All source/hash keys are selected metadata under the existing"}
+{"type":"text","text":"evidence policy."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Proposed resource and failure contract"}
+{"type":"break"}
+{"type":"text","text":"This is a **separate report phase**, queued by root after production releases"}
+{"type":"text","text":"its cores. Proposed fixed limits are one R worker on core 6 and one naming"}
+{"type":"text","text":"worker on core 7, 8 GiB address space per process, and 600 wall-clock seconds"}
+{"type":"text","text":"per worker. The supervisor has a 1200-second acceptance deadline for the whole"}
+{"type":"text","text":"phase, including setup, validation, child cleanup, combination and publication."}
+{"type":"text","text":"The supervisor itself also has an 8 GiB address-space limit and affinity within"}
+{"type":"text","text":"cores 6/7. There are no nested worker pools or more than two cohort workers."}
+{"type":"break"}
+{"type":"text","text":"Install a hard deadline raising a dedicated `BaseException` and the memory cap"}
+{"type":"text","text":"before contract/filesystem preflight in each worker and the supervisor. Account"}
+{"type":"text","text":"for imports and input hashing within those guards. Structure-parser children"}
+{"type":"text","text":"inherit the cohort worker's separate process group and remaining deadline;"}
+{"type":"text","text":"subprocess calls must not replenish the worker budget. Prevent optimized Python"}
+{"type":"text","text":"before relying on assertions. Freeze the interpreter, runtime and code"}
+{"type":"text","text":"inventories separately from the synthetic specification."}
+{"type":"break"}
+{"type":"text","text":"The supervisor owns both worker process groups, including parser descendants."}
+{"type":"text","text":"On timeout, child failure, parent setup failure, or cleanup failure it terminates"}
+{"type":"text","text":"the groups and escalates to killing them within a fixed **10-second emergency"}
+{"type":"text","text":"cleanup allowance**. This allowance is not extra successful report time: no"}
+{"type":"text","text":"success can be accepted after 1200 seconds. Retain process outcomes, elapsed"}
+{"type":"text","text":"time, memory, phase and cleanup receipt. Catch `BaseException` at the outer"}
+{"type":"text","text":"failure boundary so the hard timer cannot bypass failure publication."}
+{"type":"break"}
+{"type":"text","text":"Workers write fresh private staging artifacts. Only after both complete replays,"}
+{"type":"text","text":"zero child return codes, successful process-group cleanup and remaining deadline"}
+{"type":"text","text":"checks may the supervisor combine and publish. Check exact cohort multiplicity,"}
+{"type":"text","text":"finite nonnegative times, positive peak memory within the declared limit, and"}
+{"type":"text","text":"worker elapsed time within 600 seconds. There is no silent partial success,"}
+{"type":"text","text":"one-cohort summary presented as complete, automatic retry, skipped check, or"}
+{"type":"text","text":"smaller substitute population."}
+{"type":"break"}
+{"type":"text","text":"Guard the entire publication path, including JSON serialization, prose creation,"}
+{"type":"text","text":"atomic replacement and final cleanup. Stage both success files first; replace"}
+{"type":"text","text":"the complete machine-readable result last. Recheck the whole deadline around"}
+{"type":"text","text":"replacement. Any failure withdraws stale success independently for each public"}
+{"type":"text","text":"artifact and writes an explicit incomplete receipt with null verdicts. Preserve"}
+{"type":"text","text":"partial private artifacts for diagnosis. Failure to write one receipt must not"}
+{"type":"text","text":"leave the other public success artifact accepted."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Claim boundaries and implementation review"}
+{"type":"break"}
+{"type":"text","text":"A positive bound rules out aggregate F<=0 only for the fixed 300-source cohort"}
+{"type":"text","text":"and the stated support-constrained dictionary class. A nonpositive result is"}
+{"type":"text","text":"inconclusive. Small-k infeasibility can be caused by a unique required character;"}
+{"type":"text","text":"report that possibility rather than implying a causal semantic-reuse finding."}
+{"type":"text","text":"The k256 row is a valid unrestricted full-pool certificate at this constructed"}
+{"type":"text","text":"q, not the best possible multiplier certificate. No equality-to-primal or"}
+{"type":"text","text":"optimality claim is available because this phase constructs no primal witness."}
+{"type":"break"}
+{"type":"text","text":"The reporter loads no cases, produces no new qualification observations,"}
+{"type":"text","text":"searches no feasible dictionary, and reads or decodes no packets. Existing"}
+{"type":"text","text":"source-qualification hashes identify unchanged inputs only. There is no witness"}
+{"type":"text","text":"quality, action-count improvement, canonical-policy result, package-cost result,"}
+{"type":"text","text":"M1 promotion, causal semantic-reuse result, or protected-population claim."}
+{"type":"break"}
+{"type":"text","text":"Before implementation authorization, root reviews this input inventory, the"}
+{"type":"text","text":"production retention schema, shared dependencies and resource/failure contract."}
+{"type":"text","text":"Implementation then needs focused invented fixtures for complete replay and"}
+{"type":"text","text":"corrupted parent identities/terms, q order/dtype, primitive-body incompatibility,"}
+{"type":"text","text":"top lists/allocation rows, missing/failed production, deadline/publication"}
+{"type":"text","text":"failure and actual process-group cleanup. No production launch follows merely"}
+{"type":"text","text":"from those development tests; the separate freeze and Claude review remain."}
+{"type":"break"}
+{"type":"field","key":"Component intent is preserved","space":" ","value":"fixed-source literal evidence, exact paid-entry"}
+{"type":"text","text":"constraints, independent reporting and explicit failure retention. No component"}
+{"type":"text","text":"boundary changes are proposed."}

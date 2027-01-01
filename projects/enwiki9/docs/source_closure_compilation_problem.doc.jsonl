@@ -1,0 +1,47 @@
+{"type":"document","version":1,"sha256":"1f21e94250e51a72cab43ed0862817aba8d2d0d7640daf101d1531a1035e4b49","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Independent Problem SCC-1: Source-Closure Compilation"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"`FROZEN RESEARCH PROBLEM`"}
+{"type":"field","key":"Version","space":" ","value":"`SCC-1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Given"}
+{"type":"break"}
+{"type":"text","text":"Let \\(F=(f_1,\\ldots,f_r)\\) be finite named byte strings in a fixed total path"}
+{"type":"text","text":"order. A canonical archive \\(U(F)\\) writes each regular file with its supplied"}
+{"type":"text","text":"path and bytes, mode \\(0644\\), zero time, zero owner identifiers, and no other"}
+{"type":"text","text":"metadata. Let \\(C\\) be an injective finite coder with inverse \\(C^{-1}\\)."}
+{"type":"break"}
+{"type":"text","text":"A frozen build map \\(B_\\theta\\) takes the recovered files, a finite toolchain"}
+{"type":"text","text":"descriptor \\(\\theta\\), and no other variable input, and returns an ELF file."}
+{"type":"text","text":"Let \\(E\\) be a parent ELF file and let \\(\\Lambda\\) be the loader projection"}
+{"type":"text","text":"from ELI-1. Let \\(W\\) be a deterministic wrapper that invokes the recovered"}
+{"type":"text","text":"build output and auxiliary payloads."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Prove that \\(C(U(F))\\), the fixed archive convention, and \\(C^{-1}\\)"}
+{"type":"text","text":"   recover every path and byte string uniquely."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Give a finite verifier for closure, path safety, archive recovery, and two"}
+{"type":"text","text":"   clean invocations of \\(B_\\theta\\)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Prove that"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\Lambda(B_\\theta(F))=\\Lambda(E)"}
+{"type":"text","text":"   \\]"}
+{"type":"text","text":"   implies equal deterministic compressor and decompressor behavior under the"}
+{"type":"text","text":"   ELI-1 hypotheses."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Prove that if two clean builds have the same loader projection as \\(E\\),"}
+{"type":"text","text":"   then nondeterministic nonprojected build metadata cannot affect the codec"}
+{"type":"text","text":"   result."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"If the parent and source-built wrappers emit identical archives and"}
+{"type":"text","text":"   reconstructions, derive the exact score delta from their complete package"}
+{"type":"text","text":"   lengths."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"State exactly why compiler availability, build time, native archive"}
+{"type":"text","text":"   identity, peak memory, and full-corpus score remain measured obligations."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen enwiki9 transfer"}
+{"type":"break"}
+{"type":"text","text":"The instance contains the B2 cmix21 source closure, build flags, English"}
+{"type":"text","text":"dictionary, canonical USTAR representation, and raw LZMA2 coder. The first"}
+{"type":"text","text":"native gate is 250K. Promotion requires two clean build projections, exact B2"}
+{"type":"text","text":"archive identity, exact roundtrip, deterministic re-encode, and the decimal"}
+{"type":"text","text":"memory guard. No source-size screen receives score credit."}

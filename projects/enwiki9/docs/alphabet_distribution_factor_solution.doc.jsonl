@@ -1,0 +1,24 @@
+{"type":"document","version":1,"sha256":"93d8de4f3417ec359e832e45a10182f504147901da8176331df7fd769cd6aa0d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"AF-1 Solution: Exact Bit Factorization of a Finite-Alphabet Expert"}
+{"type":"break"}
+{"type":"text","text":"Strict positivity makes every nonempty prefix cylinder have positive mass, so"}
+{"type":"text","text":"all denominators exist."}
+{"type":"break"}
+{"type":"text","text":"For symbol \\(x\\), let \\(C_j\\) be the mass of symbols sharing its first \\(j\\)"}
+{"type":"text","text":"bits. Then \\(C_0=1\\), \\(C_b=P(x)\\), and the conditional probability assigned"}
+{"type":"text","text":"to bit \\(j+1\\) is \\(C_{j+1}/C_j\\). Therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\prod_{j=0}^{b-1}\\frac{C_{j+1}}{C_j}"}
+{"type":"text","text":"=\\frac{C_b}{C_0}=P(x)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The full alphabet distribution is fixed before the symbol. During decoding,"}
+{"type":"text","text":"the current prefix selects a cylinder using only recovered bits, so every"}
+{"type":"text","text":"conditional is causal. Any second causal expert can be mixed using a"}
+{"type":"text","text":"posterior updated after each truth bit; the standard encoder-decoder induction"}
+{"type":"text","text":"then gives identical probabilities and output."}
+{"type":"break"}
+{"type":"text","text":"Quantizing cylinder ratios or posterior weights changes the exact likelihood."}
+{"type":"text","text":"Deterministic integer arithmetic preserves reproducibility, but its archive"}
+{"type":"text","text":"effect must be measured with the target arithmetic coder."}

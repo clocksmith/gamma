@@ -1,0 +1,83 @@
+{"type":"document","version":1,"sha256":"9467f030ec043e3459ddb4b3548f815a0d64f9490c5f63e9c2daacf9778869f6","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Complete line-span search"}
+{"type":"break"}
+{"type":"text","text":"[Experiment index](../INDEX.md) · [Frozen candidate pool](spans-v1/contract.json) ·"}
+{"type":"text","text":"[Result](spans-v1/summary.json) · [Execution](spans-execution-v1/report.json)"}
+{"type":"break"}
+{"type":"text","text":"The next literal-only round enumerates every contiguous line span in the same"}
+{"type":"text","text":"three frozen source alternatives for the same twenty development problems."}
+{"type":"field","key":"The previous admission rule is unchanged","space":" ","value":"no whole-program literals, no unique"}
+{"type":"text","text":"function-header/body shortcut, and large pieces must occur in multiple problems."}
+{"type":"text","text":"Of 1,477 distinct spans, 341 are admitted."}
+{"type":"break"}
+{"type":"text","text":"Exact shortest segmentation over that pool yields 62 used strings, 74 selections"}
+{"type":"text","text":"and 444 selection bits at six bits per choice. All twenty programs fit within"}
+{"type":"text","text":"64 entries. Per-problem minimum counts are retained in the result. This reaches"}
+{"type":"text","text":"the minimum selection count for this finite pool and these source alternatives;"}
+{"type":"text","text":"it is not a global optimum over arbitrary substrings or rewritten programs."}
+{"type":"break"}
+{"type":"columns","cells":[" Candidate "," Strings "," Selections "," Selection bits "," Dictionary bytes "," Complete package bytes "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:","---:"]}
+{"type":"row","cells":[" Shared baseline "," 79 "," 154 "," 1,078 "," 3,507 "," 4,468 "]}
+{"type":"row","cells":[" Prior greedy winner "," 58 "," 77 "," 462 "," 4,086 "," 4,972 "]}
+{"type":"row","cells":[" Complete span pool "," 62 "," 74 "," 444 "," 4,522 "," 5,405 "]}
+{"type":"row","cells":[" Equal-length compaction "," 59 "," 74 "," 444 "," 4,126 "," 5,009 "]}
+{"type":"break"}
+{"type":"text","text":"Fewer selections again costs more storage. Only three strings are shared across"}
+{"type":"text","text":"the chosen programs, accounting for 15 selections. Large prefixes and duplicated"}
+{"type":"text","text":"stored text remain visible; this does not establish more reusable programming"}
+{"type":"text","text":"primitives. The old candidates remain valid tradeoffs."}
+{"type":"break"}
+{"type":"text","text":"The existing Linux judge on host128 executed all twenty decoded source/packet"}
+{"type":"field","key":"pairs","space":" ","value":"3,834/3,834 development output and input-preservation checks passed. Expected"}
+{"type":"text","text":"outputs remained outside the sandbox. The execution receipt retains raw outputs,"}
+{"type":"text","text":"runner, oracle, codec and source identities. Nine focused search/admission tests"}
+{"type":"text","text":"passed locally. No source semantics changed, models ran, protected problems were"}
+{"type":"text","text":"opened, or autonomous solutions were generated."}
+{"type":"break"}
+{"type":"text","text":"Reproduce from this directory using new output paths:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 -B -m unittest -v test_spans test_compare"}
+{"type":"code","text":"python3 -B spans.py --output /tmp/literal-spans"}
+{"type":"code","text":"python3 -B verify.py --packages /tmp/literal-spans --output /tmp/literal-spans-execution"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Round after the first explorer deployment"}
+{"type":"break"}
+{"type":"text","text":"[Equal-length compaction](compact-v1/summary.json) keeps every per-problem minimum"}
+{"type":"text","text":"count and searches alternative segmentations by deleting used candidates from"}
+{"type":"text","text":"the full pool. Five accepted deletions across 361 evaluations reduced the"}
+{"type":"text","text":"dictionary from 4,522 to 4,126 bytes, while retaining 74 selections and twenty"}
+{"type":"text","text":"complete programs. The measured local run took 12.67 seconds. This is a bounded"}
+{"type":"text","text":"deletion search, not a minimum-dictionary proof."}
+{"type":"break"}
+{"type":"text","text":"The [separate execution receipt](compact-execution-v1/report.json) records another"}
+{"type":"text","text":"3,834/3,834 passing checks on the new packets. Five entries are now shared by"}
+{"type":"text","text":"multiple selected programs, accounting for 20 selections. The prior greedy"}
+{"type":"text","text":"package still costs 37 fewer total bytes, but needs three more selections and"}
+{"type":"text","text":"18 more input bits. Both remain visible."}
+{"type":"break"}
+{"type":"text","text":"A [further storage-frontier round](frontier-v1/summary.json) allowed up to 75, 77"}
+{"type":"text","text":"or 80 selections under the same 64-entry cap, minimizing complete package bytes."}
+{"type":"text","text":"All three searches returned the identical 59-string, 74-selection result after"}
+{"type":"text","text":"361 evaluations each. This is a retained negative result for that search rule."}
+{"type":"text","text":"[Byte comparisons](frontier-v1/verification.json) establish identical dictionaries,"}
+{"type":"text","text":"all packets and all decoded sources, so these reuse the compact execution receipt"}
+{"type":"text","text":"instead of claiming three more independent runs. Folder suffixes 75/77/80 denote"}
+{"type":"text","text":"selection allowances; every manifest still declares a 64-entry dictionary cap."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 -B spans.py --compact --output /tmp/literal-compact"}
+{"type":"code","text":"python3 -B verify.py --packages /tmp/literal-compact --output /tmp/literal-compact-execution"}
+{"type":"code","text":"python3 -B frontier.py --output /tmp/literal-storage-frontier"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The [live set explorer](https://256.one/labs/two-button/compositions/) displays"}
+{"type":"text","text":"the distinct packages, exact strings, program sequences, storage and input"}
+{"type":"text","text":"costs. It exports explicitly recorded solutions, not predictions."}
+{"type":"break"}
+{"type":"text","text":"Next research should expand the source rewrite pool or change fragment search"}
+{"type":"text","text":"rather than repeat the same greedy deletions. A new source rewrite needs a new"}
+{"type":"text","text":"hash, independent execution, matched costs and a separate result; protected"}
+{"type":"text","text":"generalization remains unopened."}

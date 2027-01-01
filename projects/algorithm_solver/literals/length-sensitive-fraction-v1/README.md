@@ -1,6 +1,6 @@
 # Length-sensitive full-substring fraction dual
 
-[Freeze](FREEZE.md); [derivation](DRAFT.md); [metadata](evidence/results.json).
+[Freeze](FREEZE.doc.jsonl); [derivation](DRAFT.doc.jsonl); [metadata](evidence/results.json).
 
 Both cohorts complete and independently replayed. The stronger bounds remain
 negative, so the full-substring 10% reachability question remains unresolved.
@@ -38,7 +38,7 @@ Execution took 1,207.36 seconds. R/naming stopped at their time boundaries after
 519/537 iterations (1,202.82/1,203.19 optimizer seconds, including the last
 bounded iteration). Generated proposals all lack coverage: 42/42 and 44/44.
 All 1,200 retained witness packets decode; no validation or fresh source
-execution occurred. P1/P2/P4 hold; P3 is false. See [review](REVIEW.md).
+execution occurred. P1/P2/P4 hold; P3 is false. See [review](REVIEW.doc.jsonl).
 
 ## Descriptive path replay,2026-10-23
 

@@ -1,4 +1,4 @@
-import { readdir } from "node:fs/promises";
+import { readdir } from "./document-files.mjs";
 import { basename, resolve } from "node:path";
 
 export function validateProvenanceGraph(graph) {

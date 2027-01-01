@@ -284,4 +284,4 @@ def bridge_kv_cache_to(self, target: LLMEngine) -> bool:
 - **[Engines](../engines/README.md)** - Engine implementations
 - **[Mind Meld](../mind_meld/README.md)** - Multi-model collaboration
 - **[Game Module](../game/README.md)** - Interactive game
-- **[Engine Architecture](../../docs/ENGINE_ARCHITECTURE.md)** - Detailed architecture
+- **[Engine Architecture](../../docs/ENGINE_ARCHITECTURE.doc.jsonl)** - Detailed architecture

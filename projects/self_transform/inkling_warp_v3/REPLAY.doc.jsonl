@@ -1,0 +1,57 @@
+{"type":"document","version":1,"sha256":"5f910dc2d82580c76aa44cf01f526dda94e30abffeecb098dc0f0bb350c8218a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Reproducing the IQ03 replay"}
+{"type":"break"}
+{"type":"text","text":"Run `bash verify.sh` in this folder with Python 3, Node 22 and the sibling"}
+{"type":"text","text":"Inkling warp v1 and v2 directories. This reads the committed answers offline."}
+{"type":"text","text":"The offline audit checks each recorded transition and recomputes the gate."}
+{"type":"text","text":"It cannot remeasure hardware or independently generate a device hash."}
+{"type":"break"}
+{"type":"text","text":"The versioned `build.py` derives qualify.mjs and supports.json from pinned"}
+{"type":"text","text":"v2 session code and v1 support data. Rebuild in a disposable checkout and"}
+{"type":"text","text":"compare the result to RUN.sha256. Diagnostic and prompt files are unchanged"}
+{"type":"text","text":"copies of diagnostic.json and fresh/prompts.jsonl from v2. The lattice file"}
+{"type":"text","text":"is copied from v2 for its row initializer. Updates run in edit.wgsl."}
+{"type":"text","text":"The gate and runtime manifest were frozen at"}
+{"type":"text","text":"`60db90e020f91ac30e02c185090abf5110206629`."}
+{"type":"break"}
+{"type":"text","text":"For hardware use a separate empty working directory and the private"}
+{"type":"text","text":"instrumented runtime in [v2](../inkling_warp_v2/REPLAY.md) with the v1"}
+{"type":"text","text":"instrument.py and trajectory.py taps. Use the existing local model only."}
+{"type":"text","text":"The existing chat configuration, loader and two hooks must match the last"}
+{"type":"text","text":"four manifest hashes. Do not alter the shared provider. Reserve an idle"}
+{"type":"text","text":"device. Set MODEL and WATCH_GPU_PID as in v2. Copy RUN.sha256, its ten"}
+{"type":"text","text":"local inputs, smoke.mjs and schedule-test.mjs to the scratch runtime."}
+{"type":"text","text":"Leave result paths absent for an initial run."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"sha256sum -c RUN.sha256"}
+{"type":"code","text":"node schedule-test.mjs > schedule.json"}
+{"type":"code","text":"bash launch.sh smoke smoke.json"}
+{"type":"code","text":"bash launch.sh qualify result.jsonl"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The separate CPU schedule test uses Doppler's execution-schedule.schema.js"}
+{"type":"text","text":"with SHA-256 c5bfb2d5d36a0ec8d94a267023f0c9c85fc49730d44ea4bdf93d1e2f4a6e05ea."}
+{"type":"text","text":"The GPU runner taps only sites 22 and 23. It never runs the layer 17 arm."}
+{"type":"text","text":"After live-provider interruption or timeout, preserve and hash the partial"}
+{"type":"text","text":"stream. Verify the same manifest and idle state, then repeat the final"}
+{"type":"text","text":"command against that stream. The JS program skips completed answers and"}
+{"type":"text","text":"reconstructs unfinished packet states from the clean model. Its launch line"}
+{"type":"text","text":"uses static defaults. The append-only stream records actual opens, repeated"}
+{"type":"text","text":"setup and reconstruction. Only uninterrupted full switch sequences contribute"}
+{"type":"text","text":"to the switch comparison. Never overwrite an archived result."}
+{"type":"break"}
+{"type":"text","text":"After a complete run, place the new log in an isolated copy beside the"}
+{"type":"text","text":"scoring code. Run `python3 -B audit.py` to stdout. Timing, peak RSS and"}
+{"type":"text","text":"timestamps are observational. Packet reconstruction depends on stable model"}
+{"type":"text","text":"bytes, tokenizer, kernels, ordering and rounding. The packets contain"}
+{"type":"text","text":"recoverable demonstration text."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Original comparator"}
+{"type":"break"}
+{"type":"text","text":"With full Git history, `bash verify-reference.sh` checks the specific files"}
+{"type":"text","text":"used here against 9d3f243c9 and runs that version's entire offline verifier"}
+{"type":"text","text":"in an isolated directory. Later terminology edits bd3c05afb and 71deed4ae"}
+{"type":"text","text":"changed the v2 README, so running v2's original receipt against the newer"}
+{"type":"text","text":"working tree reports a README checksum mismatch. The historical manifest"}
+{"type":"text","text":"is preserved. The prompts, scorer, predictions and model receipts match."}

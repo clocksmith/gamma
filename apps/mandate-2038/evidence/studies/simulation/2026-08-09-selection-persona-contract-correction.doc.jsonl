@@ -1,0 +1,125 @@
+{"type":"document","version":1,"sha256":"1c985cdd2cbd961ff7afe16a1aa81a0ce36db203a5c7b395ba8f97bb419e810f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Selection, trade, and persona contract correction"}
+{"type":"break"}
+{"type":"text","text":"**Evidence class:** deterministic simulation diagnostic and executable defect"}
+{"type":"text","text":"correction; not a balance promotion or human playtest  "}
+{"type":"text","text":"**Baseline source:** `844b7df9c96d74aec12d7ed4ff6a9d178f5b6c03`, clean  "}
+{"type":"text","text":"**Candidate:** executable `0.11.0`, rules candidate `0.7.0-rc.4-test`, engine"}
+{"type":"text","text":"`0.13.0`  "}
+{"type":"text","text":"**Authoritative player count:** four"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Trigger and hypothesis"}
+{"type":"break"}
+{"type":"text","text":"The complete v10 Codex session selected Declare AGI with zero Facilities. The"}
+{"type":"text","text":"choice appeared in a legal packet even though no movement, payment, target, or"}
+{"type":"text","text":"trade could satisfy the missing Facility and Grid-Ready requirements. Inspection"}
+{"type":"field","key":"then exposed a second mismatch","space":" ","value":"the simulator described zero-resolution choices"}
+{"type":"text","text":"as recoverable by immediate trade, but its offer generator rejected every offer"}
+{"type":"text","text":"while the selected Action had zero resolutions before that trade. It also chose"}
+{"type":"text","text":"post-Act offers from pre-Act resources. Finally, `partnerWeights` and"}
+{"type":"text","text":"`spatialPreference` were validated and fingerprinted persona fields that no"}
+{"type":"text","text":"deterministic policy executed."}
+{"type":"break"}
+{"type":"field","key":"The correction hypothesis is narrow","space":" ","value":"legal selection should retain real"}
+{"type":"text","text":"simultaneous commitment risk while excluding impossible commitments; a choice"}
+{"type":"text","text":"may remain selectable when one accepted pre-Act trade could make it legal."}
+{"type":"text","text":"Deterministic policies should execute every declared preference and report the"}
+{"type":"text","text":"resulting trade dependency explicitly."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen runs"}
+{"type":"break"}
+{"type":"text","text":"The primary comparison arms used four players, batch projection, 64 matches,"}
+{"type":"text","text":"four workers, eight matches per chunk, two sampled replays, and no provider"}
+{"type":"text","text":"calls. The clean release also includes 32-match three- and five-player integrity"}
+{"type":"text","text":"guards because those player counts remain supported."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Seed and roster "," Raw report "," SHA-256 "," Provenance "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" Baseline weighted "," `selection-contract-sweep-v1`; Capability Rusher, Infrastructure Compounder, Power Broker, Market Maximalist; all weighted "," `2026-08-09-selection-contract-sweep-v1.baseline-weighted.raw.json` "," `38e52f38e44829fd9e447c869cd04581390fc984227c25a32b78cb3c9e6e4237` "," clean baseline "]}
+{"type":"row","cells":[" Rejected calibration "," same "," `2026-08-09-selection-contract-sweep-v1.candidate-dirty-weighted.raw.json` "," `7b5bb7d9486406e3b7c8ae7363f37854249e22277267e92455f622031f6c37e2` "," dirty diagnostic "]}
+{"type":"row","cells":[" Selected calibration "," same "," `2026-08-09-selection-contract-sweep-v1.candidate2-dirty-weighted.raw.json` "," `03f00471a123a0beaca140dff07449b96a013db354a00a87093f439691b71575` "," dirty diagnostic "]}
+{"type":"row","cells":[" Persona exercise "," `persona-contract-sweep-v1`; AGI Candidate, Power Broker, Balanced Operator, Trust Governor; all greedy "," `2026-08-09-persona-contract-sweep-v1.candidate-dirty-greedy.raw.json` "," `b1b999f13871b248c3c9e3a240efd4afe86b47121c26b45755da8904e306fdef` "," dirty diagnostic "]}
+{"type":"row","cells":[" Clean weighted repeat "," `selection-contract-sweep-v1`; same roster as baseline; all weighted "," `2026-08-09-selection-contract-sweep-v1.candidate-clean-weighted.raw.json` "," `1f3989def2b80807c6f65ba6d8af4bf5ff392d506e871833636577f449247933` "," clean `c689143b` "]}
+{"type":"row","cells":[" Clean persona repeat "," `persona-contract-sweep-v1`; same roster as persona exercise; all greedy "," `2026-08-09-persona-contract-sweep-v1.candidate-clean-greedy.raw.json` "," `6779feb6959bcba06040796abb4e1ba9fb3cc439ea8e08154aeb120f6254a1bf` "," clean `c689143b` "]}
+{"type":"row","cells":[" Three-player guard "," `selection-contract-sweep-v1-p3`; Capability Rusher, Infrastructure Compounder, Power Broker; all weighted "," `2026-08-09-selection-contract-sweep-v1.candidate-clean-p3.raw.json` "," `10fea171e168fd314acb6fc2058231d216ec1bb5c379e7fd4217269b73408199` "," clean `c689143b` "]}
+{"type":"row","cells":[" Five-player guard "," `selection-contract-sweep-v1-p5`; Capability Rusher, Infrastructure Compounder, Power Broker, Market Maximalist, Balanced Operator; all weighted "," `2026-08-09-selection-contract-sweep-v1.candidate-clean-p5.raw.json` "," `e8438537c61405f1c3aa546efc2fe2f9de3bb92416fd861af8640b80e7b43865` "," clean `c689143b` "]}
+{"type":"break"}
+{"type":"text","text":"The local archive also contains the timestamped copies emitted automatically by"}
+{"type":"text","text":"the CLI. Dirty candidate rows calibrate implementation only and cannot qualify"}
+{"type":"text","text":"the release. Every clean report names the full source commit"}
+{"type":"text","text":"`c689143b3b2cf456d58b3d05c22b224837b9349a` and records `sourceDirty: false`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Results"}
+{"type":"break"}
+{"type":"text","text":"The clean baseline produced 57 forced no-ops in 3,072 ordinary opportunities"}
+{"type":"text","text":"(`1.855%`). The first candidate weighting treated trade dependency too"}
+{"type":"field","key":"optimistically","space":" ","value":"180 selections required trade, only 32 were accepted, and 190"}
+{"type":"text","text":"commitments blocked (`6.185%`). That calibration was rejected."}
+{"type":"break"}
+{"type":"text","text":"The selected `0.02` trade-dependency multiplier produced six trade-required"}
+{"type":"text","text":"selections, four offers, zero acceptances, 61 forced no-ops (`1.986%`), and no"}
+{"type":"text","text":"integrity violation or fallback. The close baseline/candidate no-op totals do"}
+{"type":"text","text":"not prove improvement; the correction's verified gain is semantic: impossible"}
+{"type":"text","text":"choices are absent and remaining blocks have an attributable cause."}
+{"type":"break"}
+{"type":"text","text":"The greedy persona exercise produced two blocked commitments (`0.065%`) and no"}
+{"type":"text","text":"fallback. AGI Candidate averaged exactly three Facilities, 8.516 Capability,"}
+{"type":"text","text":"2.969 Customers, and 0.328 Power purchases, but no player reached a legal"}
+{"type":"text","text":"declaration window. That is an AGI-route gap, not evidence for another rules"}
+{"type":"text","text":"change. The run must not be described as balance evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Implemented deltas and surface audit"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Rulebook:** clarified empty starting Facility supply, selection eligibility,"}
+{"type":"text","text":"  rejected required trades, and selection-versus-resolution for Declare AGI."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Player aid:** states the same eligibility test."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Machine-readable rules:** no costs, rewards, decks, factions, or numeric"}
+{"type":"text","text":"  balance values changed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Simulator:** filters impossible selections, proves complete provisional"}
+{"type":"text","text":"  exchanges without side effects, generates post-Act offers after Act, retains"}
+{"type":"text","text":"  later target/rejection blocks, and records trade-required outcomes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Deterministic and CLI runners:** receive the same legal set and status; rich,"}
+{"type":"text","text":"  batch, inline, and worker paths retain exact parity."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Personas:** added explicit resource values; preferred partner and placement"}
+{"type":"text","text":"  fields now affect deterministic scoring and are exposed to CLI prompts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Browser:** no separate rules implementation changed; browser-native opponents"}
+{"type":"text","text":"  use the shared environment and policy modules."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Schemas and tests:** profile schema, policy tests, selection tests, trade"}
+{"type":"text","text":"  timing tests, packet-ceiling tests, and deterministic parity checks updated."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Physical components:** no piece count or component form changed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Playtest protocol:** advanced to the new synchronized candidate and preserves"}
+{"type":"text","text":"  teachability, duration, negotiation quality, and balance as unmeasured."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Validity boundary"}
+{"type":"break"}
+{"type":"text","text":"These sweeps test executable consistency and deterministic policy behavior."}
+{"type":"text","text":"They do not establish human willingness to attempt trade-dependent Actions,"}
+{"type":"text","text":"the social meaning of a rejected rescue trade, balance, duration, teachability,"}
+{"type":"text","text":"or whether the AGI route is satisfying. No gameplay number was promoted from"}
+{"type":"text","text":"these runs. The next physical session must use the exact rc.4 kit and record"}
+{"type":"text","text":"every unavailable choice, required trade, rejection, and post-reveal block."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Clean release repeats"}
+{"type":"break"}
+{"type":"text","text":"The exact weighted and persona seeds were repeated after the implementation was"}
+{"type":"text","text":"committed. Their aggregate diagnostics are byte-for-byte consistent with the"}
+{"type":"field","key":"selected dirty calibration reports","space":" ","value":"the weighted run recorded 61 forced no-ops,"}
+{"type":"text","text":"six trade-required selections, four required offers, zero acceptances, four"}
+{"type":"text","text":"required-trade failures, 44 other post-commitment blocks, zero integrity"}
+{"type":"text","text":"violations, and zero policy fallbacks. The greedy persona run recorded two"}
+{"type":"text","text":"forced no-ops, no trade-required selection, zero integrity violations, and zero"}
+{"type":"text","text":"policy fallbacks."}
+{"type":"break"}
+{"type":"text","text":"The supported-count guards also completed without integrity violations or policy"}
+{"type":"text","text":"fallbacks. The three-player guard recorded 28 forced no-ops, three"}
+{"type":"text","text":"trade-required selections, three offers, and no acceptances. The five-player"}
+{"type":"text","text":"guard recorded 58 forced no-ops, 15 trade-required selections, 15 offers, and"}
+{"type":"text","text":"six acceptances. The five-player result proves that an accepted enabling trade"}
+{"type":"text","text":"can execute through the repaired selection contract; it does not establish that"}
+{"type":"text","text":"the frequency or terms of such trades are balanced for human play."}
+{"type":"break"}
+{"type":"text","text":"All four clean runs reported zero legal AGI windows. Seat, faction, and AGI"}
+{"type":"text","text":"alerts remain diagnostic warnings. The release evidence therefore closes the"}
+{"type":"text","text":"selection, deterministic-runner, and declared-persona execution defects, while"}
+{"type":"text","text":"leaving AGI viability, faction balance, negotiation quality, duration, and"}
+{"type":"text","text":"teachability open for controlled physical play."}

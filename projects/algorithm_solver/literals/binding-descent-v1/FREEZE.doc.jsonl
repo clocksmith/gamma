@@ -1,0 +1,144 @@
+{"type":"document","version":1,"sha256":"860bac1666b38386dad1b00c6e0c82e953b177beaa089c32bff73234f3c53793","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Per-binding exact-cost naming under lexical conflicts"}
+{"type":"break"}
+{"type":"text","text":"Board item 13, goal2b. Name-search used a globally injective spelling map;"}
+{"type":"text","text":"scope-choice used twelve whole-program alphabet/printing alternatives. This"}
+{"type":"text","text":"stage optimizes individual lexical bindings against complete-source literal"}
+{"type":"text","text":"selection costs, retaining a matched global-map comparator. It tests a specific"}
+{"type":"text","text":"search weakness, not a new decoder or a learned naming model."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs and pre-freeze audit"}
+{"type":"break"}
+{"type":"text","text":"Use cost-decomposition-v1's qualified R dev-fit 300/dev-val 100 allowlist and pinned"}
+{"type":"text","text":"L-R 128/256 dictionaries. Validation is consumed development. Final held-out 100"}
+{"type":"text","text":"and protected 66 stay closed. No corpus naming-cost search preceded this freeze."}
+{"type":"break"}
+{"type":"field","key":"Fit-only scope audit","space":" ","value":"300 programs, 2,648 eligible bindings in 295 programs;"}
+{"type":"text","text":"maximum 43 eligible bindings in one program; 9,671 conflict edges. Five programs"}
+{"type":"text","text":"retain original under the reflection guard. No original-graph conflict occurred."}
+{"type":"text","text":"The audit measured eligibility/structure, not source-rewrite or dictionary gains."}
+{"type":"text","text":"Twelve synthetic checks pass, including 100 independently executed legal colorings."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Capture constraints and exact source spans"}
+{"type":"break"}
+{"type":"text","text":"The pinned ESLint scope analyzer resolves declarations and references; Acorn"}
+{"type":"text","text":"provides exact identifier spans. Each binding is a vertex, including fixed"}
+{"type":"text","text":"bindings. A name assignment is allowed only if:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"bindings of the same lexical scope have different names;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"for every resolved reference to binding u, u differs from all other bindings"}
+{"type":"text","text":"  along the path from the reference's scope through u's defining scope;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"an eligible binding cannot take the spelling of an unresolved reference from"}
+{"type":"text","text":"  its scope or a descendant scope;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"fixed bindings retain their original spelling."}
+{"type":"break"}
+{"type":"text","text":"These constraints prevent changing reference resolution when names change."}
+{"type":"text","text":"Bindings that do not conflict may reuse a name. Graph topology stays fixed under"}
+{"type":"text","text":"identifier-only substitution. Fixed alias vertices (such as class inner/outer"}
+{"type":"text","text":"names) may already share a name and are never edited; a conflict involving an"}
+{"type":"text","text":"eligible original binding instead retains the entire source as unsupported."}
+{"type":"break"}
+{"type":"text","text":"Eligible bindings are local parameters, variable declarations and catch bindings"}
+{"type":"text","text":"with complete exact Identifier spans. Global/module/class-scope bindings are fixed."}
+{"type":"text","text":"Function/class declaration names, variables initialized or assigned function/"}
+{"type":"text","text":"arrow/class expressions (including default/destructuring assignments), shorthand"}
+{"type":"text","text":"property bindings and shared/overlapping declaration spans stay fixed. Every"}
+{"type":"text","text":"span must equal its binding's original spelling. No shorthand key expansion,"}
+{"type":"text","text":"property renaming, layout printing, arithmetic or control-flow rewrite occurs."}
+{"type":"break"}
+{"type":"text","text":"The whole source retains original if it contains with, an eval/Function identifier,"}
+{"type":"text","text":"or literal name/toString property access. Non-ASCII source is retained because"}
+{"type":"text","text":"Acorn positions use UTF-16. This conservative policy does not claim universal"}
+{"type":"text","text":"reflection equivalence; final qualification remains mandatory."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Matched descent policies"}
+{"type":"break"}
+{"type":"text","text":"Both policies use the same scope records and guards, full-source canonical"}
+{"type":"text","text":"selection cost, original source, two coordinate sweeps and at most 6,000 exact"}
+{"type":"text","text":"candidate evaluations per call. Order units by decreasing total span count,"}
+{"type":"text","text":"then smallest vertex ID. For each unit, consider a–z substitutions and swaps"}
+{"type":"text","text":"with each other eligible unit. Swaps may reuse an existing multicharacter name;"}
+{"type":"text","text":"new substitutions are lowercase single letters. Every proposal must satisfy"}
+{"type":"text","text":"all constraints. Select the strict selection-count improvement with minimum"}
+{"type":"text","text":"source bytes, then lexical source text. Equal-cost changes are not accepted."}
+{"type":"text","text":"Retain the best complete incumbent on the trial cap. Report calls, trials,"}
+{"type":"text","text":"accepted moves, stop reasons, eligibility and binding-spelling counts."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`global`: a unit contains all bindings originally sharing a spelling. A group"}
+{"type":"text","text":"  is editable only if all its members are eligible. Distinct groups remain"}
+{"type":"text","text":"  injective, and targets exclude fixed or unresolved spellings globally. This"}
+{"type":"text","text":"  is deliberately more restrictive than lexical conflicts, matching the global"}
+{"type":"text","text":"  spelling-map mechanism; it is not claimed identical to name-search's old policy."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`scope`: each eligible binding is its own unit, and only the lexical graph"}
+{"type":"text","text":"  restricts sharing. No globally reserved letter set beyond graph constraints."}
+{"type":"break"}
+{"type":"text","text":"Unchanged source is always available. Pair swaps are checked against every"}
+{"type":"text","text":"incident graph edge and unresolved-name restriction before scoring. No arbitrary"}
+{"type":"text","text":"source edits, compiler compression or model calls occur in the search."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Ten arms and dictionary protocol"}
+{"type":"break"}
+{"type":"field","key":"At 128/seven bits and 256/eight bits","space":" ","value":"`control`, fixed-dictionary `global` and"}
+{"type":"text","text":"`scope`, and dictionary-fitting `global_joint` and `scope_joint`."}
+{"type":"break"}
+{"type":"field","key":"All start from R and the same L-R dictionary. Two fit rounds","space":" ","value":"non-control arms"}
+{"type":"text","text":"run their bounded naming policy on the currently selected source, retain the"}
+{"type":"text","text":"original and previous alternatives, then choose minimum-cost sources. Joint arms"}
+{"type":"text","text":"and control continue matched80-v3 exact refill/swap/pair dictionary search using"}
+{"type":"text","text":"the style150-v2 chosen-source span proposer. Fixed arms keep L-R unchanged."}
+{"type":"break"}
+{"type":"text","text":"The dictionary search has 30,000 trials or 600 seconds per round, the pinned"}
+{"type":"text","text":"minify-control neighborhood and refill shortlist 24. Proposals require two selected"}
+{"type":"text","text":"owners and exclude complete sources/solve definitions/bodies in all fit variants."}
+{"type":"text","text":"All 96 fallback characters remain; canonical widths, dictionary format and decoder"}
+{"type":"text","text":"are unchanged. Four search workers, then four sandbox workers, 4 GiB address-space"}
+{"type":"text","text":"ceiling per process, 7,200-second global cap, PYTHONHASHSEED=0. Report every cap."}
+{"type":"text","text":"Local termination is not global optimality."}
+{"type":"break"}
+{"type":"text","text":"Seal private fit alternatives, chosen sources and dictionaries before opening"}
+{"type":"text","text":"validation per arm. Validation performs two calls of the same bounded naming"}
+{"type":"text","text":"policy under its sealed dictionary, never refits. Audit all fit and validation"}
+{"type":"text","text":"alternatives for whole-source/body entries. Independently decode all final"}
+{"type":"text","text":"packets. After every choice seals, qualify distinct changed source/ID pairs on"}
+{"type":"text","text":"all original frozen cases and strict observation parity. Failures remain failed"}
+{"type":"text","text":"choices, with no retry, repair or test-driven fallback. Unchanged source reuses"}
+{"type":"text","text":"hash-bound qualification. Finite cases do not prove universal equivalence."}
+{"type":"break"}
+{"type":"text","text":"The global/scope contrast uses matched fixed dictionaries. The global_joint/"}
+{"type":"text","text":"scope_joint contrast compares two complete source-plus-dictionary searches;"}
+{"type":"text","text":"their proposal trajectories may diverge. Report each against searched control"}
+{"type":"text","text":"and pinned R, and show the historical name-search result separately."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Costs, predictions and readiness"}
+{"type":"break"}
+{"type":"field","key":"Report both splits","space":" ","value":"source bytes, coverage/qualification, selections and actions"}
+{"type":"text","text":"(total, median, p90, p95, worst, <=32/96), single-character fraction and absolute"}
+{"type":"text","text":"character codes, paired changes, dictionary/packet/framing/padding, raw and"}
+{"type":"text","text":"canonical-decoder-inclusive packages. One Finish per program. Scope/parser and"}
+{"type":"text","text":"rewrite tooling bytes are offline encoder storage; complete installed runtime"}
+{"type":"text","text":"footprints remain unmeasured. No hidden identifier declaration or lookup channel."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"D1: controls reproduce pinned fit and validation selections."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"D2: scope saves validation actions versus global at both widths and improves"}
+{"type":"text","text":"  at least 20 validation programs at each width. Different coordinate paths mean"}
+{"type":"text","text":"  non-worsening is not guaranteed by the larger feasible set."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"D3: scope_joint256 saves at least 5% validation actions versus control256, with"}
+{"type":"text","text":"  at least 60 better and at most 25 worse programs."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"D4: scope_joint beats global_joint on validation actions at both widths."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"D5: all 4,000 final source choices independently decode and qualify, and"}
+{"type":"text","text":"  whole-solution audits are clean. Unsupported policies remain in the denominator."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"D6: no arm meets every M1 cost indicator on consumed validation."}
+{"type":"break"}
+{"type":"field","key":"Non-control readiness is unchanged","space":" ","value":"100/100 validation choices decode/qualify;"}
+{"type":"text","text":"audits clean; at least 5% fewer total actions versus searched control; lower"}
+{"type":"text","text":"median and p90 actions; at least 60 improve and at most 25 worsen; nonincreasing"}
+{"type":"text","text":"single-character fraction; raw package bytes within 105%. Rank by total actions,"}
+{"type":"text","text":"package bytes, width and arm name. Report every failed predicate. A passing"}
+{"type":"text","text":"input candidate can only motivate separately frozen owner-approved confirmation."}
+{"type":"text","text":"No M1 threshold change or current qualification claim."}
+{"type":"break"}
+{"type":"text","text":"Twelve synthetic tests and compilation/import/help checks pass before launch."}
+{"type":"text","text":"Cross-review follows commit/push of freeze/code/contract, under PLAN's timeout"}
+{"type":"text","text":"rule. No training, private-source publication, protected opening, BITS deployment,"}
+{"type":"text","text":"human study or ledger/catalog/claim write. Component intent preserved; production"}
+{"type":"text","text":"interfaces and canonical decoder unchanged."}

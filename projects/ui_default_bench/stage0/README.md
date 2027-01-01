@@ -1,9 +1,9 @@
 # Stage 0: the 12-build screen
 
-The rules are in the [study protocol](../STUDY_PROTOCOL.md#stage-0-the-12-build-screen).
+The rules are in the [study protocol](../STUDY_PROTOCOL.doc.jsonl#stage-0-the-12-build-screen).
 This directory holds what the screen runs on.
 
-**State: run and scored. See [RESULT.md](RESULT.md). The freeze is recorded in [SEALED.json](SEALED.json).**
+**State: run and scored. See [RESULT.md](RESULT.doc.jsonl). The freeze is recorded in [SEALED.json](SEALED.json).**
 
 | Path | What it is | Who sees it |
 | --- | --- | --- |

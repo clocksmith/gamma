@@ -23,4 +23,4 @@ The log uses 998,400 bytes per 96-edit branch, versus 10,400 bytes for one state
 
 From this directory run `./replay.sh` for the freeze, toy controls, scorer tests and result checks. Use `./replay.sh --full` for all 96 pairs and comparison of the curves and non-timing traces. The measurements used Python 3.13.2, NumPy 2.2.3 and a single CPU thread setting on Apple Silicon. Byte comparisons can depend on the numerical backend. The data are already in [the sibling study](../writer_digits_matched/data/). No downloads or paid services are required.
 
-[Protocol](PROTOCOL.md) · [Input hashes](FREEZE.sha256) · [Independent score](results/verdict.json) · [Per-step curves](results/rows.json) · [State and timing receipts](results/trace.jsonl) · [Output hashes](OUTPUTS.sha256)
+[Protocol](PROTOCOL.doc.jsonl) · [Input hashes](FREEZE.sha256) · [Independent score](results/verdict.json) · [Per-step curves](results/rows.json) · [State and timing receipts](results/trace.jsonl) · [Output hashes](OUTPUTS.sha256)

@@ -1,0 +1,182 @@
+{"type":"document","version":1,"sha256":"57ce5fdfb6abaa98c105089b6f94d4610bbefce86464279dc26f7a642bc27b35","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Matched native-forward training and counted core delivery"}
+{"type":"break"}
+{"type":"text","text":"The fixed training comparison is closed. J reduces the measured sample-plus-model"}
+{"type":"text","text":"cost, but worsens the payload on both populations. **This profile does not advance"}
+{"type":"text","text":"to 10 MB or 100 MB.** Preserve trimmed P as the scale comparator and keep A/J as"}
+{"type":"text","text":"measured checkpoints. No metadata, extra optimizer updates, or unrelated codec"}
+{"type":"text","text":"was introduced. The objective remains **96,000,000 complete bytes**, with"}
+{"type":"text","text":"95,000,000 stretch; Gamma's verified full-corpus score remains **unknown**."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Current research priority"}
+{"type":"break"}
+{"type":"text","text":"As of the follow-up to the donor-coverage closure, exported-model improvement is"}
+{"type":"text","text":"again the primary research direction; cross-history work remains parked. The"}
+{"type":"text","text":"requested native-forward correction and matched data-only/joint-cost comparison"}
+{"type":"text","text":"are already complete. Their closures were rechecked in the"}
+{"type":"text","text":"[reconciliation receipt](../operations/evidence/fx2_training_handoff_20260920.json):"}
+{"type":"text","text":"all 757 artifacts rehash, both reflections validate, and all eleven terminal"}
+{"type":"text","text":"ledger rows are present. These checks are a review of retained evidence, not"}
+{"type":"text","text":"another training or codec run."}
+{"type":"break"}
+{"type":"text","text":"The [fixed P/A/J complete-trajectory attribution](fx2_training_trajectory_20260920.md)"}
+{"type":"text","text":"is now closed on exposed development250KB. All 512 trained-target probabilities"}
+{"type":"text","text":"per checkpoint match the retained native window evaluation bit for bit, and all"}
+{"type":"text","text":"complete PPM prior streams agree. Training gains survive at both measurement"}
+{"type":"field","key":"levels","space":" ","value":"A/J save 969.204046/971.884752 neural bits and 766.044168/776.226103 final"}
+{"type":"text","text":"coder bits on those positions."}
+{"type":"break"}
+{"type":"text","text":"The other 150,600 eligible targets lose 196,792.152708/140,684.718681 neural bits"}
+{"type":"text","text":"and 57,639.393829/51,084.498364 final-coder bits. Those losses overwhelm the"}
+{"type":"text","text":"trained-position gains. Another 98 targets have no preceding neural prediction;"}
+{"type":"text","text":"their final-coder costs remain accounted separately. All observed archives equal"}
+{"type":"text","text":"the original archives and repeat exactly. The measured archive-minus-final-cost"}
+{"type":"text","text":"residuals are -3.009952/-5.079686 bits. These residuals are not universal bounds."}
+{"type":"break"}
+{"type":"text","text":"This narrows the next research question to coverage or preservation of useful"}
+{"type":"text","text":"predictions outside the training windows. It does not prove that the surrogate"}
+{"type":"text","text":"Jacobian caused the damage or establish a causal mixer defect; subtracting costs"}
+{"type":"text","text":"of the two different distributions cannot provide that attribution. Do not"}
+{"type":"text","text":"repeat the completed native-forward, matched-training or fixed-trajectory stages"}
+{"type":"text","text":"as unfinished work. No new training profile or remedy has been selected."}
+{"type":"break"}
+{"type":"text","text":"No new checkpoint, training budget, metadata feature or donor mechanism is"}
+{"type":"text","text":"selected by this handoff. A later training candidate must begin from preserved P,"}
+{"type":"text","text":"state a distinct hypothesis, and bind its population, budget and selection rule."}
+{"type":"text","text":"Continue using the native forward boundary; universal floating-point identity of"}
+{"type":"text","text":"the old Torch internals is not a prerequisite for a forward that already invokes"}
+{"type":"text","text":"native code. Its approximate gradient still needs to prove useful through exported"}
+{"type":"text","text":"checkpoints, actual packed files and native archives."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Training result"}
+{"type":"break"}
+{"type":"text","text":"[The closed receipt](../results/fx2_matched_train250k_q0_v1/terminal.json)"}
+{"type":"text","text":"and [comparison](../results/fx2_matched_train250k_q0_v1/comparison.json) bind"}
+{"type":"text","text":"fresh native-forward training from preserved P. Each arm receives 16 AdamW"}
+{"type":"text","text":"updates at learning rate 0.00002, seed 923, four matched actual native piece"}
+{"type":"text","text":"starts, 512 causal warmup rows and 128 loss tokens per window. That is 2,048"}
+{"type":"text","text":"loss-token exposures per arm, not full-corpus training. The starts are"}
+{"type":"text","text":"0, 2611, 39712, 68859 in the retained opening capture. A optimizes data only;"}
+{"type":"text","text":"J adds the previously declared two-copy weight-histogram surrogate."}
+{"type":"break"}
+{"type":"text","text":"Every update exports current tensors into native inference. The backward remains"}
+{"type":"text","text":"a whole-reference surrogate Jacobian. Packed checkpoint inference also agrees"}
+{"type":"text","text":"exactly with raw-export inference on the declared export check. Both arms change"}
+{"type":"text","text":"parameters; these are trained checkpoints, not configurable predictor shells."}
+{"type":"break"}
+{"type":"columns","cells":[" Checkpoint "," Native loss on 512 training-window truths, bits "," Packed weights ","250 KB archive ","1 MB archive "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:"]}
+{"type":"row","cells":[" P ","1,100.611418 ","2,930,652 ","33,429 ","131,238 "]}
+{"type":"row","cells":[" A: data only ","131.407373 ","2,929,755 ","40,538 ","Not selected "]}
+{"type":"row","cells":[" J: joint cost ","128.726667 ","2,905,937 ","39,717 ","154,921 "]}
+{"type":"break"}
+{"type":"text","text":"These losses are reevaluated after training on the same 512 distinct truth"}
+{"type":"text","text":"positions, separate from the 2,048 repeated optimizer exposures. Relative to P,"}
+{"type":"text","text":"reference/native loss differences are -966.520/-969.204 bits for A and"}
+{"type":"text","text":"-968.214/-971.885 bits for J. Numerical evaluation therefore preserves the"}
+{"type":"text","text":"training-window improvement; it does not establish useful off-window prediction"}
+{"type":"text","text":"or final-mixer behavior."}
+{"type":"break"}
+{"type":"text","text":"The frozen development ranking uses actual archive plus two packed-model copies."}
+{"type":"text","text":"A loses 5,315 component bytes; J saves 43,142. J's identities were recorded in"}
+{"type":"text","text":"[selection.json](../results/fx2_matched_train250k_q0_v1/selection.json) before"}
+{"type":"text","text":"confirmation opened. Confirmation is raw[713000000,714000000), outside this"}
+{"type":"text","text":"training population but previously exposed in other research."}
+{"type":"break"}
+{"type":"text","text":"On confirmation, J saves 49,430 model bytes across two copies and loses 23,683"}
+{"type":"text","text":"payload bytes, leaving **25,747 component bytes saved**. Both finite comparisons"}
+{"type":"text","text":"include the whole model cost once per required copy; no small-sample gain is"}
+{"type":"text","text":"multiplied into a corpus forecast. Actual source/executable accounting is a"}
+{"type":"text","text":"separate delivery measurement below."}
+{"type":"break"}
+{"type":"text","text":"All five measured archive arms passed independent exact inverses and deterministic"}
+{"type":"field","key":"repeats. The guard closed without violations","space":" ","value":"peak cgroup memory 6,361,174,016"}
+{"type":"text","text":"bytes; peak allocated scratch 378,400,768 bytes. Timing is shared-host diagnostic."}
+{"type":"text","text":"The recipe's original manifest omitted an explicit codec reference, although its"}
+{"type":"text","text":"experiment closure binds the precise native source, model and inputs. Original"}
+{"type":"text","text":"bytes remain intact. New seal/admission checks reject that incomplete declaration;"}
+{"type":"text","text":"the delivery descendants explicitly declare codec and model identity."}
+{"type":"break"}
+{"type":"text","text":"The regression does not isolate limited population coverage, surrogate-gradient"}
+{"type":"text","text":"quality, or final-mixer adaptation as its cause. It stops this fixed profile,"}
+{"type":"text","text":"not the entire idea of jointly training data and model description cost."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Complete bounded delivery"}
+{"type":"break"}
+{"type":"text","text":"[Trimmed P's delivery receipt](../results/fx2_core_delivery250k_q0_v2/terminal.json)"}
+{"type":"text","text":"now proves a functioning bounded core package. `make` builds `comp9`; running"}
+{"type":"text","text":"`comp9 INPUT` creates `archive9`; `archive9` takes no arguments and writes the"}
+{"type":"text","text":"original bytes to `enwik9`. Outputs are never overwritten. The envelope carries"}
+{"type":"text","text":"the exact native binary, raw dictionary and packed model; it changes no predictor"}
+{"type":"text","text":"or frontend computation on this tested core path."}
+{"type":"break"}
+{"type":"text","text":"Independent clean builds reproduce the compressor. Restricted execution exposes"}
+{"type":"text","text":"only the delivered archive, five pinned ELF runtime providers, and kernel"}
+{"type":"text","text":"`/proc`/`/dev`; it mounts no repository, original corpus, Python, or observer"}
+{"type":"text","text":"package for decoding. Whole archives repeat exactly and the embedded payload"}
+{"type":"text","text":"matches the retained native archive."}
+{"type":"break"}
+{"type":"text","text":"P's 250 KB fixture costs **7,642,117 bytes** as executable compressor plus archive,"}
+{"type":"text","text":"or **7,780,846 bytes** as source ZIP plus archive. These are alternatives. Each"}
+{"type":"text","text":"executable contains 22,832 envelope bytes, 438,792 codec bytes, 411,996 raw dictionary"}
+{"type":"text","text":"bytes, 2,930,652 model bytes, and a 72-byte footer. The decoder additionally carries"}
+{"type":"text","text":"the 33,429-byte payload. Thus the old 45,056-byte trim measurement is retained as"}
+{"type":"text","text":"a component observation, without ignoring the new envelope and asset costs."}
+{"type":"break"}
+{"type":"text","text":"[The selected J delivery](../results/fx2_joint_delivery250k_q0_v1/terminal.json)"}
+{"type":"text","text":"passes the same checks, including a fresh P control encode/decode. Its complete"}
+{"type":"text","text":"P control files match the independent parent package byte for byte."}
+{"type":"break"}
+{"type":"columns","cells":["250 KB fixture delivery "," P "," J "," J saving "]}
+{"type":"alignment","cells":["---","---:","---:","---:"]}
+{"type":"row","cells":[" Executable compressor plus self-extracting archive ","7,642,117 ","7,598,975 ","43,142 "]}
+{"type":"row","cells":[" Source ZIP plus self-extracting archive ","7,780,846 ","7,737,699 ","43,147 "]}
+{"type":"break"}
+{"type":"text","text":"No extra invocation options are required; the actual compile recipe and native"}
+{"type":"text","text":"arguments are inside the counted source/executable. These are complete **fixture**"}
+{"type":"text","text":"totals, never substitutes for the full 1 GB score. J's native payload remains"}
+{"type":"text","text":"39,717 bytes. The selected package guard closes without violations at a peak"}
+{"type":"text","text":"cgroup memory of 5,910,818,816 bytes."}
+{"type":"break"}
+{"type":"text","text":"Retained deliverables:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[J source package](../results/fx2_joint_delivery250k_q0_v1/comp9.zip)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[J executable compressor](../results/fx2_joint_delivery250k_q0_v1/comp9)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[J self-extracting 250 KB archive](../results/fx2_joint_delivery250k_q0_v1/encode/archive9)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[J trained checkpoint](../results/fx2_matched_train250k_q0_v1/training/J/checkpoint.tch)"}
+{"type":"text","text":"  and [packed native model](../results/fx2_matched_train250k_q0_v1/training/J/weights.tfwc2)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[P source package](../results/fx2_core_delivery250k_q0_v2/comp9.zip)"}
+{"type":"text","text":"  and [P self-extracting 250 KB archive](../results/fx2_core_delivery250k_q0_v2/encode/archive9)"}
+{"type":"break"}
+{"type":"text","text":"The pure architecture group passes 144 tests and 54 subtests. The native group"}
+{"type":"text","text":"passes 6 tests, including the new envelope execution fixture. Two focused training"}
+{"type":"text","text":"window/target tests pass, and changed Python modules compile/import successfully."}
+{"type":"text","text":"The envelope fixture checks inverse, malformed footer rejection and refusal to"}
+{"type":"text","text":"replace an existing output. New admission tests reject a recipe missing its"}
+{"type":"text","text":"codec identity before either sealing or tool admission."}
+{"type":"break"}
+{"type":"text","text":"This is a complete **bounded core-profile package**. It does not exercise the"}
+{"type":"text","text":"upstream full-enwik9 split/reorder submission frontend or establish a full 1 GB"}
+{"type":"text","text":"score. The initial package attempt stopped before building because `bwrap` had"}
+{"type":"text","text":"changed since the historical runtime profile; that failed closure and reflection"}
+{"type":"text","text":"are preserved. Its successor binds current tooling without rewriting old hashes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Qualification and next action"}
+{"type":"break"}
+{"type":"text","text":"The [qualification readiness record](../operations/provenance/fx2_qualification_readiness_20260920.json)"}
+{"type":"text","text":"keeps the remaining conditions explicit. Existing Geekbench assets match their"}
+{"type":"text","text":"recorded identities, but the historical plan binds older Python and lease code."}
+{"type":"text","text":"Calibration requires a fresh prospective binding and isolated admission. Foreign"}
+{"type":"text","text":"workloads were present during these diagnostic runs; no calibration allowance"}
+{"type":"text","text":"has been inferred from their timing."}
+{"type":"break"}
+{"type":"text","text":"The package includes original GPL/source notices, Gamma's MIT text, and retained"}
+{"type":"text","text":"LLVM/CUDA notices. That does not resolve model permissions or CUDA-derived math"}
+{"type":"text","text":"licensing. The [committee inquiry](hutter_committee_inquiry_20260919.md) is prepared"}
+{"type":"text","text":"but unsent because no email sender is connected."}
+{"type":"break"}
+{"type":"text","text":"Do not increase this optimizer budget, introduce metadata, or scale J based on its"}
+{"type":"text","text":"fixed model saving. Preserve both delivery alternatives and the strong parent."}
+{"type":"text","text":"Any next scientific mutation needs a distinct hypothesis and paying native archive"}
+{"type":"text","text":"evidence. Full submission still requires exact full-corpus delivery, applicable"}
+{"type":"text","text":"accounting, source/license eligibility, calibrated resources and committee review."}

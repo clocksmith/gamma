@@ -1,0 +1,155 @@
+{"type":"document","version":1,"sha256":"94a8a94c34e53244f56077413761cf0810ce6b317b7dcf027bd9be7201760dce","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item 62: required owner slots inside joint path caps"}
+{"type":"break"}
+{"type":"text","text":"2026-10-24. Mathematical proof and tiny supplied-input oracle only. No private"}
+{"type":"text","text":"inputs, production kernel, corpus design, complexity measurement, pins, binder,"}
+{"type":"text","text":"runner or launch. This combines the mathematical mechanisms of"}
+{"type":"text","text":"[item 60](../joint-path-cap-v1/DRAFT.md) and"}
+{"type":"text","text":"[item 61](../required-owner-cap-v1/DRAFT.md) under identical sources, global bans,"}
+{"type":"text","text":"ownership, fixed nonnegative integer q, denominator D and full-DAG minimum L."}
+{"type":"text","text":"Existing records and measured files remain unchanged. Gamma's goals and"}
+{"type":"text","text":"CATSCAN authority are preserved; no component boundary or gate changes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Quantities and required slots"}
+{"type":"break"}
+{"type":"text","text":"For each source p, let A_p(t) be the sum of the largest t all-occurrence weights"}
+{"type":"text","text":"of allowed one-owner entries owned by p. Let Rone_p and Rall_p be maximum"}
+{"type":"text","text":"nonoverlapping q sums over, respectively, all allowed one-owner arcs and all"}
+{"type":"text","text":"allowed arcs in p. Free skips are permitted in those scheduling bounds."}
+{"type":"text","text":"For s shared slots, S_p(s) is the sum of the largest s local all-occurrence"}
+{"type":"text","text":"weights of globally shared entries; H(s) uses their global weights. All finite"}
+{"type":"text","text":"prefixes saturate at actual availability. Singletons are paid and classified"}
+{"type":"text","text":"by distinct source owners; repetitions in one source do not create sharing."}
+{"type":"break"}
+{"type":"text","text":"Let P* contain the sources with no complete shared-only segmentation, using"}
+{"type":"text","text":"every allowed shared entry without a slot limit. Put r=|P*|. Every covering"}
+{"type":"text","text":"dictionary must select at least one distinct one-owner entry for each p in P*."}
+{"type":"text","text":"Private-character detection is not a substitute for this reachability test:"}
+{"type":"text","text":"global bans can force an owner even when all its characters occur elsewhere."}
+{"type":"text","text":"Require a complete full-allowed-graph path; otherwise the tiny oracle rejects"}
+{"type":"text","text":"the input rather than inventing a finite L. Absent entries can be removed from"}
+{"type":"text","text":"a dictionary without changing its paths and do not enter occurring counts."}
+{"type":"break"}
+{"type":"text","text":"For total one-owner slots j and shared budget s=B-j, define"}
+{"type":"break"}
+{"type":"text","text":"    g_p(t;s) = min(S_p(s) + A_p(t), Rall_p)"}
+{"type":"text","text":"    f_p(t)   = min(A_p(t), Rone_p)."}
+{"type":"break"}
+{"type":"text","text":"Both are nondecreasing concave finite sequences; g_p(0;s) can be nonzero."}
+{"type":"text","text":"Use the same required allocation set for both:"}
+{"type":"break"}
+{"type":"text","text":"    T_j = { t : sum_p t_p=j,"}
+{"type":"text","text":"                1<=t_p<=m_p for p in P*,"}
+{"type":"text","text":"                0<=t_p<=m_p otherwise }."}
+{"type":"break"}
+{"type":"text","text":"Here m_p is the number of real occurring one-owner entries. Top B prefixes"}
+{"type":"text","text":"suffice for relevant t, but scheduling must retain every allowed arc. The"}
+{"type":"text","text":"defined j range is r<=j<=min(B,sum m_p). Each such j is achievable as a finite"}
+{"type":"text","text":"numerical allocation if every forced owner has an entry; this does not assert"}
+{"type":"text","text":"that a covering dictionary exists at j or within B slots."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact numerical allocation and same-split combination"}
+{"type":"break"}
+{"type":"text","text":"Define Jreq(j)=max over T_j of sum_p g_p(t_p;B-j), and retain item 61's"}
+{"type":"text","text":"Ureq(j)=max over T_j of sum_p f_p(t_p). Evaluate"}
+{"type":"break"}
+{"type":"text","text":"    C62(j) = min(Jreq(j), H(B-j) + Ureq(j))"}
+{"type":"text","text":"    T62(k) = max C62(j), for r<=j<=min(k,B,sum m_p)."}
+{"type":"break"}
+{"type":"text","text":"The two terms are combined at the **same j**, before taking the maximum. The"}
+{"type":"text","text":"maximizing allocations for the two terms need not agree; each independently"}
+{"type":"text","text":"bounds the same actual dictionary/path penalty, so their minimum is valid."}
+{"type":"text","text":"This is not a claim that a common dictionary realizes both relaxed maxima."}
+{"type":"break"}
+{"type":"text","text":"For exact Jreq allocation, start t_p at 1 for forced owners and 0 otherwise."}
+{"type":"text","text":"Its mandatory baseline is"}
+{"type":"break"}
+{"type":"text","text":"    sum_{p not in P*} g_p(0;s) + sum_{p in P*} g_p(1;s)."}
+{"type":"break"}
+{"type":"text","text":"Equivalently add g_p(1;s)-g_p(0;s) for forced owners to the all-owner zero-slot"}
+{"type":"text","text":"baseline. Do not add entire g_p(1;s) on top of an already counted shared"}
+{"type":"text","text":"baseline. A zero first-slot increment still consumes one real mandatory slot."}
+{"type":"text","text":"Residual marginal sequences start at rank 2 for forced owners, rank 1 otherwise."}
+{"type":"text","text":"Their increments remain nonnegative and nonincreasing. Taking the largest j-r"}
+{"type":"field","key":"residual increments attains the exact maximum","space":" ","value":"every allocation selects at"}
+{"type":"text","text":"most that sum, and descending value followed by source ID and rank makes the"}
+{"type":"text","text":"selected set prefix-closed, including ties and zero values. The same reasoning"}
+{"type":"text","text":"applies to Ureq. The oracle sorts all finite residual increments explicitly;"}
+{"type":"text","text":"it makes no scalable implementation or memory claim."}
+{"type":"break"}
+{"type":"text","text":"Because increments are nonnegative, the equivalent at-most-j numerical"}
+{"type":"text","text":"allocation has the same value whenever j is in the defined finite range."}
+{"type":"text","text":"No imaginary zero-weight entries extend that range. For k<r, output explicit"}
+{"type":"text","text":"emptiness with null charge/numerator/integer bound, not a finite certificate."}
+{"type":"text","text":"For k>=r, the necessary owner condition still need not imply coverage."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Weak duality and dominance"}
+{"type":"break"}
+{"type":"text","text":"Take any covering dictionary with at most B entries and at most k one-owner"}
+{"type":"text","text":"entries, and any complete paths using it. Remove absent entries. Let t_p count"}
+{"type":"text","text":"its selected one-owner entries for p and j=sum t_p. Required owners give"}
+{"type":"text","text":"t in T_j and j>=r. Its actual used shared q in p is at most S_p(B-j), and its"}
+{"type":"text","text":"used one-owner q is at most A_p(t_p); the total in p is also at most Rall_p."}
+{"type":"text","text":"Therefore actual total Q<=Jreq(j). Independently item 61 gives"}
+{"type":"text","text":"Q<=H(B-j)+Ureq(j). Hence Q<=C62(j)<=T62(k)."}
+{"type":"break"}
+{"type":"text","text":"The full-DAG minimum satisfies L<=D*F+Q for F=10C-N, where N counts selections"}
+{"type":"text","text":"and C counts singleton selections. Thus"}
+{"type":"break"}
+{"type":"text","text":"    F >= ceil((L-T62(k))/D)."}
+{"type":"break"}
+{"type":"text","text":"This applies to every complete path, with no canonical/min-N policy assumption."}
+{"type":"text","text":"The advancing DAG permits negative base costs; nonnegative q is essential to"}
+{"type":"text","text":"the entry/schedule upper bounds. Integer ceilings are exact for positive or"}
+{"type":"text","text":"negative numerators."}
+{"type":"break"}
+{"type":"text","text":"Required allocations are subsets of item 60's allocations, so for each defined"}
+{"type":"text","text":"j, Jreq(j)<=J60(j) and Ureq(j)<=U57(j). Therefore"}
+{"type":"break"}
+{"type":"text","text":"    C62(j) <= min(J60(j), H(B-j)+U57(j)) = C60(j)."}
+{"type":"break"}
+{"type":"text","text":"Taking the maximum over the restricted j range yields T62(k)<=T60(k), since"}
+{"type":"text","text":"60 may additionally consider j<r. Also C62(j)<=H(B-j)+Ureq(j), so taking the"}
+{"type":"text","text":"same range maximum gives T62(k)<=T61(k). Both lower bounds therefore weakly"}
+{"type":"text","text":"improve for every k>=r. Below r the result is an emptiness proof instead."}
+{"type":"text","text":"As k grows in its defined range, T62 is nondecreasing. If no owners are forced,"}
+{"type":"text","text":"62 equals 60; without shared entries, 62 equals 61. Strictness is not universal."}
+{"type":"break"}
+{"type":"text","text":"Shared entry identities remain independently relaxed across sources in S_p."}
+{"type":"text","text":"The per-source choices need not fit one globally shared dictionary; retaining"}
+{"type":"text","text":"the H+Ureq term is still necessary. Required first slots constrain their owner,"}
+{"type":"text","text":"not which literal is chosen or whether that literal actually repairs coverage."}
+{"type":"text","text":"This is an exact finite numerical relaxation, not exact dictionary optimization."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Strict fixed-q example with a covering dictionary"}
+{"type":"break"}
+{"type":"text","text":"Use sources `abc`, `abd`, `xyyx`, `zz`, `xx`, globally banning their full strings."}
+{"type":"text","text":"Set D=1, singleton q=0 and every longer allowed arc of length l to q=9l+1."}
+{"type":"field","key":"This is fixed item-53-form q","space":" ","value":"original shared-plus-character edges have q=19"}
+{"type":"text","text":"on `ab` and q=0 on characters; suffix distances remain 9 times remaining length,"}
+{"type":"text","text":"and the full extension gives exactly these q. L=126."}
+{"type":"break"}
+{"type":"text","text":"With B=6 and k=4, forced owners are the first four sources. The same comparison is:"}
+{"type":"break"}
+{"type":"columns","cells":[" Bound "," Penalty charge "," Integer F lower bound "]}
+{"type":"alignment","cells":["---","---:","---:"]}
+{"type":"row","cells":[" Item 60 "," 76 "," 50 "]}
+{"type":"row","cells":[" Item 61 "," 104 "," 22 "]}
+{"type":"row","cells":[" Item 62 "," 66 "," 60 "]}
+{"type":"break"}
+{"type":"text","text":"The dictionary `{a,bc,bd,x,y,z}` covers all five sources and has exactly four"}
+{"type":"text","text":"one-owner entries (`bc`,`bd`,`y`,`z`). Thus this strict comparison is at a known"}
+{"type":"text","text":"feasible owner budget. Its paths have N=12, C=10 and F=88: the bound 60 is not"}
+{"type":"text","text":"attained by this witness. Scaling all q and D by three preserves the integer"}
+{"type":"text","text":"result. Exhaustive tests enumerate every covering dictionary of at most six"}
+{"type":"text","text":"entries from this tiny 15-entry allowed pool and every path through each."}
+{"type":"break"}
+{"type":"text","text":"The record also checks independent interval subsets, every finite required"}
+{"type":"text","text":"allocation, the nonzero mandatory baseline, zero/tied increments, bans forcing"}
+{"type":"text","text":"owners without private characters, no-forced null behavior, r>B, necessary-but-"}
+{"type":"text","text":"insufficient coverage floors, random tiny graphs and malformed inputs."}
+{"type":"break"}
+{"type":"text","text":"No original-fit conclusion, performance estimate, new q optimization, source"}
+{"type":"text","text":"execution, qualification, packet witness, M1, semantic-reuse proof or promotion"}
+{"type":"text","text":"follows. Any later supplied kernel, measured protocol or original-fit question"}
+{"type":"text","text":"requires separate design and authorization."}

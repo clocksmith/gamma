@@ -1,0 +1,32 @@
+{"type":"document","version":1,"sha256":"cec473a9081c76f02b358dc947556a96747b50d205bdef2a3615214f623c8e7c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Supplementary context check"}
+{"type":"break"}
+{"type":"text","text":"Fix retrieval, ordering and examples to those in alternatives.mjs."}
+{"type":"text","text":"Use the same 16 deadline questions in file order, no revision of the"}
+{"type":"text","text":"editor or primary gate. Generate one greedy token using a fresh prefill"}
+{"type":"text","text":"and a prefix cache. Alternate which runs first by record parity."}
+{"type":"text","text":"The cache stores only a common prefix derived with dummy queries."}
+{"type":"text","text":"Close it whenever the retrieved examples change. Limit it to 512 MiB."}
+{"type":"break"}
+{"type":"text","text":"We expect no token changes with reuse. A token change falsifies"}
+{"type":"text","text":"that expectation. Count first tokens outside YES and NO as errors."}
+{"type":"text","text":"Check cold versus cached decisions, actual reuse and reported cache"}
+{"type":"text","text":"allocation. Record timed generation separately from setup. A first"}
+{"type":"text","text":"token need not be the higher-scoring of two forced choices."}
+{"type":"text","text":"This is a development diagnostic, with no efficiency claim from a"}
+{"type":"text","text":"single stream. Retain incomplete runs but score only a complete run"}
+{"type":"text","text":"with the original projection digest and idle-service checks."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Recorded result"}
+{"type":"break"}
+{"type":"text","text":"On Jupiter the two runs produced identical one-token answers and"}
+{"type":"text","text":"agreed with all sixteen forced choices, scoring 8/16. The first"}
+{"type":"text","text":"request in each pair reused zero tokens. The second reused 158 of"}
+{"type":"item","indent":"","marker":"185.","space":" ","text":"The generation API reported up to 104,498,416 allocated cache"}
+{"type":"text","text":"bytes. Summing the timed calls gives 69.08 s without reuse and"}
+{"type":"text","text":"40.44 s with reuse. Prompt preparation took another 32.5 ms shared"}
+{"type":"text","text":"between arms. These measurements describe the one trace in this"}
+{"type":"text","text":"order, with eight misses and eight hits. They exclude model load and"}
+{"type":"text","text":"session reset. No peak device-memory or cross-method speed claim."}
+{"type":"break"}
+{"type":"text","text":"[Device events](k1.jsonl) · [Recount](cache_score.py) · [Totals](cache.json)"}

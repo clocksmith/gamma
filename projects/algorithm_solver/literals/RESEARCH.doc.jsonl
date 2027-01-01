@@ -1,0 +1,186 @@
+{"type":"document","version":1,"sha256":"5652071a8d6c32668272ac5b667bdb03586a3f55960c767e80e6fc13abee0db5","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Research mapping: proposals, not implemented comparisons"}
+{"type":"break"}
+{"type":"text","text":"[Return to experiment index](INDEX.md). Sources checked 2026-10-20."}
+{"type":"field","key":"Current organization","space":" ","value":"[goals v2](../contracts/algorithm_solver_goals_v2.json);"}
+{"type":"text","text":"[scorecard](../STATUS.md#current-v2-scorecard). Historical numbered goals retain v1 meanings."}
+{"type":"break"}
+{"type":"text","text":"Our descriptive formulation is **joint semantics-preserving program rewriting"}
+{"type":"text","text":"and bounded static-dictionary compression**. This is a mapping of the existing"}
+{"type":"text","text":"problem to related work, not a novelty claim, a new experiment, or a claim that"}
+{"type":"text","text":"Gamma implements the cited systems. The exact"}
+{"type":"text","text":"[79-literal and 140-literal packages](pass2/working/packages/summary.json) are"}
+{"type":"text","text":"preserved controls for the newer [literal-budget comparison](budgets/README.md)."}
+{"type":"break"}
+{"type":"columns","cells":[" Question "," Related primary source "," Relevance and boundary "]}
+{"type":"alignment","cells":["---","---","---"]}
+{"type":"row","cells":[" Choose strings to minimize selections for fixed text "," [Whittington et al., Tokenisation is NP-Complete](https://aclanthology.org/2025.acl-long.1365/) "," The paper distinguishes direct vocabulary selection from bottom-up merge selection. We map the fixed-source inner problem to direct tokenisation. Our fixed-dictionary segmentation is exact DP; our vocabulary construction is heuristic. Do not transfer hardness claims indiscriminately to a fixed dictionary. "]}
+{"type":"row","cells":[" Charge both stored strings and encoded programs "," [Casel et al., On the Complexity of the Smallest Grammar Problem over Fixed Alphabets](https://link.springer.com/article/10.1007/s00224-020-10013-w) "," The paper analyzes one-level grammars, including rule-count restrictions. Our weighted/cardinality-bounded interpretation additionally charges actual UTF-8 strings, fixed-width IDs and headers across multiple programs. It is a related formulation, not an assertion that their theorem exactly models our wire format. "]}
+{"type":"row","cells":[" Jointly rewrite equivalent programs and discover reusable structure "," [Cao et al., babble](https://arxiv.org/abs/2212.04596) "," Library learning modulo theory uses a supplied equational theory, e-graphs/equality saturation and anti-unification. It is the closest listed conceptual comparison to the outer rewrite/library search. Parameterized abstractions differ from our flat literals. Our guarded AST patterns are not babble or a general equivalence engine. "]}
+{"type":"row","cells":[" Learn a syntactic library from a program corpus "," [Bowers et al., Stitch](https://arxiv.org/abs/2211.16605) "," Corpus-guided top-down synthesis with syntactic pattern matching is a proposed library-learning comparator. It is not our implemented pair-merging algorithm. "]}
+{"type":"row","cells":[" Learn libraries and subsequently synthesize task solutions "," [Ellis et al., DreamCoder](https://arxiv.org/abs/2006.08381), [Grand et al., LILO](https://arxiv.org/abs/2310.19791) "," DreamCoder jointly grows abstractions and a learned search model. LILO combines synthesis, Stitch-based compression and documentation. They inform a later autonomous task-solving track; they provide no evidence that our offline encoded sequences solve autonomously. "]}
+{"type":"row","cells":[" Practical bounded fixed-string compression "," [Boncz et al., FSST](https://www.vldb.org/pvldb/vol13/p2649-boncz.pdf), [author implementation](https://github.com/cwida/fsst) "," FSST maps 1–8-byte strings to byte codes and permits escaped raw bytes. Our literals have no such length cap and no free raw-source escape. A fair comparator must retain and charge those differences. [Pinned FSST comparison](fsst-compare-v1/README.md) now measures the author encoder, optimal native parsing and Gamma adapters separately on consumed development sources; it is not M5 qualification. "]}
+{"type":"row","cells":[" Improve parsing under a learned symbol table "," [Chehaidar et al., OptFSST](https://arxiv.org/abs/2607.11271v3) "," Optimal dynamic-programming encoding given a table is separated from heuristic table learning. That distinction also matters here. This is a proposed comparator, not an implemented result or evidence of identical formats. "]}
+{"type":"row","cells":[" Give fixed source pieces structural metadata "," [ESTree specification](https://github.com/estree/estree), [Yin & Neubig, syntax-driven code generation](https://aclanthology.org/P17-1041/) "," AST metadata and syntax-constrained generation are established tools. Metadata must not insert missing source or imply semantic correctness; the neural paper does not establish Gamma's non-autoregressive goal. "]}
+{"type":"row","cells":[" Compose functional building blocks "," [Balog et al., DeepCoder](https://www.microsoft.com/en-us/research/publication/deepcoder-learning-write-programs/) "," Learned guidance for program search from input/output examples is a useful comparator. It does not establish that functional JavaScript rewrites use fewer literal selections or preserve execution cost. "]}
+{"type":"row","cells":[" Rank partial assemblies or source/library proposals with learned energy "," [Gladstone et al., Energy-Based Transformers](https://arxiv.org/abs/2507.02092), [Dai et al., ALOE](https://proceedings.neurips.cc/paper_files/paper/2020/hash/7612936dcc85282c6fa4dd9d4ffe57f1-Abstract.html) "," Proposed neural search guidance under v2:4c and v2:2b; see the [bounded comparison proposal](RESEARCH_LOOP.md#proposed-energy-guided-search-goals-v24c-and-v22b). Energy is not correctness, exact encoding cost or an optimality bound. No Gamma implementation or training result is claimed. "]}
+{"type":"break"}
+{"type":"text","text":"Searching equivalent source variants for a cost objective is also related to"}
+{"type":"text","text":"superoptimization in the broad sense. That conceptual relationship does not"}
+{"type":"text","text":"establish equivalence of methods, novelty of this combination, or semantic proof"}
+{"type":"text","text":"for our JavaScript transformations. Existing outputs are supported by explicit"}
+{"type":"text","text":"domain arguments and finite correctness/input-preservation tests."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Behavior-preserving joint composition"}
+{"type":"break"}
+{"type":"text","text":"This is current goal **2b**, mapped from the joint-optimization part of legacy"}
+{"type":"text","text":"3a. It does not replace human-readable or compression-first policies under 2a. Its target is a shared"}
+{"type":"text","text":"vocabulary that constructs programs satisfying complete problem contracts."}
+{"type":"text","text":"The successor may use a different algorithm, data structure, naming scheme or"}
+{"type":"text","text":"control flow; it need not reproduce the predecessor's source bytes. Exact"}
+{"type":"text","text":"literal decoding still reconstructs every byte of the **selected successor**,"}
+{"type":"text","text":"whose hash binds it to its own qualification receipt. Fixed-source reconstruction"}
+{"type":"text","text":"remains a separately identified control and keeps its original evidence."}
+{"type":"break"}
+{"type":"text","text":"Compression-first may choose arbitrary exact fragments. Human-readable favors"}
+{"type":"text","text":"recognizable complete lines, statements, blocks and fully counted reusable"}
+{"type":"text","text":"general functions/classes. Both policies can use qualified successor programs;"}
+{"type":"text","text":"readability does not replace compression. Abstract common constructs must become"}
+{"type":"text","text":"counted source pieces and calls in this flat-literal lane. Typed holes, hidden"}
+{"type":"text","text":"operands or nonterminal expansion change the representation and stay separate."}
+{"type":"text","text":"Current whole-solution exclusions remain; a complete task-specific entrypoint or"}
+{"type":"text","text":"whole algorithm body is not a general helper merely because it is a function."}
+{"type":"break"}
+{"type":"text","text":"**Implemented versus missing.** [joint-v1](joint-v1/README.md) already reselects"}
+{"type":"text","text":"among hash-pinned qualified alternatives after exact add/delete/swap/paired"}
+{"type":"text","text":"moves; its source loader verifies qualification and matched interfaces. That"}
+{"type":"text","text":"experiment made zero accepted source switches, not zero implementation of source"}
+{"type":"text","text":"choice. [rewrite-v1](rewrite-v1/README.md) adds bounded capture-checked naming and"}
+{"type":"text","text":"existing qualified helper alternatives, with 12 source switches in its measured"}
+{"type":"text","text":"joint moves. These are concrete source/dictionary methods, not a general"}
+{"type":"text","text":"behavior-equivalence engine. Broad automatic alternative-algorithm generation,"}
+{"type":"text","text":"independent qualification at scale, and autonomous description-to-program"}
+{"type":"text","text":"assembly have not been established. Stored-answer lookup (1a/1b) is separate."}
+{"type":"break"}
+{"type":"text","text":"**Qualification before vocabulary credit.** Pin the full input domain and"}
+{"type":"text","text":"observable contract, including outputs and ordering, mutation/alias rules,"}
+{"type":"text","text":"numeric/Unicode/exception behavior, and required time/space complexity. Preserve"}
+{"type":"text","text":"original sources and qualify each successor separately in the existing approved"}
+{"type":"text","text":"isolated judge, using independently established expectations and independent"}
+{"type":"text","text":"review. Differential checks against a valid predecessor can help but do not"}
+{"type":"text","text":"replace the contract or complexity argument. Mutation, alias and numeric"}
+{"type":"text","text":"requirements come from the pinned problem contract, not incidental behavior of"}
+{"type":"text","text":"one reference implementation. Retain counterexamples and failed versions; repair and requalify a new version without filtering failures or"}
+{"type":"text","text":"weakening requirements. Finite tests establish bounded evidence, not universal"}
+{"type":"text","text":"semantic equivalence. An alternative algorithm is permitted only when it meets"}
+{"type":"text","text":"these obligations, including any explicitly required observable mutation/order."}
+{"type":"break"}
+{"type":"text","text":"**Matched six/seven/eight-bit comparison.** Extend the existing"}
+{"type":"text","text":"[baseline protocol](BASELINE_PROTOCOL.md), without rewriting its historical run,"}
+{"type":"text","text":"to 64/128/256-entry arms on the same admitted development problems and the same"}
+{"type":"text","text":"qualified variants. Freeze cases, source/candidate pools, codebooks, objectives"}
+{"type":"text","text":"and compute budgets. Within each candidate policy, give all widths and"}
+{"type":"text","text":"source-only/dictionary-only/joint ablations the same information. Treat a change"}
+{"type":"text","text":"of candidate policy or mining budget as an explicit factor. Freeze stable IDs"}
+{"type":"text","text":"per language/profile; unused IDs fail closed. The old mandatory 96-character"}
+{"type":"field","key":"basis cannot fit a 64-entry arm","space":" ","value":"use an explicitly declared basis and"}
+{"type":"text","text":"reachability-aware scoring, rather than silently omitting unencodable programs."}
+{"type":"text","text":"This note does not claim that the canonical joint-v1 implementation already"}
+{"type":"text","text":"supports that smaller configuration."}
+{"type":"break"}
+{"type":"text","text":"Report coverage with all failures in the denominator; total/median/p95/worst"}
+{"type":"text","text":"selections; payload, padding, framing and control bits; stored dictionary,"}
+{"type":"text","text":"helpers/imports, full decoder and runtime costs; distinct-problem reuse and"}
+{"type":"text","text":"large one-off chunks; correctness/effect/complexity evidence; search time and"}
+{"type":"text","text":"memory. Every operand, binding, wrapper and whitespace byte is charged in the"}
+{"type":"text","text":"selected encoding. No free adapters, raw-source escapes, hidden dispatch or"}
+{"type":"text","text":"per-problem codebooks. Keep input and storage tradeoffs separate. These measures"}
+{"type":"text","text":"can improve without proving human learnability or autonomous solving."}
+{"type":"break"}
+{"type":"text","text":"M1–M6 thresholds, historical goal IDs, corpus-admission ownership and protected"}
+{"type":"text","text":"boundaries remain unchanged. Legacy 3b reservations map to current 4b. A goal of solving the whole corpus is a target, not"}
+{"type":"text","text":"current coverage. This documentation addition launches no experiment and"}
+{"type":"text","text":"publishes no new program or private test data."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Keep representation boundaries explicit"}
+{"type":"break"}
+{"type":"text","text":"These are definitions for proposed comparisons, not additional implemented arms:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**AST-selected fixed snippets:** if the decoder still concatenates exact stored"}
+{"type":"text","text":"  strings, the representation remains a flat string dictionary. Our existing AST"}
+{"type":"text","text":"  preprocessing is in this category; a structured language has different charged semantics under current 2c."}
+{"type":"text","text":"  The local balanced-statement pilot is tracked in the current scorecard; it"}
+{"type":"text","text":"  does not turn this historical preprocessing into a structured-language result."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Identical whole-subtree reuse:** representing shared subtree identity as graph"}
+{"type":"text","text":"  nodes is DAG compression. It changes the representation and must charge its"}
+{"type":"text","text":"  structural encoding rather than inherit literal bit costs."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Tree patterns with holes:** filling those holes introduces parameterized or"}
+{"type":"text","text":"  tree-grammar abstraction. Binding and substitution costs must be explicit; it"}
+{"type":"text","text":"  cannot silently count as literal concatenation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Fixed functional code:** a literal may contain `function countValues(values)`"}
+{"type":"text","text":"  and a literal call may supply runtime arguments. Runtime function application"}
+{"type":"text","text":"  is ordinary JavaScript, not source-template substitution. A general functional"}
+{"type":"text","text":"  composition experiment remains planned; existing `map`/`reduce` examples alone"}
+{"type":"text","text":"  do not establish one."}
+{"type":"break"}
+{"type":"text","text":"No new implementation, benchmark, source rewrite or synthesis run is authorized"}
+{"type":"text","text":"by this note. Compare any future proposal against the preserved literal and"}
+{"type":"text","text":"whole-program baselines with matched interfaces, evidence and counted storage."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What the implementation history now supports"}
+{"type":"break"}
+{"type":"text","text":"The [80-problem measured-gain experiment](scale-v2/README.md) improves actual"}
+{"type":"text","text":"dictionary selection and source normalization. Its selectors use exact"}
+{"type":"text","text":"counterfactual parsing costs, reclaim redundant learned strings, and measure"}
+{"type":"text","text":"bounded remove/add replacements. This aligns with established optimal-parsing"}
+{"type":"text","text":"and heuristic-table-learning ideas (OptFSST); it does not establish a new"}
+{"type":"text","text":"compression algorithm or a comparison against that implementation."}
+{"type":"break"}
+{"type":"field","key":"The distinction from babble/Stitch remains substantive","space":" ","value":"Gamma presently learns"}
+{"type":"text","text":"flat strings, not parameterized reusable functions modulo an equational theory."}
+{"type":"text","text":"Its guarded JavaScript rewrites are not equality saturation. DreamCoder's"}
+{"type":"text","text":"library-and-solver learning loop is also not implemented by these experiments."}
+{"type":"break"}
+{"type":"text","text":"What is new *within Gamma* is measured evidence: the larger 80-problem development"}
+{"type":"text","text":"set, the matched selection/refactoring ablations, counterfactual decision traces,"}
+{"type":"text","text":"and a class-binding failure caught and fixed by broader execution. The eight-bit"}
+{"type":"text","text":"winner still emits53.2% of its selections as single characters. That finding"}
+{"type":"text","text":"limits an algorithm-library claim even while input cost improves."}
+{"type":"break"}
+{"type":"text","text":"The research question remains whether jointly rewritten, genuinely reusable"}
+{"type":"text","text":"pieces reduce complete input cost on new semantic tasks and can be selected"}
+{"type":"text","text":"correctly with little effort. Neither compression, ASCII expressibility nor"}
+{"type":"text","text":"finite execution tests establishes that result. No literature novelty claim or"}
+{"type":"text","text":"publication-level superiority is supported by the current measurements."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-10-21 addition: matched optimization and research loop"}
+{"type":"break"}
+{"type":"text","text":"The preceding 80-problem discussion is historical evidence, not the current"}
+{"type":"text","text":"inventory. The latest completed 150-JavaScript and 25-Python aggregate receipts and"}
+{"type":"text","text":"full limits are indexed in [research-loop-v1/RESULTS.md](research-loop-v1/RESULTS.md). They remain"}
+{"type":"text","text":"separate exposed development populations; neither meets M1 or establishes"}
+{"type":"text","text":"an autonomous composer. Original sources, failed candidates and the"}
+{"type":"text","text":"79/140-literal baselines remain preserved."}
+{"type":"break"}
+{"type":"text","text":"[Tempus et al., ConvexTok: Tokenisation via Convex Relaxations, v1](https://arxiv.org/html/2605.22821v1)"}
+{"type":"field","key":"is a central fixed-source vocabulary-selection comparator","space":" ","value":"shared token"}
+{"type":"text","text":"activation couples occurrence-edge paths under a vocabulary budget. LP"}
+{"type":"text","text":"relaxation gives a bound and rounding yields a dictionary for exact parsing."}
+{"type":"text","text":"Its reported results do not transfer to Gamma's source rewriting or full packet"}
+{"type":"text","text":"costs. The [matched baseline protocol](BASELINE_PROTOCOL.md) pins the restricted"}
+{"type":"text","text":"adaptation, cost extensions, candidate fairness and bounded solver tests; the completed restricted diagnostic is reported in"}
+{"type":"text","text":"[RESULTS.md](research-loop-v1/RESULTS.md), separately from the broader protocol."}
+{"type":"break"}
+{"type":"text","text":"[Casel et al.](https://link.springer.com/article/10.1007/s00224-020-10013-w)"}
+{"type":"text","text":"remains the grammar-cost reference. Its acyclic one-level grammar model and"}
+{"type":"text","text":"specific size measures must not be treated as a theorem for arbitrary"}
+{"type":"text","text":"multi-program literal packets or cyclic expansion. Parameterized/recursive"}
+{"type":"text","text":"grammars are separate representations with explicit costs."}
+{"type":"break"}
+{"type":"text","text":"The [feedback loop](RESEARCH_LOOP.md) records the owner's dynamic-programming,"}
+{"type":"text","text":"source-graph rewriting/reduction, self-referential compression and ring"}
+{"type":"text","text":"all-reduce hypotheses. Only exact fixed-dictionary DP and the receipt-backed"}
+{"type":"text","text":"source/dictionary experiments are implemented here. Ring all-reduce is a"}
+{"type":"text","text":"coordination hypothesis, not a compression result; recursive dictionary"}
+{"type":"text","text":"expansion requires a separately specified decoder. M6 is a proposed gate for"}
+{"type":"text","text":"publication-worthy novel discovery, not a novelty claim or publication action."}

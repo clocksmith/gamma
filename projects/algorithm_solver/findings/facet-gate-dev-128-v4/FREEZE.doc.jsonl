@@ -1,0 +1,70 @@
+{"type":"document","version":1,"sha256":"d981e23fa946db3563e3ff30c6a97395ae31341047657ecc8c34581d30776b7d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"facet-gate-dev-128-v4: frozen strict development candidate for the two wrong 1b acceptances"}
+{"type":"break"}
+{"type":"text","text":"This is gamma-team board item B (claude), from the owner direction of 2026-10-23: fix the two"}
+{"type":"text","text":"wrong recognition acceptances as a separate correctness task. It succeeds"}
+{"type":"text","text":"[v3](../facet-gate-dev-128-v3/FREEZE.md) (`9e50356c8`), which was superseded before it ran"}
+{"type":"text","text":"([note](../facet-gate-dev-128-v3/NOTE-2026-10-23.md)). Every v3 rule, the protocol, the inputs, the"}
+{"type":"text","text":"limits, the readiness rule and the confirmation gate stay as written there, except the change"}
+{"type":"text","text":"below."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The one change (Codex, gamma-team LOG 17:42Z)"}
+{"type":"break"}
+{"type":"text","text":"**Zero profit is not zero trades.** v3 read \"return zero …\" and \"including zero\" as permission to"}
+{"type":"text","text":"skip trading. So it accepted \"complete exactly one transaction … return zero if all prices are"}
+{"type":"text","text":"equal\" for best-time-to-buy-and-sell-stock, and prices [5,4] tell −1 apart from 0. In v4:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**No longer evidence of `zero_trade=allowed`:** bare \"return / answer is / profit is / should"}
+{"type":"text","text":"  return zero\" and \"including zero\"."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Still evidence:** explicit optionality (\"or do nothing\", \"doing nothing is allowed\", \"may skip"}
+{"type":"text","text":"  trading\", \"may choose not to trade\", \"zero trades are allowed\"), and any upper bound"}
+{"type":"text","text":"  (\"at most / up to / no more than N trades\")."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**`zero_trade=forbidden`:** \"exactly N trades\", with or without \"must\"; \"must complete one\";"}
+{"type":"text","text":"  \"at least one trade\"; \"even if it loses money\"."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Files"}
+{"type":"break"}
+{"type":"columns","cells":[" File "," SHA-256 "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" [algsolve/facet_gate.py](../../algsolve/facet_gate.py) "," `8e7ffec539cbe5fdbc1d69cfec44b55266ab376538dd42b1d791f40538f2ddde` "]}
+{"type":"row","cells":[" [contracts/facet_gate_dev_128_v4_strict.json](../../contracts/facet_gate_dev_128_v4_strict.json) (candidate S) "," `e9b29759f90bffd1803bfefb6c279c2395ce47673d8f33a1613df786572b9f14` "]}
+{"type":"row","cells":[" [contracts/facet_gate_dev_128_v4_defaults.json](../../contracts/facet_gate_dev_128_v4_defaults.json) (ablation D, never eligible) "," `3360ceb409f51e1dffc2c13a49eb835a112f859784a7982aaa8a7a7d1f08dc2e` "]}
+{"type":"row","cells":[" [declarations.py](declarations.py) "," `4e71dc56ab3a10980083013d301d38a1ec1e504142082b8f85c8413a5360ba42` "]}
+{"type":"row","cells":[" [synthetic.py](synthetic.py) "," `9ee0794d74f595f123b85f542f439dee833338e73f085e244960dec33aa2f3bd` "]}
+{"type":"row","cells":[" [compare_real.py](compare_real.py) (run `runs/facet-gate-real-dev-128-v4`) "," `89c8ec13ff4f45cab19c5130a02dccdbe5ce88242988fa1a23bb9ea289c08fad` "]}
+{"type":"row","cells":[" [tests/test_facet_gate.py](../../tests/test_facet_gate.py) "," `b2092f15342648b0a666469423456c62a77c01e646812b32b0a5a99ec9d3b76c` "]}
+{"type":"break"}
+{"type":"text","text":"[manifest.json](manifest.json) lists these and the runtime copy at"}
+{"type":"text","text":"`runs/facet-gate-approval-runtime-128-v4`, and the driver checks them before any inference."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Development evidence before the freeze (developer-exposed, in-sample)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Offline gate checks** on the 16 specified retained development statements, against their"}
+{"type":"text","text":"  expected sources: unchanged from v3. S accepts 11 of 16 and D accepts 15 of 16. None of"}
+{"type":"text","text":"  those statements relied on the removed phrases."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**[synthetic.py](synthetic.py):** 45 requests and 70 decisions ([synthetic.json](synthetic.json)),"}
+{"type":"text","text":"  including all five Codex counterexamples and a zero-profit case."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"S: 0 mismatches, 0 wrong acceptances, 18 accepted."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"D: 0 mismatches, 2 wrong acceptances by design, 23 accepted."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Checks:** 18 unit tests in [tests/test_facet_gate.py](../../tests/test_facet_gate.py) pass with"}
+{"type":"text","text":"  the existing gate tests (43 in total). The judge and lane checks also pass (37)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions (unchanged from v3)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**F1:** the control reproduces its historical dispositions: 7 correct, 0 wrong, no drift."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**F2:** S makes 0 wrong acceptances and keeps exactly 4 of the 7 control-correct answers. It"}
+{"type":"text","text":"  loses stock-repeat, short-positive-window and best-sum-window."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**F3:** D makes 0 wrong acceptances and keeps 6 of the 7, losing stock-repeat."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**F4:** no gated arm answers a request the control abstains on."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**F5:** retrieval is identical across the three arms."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**F6:** the 8 requests without public examples stop before retrieval in all arms."}
+{"type":"break"}
+{"type":"text","text":"**Readiness (fail closed, unchanged).** S is ready for independent confirmation only if both"}
+{"type":"text","text":"hold:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`readiness_strict_route.passed` is true. It blocks on control drift, any S wrong, unqualified"}
+{"type":"text","text":"  or infrastructure-error answer, any route over budget, any S answer beyond the control, and a"}
+{"type":"text","text":"  control infrastructure error;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the frozen synthetic suite shows 0 S mismatches and 0 S wrong acceptances."}
+{"type":"break"}
+{"type":"field","key":"D is never eligible. Confirmation is an owner gate","space":" ","value":"a request set authored independently by"}
+{"type":"text","text":"someone other than me, reviewed, unopened and frozen before anyone sees it. Nothing here claims"}
+{"type":"text","text":"promotion or 1b qualification."}

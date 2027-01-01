@@ -1,10 +1,10 @@
 # Change a skill without starting the conversation over
 
-An isolated one-owner Reploid session uses two small data files and a pinned Doppler worker. The test is prospective and [open](TRIAL.md). The [search fit](../GREP-RESULT.md) and [writer fit](../../inkling_warp_v14/DIRECT.md) are reused without training. The role text, search choices and 3,000 token conversation remain ordinary inputs. No generated function or search plan runs against a filesystem.
+An isolated one-owner Reploid session uses two small data files and a pinned Doppler worker. The test is prospective and [open](TRIAL.doc.jsonl). The [search fit](../GREP-RESULT.doc.jsonl) and [writer fit](../../inkling_warp_v14/DIRECT.doc.jsonl) are reused without training. The role text, search choices and 3,000 token conversation remain ordinary inputs. No generated function or search plan runs against a filesystem.
 
 ## Inspect the recorded run
 
-[The measured verdict](RESULT.md) separates behavior from recovery. [KIT.md](KIT.md) describes the offline player. Give the player a new destination and the same Inkling tokenizer used for the study.
+[The measured verdict](RESULT.doc.jsonl) separates behavior from recovery. [KIT.md](KIT.doc.jsonl) describes the offline player. Give the player a new destination and the same Inkling tokenizer used for the study.
 
 ~~~sh
 shasum -a 256 -c -s FREEZE.sha256

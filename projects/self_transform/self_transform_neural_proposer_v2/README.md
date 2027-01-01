@@ -1,6 +1,6 @@
 # Cumulative Self-Improvement Study v2 (`self_transform_neural_proposer_v2`)
 
-Charter: [CATSCAN.md](CATSCAN.md)
+Charter: [CATSCAN.md](CATSCAN.doc.jsonl)
 
 > **Track B2 Status: NOT MET.** Sealed `.work/` receipts remain untouched, and the claims below are corrected to match lineage-level evidence. Meta-training improves the `2,073`-parameter update rule from `Gen 0` to `Gen 4` across all `5` seeds (`0.3273 -> 0.2953`, lineage-level paired `t = -4.52`, `p = 0.0106`), **but recursive self-improvement is not shown** (`exact_gen4` vs non-recursive `fixed_proposer_gen4`: lineage-level `t = -0.52`, `p = 0.6298`, `n = 5`; seed `303` favors `fixed_proposer` and seed `202` stalls with `0` accepted proposals after `Gen 1`), and **conventional optimizers beat `M_Phi_v2` on held-out accuracy across all three classification families** (and `L-BFGS` beats it on regression $R^2$). All four target families—including `unseen_fastweight_adapter_bridge`—are synthetic `1.3k–2.5k` parameter random-teacher toy MLPs touching no real pretrained model.
 

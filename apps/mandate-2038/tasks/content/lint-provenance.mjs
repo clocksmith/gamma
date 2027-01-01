@@ -1,4 +1,4 @@
-import { access, readFile } from "node:fs/promises";
+import { access, readFile } from "./document-files.mjs";
 import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "../..");

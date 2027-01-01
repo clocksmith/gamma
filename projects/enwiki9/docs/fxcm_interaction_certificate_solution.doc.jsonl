@@ -1,0 +1,213 @@
+{"type":"document","version":1,"sha256":"89c6228a26a09e7eb73b35c8e4c997d6b22b9ae1a0152f94370a04f8bd0778d1","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"IC-1 Solution: Exact Intervention Interaction Certificates"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Möbius inversion"}
+{"type":"break"}
+{"type":"text","text":"Starting from the proposed reconstruction,"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\sum_{S\\subseteq U}\\mu(S)"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\sum_{S\\subseteq U}"}
+{"type":"text","text":"\\sum_{T\\subseteq S}"}
+{"type":"text","text":"(-1)^{|S|-|T|}f(T)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Exchange the finite sums. The coefficient of a fixed \\(f(T)\\), where"}
+{"type":"text","text":"\\(T\\subseteq U\\), is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\sum_{S:T\\subseteq S\\subseteq U}"}
+{"type":"text","text":"(-1)^{|S|-|T|}"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\sum_{j=0}^{|U|-|T|}"}
+{"type":"text","text":"\\binom{|U|-|T|}{j}(-1)^j."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"By the binomial theorem this equals zero unless \\(T=U\\), in which case it is"}
+{"type":"text","text":"one. Therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{f(U)=\\sum_{S\\subseteq U}\\mu(S).}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Recovery under a degree bound"}
+{"type":"break"}
+{"type":"text","text":"For \\(|S|\\le d\\), the definition of \\(\\mu(S)\\) uses only \\(f(T)\\) with"}
+{"type":"text","text":"\\(T\\subseteq S\\), hence only sets of size at most \\(d\\). Thus all required"}
+{"type":"text","text":"coefficients are recovered directly by finite alternating sums."}
+{"type":"break"}
+{"type":"text","text":"The number of observed values is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"L(n,d)=\\sum_{k=0}^{d}\\binom nk."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Under the degree-\\(d\\) promise, inversion reduces to"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"f(U)="}
+{"type":"text","text":"\\sum_{\\substack{S\\subseteq U\\\\|S|\\le d}}\\mu(S)."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"No unobserved coefficient is needed because the promise sets it to zero."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Low-order measurements do not certify the promise"}
+{"type":"break"}
+{"type":"text","text":"Assume \\(d<n\\), and choose any unobserved set \\(W\\) with \\(|W|>d\\). Let \\(f\\)"}
+{"type":"text","text":"be any function agreeing with all observations. Define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"f'(U)="}
+{"type":"text","text":"\\begin{cases}"}
+{"type":"text","text":"f(U)+1,&U=W,\\\\"}
+{"type":"text","text":"f(U),&U\\ne W."}
+{"type":"text","text":"\\end{cases}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The two functions agree on every set of size at most \\(d\\). They cannot both"}
+{"type":"text","text":"have identical Möbius coefficients, because Möbius inversion is a bijection"}
+{"type":"text","text":"between functions and coefficient families. In particular, the unit impulse"}
+{"type":"text","text":"at \\(W\\) contributes nonzero coefficients on supersets of \\(W\\), including a"}
+{"type":"text","text":"coefficient of degree at least \\(|W|>d\\)."}
+{"type":"break"}
+{"type":"text","text":"Therefore no collection omitting an arbitrary cube point can certify a global"}
+{"type":"text","text":"degree bound for an otherwise unrestricted black-box function. Low-order"}
+{"type":"text","text":"measurements identify the promised model; they do not prove the promise."}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\text{Sampled higher-order tests may falsify low degree, but cannot prove it"}
+{"type":"text","text":"globally without structural evidence.}"}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Exact constrained optimization"}
+{"type":"break"}
+{"type":"text","text":"Once all degree-\\(d\\) coefficients are known and the promise is valid, enumerate"}
+{"type":"text","text":"the \\(2^n\\) subsets \\(U\\) in lexicographic order. For each subset:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"compute its memory saving"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   m(U)=\\sum_{i\\in U}m_i;"}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"if \\(m(U)\\ge M\\), compute"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\widehat f(U)="}
+{"type":"text","text":"   \\sum_{\\substack{S\\subseteq U\\\\|S|\\le d}}\\mu(S);"}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"retain the least value, resolving ties by the frozen subset order."}
+{"type":"break"}
+{"type":"text","text":"The inversion theorem and degree promise give"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\widehat f(U)=f(U)"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"for every subset, so the retained set is the lexicographically first exact"}
+{"type":"text","text":"constrained minimizer."}
+{"type":"break"}
+{"type":"text","text":"A direct implementation uses at most"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"2^n\\sum_{k=0}^{d}\\binom nk"}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"coefficient inspections, plus \\(O(n2^n)\\) memory-sum work. This is finite and,"}
+{"type":"text","text":"for the cmix21 case \\(n=18\\), only \\(262{,}144\\) candidate subsets."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Special cases"}
+{"type":"break"}
+{"type":"text","text":"For \\(d=1\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"f(U)=\\mu(\\varnothing)+\\sum_{i\\in U}\\mu(\\{i\\})."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Here"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\mu(\\varnothing)=f(\\varnothing),"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"\\mu(\\{i\\})=f(\\{i\\})-f(\\varnothing)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"This is the exact additive model."}
+{"type":"break"}
+{"type":"text","text":"For \\(d=2\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"f(U)="}
+{"type":"text","text":"\\mu(\\varnothing)"}
+{"type":"text","text":"+\\sum_{i\\in U}\\mu(\\{i\\})"}
+{"type":"text","text":"+\\sum_{\\{i,j\\}\\subseteq U}\\mu(\\{i,j\\}),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\mu(\\{i,j\\})"}
+{"type":"text","text":"="}
+{"type":"text","text":"f(\\{i,j\\})-f(\\{i\\})-f(\\{j\\})+f(\\varnothing)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The complete pairwise model for \\(n=18\\) requires"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"1+18+\\binom{18}{2}=172"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"native measurements if no exact structural shortcut exists."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"6. Audit residual"}
+{"type":"break"}
+{"type":"text","text":"Given coefficients recovered through degree \\(d\\), define for any audited set"}
+{"type":"text","text":"\\(U\\)"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"r_d(U)="}
+{"type":"text","text":"f(U)-"}
+{"type":"text","text":"\\sum_{\\substack{S\\subseteq U\\\\|S|\\le d}}\\mu(S)."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"If \\(r_d(U)\\ne0\\), then the degree-\\(d\\) model is false on \\(U\\). Equivalently,"}
+{"type":"text","text":"the sum of the omitted interaction coefficients contained in \\(U\\) is nonzero."}
+{"type":"break"}
+{"type":"text","text":"If \\(r_d(U)=0\\), the model is correct for that set only. Cancellation among"}
+{"type":"text","text":"higher-order coefficients is possible, so one zero residual does not certify"}
+{"type":"text","text":"the global promise."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"7. Fail-closed transfer"}
+{"type":"break"}
+{"type":"text","text":"For Gamma, each intervention is a frozen table-layout change. The function"}
+{"type":"text","text":"\\(f(U)\\) must be the archive bytes from one joint native replay, not an ideal"}
+{"type":"text","text":"loss estimate."}
+{"type":"break"}
+{"type":"text","text":"The safe protocol is:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Measure the baseline and all single interventions."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Use the additive model only as an explicit screen."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Predeclare pair and higher-order audit sets, including the proposed final"}
+{"type":"text","text":"   allocation."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Reject the screen whenever an audited residual exceeds its frozen tolerance;"}
+{"type":"text","text":"   exact modeling requires tolerance zero."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Build and replay the selected joint candidate natively."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Count package bytes, framing, finalization, memory, and runtime separately."}
+{"type":"break"}
+{"type":"text","text":"The Möbius model can reduce search only when its promise is proved or survives a"}
+{"type":"text","text":"declared empirical screen. It never converts independently measured component"}
+{"type":"text","text":"penalties into score credit. Only the final joint deterministic replay is"}
+{"type":"text","text":"score-bearing."}
+{"type":"break"}

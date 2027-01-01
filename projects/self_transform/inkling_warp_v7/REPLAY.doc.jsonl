@@ -1,0 +1,81 @@
+{"type":"document","version":1,"sha256":"cf3ffb7b0aeeeed0067cb2e5dcba6e534e36bc2504ba9cd2dc69b395f653ad78","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"From device records to the development verdict"}
+{"type":"break"}
+{"type":"text","text":"Use a full Gamma checkout. Run bash verify.sh with NumPy, Python 3.10+,"}
+{"type":"text","text":"Node 22 and shasum for an offline recount. Set DOPPLER_ROOT to a matching"}
+{"type":"text","text":"Doppler checkout to include the tiny CPU check. The latter reads the"}
+{"type":"text","text":"24-layer, 48-slot reference fixture used by tests/helpers/inkling2-tiny-pipeline.js"}
+{"type":"text","text":"in Doppler at e90cdf85a1e54bff4d1d245557596ceac2ff5b65. That helper"}
+{"type":"text","text":"itself requires a physical WebGPU device. The CPU test imports Doppler's"}
+{"type":"text","text":"float32ToFloat16 to round the fixture's original float32 values once."}
+{"type":"text","text":"It exercises the projected arrays at layers 17 and 23. It does not run"}
+{"type":"text","text":"the whole tiny pipeline. It checks binary16 rank coverage, rejection"}
+{"type":"text","text":"of nonfinite inputs, packet damage, and intermediate and final hashes"}
+{"type":"text","text":"for the tested compositions. sanity.mjs tests transfer of CPU-calibrated"}
+{"type":"text","text":"packets on a synthetic matrix at production dimensions."}
+{"type":"break"}
+{"type":"text","text":"Offline verification checks SHA pins, rebuilds inputs and packets from"}
+{"type":"text","text":"their source, checks scores from recorded logits, and compares logged"}
+{"type":"text","text":"hashes and timing data. Only device replay can remeasure the GPU."}
+{"type":"text","text":"Never open or tune on a held-out test to reproduce development."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Native recreation"}
+{"type":"break"}
+{"type":"text","text":"Use the private runtime described by [v6](../inkling_warp_v6/REPLAY.md)."}
+{"type":"text","text":"The hooks read the gated projection inputs, final hidden feature and"}
+{"type":"text","text":"two logits. No PyTorch execution is used. Match the instrumented module"}
+{"type":"text","text":"digests exactly. Set MODEL to the approved local directory and WATCH_GPU_PID"}
+{"type":"text","text":"to the live provider's PID on the device. Only run inside an authorized"}
+{"type":"text","text":"idle window. Do not bypass the provider check. Work in disposable"}
+{"type":"text","text":"runtime copies with unused output paths."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"For each base pass stage the indicated script as run.mjs and its"}
+{"type":"text","text":"   matching .sha256 file as run.sha256, plus run.sh and the named input."}
+{"type":"text","text":"   The three stems are base (cases.json), conflict (conflict.json)"}
+{"type":"text","text":"   and deadline (deadline.json). Use bash run.sh base OUTPUT.jsonl."}
+{"type":"text","text":"   Files b2, c1 and d1 record the respective complete attempts. The"}
+{"type":"text","text":"   earlier b1 stopped when the service became active. Recompute with"}
+{"type":"text","text":"   python3 gate.py OUTPUT.jsonl TASK.json. The gate excludes b2 and c1."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Run bash bind.sh deadline.json d1.jsonl in a scratch copy of this"}
+{"type":"text","text":"   folder with v6 adjacent. It refuses an ineligible task and extracts"}
+{"type":"text","text":"   only fit keys and labels. Stage the files listed in run.sha256,"}
+{"type":"text","text":"   including curve.mjs, select.mjs, sin.bin, lift.wgsl and gpu.mjs."}
+{"type":"text","text":"   Use bash run.sh check OUTPUT.jsonl. A different model hash, buffer"}
+{"type":"text","text":"   layout or initial weight digest fails before editing."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"For the additional comparisons use bash build-controls.sh, stage"}
+{"type":"text","text":"   controls.sha256 and its dependencies, and run"}
+{"type":"text","text":"   bash controls.sh prompt OUTPUT.jsonl. The adapter is constructed"}
+{"type":"text","text":"   locally. Its URL is a placeholder consumed by the local byte reader."}
+{"type":"text","text":"   Outbound fetch is disabled."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"On interruptions keep the partial record. Set SKIP only to the"}
+{"type":"text","text":"   count of fully completed trials when resuming under identical hashes."}
+{"type":"text","text":"   A completion requires a verified reversal and smoke replay."}
+{"type":"text","text":"   Compare the resulting receipts in order with report.py and"}
+{"type":"text","text":"   control_score.py as in verify.sh. Never mix predictions across"}
+{"type":"text","text":"   partial trials. Only the prepared specialist is run. No selector"}
+{"type":"text","text":"   chooses which specialist to use or revises itself here."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Supplemental runner logging limitation"}
+{"type":"break"}
+{"type":"text","text":"The shared header logs the SHA of run.mjs literally, including when"}
+{"type":"text","text":"controls.mjs is the entry point. This was caught during loading. We"}
+{"type":"text","text":"retained the original script and log. The controls.sh entry point ran"}
+{"type":"text","text":"sha256sum --strict -c controls.sha256 before model open. For each such"}
+{"type":"text","text":"run we also recorded the 19 validation lines, both script hashes and"}
+{"type":"text","text":"the command of the running study process in a separate .pin file."}
+{"type":"text","text":"The supplemental scorer requires this file. The open record alone"}
+{"type":"text","text":"cannot identify the supplemental entry point. Stage run.mjs alongside"}
+{"type":"text","text":"controls.mjs on a device replay."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Context reuse"}
+{"type":"break"}
+{"type":"text","text":"The last diagnostic uses the same private generation-context hook"}
+{"type":"text","text":"as v5, pinned in cache-run.sha256. Run bash cache-build.sh in a"}
+{"type":"text","text":"scratch copy, check those hashes and stage the file and all listed"}
+{"type":"text","text":"dependencies. Run bash cache-run.sh prompt OUTPUT.jsonl once on an"}
+{"type":"text","text":"idle host with the guard active. Use python3 cache_score.py OUTPUT.jsonl"}
+{"type":"text","text":"with the archived alt2.jsonl present. Each context is restricted to"}
+{"type":"text","text":"a verified prompt prefix. The same single user message contains"}
+{"type":"text","text":"examples and the question. Each new set of demonstrations opens a"}
+{"type":"text","text":"fresh context. Do not equate the API's allocatedBytes with total GPU"}
+{"type":"text","text":"memory. The comparison excludes loading, hook setup and request resets."}

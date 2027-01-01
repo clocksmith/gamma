@@ -1,0 +1,18 @@
+{"type":"document","version":1,"sha256":"99591aa4cc87e373be1e6465daa3f35def7b92c990cf2dcaa7d5f8a501ccf85e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Run output archive"}
+{"type":"break"}
+{"type":"text","text":"Raw output from finished runs lives on the mesh SSD, not in Git. Summaries, scripts, small results and every file that code names stay here."}
+{"type":"break"}
+{"type":"text","text":"On December 23, 2026, 2,322 raw files (8.0 GB) left `projects/enwiki9/results`, `projects/distillation/translation/runs` and"}
+{"type":"text","text":"`projects/embeddinggemma_subsets`. A run folder that any script, test, workflow or data file names was kept whole."}
+{"type":"break"}
+{"type":"text","text":"Get files back with their original paths:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"git archive --remote=orin:/mnt/storage/deco-archive/git-mirrors/gamma.git before-cleanup-20261223 <path> | tar -x"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"List what was there","space":" ","value":"`git ls-tree -r --name-only c0ae8e63f <path>`. GitHub also keeps every file at commit `c0ae8e63f`."}
+{"type":"break"}
+{"type":"text","text":"The mirror holds the whole repository. It passed `git fsck --full`, and 40 random files were restored and matched."}
+{"type":"text","text":"An older set of 25 files has [its own catalog](../projects/enwiki9/docs/archive-maintenance/README.md)."}

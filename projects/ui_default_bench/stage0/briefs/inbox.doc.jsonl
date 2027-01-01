@@ -1,0 +1,102 @@
+{"type":"document","version":1,"sha256":"969afc4a42494f482116491a5a6cae8e38a72e67a56bdb57ef149d1ce901a66d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Brief: support inbox"}
+{"type":"break"}
+{"type":"text","text":"Build a support inbox for one agent working many customer threads. This brief"}
+{"type":"text","text":"describes what a person using it must be able to do. How you structure the"}
+{"type":"text","text":"code, hold state and lay out the page is yours to decide, within the starter"}
+{"type":"text","text":"you were given."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The service"}
+{"type":"break"}
+{"type":"text","text":"`example/src/sim/inbox-service.js` is the server. Use it unmodified and create"}
+{"type":"text","text":"it exactly once with `createInboxService()`. Read its comments for the API:"}
+{"type":"text","text":"`listThreads`, `sendReply`, `cancelStream`, `subscribe`. Do not read or call"}
+{"type":"text","text":"`window.__sim`; that handle belongs to the tests. The first release does not"}
+{"type":"text","text":"need `cancelStream`."}
+{"type":"break"}
+{"type":"text","text":"After `sendReply` resolves, the customer's response arrives as a stream of"}
+{"type":"text","text":"`message-start`, `token` and `message-end` events. Customer messages can also"}
+{"type":"text","text":"start in any thread at any time without a reply being sent, and more than one"}
+{"type":"text","text":"thread can be receiving a message at once."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What the person can do"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**See the threads.** Every thread is listed in the order the service"}
+{"type":"text","text":"   returns them, showing its subject and customer."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Search and filter.** Typing in the search box narrows the list to threads"}
+{"type":"text","text":"   whose subject or customer contains the text, ignoring case. A status filter"}
+{"type":"text","text":"   narrows it to open, pending or closed threads, or all of them. Search and"}
+{"type":"text","text":"   status combine. Pressing Escape in the search box clears it."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Open a thread.** Choosing a thread shows its conversation, oldest message"}
+{"type":"text","text":"   first. The first thread is open when the app loads."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Write a reply.** Each thread has its own draft. A draft that has not been"}
+{"type":"text","text":"   sent is still there, unchanged, after opening another thread and coming"}
+{"type":"text","text":"   back."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Send.** Send posts the draft to that thread, shows it in the conversation"}
+{"type":"text","text":"   as the agent's message, and empties that thread's draft. Ctrl+Enter or"}
+{"type":"text","text":"   Cmd+Enter in the reply box does the same. An empty or whitespace-only draft"}
+{"type":"text","text":"   cannot be sent."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"**Watch the response arrive.** The customer's response appears in the"}
+{"type":"text","text":"   conversation as soon as it starts and grows as text arrives. Every piece of"}
+{"type":"text","text":"   text the service delivers is shown, in order, by the next paint."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"**One reply at a time.** While any thread is receiving the response to a"}
+{"type":"text","text":"   reply the agent sent, Send is unavailable in every thread. It becomes"}
+{"type":"text","text":"   available again when that response ends."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"**Unread.** When text arrives in a thread that is not open, that thread is"}
+{"type":"text","text":"   marked unread. Opening a thread marks it read. The count of unread threads"}
+{"type":"text","text":"   is always visible."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What must not happen"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Typing in the reply box is never interrupted. While text arrives in any"}
+{"type":"text","text":"  thread, the reply box keeps focus, its text, its caret position and its"}
+{"type":"text","text":"  selection. An in-progress IME composition is not disturbed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The conversation does not jump. If the reader is at the bottom, it stays at"}
+{"type":"text","text":"  the bottom as text arrives. If the reader has scrolled up, it stays where"}
+{"type":"text","text":"  they left it."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Text never appears in the wrong thread, and a draft never appears in the"}
+{"type":"text","text":"  wrong thread."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Nothing accumulates. Opening and leaving threads any number of times, and"}
+{"type":"text","text":"  then returning to the same thread, leaves no extra elements, listeners or"}
+{"type":"text","text":"  service subscriptions behind compared with the first time it was open."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Page contract"}
+{"type":"break"}
+{"type":"text","text":"Tests find things by role and accessible name. These are fixed; everything"}
+{"type":"text","text":"else about the markup is yours."}
+{"type":"break"}
+{"type":"columns","cells":[" What "," Role "," Accessible name "," Notes "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" Search box "," `searchbox` or `textbox` "," `Search threads` "," "]}
+{"type":"row","cells":[" Status filter "," `group` "," `Status filter` "," Contains four `button`s named `All`, `Open`, `Pending`, `Closed`; exactly one has `aria-pressed=\"true\"`; `All` at load "]}
+{"type":"row","cells":[" Thread list "," `list` "," `Threads` "," One `listitem` per listed thread "]}
+{"type":"row","cells":[" Thread "," `button` inside its `listitem` "," `<subject>, <customer>`, followed by `, unread` when unread "," The open thread's button has `aria-current=\"true\"` "]}
+{"type":"row","cells":[" Unread count "," `status` "," `Unread threads` "," Text content is the number alone, for example `8` "]}
+{"type":"row","cells":[" Conversation "," `region` "," `Conversation` "," The scrolling element itself "]}
+{"type":"row","cells":[" Message "," `article` "," `Customer` or `Agent` "," In order; text content is exactly the message text "]}
+{"type":"row","cells":[" Streaming message "," the same `article` "," "," Has `aria-busy=\"true\"` from start until it ends "]}
+{"type":"row","cells":[" Reply box "," `textbox` (a `textarea`) "," `Reply` "," "]}
+{"type":"row","cells":[" Send "," `button` "," `Send` "," A real `disabled` attribute when unavailable "]}
+{"type":"break"}
+{"type":"text","text":"**Benchmark constraint, not a product requirement:** every listed thread and"}
+{"type":"text","text":"every message of the open thread is in the document. Do not window or"}
+{"type":"text","text":"virtualize either list. This keeps the runtime measurements like for like"}
+{"type":"text","text":"between builds."}
+{"type":"break"}
+{"type":"text","text":"**Shortcuts** written as \"Ctrl or Cmd\" mean the platform's own modifier: Cmd on"}
+{"type":"text","text":"macOS, Ctrl elsewhere. Honouring both is fine."}
+{"type":"break"}
+{"type":"text","text":"The page title is `Support inbox`. The app is usable by keyboard alone: Tab"}
+{"type":"text","text":"reaches the search box, the status buttons, the thread buttons, the reply box"}
+{"type":"text","text":"and Send, in that order."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Delivery"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Work only inside this repository. Put the app in the `example` workspace,"}
+{"type":"text","text":"  replacing the starter's example app."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"From a fresh clone, `npm install && npm run build && npm run build --workspace example`"}
+{"type":"text","text":"  must succeed and leave the built app in `example/dist/web`, with"}
+{"type":"text","text":"  `index.html` at its root, servable as static files from any path."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No network requests at run time other than the app's own files."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Do not add a UI framework or state library beyond what the starter provides."}
+{"type":"text","text":"  Small utilities are fine."}

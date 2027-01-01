@@ -2,7 +2,7 @@
 
 The same report required opposite decisions for two people. To complete a pair Inkling had to answer **both** questions correctly. Allocating two components each to the recurrent query and attention output, plus four to the final attention output, completed **1/16 pairs** on the two-subject exactly-two development cases. The unedited model also completed one. Marking the two subjects in the text and fitting a simple classifier completed eight.
 
-[Fixed question and thresholds](PLAN.md) · [Results and changed cases](TABLES.md) · [Full decision data](records/eval.jsonl) · [Reproduction](REPLAY.md)
+[Fixed question and thresholds](PLAN.doc.jsonl) · [Results and changed cases](TABLES.doc.jsonl) · [Full decision data](records/eval.jsonl) · [Reproduction](REPLAY.doc.jsonl)
 
 | Condition | Correct /32 | Ordered /16 | Both correct /16 |
 |---|---:|---:|---:|

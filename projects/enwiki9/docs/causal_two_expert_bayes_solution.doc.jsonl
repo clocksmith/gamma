@@ -1,0 +1,46 @@
+{"type":"document","version":1,"sha256":"3b2b825841d9a6d2c73142089f4993d3d80e443997af37254c96bc2d31162a8f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"BX-1 Solution: Causal Two-Expert Bayes Switching"}
+{"type":"break"}
+{"type":"text","text":"Let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"A_t=(1-\\pi)\\prod_{s<t}P_{p_s}(y_s),\\qquad"}
+{"type":"text","text":"B_t=\\pi\\prod_{s<t}P_{r_s}(y_s)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The posterior weight of expert 2 is \\(w_t=B_t/(A_t+B_t)\\), so the next"}
+{"type":"text","text":"mixture probability is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"q_t=(1-w_t)p_t+w_t r_t."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"After observing \\(y_t\\), Bayes' rule gives"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"w_{t+1}="}
+{"type":"text","text":"\\frac{w_tP_{r_t}(y_t)}"}
+{"type":"text","text":"{(1-w_t)P_{p_t}(y_t)+w_tP_{r_t}(y_t)}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Multiplying the conditional mixture probabilities telescopes to"}
+{"type":"text","text":"\\(A_{n+1}+B_{n+1}\\). Since this sum is at least either summand,"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"-\\log_2(A_{n+1}+B_{n+1})"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\min\\left("}
+{"type":"text","text":"L_p-\\log_2(1-\\pi),"}
+{"type":"text","text":"L_r-\\log_2\\pi"}
+{"type":"text","text":"\\right)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For a decoder-visible partition, factor the sequence likelihood by state and"}
+{"type":"text","text":"apply the same proof to every state subsequence. The regret constants add once"}
+{"type":"text","text":"for each visited state."}
+{"type":"break"}
+{"type":"text","text":"If probabilities and posterior weights use fixed integer arithmetic, both"}
+{"type":"text","text":"sides still agree by induction because prediction precedes truth and the"}
+{"type":"text","text":"posterior update follows it. Rounding perturbs the real mixture identity, so"}
+{"type":"text","text":"the displayed ideal bound is not automatically exact for that implementation."}
+{"type":"text","text":"An exact range-coder replay supplies the constructive compression verdict."}

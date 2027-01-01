@@ -1,0 +1,52 @@
+{"type":"document","version":1,"sha256":"17f80bd98e747e436d4ec649c2b133a8432e3bdf406bf8b2655031313cda7162","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP Dictionary-Boundary Class Marginal QM0"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_dictionary_boundary_class_marginal_qm0_v1`"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen archive-neutral full-distribution screen; zero score credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Can the already-counted NNCP dictionary define a causal symbol-class marginal"}
+{"type":"text","text":"that predicts information absent from NNCP's exact symbol distribution?"}
+{"type":"break"}
+{"type":"text","text":"The screen uses the receipt-bound opening `10,000`-symbol full-distribution"}
+{"type":"text","text":"trace.  It does not condition on the unknown target class.  For every symbol"}
+{"type":"text","text":"expansion, the decoder derives one class from:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"category(first expansion byte)"}
+{"type":"code","text":"category(last expansion byte)"}
+{"type":"code","text":"ceil(log2(expansion length))"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The six byte categories are ASCII letter, digit, whitespace, selected"}
+{"type":"text","text":"punctuation, control/non-ASCII, and other ASCII.  Rounded unused vocabulary"}
+{"type":"text","text":"leaves receive distinct dummy classes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Legal model"}
+{"type":"break"}
+{"type":"text","text":"For NNCP probability `B(s)`, class mass `B(c)`, last-32 same-stream class count"}
+{"type":"text","text":"`n(c)`, and window population `N`, define:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"D(s) = ((n(c(s)) + 16 B(c(s))) / (N + 16)) * B(s) / B(c(s))"}
+{"type":"code","text":"P(s) = (16 B(s) + D(s)) / 17"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Thus the class marginal adapts while NNCP's exact conditional distribution"}
+{"type":"text","text":"inside the class is preserved.  Counts update only after truth.  The matched"}
+{"type":"text","text":"control rotates the complete symbol-to-class map by 37 IDs while preserving"}
+{"type":"text","text":"the same probability formula and state capacity."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gate"}
+{"type":"break"}
+{"type":"text","text":"Require at least `250` ideal bytes over exact NNCP on `10,000` symbols,"}
+{"type":"text","text":"positive chronological thirds, and at least `100` bytes over the rotated-map"}
+{"type":"text","text":"control.  Compressed diagnostic source must not exceed `65,536` bytes."}
+{"type":"break"}
+{"type":"text","text":"A pass authorizes one independently terminated native same-object gate that"}
+{"type":"text","text":"computes class masses directly from NNCP's full probability table.  A miss"}
+{"type":"text","text":"retires this exact boundary-class definition, last-32 marginal, concentrations,"}
+{"type":"text","text":"and rotated control without class, window, or prior sweeps.  This screen cannot"}
+{"type":"text","text":"inherit an NNCP archive, package, forecast, eligibility, or score claim."}

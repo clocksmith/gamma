@@ -1,0 +1,221 @@
+{"type":"document","version":1,"sha256":"4667d6767b69c82505888ae03c31c0bd13ce44cc7c17cfd0b208d31acd509317","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Atlas-Clockwork Seal Solution and Version Policy"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"canonical policy for mathematical examination versions, submissions,"}
+{"type":"text","text":"reviews, errata, and Seal-transfer decisions."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Separation of artifacts"}
+{"type":"break"}
+{"type":"text","text":"The following are distinct artifacts and must never be silently merged:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Problem version:** the exact mathematical text presented to a solver."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Raw submission:** the solver's exact answer as received."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Mathematical review:** the organizer's assessment of correctness."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Transfer review:** whether the result satisfies a private Seal antecedent."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Canonical exposition:** an optional edited proof prepared after review."}
+{"type":"break"}
+{"type":"text","text":"Editorial improvements belong in a canonical exposition or a later problem"}
+{"type":"text","text":"version. They must not overwrite a raw submission."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Submission intake"}
+{"type":"break"}
+{"type":"text","text":"Every submission receives a stable identifier of the form:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"ACS-<problem>-<UTC basic timestamp>-<submission hash prefix>"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The intake receipt must record:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"UTC receipt time in RFC 3339 form;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"solver identity or `unattributed`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"problem identifier;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact problem-version label;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"SHA-256 of the exact problem text;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"path and SHA-256 of the raw submission;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"source-bound Gamma commit when known;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"intake and review status;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"mathematical outcome;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Seal-transfer outcome."}
+{"type":"break"}
+{"type":"text","text":"The raw submission becomes immutable when its receipt is created. A corrected"}
+{"type":"text","text":"solver answer is a new submission with a new identifier, timestamp, and hash."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Timestamping and priority"}
+{"type":"break"}
+{"type":"text","text":"UTC plus SHA-256 is the canonical local receipt. A Git commit records repository"}
+{"type":"text","text":"history but is not the sole provenance mechanism."}
+{"type":"break"}
+{"type":"text","text":"For public priority or a released examination:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Publish the problem-version and submission hashes."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Create a signed Git tag or immutable GitHub release."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Preserve any external timestamp or release identifier in the receipt."}
+{"type":"break"}
+{"type":"text","text":"Changing whitespace changes the artifact hash and therefore creates a different"}
+{"type":"text","text":"artifact, even when the mathematics appears unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Problem-set versions"}
+{"type":"break"}
+{"type":"text","text":"Problem versions use labels such as:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"ACS-MATH-DRAFT-1"}
+{"type":"code","text":"ACS-MATH-1"}
+{"type":"code","text":"ACS-MATH-2"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"`DRAFT` versions may be reviewed, but any exact draft given to a solver is"}
+{"type":"text","text":"frozen for that submission by its hash."}
+{"type":"break"}
+{"type":"text","text":"A non-draft version is immutable after publication. Changes are handled as"}
+{"type":"text","text":"follows:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Typographical clarification with no semantic effect: publish an erratum"}
+{"type":"text","text":"  linked to the original version."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Changed quantifier, hypothesis, conclusion, bound, grading condition, or"}
+{"type":"text","text":"  computational model: issue a new version."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Private Seal antecedent or adapter change: issue a new Seal binding version;"}
+{"type":"text","text":"  do not silently change the public theorem's claimed transfer."}
+{"type":"break"}
+{"type":"text","text":"Every new version must have a changelog entry, exact hash, release state, and"}
+{"type":"text","text":"independent binding decision."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Grading"}
+{"type":"break"}
+{"type":"text","text":"A submission is graded only against the exact problem hash in its receipt."}
+{"type":"break"}
+{"type":"text","text":"Allowed mathematical outcomes are:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"RECEIVED"}
+{"type":"code","text":"UNDER_REVIEW"}
+{"type":"code","text":"COMPLETE"}
+{"type":"code","text":"INCOMPLETE"}
+{"type":"code","text":"CORRECT_COUNTEREXAMPLE"}
+{"type":"code","text":"INCORRECT"}
+{"type":"code","text":"SUPERSEDED"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"When a problem explicitly permits proof or disproof, a rigorous counterexample"}
+{"type":"text","text":"is a complete mathematical result. When a required assertion is false but the"}
+{"type":"text","text":"problem does not permit disproof, the review records the counterexample and a"}
+{"type":"text","text":"specification defect; it must not pretend the false assertion was proved."}
+{"type":"break"}
+{"type":"text","text":"`COMPLETE` is a mathematical judgment only. It does not imply a Seal pass,"}
+{"type":"text","text":"compression gain, target score, or prize eligibility."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"6. Errata and evolution"}
+{"type":"break"}
+{"type":"text","text":"An error discovered by a solution must be handled fail-closed:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Preserve the original problem and submission."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Record the exact defect in the review."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Add an erratum to the version ledger."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Decide whether the correction is semantic."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"If semantic, create a new problem version."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Rebuild or re-audit every affected private binding."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Grade the original submission under the original text."}
+{"type":"break"}
+{"type":"text","text":"Historical versions and their solutions remain available for audit. They are"}
+{"type":"text","text":"never rewritten to make later reasoning appear contemporaneous."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"7. Seal transfer"}
+{"type":"break"}
+{"type":"text","text":"Each mathematically accepted solution receives an independent transfer outcome:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"NO_ROUTE"}
+{"type":"code","text":"ALGEBRA_ONLY"}
+{"type":"code","text":"ANTECEDENT_PARTIAL"}
+{"type":"code","text":"ANTECEDENT_SATISFIED"}
+{"type":"code","text":"TRANSFER_VERIFIED"}
+{"type":"code","text":"BOUND_PASS"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The progression is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"mathematical result"}
+{"type":"code","text":"  -> extraction memorandum"}
+{"type":"code","text":"  -> target-bearing antecedent"}
+{"type":"code","text":"  -> frozen application map"}
+{"type":"code","text":"  -> exact adapter and verifier"}
+{"type":"code","text":"  -> score, reversibility, runtime, and memory receipts"}
+{"type":"code","text":"  -> Seal binding decision"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"No mathematical elegance, asymptotic existence theorem, oracle saving, proxy"}
+{"type":"text","text":"score, or projected score receives Seal credit without the required"}
+{"type":"text","text":"constructive transfer artifacts."}
+{"type":"break"}
+{"type":"text","text":"For Problem D specifically, parity separation alone is `ALGEBRA_ONLY`."}
+{"type":"text","text":"Binding requires at least a low-rank energy on the hidden application,"}
+{"type":"text","text":"constructive bounded reconstruction, complete coding accounting, and eligible"}
+{"type":"text","text":"resource receipts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"7.1 Post-solution extraction"}
+{"type":"break"}
+{"type":"text","text":"After a problem is mathematically `COMPLETE`, do not enlarge or replace it"}
+{"type":"text","text":"merely because its hidden antecedent is absent. First produce an extraction"}
+{"type":"text","text":"memorandum containing:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The exact theorem conclusions now available to the organizer."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"The canonical finite witness or construction licensed by those conclusions."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Every hidden antecedent not supplied by the theorem."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"The exact experiment or certificate that can establish each antecedent."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"A fail-closed transfer status and zero score credit until all antecedents"}
+{"type":"text","text":"   are satisfied."}
+{"type":"break"}
+{"type":"text","text":"A new public problem is justified only when transfer is blocked by a genuinely"}
+{"type":"text","text":"unknown mathematical proposition whose proof would discharge a frozen"}
+{"type":"text","text":"antecedent. Missing data, missing implementation, negative compression,"}
+{"type":"text","text":"unmeasured runtime, unavailable teachers, and absent full-corpus receipts are"}
+{"type":"text","text":"organizer obligations, not new pencil-and-paper questions."}
+{"type":"break"}
+{"type":"text","text":"The organizer must never ask a solver to rediscover a compressor by disguising"}
+{"type":"text","text":"an empirical search problem as a theorem. A target-bearing route must identify"}
+{"type":"text","text":"the hidden finite instance and prove the conditional reduction before solver"}
+{"type":"text","text":"distribution."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"8. Disclosure"}
+{"type":"break"}
+{"type":"text","text":"The public problem may be distributed only when its applicable Seal policy"}
+{"type":"text","text":"allows distribution. Raw solutions may remain private during an active"}
+{"type":"text","text":"examination, but their hashes and receipt times may be published for priority."}
+{"type":"break"}
+{"type":"text","text":"Organizer reviews, private antecedents, adapters, hidden instances, and transfer"}
+{"type":"text","text":"manifests are not solver instructions unless explicitly released."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"9. Canonical storage"}
+{"type":"break"}
+{"type":"text","text":"New material should use:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"docs/atlas_clockwork_seal/"}
+{"type":"code","text":"  CHANGELOG.md"}
+{"type":"code","text":"  versions/<version>/"}
+{"type":"code","text":"  solutions/<problem>/<submission-id>/"}
+{"type":"code","text":"    submission.md"}
+{"type":"code","text":"    receipt.json"}
+{"type":"code","text":"    review.md"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Existing flat files remain valid when a receipt records their exact path and"}
+{"type":"text","text":"hash. They may be moved only in a source-history-preserving change; their"}
+{"type":"text","text":"contents must not be altered during migration."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"10. Current policy application"}
+{"type":"break"}
+{"type":"text","text":"The first registered artifact under this policy is the Problem D solution"}
+{"type":"text","text":"received on 2026-07-26. It is bound to the exact"}
+{"type":"text","text":"`atlas_clockwork_seal_problem_set.md` hash recorded in its receipt."}
+{"type":"break"}
+{"type":"text","text":"Its mathematical status is `COMPLETE` with two specification corrections. Its"}
+{"type":"text","text":"Seal-transfer status is `ALGEBRA_ONLY`, and it receives zero compression-score"}
+{"type":"text","text":"credit."}
+{"type":"break"}
+{"type":"text","text":"The combined Problems A-C submission is also registered. Problems A and B are"}
+{"type":"text","text":"`COMPLETE`; Problem C is `COMPLETE` under the solver-confirmed C1"}
+{"type":"text","text":"qualification. Their transfer states remain `ANTECEDENT_PARTIAL`,"}
+{"type":"text","text":"`ALGEBRA_ONLY`, and `ANTECEDENT_PARTIAL`, respectively."}

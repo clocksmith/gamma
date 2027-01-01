@@ -1,0 +1,33 @@
+{"type":"document","version":1,"sha256":"5a7dab5474b8f8793d700755cef6af02645a98e165ddffffe62a0ca4386c1f5e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Reading the evidence separately"}
+{"type":"break"}
+{"type":"text","text":"The unedited Q16 model answers the same fixed list of factual questions about every case in a task. A Boolean function combines the answers. Every result below is developmental."}
+{"type":"break"}
+{"type":"columns","cells":[" Task "," Raw / 32 "," Decomposed / 32 "," Raw pairs / 16 "," Decomposed pairs / 16 "," Four-shot pairs "," Eight-shot pairs "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:","---:","---:"]}
+{"type":"row","cells":[" S1 "," 19 "," 22 "," 5 "," 8 "," 5 "," 14 "]}
+{"type":"row","cells":[" S2 "," 18 "," 24 "," 3 "," 9 "," 2 "," 5 "]}
+{"type":"row","cells":[" S3 "," 23 "," 25 "," 7 "," 9 "," 15 "," 16 "]}
+{"type":"row","cells":[" S4 "," 16 "," 14 "," 0 "," 1 "," 4 "," 4 "]}
+{"type":"break"}
+{"type":"field","key":"Tasks with at least three extra complete pairs versus Q16","space":" ","value":"2"}
+{"type":"break"}
+{"type":"text","text":"Control passed."}
+{"type":"break"}
+{"type":"columns","cells":[" Task "," Errors per factual question / 32 "," All facts correct / 32 "," Right decision despite errors "," Order / 16 "]}
+{"type":"alignment","cells":["---","---","---:","---:","---:"]}
+{"type":"row","cells":[" S1 "," 4, 6 "," 22 "," 0 "," 13 "]}
+{"type":"row","cells":[" S2 "," 0, 0, 5, 3 "," 24 "," 0 "," 15 "]}
+{"type":"row","cells":[" S3 "," 10, 2, 5 "," 20 "," 5 "," 13 "]}
+{"type":"row","cells":[" S4 "," 17, 16, 11, 4 "," 4 "," 10 "," 8 "]}
+{"type":"break"}
+{"type":"text","text":"Question order follows [the frozen prompts](infer.py). Ordering uses the gap between the highest scoring YES and NO fact assignments. Exact decisions use individual fact signs."}
+{"type":"break"}
+{"type":"columns","cells":[" Task "," Questions "," Input tokens "," CPU prefix nodes "," Direct CPU seconds "," Decomposed CPU seconds "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:","---:"]}
+{"type":"row","cells":[" S1 "," 64 "," 5,340 "," 1,742 "," 32.87 "," 85.43 "]}
+{"type":"row","cells":[" S2 "," 128 "," 10,068 "," 2,346 "," 27.52 "," 110.27 "]}
+{"type":"row","cells":[" S3 "," 96 "," 7,763 "," 2,314 "," 25.79 "," 108.85 "]}
+{"type":"row","cells":[" S4 "," 128 "," 12,780 "," 5,488 "," 27.17 "," 256.20 "]}
+{"type":"break"}
+{"type":"text","text":"These sequential CPU runs share identical prompt prefixes inside a batch. The cost includes model evaluation and excludes setup, tokenization and offline rule evaluation. It is unsuitable for a claim about live serving."}

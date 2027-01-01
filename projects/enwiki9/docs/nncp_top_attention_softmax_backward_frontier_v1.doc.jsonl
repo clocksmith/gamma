@@ -1,0 +1,107 @@
+{"type":"document","version":1,"sha256":"cc3d00af9347433c69ea0474faa39f63e456440244f94d05b001d273c346e38f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP Top-Attention Softmax-Backward Frontier v1"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Claim boundary"}
+{"type":"break"}
+{"type":"text","text":"This document prepares two zero-credit arithmetic gates after"}
+{"type":"text","text":"`nncp_open_top_attention_value_transpose_64_q0_v1`. Neither gate is an open"}
+{"type":"text","text":"predictor, compressor, archive improvement, or Hutter Prize result."}
+{"type":"break"}
+{"type":"text","text":"The frozen dP gate establishes only:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Y  = P V"}
+{"type":"code","text":"dP = dY V^T"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The next backward edge is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"row_dot = sum_k P_k * dP_k"}
+{"type":"code","text":"dS_k    = P_k * (dP_k - row_dot)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"where `S` is the masked/scaled attention-score tensor immediately supplied to"}
+{"type":"text","text":"`nc_soft_max`, and each softmax row contains 320 keys."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gate A: source score-adjoint oracle"}
+{"type":"break"}
+{"type":"text","text":"Candidate:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"nncp_libnc_top_attention_softmax_input_adjoint_oracle_64_q0_v1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The source-only probe"}
+{"type":"text","text":"`tools/nncp_libnc_top_attention_softmax_input_adjoint_probe_q0.c` extends the"}
+{"type":"text","text":"existing top-attention identity-marker probe with `GAMMA_TOP_ATTN_SCORE`. The"}
+{"type":"text","text":"source patch must attach the score marker to `t0` immediately before this exact"}
+{"type":"text","text":"operation:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"c"}
+{"type":"code","text":"t1 = nc_soft_max(t0);"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The existing probability marker remains attached to `t1` immediately after the"}
+{"type":"text","text":"softmax, and the attended marker remains attached before `w_o`. No graph edge,"}
+{"type":"text","text":"value, shape, optimizer call, fixture byte, or update order may otherwise"}
+{"type":"text","text":"change."}
+{"type":"break"}
+{"type":"text","text":"For layer 19, block index 256, states 0 through 63, capture two independent"}
+{"type":"text","text":"complete executions of:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"score input       BF16, dimensions 320,1,8,32"}
+{"type":"code","text":"score adjoint     BF16, dimensions 320,1,8,32"}
+{"type":"code","text":"probability input BF16, dimensions 320,1,8,32"}
+{"type":"code","text":"probability adj.  BF16, dimensions 320,1,8,32"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Serialization is state-major, head-major, stream-major, key-major after the"}
+{"type":"text","text":"existing observed-axis assembly. Each complete population contains 5,242,880"}
+{"type":"text","text":"BF16 words. The score oracle passes only if both captures and manifests are"}
+{"type":"text","text":"byte-identical, every tensor is live, the non-probe fixture is unchanged, wrong"}
+{"type":"text","text":"layout controls mismatch, resource/cleanup guards pass, and no captured tensor"}
+{"type":"text","text":"is admitted to a codec package."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gate B: open softmax backward"}
+{"type":"break"}
+{"type":"text","text":"Candidate:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"nncp_open_top_attention_softmax_backward_64_q0_v1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Inputs are the exact open probability population, the exact open dP output from"}
+{"type":"text","text":"the preceding transpose gate, and Gate A's score-adjoint tensor used only as an"}
+{"type":"text","text":"independent comparator. The implementation must be LibNC-free and must bind the"}
+{"type":"text","text":"source operation order, BF16 widening/rounding points, row reduction order,"}
+{"type":"text","text":"thread count, FMA contraction behavior, and masked-key behavior before running."}
+{"type":"break"}
+{"type":"text","text":"Required controls:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"treatment       source-coordinate formula and reduction order"}
+{"type":"code","text":"key-reversed    reverse the 320-key row reduction; require mismatch"}
+{"type":"code","text":"wrong-layout    stream/head transposition; require mismatch"}
+{"type":"code","text":"sign-negated    negate dP; require mismatch"}
+{"type":"code","text":"replay          repeat complete treatment and controls byte-for-byte"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Promotion requires all 5,242,880 treatment BF16 words to match the independent"}
+{"type":"text","text":"score-adjoint comparator exactly, all controls to be live, no undeclared runtime"}
+{"type":"text","text":"dependency, complete source closure, and disk/RSS guards. Tolerance, coordinate"}
+{"type":"text","text":"repair, fitting to mismatches, LibNC execution in the open gate, and compression"}
+{"type":"text","text":"credit are forbidden."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Subsequent authorized arithmetic"}
+{"type":"break"}
+{"type":"text","text":"Only after exact dS parity may the campaign separately freeze:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"dQ = dS K / sqrt(128)"}
+{"type":"code","text":"dK = dS^T Q / sqrt(128)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Those gates require exact open Q/K tensors and independent source comparators."}
+{"type":"text","text":"They do not become authorized merely because dP or dS passes."}

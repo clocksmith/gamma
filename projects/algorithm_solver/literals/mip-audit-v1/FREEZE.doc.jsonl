@@ -1,0 +1,92 @@
+{"type":"document","version":1,"sha256":"31f01a448976f0d084a01ff376b3a99492d055b80344b66d9d6eb0f4ea01d9c0","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"mip-audit-v1: exact optima on dev-fit sub-instances vs the frozen local search"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"This is gamma-team board item 8's follow-up, item 9 (claude), goals 2a/2b. The owner's correction"}
+{"type":"text","text":"of 2026-10-23 says a search that reaches a local optimum does not show that better dictionaries"}
+{"type":"text","text":"or search methods cannot help. Every literal search in this program uses the same exact local"}
+{"type":"text","text":"search (matched80-v3 refill plus swaps and pairs, with the minify-control span proposer)."}
+{"type":"text","text":"[lagrange-select-v2](../lagrange-select-v2/README.md) left an uncertified gap of up to 18% at"}
+{"type":"text","text":"256 entries."}
+{"type":"break"}
+{"type":"text","text":"This audit measures that search's gap directly, on instances small enough to solve exactly. It"}
+{"type":"text","text":"answers whether conventional search has real headroom. That is also the owner's precondition"}
+{"type":"text","text":"before any learned scorer is considered; scorer training itself stays owner-gated."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Instances"}
+{"type":"break"}
+{"type":"text","text":"**Programs.** For each frozen size n ∈ {20, 30, 40}, six seeds each give the dev-fit subset"}
+{"type":"text","text":"`random.Random(seed).sample(dev_fit, n)`:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"n = 20: seeds 101–106;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"n = 30: seeds 201–206;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"n = 40: seeds 301–306."}
+{"type":"break"}
+{"type":"text","text":"The subsets come from [cost-decomposition-v1](../cost-decomposition-v1/contract.json)'s allowlist."}
+{"type":"text","text":"**Validation, the final held-out 100 and the protected 66 are never opened.**"}
+{"type":"break"}
+{"type":"text","text":"**Pre-freeze exposure.** Four dev-fit probes used seeds 1–4, and those seeds are excluded:"}
+{"type":"break"}
+{"type":"columns","cells":[" Programs "," Slots "," Exact optimum "," Local search "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" 20 "," 32 "," 2,239, proven in 9 s "," 2,342 "]}
+{"type":"row","cells":[" 40 "," 32 "," 4,860, proven in 158 s "," 5,069 "]}
+{"type":"row","cells":[" 80 "," 32 "," not solved in 900 s "," "]}
+{"type":"row","cells":[" 40 "," 160 "," not solved in 900 s "," "]}
+{"type":"break"}
+{"type":"text","text":"That is why the frozen sizes stop at 40, and why only the 32-slot budget is used."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms (per instance)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Exact (MILP).** Minimize total selections over the subset with the 96 fallback characters"}
+{"type":"text","text":"  plus at most B = 32 learned entries (the 128-entry codebook). Candidates are the subset's pool:"}
+{"type":"text","text":"  substrings of 2–32 characters shared by at least two subset programs, never a complete source or"}
+{"type":"text","text":"  solve body. Each program is a path flow, and each pool arc is linked to its entry's binary"}
+{"type":"text","text":"  choice. Once the choice is fixed the paths form an integral network flow, so only the entry"}
+{"type":"text","text":"  choices are integral. The solver is HiGHS through `scipy.optimize.milp` (scipy 1.18.1, in"}
+{"type":"text","text":"  `.venv_rocm`), with a 900 s limit. The status, objective, dual bound and gap are reported, and"}
+{"type":"text","text":"  the chosen dictionary is re-scored by exact canonical segmentation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Local search.** The frozen pipeline's procedure on the same subset at 128 entries:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"start from the fallback alphabet;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"greedy refill, shortlist 24;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"matched80-v3 exact local search with the minify-control neighborhood and chosen-span proposer;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"60,000 trials and a 1,800 s safety limit."}
+{"type":"break"}
+{"type":"text","text":"  Its proposals may be longer than 32 characters, up to 160 bytes, so its dictionary space is not a"}
+{"type":"text","text":"  subset of the MILP pool. The local search can therefore beat a pool optimum."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Measurement"}
+{"type":"break"}
+{"type":"text","text":"Per instance:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"pool size and arcs;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"MILP status, objective, dual bound, gap and time;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the exact re-score;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"local-search fit selections, trials, stop reason and time;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the relative search gap (local search − optimum) / optimum, for proven optima;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"subset IDs and dictionary hashes."}
+{"type":"break"}
+{"type":"field","key":"Per size","space":" ","value":"the median and range of the gap, and the number solved. Dictionaries stay private."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**M-a:** at least 15 of the 18 instances solve to proven optimality within 900 s."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**M-b:** in every solved instance, local search is at or above the pool optimum."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**M-c:** the median relative gap is at least 3% at every size."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**M-d:** the median gap at n = 40 is at least the median at n = 20."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Interpretation rule (frozen)"}
+{"type":"break"}
+{"type":"text","text":"The outcome follows from the median gap at every size:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**At least 3%:** conventional-search headroom is shown for this representation on these"}
+{"type":"text","text":"  sub-instances. The next proposal is an exact large-neighbourhood search on the full problem, and"}
+{"type":"text","text":"  the scorer precondition is met in principle. Training still needs owner approval."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Below 1%:** the local search is near-optimal at this scale."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Between 1% and 3%:** inconclusive."}
+{"type":"break"}
+{"type":"text","text":"Sub-instance capacity ratios (32 slots for 20–40 programs) differ from the full problem's (32 or"}
+{"type":"text","text":"160 for 300), and that is stated with any conclusion. Nothing here touches M1, BITS or"}
+{"type":"text","text":"validation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Run"}
+{"type":"break"}
+{"type":"text","text":"Six worker processes with two threads each, PYTHONHASHSEED=0. No source execution."}

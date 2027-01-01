@@ -16,7 +16,7 @@ ownership independently of institution.
 - The supported box inventory is included in the complete
   [rulebook](../dist/docs/core-rules.md). An internal
   [inventory extract](../dist/review/docs/component-inventory.md) selects that same
-  `inventory` section of [rules.md](../rules.md). It separates Default
+  `inventory` section of [rules.md](../rules.doc.jsonl). It separates Default
   requirements and deferred content. Edit the rulebook or
   its referenced component records, then build; there is no second authored inventory here.
 - `governance-tracks.md` specifies the printed cube-track panel for the

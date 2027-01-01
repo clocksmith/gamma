@@ -6,7 +6,7 @@ capacity and actual owner count, its charge is no greater than either
 predecessor. Budgets below the forced-owner floor remain empty, with null
 numerical rows.
 
-The [proof and scope](DRAFT.md), [tiny implementation](proof.py) and
+The [proof and scope](DRAFT.doc.jsonl), [tiny implementation](proof.py) and
 [exhaustive tests](test_proof.py) establish the combination. A coverable tiny
 example at its minimum feasible owner budget gives charges20/20/17 and lower
 bounds4/4/7 for61/63/68. A zero-valued mandatory slot still consumes capacity.
@@ -14,7 +14,7 @@ This uses general supplied q, not reconstructed corpus q53; it is not an
 attainment, corpus, M1 or current-best result.
 
 Six focused tests passed0.145seconds; compile/import passed. Root and an
-independent reviewer found no blocker; see [review](REVIEW.md). No ancestor
+independent reviewer found no blocker; see [review](REVIEW.doc.jsonl). No ancestor
 file changed. No private input, scalable kernel, measurement or execution
 contract is authorized by this theorem record. Component intent is preserved;
 admission, qualification and publication boundaries are unchanged.
@@ -22,7 +22,7 @@ admission, qualification and publication boundaries are unchanged.
 
 ## 2026-10-24 original-fit prelaunch implementation
 
-The separate [freeze](FREEZE.md) implements the approved [design](DRAFT-NEXT.md).
+The separate [freeze](FREEZE.doc.jsonl) implements the approved [design](DRAFT-NEXT.doc.jsonl).
 Fresh unchanged63 graph replay and56 shared coverage feed two independent
 61 allocations: the original prefixes and the priced prefixes. Every defined
 68 row is compared against61,63 and their pointwise maximum. The original nine
@@ -39,7 +39,7 @@ review precede exact activation and any private68 input.
 
 ## 2026-10-24 original-fit result: interior gains, positive range unchanged
 
-The [frozen run](FREEZE.md) and independent replay accepted. Required owner
+The [frozen run](FREEZE.doc.jsonl) and independent replay accepted. Required owner
 slots inside priced prefixes improve on the pointwise maximum of61 and63 at
 12 budgets for R (k18–29) and16 for naming (k12–27), in both raw and rounded
 arithmetic. This is a real combination gain, beyond selecting the stronger
@@ -70,7 +70,7 @@ clocks were54.689916/119.693055seconds. Production workers took53.692125 and
 119.054056seconds with826708/808540KiB. Peaks are per process. All128 code,
 23 runtime and37 public pins remained unchanged.
 
-The byte-exact [result](evidence/results.json), [report](evidence/REPORT.md),
+The byte-exact [result](evidence/results.json), [report](evidence/REPORT.doc.jsonl),
 [production supervisor](evidence/production-supervisor.json) and
 [report supervisor](evidence/report-supervisor.json) retain the complete curves.
 Result SHA256:

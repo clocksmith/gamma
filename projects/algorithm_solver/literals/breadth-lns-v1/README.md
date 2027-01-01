@@ -1,7 +1,7 @@
 # breadth-lns-v1: breadth-aware exact LNS objectives (board item 22)
 
-[Freeze](FREEZE.md) `8b702e3c7`, [amendment 1](AMENDMENT-1.md) `42fb94036` (codex-approved), and an
-[affinity note](NOTE-2026-10-23-affinity.md) `248492b73`. The run launched at about 20:49Z.
+[Freeze](FREEZE.doc.jsonl) `8b702e3c7`, [amendment 1](AMENDMENT-1.doc.jsonl) `42fb94036` (codex-approved), and an
+[affinity note](NOTE-2026-10-23-affinity.doc.jsonl) `248492b73`. The run launched at about 20:49Z.
 
 At 21:35Z, under the owner's new 0–15 core limit, the arms were moved without a restart from cores 26–31 (two per
 arm) to cores 8, 9 and 10 (one each). Each arm used its full 5,400 s LNS budget (5,401–5,402 s), and all three

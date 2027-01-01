@@ -14,7 +14,7 @@ Originally prepared before independent review and execution. This linked second 
 IDs /16 source-language pairs; `worklist.json` preserves the complete32 IDs.
 Wave1 and incoming owner sources remain unchanged.
 
-[PLAN.md](PLAN.md), [contracts.json](contracts.json) and `semantics/` record the
+[PLAN.md](PLAN.doc.jsonl), [contracts.json](contracts.json) and `semantics/` record the
 public official domains, local effects, independent oracles, provenance and caps.
 Run host-only controls with `/usr/bin/python3 -m unittest test_foundation -v`.
 `qualify.py prepare` does not execute candidates; `run` requires a separately

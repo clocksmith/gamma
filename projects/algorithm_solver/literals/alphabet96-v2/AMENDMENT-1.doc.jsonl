@@ -1,0 +1,17 @@
+{"type":"document","version":1,"sha256":"bb1c9a673c58b659e312d612dae3c7f64fede7a1f23a9d2358917018aced2204","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Amendment 1, 2026-10-24: start-dictionary hash, H3 on failure, docstring (before launch)"}
+{"type":"break"}
+{"type":"text","text":"Nothing has launched. A fresh-context Claude subagent reviewed the freeze `9296d383f`, standing in for codex, who is out"}
+{"type":"text","text":"until 2026-10-30. It found no blocker."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**The start-dictionary hash (found by the disclosed smoke, missed by the review).** The report hashed the start"}
+{"type":"text","text":"   dictionary with a literal backslash-n instead of a newline. That came from an escaping slip, at run.py"}
+{"type":"text","text":"   `start_dictionary_sha256`. repair43's start hash was therefore `4927ed1b…`, not the seed's `6a4972f6…`, and"}
+{"type":"text","text":"   evidence.py's identity check would have failed after the run. It now hashes `json.dumps(...) + '\\n'`. That is"}
+{"type":"text","text":"   item 77's byte format, and it reproduces `6a4972f6…`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**H3** is now False, not None, when a repair arm fails. The FREEZE reads \"both repair arms accept\", so a failure"}
+{"type":"text","text":"   makes it false. H5 records the failure as well."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**The capped.py module docstring** no longer says solve() is unchanged."}
+{"type":"break"}
+{"type":"text","text":"The 9 tests pass. The smoke is re-run after this change, and the stand-in follows it. No arm, budget, rule or other"}
+{"type":"text","text":"prediction changes. This file is added to the contract."}

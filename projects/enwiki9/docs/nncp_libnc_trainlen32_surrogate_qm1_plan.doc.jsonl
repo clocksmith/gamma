@@ -1,0 +1,31 @@
+{"type":"document","version":1,"sha256":"41a091913bcda9768f01614caa394d14f359ff02360d75e2d9f85155c2bbb640","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP LibNC Train-Length-32 Surrogate Qm1"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen source-native surrogate gate"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Purpose"}
+{"type":"break"}
+{"type":"text","text":"The exact ROCm 32/32 child saved 4,791 bytes at 65,536 symbols by updating"}
+{"type":"text","text":"after 32 completed states, rebuilding its KV state, and updating again after"}
+{"type":"text","text":"state 64. The held LibNC binary already exposes `--train_len 32`, which doubles"}
+{"type":"text","text":"the update cadence without source edits. The source requires relative-position"}
+{"type":"text","text":"width to equal memory plus training length, so the valid coupled profile uses"}
+{"type":"text","text":"`d_pos=256+32=288`. It is a useful source-native test but is not numerically"}
+{"type":"field","key":"identical","space":" ","value":"it also changes segment memory and relative-position geometry and"}
+{"type":"text","text":"carries pre-update hidden states through native memory."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen gate"}
+{"type":"break"}
+{"type":"text","text":"Run the native batch-32 `enwik9` profile twice at exactly 10,000 preprocessed"}
+{"type":"text","text":"symbols with four CPU threads, `train_len=32`, its required `d_pos=288`"}
+{"type":"text","text":"coupling, and the established `16384,512` preprocessor. Decode the first"}
+{"type":"text","text":"archive through the native decoder."}
+{"type":"break"}
+{"type":"text","text":"The exact parent archive is 9,246 bytes. Require two byte-identical candidate"}
+{"type":"text","text":"archives, exact nonempty raw-prefix reconstruction, at least 500 actual bytes"}
+{"type":"text","text":"of archive reduction, and a passing outer decimal-memory guard. The executable"}
+{"type":"text","text":"and library are unchanged, so incremental submitted program bytes are zero."}
+{"type":"break"}
+{"type":"text","text":"A miss retires only this built-in surrogate and opens no train-length sweep. A"}
+{"type":"text","text":"pass authorizes engineering the exact post-midpoint update-and-rebuild contract"}
+{"type":"text","text":"inside the native source. Neither outcome inherits the published NNCP score."}

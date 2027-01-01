@@ -5,7 +5,7 @@ produce a positive lower bound at **any** budget k. This follows from public
 item35 metadata; no private sources, q arrays, dictionaries, cases or validation
 were read, and no support-budget trajectory or experiment was run.
 
-The [design and proof](DRAFT.md) validly restrict at most256 paid dictionary
+The [design and proof](DRAFT.doc.jsonl) validly restrict at most256 paid dictionary
 entries to at most k entries occurring in exactly one distinct fit source.
 Singletons and unused paid entries count. It keeps35's full allowed substring
 universe and fixed300 source populations. The bound is
@@ -31,7 +31,7 @@ the path-sum identity against all300 public integer path numerators, the accepte
 independent-replay flags, denominators and integer ceilings. Its retained
 [public-preflight.json](public-preflight.json) binds that evidence by SHA256.
 This arithmetic audit relies on35's prior independent replay; it is not a fresh
-replay of private q or sources. [REVIEW.md](REVIEW.md) independently checks the
+replay of private q or sources. [REVIEW.md](REVIEW.doc.jsonl) independently checks the
 proof and the public authority chain.
 
 Five small invented-source tests passed with the pinned Python runtime:

@@ -1,0 +1,42 @@
+{"type":"document","version":1,"sha256":"a94287c5146433c8b305c8a6c0b7f80553c3f335bda7597d50c69f082e624c37","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Multi-position weight programs, CPU development gate"}
+{"type":"break"}
+{"type":"text","text":"Keep the prior [AL02 run](../anchor_lifting_v2/README.md) unchanged. The"}
+{"type":"text","text":"previous generation result was scored on all prompts. It failed the base and"}
+{"type":"text","text":"positive-control criteria. The previous SVD arm was a reset low-rank fit of"}
+{"type":"text","text":"the same map, without gradient training. Holm correction was demanding but"}
+{"type":"text","text":"possible. Nine wins and zero losses give 1/512, below the .0025 first cutoff."}
+{"type":"break"}
+{"type":"text","text":"An independent author prepared disjoint calibration and sealed cases. A"}
+{"type":"text","text":"separate scorer wrote [the decision rule](score.py). Use the Qwen3.5-0.8B"}
+{"type":"text","text":"weights and CPU code pinned in [the earlier replay](../anchor_lifting_v2/REPLAY.md)."}
+{"type":"text","text":"The provided closed-thinking template and greedy unrestricted generation run"}
+{"type":"text","text":"until EOS or 16 tokens. Score the entire trimmed response. Use a strict range"}
+{"type":"text","text":"protocol, JSON binding and unrelated retention. Freeze hashes before reading"}
+{"type":"text","text":"development cases. No access to sealed cases unless development passes."}
+{"type":"break"}
+{"type":"text","text":"Four demonstrations per primary skill. Use the entry, highest-loss internal"}
+{"type":"text","text":"structural token and end-of-turn prediction positions. A packet holds each"}
+{"type":"text","text":"token sequence once, three position/target/competitor records, a shared"}
+{"type":"text","text":"token dictionary, site convention, mode and signed scale. Count compressed"}
+{"type":"text","text":"bytes including framing, model fingerprint and checksum. Fit both last MLP"}
+{"type":"text","text":"down projections at 0 and ±{.01,.025,.05,.10,.20} in joint Frobenius norm."}
+{"type":"text","text":"Drop the last anchor if over 512 bytes, requiring at least three. All four"}
+{"type":"text","text":"supports enter every score. Cache only through the input of layer 22's down"}
+{"type":"text","text":"projection. Every scale recomputes layer 23 because its input changes. Require"}
+{"type":"text","text":"identical reconstructed matrix hashes and exact inverse on both Q16 matrices."}
+{"type":"break"}
+{"type":"text","text":"The two compact controls use the same support and scale budget with 48"}
+{"type":"text","text":"coordinates total or fixed pseudorandom directions. ICL supplies all four"}
+{"type":"text","text":"examples at inference. Reset LoRA trains both factors of a fresh rank-four"}
+{"type":"text","text":"adapter at layer 23 for ten Adam steps at .002 on all support target tokens"}
+{"type":"text","text":"including termination. Select the lowest of eleven losses. It uses 73,728"}
+{"type":"text","text":"FP32 factor bytes and gradient computation. Report this as a reference with"}
+{"type":"text","text":"more storage and different compute. No gradient passes for compact arms."}
+{"type":"break"}
+{"type":"text","text":"Require 14/16 base retention, 10–80% base on both skills, at least two net"}
+{"type":"text","text":"additional correct for both LoRA and ICL on each, and at least one for anchors"}
+{"type":"text","text":"with no retention breaks. Otherwise close development without releasing"}
+{"type":"text","text":"sealed cases. Only after a pass, test on 32 independent instances per skill"}
+{"type":"text","text":"with the frozen scoring rule and Holm family. A later evolving-proposer"}
+{"type":"text","text":"comparison requires useful specialization first. No promotion by proxy."}

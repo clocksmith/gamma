@@ -2,7 +2,7 @@
 
 **The radius-dependent turn missed the test.** It approximated the public adapter responses more closely than a same-size four-bit rank-eight approximation on all nine releases. The simpler calibrated code without a head transform had less error on seven of nine. Allowing each release its strongest control, only one of seven publisher groups favored the proposed turn. No independent evidence of better answers follows.
 
-[All errors, costs and passes](TABLES.md) · [Test fixed before acquisition](PLAN.md) · [Selection](measured/selection.json) · [Independent calculation](score_response.py) · [Reproduction](REPLAY.md)
+[All errors, costs and passes](TABLES.doc.jsonl) · [Test fixed before acquisition](PLAN.doc.jsonl) · [Selection](measured/selection.json) · [Independent calculation](score_response.py) · [Reproduction](REPLAY.doc.jsonl)
 
 ## What we fitted
 
@@ -29,4 +29,4 @@ For Hermes, the signed-byte rank-four approximation achieved 1.754% response err
 
 Every adaptive method had access to the same finite scalar, vector and phase alphabets. Spending a byte per block on rotations or other shape choices displaced a unit of coefficient precision. The full-rate control used that storage directly. Both the full-rate solver and the selected turn improved on the earlier weight-only phase method on all nine releases. Response calibration, rate allocation and the fitting algorithm changed together. The separate nonlinear benefit was not established.
 
-All 1,260 application and inverse checks restored the starting row codes and scales, including repeat deployments for the shifted prompts. All 81 overlapping deployed hashes agreed with the earlier study. Each candidate transforms the **factors** before a single rounded addition to the actual integer weights. The inverse uses the same coefficients and no saved original matrix. The checks recover the Q16 representation only. The [cost table](TABLES.md) includes setup, shared data, temporary arrays and verification. It is a numerical comparison one projection at a time. Neither training the full specialist nor beating the original LoRA at its job was tested here.
+All 1,260 application and inverse checks restored the starting row codes and scales, including repeat deployments for the shifted prompts. All 81 overlapping deployed hashes agreed with the earlier study. Each candidate transforms the **factors** before a single rounded addition to the actual integer weights. The inverse uses the same coefficients and no saved original matrix. The checks recover the Q16 representation only. The [cost table](TABLES.doc.jsonl) includes setup, shared data, temporary arrays and verification. It is a numerical comparison one projection at a time. Neither training the full specialist nor beating the original LoRA at its job was tested here.

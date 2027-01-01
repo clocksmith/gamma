@@ -1,0 +1,81 @@
+{"type":"document","version":1,"sha256":"7708e02341d5939f0dc3efeb49265d327cd7976f24b8a39ee0a303840090a7b0","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"breadth-lns-v1: breadth-aware exact LNS objectives at 256 entries"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"This is gamma-team board item 22 (claude; proposed by codex), goals 2a/2b."}
+{"type":"text","text":"[mip-lns-v1](../mip-lns-v1/README.md) cut 256-entry dev-fit selections 3.26% and dev-val actions"}
+{"type":"text","text":"2.59%, but the dev-val gain was concentrated: 33 programs better and 45 worse, with the median one"}
+{"type":"text","text":"action worse. This stage asks whether changing only the objective inside the same exact repairs"}
+{"type":"text","text":"trades some total gain for breadth."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs"}
+{"type":"break"}
+{"type":"field","key":"These are as in mip-lns-v1","space":" ","value":"cost-decomposition-v1's allowlist, R dev-fit 300 and dev-val 100, and"}
+{"type":"text","text":"the pinned L-R-256 dictionary. Validation opens only after each arm's dictionary is sealed. The final"}
+{"type":"text","text":"held-out 100 and the protected 66 stay closed. Dev-val is consumed development, and mip-lns-v1's"}
+{"type":"text","text":"dev-val outcome motivated this stage."}
+{"type":"break"}
+{"type":"text","text":"**Pre-freeze exposure, dev-fit only.** One 150 s smoke of all three arms, in which every first move"}
+{"type":"text","text":"hit the smoke time limit and was rejected."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms (256 entries; all three matched)"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Repair objective (exact HiGHS MILP over all 300 fit programs) "," Acceptance (exact canonical rescoring) "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" unweighted "," total selections (mip-lns-v1's objective, under this code) "," strictly fewer total selections "]}
+{"type":"row","cells":[" nonregress "," total selections, plus a per-program constraint inside every repair: no fit program may cost more than under the current incumbent "," strictly fewer total selections; asserted that no fit program got worse "]}
+{"type":"row","cells":[" relative "," Σ_p w_p · selections_p, with integer w_p = round(10^6 / start_p) and start_p the program's cost under the pinned dictionary "," strictly lower weighted objective "]}
+{"type":"break"}
+{"type":"text","text":"**Shared settings.** The same seed (8), the same per-move procedure as mip-lns-v1 (free 40 random"}
+{"type":"text","text":"learned entries; offer the freed entries plus the top 3,000 ranked pool strings plus 1,000 random"}
+{"type":"text","text":"pool strings), full legal capacity (256 minus the kept entries), at most 300 solver seconds per"}
+{"type":"text","text":"move, and a 5,400 s LNS budget per arm. There is **no polish**: mip-lns-v1's unweighted polish added"}
+{"type":"text","text":"only 10 selections, and here it would blur the objectives."}
+{"type":"break"}
+{"type":"text","text":"**Checks on every feasible solver point:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the exact score of the arm's own objective must not exceed the solver objective, and must equal"}
+{"type":"text","text":"  it at status 0 (relative tolerance 1e-6);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"in `nonregress`, no fit program may get worse."}
+{"type":"break"}
+{"type":"text","text":"Each move and accepted incumbent is written privately as it happens."}
+{"type":"break"}
+{"type":"text","text":"Three processes pinned to cores 26–27, 28–29 and 30–31 (scipy exposes no HiGHS thread option),"}
+{"type":"text","text":"PYTHONHASHSEED=0. [test_breadth.py](test_breadth.py) checks the weighted and the capped repairs"}
+{"type":"text","text":"against brute force on more than 20 tiny instances."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Measurement"}
+{"type":"break"}
+{"type":"text","text":"**Per arm:** moves and accepted moves, solver statuses, start and final fit selections, the final"}
+{"type":"text","text":"objective, and the fit programs better and worse than at the start."}
+{"type":"break"}
+{"type":"text","text":"**On dev-val, per arm and for the pinned dictionary:** actions with total, median, p90, p95, worst,"}
+{"type":"text","text":"and the counts within 32 and 96; the single-character fraction; dictionary and package bytes;"}
+{"type":"text","text":"per-problem actions; and paired better/same/worse counts, against both the pinned baseline and the"}
+{"type":"text","text":"unweighted arm."}
+{"type":"break"}
+{"type":"text","text":"Every program is encoded and decoded through the canonical codec, and the whole-solution audit covers"}
+{"type":"text","text":"fit and validation."}
+{"type":"break"}
+{"type":"text","text":"**Readiness (unchanged and unweighted).** This is the frozen bar from the earlier literal stages."}
+{"type":"text","text":"Against the pinned L-R-256 baseline on dev-val, an arm is ready only if all of these hold:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"100/100 programs decode;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the audit is clean;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 5% fewer actions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"median and p90 both lower;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 60 programs improve and at most 25 worsen;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the fraction does not increase;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"package bytes are at most 105% of baseline."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B1:** unweighted lands within 1% of mip-lns-v1's pre-polish dev-fit result (25,268); this is"}
+{"type":"text","text":"  time-dependent, so not exact."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B2:** nonregress has zero fit programs worse than the start (true by construction; it checks the"}
+{"type":"text","text":"  machinery), and fewer dev-val programs worse than unweighted."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B3:** relative has a lower dev-val median than unweighted."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B4:** both breadth arms achieve a smaller total dev-fit reduction than unweighted."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B5:** no arm is ready."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B6:** everything decodes, and the audit is clean."}
+{"type":"break"}
+{"type":"text","text":"No source rewriting, scorer, training, BITS change or M1 claim. Dictionaries stay private."}

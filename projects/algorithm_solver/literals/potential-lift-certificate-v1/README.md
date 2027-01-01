@@ -7,10 +7,10 @@ single characters, count. Entries may have any length, but complete sources and
 the pinned solve-body exclusions are banned. This is a conditional full-substring
 fraction bound, not an M1 or canonical-policy result.
 
-[Accepted evidence](evidence/results.json), [generated report](evidence/REPORT.md),
+[Accepted evidence](evidence/results.json), [generated report](evidence/REPORT.doc.jsonl),
 [independent replay receipt](evidence/supervisor.json),
-[production receipt](evidence/production-supervisor.json), [review](REVIEW.md),
-[freeze and prelaunch correction](FREEZE.md).
+[production receipt](evidence/production-supervisor.json), [review](REVIEW.doc.jsonl),
+[freeze and prelaunch correction](FREEZE.doc.jsonl).
 
 The largest support budget with a positive bound is **k*=2 in both cohorts**.
 The exact integer lower bounds are for F=10C−N, where N counts selections and
@@ -94,14 +94,14 @@ terms, not source text, q, pools, potentials or selected-entry identities.
 
 ## Preserved proof and invented measurement
 
-The [premeasurement design](DRAFT.md), [synthetic specification](synthetic-spec.json)
+The [premeasurement design](DRAFT.doc.jsonl), [synthetic specification](synthetic-spec.json)
 and [single measured receipt](synthetic-results.json) remain byte-for-byte
 unchanged. That earlier invented run completed in 20.589095 seconds, peak RSS
 489,168 KiB, with all 17 oracle tests and 514 rows agreeing. It included a paired
 75,000-character fixture and a repeated-owner 12,000-character stress fixture.
 Those arbitrary-q bounds are mechanism evidence, separate from this corpus
-certificate. The [adapter design](DRAFT-NEXT.md) and
-[report design](REPORT-DESIGN.md) preserve the prelaunch reasoning.
+certificate. The [adapter design](DRAFT-NEXT.doc.jsonl) and
+[report design](REPORT-DESIGN.doc.jsonl) preserve the prelaunch reasoning.
 
 ## 2026-10-24 interpretation update: positive support bands are coverage-infeasible
 

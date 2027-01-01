@@ -1,0 +1,88 @@
+{"type":"document","version":1,"sha256":"1312d71459d2f64cbdc9e35cf48496ac9d9768a9b8bfcac2020000cf81fca6cd","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item 53: tighten old edges under fixed path potentials"}
+{"type":"break"}
+{"type":"text","text":"2026-10-24. Mathematical design only. No private inputs, corpus runner,"}
+{"type":"text","text":"measurement, optimizer, new source execution or change to item 50."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target and authority"}
+{"type":"break"}
+{"type":"text","text":"The target is the fixed-300, at-most-256-entry fraction certificate"}
+{"type":"text","text":"`F = 10 C - N`, including optional paid characters and the same global source"}
+{"type":"text","text":"and solve-body bans. A positive bound excludes `C/N <= 10%` only in the"}
+{"type":"text","text":"specified source population and support-budget class. It does not establish"}
+{"type":"text","text":"an M1 exclusion, feasibility at a larger budget, semantic reuse or a new"}
+{"type":"text","text":"qualified representation. Original sources and qualification remain untouched."}
+{"type":"break"}
+{"type":"text","text":"Item 50 keeps item 28's exact multipliers on old edges and uses the smallest"}
+{"type":"text","text":"nonnegative multiplier compatible with the old backward distances on new"}
+{"type":"text","text":"edges. Item 53 asks whether removing the remaining old-edge slack strengthens"}
+{"type":"text","text":"the same certificates. Its design and any eventual measurement stay separate"}
+{"type":"text","text":"from item 50's already pinned implementation evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Pointwise dominance proof"}
+{"type":"break"}
+{"type":"text","text":"Assume every old suffix distance is finite, old tight paths remain allowed,"}
+{"type":"text","text":"and entry ownership and feasible selected-entry sets remain fixed."}
+{"type":"text","text":"Let `D > 0` be the integer denominator, `b(e) = 9` for a character edge and"}
+{"type":"text","text":"`b(e) = -1` otherwise. For every source, let `d(i)` be the exact old suffix"}
+{"type":"text","text":"distance and `d(end) = 0`. The old multiplier `q(e) >= 0` satisfies"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"d(i) <= b(e) D + q(e) + d(j)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Define, on **every** allowed full-substring edge,"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"q*(i,j) = max(0, d(i) - d(j) - b(i,j) D)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"On an old edge, the inequality proves `q* <= q`; on a new edge, `q*` equals"}
+{"type":"text","text":"item 50's lift. Every new edge cost is at least `d(i)-d(j)`. An old shortest"}
+{"type":"text","text":"suffix path consists of tight old edges. For a tight edge its old nonnegative"}
+{"type":"text","text":"multiplier equals `q*`, so that path retains exactly its old cost. Consequently"}
+{"type":"text","text":"every suffix distance, and therefore the total path term `L`, is unchanged."}
+{"type":"break"}
+{"type":"text","text":"Each dictionary entry's activation weight is the sum of its occurrence"}
+{"type":"text","text":"multipliers. Thus every entry weight under item 53 is no greater than under"}
+{"type":"text","text":"item 50. For any budget `k`, the feasible selected-entry sets are unchanged:"}
+{"type":"text","text":"at most 256 entries, with at most `k` entries occurring in exactly one source."}
+{"type":"text","text":"The maximum summed activation charge over those sets cannot increase."}
+{"type":"text","text":"Therefore the integer lower bound `ceil((L - T_k)/D)` cannot decrease, for"}
+{"type":"text","text":"every `k = 0,...,256`, including the unrestricted endpoint."}
+{"type":"break"}
+{"type":"text","text":"The statement also holds for tighter fixed support classes, but those are"}
+{"type":"text","text":"not added to this proposal. Absent old characters have zero occurrence weight;"}
+{"type":"text","text":"their omission from the occurring full-substring universe does not change it."}
+{"type":"text","text":"Characters occurring in one source remain paid one-owner entries."}
+{"type":"break"}
+{"type":"text","text":"For fixed `d`, this is the componentwise smallest nonnegative multiplier"}
+{"type":"text","text":"assignment making every allowed edge satisfy the same Bellman inequalities."}
+{"type":"text","text":"It consequently maximizes the fixed-`L` potential certificate among assignments"}
+{"type":"text","text":"satisfying those inequalities. Among assignments preserving the actual suffix"}
+{"type":"text","text":"distances `d`, it also maximizes the exact dual bound. Larger Bellman-compatible"}
+{"type":"text","text":"penalties can raise actual path distances, so no optimum over that broader"}
+{"type":"text","text":"family is claimed. This does **not** optimize `d`, bound the best dual"}
+{"type":"text","text":"certificate from above, or imply a"}
+{"type":"field","key":"strict numerical gain","space":" ","value":"lowering weights outside a maximizing set may leave"}
+{"type":"text","text":"all charges unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence needed before execution"}
+{"type":"break"}
+{"type":"text","text":"Use supplied invented DAG/string fixtures to verify exact suffix-distance"}
+{"type":"text","text":"preservation, occurrence-level dominance, all 257 budget bounds, unchanged"}
+{"type":"text","text":"bans, and a case with strict improvement. An independent full-depth evaluator"}
+{"type":"text","text":"must agree with any optimized range aggregation. Retain a case where lowering"}
+{"type":"text","text":"slack changes no top charge, so no strict-gain guarantee leaks into reporting."}
+{"type":"break"}
+{"type":"text","text":"Any future run must bind the original 28 fit sources, pool order, occurrence"}
+{"type":"text","text":"multipliers, suffix distances and public certificate terms, plus the same"}
+{"type":"text","text":"full-pool geometry and bans as item 50. Compare 50 and 53 on those identical"}
+{"type":"text","text":"inputs, with all 257 budgets fixed before access. No new multiplier search,"}
+{"type":"text","text":"validation, qualification cases, witness or dictionary selection is implied."}
+{"type":"text","text":"Declare fresh bounded production and separate independent-report budgets,"}
+{"type":"text","text":"pin files, obtain Claude's cross-review, and preserve any incomplete result."}
+{"type":"break"}
+{"type":"text","text":"The algorithm-solver component intent is preserved. This changes only the"}
+{"type":"text","text":"certificate construction in a proposed separate experiment; no authority,"}
+{"type":"text","text":"threshold, source representation or production boundary changes."}

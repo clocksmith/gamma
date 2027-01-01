@@ -1,0 +1,138 @@
+{"type":"document","version":1,"sha256":"abdcca4746784e839ecade796c499f8fc5f3fa75c1ff76ce5e38f6f051eafa08","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Fixed P/A/J complete-trajectory attribution"}
+{"type":"break"}
+{"type":"text","text":"**The training-position gains survive complete native replay; off-window losses"}
+{"type":"text","text":"overwhelm them at both neural and final-coder measurement levels.** This closes"}
+{"type":"text","text":"the requested attribution without new training, checkpoint selection, metadata,"}
+{"type":"text","text":"confirmation-data access or changes to the codec's predictions."}
+{"type":"break"}
+{"type":"text","text":"[Comparison](../results/fx2_training_trajectory250k_q0_v1/comparison.json),"}
+{"type":"text","text":"[terminal](../results/fx2_training_trajectory250k_q0_v1/terminal.json),"}
+{"type":"text","text":"[independent verification](../results/fx2_training_trajectory250k_q0_v1/verification.json),"}
+{"type":"text","text":"[validated reflection](../operations/adaptive/reflections/20260920T211447Z_85cfcf79b5.json)."}
+{"type":"text","text":"The objective remains 96,000,000 complete bytes, with 95,000,000 stretch and an"}
+{"type":"text","text":"unknown verified full-corpus score. This diagnostic earns no score credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Population and coordinate checks"}
+{"type":"break"}
+{"type":"text","text":"The fixed P/A/J packed checkpoints replay exposed raw[0,250000) through the"}
+{"type":"text","text":"unchanged native frontend, predictors, mixer and coder. All 151,210 modeled-token"}
+{"type":"text","text":"targets and 1,209,680 final coded bits are retained. Execution starts from the"}
+{"type":"text","text":"original initialization and runs continuously; analysis partitions cause no resets."}
+{"type":"break"}
+{"type":"text","text":"The [frozen mask](../results/fx2_training_trajectory250k_q0_v1/mask.json) binds the"}
+{"type":"text","text":"original token/reset identity. Four native piece starts are 0, 2611, 39712, 68859."}
+{"type":"text","text":"Each training window scores prediction rows [s+512,s+640), paired to target rows"}
+{"type":"text","text":"[s+513,s+641). These are zero-based modeled-token coordinates, not raw offsets."}
+{"type":"text","text":"The exact target intervals are [513,641), [3124,3252), [40225,40353), [69372,69500)."}
+{"type":"break"}
+{"type":"text","text":"There are 512 trained targets, 150,600 other neural-eligible targets and 98 targets"}
+{"type":"text","text":"without a preceding native neural prediction (first target or first after a piece"}
+{"type":"text","text":"ending). Neural cost is not imputed for the latter; all their 784 coded bits remain"}
+{"type":"text","text":"in the final-coder totals. Their final costs can differ because the adaptive"}
+{"type":"text","text":"predictors retain prior history."}
+{"type":"break"}
+{"type":"text","text":"For each checkpoint, all **512 trained-target FP32 truth probabilities match the"}
+{"type":"text","text":"retained native window evaluation bit for bit**. Each complete PPM prior stream"}
+{"type":"text","text":"also matches the original training capture. Thus the observed training gains"}
+{"type":"text","text":"survive the deployed initialization, history, priors, resets and target alignment"}
+{"type":"text","text":"on these positions. No internal value was substituted into inference."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Matched measurements"}
+{"type":"break"}
+{"type":"text","text":"N is negative log2 of the actual native FP32 truth probability before output"}
+{"type":"text","text":"half-conversion and guarding. F is the sum of negative log2 probabilities from"}
+{"type":"text","text":"the actual integer Q16 values entering the arithmetic coder, over the eight bits"}
+{"type":"text","text":"corresponding to each target. These are different distributions; totals are added"}
+{"type":"text","text":"only within their own measurement level."}
+{"type":"break"}
+{"type":"columns","cells":[" Checkpoint "," Partition "," Targets "," Native N, bits "," Final F, bits "]}
+{"type":"alignment","cells":["---","---","---:","---:","---:"]}
+{"type":"row","cells":[" P "," Trained "," 512 "," 1,100.611418 "," 1,074.969696 "]}
+{"type":"row","cells":[" P "," Other neural "," 150,600 "," 283,099.719644 "," 265,954.678003 "]}
+{"type":"row","cells":[" P "," No neural "," 98 "," N/A "," 29.143444 "]}
+{"type":"row","cells":[" P "," Total "," 151,210 "," 284,200.331062 "," 267,058.791143 "]}
+{"type":"row","cells":[" A "," Trained "," 512 "," 131.407373 "," 308.925528 "]}
+{"type":"row","cells":[" A "," Other neural "," 150,600 "," 479,891.872352 "," 323,594.071832 "]}
+{"type":"row","cells":[" A "," No neural "," 98 "," N/A "," 30.803735 "]}
+{"type":"row","cells":[" A "," Total "," 151,210 "," 480,023.279725 "," 323,933.801094 "]}
+{"type":"row","cells":[" J "," Trained "," 512 "," 128.726667 "," 298.743593 "]}
+{"type":"row","cells":[" J "," Other neural "," 150,600 "," 423,784.438325 "," 317,039.176367 "]}
+{"type":"row","cells":[" J "," No neural "," 98 "," N/A "," 29.950869 "]}
+{"type":"row","cells":[" J "," Total "," 151,210 "," 423,913.164992 "," 317,367.870829 "]}
+{"type":"break"}
+{"type":"text","text":"N totals cover 151,112 eligible targets; F totals cover all 151,210 targets."}
+{"type":"text","text":"For X=A,J, deltas are X minus P; negative means improvement."}
+{"type":"break"}
+{"type":"columns","cells":[" Partition "," A delta N, bits "," A delta F, bits "," J delta N, bits "," J delta F, bits "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:"]}
+{"type":"row","cells":[" Trained "," -969.204046 "," -766.044168 "," -971.884752 "," -776.226103 "]}
+{"type":"row","cells":[" Other neural "," +196,792.152708 "," +57,639.393829 "," +140,684.718681 "," +51,084.498364 "]}
+{"type":"row","cells":[" No neural "," N/A "," +1.660291 "," N/A "," +0.807425 "]}
+{"type":"row","cells":[" Total "," +195,822.948662 "," +56,875.009952 "," +139,712.833930 "," +50,309.079686 "]}
+{"type":"break"}
+{"type":"text","text":"Both checkpoints improve the trained positions at both measurement levels. On the"}
+{"type":"text","text":"other 150,600 eligible positions, neural and final-coder losses overwhelm those"}
+{"type":"text","text":"gains. Whole-population neural cost therefore worsens, as does final-coder cost."}
+{"type":"text","text":"This is not a case where a better whole-population neural predictor is established"}
+{"type":"text","text":"and only its combination regresses."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Archive reconciliation and observer controls"}
+{"type":"break"}
+{"type":"text","text":"The observed archives are byte-identical to their retained, unobserved native"}
+{"type":"field","key":"archives","space":" ","value":"P 33,429 bytes, A 40,538 bytes, J 39,717 bytes. For each checkpoint,"}
+{"type":"text","text":"independent decoding reconstructs the exact raw fixture; encoding the restored"}
+{"type":"text","text":"fixture repeats the archive. All four captured streams (final probabilities and"}
+{"type":"text","text":"truths, neural truth probabilities, token/reset rows, PPM priors) also match across"}
+{"type":"text","text":"encode, decode and repeat. Captured coded bytes independently reproduce the bound"}
+{"type":"text","text":"token/reset geometry."}
+{"type":"break"}
+{"type":"text","text":"The measured residual is epsilon = 8*(B_X-B_P) - delta F(all):"}
+{"type":"break"}
+{"type":"columns","cells":[" Checkpoint "," Archive delta, bytes "," Archive delta, bits "," Delta F(all), bits "," Epsilon, bits "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:"]}
+{"type":"row","cells":[" A "," +7,109 "," +56,872 "," +56,875.009952 "," -3.009952 "]}
+{"type":"row","cells":[" J "," +6,288 "," +50,304 "," +50,309.079686 "," -5.079686 "]}
+{"type":"break"}
+{"type":"text","text":"These residuals reconcile the measured finite archive differences with the logged"}
+{"type":"text","text":"integer-probability costs. They include remaining finite coding/framing effects;"}
+{"type":"text","text":"they are not a universal error bound. Delta F minus delta N is not a causal"}
+{"type":"text","text":"mixer-loss decomposition and is deliberately not reported as one."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Closure and next research constraint"}
+{"type":"break"}
+{"type":"text","text":"The analysis-only candidate is `fx2_training_trajectory250k_q0_v1`, owner"}
+{"type":"text","text":"`codex-training-attribution-20260920`, source/ownership publication `0371a2673`,"}
+{"type":"text","text":"job `20260920T211447Z_85cfcf79b5`. The existing lab owns execution; maintained"}
+{"type":"text","text":"adapters own native observation and cost analysis. Component authority and codec"}
+{"type":"text","text":"semantics are preserved, with no new operational entrance."}
+{"type":"break"}
+{"type":"text","text":"All 19 explicit native-group tests pass, including five targeted checks for mask"}
+{"type":"text","text":"alignment, disjoint cost reduction, reset timing, invalid coordinates and unique"}
+{"type":"text","text":"native source anchors. The native timing fixture runs with UBSan. Python compile"}
+{"type":"text","text":"and adapter import checks pass. Independent Python reduction checks every"}
+{"type":"text","text":"partition within 1e-7 bits, verifies encode/decode/repeat capture identities and"}
+{"type":"text","text":"rehashes all 285 gate artifacts."}
+{"type":"break"}
+{"type":"text","text":"The guarded build plus nine codec phases close without violations in 358.2879"}
+{"type":"text","text":"seconds. Peak cgroup memory is 6,588,637,184 bytes and peak allocated scratch is"}
+{"type":"text","text":"730,824,704 bytes; owned process/cgroup cleanup completes. CPU 2, 10 GB resident,"}
+{"type":"text","text":"zero swap, 18 GB logical scratch and a 1,800-second elapsed stop were declared."}
+{"type":"text","text":"The 32 GiB virtual allowance accommodates the original sparse PPM mapping."}
+{"type":"text","text":"These are shared-host observer diagnostics, not release runtime qualification."}
+{"type":"break"}
+{"type":"text","text":"**The next unresolved issue is preserving useful predictions outside the"}
+{"type":"text","text":"optimization windows.** The result supports investigating training coverage or"}
+{"type":"text","text":"preservation of the parent's behavior. It does not select either remedy, justify"}
+{"type":"text","text":"increasing this profile's update budget, or prove that the approximate Jacobian"}
+{"type":"text","text":"caused the degradation. A specific mixer failure would require a controlled"}
+{"type":"text","text":"intervention; these different distribution costs do not establish one. No new"}
+{"type":"text","text":"training profile or larger population is authorized by this diagnostic closure."}
+{"type":"break"}
+{"type":"text","text":"Keep P as the scale comparator and preserve A/J. The existing"}
+{"type":"text","text":"[bounded delivery progress](fx2_matched_training_20260920.md#complete-bounded-delivery)"}
+{"type":"field","key":"remains","space":" ","value":"executable-form complete fixture totals are 7,642,117 bytes for P and"}
+{"type":"text","text":"7,598,975 for J, a 43,142-byte saving. J's 1 MB archive-plus-two-model saving is"}
+{"type":"text","text":"25,747 component bytes, not a full submission score. Observer files and repeated"}
+{"type":"text","text":"research artifacts are not a new delivery package. Cross-history work remains"}
+{"type":"text","text":"parked; the 96M target and 95M stretch are unchanged."}

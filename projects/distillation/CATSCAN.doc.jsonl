@@ -1,0 +1,41 @@
+{"type":"document","version":1,"sha256":"462d9eb64cdfdf85bd5e14b6355fcbbbb986d84396c2b890d4c7186bd8da7c5e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CATSCAN: Distillation research"}
+{"type":"break"}
+{"type":"field","key":"Parent","space":" ","value":"[Gamma research projects](../CATSCAN.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target"}
+{"type":"break"}
+{"type":"text","text":"Measure capability transfer from teacher to student models under frozen task, data, checkpoint, and evaluation contracts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authority"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Owns shared distillation run provenance, checkpoint identity, and transfer-study boundaries."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Does not own task-specific promotion rules or engine installation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scope"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Applies to shared distillation run provenance, checkpoint identity, and transfer-study boundaries."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Contracts"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Input: Explicit teacher, student, dataset, schedule, runtime, resume, decode, and evaluation identities."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Output: Checkpoints, raw metrics, evaluation rows, manifests, and normalized reporting bundles."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Invariants"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Available examples remain distinct from examples actually used."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Training, checkpoint evaluation, and report rebuilding remain separable workflows."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Environment or resume drift blocks the run rather than changing it silently."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Acceptance"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Training and evaluation artifacts retain enough provenance to rebuild reports."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Evidence: [training tests](../../tests/test_translate_distill_training.py), [evaluation tests](../../tests/test_translate_distill_eval.py), [WGSL protocol tests](../../tests/test_wgsl_training_protocol.py), and [DaD importer tests](../../tests/test_dad_importer.py)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Non-goals"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Inferring general capability transfer from one task or teacher-student pair."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Freedom"}
+{"type":"break"}
+{"type":"text","text":"Any mechanism is permitted if it preserves these boundaries and passes the acceptance evidence."}

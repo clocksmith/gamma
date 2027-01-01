@@ -1,0 +1,53 @@
+{"type":"document","version":1,"sha256":"1fb24a2243d23a4c01a8998acf3a7f00243eb9dc7a33c1626fb646307d70cad0","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Explicit-interface diagnostic: executable shader baseline restored"}
+{"type":"break"}
+{"type":"text","text":"The provisioned 27B model passed **2/2 exposed shader tasks with base and 2/2"}
+{"type":"text","text":"with unchanged channel gains**. Every output compiled, dispatched on the GPU,"}
+{"type":"text","text":"matched the original public numerical checks and preserved buffer guards. In the"}
+{"type":"text","text":"prior [unscaffolded probe](../PROBE-RESULTS-01.md), both conditions scored 0/2 at"}
+{"type":"text","text":"the source-contract boundary. This is a prompt/interface repair, not a gain win."}
+{"type":"break"}
+{"type":"text","text":"Both conditions received the same valid WGSL scaffold, including the required"}
+{"type":"text","text":"workgroup override, bindings, bounds guard and output index. The expression was"}
+{"type":"text","text":"left as a marked `0.0` placeholder. The model supplied `select(1.0, -1.0, x < 0.0)`"}
+{"type":"text","text":"and `max(0.0, 1.0 - abs(x))` for the two tasks. The supplied placeholder scaffold"}
+{"type":"text","text":"itself compiled and dispatched but failed both public numeric checks before any"}
+{"type":"text","text":"model load, showing that the interface was valid and the answers were not supplied."}
+{"type":"text","text":"No output was repaired, no Markdown stripped, and no check changed."}
+{"type":"break"}
+{"type":"columns","cells":[" Task "," Base "," Gain "," Tokens, base/gain "," Base/gain output "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," ---: "," --- "]}
+{"type":"row","cells":[" Sign bit "," Pass "," Pass "," 242/242 "," Identical source and token IDs "]}
+{"type":"row","cells":[" Tent "," Pass "," Pass "," 238/238 "," Identical source and token IDs "]}
+{"type":"break"}
+{"type":"text","text":"The same negative gain rule, layers 62/63, beta −0.05, clip 1, epsilon 1e−6,"}
+{"type":"text","text":"reference A, base-cache behavior, sampling settings and 768-token limit were"}
+{"type":"text","text":"preserved. Exact prompt/reference token spans were qualified with the provisioned"}
+{"type":"text","text":"tokenizer. All four outputs were sealed before scoring. Two subsequent serial"}
+{"type":"text","text":"reset checks reproduced all 248,320 logits exactly. The three focused existing"}
+{"type":"text","text":"probe execution/verifier tests passed before launch."}
+{"type":"break"}
+{"type":"text","text":"The diagnostic's predeclared readiness criterion was reached: both base outputs"}
+{"type":"text","text":"compiled and dispatched, and at least one passed numerically. The two tasks were"}
+{"type":"text","text":"already exposed, and both are now solved; they cannot establish improvement on"}
+{"type":"text","text":"fresh tasks or discriminate this gain rule. No hidden confirmation checks were"}
+{"type":"text","text":"read. The completed original confirmation and its scores remain unchanged."}
+{"type":"break"}
+{"type":"text","text":"Cold load took 75.758s; execution, preparation, reset and"}
+{"type":"text","text":"scoring took 326.770s; model load through cleanup took"}
+{"type":"text","text":"**402.920s (6min43s)**. Charged native request totals"}
+{"type":"text","text":"were 151.082s for base and 162.415s for gain, **7.50%**"}
+{"type":"text","text":"more for gain across these two samples; public verifier costs are separate in the"}
+{"type":"text","text":"receipts. This is descriptive two-task accounting, not a qualified efficiency win."}
+{"type":"text","text":"The run acquired the cooperative exclusive GPU timing lock. Global device isolation"}
+{"type":"text","text":"was not independently established. The model process exited, the owned guard was"}
+{"type":"text","text":"stopped, and the retired provider remained inactive/dead with PID zero."}
+{"type":"break"}
+{"type":"text","text":"[Protocol](protocol.json), [runtime lock](runtime-lock.json), [prompts](prompts.jsonl)"}
+{"type":"text","text":"and [scaffold](scaffold.wgsl) were committed before generation in `d31eb0a02`."}
+{"type":"text","text":"[Summary](evidence/summary.json) retains exact sources, scores, timings and reset"}
+{"type":"text","text":"receipts. [Archive manifest](evidence/archive.json) preserves eight complete raw"}
+{"type":"text","text":"files with compressed and uncompressed byte hashes. Local verification checked"}
+{"type":"text","text":"all archive hashes, canonical receipt/output hashes, all four scored-source hashes"}
+{"type":"text","text":"and scoring after the four-output seal. The archive contains 96 guard observations;"}
+{"type":"text","text":"all 95 live observations allowed execution, followed by intentional monitor stop."}

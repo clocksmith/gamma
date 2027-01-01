@@ -1,0 +1,44 @@
+{"type":"document","version":1,"sha256":"f55ad0ba11cfc0195691ff0a2f7b31f39426a38c41e9301806be21215380266a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Far-History Collective Ledger QM1"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"QM0 found 584,693 collision-verified far-history copies covering 64,526,086"}
+{"type":"text","text":"raw bytes, but charged 4,058,323 canonical inline command bytes. Does the"}
+{"type":"text","text":"chronological command sequence have enough collective regularity to cross the"}
+{"type":"text","text":"current 4,389,323-byte target debt after paying exact positioning metadata?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen realization"}
+{"type":"break"}
+{"type":"text","text":"The match population, anchor mask, 32-byte rolling window, 100,000,000-byte"}
+{"type":"text","text":"minimum distance, 64-byte minimum length, earliest-source rule, maximal"}
+{"type":"text","text":"extension, and chronological nonoverlap are copied unchanged from QM0."}
+{"type":"break"}
+{"type":"text","text":"For every selected command, QM1 records three canonical ULEB128 columns:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"literal gap from the end of the previous copied target;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"backward source distance;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"copy length."}
+{"type":"break"}
+{"type":"text","text":"The header contains the record count and exact column byte lengths. A decoder"}
+{"type":"text","text":"can consume each gap from the residual literal stream, copy from its already"}
+{"type":"text","text":"decoded prefix, and continue. The full ledger is compressed once with Python's"}
+{"type":"text","text":"deterministic LZMA preset 9 extreme. The scan and raw ledger are independently"}
+{"type":"text","text":"repeated; summaries, bytes, compressed bytes, and parsed column record counts"}
+{"type":"text","text":"must agree."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Accounting and gate"}
+{"type":"break"}
+{"type":"text","text":"Copied raw bytes retain QM0's zero-credit average-rate proxy:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"copied_bytes * 109,128,198 / 1,000,000,000"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"QM1 subtracts the actual compressed ledger and compressed source package."}
+{"type":"text","text":"Promotion requires at least 5,000,000 net proxy bytes, leaving more than the"}
+{"type":"text","text":"4,389,323-byte debt plus a bounded reserve. Every corpus third must contribute,"}
+{"type":"text","text":"and all exact/prior/closed-source proofs must pass. A pass authorizes an exact"}
+{"type":"text","text":"residual-stream integration gate. It does not update the forecast or earn score"}
+{"type":"text","text":"credit. A miss retires collective coding of this frozen command population"}
+{"type":"text","text":"without nearby anchor, threshold, or coder sweeps."}

@@ -1,0 +1,107 @@
+{"type":"document","version":1,"sha256":"dba1d44bfc2d6cd7aa1b548a9e8f383cfba61c04042ca3ec3db915b63e932d61","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"SIBYL-MDL: Paid Page-Regime Residual Coding"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"TERMINAL NEGATIVE / ZERO SCORE CREDIT"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Can a small label transmitted before a page identify how the selected"}
+{"type":"text","text":"endpoint428 predictor will be wrong on that page, with enough paid arithmetic"}
+{"type":"text","text":"gain to address the 108,000,000-byte design target?"}
+{"type":"break"}
+{"type":"text","text":"SIBYL does not infer semantic page categories. It partitions pages by residual"}
+{"type":"text","text":"loss under decoder-visible probability states. The encoder may inspect the"}
+{"type":"text","text":"complete page when selecting a label because the label is transmitted and"}
+{"type":"text","text":"fully counted before probabilities depending on it are used."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"V0: fixed calibration oracle"}
+{"type":"break"}
+{"type":"text","text":"V0 uses the selected source-bound binary's existing `CMIX_P1_TRACE`. The trace"}
+{"type":"text","text":"is emitted before `Perceive(bit)` and therefore records the exact final P1"}
+{"type":"text","text":"used by the arithmetic coder. No source mutation or component trace is needed."}
+{"type":"break"}
+{"type":"text","text":"The fixed oracle family contains sixteen monotone integer P1 maps:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"identity;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"seven confidence scale maps;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"six signed bias maps;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"two combined shrink-and-bias maps."}
+{"type":"break"}
+{"type":"text","text":"The oracle chooses one map per complete page using complete-page truth. The"}
+{"type":"text","text":"choice is charged as a fixed four-bit label plus one fixed framing record."}
+{"type":"text","text":"Outside exact complete-page WRT intervals, the parent probability is unchanged."}
+{"type":"break"}
+{"type":"text","text":"Controls:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`Z0`: exact parent replay."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`Z1`: one globally selected calibration."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`Z16`: paid pagewise selection."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`ZR`: the same labels rotated across pages."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`ZP`: causal title/prefix prediction, withheld until the oracle gate passes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence contract"}
+{"type":"break"}
+{"type":"text","text":"The trace manifest must prove:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"trace rows equal coded WRT bits;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"truth bits equal the exact WRT store;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact WRT reconstruction equals the raw input;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"final-P1 range replay equals the parent arithmetic payload;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"every charged page interval begins and ends on WRT event boundaries;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"all inputs, outputs, the source-bound binary, page map, and labels are hashed."}
+{"type":"break"}
+{"type":"text","text":"The V0 assignment is chosen with deterministic integer qbit costs. All reported"}
+{"type":"text","text":"payloads are then replayed through the exact 32-bit CMIX range-counter state"}
+{"type":"text","text":"transition and termination rule."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gates"}
+{"type":"break"}
+{"type":"text","text":"The opening 1M run is sign and leverage discovery only."}
+{"type":"break"}
+{"type":"text","text":"Canonical 10M authorization requires the opening net rate to project to at"}
+{"type":"text","text":"least 45,000 bytes. The frozen canonical trace must then show at least 45,000"}
+{"type":"text","text":"bytes of paid oracle headroom before any component trace or native decoder is"}
+{"type":"text","text":"built."}
+{"type":"break"}
+{"type":"text","text":"A constructive V1 must independently show:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 30,000 gross bytes at canonical 10M;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 23,000 net bytes after labels, codebook, source, and framing;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 2,000 bytes per million on offset-500M;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact deterministic replay and roundtrip;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"no more than five percent runtime overhead."}
+{"type":"break"}
+{"type":"text","text":"If V0 misses its gate, simple page calibration is retired. Bits-back,"}
+{"type":"text","text":"additional curves, component traces, and capacity sweeps are not authorized to"}
+{"type":"text","text":"rescue weak headroom."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Claim boundary"}
+{"type":"break"}
+{"type":"text","text":"V0 is future-informed oracle evidence and receives zero score credit. It does"}
+{"type":"text","text":"not change the selected forecast, establish native gain, prove transfer, prove"}
+{"type":"text","text":"runtime eligibility, or prove a full-corpus score."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Opening 1M terminal result"}
+{"type":"break"}
+{"type":"text","text":"Artifacts:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`results/endpoint_final_trace_1m_v1/manifest.json`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`results/sibyl_page_prompt_opening_1m_v0/decision.json`"}
+{"type":"break"}
+{"type":"text","text":"The trace certificate passed all identity gates. It contains 4,805,936"}
+{"type":"text","text":"pre-truth rows for 600,742 coded WRT bytes, reconstructs the exact raw input,"}
+{"type":"text","text":"and reproduces the parent's 173,859-byte arithmetic payload."}
+{"type":"break"}
+{"type":"text","text":"Results over 171 complete pages covering 982,919 raw bytes:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`Z0`: 173,859 payload bytes, exact parent identity."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`Z1`: zero gross gain and a one-byte charge, net minus one byte."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`Z16`: six gross arithmetic bytes saved, 102 label/framing bytes charged,"}
+{"type":"text","text":"  net minus 96 bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`ZR`: 1,196 payload bytes worse and 1,298 bytes worse after charges."}
+{"type":"break"}
+{"type":"field","key":"Verdict","space":" ","value":"`opening_sign_negative_retire_simple_page_calibration`."}
+{"type":"break"}
+{"type":"text","text":"Simple paid page calibration is retired. Component tracing, additional curve"}
+{"type":"text","text":"families, bits-back labels, and a larger unchanged replay are not authorized."}
+{"type":"text","text":"The selected forecast and 1,524,268-byte design debt remain unchanged."}

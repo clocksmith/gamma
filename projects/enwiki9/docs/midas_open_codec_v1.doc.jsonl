@@ -1,0 +1,85 @@
+{"type":"document","version":1,"sha256":"4d0dacff8fbbb0116923d74e707543329d2951e12948d1e952057ad848c7bbc3","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Bounded standalone open MIDAS"}
+{"type":"break"}
+{"type":"text","text":"`tools/midas_open_codec_v1.py` builds and runs the retained open incremental"}
+{"type":"text","text":"predictor through a new standalone driver. It does not create a scientific"}
+{"type":"text","text":"candidate, queue work, or authorize a corpus run. The predictor, initialization,"}
+{"type":"text","text":"raw-byte frontend, finite arithmetic and P/K/F/S update laws are unchanged."}
+{"type":"break"}
+{"type":"text","text":"From this project directory, create a caller-owned build cache:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"midas_cache_dir=$(mktemp -d /tmp/gamma-midas-build.XXXXXX)"}
+{"type":"code","text":"python3 tools/midas_open_codec_v1.py --cache-dir \"$midas_cache_dir\" build"}
+{"type":"code","text":"python3 tools/midas_open_codec_v1.py --cache-dir \"$midas_cache_dir\" inventory"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For a synthetic input of at most 1,024 bytes, using new output directories:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/midas_open_codec_v1.py --cache-dir \"$midas_cache_dir\" encode \\"}
+{"type":"code","text":"  --arm F --max-raw-bytes 1024 --wall-seconds 120 \\"}
+{"type":"code","text":"  --input fixture.raw --output-dir fixture-encoded"}
+{"type":"code","text":"python3 tools/midas_open_codec_v1.py --cache-dir \"$midas_cache_dir\" decode \\"}
+{"type":"code","text":"  --arm F --max-raw-bytes 1024 --wall-seconds 120 \\"}
+{"type":"code","text":"  --input fixture-encoded/data --output-dir fixture-decoded"}
+{"type":"code","text":"cmp fixture.raw fixture-decoded/data"}
+{"type":"code","text":"cmp fixture-encoded/state.bin fixture-decoded/state.bin"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Each completed output directory contains `data` (archive or inverse),"}
+{"type":"text","text":"`state.bin`, and `summary.json`. Directory publication refuses existing files,"}
+{"type":"text","text":"directories and symlinks. Invalid input or inversion does not publish a result."}
+{"type":"text","text":"Staging starts only after coding and validation; an interruption during coding"}
+{"type":"text","text":"leaves no training staging. A forced termination during publication can leave a"}
+{"type":"text","text":"private `.midas-codec-*` directory; it is not a sealed result and must not be"}
+{"type":"text","text":"adopted. The tool does not delete other work or automatically clean old caches."}
+{"type":"break"}
+{"type":"text","text":"The state envelope is a final-state witness, not a resume format. It contains"}
+{"type":"text","text":"the complete predictor, its P/K parent-identity projection, normalized coder"}
+{"type":"text","text":"state and a reference-model projection. Full encoder/decoder witnesses should"}
+{"type":"text","text":"match within an arm. P/K full witnesses intentionally differ because K executes"}
+{"type":"text","text":"discarded learning; compare their parent-identity projections instead. The"}
+{"type":"text","text":"projections are not substitutes for the complete predictor witness. Decoder"}
+{"type":"text","text":"code/input cursors are role-specific and are not claimed identical."}
+{"type":"break"}
+{"type":"text","text":"The wrapper verifies the executable against its build manifest before use and"}
+{"type":"text","text":"reports SHA-256 values for every output and state component. Inventory also"}
+{"type":"text","text":"refuses changed bound dependencies. Local source and resolved ELF runtime bytes"}
+{"type":"text","text":"are listed separately. Compiler/OS assumptions, licenses, submission form,"}
+{"type":"field","key":"packaging and duplicated-program accounting remain unresolved","space":" ","value":"inventory is"}
+{"type":"text","text":"not complete package accounting or prize qualification."}
+{"type":"break"}
+{"type":"text","text":"The native driver accepts an explicit raw ceiling of 1..250,000 bytes and a"}
+{"type":"text","text":"conservative operational archive ceiling of `32 * raw_limit + 64`. It enforces"}
+{"type":"text","text":"512 MiB address space, 120 CPU seconds and 32 MiB per file, preserving stricter"}
+{"type":"text","text":"caller limits. The Python wrapper requires a wall stop of 1..120 seconds."}
+{"type":"text","text":"Codec timing excludes publication; wrapper timing includes it and excludes"}
+{"type":"text","text":"the build. All measurements on a shared host are diagnostic."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Build deduplication"}
+{"type":"break"}
+{"type":"text","text":"`lib/native_fixture_build_cache.py` binds compiler/toolchain identity, flags,"}
+{"type":"text","text":"sanitized environment, working directory, and transitive source/header contents."}
+{"type":"text","text":"A verified cache hit skips compilation. Changed dependencies create new entries;"}
+{"type":"text","text":"corrupted entries are quarantined and rebuilt. A per-key lock prevents concurrent"}
+{"type":"text","text":"requests from duplicating compilation. Stricter inherited resource limits are"}
+{"type":"text","text":"never raised. Cache bounds and hashes are not qualification evidence."}
+{"type":"break"}
+{"type":"text","text":"The implementation requires the existing Linux/POSIX tools, GCC-compatible"}
+{"type":"text","text":"compiler, AVX2/FMA host and runtime libraries. Nothing is installed automatically."}
+{"type":"text","text":"The cache is local and caller-owned, not a hermetic toolchain or eviction service."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Validation boundary"}
+{"type":"break"}
+{"type":"text","text":"The standalone tests retain the old 65-byte P/K/F/S archive known answers, then"}
+{"type":"text","text":"compare reference and incremental F on 1,024 synthetic bytes across 32 model"}
+{"type":"text","text":"updates. Archives, model/optimizer projections, inverse and deterministic replay"}
+{"type":"text","text":"match; the 1,043-byte archive is larger than its raw input and earns no gain."}
+{"type":"text","text":"Filesystem, cache corruption, inherited-limit and interrupted-operation checks"}
+{"type":"text","text":"are separate from the unchanged model tests. Exact evidence is retained in"}
+{"type":"text","text":"`operations/evidence/20260905_parallel_native_cache_standalone_midas_unit.json`."}
+{"type":"break"}
+{"type":"text","text":"Corpus experiments still require a separately frozen candidate, population,"}
+{"type":"text","text":"controls, source, package estimate, CPU/thread policy and resource/stop contract."}
+{"type":"text","text":"Neither this driver nor its build cache depends on HORIZON terminalizing."}

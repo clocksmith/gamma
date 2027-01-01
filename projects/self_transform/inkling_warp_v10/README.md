@@ -2,7 +2,7 @@
 
 The first study tests an unrestricted trained control. The second asks whether a different set of tasks qualifies for the compact program comparison. Both use Inkling 2 Mini on Jupiter CPU. All decisions below are development results.
 
-[First protocol](PLAN.md) · [First scores](TABLES.md) · [CP01 protocol](cp01/PLAN.md) · [CP01 scores](cp01/TABLES.md) · [Reproduction](REPLAY.md) · [Working paper](../manuscript/working.pdf)
+[First protocol](PLAN.doc.jsonl) · [First scores](TABLES.doc.jsonl) · [CP01 protocol](cp01/PLAN.doc.jsonl) · [CP01 scores](cp01/TABLES.doc.jsonl) · [Reproduction](REPLAY.doc.jsonl) · [Working paper](../manuscript/working.pdf)
 
 ## Recurrent adapters on priority tables
 
@@ -31,7 +31,7 @@ The shared matrix receives the sum of the outer products of the local adjoint an
 
 ## Separate CP01 enrollment
 
-The [screen](cp01/TABLES.md) uses 128 fitting and 128 validation decisions. [Independent scorer](cp01/score.py) and [author commitments](cp01/SEALED.sha256) are separate. The author retains 96 unseen pairs and 24 joint items. Their text and keys are outside this checkout. No data were unsealed. The comparison is between two representations of two projections in a CPU reference, with 18,432 bytes of FP32 row scales in the Q16 arm. No native GPU accuracy comparison is implied.
+The [screen](cp01/TABLES.doc.jsonl) uses 128 fitting and 128 validation decisions. [Independent scorer](cp01/score.py) and [author commitments](cp01/SEALED.sha256) are separate. The author retains 96 unseen pairs and 24 joint items. Their text and keys are outside this checkout. No data were unsealed. The comparison is between two representations of two projections in a CPU reference, with 18,432 bytes of FP32 row scales in the Q16 arm. No native GPU accuracy comparison is implied.
 
 [Rule checks](cp01/controls.py) verify every development answer. In particular, chair plus two others or all three others is equivalent to three of four votes, subject to veto. On these templates all four tasks have direct solutions. A future contest with learned methods would need to charge these alternatives too.
 

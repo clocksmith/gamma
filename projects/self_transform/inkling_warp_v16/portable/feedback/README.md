@@ -4,4 +4,4 @@
 
 Each `.sha256` lists the fit ledger, 180 packed programs and 20 real-valued comparison directions. A second fit in a new process must reproduce all 200 data files. Timing fields in its ledger will differ. Reconstructing the full data requires the same checkpoint, raw captured states and original numerical environment. The public evidence package for a completed run contains the programs and digests. The [row checker](../check.mjs) tests the programs against checkpoint words separately. None of these checks grade later decisions.
 
-The underlying open requests were already used in the [plain stream](../../PLAIN.md). This ordering prevents feeding new labels to the programs. It does not restore blindness to an existing development panel.
+The underlying open requests were already used in the [plain stream](../../PLAIN.doc.jsonl). This ordering prevents feeding new labels to the programs. It does not restore blindness to an existing development panel.

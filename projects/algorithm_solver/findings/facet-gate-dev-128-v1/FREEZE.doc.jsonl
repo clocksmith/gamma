@@ -1,0 +1,159 @@
+{"type":"document","version":1,"sha256":"b80e601d457a7905364f7fa0828bb1f4fead0c02a09eed076c5ef1db597f91ee","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"facet-gate-dev-128-v1: frozen development candidate for the two wrong 1b acceptances"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Owner direction"}
+{"type":"break"}
+{"type":"text","text":"Owner direction of 2026-10-23, relayed from Mars: fix the two wrong recognition acceptances as a"}
+{"type":"text","text":"separate correctness task, and do not wait for compactness. This is gamma-team board item B"}
+{"type":"text","text":"(claude)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The two failures and the earlier attempt"}
+{"type":"break"}
+{"type":"text","text":"The [consumed fresh result](../recognition-fresh-suby-v1/README.md) was 16/36 correct, with"}
+{"type":"text","text":"**two wrong acceptances** and 18 abstentions. The"}
+{"type":"text","text":"[diagnosis](../post-fresh-diagnosis-suby-v1/README.md) found two failures, both a missing"}
+{"type":"text","text":"answer-changing distinction:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Trade count:** the stock request omitted how many trades are allowed (fees and cooldown"}
+{"type":"text","text":"  were excluded). The route returned the cooldown source."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Duplicates:** the kth-largest request omitted whether duplicates count. The route returned"}
+{"type":"text","text":"  the duplicate-counting source."}
+{"type":"break"}
+{"type":"text","text":"The earlier [required-facet candidate](../required-facets-dev-128-v1/README.md) did abstain on"}
+{"type":"text","text":"these patterns, but it"}
+{"type":"text","text":"[lost all 7 control-correct development answers](../required-facets-real-dev-128-v1/README.md):"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"six of them because their sources had no contract;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"one because its output phrase was suppressed as uncertain, on a facet that does not separate"}
+{"type":"text","text":"  any stock sources."}
+{"type":"break"}
+{"type":"text","text":"The consumed fresh 36 are not replayed or reused here in any form."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Candidate"}
+{"type":"break"}
+{"type":"text","text":"It is opt-in and changes no default route, approval manifest or historical receipt."}
+{"type":"break"}
+{"type":"columns","cells":[" File "," SHA-256 "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" [algsolve/facet_gate.py](../../algsolve/facet_gate.py) (gate and grammar) "," `e807169d958d492ad7f1b6774ad9b6e24dda5a42415d3f1b0def5ed188f68d46` "]}
+{"type":"row","cells":[" [contracts/facet_gate_dev_128_v1.json](../../contracts/facet_gate_dev_128_v1.json) (66 contracts, written by [declarations.py](declarations.py)) "," `467bddcf823f0c84120c059776260200fc3075a313ce87ef208e301a8ec3a3f0` "]}
+{"type":"row","cells":[" [compare_real.py](compare_real.py) (real-route driver) "," `0196d317749517ec36808bda2ff616f8f9795196118b42e5ec7fca8869effdb7` "]}
+{"type":"row","cells":[" [synthetic.py](synthetic.py) "," `6043a04b155cfb09a8a3abd1d2aaf8bd1ec1e708a6e129975f2630ffba6279ad` "]}
+{"type":"row","cells":[" [declarations.py](declarations.py) "," `640042a29be30953861ff293e000bb529b53e7d5b42b33a3364bfc35cab3f9df` "]}
+{"type":"row","cells":[" [tests/test_facet_gate.py](../../tests/test_facet_gate.py) "," `4311f1e3db0c58c1dd1286f7f40e07ff15d2cc608b59294dfcc3e912ea9d649f` "]}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Rules"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Placement.** The gate runs after the existing identity check, and only for a non-exact"}
+{"type":"text","text":"   stored answer. The exact-statement route, numeric thresholds, sibling margin, source"}
+{"type":"text","text":"   approval and public execution are unchanged. A rejection abstains. The selected source is"}
+{"type":"text","text":"   never replaced by a lower-ranked one."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Contracts.** Every one of the 66 indexed sources has a contract. Each one records:"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"its family;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"the facts that separate it from same-family siblings, or from a material alternative"}
+{"type":"text","text":"     reading;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"its required facets."}
+{"type":"break"}
+{"type":"text","text":"   Sources with no such distinction declare none, as a reviewed statement. A source with no"}
+{"type":"text","text":"   contract still abstains, for example a stale or new source."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Required facets** are only those that change the answer within the family:"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"stock: trade count, fee and cooldown;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"rank: output, duplicates, stream;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"islands: output, border, shape transform, cell change;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"and so on per family; the full table is in [declarations.py](declarations.py)."}
+{"type":"break"}
+{"type":"text","text":"   Output is not required for stock, because every stock source returns profit. That removes the"}
+{"type":"text","text":"   earlier loss of stock-repeat."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Settling a required facet.** A required facet is settled either by certain, explicit query"}
+{"type":"text","text":"   evidence for the source's value, or, only for a declared add-on feature, by the request never"}
+{"type":"text","text":"   mentioning that feature. The add-on features are:"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"fee and cooldown;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"circular layout and one deletion;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"infinite repetition;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"grid border, shape transform and cell change;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"stream updates;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"sorted input and one-based indexing."}
+{"type":"break"}
+{"type":"text","text":"   Trade count, duplicate policy and output never default, and the gate refuses a contract"}
+{"type":"text","text":"   document that tries to give them a default. A mention the grammar cannot read blocks the"}
+{"type":"text","text":"   default, as in \"if there is a fee, it is per trade\". Source facts, public examples and the"}
+{"type":"text","text":"   absence of a sibling never fill an omission."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Abstention reasons.**"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**Contradiction:** a query fact contradicts a declared fact. Sorted input is compatible with"}
+{"type":"text","text":"     an arbitrary-order source."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**Conflict:** two certain values for a declared facet."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**Uncertain:** only hedged, conditional, quoted or adjacent-`or` evidence for a required"}
+{"type":"text","text":"     facet."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"**Grammar.** A conservative phrase grammar, separate from the approval-bound"}
+{"type":"text","text":"   `requirements.py`. Uncertainty is clause-scoped:"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"a hedge or conditional before the phrase in its clause, or a sentence opening with a"}
+{"type":"text","text":"     conditional;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"an `or`/`nor` within two words of the phrase."}
+{"type":"break"}
+{"type":"text","text":"   These are not uncertainty:"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"a recognized absence list such as `no fees or cooldown`;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"a trailing fallback such as `or zero`;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"permission words (may, can, could)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Development evidence so far (developer-exposed, in-sample)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Grammar:** written with the 16 specified retained development statements visible, and their"}
+{"type":"text","text":"  wording informed it. All 16 pass the gate for their expected source. This is in-sample."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**[synthetic.py](synthetic.py):** 40 requests written by me, giving 84 decisions against real"}
+{"type":"text","text":"  index contracts, with no retrieval. They include both failure patterns in new wording and"}
+{"type":"text","text":"  near-sibling confusions in every declared family. All 56 must-abstain decisions abstain and all"}
+{"type":"text","text":"  28 must-accept decisions accept ([synthetic.json](synthetic.json)). The cases were written"}
+{"type":"text","text":"  while building the grammar, so this is a software-behavior check, not recognition evidence."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Unit tests:** 13 in [tests/test_facet_gate.py](../../tests/test_facet_gate.py), passing with"}
+{"type":"text","text":"  the existing required-facet, requirement-filter and requirements tests (33 in total)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Judge and lane checks:** 37 passed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen run: real-route development comparison"}
+{"type":"break"}
+{"type":"text","text":"This uses the same protocol as required-facets-real-dev-128-v1, with only the candidate arm"}
+{"type":"text","text":"changed."}
+{"type":"break"}
+{"type":"text","text":"**Inputs:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the retained `recognition-rebuild-dev-suby-v1` control: 66 sources, cached source vectors,"}
+{"type":"text","text":"  24 requests, the original approval catalog and the unchanged thresholds;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the 128 encoder in place, with weights, tokenizer and config hashed."}
+{"type":"break"}
+{"type":"text","text":"**Runtime.** `runs/facet-gate-approval-runtime-128-v1` is a copy of the earlier isolated"}
+{"type":"text","text":"approved runtime plus `facet_gate.py`; all 96 approval bindings verify."}
+{"type":"break"}
+{"type":"text","text":"**Procedure.**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Control and candidate each do their own real embedding and retrieval, in alternating order."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The run asserts identical vectors and candidates per pair."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"All decisions are sealed before source-test scoring."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Limits: 4 CPU threads, 8 GiB, 400% CPU (systemd scope), and 900 s."}
+{"type":"break"}
+{"type":"text","text":"**Predictions:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**F1:** the control reproduces every historical disposition: 7 correct, 0 wrong, no drift."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**F2:** the candidate keeps all 7 control-correct answers, with 0 wrong acceptances."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**F3:** the candidate answers nothing the control abstains on. The gate only rejects."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**F4:** retrieval is identical within every pair."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**F5:** the 8 requests without public examples stop before retrieval in both arms."}
+{"type":"break"}
+{"type":"text","text":"**Readiness rule (frozen).** The candidate is ready for independent confirmation only if F2"}
+{"type":"text","text":"holds (0 lost, 0 wrong) and the synthetic suite stays all-pass on the frozen files. Otherwise it"}
+{"type":"text","text":"stays unselected, and the failure is recorded without tuning on this cohort."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Confirmation: owner gate (not done here)"}
+{"type":"break"}
+{"type":"text","text":"This development set has no materially ambiguous request with an indexed answer, so it cannot"}
+{"type":"text","text":"show that the two failures are fixed on real inputs. Only an independently authored set can."}
+{"type":"break"}
+{"type":"text","text":"Confirmation needs a new, independently authored, reviewed and unopened request set, with"}
+{"type":"text","text":"authors other than me. It needs:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"materially ambiguous requests in the declared families;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"complete requests in those families;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"requests on undeclared sources."}
+{"type":"break"}
+{"type":"text","text":"It also needs its own freeze before anyone sees it. I stop at that point and record it on the"}
+{"type":"text","text":"board as waiting on the owner."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Not claimed"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No promotion and no 1b qualification."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No change to the 1a gates or the full-catalog absence gate."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No training, downloads, protected composition data or fresh-36 replay."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The contracts are implementer declarations pending review. They are necessary conditions, not"}
+{"type":"text","text":"  semantic equivalence."}

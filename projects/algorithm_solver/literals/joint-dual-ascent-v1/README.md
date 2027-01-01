@@ -1,6 +1,6 @@
 # Sixteen joint-dual points retain the zero-multiplier baseline
 
-[Freeze](FREEZE.md), [design](DRAFT.md), [review](REVIEW.md),
+[Freeze](FREEZE.doc.jsonl), [design](DRAFT.doc.jsonl), [review](REVIEW.doc.jsonl),
 [metadata](evidence/results.json), [synthetic measurement provenance](synthetic-spec.json).
 
 Both cohorts completed all 16 registered points. Independent replay accepts the

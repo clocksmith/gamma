@@ -1,0 +1,56 @@
+{"type":"document","version":1,"sha256":"5e26dce78546368396cbe6bac786ca135cb210750dd65ac2e65c9067582176f1","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"FXCM Balanced-Minimum Tie Problem"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Status"}
+{"type":"break"}
+{"type":"text","text":"This is an independent finite selection problem with a direct deterministic"}
+{"type":"text","text":"FXCM transfer. It changes no table size and earns zero compression credit"}
+{"type":"text","text":"without native replay."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Given"}
+{"type":"break"}
+{"type":"text","text":"Let `A >= 3` slots have integer priorities `p[0], ..., p[A-1]`. At most two"}
+{"type":"text","text":"slot indices are protected. Let `E` be the nonempty set of unprotected slots"}
+{"type":"text","text":"having minimum priority among all unprotected slots."}
+{"type":"break"}
+{"type":"text","text":"Write:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"m = |E|"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"and list `E` in increasing slot order:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"e[0] < e[1] < ... < e[m-1]."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For a 16-bit checksum `h`, define:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"select(h) = e[h mod m]."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Prove that `select(h)` is always unprotected and has minimum eligible"}
+{"type":"text","text":"   priority."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Prove that, as `h` ranges over all `2^16` checksum values, every member of"}
+{"type":"text","text":"   `E` is selected either `floor(2^16 / m)` or `ceil(2^16 / m)` times."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Prove that the maximum selection-count imbalance between tied slots is one."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Give a deterministic constant-space algorithm using at most two scans of"}
+{"type":"text","text":"   the `A` slots."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Prove by induction that encoder and decoder remain synchronized when they"}
+{"type":"text","text":"   use this rule and begin with identical state."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"FXCM transfer"}
+{"type":"break"}
+{"type":"text","text":"In `E1::get`, checksum hits retain the existing behavior. On a miss:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"scan once to find the minimum eligible priority and count its ties;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"compute `h mod tie_count`;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"scan in canonical slot order to select that tied rank."}
+{"type":"break"}
+{"type":"text","text":"The current lowest-index tie rule is the matched control. The candidate changes"}
+{"type":"text","text":"only replacement tie selection; table sizes, checksums, state transitions, and"}
+{"type":"text","text":"arithmetic coding remain unchanged."}

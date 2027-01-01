@@ -1,0 +1,104 @@
+{"type":"document","version":1,"sha256":"575a0bd3358e36532a70abca7d25b876bf30f09e95f509742931b0afa1b6b838","eol":"\n"}
+{"type":"text","text":"North star — [E5](GOALS.md) requires a complete independently decoded 1 GB archive and all charged components within 96,000,000 bytes."}
+{"type":"text","text":"Headroom — [H1](H1.json) took 369.54 seconds after exact reuse. A further threefold gain requires avoiding expensive unique encodes while preserving the winning indices."}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"E2 proposal for independent review"}
+{"type":"break"}
+{"type":"text","text":"Keep H2 unopened until a separate"}
+{"type":"text","text":"training receipt, frozen model and measured cost budget exist. Retain all"}
+{"type":"text","text":"E1b results. The smaller blocks and fixed portfolio below define a new"}
+{"type":"text","text":"comparison. Run its own exact memoized control."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scope and sample size"}
+{"type":"break"}
+{"type":"text","text":"Read the intervals in [PLAN.md](PLAN.md) from the 100 MB file. Reset each"}
+{"type":"text","text":"independent block at 65,536 bytes. Training A and B give 96 blocks each."}
+{"type":"text","text":"Calibration gives 80. H2 gives 128. Reject overlapping intervals or shared"}
+{"type":"text","text":"digests across splits. Exclude C0, H1 and the reserved vocabulary slice."}
+{"type":"break"}
+{"type":"text","text":"Use one ordered MCS1 recipe with these eight candidates. Use the pinned"}
+{"type":"text","text":"candidate defaults for all other fields."}
+{"type":"break"}
+{"type":"columns","cells":[" Index "," Transform "," Backend "," Level "]}
+{"type":"alignment","cells":[" ---: "," --- "," --- "," ---: "]}
+{"type":"row","cells":[" 0 "," raw "," zlib "," 6 "]}
+{"type":"row","cells":[" 1 "," raw "," zlib "," 9 "]}
+{"type":"row","cells":[" 2 "," raw "," bz2 "," 9 "]}
+{"type":"row","cells":[" 3 "," raw "," lzma "," 6 "]}
+{"type":"row","cells":[" 4 "," raw "," lzma "," 99 "]}
+{"type":"row","cells":[" 5 "," tokens, 64 "," lzma "," 6 "]}
+{"type":"row","cells":[" 6 "," tokens, 64 "," lzma "," 99 "]}
+{"type":"row","cells":[" 7 "," field_demux "," lzma "," 99 "]}
+{"type":"break"}
+{"type":"text","text":"For the formal model, measure at most 1,536 training pairs and 640 calibration pairs. Fit one"}
+{"type":"text","text":"ridge model per candidate with penalty 1, training-only standardization,"}
+{"type":"text","text":"all C11 features and a level-1 raw DEFLATE probe. Predict payload bits"}
+{"type":"text","text":"per byte and log wall time per byte. Calibrate a one-sided bound on the"}
+{"type":"text","text":"disjoint 80 examples per candidate at nominal error 0.02. The rank is"}
+{"type":"text","text":"80 of 80. Fewer than 49 examples give no usable bound at this level."}
+{"type":"text","text":"Report actual coverage on H2 since nearby blocks can be dependent."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Policy and blind gate"}
+{"type":"break"}
+{"type":"text","text":"Use the two batches in [live.mjs](model/live.mjs). Measure one predicted"}
+{"type":"text","text":"leader per block. Evaluate every other candidate whose lower bound is"}
+{"type":"text","text":"at most that leader's exact payload. Use zero extra margin. Never skip"}
+{"type":"text","text":"an uncalibrated candidate. Select by payload bytes then original index."}
+{"type":"text","text":"Freeze the output before computing the smallest hash ranks for a 10%"}
+{"type":"text","text":"audit rounded up, with seed `enwik9-m2-audit-v1`. A separate reviewer"}
+{"type":"text","text":"must reproduce the sample and its exact costs. An audited improvement"}
+{"type":"text","text":"is a miss. It cannot change the submitted result."}
+{"type":"break"}
+{"type":"text","text":"Before H2, freeze source, compiler, interpreter, codec and feature identities,"}
+{"type":"text","text":"recipe, trained model, budget and sample rule. Require a successful replay"}
+{"type":"text","text":"on generated data, an exact decoder round trip, and sufficient projected"}
+{"type":"text","text":"headroom for both time targets including the audit. Stop on insufficiency."}
+{"type":"text","text":"Never use H2 to choose a model or a threshold."}
+{"type":"break"}
+{"type":"text","text":"The paired blind comparison uses one CPU worker, an empty memo, a 2 GiB"}
+{"type":"text","text":"peak RSS cap and a 20-minute limit per leg. Bound training and calibration"}
+{"type":"text","text":"together to 20 minutes and the same memory. Run screened search first"}
+{"type":"text","text":"and freeze the resulting archive digest and selections. Run independent"}
+{"type":"text","text":"exact memoized search on the same inputs and up to 1,024 unique pairs."}
+{"type":"text","text":"Count driver, workers, native startup, feature extraction, probing,"}
+{"type":"text","text":"inference, serialization, hashing, audit and decode. Keep separate"}
+{"type":"text","text":"training and installation costs and report end-to-end totals as well."}
+{"type":"text","text":"Capture process-tree CPU, elapsed time and memory including shutdown."}
+{"type":"text","text":"Trace estimates alone cannot qualify a run."}
+{"type":"break"}
+{"type":"text","text":"Pass only with exact decode, at least 126 of 128 exact winning indices,"}
+{"type":"text","text":"at most 0.05% complete wire growth, and at least 3x improvement in both"}
+{"type":"text","text":"CPU and elapsed time over the matched exact search. Report misses, bytes"}
+{"type":"text","text":"lost, empirical coverage, discarded sample and peak memory. No retries."}
+{"type":"text","text":"A miss blocks promotion and leaves H3 sealed. A pass concerns search"}
+{"type":"text","text":"cost only. E3 still requires a separately verified complete size gain."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Development stop before formal calibration"}
+{"type":"break"}
+{"type":"text","text":"The eight-arm control includes both C0 and H1 winner families. Retain"}
+{"type":"text","text":"this comparison even if a wider portfolio would show a larger speedup."}
+{"type":"text","text":"The pilot uses only the 12 MiB set aside for training. It has its own"}
+{"type":"text","text":"internal split, frozen before the first read."}
+{"type":"break"}
+{"type":"columns","cells":[" Internal role "," Start "," End "," Blocks "," Maximum candidate encodes "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" Fit "," 10485760 "," 16777216 "," 96 "," 768 "]}
+{"type":"row","cells":[" Calibrate "," 22020096 "," 26214400 "," 64 "," 512 "]}
+{"type":"row","cells":[" Screen "," 26214400 "," 28311552 "," 32 "," 256 including audit "]}
+{"type":"row","cells":[" Exact control "," 26214400 "," 28311552 "," 32 "," 256 "]}
+{"type":"break"}
+{"type":"text","text":"Use the recipe and policy above, with internal calibration rank 64 of 64."}
+{"type":"text","text":"Run the live policy first, then the exact control. Include features, codec"}
+{"type":"text","text":"calls, audit, serialization and decode in the paired timing. Report the"}
+{"type":"text","text":"separate training and total costs. Require 32 of 32 exact indices, growth"}
+{"type":"text","text":"at most 0.05%, at least 10% sampled skips, at least 3x lower CPU and elapsed"}
+{"type":"text","text":"time, no more than 2 GiB and 20 minutes for the whole pilot. A miss stops"}
+{"type":"text","text":"the experiment before formal calibration. A pass allows planning the"}
+{"type":"text","text":"formal run only. No result on this pilot counts as blind H2 evidence."}
+{"type":"break"}
+{"type":"text","text":"Run the pilot with `/usr/bin/time -lp node pilot.mjs M2_TRAIN` on macOS."}
+{"type":"text","text":"Preserve the outer timer's wall, user, system and peak memory counters"}
+{"type":"text","text":"alongside the JSON receipt. Exit 2 records an infeasible pilot. The"}
+{"type":"text","text":"formal freeze must bind this plan, the runner, bridge, search, all model"}
+{"type":"text","text":"sources, compiled binary, feature identity, portfolio binding and trained"}
+{"type":"text","text":"model. Winner retention counts every block position."}

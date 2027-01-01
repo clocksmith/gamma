@@ -1,0 +1,41 @@
+{"type":"document","version":1,"sha256":"4c5b688fdd84c250329e41f8b5674a737f64d67196882c14a40698fbddad89e4","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CATSCAN: Translation distillation"}
+{"type":"break"}
+{"type":"field","key":"Parent","space":" ","value":"[Distillation research](../CATSCAN.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target"}
+{"type":"break"}
+{"type":"text","text":"Produce and evaluate translation students against frozen in-domain and external populations with explicit human-review promotion."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authority"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Owns translation datasets, run contracts, checkpoint evaluations, scoreboards, candidate selection, and promotion contracts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Does not own generic distillation behavior or silently change evaluation populations."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scope"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Applies to translation datasets, run contracts, checkpoint evaluations, scoreboards, selection, and promotion."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Contracts"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Input: Training/evaluation pairs and the [promotion contract](promotion/promotion-contract.v1.json)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Output: Run manifests, comparison rows, scoreboards, review records, and promotion decisions."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Invariants"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Population, decode mode, checkpoint, and baseline identity remain explicit."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"External and in-domain results remain separate."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Human review cannot be inferred from automatic metrics."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Acceptance"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Promotion predicates validate and reports rebuild from raw manifest-backed rows."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Evidence: [promotion tests](../../../tests/test_translation_promotion_contract.py), [reporting tests](../../../tests/test_translation_reporting.py), and [human-review tests](../../../tests/test_translation_human_review.py)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Non-goals"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Presenting a selected checkpoint as generally superior outside its measured populations."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Freedom"}
+{"type":"break"}
+{"type":"text","text":"Any mechanism is permitted if it preserves these boundaries and passes the acceptance evidence."}

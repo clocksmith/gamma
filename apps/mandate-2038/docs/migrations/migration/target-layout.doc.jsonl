@@ -1,0 +1,27 @@
+{"type":"document","version":1,"sha256":"3f8bbb9b9a71952e3ad9ebc29dd6764bbda48e89d7e3c3b61f8c78402f07e839","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Target Layout"}
+{"type":"break"}
+{"type":"text","text":"This is the approved one-sweep layout. Every move is literal and recorded in"}
+{"type":"text","text":"`path-map.json`; `versions/` is deliberately unchanged."}
+{"type":"break"}
+{"type":"columns","cells":[" Destination "," Owns "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" `physical/` "," Authored copy and specifications shipped with the baseline physical game. `physical/optional/` holds excluded optional modules. "]}
+{"type":"row","cells":[" `content/` "," Shared authored runtime copy, the content graph, and numeric provenance. "]}
+{"type":"row","cells":[" `generated/` "," Regenerated machine-readable runtime projections. "]}
+{"type":"row","cells":[" `web/` "," Browser implementation and HTML templates. "]}
+{"type":"row","cells":[" `lab/` "," Deterministic simulator, LLM policies, experiment runners, and contracts. "]}
+{"type":"row","cells":[" `tasks/` "," Project and content command implementations. "]}
+{"type":"row","cells":[" `build/` "," Rendered docs, galleries, and physical-kit build output. "]}
+{"type":"row","cells":[" `evidence/studies/` "," Simulation, probability, and analysis evidence. "]}
+{"type":"row","cells":[" `evidence/playtests/` "," Observed human-playtest evidence. "]}
+{"type":"row","cells":[" `release/` "," The authored declaration for the current release. "]}
+{"type":"row","cells":[" `versions/` "," Immutable historical release snapshots. "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Atomic Contract"}
+{"type":"break"}
+{"type":"field","key":"The compiler source-root policy changes with the moves","space":" ","value":"canonical sources may"}
+{"type":"text","text":"live in `content/`, `physical/`, or `web/`. The migration runner rewrites live"}
+{"type":"text","text":"references only. It excludes `versions/`, build outputs, and evidence files so"}
+{"type":"text","text":"their historical path text remains reconstructable. Generated outputs are then"}
+{"type":"text","text":"rebuilt and release artifacts are issued under a new version."}

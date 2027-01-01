@@ -2,7 +2,7 @@
 
 All 147,456 selected Inkling BF16 words shared three fixed bits. We stored three fitted readout bodies in those positions. Each active readout could be decoded exactly. Removing the first while retaining the other two worked on all ten attempts, without reading the removed file or a saved copy of the base weights. After 100 changes the full 921,867,264-byte head was identical to the starting head.
 
-[Prior conditions](PLAN.md) · [Timing and memory](TABLES.md) · [Independent check](judge_lanes.py) · [Reproduce](REPLAY.md)
+[Prior conditions](PLAN.doc.jsonl) · [Timing and memory](TABLES.doc.jsonl) · [Independent check](judge_lanes.py) · [Reproduce](REPLAY.doc.jsonl)
 
 ## How this is possible
 

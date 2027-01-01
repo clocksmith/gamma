@@ -6,10 +6,10 @@ source repairs. Batch10's 1427 String Shifts remains blocked by unavailable prim
 definition despite passing provisional cases. These are exposed-source solve-only
 receipts, not independent admission or active catalogue promotion.
 
-- [Batch10 results](batch10/RESULTS.md):15/16 pairs; all 32 original programs pass.
+- [Batch10 results](batch10/RESULTS.doc.jsonl):15/16 pairs; all 32 original programs pass.
   The first valid-output framing failure was an owned reader bug; its full
   attempt remains retained, and the corrected LF reader passes the same bytes.
-- [Batch11 results](batch11/RESULTS.md):31/31 pairs using 57 original slots and five
+- [Batch11 results](batch11/RESULTS.doc.jsonl):31/31 pairs using 57 original slots and five
   new source identities. Original CPU/mutation failures remain retained.
 
 Each cohort binds exact source, statement, interface, helper, runtime and case

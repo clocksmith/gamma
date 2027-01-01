@@ -1,0 +1,62 @@
+{"type":"document","version":1,"sha256":"780644ff1ed98ca638ab71949ff0e36d8e581d5903336180806fd95d8a292874","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC update-state trajectory"}
+{"type":"break"}
+{"type":"field","key":"Proposal and candidate","space":" ","value":"`nncp_v33_libnc_update_state_trajectory_v1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Provenance correction"}
+{"type":"break"}
+{"type":"text","text":"`tools/nncp_libnc_save_hook.c` intercepts `nc_param_list_end` and saves the"}
+{"type":"text","text":"seeded coefficient list before the first evaluation or update. The artifact"}
+{"type":"text","text":"called `final_coefs` in the prior multi-update receipt is therefore an initial"}
+{"type":"text","text":"state. Its comparison with the analytic eight-update state is invalid. The"}
+{"type":"text","text":"native probability trace remains valid and still proves that the analytic"}
+{"type":"text","text":"replay diverges beginning with the second four-symbol segment."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"One-change experiment"}
+{"type":"break"}
+{"type":"text","text":"Build a temporary observation-only source variant. Immediately after every"}
+{"type":"text","text":"`nc_sgd_opt_update` and `mem_update`, save:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"post-update parameter list"}
+{"type":"code","text":"mem_h for every layer"}
+{"type":"code","text":"train_h for every layer"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Use the unchanged first 32 raw bytes, eight four-symbol updates, source seed,"}
+{"type":"text","text":"profile, arithmetic coder, and teacher observer. Run the source twice and"}
+{"type":"text","text":"require byte-identical archives, probability traces, parameter checkpoints,"}
+{"type":"text","text":"and memory checkpoints."}
+{"type":"break"}
+{"type":"text","text":"Replay the same eight updates through the currently proved analytic graph and"}
+{"type":"text","text":"record the corresponding parameter and memory state after every segment. The"}
+{"type":"text","text":"comparison must identify the first update and tensor family at which source"}
+{"type":"text","text":"and replay diverge. It must not use captured source state as replay input."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision contract"}
+{"type":"break"}
+{"type":"text","text":"The gate has zero score credit. A unique first divergence authorizes one"}
+{"type":"text","text":"component-level child:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"parameters diverge first  -> localize gradient clipping or Adam update"}
+{"type":"code","text":"memory diverges first      -> localize train_h/mem_h update semantics"}
+{"type":"code","text":"state matches but P1 fails -> localize evolving-state forward operation order"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Any observation patch that changes the bound archive or teacher trace is an"}
+{"type":"text","text":"infrastructure failure. A valid localization or rejection exits zero. No"}
+{"type":"text","text":"faithful-profile prefix, forecast change, or published-score inheritance is"}
+{"type":"text","text":"authorized by this diagnostic alone."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen population"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"raw bytes             32"}
+{"type":"code","text":"symbols               32"}
+{"type":"code","text":"segment length         4"}
+{"type":"code","text":"updates                8"}
+{"type":"code","text":"parameter tolerance    2e-5"}
+{"type":"code","text":"memory tolerance       2e-6"}
+{"type":"code","text":"probability tolerance  2e-5"}
+{"type":"endCode","marker":"```"}

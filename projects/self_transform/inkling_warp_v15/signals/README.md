@@ -1,6 +1,6 @@
 # Optional corrections for a private review
 
-[Study and gates](PLAN.md) · [Pinned material](FREEZE.sha256)
+[Study and gates](PLAN.doc.jsonl) · [Pinned material](FREEZE.sha256)
 
 The device worker performs ordinary full-route inference. The training and consumer scripts run locally on the resulting observations. Each file is bound to the model manifest, review role and example source. A digest alone cannot establish a peer's trustworthiness. The host must approve the file digest and expected check independently.
 

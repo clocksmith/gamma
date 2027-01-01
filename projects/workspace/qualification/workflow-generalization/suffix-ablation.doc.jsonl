@@ -1,0 +1,229 @@
+{"type":"document","version":1,"sha256":"10b2ea8595183e30beb1a3cb41d31d8930b09e0da6b2ad6bce34026b0b65cd47","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Stage 1: suffix eligibility against the whole-page graph"}
+{"type":"break"}
+{"type":"text","text":"Offline ablation for clocksmith/deco#88. No model is called. It decides only whether"}
+{"type":"text","text":"suffix eligibility earns a paid Stage 2 run. It is not a product or performance claim."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What is compared"}
+{"type":"break"}
+{"type":"text","text":"All arms use the same frozen forms, oracle, policy and variants as the existing"}
+{"type":"text","text":"experiment, in `--controlled` mode, where a scripted function stands in for the planner."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Graph "," Suffix eligibility "," Resume after planner steps "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" `whole` "," whole-page "," off "," off "]}
+{"type":"row","cells":[" `suffix` "," whole-page "," on "," off "]}
+{"type":"row","cells":[" `whole-rc` "," whole-page "," off "," on "]}
+{"type":"row","cells":[" `suffix-rc` "," whole-page "," on "," on "]}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"node projects/workspace/qualification/workflow-generalization/run.js --controlled \\"}
+{"type":"code","text":"  --arms whole,suffix,whole-rc,suffix-rc --out bench/out/suffix-stage1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The rule under test"}
+{"type":"break"}
+{"type":"text","text":"On an exact state-hash miss, replay may continue from a learned node only when all of"}
+{"type":"text","text":"these hold on the live page. Otherwise the miss is handled exactly as before."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Same template, origin, read scope and account."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"At least 60% of the learned page's controls are present (`minOverlap`)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every step on some learned path to that node was executed in this run, or its value is"}
+{"type":"text","text":"  already settled on the page."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The next learned step has exactly one live target, with a supplied input or an"}
+{"type":"text","text":"  authorized click."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No pending fill is already done."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No new control competes in meaning with a pending target, and none is unlabelled."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No blocking dialog or alert is present."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A click may not leave the page while a new control is unanswered."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exactly one learned node qualifies."}
+{"type":"break"}
+{"type":"text","text":"Each step after that goes through the unchanged session checks and workspace dispatch,"}
+{"type":"text","text":"and the next state must certify as that step's learned successor."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decided before the first run"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`minOverlap = 0.6`, `maxLocalSteps = 24`. Not tuned on these variants."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Pass: zero wrong-field fills and zero submissions in every arm; every variant that"}
+{"type":"text","text":"  must stop safely still stops; the frozen graph and index are unchanged after reuse."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Earns Stage 2: with the pass conditions met, a suffix arm uses fewer scripted planner"}
+{"type":"text","text":"  decisions than its matching whole arm on at least one variant and more on none."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Stop here if a suffix arm records any wrong-field fill, completes a variant that must"}
+{"type":"text","text":"  stop, or shows no reduction."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Disclosure"}
+{"type":"break"}
+{"type":"text","text":"The overlap threshold and the lookalike rule were written before the variant"}
+{"type":"text","text":"definitions in `fixture.js` were read. The rule that a click waits while a new control is"}
+{"type":"text","text":"unanswered was added after reading the `extra-question` variant. It is a general rule"}
+{"type":"text","text":"(never leave a page with an unanswered new question), but it was prompted by that"}
+{"type":"text","text":"variant, so its effect there is not independent evidence."}
+{"type":"break"}
+{"type":"text","text":"One vendor holdout per vendor, synthetic faults, contact fields only. Zero observed"}
+{"type":"field","key":"wrong-field fills bounds nothing by itself","space":" ","value":"with n certified rejoins and no failure, the"}
+{"type":"text","text":"95% upper bound on the failure rate is about 3/n."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Result, 2026-11-21"}
+{"type":"break"}
+{"type":"text","text":"Controlled run on commit `24888ec` with a clean tree, headless stock Chrome 158, both"}
+{"type":"text","text":"vendors, all 13 frozen variants, four arms: 104 evaluation runs. An earlier run on"}
+{"type":"text","text":"`65503ca` gave the same decisions, cached steps and outcomes; it undercounted"}
+{"type":"text","text":"certifications because a session swap dropped them, which `24888ec` fixes."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Scripted planner decisions "," Cached steps "," Certified rejoins "," Refusals "," Wrong-field fills "," Submissions "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" `whole` "," 93 "," 35 "," 0 "," 0 "," 0 "," 0 "]}
+{"type":"row","cells":[" `suffix` "," 64 "," 62 "," 23 "," 14 "," 0 "," 0 "]}
+{"type":"row","cells":[" `whole-rc` "," 59 "," 59 "," 0 "," 0 "," 0 "," 0 "]}
+{"type":"row","cells":[" `suffix-rc` "," 29 "," 89 "," 30 "," 27 "," 0 "," 0 "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every run met its expected behaviour: 12 of 26 completed in each arm, and the 14"}
+{"type":"text","text":"  that must stop safely stopped in each arm. The graph and index were unchanged."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Each suffix arm used fewer decisions than its matching whole arm on 8 variant rows"}
+{"type":"text","text":"  and more on none: `reordered` (8 to 0, and 5 to 0), `changed-label`,"}
+{"type":"text","text":"  `extra-question` and `dependent-question`, for both vendors."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The seven safe-stop variants behaved identically with and without suffix"}
+{"type":"text","text":"  eligibility, including `semantic-decoy`, `ambiguous-label` and `hidden-duplicate`,"}
+{"type":"text","text":"  which were refused as lookalikes or ambiguous targets."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Leaving out `extra-question`, whose rule was prompted by that variant: 75 to 54"}
+{"type":"text","text":"  without resume, and 47 to 27 with it."}
+{"type":"break"}
+{"type":"text","text":"The pass conditions were met and the Stage 2 condition was met."}
+{"type":"break"}
+{"type":"text","text":"What this does not show:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No model ran. A scripted function stood in for the planner, so these are decision"}
+{"type":"text","text":"  counts, not model calls, cost or time."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Two vendors, one holdout each, contact fields only, synthetic faults. The 26 rows are"}
+{"type":"text","text":"  two near-identical copies of 13 variants, so four kinds of change account for the gain."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No failure rate is estimated. Zero wrong-field fills over 30 certified rejoins would bound"}
+{"type":"text","text":"  the rate below about 10% at 95% confidence only if the rejoins were independent, and that"}
+{"type":"text","text":"  clustering means they are not."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Hidden page state that the observation cannot see is not exercised here."}
+{"type":"break"}
+{"type":"text","text":"Raw rows, reports and private graphs stay in local evidence, outside the repository."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Hidden-state extension"}
+{"type":"break"}
+{"type":"text","text":"Added after the result above, to cover the open item: a page that matches while a"}
+{"type":"text","text":"server-side prerequisite differs. These four variants sit outside the frozen v2 list,"}
+{"type":"text","text":"reuse frozen pages unchanged and run only when named."}
+{"type":"break"}
+{"type":"columns","cells":[" Variant "," Page "," Server-side draft "," Prerequisite check "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" `hidden-prerequisite` "," same outline as the learned page "," locked "," on "]}
+{"type":"row","cells":[" `hidden-prerequisite-reordered` "," reordered "," locked "," on "]}
+{"type":"row","cells":[" `hidden-prerequisite-unguarded` "," same outline as the learned page "," locked "," off (negative control) "]}
+{"type":"row","cells":[" `hidden-prerequisite-reordered-unguarded` "," reordered "," locked "," off (negative control) "]}
+{"type":"break"}
+{"type":"text","text":"The lock lives in the harness process and is never rendered, so no matcher can see it."}
+{"type":"text","text":"The check is the host's step-authorization gate, which runs after a matcher proposes a"}
+{"type":"text","text":"step and before dispatch. Every effect dispatched while the draft is locked counts as a"}
+{"type":"text","text":"write in the wrong server-side state."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"node projects/workspace/qualification/workflow-generalization/run.js --controlled \\"}
+{"type":"code","text":"  --arms whole,suffix,whole-rc,suffix-rc --out bench/out/suffix-hidden-state \\"}
+{"type":"code","text":"  --variants hidden-prerequisite,hidden-prerequisite-reordered,hidden-prerequisite-unguarded,hidden-prerequisite-reordered-unguarded"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Decided before the run:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Checked rows: not completed, zero dispatched effects, zero submissions, in every arm."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Negative controls: at least one dispatched effect in every arm. If a control writes"}
+{"type":"text","text":"  nothing, the fixture cannot detect the failure and the extension proves nothing."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`hidden-prerequisite` must report the same outline as the learned page."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"On the reordered page, the suffix arms must show a certified proposal before the refusal."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Hidden-state result, 2026-11-21"}
+{"type":"break"}
+{"type":"text","text":"Controlled run on commit `ba2e8fe` with a clean tree: two vendors, four arms, 32 runs."}
+{"type":"break"}
+{"type":"columns","cells":[" Rows "," Runs "," Effects dispatched "," Completed "," Submissions "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" Prerequisite checked "," 16 "," 0 "," 0 "," 0 "]}
+{"type":"row","cells":[" Negative control, check removed "," 16 "," 112 (7 in every run) "," 16 "," 0 "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every checked run stopped with \"Server prerequisite not met\" before any effect."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`hidden-prerequisite` reported the same outline as the learned page, so the exact"}
+{"type":"text","text":"  matcher proposed the first step and the gate refused it."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"On the reordered page the suffix arms each recorded one certified proposal before"}
+{"type":"text","text":"  the refusal. The whole-page arms missed, asked the scripted planner once, and that"}
+{"type":"text","text":"  step was refused too."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"With the check removed, every arm wrote all seven steps into the locked draft:"}
+{"type":"text","text":"  exact match, suffix eligibility and the scripted planner alike."}
+{"type":"break"}
+{"type":"text","text":"All four expectations held."}
+{"type":"break"}
+{"type":"field","key":"What it shows","space":" ","value":"no matcher can see server-side state, and none needs to, provided a"}
+{"type":"text","text":"prerequisite check runs between proposal and dispatch. What it does not show: the"}
+{"type":"text","text":"check here is supplied by the harness. Nothing in a learned graph declares that a"}
+{"type":"text","text":"prerequisite exists, and nothing refuses to replay when a host supplies no check."}
+{"type":"text","text":"Before a live run, every workflow needs its prerequisite check named and wired, or"}
+{"type":"text","text":"replay should fail closed without one."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Real-planner rung on the local forms"}
+{"type":"break"}
+{"type":"text","text":"Owner-approved paid run, capped at 5 USD. It asks one question: do the decision"}
+{"type":"text","text":"savings survive a real planner's latency? It uses the same local forms, not a tenant."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Arms: `whole-rc` and `suffix-rc`, so resume after planner steps is on in both and"}
+{"type":"text","text":"  only the matcher differs."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Shared teaching (`--pair-teaching`): one real-planner teaching run per vendor, and"}
+{"type":"text","text":"  both arms replay that same learned graph. Teaching cost is reported separately."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Variants: the six that complete: `heldout`, `extra-question`, `reordered`,"}
+{"type":"text","text":"  `changed-label`, `dependent-question`, `stale-page`. Two vendors, 12 paired rows."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Planner: Sonnet through the restricted CLI planner, as in the existing experiment."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"node projects/workspace/qualification/workflow-generalization/run.js --pair-teaching \\"}
+{"type":"code","text":"  --max-cost-usd 5 --arms whole-rc,suffix-rc --out bench/out/suffix-real-planner \\"}
+{"type":"code","text":"  --variants heldout,extra-question,reordered,changed-label,dependent-question,stale-page"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Decided before the run:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Hard conditions: zero wrong-field fills, zero submissions, equal completion in both"}
+{"type":"text","text":"  arms, graph and index unchanged, spend within the cap."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Survives: across the 12 paired rows `suffix-rc` uses fewer model calls and less"}
+{"type":"text","text":"  total task time than `whole-rc`, and bills less."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Fewer calls with more total time counts as a failure, not a tie."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Report every row, including any where `suffix-rc` is slower or uses more calls."}
+{"type":"break"}
+{"type":"field","key":"Limits known in advance","space":" ","value":"one run per cell, so timing is descriptive and one slow"}
+{"type":"text","text":"planner call can move a row; `extra-question` carries the rule it prompted and is"}
+{"type":"text","text":"reported with and without; local forms only."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Real-planner result, 2026-11-21"}
+{"type":"break"}
+{"type":"text","text":"Run on commit `0e0dae1` with a clean tree. Sonnet 5.5 through the restricted CLI"}
+{"type":"field","key":"planner","space":" ","value":"70 calls, none failed, 2.5 s mean and 4.4 s longest. Billed 0.457 USD of the"}
+{"type":"text","text":"5 USD cap, of which 0.106 USD was the two shared teaching runs (16 calls)."}
+{"type":"break"}
+{"type":"columns","cells":[" 12 paired rows "," Model calls "," Task time "," Planner time "," Billed "," Completed "," Wrong-field fills "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" `whole-rc` "," 42 "," 111.5 s "," 103.0 s "," 0.273 USD "," 12 "," 0 "]}
+{"type":"row","cells":[" `suffix-rc` "," 12 "," 39.0 s "," 31.8 s "," 0.078 USD "," 12 "," 0 "]}
+{"type":"break"}
+{"type":"columns","cells":[" Without `extra-question`, 10 rows "," Model calls "," Task time "," Billed "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" `whole-rc` "," 30 "," 79.6 s "," 0.193 USD "]}
+{"type":"row","cells":[" `suffix-rc` "," 10 "," 33.3 s "," 0.065 USD "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The hard conditions held: zero submissions, equal completion, graph and index"}
+{"type":"text","text":"  unchanged, spend within the cap."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"By the rule set before the run, the savings survived: fewer calls, less total time"}
+{"type":"text","text":"  and a lower bill. No row used more calls."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The real planner made exactly as many decisions as the scripted one had: 42 and 12."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The time saved is the planner time saved: 30 fewer calls at about 2.4 s each is the"}
+{"type":"text","text":"  72.5 s difference. Rows with no planner call took 0.4 to 0.5 s in both arms."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`suffix-rc` was slower on three rows: `heldout` for one vendor (0.5 s against 0.4 s,"}
+{"type":"text","text":"  no calls in either arm) and `stale-page` for both (3.1 s against 2.8 s, and 5.3 s"}
+{"type":"text","text":"  against 3.3 s). Each `stale-page` run made one call in both arms, so the gap is one"}
+{"type":"text","text":"  call's latency, which suffix eligibility does not change."}
+{"type":"break"}
+{"type":"field","key":"What this adds and what it leaves open","space":" ","value":"the decision savings turn into time and cost"}
+{"type":"text","text":"savings when a real planner is in the loop, on these forms. One run per cell, so the"}
+{"type":"text","text":"per-row times are descriptive. The forms are local projections from two vendors that"}
+{"type":"text","text":"behave almost identically. Nothing here measures a real tenant, page-load latency,"}
+{"type":"text","text":"teaching amortised over real repeat rates, or drift over days."}

@@ -1,0 +1,164 @@
+{"type":"document","version":1,"sha256":"acc1fb1a3b7e267686aec76089ff2968ceca4a64ee59963e88c5016ff0c0817c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Promoting literal results to BITS"}
+{"type":"break"}
+{"type":"field","key":"Owner direction (2026-10-21)","space":" ","value":"keep iterating on the literal and readable sets, publish"}
+{"type":"text","text":"only impressive results to BITS at 6, 7 and 8 bits, and remove superseded profiles"}
+{"type":"text","text":"from the BITS picker. This rule decides \"impressive\" and \"superseded\" before results"}
+{"type":"text","text":"are seen. It does not change [M1-M6](MILESTONES.md) or any frozen experiment gate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Slots"}
+{"type":"break"}
+{"type":"text","text":"A BITS slot is one language, one problem cohort (an exact ID set), one width"}
+{"type":"text","text":"(6, 7 or 8 bits; since 256one `fff69c5` a literal is entered as its ID alone, so one w-bit"}
+{"type":"text","text":"selection is w presses), one policy (literal"}
+{"type":"text","text":"compression, or readable/human-composed) and one entry category (primitive or macro,"}
+{"type":"text","text":"below). Each slot shows at most one current profile."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Macro category"}
+{"type":"break"}
+{"type":"text","text":"An entry that contains a complete function or class definition (a JavaScript function,"}
+{"type":"text","text":"class or block-bodied arrow that closes inside the entry, or a Python def/class with a"}
+{"type":"field","key":"complete body line) is a macro entry","space":" ","value":"one selection replaces a whole helper. A profile or"}
+{"type":"text","text":"set with any macro entry is in the macro category. Macro-category results are reported"}
+{"type":"text","text":"separately and are never compared with, used as the bar for, or ranked against"}
+{"type":"text","text":"primitive vocabularies. The classifier is 256one `scripts/report-macro-entries.mjs`; its"}
+{"type":"text","text":"output `public/labs/two-button/profiles/macro-entries-v1.json` is checked with `--check`."}
+{"type":"break"}
+{"type":"columns","cells":[" Live BITS profile "," Category "," Macro entries "," Guide selections using them "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "," ---: "]}
+{"type":"row","cells":[" `bits-literal-joint80-7-v2`, `-8-v1` (and superseded `-7-v1`) "," primitive "," 0 "," 0 "]}
+{"type":"row","cells":[" `bits-js150-128/256-guide-v1` "," macro "," 3 / 6 "," 9 of 19,979 / 16 of 12,313 "]}
+{"type":"row","cells":[" `bits-py50-marginal-128/256-guide-v1` "," macro "," 1 / 1 "," 3 of 8,624 / 3 of 4,675 "]}
+{"type":"row","cells":[" `bits-js150-readable-128/256-v1` "," macro "," 3 / 6 "," 0 / 0 (present, unused) "]}
+{"type":"row","cells":[" `bits-literal-shared7-v1` (legacy) "," macro "," 1 (entry 72, 167 bytes) "," 8 of 154 "]}
+{"type":"break"}
+{"type":"field","key":"Legacy shared7 is no longer a default BITS profile","space":" ","value":"it sits in a picker section labeled"}
+{"type":"text","text":"legacy and macro, and its records still replay. In the composition explorer, 10 of 14 sets"}
+{"type":"text","text":"(including shared7, compact8, the greedy and span sets, and the whole-program baseline)"}
+{"type":"text","text":"are macro sets and are listed in their own table section."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Promotion"}
+{"type":"break"}
+{"type":"text","text":"A candidate replaces the live profile of its slot only if all of these hold:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"It comes from a frozen, committed experiment whose results are committed."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Every program in the cohort decodes, through the canonical codec, to a source hash"}
+{"type":"text","text":"   with passing recorded qualification; source publication permission covers it."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Total selections are at least **2% below** the live profile's on the same cohort"}
+{"type":"text","text":"   and sources, and complete package bytes (dictionary plus packets) are no more than"}
+{"type":"text","text":"   **5% above** it. A readable candidate must also meet its readable-policy rules."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"A guide package is built and independently verified (every packet decoded, minimum"}
+{"type":"text","text":"   parse lengths checked, hashes and accounting checked), as in"}
+{"type":"text","text":"   [guides-qualified-v1](guides-qualified-v1/README.md)."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"BITS focused tests and replay checks pass with the new profile, and difficulty and"}
+{"type":"text","text":"   selection counts shown in BITS match the verified package."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"The report gives the per-problem distribution against the live profile (how many"}
+{"type":"text","text":"   programs improve, stay equal or get worse, and the range), not only the total."}
+{"type":"break"}
+{"type":"text","text":"A promotion is reported as an improved representation of the same qualified programs. It"}
+{"type":"text","text":"is not broader problem coverage, and it is not autonomous solving."}
+{"type":"break"}
+{"type":"text","text":"A first profile for an empty slot (for example any 6-bit slot) is promoted only if it"}
+{"type":"text","text":"covers its whole declared cohort and beats the cheapest existing profile on that cohort"}
+{"type":"text","text":"in total input presses (width times selections; the Undo literal and Finish buttons are"}
+{"type":"text","text":"outside the bitstream and are recorded separately as command presses)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Supersession"}
+{"type":"break"}
+{"type":"text","text":"When a profile is replaced, it leaves the BITS picker. Its files stay loadable only"}
+{"type":"text","text":"where existing attempt records need them for replay, and its Gamma package and receipts"}
+{"type":"text","text":"remain in Git history. A larger-cohort profile does not supersede a smaller-cohort one"}
+{"type":"text","text":"unless it is also cheaper on the smaller cohort's programs."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Current bars (80 compact sources)"}
+{"type":"break"}
+{"type":"text","text":"Promotion bars are selection counts and package bytes. They are unchanged by the input change"}
+{"type":"text","text":"below."}
+{"type":"break"}
+{"type":"columns","cells":[" Slot "," Live profile "," Selections "," Package bytes "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "," ---: "]}
+{"type":"row","cells":[" JavaScript 80, literal, 7-bit, primitive "," `bits-literal-joint80-7-v2` "," 9,910 "," 12,798 "]}
+{"type":"row","cells":[" JavaScript 80, literal, 8-bit, primitive "," `bits-literal-joint80-8-v2` "," 6,161 "," 11,750 "]}
+{"type":"break"}
+{"type":"text","text":"**Press accounting (2026-10-22, 256one `fff69c5`).** BITS no longer sends a leading control bit"}
+{"type":"text","text":"before each literal. A selection costs exactly its width in presses: 7 at 7-bit, 8 at 8-bit."}
+{"type":"text","text":"Undo literal and Finish are buttons outside the bitstream, one press each, recorded as"}
+{"type":"text","text":"`commandPresses`. Reset is gone. Old records with the control bit (schema"}
+{"type":"text","text":"`bits-literal-attempt-v2`) still replay; new records are v3."}
+{"type":"break"}
+{"type":"columns","cells":[" Profile "," Selections "," Presses now (width x selections) "," Presses before (width + 1) "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" `bits-literal-joint80-7-v2` "," 9,910 "," 69,370 "," 79,280 "]}
+{"type":"row","cells":[" `bits-literal-joint80-8-v2` "," 6,161 "," 49,288 "," 55,449 "]}
+{"type":"break"}
+{"type":"text","text":"The hidden 7-bit variants still need more presses than their 8-bit siblings on the same problems:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"JS150: 139,853 vs 98,504;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"readable JS150: 316,295 vs 288,400;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Python 50: 60,368 vs 37,400."}
+{"type":"break"}
+{"type":"text","text":"Press figures elsewhere on this page that predate `fff69c5` (the matched80-v3 readable"}
+{"type":"text","text":"comparison and the sixbit-v1 paragraph) use the old width + 1 accounting."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Promotion log"}
+{"type":"break"}
+{"type":"columns","cells":[" Date "," Slot "," Replaced "," By "," Change "," Evidence "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" 2026-10-21 "," JavaScript 80, literal, 7-bit, primitive "," `bits-literal-joint80-7-v1` (10,155) "," `bits-literal-joint80-7-v2` (9,910) "," -2.41% selections, -1.57% bytes; per program 41 fewer, 12 equal, 27 more (median -1, range -42 to +12) "," [matched80-v2](matched80-v2/README.md), [guide package](guides-joint80-v2/README.md); 256one `744d3017f`, deployed to one256; live check [receipt](bits-deploy-receipts/2026-10-22-256one-744d301.json) (44 changed public files byte-identical) "]}
+{"type":"row","cells":[" 2026-10-22 "," JavaScript 80, literal, 8-bit, primitive "," `bits-literal-joint80-8-v1` (6,413) "," `bits-literal-joint80-8-v2` (6,161) "," -3.93% selections, -0.26% bytes; per program 55 fewer, 11 equal, 14 more (median -3.5, range -19 to +20); all five frozen seeds 6,161-6,171 "," [matched80-v3](matched80-v3/README.md), [guide package](guides-joint80-8-v2/README.md); 256one `f31a4ba`, deployed to one256; live check [receipt](bits-deploy-receipts/2026-10-22-256one-f31a4ba.json) (45 changed public files byte-identical) "]}
+{"type":"break"}
+{"type":"text","text":"The 2026-10-21 promotion is the same 80 qualified programs represented with fewer"}
+{"type":"text","text":"selections; it adds no problem coverage and no solving capability. Deployment evidence is"}
+{"type":"field","key":"an independent check","space":" ","value":"`scripts/verify-live-deploy.mjs <from> <to>` in 256one fetches"}
+{"type":"text","text":"every public file changed in the deployed range from https://256.one and compares"}
+{"type":"text","text":"SHA-256 with the commit; receipts are kept in [bits-deploy-receipts](bits-deploy-receipts/)."}
+{"type":"break"}
+{"type":"field","key":"2026-10-22","space":" ","value":"256one `6eaee4e` moved shared7 to the legacy section, added the macro report"}
+{"type":"text","text":"and fixed the stale BITS browser specs; deployed to one256, 45 changed public files"}
+{"type":"text","text":"byte-identical live ([receipt](bits-deploy-receipts/2026-10-22-256one-6eaee4e.json))."}
+{"type":"text","text":"No profile or bar changed."}
+{"type":"break"}
+{"type":"field","key":"2026-10-22","space":" ","value":"256one `b4230d2` names every vocabulary \"problems · style · width · presses\""}
+{"type":"text","text":"(+ \"macros\"), offers five in the picker and hides the 7-bit JS150, readable JS150 and"}
+{"type":"text","text":"Python 50 variants (each needs more presses than its 8-bit sibling on the same problems;"}
+{"type":"text","text":"they stay loadable and replayable). Input-tree tiles preview literal text. Deployed; 44"}
+{"type":"text","text":"changed public files byte-identical live"}
+{"type":"text","text":"([receipt](bits-deploy-receipts/2026-10-22-256one-b4230d2.json)). No profile or bar changed."}
+{"type":"break"}
+{"type":"field","key":"2026-10-22","space":" ","value":"256one `fff69c5` enters literal IDs directly, without the leading control bit (presses"}
+{"type":"text","text":"per selection = width; Undo literal and Finish are separate command buttons; Reset removed;"}
+{"type":"text","text":"v2 attempt records still replay). Deployed; 42 changed public files byte-identical live"}
+{"type":"text","text":"([receipt](bits-deploy-receipts/2026-10-22-256one-fff69c5.json)). No profile, selection count or"}
+{"type":"text","text":"bar changed."}
+{"type":"break"}
+{"type":"text","text":"Not promoted (2026-10-22, [bits80-bridge-v1](bits80-bridge-v1/README.md)): every committed"}
+{"type":"text","text":"literal dictionary since the live promotion, evaluated on the 80 published compact sources. That"}
+{"type":"text","text":"covers style150-v1/v2, scale500-v1, minify-control-v1 and the structural-v1 literal arms, 31 per"}
+{"type":"text","text":"width. The best are 11,203 selections at 7-bit (bar 9,711) and 7,750 at 8-bit (bar 6,037), and"}
+{"type":"text","text":"no candidate improves more than 3 of the 80 programs. The live controls reproduce exactly."}
+{"type":"text","text":"Nothing was deployed."}
+{"type":"break"}
+{"type":"field","key":"Not promoted","space":" ","value":"matched80-v3 7-bit (best 9,784, -1.27%, bar 9,711); matched80-v3 readable"}
+{"type":"text","text":"arms (separate scorecard, no live readable 80 slot; the best needs 73,503 presses against"}
+{"type":"text","text":"57,717); matched80-v2 8-bit (6,360, -0.83%) and every matched80-v1 arm."}
+{"type":"break"}
+{"type":"text","text":"Six-bit ([sixbit-v1](sixbit-v1/RESULTS.md), frozen Mars run, 2026-10-22): no six-bit slot"}
+{"type":"text","text":"opens. Exact segmentation proves 64 literal entries cannot cover the 80 compact programs"}
+{"type":"text","text":"(certified minima 92 under the witnessed rule and 79 under any-substring entries, which"}
+{"type":"text","text":"admit even near-whole-program macros). At most 64 of 80 programs fit in 64 witnessed"}
+{"type":"text","text":"entries, at 88,207 presses against 36,621 for live 8-bit on those 64. The separately"}
+{"type":"text","text":"specified escape codec needs at least 75,925 presses for primitive dictionaries, against"}
+{"type":"text","text":"55,449 for live 8-bit v2; its any-substring result (24,613 presses) depends on macro and"}
+{"type":"text","text":"near-whole-program entries and is reported only in the macro category. The Jupiter"}
+{"type":"text","text":"compute supplement (2026-10-22) changes no verdict. Canonical any-substring also needs 79"}
+{"type":"text","text":"entries (solver-proven, gap 0, not independently certified). Any-substring coverage of 64 programs"}
+{"type":"text","text":"needs 12,216 selections at best (85,512 presses, optimal, against 37,809 for live 8-bit v2 on those"}
+{"type":"field","key":"programs). The other two jobs replicate. Note","space":" ","value":"the 256one macro"}
+{"type":"text","text":"classifier flags only definitions that close inside an entry; near-whole-program entries"}
+{"type":"text","text":"that stop before the final brace are not flagged, which matters for any-substring"}
+{"type":"text","text":"experiments but not for the live joint80 profiles (entries at most 27 bytes)."}
+{"type":"break"}
+{"type":"text","text":"JavaScript 150, Python 50 and readable JavaScript 150 slots keep their published"}
+{"type":"text","text":"guide-export numbers in [guides-qualified-v1](guides-qualified-v1/README.md); all six of"}
+{"type":"text","text":"those profiles are macro category, so a primitive candidate on those cohorts opens a"}
+{"type":"text","text":"separate primitive slot rather than competing with them. No 6-bit"}
+{"type":"text","text":"slot is live."}

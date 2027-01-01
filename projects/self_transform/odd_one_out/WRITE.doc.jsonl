@@ -1,0 +1,55 @@
+{"type":"document","version":1,"sha256":"4c573d2f48b3963933a148dbd2c48441a4c61c75550847be848699bb7a17c7dc","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Contract for writing odd-one-out puzzles"}
+{"type":"break"}
+{"type":"text","text":"You are writing development puzzles for a study of a small local assistant. You need nothing else about the study. Do not read other files in this repository."}
+{"type":"break"}
+{"type":"text","text":"Write 120 odd-one-out puzzles. Each puzzle is five single words. Four of them share a category and one does not. A solver sees the five words and must name the one that does not belong."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What a puzzle contains"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`words`: five different words. Letters only, 2 to 8 letters each, lower case unless the word is always capitalised. Words an educated adult knows. The five words start with five different letters."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`answer`: the word that does not belong."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`category`: a few words naming what the other four share."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`kind`: one of `things`, `places`, `science`, `actions`, `grammar`, `spelling`, `numbers`, `culture`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`level`: `easy`, `medium` or `hard`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Kinds"}
+{"type":"break"}
+{"type":"text","text":"Write 15 puzzles of each kind."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`things`: sorts of objects, animals, plants, foods, tools, clothes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`places`: geography and settings, such as rivers, capitals, landforms, rooms, buildings."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`science`: elements, units, body parts, weather, space, mathematics terms."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`actions`: verbs grouped by what they mean."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`grammar`: part of speech, tense, plural or singular, comparative forms."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`spelling`: letters only. A shared ending or opening, a doubled letter, a rhyme, a palindrome, a hidden shorter word."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`numbers`: quantities, order, time, money, measures, shapes by their number of sides."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`culture`: music, sport, games, art forms, festivals, myths. No real people and no brands."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Levels"}
+{"type":"break"}
+{"type":"text","text":"In each kind write five of each level."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`easy`: the outlier comes from a distant category."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`medium`: the outlier comes from a neighbouring category, such as four citrus fruits and a berry."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`hard`: the outlier shares an obvious surface feature with the other four, and the true category has to be found to see that it does not fit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What makes a puzzle fit"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exactly one defensible answer. Test every word in turn: is there a second reasonable reading, by meaning, grammar, spelling or length, under which that word is the outlier instead? If so, rewrite the puzzle. A `spelling` puzzle must not also have an outlier by meaning, and a meaning puzzle must not have one by spelling."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The category must be something a careful solver can name. No trivia that needs looking up."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Place the answer evenly: each of the five positions holds the answer in 20 to 28 puzzles."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No word is the answer twice. No word appears in more than three puzzles."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Nothing offensive. No real people, companies or products."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Check every puzzle again after finishing all 120."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Output"}
+{"type":"break"}
+{"type":"text","text":"Write one JSON file at the path you are given."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"json"}
+{"type":"code","text":"{\"puzzles\": [{\"words\": [\"lemon\", \"orange\", \"grape\", \"tangelo\", \"pomelo\"], \"answer\": \"grape\","}
+{"type":"code","text":"              \"category\": \"citrus fruits\", \"kind\": \"things\", \"level\": \"medium\"}]}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Run the validator command you are given. Fix every problem it prints and rerun it until it prints `OK`. Report only the output path and that it validates. Do not describe the puzzles."}

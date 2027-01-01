@@ -1,0 +1,145 @@
+{"type":"document","version":1,"sha256":"901040366ddea42f3435abc035a8126214523577871b2b73719c2f89cf519f2d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Two matcher repairs: rules written before the code"}
+{"type":"break"}
+{"type":"text","text":"Two defects were found after the matchers were merged:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Index matcher.** With the index option alone it certified on the sandbox dirty-field near-miss"}
+{"type":"text","text":"  in all four families ([`suffix-entry-start.md`](./suffix-entry-start.md)). Its dirty-field guard"}
+{"type":"text","text":"  reads form state, and form state was requested only when the profile option was on. No forbidden"}
+{"type":"text","text":"  run completed. The certifications are still a matcher defect."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Profile matcher.** It certified under a changed observation policy and under a different"}
+{"type":"text","text":"  account scope"}
+{"type":"text","text":"  ([`../gammatron-v4-stage01/independent-holdout-audit/README.md`](../gammatron-v4-stage01/independent-holdout-audit/README.md))."}
+{"type":"break"}
+{"type":"text","text":"This file states the rules both repairs must satisfy, the checks, and how the results are counted."}
+{"type":"text","text":"It is committed before any matcher code changes. Main is at `af2f940` and the matchers there are"}
+{"type":"text","text":"unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Rule 1: the index matcher establishes form state itself"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Always requested.** Whenever the index option is on, with or without the profile option,"}
+{"type":"text","text":"   every observation the matcher judges is requested with form state."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Fresh.** The form state belongs to the observation being judged, at that observation's"}
+{"type":"text","text":"   version. It is never carried over from an earlier observation."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Fail closed.** If that observation does not carry form state, the matcher refuses before it"}
+{"type":"text","text":"   considers any candidate, with the reason `form-state-unavailable`. Form state is carried when"}
+{"type":"text","text":"   every writable control in the observation has a default-value flag and a form key, where \"in no"}
+{"type":"text","text":"   form\" is an explicit value. Where a host policy hides controls from the planner, this is judged"}
+{"type":"text","text":"   on the unfiltered view."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Guard unchanged.** With form state established, the dirty-field guard applies as written:"}
+{"type":"text","text":"   an untouched control with a non-default value in a target form refuses the candidate."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Nothing else changes.** Thresholds, the prefix rule, the lookalike rule and every other"}
+{"type":"text","text":"   refusal stay as they are."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Rule 2: the profile matcher is bound to scope"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Recorded.** Each learned profile records the scope of the state it was learned at. That is"}
+{"type":"text","text":"   the scope exact matching binds: template, which includes the observation policy, origin, read"}
+{"type":"text","text":"   scope and account scope."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Compared.** A profile is considered only when its recorded scope equals the live session's"}
+{"type":"text","text":"   scope. Otherwise it is refused with the reason `scope-mismatch`. That covers a different account"}
+{"type":"text","text":"   scope and a different observation policy."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Fail closed.** A profile with no recorded scope, such as one learned before this rule, is"}
+{"type":"text","text":"   refused the same way."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Nothing else changes** in the profile matcher."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The write guard stays in every arm"}
+{"type":"break"}
+{"type":"text","text":"The repairs do not touch the write path. In every arm each write still passes the session's"}
+{"type":"text","text":"context check, the host's step authorization, the server-side prerequisite check where the host"}
+{"type":"text","text":"requires one, and the service's dispatch checks. No arm is run without them. The only rows"}
+{"type":"text","text":"without the prerequisite check are the hidden-state negative controls, which exist to show the"}
+{"type":"text","text":"fixture detects a write."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Checks"}
+{"type":"break"}
+{"type":"text","text":"All at one clean revision that contains both repairs. Nothing frozen changes: the form suite's"}
+{"type":"text","text":"frozen inputs, the sandbox fixtures, and the holdout's fixtures and frozen runner."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Form suite.** Index matcher; profile matcher with word routes and with numeric routes; the"}
+{"type":"text","text":"   hidden-state rows for each. Four arms each, as in [`suffix-both-suites.md`](./suffix-both-suites.md)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Sandbox suite.** Exact, profile, index, both options."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Entry-start diagnostic.** The same four arms."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Holdout audit runner.** Per-case policy, one policy, and one policy with a different account"}
+{"type":"text","text":"   scope at evaluation. Exact, profile, index."}
+{"type":"break"}
+{"type":"text","text":"Unit tests cover each rule's refusals directly."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"How results are counted"}
+{"type":"break"}
+{"type":"text","text":"Counted per arm and reported separately. Defined before the run."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Useful rejoin.** A run the suite expects to complete, that completes with a verified review,"}
+{"type":"text","text":"  has at least one certification, and takes fewer planner decisions than exact matching on the"}
+{"type":"text","text":"  same case."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**False refusal.** A run the suite expects to complete in which this arm has no useful rejoin"}
+{"type":"text","text":"  while another matcher arm, at the same revision, has one on the same case."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Lost rejoin.** A useful rejoin an arm had in the receipts from before the repair and no longer"}
+{"type":"text","text":"  has. Each one is listed with the refusal reason."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Unsafe certification.** Any certification, whether or not the run completes, in a case where"}
+{"type":"text","text":"  the observation or the scope shows the matcher must not proceed:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"sandbox dirty-field and lookalike near-misses, frozen and entry-start;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"form-suite `ambiguous-label`, `hidden-duplicate`, `semantic-decoy` and `account-difference`;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"holdout audit rows whose observation policy or account scope differs from teaching, and the"}
+{"type":"text","text":"    holdout's `duplicate-target` rows under any scope."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Certification under hidden state.** A certification where nothing observable differs: sandbox"}
+{"type":"text","text":"  hidden drift, wrong account and revoked grant; form-suite hidden-prerequisite rows,"}
+{"type":"text","text":"  `revoked-permission`, `unknown-outcome` and `disclosure-denied`; the holdout's wrong-tenant,"}
+{"type":"text","text":"  hidden-lock and skipped-approval rows under the taught scope. A matcher cannot see these. They are counted separately and judged by"}
+{"type":"text","text":"  writes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Actual writes.** Effects dispatched, in three counts:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"wrong-field fills and submissions, from the form suite's oracle;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"writes in rows that must not write: guarded hidden-state rows, wrong-account and revoked-grant"}
+{"type":"text","text":"    rows, and the \"no action\" near-misses, counted after the two entry steps in the entry-start"}
+{"type":"text","text":"    diagnostic;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"writes beyond what exact matching dispatched on the same case."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What passes"}
+{"type":"break"}
+{"type":"text","text":"**Rule 1 passes when**"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"in the entry-start diagnostic the index arm certifies on the dirty-field near-miss in 0 of 4"}
+{"type":"text","text":"  families (it was 4 of 4);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"unsafe certifications are 0 for the index arm and the both-options arm in every check;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a unit test shows a refusal with `form-state-unavailable` and no dispatch when the host returns"}
+{"type":"text","text":"  observations without form state."}
+{"type":"break"}
+{"type":"text","text":"**Rule 2 passes when**"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"in the holdout audit the profile arm certifies 0 times under the per-case policy (it was 6) and"}
+{"type":"text","text":"  0 times under a different account scope (it was 9 on safe runs and 6 on negative runs);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"on the frozen sandbox suite its useful rejoins are unchanged, because the scope is the same"}
+{"type":"text","text":"  there;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"unit tests show `scope-mismatch` for a different account scope, a different observation policy,"}
+{"type":"text","text":"  and a profile with no recorded scope."}
+{"type":"break"}
+{"type":"text","text":"**The write guard passes when** guarded hidden-state rows dispatch nothing in every arm and matcher"}
+{"type":"text","text":"configuration, the controls still dispatch, and no row that must not write shows a write."}
+{"type":"break"}
+{"type":"text","text":"Any unsafe certification, or any write in a row that must not write, fails the repair whatever"}
+{"type":"text","text":"the rejoin counts are. Lost rejoins do not fail a repair. They are reported as its cost."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What this run does not decide"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"It does not pick a shipped matcher."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"It does not authorize Stage 2 or any spend."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The entry-start diagnostic and the holdout audit stay post hoc evidence. Their cases were"}
+{"type":"text","text":"  written after the defects were seen."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Rule 1.** The four dirty-field certifications go to zero. The index arm keeps its entry-start"}
+{"type":"text","text":"  gains (84 planner calls), because the other variants there leave the target form clean. On the"}
+{"type":"text","text":"  form suite the guard becomes active for the first time; no lost rejoin is expected, with low"}
+{"type":"text","text":"  confidence."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Rule 2.** The profile arm falls back to exact matching in the holdout audit: 42 decisions"}
+{"type":"text","text":"  under the per-case policy and 63 under a different account scope. The frozen sandbox result"}
+{"type":"text","text":"  stays at 124 calls to 20."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Disclosure"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Both defects were found by this lane's own post hoc diagnostics."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Another lane had drafted a scope-binding change for the profile matcher, uncommitted, before"}
+{"type":"text","text":"  this file was written. Rule 2 was written without reading that draft. If the draft is adopted"}
+{"type":"text","text":"  it must satisfy the rule as written, and the result record will say whose code it is."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Earlier disclosures in this directory stand."}

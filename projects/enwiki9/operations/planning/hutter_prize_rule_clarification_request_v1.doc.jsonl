@@ -1,0 +1,85 @@
+{"type":"document","version":1,"sha256":"3ac0979d7fea2440f02c1992488d64392446043935b0e6c5caa1fde0150e8070","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Hutter Prize rule clarification request v1"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"draft, not sent"}
+{"type":"break"}
+{"type":"field","key":"Subject","space":" ","value":"Clarification of memory, runtime-dependency, and score-accounting boundaries for an enwik9 submission"}
+{"type":"break"}
+{"type":"text","text":"Dear Hutter Prize administrator,"}
+{"type":"break"}
+{"type":"text","text":"We are preparing a deterministic, lossless, open CPU compressor for canonical one-billion-byte `enwik9`. Before presenting eligibility or resource claims, we would appreciate written clarification of several rule boundaries. These questions are prospective and do not ask you to evaluate or endorse a candidate result."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Memory boundary"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"What exact byte ceiling does \"10 GB RAM\" mean: `10,000,000,000` bytes, `10 * 2^30` bytes, or another value?"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"What is the authoritative memory metric: peak resident memory, peak virtual memory, allocated heap, working set, cgroup memory, or another measurement?"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Is memory aggregated over the compressor or decompressor process and all descendants, helpers, shells, and simultaneously resident subprocesses?"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Does the ceiling cover every phase from process launch through preprocessing, compression or decompression, inverse transformation, archive construction, and cleanup?"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Do brief peaks count? Would a cgroup-v2 hard limit plus continuous process-tree RSS and per-process high-water receipts be acceptable evidence?"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Are operating-system page cache, memory-mapped file pages, shared-library pages, and shared pages charged to the submission? If so, by what accounting rule?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Runtime and dependency boundary"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Which runtime components are considered uncounted standard platform facilities, if any? Please classify the dynamic loader, C library, C++ runtime, compiler runtime, POSIX shell, core utilities, compression utilities, and operating-system locale or timezone data."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"Must every shared object, helper executable, dictionary, model, table, script interpreter, and data file needed for compression or decompression be included in the counted submission unless explicitly classified as a standard platform facility?"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"9.","space":" ","text":"May a submission dynamically link against system `libc`, `libm`, `libpthread`, `libstdc++`, or equivalent platform libraries? If yes, should their bytes be counted?"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"10.","space":" ","text":"Is a compiler or build toolchain part of the counted artifact when source is supplied, or may evaluation build source using an evaluator-provided standard toolchain?"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"11.","space":" ","text":"Is network access categorically forbidden during build, compression, and decompression? We intend to require a sealed, offline runtime."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Score accounting"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"12.","space":" ","text":"For a submission using the same program for compression and decompression, is the authoritative score exactly:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"compressed/self-extracting archive bytes"}
+{"type":"code","text":"+ required program or source-package bytes"}
+{"type":"code","text":"+ required option or command text bytes"}
+{"type":"code","text":"+ every required nonstandard model, table, dictionary, runtime, and dependency byte"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"13.","space":" ","text":"If compressor and decompressor are separate, please confirm whether the decompressor contribution is multiplied by two, and identify any exception."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"14.","space":" ","text":"May the self-extracting archive contain the decompressor, or must the decompressor also be supplied and counted separately? How should duplicated bytes be treated?"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"15.","space":" ","text":"Are build scripts, manifests, licenses, attribution files, and reproduction instructions counted when they are required to produce or operate the submitted artifact?"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"16.","space":" ","text":"Is archive framing, file metadata, executable headers, signatures, and padding counted exactly as submitted on disk?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Runtime and execution"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"17.","space":" ","text":"What CPU, operating system, core or thread allowance, compiler, and timing procedure determine the runtime limit?"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"18.","space":" ","text":"Does preprocessing and inverse preprocessing count in compression and decompression runtime respectively?"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"19.","space":" ","text":"Are SIMD instructions, profile-guided optimization, link-time optimization, transparent huge pages, and memory-mapped files permitted when source and exact build instructions are provided?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Source, licensing, and attribution"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"20.","space":" ","text":"May a submission incorporate GPL-compatible, fully attributed external compression code while claiming only the resulting submission score, provided complete corresponding source and license obligations are satisfied?"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"21.","space":" ","text":"Does the prize require the submitter to be the original author of every component, or only to have the legal right to submit and publish the complete implementation?"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"22.","space":" ","text":"What exact source, binary, license, attribution, build, and reproduction materials must accompany a candidate for official verification?"}
+{"type":"break"}
+{"type":"text","text":"For each answer, please identify whether it is a binding interpretation for future submissions or informal guidance. We will preserve the response with its complete headers and content hash, and we will not broaden an answer beyond the question it directly resolves."}
+{"type":"break"}
+{"type":"text","text":"Thank you."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Local provenance note"}
+{"type":"break"}
+{"type":"text","text":"This draft was prepared against the content-addressed rule snapshots recorded by:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/enwiki9/operations/provenance/hutter_prize_rules_20260822/receipt.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"No response has been received, and no official field may be changed from this draft alone."}

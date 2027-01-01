@@ -1,0 +1,204 @@
+{"type":"document","version":1,"sha256":"7ced1fa90abcb808d6a6f0e7c4d8aa41e4be7eb42fed7eb69b4cf094c7c4a7e2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"44: Direct coverage-preserving fraction exchange, design draft"}
+{"type":"break"}
+{"type":"text","text":"2026-10-23. Original design and supplied-input synthetic evidence; the subsequent"}
+{"type":"text","text":"inactive implementation is governed by [FREEZE.md](FREEZE.md). No private"}
+{"type":"text","text":"source, candidate pool, seed, q, case, or result file has been opened for this"}
+{"type":"text","text":"item. A loader, public-only pending binder, runner and independent reporter are"}
+{"type":"text","text":"being prepared for review; there is no activated launch contract."}
+{"type":"text","text":"The intended component boundary and all existing frozen records are preserved."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Concrete question and public motivation"}
+{"type":"break"}
+{"type":"text","text":"Can exact direct dictionary additions and exchanges improve the minimum-F"}
+{"type":"text","text":"covering seed inside **the same bounded pool used by item 40**, when its global"}
+{"type":"text","text":"MILP exhausted each 600-second solve budget without a reported search node?"}
+{"type":"text","text":"This tests a different incumbent-improvement mechanism, not a larger pool or a"}
+{"type":"text","text":"claim that MILP, or any other optimizer, cannot solve the problem."}
+{"type":"break"}
+{"type":"text","text":"Item 40 publicly recorded the following independently replayed minimum-F"}
+{"type":"text","text":"encodings on separate fixed 300-program fit populations:"}
+{"type":"break"}
+{"type":"columns","cells":[" Cohort "," Seed/warm F "," Cold F "," Seed C "," Seed N "," Seed median/p95 N "," Pool words / arcs "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," --- "," --- "]}
+{"type":"row","cells":[" R "," 110156 "," 192792 "," 13871 "," 28554 "," 74.5 / 199 "," 2004 / 179677 "]}
+{"type":"row","cells":[" naming "," 94121 "," 173398 "," 12122 "," 27099 "," 71 / 193 "," 1779 / 175023 "]}
+{"type":"break"}
+{"type":"text","text":"Both seeds contain 249 entries, leaving seven slots under capacity 256. Both"}
+{"type":"text","text":"warm outputs tie their seeds; cold outputs cover but have worse F and N."}
+{"type":"text","text":"These facts motivate a protected incumbent and direct exact rescoring. They"}
+{"type":"text","text":"do not establish a defect in the candidate pool or imply that a 10% fraction"}
+{"type":"field","key":"is attainable. References","space":" ","value":"item40 [report](../fraction-primal-repair-v1/README.md),"}
+{"type":"text","text":"[pool definition](../fraction-primal-repair-v1/DRAFT.md), and"}
+{"type":"text","text":"[metadata](../fraction-primal-repair-v1/evidence/results.json)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Population, representation, and comparisons"}
+{"type":"break"}
+{"type":"text","text":"Keep R and naming as separate fixed-300-fit questions. Reuse item40's *exact*"}
+{"type":"text","text":"ordered candidate pool and measured seed, with independently reconstructed"}
+{"type":"text","text":"pool equality and public parent hashes in a future reviewed binding. Do not"}
+{"type":"text","text":"re-mine, expand, replace, or silently prune the pool. Inherit complete-source"}
+{"type":"text","text":"and solve-definition/body bans, the 2048-entry candidate limit, two million"}
+{"type":"text","text":"candidate characters, twenty million trie transitions and one million arcs."}
+{"type":"text","text":"The future loader must verify actual seed size/coverage and remaining capacity;"}
+{"type":"text","text":"seven free slots is a public observation, not permission to assume a shape."}
+{"type":"break"}
+{"type":"text","text":"Every singleton consumes a dictionary slot. No character fallback exists."}
+{"type":"text","text":"Dictionary capacity is at most 256; packets retain the fixed eight-bit selection"}
+{"type":"text","text":"format even with 249 or fewer entries. N counts selections excluding Finish;"}
+{"type":"text","text":"actions=N+1 per program. F=10C-N is a threshold-feasibility objective:"}
+{"type":"text","text":"F<=0 is equivalent to aggregate C/N<=10%, but minimizing F does not globally"}
+{"type":"text","text":"minimize C/N. For example, C=1,N=100,F=-90 has a lower character fraction than"}
+{"type":"text","text":"C=30,N=400,F=-100. Both F and C/N must be reported without claiming that"}
+{"type":"text","text":"improvement in one implies improvement in the other."}
+{"type":"field","key":"Min-F encodings are not min-N encodings","space":" ","value":"a lower F can buy more selections and"}
+{"type":"text","text":"worse quantiles. No validation or protected population, source rewriting,"}
+{"type":"text","text":"source execution, training, or independent-description work is included."}
+{"type":"break"}
+{"type":"text","text":"Compare the retained seed and every retained direct incumbent against item40's"}
+{"type":"text","text":"seed, warm and cold dictionaries under the identical canonical min-F policy."}
+{"type":"text","text":"Report F, C, N, fraction, actions, selection median/p90/p95, full dictionary and"}
+{"type":"text","text":"packet bytes, decoder cost, one-owner entries, near-whole entries and overlap."}
+{"type":"text","text":"One-owner means occurrence in exactly one source. Near-whole means length at"}
+{"type":"text","text":"least 90% of any containing source, preserving item40's descriptive definition."}
+{"type":"text","text":"Use all dictionary entries in share denominators. Exact whole-source/body bans"}
+{"type":"text","text":"remain mandatory; these support/size statistics do not prove semantic reuse."}
+{"type":"text","text":"This is a relaxation witness study, not an M1 candidate or acceptance test."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact scorer and cache proof"}
+{"type":"break"}
+{"type":"text","text":"Build the unchanged item40 trie occurrence graph once. Each arc advances in"}
+{"type":"text","text":"one source, carries its word and stable pool ID, and has cost 9 for a singleton"}
+{"type":"text","text":"or -1 otherwise. For a selected dictionary, a backward DAG dynamic program"}
+{"type":"text","text":"minimizes `(F,N,entry-ID sequence)`. Unique words and sorted dictionary order"}
+{"type":"text","text":"make the first differing entry ID equivalent to the first differing word in"}
+{"type":"text","text":"lexicographic order. Thus stable sorted pool IDs and renumbered sorted subset"}
+{"type":"text","text":"IDs choose the same path. Cache actual **word strings**, never subset IDs."}
+{"type":"text","text":"Reconstruction follows cached words and checks exact source concatenation."}
+{"type":"text","text":"Use sorted literal order consistently for the seed, matched references and"}
+{"type":"text","text":"direct outputs after verifying the original parent dictionary identity. The"}
+{"type":"text","text":"parent's original dictionary/packet hashes stay recorded; sorted reserialization"}
+{"type":"text","text":"is separately identified. Sorting changes ID ties, not per-program minimum F"}
+{"type":"text","text":"or its minimum-N tie, C=(F+N)/10, or package byte lengths. No original packet hash"}
+{"type":"text","text":"is claimed for a reserialized dictionary."}
+{"type":"break"}
+{"type":"text","text":"For a move adding words A and deleting words R, invalidate the union of:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"sources containing any word in A; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"sources whose current canonical optimal path uses any word in R."}
+{"type":"break"}
+{"type":"text","text":"Recompute the entire source DP for each invalidated source, including cases"}
+{"type":"text","text":"that become unreachable. Other sources have no added occurrence and retain"}
+{"type":"text","text":"their previous canonical path. Deleting other edges cannot improve the optimum"}
+{"type":"text","text":"or remove that path, so their prior `(F,N,lexical path)` remains optimal. This"}
+{"type":"text","text":"proves exactness of the incremental evaluation, including simultaneous"}
+{"type":"text","text":"multi-entry moves. A coverage failure rejects the proposal. In particular,"}
+{"type":"text","text":"**an infeasible standalone deletion is not grounds to skip its swap**: the"}
+{"type":"text","text":"added word may repair the same source. Tests include such an improving swap."}
+{"type":"break"}
+{"type":"text","text":"Keep only the incumbent cache, current trial, and best evaluated eligible"}
+{"type":"text","text":"neighbor; do not memoize a growing dictionary-to-plan history. Scalar scores"}
+{"type":"text","text":"for the candidate shortlist may be retained, but full proposal plans may not."}
+{"type":"text","text":"For P source characters and E occurrence arcs, a full score is O(P+E); a move"}
+{"type":"text","text":"scores only affected programs, plus O(number of programs) aggregation. The"}
+{"type":"text","text":"graph and a constant number of plan caches use O(P+E+pool characters) memory."}
+{"type":"text","text":"Early coverage failures can reduce actual work; count them rather than treating"}
+{"type":"text","text":"them as zero-cost completed feasible evaluations."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Proposed direct search for subsequent review"}
+{"type":"break"}
+{"type":"text","text":"Only retain a fully covering dictionary of at most 256 entries. Rank eligible"}
+{"type":"text","text":"incumbents lexicographically by `(F,total N,full package bytes)`, with sorted"}
+{"type":"text","text":"word/pool-ID order breaking exact proposal ties. Accept only strict improvement"}
+{"type":"text","text":"in the first three quantities; ID changes alone do not justify a move. This"}
+{"type":"text","text":"makes best F nonincreasing. The package term includes dictionary framing and"}
+{"type":"text","text":"UTF-8 entry bytes, all eight-bit packets and Finish/framing, plus the fixed"}
+{"type":"text","text":"decoder inventory. It is a tie rule, not the character-fraction acceptance gate."}
+{"type":"break"}
+{"type":"field","key":"Phase A","space":" ","value":"while capacity remains, for at most the verified initial number of"}
+{"type":"text","text":"free slots, score every inactive pool entry as a single addition and accept"}
+{"type":"text","text":"the best improving complete proposal. Stop this phase if none improves."}
+{"type":"text","text":"The 249-entry parent seeds permit at most seven such accepted additions."}
+{"type":"break"}
+{"type":"field","key":"Phase B","space":" ","value":"at most twelve epochs. At each current dictionary:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Score all inactive entries as additions. At capacity 256, the temporary"}
+{"type":"text","text":"   257-entry state is **only a ranking relaxation**; it is never serialized,"}
+{"type":"text","text":"   accepted, published as a witness, or used for readiness. Its path score and"}
+{"type":"text","text":"   algebraic eight-bit package surrogate only order the proposals. A 257-entry"}
+{"type":"text","text":"   dictionary has no serializable eight-bit packet in this representation."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Score every single removal, retaining coverage failures in the counters."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Select the four best added words by their exact addition ranking and stable"}
+{"type":"text","text":"   pool ID. Evaluate **every currently selected removal against each shortlisted"}
+{"type":"text","text":"   addition jointly**, including removals that failed alone. This is at most"}
+{"type":"text","text":"   1024 swaps per complete epoch. It is not an exhaustive all-pool swap search."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Accept the best strict eligible improvement among available single additions,"}
+{"type":"text","text":"   removals and joint swaps. Rebuild or independently recheck its exact aggregate"}
+{"type":"text","text":"   before retaining it. Stop after a completed epoch with no improvement."}
+{"type":"break"}
+{"type":"text","text":"No two-entry block search is proposed for the first execution. The supplied"}
+{"type":"text","text":"mechanism supports such moves for correctness tests, but enabling them later"}
+{"type":"text","text":"would require a different declared opportunity set and budget."}
+{"type":"break"}
+{"type":"field","key":"Proposed search limits per cohort","space":" ","value":"600 seconds total search time, 50,000 exact"}
+{"type":"text","text":"move evaluations **including ranking and removal probes**, the Phase-A bound,"}
+{"type":"text","text":"and twelve Phase-B epochs, whichever is reached first. One core and 8 GiB per"}
+{"type":"text","text":"process; actual production cores remain for root scheduling. Propose 1200 seconds"}
+{"type":"text","text":"for the entire production job including pool replay, graph construction, search,"}
+{"type":"text","text":"checkpointing and output, plus a separate 1200-second independent reporter cap."}
+{"type":"text","text":"These are proposed resource limits, not a predicted runtime."}
+{"type":"break"}
+{"type":"text","text":"Check time before each proposal and each per-source recomputation. An interrupted"}
+{"type":"text","text":"trial is not an evaluated candidate. Stop at the search limit, retain the last"}
+{"type":"text","text":"fully checked best state, and record the exact partial sweep opportunity count."}
+{"type":"text","text":"A strictly improving fully evaluated best-so-far neighbor from an incomplete"}
+{"type":"text","text":"sweep may be accepted as the final state, explicitly marked partial-sweep"}
+{"type":"text","text":"selection. It establishes no local optimum. A full-job timeout or independent"}
+{"type":"text","text":"replay failure yields no accepted overall result. Retain seeds intentionally"}
+{"type":"text","text":"as initial incumbents; do not disguise a lost/invalid incumbent as a fallback."}
+{"type":"break"}
+{"type":"text","text":"Log attempted and completed additions/removals/swaps, ranking-only calls,"}
+{"type":"text","text":"coverage failures, affected-program recomputations, shortlist size, sweeps"}
+{"type":"text","text":"completed/partial, acceptance reason and exact F/N/package deltas, elapsed time,"}
+{"type":"text","text":"peak memory, and the first unmet budget. Completed all-removals-times-shortlist"}
+{"type":"text","text":"claims require the entire declared sweep to finish. No stationarity claim is"}
+{"type":"text","text":"made for omitted added words, unsearched blocks, the larger substring class,"}
+{"type":"text","text":"other sources, or M1. A retained nonpositive F would be a covering relaxation"}
+{"type":"text","text":"witness for this fixed fit population only."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Synthetic evidence and implementation decision"}
+{"type":"break"}
+{"type":"text","text":"`mechanism.py` contains the supplied-text graph and exact move scorer."}
+{"type":"text","text":"`test_mechanism.py` has five focused tests: exhaustive tiny covering dictionaries"}
+{"type":"text","text":"and single moves against item40's independent sliced-string DP; a feasible"}
+{"type":"text","text":"improving swap after infeasible deletion; rejection of overcapacity ranking"}
+{"type":"text","text":"states as incumbents; ID-renumbering-safe cached word plans; and randomized"}
+{"type":"text","text":"two-add/one-remove moves checked against full DP. All five passed."}
+{"type":"break"}
+{"type":"text","text":"The pinned synthetic fixture contains 300 invented sources totaling 75000"}
+{"type":"text","text":"characters, an independently generated 2048-word pool, and a 249-word seed."}
+{"type":"text","text":"It constructs 188961 occurrence arcs. On core6 with 8 GiB address space and a"}
+{"type":"text","text":"60-second outer/55-second worker cap:"}
+{"type":"break"}
+{"type":"columns","cells":[" Work "," Completed opportunities "," Recomputed programs "," Measured seconds "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" Graph and seed "," 1 "," 300 "," 0.197 "]}
+{"type":"row","cells":[" All additions "," 1799 "," 41600 "," 5.889 "]}
+{"type":"row","cells":[" All removals "," 249 "," 29482 "," 3.225 "]}
+{"type":"row","cells":[" All removals times four added words "," 996 "," 216398 "," 23.361 "]}
+{"type":"break"}
+{"type":"text","text":"Total worker elapsed was 33.352 seconds; peak RSS was 145120 KiB. Fourteen"}
+{"type":"text","text":"standalone removals and 56 swaps failed coverage. See"}
+{"type":"text","text":"`synthetic-spec.json` and `synthetic-results.json` for pinned hashes, exact"}
+{"type":"text","text":"synthetic objective values and counters. These invented-data timings support"}
+{"type":"text","text":"implementing a small bounded direct search; they neither predict corpus gains"}
+{"type":"text","text":"nor guarantee that a corpus sweep fits the proposed budget. All ranking,"}
+{"type":"text","text":"removal and swap work is included. No corpus probe was used to choose the design."}
+{"type":"break"}
+{"type":"text","text":"Root approved implementing the opportunity set and proposed budgets; the next"}
+{"type":"text","text":"decision is review of the inactive loader/runner/reporter and freeze. The reporter"}
+{"type":"text","text":"must rebuild the exact parent pool, source and seed bindings; independently"}
+{"type":"text","text":"decode and min-F rescore every retained dictionary; check capacity/bans and"}
+{"type":"text","text":"complete metadata; and preserve failures. Public outputs remain numeric"}
+{"type":"text","text":"metadata, fixed enums and hashes. Source, dictionary words, plans and packets"}
+{"type":"text","text":"stay private. There is no execution authorization in this draft."}

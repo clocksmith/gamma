@@ -1,0 +1,44 @@
+{"type":"document","version":1,"sha256":"928cd6b34584e8fb35d04100cb4072cff42605818b436f3565deab0308b47208","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"LPF-1: Complete Causal Prior-Factor Cover"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Problem"}
+{"type":"break"}
+{"type":"text","text":"Let \\(x=x_0\\ldots x_{n-1}\\) be a finite word. A causal copy command"}
+{"type":"text","text":"\\((i,s,\\ell)\\) is legal when \\(0\\le s<i<n\\), \\(\\ell\\ge1\\), and forward"}
+{"type":"text","text":"overlapping copy from source \\(s\\) reproduces"}
+{"type":"text","text":"\\(x_i\\ldots x_{i+\\ell-1}\\). Every command has fixed price \\(d\\), and every"}
+{"type":"text","text":"covered position \\(j\\) has baseline cost \\(c_j\\)."}
+{"type":"break"}
+{"type":"text","text":"Define the longest prior factor"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"L_i=\\max\\{\\ell:\\exists s<i,\\ x_{i:i+\\ell}=x_{s:s+\\ell}\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Prove:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"After constructing the suffix array, insert suffix ranks in increasing"}
+{"type":"text","text":"   text position. The maximum LCP of the current suffix with any previously"}
+{"type":"text","text":"   inserted suffix is attained by its immediate predecessor or successor"}
+{"type":"text","text":"   among inserted suffix ranks."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"If command price is independent of source and length, then for every legal"}
+{"type":"text","text":"   command starting at \\(i\\) with length \\(\\ell\\), one source attaining"}
+{"type":"text","text":"   \\(L_i\\) also supplies a legal length-\\(\\ell\\) command. Hence it suffices to"}
+{"type":"text","text":"   consider lengths \\(1,\\ldots,L_i\\)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"For a minimum admitted length \\(m\\), the recurrence"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   D(t)=\\max\\left("}
+{"type":"text","text":"   D(t-1),"}
+{"type":"text","text":"   \\max_{\\substack{i+\\ell=t\\\\m\\le\\ell\\le L_i}}"}
+{"type":"text","text":"   \\left[D(i)+\\sum_{j=i}^{t-1}c_j-d\\right]"}
+{"type":"text","text":"   \\right)"}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"text","text":"   returns the maximum saving of a nonoverlapping causal copy cover of the"}
+{"type":"text","text":"   prefix \\(x_{0:t}\\)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"The selected commands plus uncovered literals reconstruct \\(x\\) exactly"}
+{"type":"text","text":"   in one forward pass, including legal overlapping copies."}
+{"type":"break"}
+{"type":"text","text":"Give deterministic tie rules and complexity bounds using a suffix array, LCP"}
+{"type":"text","text":"range-minimum queries, an ordered rank set, and the dynamic program."}

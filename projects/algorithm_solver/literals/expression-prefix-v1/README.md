@@ -1,6 +1,6 @@
 # Prefix expression constructors on fixed R sources
 
-[Freeze](FREEZE.md) pushed in `9e83e182c`; [review and run receipt](REVIEW.md); [sanitized evidence](evidence/results.json).
+[Freeze](FREEZE.doc.jsonl) pushed in `9e83e182c`; [review and run receipt](REVIEW.doc.jsonl); [sanitized evidence](evidence/results.json).
 
 Input candidate: **none**. Goal 2c is a separate representation track. These consumed-development results do not qualify M1 or autonomous assembly.
 

@@ -1,0 +1,235 @@
+{"type":"document","version":1,"sha256":"7e7a7e21a875e9fa5bad99bba72fa8a69567ace78c2fd090c42941a06f6e6d12","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"TS-1 Solution: Sufficient Teacher Traces"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Scalar non-identifiability"}
+{"type":"break"}
+{"type":"text","text":"Fix"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"a\\in(0,1)"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and a realized symbol \\(y\\). Choose two distinct symbols \\(i,j\\ne y\\). Define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"p^{(i)}_y=a,\\qquad p^{(i)}_i=1-a,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"with every other coordinate zero, and define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"p^{(j)}_y=a,\\qquad p^{(j)}_j=1-a"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"with every other coordinate zero."}
+{"type":"break"}
+{"type":"text","text":"Both teachers produce the same recorded pair"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"(y,a),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"but their unobserved mass is placed on disjoint symbols. Hence the scalar trace"}
+{"type":"text","text":"does not identify the teacher vector."}
+{"type":"break"}
+{"type":"text","text":"The family of compatible vectors has dimension \\(V-2\\): fixing the true"}
+{"type":"text","text":"coordinate and the unit-sum constraint leaves \\(V-2\\) free degrees."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Minimax KL regret"}
+{"type":"break"}
+{"type":"text","text":"Let a student choose one distribution \\(q\\) from the scalar observation"}
+{"type":"text","text":"\\((y,a)\\). It must choose the same \\(q\\) for both compatible teachers above."}
+{"type":"break"}
+{"type":"text","text":"Let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"m=\\frac12p^{(i)}+\\frac12p^{(j)}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The average KL divergence satisfies"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac12D_2(p^{(i)}\\|q)"}
+{"type":"text","text":"+\\frac12D_2(p^{(j)}\\|q)"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\operatorname{JS}_2(p^{(i)},p^{(j)})"}
+{"type":"text","text":"+D_2(m\\|q),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where \\(\\operatorname{JS}_2\\) is Jensen-Shannon divergence in bits. Since KL is"}
+{"type":"text","text":"nonnegative,"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\max\\left("}
+{"type":"text","text":"D_2(p^{(i)}\\|q),"}
+{"type":"text","text":"D_2(p^{(j)}\\|q)"}
+{"type":"text","text":"\\right)"}
+{"type":"text","text":"\\ge"}
+{"type":"text","text":"\\operatorname{JS}_2(p^{(i)},p^{(j)})."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The two teachers share mass \\(a\\) on \\(y\\), while their remaining mass lies on"}
+{"type":"text","text":"disjoint singleton supports. Their Jensen-Shannon divergence is exactly"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\operatorname{JS}_2(p^{(i)},p^{(j)})=1-a."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\inf_q"}
+{"type":"text","text":"\\sup_{p:\\,p_y=a}"}
+{"type":"text","text":"D_2(p\\|q)"}
+{"type":"text","text":"\\ge1-a\\text{ bits}."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The lower bound is attained for the two-teacher subproblem by"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"q_y=a,\\qquad q_i=q_j=\\frac{1-a}{2}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Thus a high true-symbol probability makes the ambiguity less damaging, while a"}
+{"type":"text","text":"small true-symbol probability leaves almost one full bit of unavoidable"}
+{"type":"text","text":"minimax uncertainty even in this two-tail construction."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Exact quantized distribution count"}
+{"type":"break"}
+{"type":"text","text":"Suppose every teacher coordinate is a positive integer frequency"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"f_i\\ge1"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\sum_i f_i=Q."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The number of positive compositions of \\(Q\\) into \\(V\\) ordered parts is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\binom{Q-1}{V-1}."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Therefore any uniquely decodable representation identifying an arbitrary"}
+{"type":"text","text":"frequency vector requires, in the worst case, at least"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\left\\lceil"}
+{"type":"text","text":"\\log_2\\binom{Q-1}{V-1}"}
+{"type":"text","text":"\\right\\rceil"}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"bits."}
+{"type":"break"}
+{"type":"text","text":"This is a trace-storage lower bound, not a submission cost: offline teacher"}
+{"type":"text","text":"traces are not transmitted in the final compressor."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Top-\\(k\\)-plus-tail trace"}
+{"type":"break"}
+{"type":"text","text":"Let \\(H\\) contain the \\(k\\) largest teacher coordinates, with canonical symbol"}
+{"type":"text","text":"tie-breaking. Record:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"every pair \\((i,p_i)\\) for \\(i\\in H\\);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the tail mass"}
+{"type":"break"}
+{"type":"text","text":"  \\["}
+{"type":"text","text":"  \\tau=1-\\sum_{i\\in H}p_i."}
+{"type":"text","text":"  \\]"}
+{"type":"break"}
+{"type":"text","text":"Consider students restricted to:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"q_i\\text{ arbitrary for }i\\in H,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and uniform tail probability"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"q_i=\\frac{q_{\\mathrm{tail}}}{V-k}"}
+{"type":"text","text":"\\quad(i\\notin H)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Teacher-to-student cross-entropy is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"-\\sum_{i\\in H}p_i\\log_2q_i"}
+{"type":"text","text":"-"}
+{"type":"text","text":"\\sum_{i\\notin H}p_i"}
+{"type":"text","text":"\\log_2\\frac{q_{\\mathrm{tail}}}{V-k}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The second logarithm is constant across the tail, so the tail sum reduces to"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"-\\tau\\log_2\\frac{q_{\\mathrm{tail}}}{V-k}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Therefore the top-\\(k\\) probabilities and aggregate tail mass are sufficient"}
+{"type":"text","text":"to compute exact teacher cross-entropy for this restricted student family."}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\text{top-}k+\\text{tail mass is sufficient for a uniform-tail student.}"}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Unrestricted students"}
+{"type":"break"}
+{"type":"text","text":"If the student assigns nonuniform tail probabilities, the cross-entropy term"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"-\\sum_{i\\notin H}p_i\\log_2q_i"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"depends on the unknown allocation of teacher tail mass. The aggregate"}
+{"type":"text","text":"\\(\\tau\\) is then insufficient."}
+{"type":"break"}
+{"type":"text","text":"Exact unrestricted distillation requires one of:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the complete teacher vector;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"every nonzero teacher frequency;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a losslessly encoded tail vector; or"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a proved tail model under which a smaller statistic is sufficient."}
+{"type":"break"}
+{"type":"text","text":"Approximate top-\\(k\\) distillation also needs a declared bound on the omitted"}
+{"type":"text","text":"tail contribution. Without it, top-\\(k\\) quality is an empirical proxy rather"}
+{"type":"text","text":"than a complete teacher-loss certificate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"6. NNCP transfer"}
+{"type":"break"}
+{"type":"text","text":"The existing bounded NNCP receipt records 10,000 rows, vocabulary size 336, and"}
+{"type":"text","text":"only true-symbol probabilities. It proves:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"finite, aligned teacher observations;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"archive identity with tracing enabled;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"true-symbol log-loss measurement."}
+{"type":"break"}
+{"type":"text","text":"By TS-1, it does not provide:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"teacher probabilities for alternative next symbols;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact teacher cross-entropy for a general student;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a decoder-visible teacher state;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"sufficient data to reproduce the teacher distribution."}
+{"type":"break"}
+{"type":"text","text":"Accordingly, the current scalar trace is valid evaluation evidence but"}
+{"type":"text","text":"insufficient distillation evidence."}
+{"type":"break"}
+{"type":"text","text":"The next mature trace must freeze either:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"the complete 336-way frequency vector; or"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"a predeclared top-\\(k\\) vector plus tail mass, paired with a uniform-tail"}
+{"type":"text","text":"   student and exact tail accounting."}
+{"type":"break"}
+{"type":"text","text":"The trace remains offline. A final student must still be deterministic,"}
+{"type":"text","text":"decoder-recomputable, source-counted, natively replayed, and resource eligible."}
+{"type":"break"}

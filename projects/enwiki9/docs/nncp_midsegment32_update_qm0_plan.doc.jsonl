@@ -1,0 +1,38 @@
+{"type":"document","version":1,"sha256":"4fbba0eec85f5663fe965e86b60e893813b46d2d97d8ac784e0525ffcc96c905","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP Mid-Segment 32/32 Update Qm0"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen exact constructive update-schedule gate"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Hypothesis"}
+{"type":"break"}
+{"type":"text","text":"The faithful NNCP parent predicts 64 symbols per stream before one Adam update."}
+{"type":"text","text":"An update after the first 32 completed symbols may adapt the decoder-visible"}
+{"type":"text","text":"model soon enough for the second half to improve, without transmitting model"}
+{"type":"text","text":"state or changing the coded alphabet."}
+{"type":"break"}
+{"type":"text","text":"The candidate predicts states 0–31 with the incoming model, computes"}
+{"type":"text","text":"cross-entropy only on those completed states, performs the frozen Adam update,"}
+{"type":"text","text":"and rebuilds the incremental KV caches from the unchanged incoming persistent"}
+{"type":"text","text":"memory. It replays known inputs 0–31 under the updated model and predicts states"}
+{"type":"text","text":"32–63. It then computes cross-entropy only on the completed second half and"}
+{"type":"text","text":"performs the second update. Outgoing persistent memory is taken from the"}
+{"type":"text","text":"pre-second-update forward pass, matching the parent's established convention."}
+{"type":"break"}
+{"type":"text","text":"Both sides know the split and every training target before its update. No"}
+{"type":"text","text":"gradient, selector, checkpoint, or other side information enters the archive."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen gate"}
+{"type":"break"}
+{"type":"text","text":"Use the exact receipt-bound 65,536-symbol population, 32 streams, 64-symbol"}
+{"type":"text","text":"segments, split 32/32, faithful optimizer and learning rate, and unchanged"}
+{"type":"text","text":"balanced branch arithmetic. Compare against the faithful 96,142-byte archive."}
+{"type":"break"}
+{"type":"text","text":"Require two byte-identical encodes, exact arithmetic decode, branch-frequency"}
+{"type":"text","text":"and complete-state identity, official NNCP raw inversion, exact joint boundary,"}
+{"type":"text","text":"decimal-memory compliance, at least 800 actual archive bytes, positive aligned"}
+{"type":"text","text":"ideal gain in each true corpus-order third, and at most 65,536 bytes of"}
+{"type":"text","text":"compressed incremental source."}
+{"type":"break"}
+{"type":"text","text":"A terminal miss retires within-segment split points and more-frequent online"}
+{"type":"text","text":"Adam schedules at this frozen parent. It does not authorize learning-rate,"}
+{"type":"text","text":"optimizer, loss-weight, or segment-length sweeps."}

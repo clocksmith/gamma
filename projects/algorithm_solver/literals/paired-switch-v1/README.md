@@ -9,7 +9,7 @@ Existing BITS papers stay separate: lead with
 `bits-sixbit-capacity-and-certificates` for the fixed-set capacity result and
 release `bits-three-objectives` alongside it for the fresh-code evidence.
 
-The [norm-capped development test](FRESH_CAPPED_DEV.md) compares fresh forced-call continuations against an independently fitted output row and a named helper with a short summary.
+The [norm-capped development test](FRESH_CAPPED_DEV.doc.jsonl) compares fresh forced-call continuations against an independently fitted output row and a named helper with a short summary.
 
 ## Components
 

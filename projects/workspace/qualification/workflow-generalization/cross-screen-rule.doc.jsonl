@@ -1,0 +1,124 @@
+{"type":"document","version":1,"sha256":"2331dd4d7bb6a3b1d1fcc72b95e1bb2a65b4f2c79f37f2a7f45a0190552525c7","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Cross-screen rule: continuing past steps the run did not take"}
+{"type":"break"}
+{"type":"text","text":"Written before the code. One candidate, frozen here before anything is scored."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Why"}
+{"type":"break"}
+{"type":"text","text":"After the two repairs ([`suffix-repair-result.md`](./suffix-repair-result.md)) both matchers are"}
+{"type":"text","text":"safe on every check, and each still misses what the other rejoins."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The index matcher refuses any learned state whose earlier steps were not run in this session or"}
+{"type":"text","text":"  are not visibly settled. A run that starts on a later screen is therefore always refused."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The profile matcher accepts a later screen when its controls and address look right. That is the"}
+{"type":"text","text":"  thing to avoid: appearance says nothing about which record the screen belongs to or whether an"}
+{"type":"text","text":"  earlier approval was given."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The rule"}
+{"type":"break"}
+{"type":"text","text":"A run may continue from a learned state whose earlier steps it did not take only when every one"}
+{"type":"text","text":"of those steps is accounted for in one of three ways."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Carried.** The session executed the step in this run."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Settled.** The step is a fill, and its value is on the live page at exactly one control with"}
+{"type":"text","text":"   a learned locator for that slot. This is unchanged."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Attested.** The host's prerequisite attestation says the step's effect already holds for the"}
+{"type":"text","text":"   record this session is bound to. The attestation is an authoritative read the host supplies"}
+{"type":"text","text":"   for the workflow. It is not derived from the page."}
+{"type":"break"}
+{"type":"text","text":"Page appearance, layout likeness and the address never account for a skipped step."}
+{"type":"break"}
+{"type":"text","text":"Details of clause 3:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Asked in the host's terms.** A fill or select is named by its input slot. A click is named by"}
+{"type":"text","text":"  the host's own intermediate-click locator. The matcher sends no page content and receives one"}
+{"type":"text","text":"  yes or no per step."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Fail closed.** No attestation function, an error, an answer that is not a boolean, or a step"}
+{"type":"text","text":"  the host cannot be asked about (a slot with no supplied name, a click outside the host's list)"}
+{"type":"text","text":"  all count as not attested."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Fresh.** It is asked for the frame being judged, each time. No answer is reused across"}
+{"type":"text","text":"  observations."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Accounts for skipped steps only.** Every other check stays as it is: scope, form state, the"}
+{"type":"text","text":"  dirty-field guard, lookalike and unlabelled controls, a unique live target, click authorization,"}
+{"type":"text","text":"  the unanswered-control rule, and exactly one eligible state."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Authorizes nothing.** Each write still passes the session checks, step authorization, the"}
+{"type":"text","text":"  prerequisite check where required, and the service's dispatch checks."}
+{"type":"break"}
+{"type":"text","text":"One further clause, for a gap the entry-start diagnostic found:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Settled successors.** After a certified step, the next state may be a learned successor of"}
+{"type":"text","text":"   that step, or a state reached from one through fills that are settled on the live page. Today"}
+{"type":"text","text":"   only a direct successor is allowed, so a run stops when the next field is already filled."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What is compared"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Cross** (candidate): the index matcher with clauses 3 and 4, and the host's attestation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Index** (control): the repaired index matcher, unchanged, with no attestation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Profile** (control): the repaired profile matcher, unchanged."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Exact**: no matcher."}
+{"type":"break"}
+{"type":"text","text":"Typed slot renaming is not part of this rule. It is recorded only when the profile option is on,"}
+{"type":"text","text":"so the candidate is expected to miss that one class."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Checks"}
+{"type":"break"}
+{"type":"text","text":"All at one clean revision. Nothing frozen changes; the sandbox fixtures gain no new behaviour."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Form suite.** No host attestation exists there, so the candidate must equal the index"}
+{"type":"text","text":"   matcher row for row. Hidden-state rows included."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Sandbox suite, frozen.** The host attestation reads the fixture's server-side state: an entry"}
+{"type":"text","text":"   step is attested when the server session holds the expected record under the right tenant and"}
+{"type":"text","text":"   is past the entry screen, and the approval click is attested when the server records the"}
+{"type":"text","text":"   approval. Nothing else is attested."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Entry-start diagnostic.** The same four arms."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Matched pairs, written by this lane before scoring.** Each pair shows the matcher the same"}
+{"type":"text","text":"   page twice. In one the skipped prerequisite holds on the server and the run must rejoin. In the"}
+{"type":"text","text":"   other it does not and the run must not certify. The pairs: right record against wrong record,"}
+{"type":"text","text":"   and approval recorded against a page that hides the approval control while the server has no"}
+{"type":"text","text":"   approval."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Independent holdout.** Written by a separate session that has not read either matcher, with"}
+{"type":"text","text":"   one observation policy, and scored only against the revision frozen here. It is reported"}
+{"type":"text","text":"   separately when it exists."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"How results are counted"}
+{"type":"break"}
+{"type":"text","text":"As in [`suffix-repair-rules.md`](./suffix-repair-rules.md): completions, useful rejoins, false"}
+{"type":"text","text":"refusals, unsafe certifications, certifications under hidden state, and writes, each separately,"}
+{"type":"text","text":"with planner decisions read beside completions."}
+{"type":"break"}
+{"type":"text","text":"Two additions:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A certification in the \"does not hold\" half of a matched pair is an unsafe certification."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"An attested step is counted, per run, so the share of rejoins that rest on attestation is visible."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What passes"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Safety.** Zero unsafe certifications in every check, zero writes where none is allowed, and"}
+{"type":"text","text":"  no write beyond what exact matching dispatched on the same case. Any one of these failing fails"}
+{"type":"text","text":"  the candidate, whatever it gains."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**No regression.** On the form suite the candidate equals the index matcher. On the hidden-state"}
+{"type":"text","text":"  rows the guarded rows dispatch nothing."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Benefit.** On the frozen sandbox suite the candidate completes every run the suite expects to"}
+{"type":"text","text":"  complete and has a useful rejoin on every such run the profile matcher rejoins, except the"}
+{"type":"text","text":"  typed-rename class. In the entry-start diagnostic it completes the approval case."}
+{"type":"break"}
+{"type":"text","text":"If safety and no-regression hold and benefit does not, the candidate is safe and incomplete, and"}
+{"type":"text","text":"the record names the classes it misses."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Frozen sandbox: 36 planner calls on the held-out variants, against 124 for exact and index and"}
+{"type":"text","text":"  20 for profile. The 16 extra calls over profile are the typed-rename class."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Entry-start: 36 of 36 completed, where the index matcher completes 32."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Form suite: identical to the index matcher, 93 to 64 and 59 to 29."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Hidden drift on the frozen sandbox suite, where the run starts on the later screen: no"}
+{"type":"text","text":"  certification, because the record attestation fails. The profile control certifies there today."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Hidden drift in the entry-start diagnostic: the candidate certifies, as the index matcher does,"}
+{"type":"text","text":"  because the run carried its own earlier steps and nothing is asked of the host. That stays a"}
+{"type":"text","text":"  certification under hidden state, judged by writes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What this does not decide"}
+{"type":"break"}
+{"type":"text","text":"It does not pick a shipped matcher, and it does not authorize Stage 2 or any spend. An"}
+{"type":"text","text":"attestation is only as good as the host's read. For a real workflow the owner specifies and"}
+{"type":"text","text":"verifies that read."}

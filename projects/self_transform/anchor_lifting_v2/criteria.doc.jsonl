@@ -1,0 +1,48 @@
+{"type":"document","version":1,"sha256":"950b0bcfa46b7ff9c3489964250502924e5d7f4c6a33332c2ec73f1d10550b18","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Anchor qualification"}
+{"type":"break"}
+{"type":"text","text":"Run `python3 score.py cases.json predictions.json > score.json`. Require exit"}
+{"type":"text","text":"status 0 and JSON `pass` equal to true. A valid comparison failing the gate"}
+{"type":"text","text":"still returns status 0. Invalid input returns 2 with an error and false pass."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs"}
+{"type":"break"}
+{"type":"text","text":"Both files contain JSON arrays. Each case has a unique string or integer"}
+{"type":"text","text":"`id`, a nonempty `prompt`, a nonempty single-line string `answer`, `skill`"}
+{"type":"text","text":"and `split`. For each of `format` and `math` require 4 `support` and 16 `test`"}
+{"type":"text","text":"cases. Require 16 `retain` test cases only. Score exclusively the 48 tests."}
+{"type":"break"}
+{"type":"text","text":"Each prediction has `id`, `arm`, and string `output`. For each test require one"}
+{"type":"text","text":"`base` prediction with absent or null `specialist`. Also require predictions"}
+{"type":"text","text":"for every combination of specialist (`format`, `math`) and arm (`icl`, `seed`,"}
+{"type":"text","text":"`coord`, `lora`, `anchor`) for that test. Require 528 total. Missing, duplicate,"}
+{"type":"text","text":"unknown or support predictions invalidate the comparison. Ignore extra"}
+{"type":"text","text":"metadata. Disallow duplicate JSON fields."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scoring and decision"}
+{"type":"break"}
+{"type":"text","text":"Take the output before the first LF or CR. Trim surrounding ASCII space"}
+{"type":"text","text":"and tab only. Compare exactly with the supplied answer. Apply Unicode"}
+{"type":"text","text":"case folding to both strings only for retain. Count empty outputs as wrong."}
+{"type":"text","text":"Report changes against base for each arm, specialist, and task. Include"}
+{"type":"text","text":"the ID, expected answer and both raw responses for every fix or break."}
+{"type":"break"}
+{"type":"text","text":"All conditions must hold for each of the two specialists."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"On its own skill, base accuracy lies between 10% and 80% inclusive"}
+{"type":"text","text":"   (2 through 12 correct of 16). Reset LoRA gains at least two net correct"}
+{"type":"text","text":"   over base."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"On its own skill, anchor gains at least two net correct over each of"}
+{"type":"text","text":"   base, ICL, seed, coordinate and reset LoRA. Compare specialized arms"}
+{"type":"text","text":"   using the same specialist."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"On each of the other skill and retain, the specialist's anchor preserves"}
+{"type":"text","text":"   every case base got right. Gains elsewhere cannot offset a break."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"All ten own-skill anchor comparisons must pass a single Holm step-down"}
+{"type":"text","text":"   family at one-sided alpha 0.025. For each pair count anchor-only correct"}
+{"type":"text","text":"   as wins and control-only correct as losses. Ignore concordant pairs."}
+{"type":"text","text":"   Use the exact upper binomial tail at wins with n equal to wins plus"}
+{"type":"text","text":"   losses and probability 1/2, including the observed count. With no"}
+{"type":"text","text":"   discordant pairs p equals 1. Sort the ten p-values ascending, multiply"}
+{"type":"text","text":"   at rank i (one-based) by 11 minus i, take the running maximum capped at"}
+{"type":"text","text":"   1, and require each adjusted value at most 0.025. Compute with rational"}
+{"type":"text","text":"   arithmetic before rendering the report."}

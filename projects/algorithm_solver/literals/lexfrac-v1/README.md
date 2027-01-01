@@ -1,6 +1,6 @@
 # lexfrac-v1: lexicographic N-then-C nonregression repair from the current best (board item 51)
 
-[Freeze](FREEZE.md) `9276c3174`, [amendment 1](AMENDMENT-1.md) `e444f3f1b` and `a850516a8`, the latter adding the fixed
+[Freeze](FREEZE.doc.jsonl) `9276c3174`, [amendment 1](AMENDMENT-1.doc.jsonl) `e444f3f1b` and `a850516a8`, the latter adding the fixed
 universe ID order (codex-approved). The run started at 01:23Z on cores 8 and 9, one per arm. Each arm used its 3,000 s
 LNS budget, and both exited 0.
 

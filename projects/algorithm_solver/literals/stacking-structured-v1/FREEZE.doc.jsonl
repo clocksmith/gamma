@@ -1,0 +1,244 @@
+{"type":"document","version":1,"sha256":"7059f03620b3c41bc042dd47f53783e063f8de4b7e533a043162ff1241c722ae","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Structured stacking v1 — final prelaunch freeze"}
+{"type":"break"}
+{"type":"text","text":"2026-10-23, after item30 record4d65f5f91 and Claude's independent selection"}
+{"type":"text","text":"cross-check at22:34Z. D11 has400/400 exact decode and qualification; it was"}
+{"type":"text","text":"predeclared before item30 results and is retained even though D10 uses fewer"}
+{"type":"text","text":"actions. No item32 source values or costs were inspected to select this cohort."}
+{"type":"break"}
+{"type":"text","text":"This new, separate2c experiment does not amend item30's flat freeze, any"}
+{"type":"text","text":"historical record or M1. The final contract binds the completed D11 sources,"}
+{"type":"text","text":"dictionary, parent execution contract and independently replayed evidence."}
+{"type":"text","text":"`contract.pending.json` remains an unbound template; execution requires the"}
+{"type":"text","text":"bound `contract.json`, pushed final freeze, Claude review and release of cores"}
+{"type":"text","text":"0–7 after item34. No corpus search has occurred for this experiment."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question and fixed cohort"}
+{"type":"break"}
+{"type":"text","text":"Can item5 expression-prefix coding and item20 identifier templates yield an"}
+{"type":"text","text":"incremental gain together on the predetermined item30 **D11** source/dictionary"}
+{"type":"text","text":"output? D11 is fixed by design, not selected using item30 validation outcomes."}
+{"type":"text","text":"Even if another item30 arm wins, do not substitute it. If D11 fails full coverage,"}
+{"type":"text","text":"qualification, legality or completion, stop: do not repair or substitute sources."}
+{"type":"text","text":"This coverage risk is plausible but unmeasured. A failed D11 precondition provides"}
+{"type":"text","text":"no effectiveness result for P or I and cannot be used to reject those mechanisms."}
+{"type":"break"}
+{"type":"text","text":"Use exactly the existing development fit300/validation100 partition from item20."}
+{"type":"text","text":"No final100, protected66, new cases, trained model, source rewrite, or source"}
+{"type":"text","text":"execution. Reuse qualification only for the identical `(problem ID, source hash)`"}
+{"type":"text","text":"with a successful receipt in the completed item30 run. A source mismatch blocks;"}
+{"type":"text","text":"it does not silently schedule a fresh qualification campaign. Model bytes and"}
+{"type":"text","text":"training steps are zero. This is not M2 composition or an authoring exercise."}
+{"type":"break"}
+{"type":"text","text":"Four arms start from the identical D11 literal dictionary and identical fixed"}
+{"type":"field","key":"source strings","space":" ","value":"`literal`, `prefix` (L+P), `template` (L+I), and `union` (L+P+I)."}
+{"type":"text","text":"A fifth diagnostic `D11` row re-encodes the untouched initial dictionary under"}
+{"type":"text","text":"this experiment's canonical policy, without search. The searched literal control"}
+{"type":"text","text":"matches search opportunity and additional fitting, rather than attributing all"}
+{"type":"text","text":"post-D11 gains to constructors. All arms have one joint dictionary of at most"}
+{"type":"text","text":"256 entries, one 8-bit code per chosen entry, and exactly one submit action."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Typed language and independent decoder"}
+{"type":"break"}
+{"type":"text","text":"`L` stores a literal; `P` stores the unchanged item5 expression extraction shape;"}
+{"type":"text","text":"`I` stores the unchanged item20 identifier-template extraction shape. Their"}
+{"type":"text","text":"extractors are reused unchanged. A new typed API unifies their slots, dictionary"}
+{"type":"text","text":"ordering, planner and independent Node/Acorn decoder. This is a new grammar and"}
+{"type":"text","text":"packet version, not a historical replay of either experiment."}
+{"type":"break"}
+{"type":"text","text":"P has 1–3 expression operands, 1–32 fixed ASCII bytes and at most eight nested"}
+{"type":"text","text":"P roots. Allowed roots are Binary, Logical, Assignment, Unary, Update,"}
+{"type":"text","text":"Parenthesized, Conditional, Member and Call expressions. Each operand is one"}
+{"type":"text","text":"literal complete expression or another P. Every root and recursively selected"}
+{"type":"text","text":"operand ID is charged. **I is forbidden anywhere inside P.** The decoder checks"}
+{"type":"text","text":"complete expressions, AST root/fields, child spans and precedence."}
+{"type":"break"}
+{"type":"text","text":"I has 1–4 distinct identifier arguments, 2–96 fixed ASCII bytes and at most 16"}
+{"type":"text","text":"recorded uses, with item20's statement/expression root allowlist. Each argument"}
+{"type":"text","text":"is a paid literal dictionary entry and is checked as an identifier; I is not"}
+{"type":"text","text":"recursive. Repeated uses are represented and charged in the dictionary metadata."}
+{"type":"text","text":"P and I are alternative top-level body edges; they cannot overlap in a packet."}
+{"type":"text","text":"All selected one-character literal IDs count in C, including identifier operands."}
+{"type":"text","text":"`argument_codes` is an attribution subset of the total IDs, not an extra charge"}
+{"type":"text","text":"added again to N. Generated bytes separately record P fixed text, I fixed text,"}
+{"type":"text","text":"and repeated identifier bytes. An identifier's first use remains its paid arg."}
+{"type":"break"}
+{"type":"text","text":"No literal entry may equal any evaluated whole source, solve function, solve"}
+{"type":"text","text":"body including braces, or trimmed solve body interior. No P/I expansion may"}
+{"type":"text","text":"equal one of those strings. As an additional conservative rule, each constructor"}
+{"type":"text","text":"expansion must generate strictly less than half its source length; P counts"}
+{"type":"text","text":"its descendants' generated text and I counts fixed plus repeated argument text."}
+{"type":"text","text":"These guards define a new proposed 2c representation, not M1 acceptance."}
+{"type":"text","text":"This changes the admissible language relative to historical5/20 and will be"}
+{"type":"text","text":"reported explicitly. No claim about unconstrained prefix/template coding follows."}
+{"type":"text","text":"The independent decoder checks every recorded expansion against the completed"}
+{"type":"text","text":"source length, counts recursive generated bytes, and bounds each intermediate"}
+{"type":"text","text":"expansion and cumulative program reconstruction at 4MiB; invalid"}
+{"type":"text","text":"packets fail the experiment, with no literal fallback or post-validation repair."}
+{"type":"break"}
+{"type":"text","text":"The planner minimizes selection count and then the complete lexicographic ID"}
+{"type":"text","text":"sequence. P expression planning retains a frontier by generated bytes, selection"}
+{"type":"text","text":"count and IDs so the cumulative generated-byte cap cannot silently prune a"}
+{"type":"text","text":"needed admissible child. Literal IDs sort by the actually present character"}
+{"type":"text","text":"subset followed by other literal text; constructors then sort by typed key."}
+{"type":"text","text":"There is no implicit restoration of all 96 characters. This canonical policy is"}
+{"type":"text","text":"used in every arm and diagnostic. No min-C result may be substituted after seeing"}
+{"type":"text","text":"validation. Comparison with item24/min-C or flat item30 is not a matched policy"}
+{"type":"text","text":"claim; this record compares its own canonical D11 reference and control."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fit and selection contract"}
+{"type":"break"}
+{"type":"text","text":"Mine fit300 only. Constructor support means at least two distinct program IDs:"}
+{"type":"text","text":"keep up to 32 P shapes ranked by occurrence-weighted fixed-byte savings and"}
+{"type":"text","text":"64 I shapes ranked by occurrence-weighted fixed/repeated-byte savings. The"}
+{"type":"text","text":"common literal pool is the union of P spans of length2–64 and I spans of"}
+{"type":"text","text":"length2–160, support at least two programs, capped at256 by occurrence savings."}
+{"type":"text","text":"The identical common literal pool is offered to all four arms. All construction"}
+{"type":"text","text":"metadata and arbitrary literal content are charged in serialized dictionaries."}
+{"type":"break"}
+{"type":"text","text":"Each round offers up to24 contiguous selected-literal merges, up to24 further"}
+{"type":"text","text":"common-pool literals and every allowed absent constructor. Probe all removable"}
+{"type":"text","text":"entries and retain up to12 lowest-harm deletion candidates for swaps. Infeasible"}
+{"type":"text","text":"deletions are counted and remain eligible but can be screened out by this cap."}
+{"type":"text","text":"The initial actual character subset is mandatory, with no additional implicit"}
+{"type":"text","text":"characters. Reject any fit coverage loss. Accept strict lower total fit N only;"}
+{"type":"text","text":"break candidate ties by full package bytes and ordered keys. Do not accept a"}
+{"type":"text","text":"larger fit N to buy C. Search is bounded, not an exact optimum certificate."}
+{"type":"break"}
+{"type":"text","text":"Each arm has300 seconds /10000 evaluated dictionaries, including seed and"}
+{"type":"text","text":"coverage failures. Four workers receive disjoint pairs of cores0–7,8GiB address"}
+{"type":"text","text":"space per process, OMP/BLAS1. AST extraction and pool construction are outside"}
+{"type":"text","text":"the inner search clock but inside the outer1800-second process-group supervisor."}
+{"type":"text","text":"No failed phase is restarted under the same freeze. Timeout/incomplete reports"}
+{"type":"text","text":"cannot qualify; partial artifacts and process receipts remain available."}
+{"type":"break"}
+{"type":"text","text":"Write all four fit dictionaries, plans, pools, traces and hash seals before"}
+{"type":"text","text":"loading validation source values for AST extraction/encoding. Source-file hashes"}
+{"type":"text","text":"may be checked before fit without parsing source values. Recompute and assert"}
+{"type":"text","text":"fit costs against the sealed fit summaries during measurement. Validation cannot"}
+{"type":"text","text":"change dictionaries, pools, budgets, source cohort, policy or grammar. Failed"}
+{"type":"text","text":"coverage stays in the100-row denominator and forbids full-cohort cost claims."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Costs and outcomes"}
+{"type":"break"}
+{"type":"text","text":"Serialize literal dictionaries with LTD1 and typed dictionaries with STD1 plus"}
+{"type":"text","text":"canonical JSON `[tag,metadata]` entries. Every literal text, constructor tag,"}
+{"type":"text","text":"root kind, field, path, arity, repetition index and fixed string is stored."}
+{"type":"text","text":"Packets contain4-byte magic,1-byte width,32-byte dictionary hash,4-byte count,"}
+{"type":"text","text":"then actual8-bit IDs. Thus per-program framing is41 bytes, payload is8N bits,"}
+{"type":"text","text":"no padding, actions=N+1. Report full dictionary and all packets as package bytes;"}
+{"type":"text","text":"charge the dictionary once per reported cohort, never amortize it away."}
+{"type":"break"}
+{"type":"text","text":"Also report package plus decoder dependencies, with the full new mixed decoder"}
+{"type":"text","text":"and Acorn charged to every typed arm, including the one-kind ablations. The"}
+{"type":"text","text":"literal decoder retains its own dependency charge. This is conservative and not"}
+{"type":"text","text":"an optimized specialized-decoder-size comparison. Report offline encoder source"}
+{"type":"text","text":"and parser bytes, pinned interpreter/runtime binaries, wall time and per-arm"}
+{"type":"text","text":"search trials/time, pool sizes and rejected coverage trials. Complete interpreter"}
+{"type":"text","text":"installation bytes are not claimed measured. Offline source mining/optimization"}
+{"type":"text","text":"is required; no claim of online task solving or a self-contained small model."}
+{"type":"break"}
+{"type":"text","text":"For every decoded packet, hash the actual reconstructed bytes and explicitly"}
+{"type":"text","text":"require equality with the bound qualified-source hash; persist and independently"}
+{"type":"text","text":"replay that decoded-source hash. For every arm report fit and validation coverage/qualification, actions,"}
+{"type":"text","text":"median/p90/p95/worst, C/N, constructor roots, paid argument IDs, generated bytes,"}
+{"type":"text","text":"dictionary/package/decoder-inclusive bytes, the number of distinct P and I entries"}
+{"type":"text","text":"actually used in validation (reconstructed from replayed plans, counts only, no"}
+{"type":"text","text":"entry keys), and paired better/same/worse against"}
+{"type":"text","text":"every arm and D11. Common-pool eligibility and each arm's permitted-pool"}
+{"type":"text","text":"eligibility are separate from actual use; all per-program rows are retained."}
+{"type":"text","text":"For each reported arm, deterministically select the following six descriptive"}
+{"type":"text","text":"subsets from consumed validation, sorted by numeric problem ID:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`common_pool_eligible`: at least one source AST node matches any P or I in the"}
+{"type":"text","text":"  common sealed fit pool, regardless of whether the arm permits that kind."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`arm_pool_eligible`: at least one node matches a common-pool kind permitted by"}
+{"type":"text","text":"  that arm (P for prefix, I for template, both for union, neither for literal/D11)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`P_used`: the completed packet actually contains at least one paid P root."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`I_used`: the completed packet actually contains at least one paid I root."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`either_used`: at least one P or I root occurs in the completed packet."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`both_used`: at least one of each root kind occurs in the completed packet."}
+{"type":"break"}
+{"type":"text","text":"Persist each set's exact IDs/count. On those same IDs report candidate and"}
+{"type":"text","text":"searched-literal/untouched-D11 reference total actions, N, C, C/N, packet framing"}
+{"type":"text","text":"and payload bytes, and paired better/same/worse plus cost differences. Eligibility"}
+{"type":"text","text":"flags are independently reconstructed from AST nodes and the sealed common pool;"}
+{"type":"text","text":"used membership is independently checked against the actual packet plan. Eligibility"}
+{"type":"text","text":"retains uncovered IDs; a missing packet makes complete subset totals unavailable"}
+{"type":"text","text":"instead of omitting its cost. Empty sums are zero, and all zero-denominator ratios"}
+{"type":"text","text":"or per-program averages are null."}
+{"type":"break"}
+{"type":"text","text":"Only packet bytes are attributable to a subset. Dictionary and decoder overhead"}
+{"type":"field","key":"remain global and fully charged","space":" ","value":"show their full bytes, full dictionary plus"}
+{"type":"text","text":"subset packets, and full dictionary plus decoder plus subset packets. Never prune,"}
+{"type":"text","text":"amortize or discount dictionary entries for a selected subset. Overlapping subset"}
+{"type":"text","text":"packages and counts are not additive. Sets are descriptive, selected using the"}
+{"type":"text","text":"consumed source/encoding outcomes, and cannot replace whole-cohort qualification,"}
+{"type":"text","text":"change a gate, promote an arm, or support an unconditioned transfer claim."}
+{"type":"break"}
+{"type":"field","key":"A structured candidate is ready only if","space":" ","value":"all400 decode exactly and have matching"}
+{"type":"text","text":"successful source qualification; capacity and whole-body audits pass; validation"}
+{"type":"text","text":"actions are at least5% below searched literal, median and p90 strictly improve,"}
+{"type":"text","text":"at least60/100 improve and at most25 worsen, C/N does not increase, and raw"}
+{"type":"text","text":"package bytes are at most105% of literal. It must additionally beat untouched"}
+{"type":"text","text":"D11 total actions strictly, with non-worse median/p90/C-fraction, at most25 worse,"}
+{"type":"text","text":"and raw package at most105% of D11. These are conservative separate2c gates,"}
+{"type":"text","text":"not a relaxation or restatement of flat M1 acceptance. Decoder-inclusive cost is"}
+{"type":"text","text":"always reported even though the inherited raw-package gate uses raw package."}
+{"type":"break"}
+{"type":"text","text":"The union receives the stronger label `stacking_ready` only if it passes that"}
+{"type":"text","text":"rule and also strictly beats both P-only and I-only total actions, with the same"}
+{"type":"text","text":"incremental median/p90/breadth/C/package checks. Exact ties are not additive gain."}
+{"type":"text","text":"Report every failed predicate and all pairwise effects even when nothing passes."}
+{"type":"text","text":"Do not choose a simpler arm after validation to call the union a successful stack."}
+{"type":"text","text":"No result updates the flat M1 selected/default dictionary; item24/current flat"}
+{"type":"text","text":"successor remains governed by its own record. No universal impossibility claim."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Falsifiable predictions"}
+{"type":"break"}
+{"type":"text","text":"These are pre-run guesses, not observations or acceptance requirements. Reporter"}
+{"type":"text","text":"fields record the expected truth value (true), observed value and correctness;"}
+{"type":"text","text":"failed predictions remain visible and do not select another arm or policy."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"S1: all2000 program views (400 for each of four searched arms and the"}
+{"type":"text","text":"   untouched D11 diagnostic) decode exactly and have matching qualification."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"S2: prefix has strictly fewer total validation actions than the matched"}
+{"type":"text","text":"   searched literal control."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"S3: template has strictly fewer total validation actions than the matched"}
+{"type":"text","text":"   searched literal control."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"S4: union has strictly fewer total validation actions than both individual"}
+{"type":"text","text":"   constructor arms. Ties falsify this prediction."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"S5: union does **not** pass the complete `stacking_ready` rule, despite the"}
+{"type":"text","text":"   predicted action gains, because the joint breadth/quantile/C/package gates"}
+{"type":"text","text":"   remain demanding. A passing union falsifies this conservative prediction."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"S6: prefix has strictly fewer total validation actions than untouched D11."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"S7: template has strictly fewer total validation actions than untouched D11."}
+{"type":"break"}
+{"type":"text","text":"S2–S4 and S6–S7 require complete400-view coverage/qualification on both compared arms."}
+{"type":"text","text":"Incomplete supervision yields no evaluated prediction table or success verdict."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Activation and evidence"}
+{"type":"break"}
+{"type":"text","text":"`make_contract.py` without arguments creates only `contract.pending.json`."}
+{"type":"text","text":"Later, explicit `--source-run PATH` binds the completed supervised item30 D11"}
+{"type":"text","text":"receipt, source/dictionary file hashes and per-problem qualification hashes;"}
+{"type":"text","text":"it additionally requires the published independently replayed item30 evidence,"}
+{"type":"text","text":"binds its digest to the exact private result digest, and checks that both name"}
+{"type":"text","text":"the actual frozen item30 contract digest;"}
+{"type":"text","text":"this preparation is not permission to launch. It reads no case files. Root must"}
+{"type":"text","text":"verify the frozen item30 contract and independently replayed record, finalize the"}
+{"type":"text","text":"new freeze/contract, obtain Claude cross-review and push before `launch.py`."}
+{"type":"text","text":"Use a new private output directory, never overwrite an existing run. Launcher,"}
+{"type":"text","text":"runner, reporter and binder reject optimized Python / PYTHONOPTIMIZE so assertion"}
+{"type":"text","text":"validation cannot be disabled."}
+{"type":"break"}
+{"type":"text","text":"`report.py` replays stored packets and canonical plans, independent typed decode,"}
+{"type":"text","text":"source hashes and cost aggregates before writing the separate report. It checks"}
+{"type":"text","text":"arm identities, permitted constructor kinds, actual capacity and decoder bytes,"}
+{"type":"text","text":"the bound original D11 dictionary/receipts, all fit seals and fit cost totals,"}
+{"type":"text","text":"and the final validation seal. Incomplete supervision produces an explicit"}
+{"type":"text","text":"no-verdict report retaining its receipt and partial artifacts. It does"}
+{"type":"text","text":"not fit, rewrite sources or execute cases. Only aggregate metadata and source"}
+{"type":"text","text":"hashes may be committed; source texts, dictionaries, plans, pools and packets"}
+{"type":"text","text":"stay in private run storage. Report source provenance and exact receipt hashes,"}
+{"type":"text","text":"all coverage/decoder/qualification failures, budget exits and supervisor status."}

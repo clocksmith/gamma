@@ -1,0 +1,61 @@
+{"type":"document","version":1,"sha256":"db113b1cdd9f10c7a7b390961ed88834423d8217952ab3e8045becadcdeae7ef","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"HRQ-1: Hierarchical Ratio-Quantizer Transfer"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Given"}
+{"type":"break"}
+{"type":"text","text":"Let `w_0, ..., w_{n-1}` be positive prediction weights. To code symbol `s`,"}
+{"type":"text","text":"start with"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"start = 0"}
+{"type":"code","text":"range = n"}
+{"type":"code","text":"p = sum_i w_i."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"While `range > 1`, set"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"range0 = floor(range / 2)"}
+{"type":"code","text":"p0 = sum_{i=start}^{start+range0-1} w_i"}
+{"type":"code","text":"q = clamp(round(M*p0/p), 1, M-1)"}
+{"type":"code","text":"b = 1{s >= start + range0}."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Emit branch bit `b` with integer frequency `q`. If `b=0`, replace"}
+{"type":"text","text":"`(range,p)` by `(range0,p0)`. If `b=1`, replace them by"}
+{"type":"text","text":"`(range-range0,p-p0)` and increase `start` by `range0`."}
+{"type":"break"}
+{"type":"text","text":"For NNCP, `M=32768`, `round` is the frozen `lrintf` operation, and the integer"}
+{"type":"text","text":"frequency is passed directly to `put_bit`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Prove that the branch-bit sequence uniquely identifies `s`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Derive the exact number and sequence of range splits for every `(n,s)`."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Prove that reproducing the integer `q` at every visited branch is sufficient"}
+{"type":"text","text":"   for byte-identical arithmetic coding, even if the student never reconstructs"}
+{"type":"text","text":"   the full weight vector."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Prove teacher-free decoding when the student predicts each branch frequency"}
+{"type":"text","text":"   causally from the decoded symbol prefix and current split state."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"For rational intervals"}
+{"type":"break"}
+{"type":"startCode","indent":"   ","marker":"```","language":"text"}
+{"type":"code","text":"   p0 in [a,b], p in [c,d], 0 < c <= d,"}
+{"type":"endCode","marker":"   ```"}
+{"type":"break"}
+{"type":"text","text":"   derive sufficient exact inequalities certifying an unclamped integer"}
+{"type":"text","text":"   frequency `q`."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Treat the two clamp cells `q=1` and `q=M-1`."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Construct an archive-neutral compact trace containing symbol identity,"}
+{"type":"text","text":"   coder counts, branch bits, and integer frequencies."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"Give a deterministic verifier for trace syntax, split-path correctness,"}
+{"type":"text","text":"   coder-count continuity, and trace-on/trace-off archive identity."}
+{"type":"item","indent":"","marker":"9.","space":" ","text":"State what remains before a branch-frequency student can receive Hutter"}
+{"type":"text","text":"   score credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen transfer target"}
+{"type":"break"}
+{"type":"text","text":"The target is Compact5 NNCP in its native reversible preprocessed symbol"}
+{"type":"text","text":"domain. A student may predict the visited branch frequencies directly. It need"}
+{"type":"text","text":"not emit 336-way or larger floating distributions. Exact native score and"}
+{"type":"text","text":"resource gates remain authoritative."}

@@ -10,7 +10,7 @@ Exact first8
 IDs:1248,1319,1338,1400,1466,1471,1482,1540. Full32 worklist is preserved in
 `worklist.json`; remaining24 sources have not been opened by this lane.
 
-See [PLAN.md](PLAN.md), [contracts.json](contracts.json), and `semantics/` for
+See [PLAN.md](PLAN.doc.jsonl), [contracts.json](contracts.json), and `semantics/` for
 explicit official-domain, local-effect, source-provenance and resource boundaries.
 Original owner sources remain unchanged; no canonical registry claim was made.
 

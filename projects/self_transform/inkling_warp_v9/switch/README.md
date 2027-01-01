@@ -1,6 +1,6 @@
 # The switch result is specific to the original sparse CL01 programs
 
-[Gate](GATE.md) · [CPU software run](software.json) · [AMD trial](hardware.json)
+[Gate](GATE.doc.jsonl) · [CPU software run](software.json) · [AMD trial](hardware.json)
 
 The clock includes constructing and validating the per-pair command stream, the upload, device validation and commit, tree hashing, flag and root mapping, and comparison to a precomputed reference. All 100 transitions passed the strict 20 ms maximum with a median of 1.329 ms, nearest-rank p99 of 3.565 ms and worst time of 4.209 ms. Every destination matched its independent CPU root, including A then B then removing A, and A then B then C then removing A. Five operations suffice for that second removal. Register-local intermediate values get range checks. Digests cover the committed state after each transition. No per-operation digest exists inside a fused transition.
 
@@ -27,4 +27,4 @@ After ../replay.sh in a scratch directory, install the already provisioned Node 
 
 ## Adapter comparison limit
 
-The [original timing table](../../inkling_warp_v8/TABLES.md) reports 21,768 bytes per serialized rank-one adapter and median attach of 0.951 ms without a hash. Detach took 1.202 ms, or 14.67 ms with the old projection readback. The mixed sparse transitions here had a longer median than that attach. Neither timing includes construction. The label workload, digest path, and residency differ. A claim about total service cost requires a paired lifecycle trial with matched verification policy.
+The [original timing table](../../inkling_warp_v8/TABLES.doc.jsonl) reports 21,768 bytes per serialized rank-one adapter and median attach of 0.951 ms without a hash. Detach took 1.202 ms, or 14.67 ms with the old projection readback. The mixed sparse transitions here had a longer median than that attach. Neither timing includes construction. The label workload, digest path, and residency differ. A claim about total service cost requires a paired lifecycle trial with matched verification policy.

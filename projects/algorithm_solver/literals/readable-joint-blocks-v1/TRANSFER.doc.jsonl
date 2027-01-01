@@ -1,0 +1,96 @@
+{"type":"document","version":1,"sha256":"e0f2e32184e0ed229d69546834865740291b6cf91bd2dd057cb968ee13d573d4","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Private development-input transfer"}
+{"type":"break"}
+{"type":"text","text":"The dot checkout has runnable code and the public three-problem readable pilot,"}
+{"type":"text","text":"but not the private inputs needed for the existing **300 fit / 100 consumed"}
+{"type":"text","text":"development-validation** comparison. A pilot cannot qualify M1's frozen"}
+{"type":"text","text":"400/500 target. This transfer supplies development inputs only; it neither"}
+{"type":"text","text":"qualifies new sources nor opens an evaluation gate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Pinned dependency"}
+{"type":"break"}
+{"type":"text","text":"At source commit `2fb7c7391832d2a2dfdef7f1b1f0752359926596`, the"}
+{"type":"text","text":"[source contract](https://github.com/clocksmith/gamma/blob/2fb7c7391832d2a2dfdef7f1b1f0752359926596/projects/algorithm_solver/literals/cost-decomposition-v1/contract.json) names the exact 400"}
+{"type":"text","text":"permitted source paths/hashes and both dictionaries. The"}
+{"type":"text","text":"[qualification contract](https://github.com/clocksmith/gamma/blob/2fb7c7391832d2a2dfdef7f1b1f0752359926596/projects/algorithm_solver/literals/name-search-v1/contract.json) pins their 800 case and"}
+{"type":"text","text":"baseline files and the original population-metadata hash. The metadata-only"}
+{"type":"text","text":"allowlist is derived in memory by [transfer.py](transfer.py) from those two"}
+{"type":"text","text":"existing local contracts. Their exact SHA256 commitments are pinned in the"}
+{"type":"text","text":"tool. A missing or changed contract fails closed, regardless of the current"}
+{"type":"text","text":"branch; the tool does not fetch replacement files or consult private inputs"}
+{"type":"text","text":"to construct its policy. No duplicate metadata manifest is published."}
+{"type":"break"}
+{"type":"text","text":"Supply the existing private work root as `WORK_ROOT` through the private"}
+{"type":"text","text":"conversation. Do not add workstation paths, account names or credentials to"}
+{"type":"text","text":"this document or the transfer tool."}
+{"type":"break"}
+{"type":"text","text":"Required payloads are:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"400 shared-style sources under `style150/submitted/` or `scale500/submitted/`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"400 corresponding `population500/<id>-tests.json` files."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"400 corresponding `population500-baseline/qualification/baselines/<id>.json` files."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Two `roles/run-v1/dictionaries/L-R-{128,256}.json` dictionaries."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Only permitted metadata rows from the hash-pinned `population500/manifest.json`."}
+{"type":"break"}
+{"type":"text","text":"The repository contracts contain commitments, not the required private bytes."}
+{"type":"text","text":"Obtain the exact permitted development package from its existing custodian;"}
+{"type":"text","text":"do not substitute a different corpus or treat hashes as reproducible inputs."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Export where the existing private inputs reside"}
+{"type":"break"}
+{"type":"text","text":"These commands are for the owner to run from the updated Gamma repository root"}
+{"type":"text","text":"on the machine containing the private work directory. This document does not"}
+{"type":"text","text":"authorize dot to operate that machine."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 -B projects/algorithm_solver/literals/readable-joint-blocks-v1/transfer.py export \\"}
+{"type":"code","text":"  --work WORK_ROOT \\"}
+{"type":"code","text":"  --archive PRIVATE_ARCHIVE_PATH"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The archive destination must not already exist. The exporter opens only the"}
+{"type":"text","text":"allowlisted payload files and the single pinned metadata file, verifies their"}
+{"type":"text","text":"hashes, and writes a private archive. It emits 400 filtered metadata rows, not"}
+{"type":"text","text":"the full 500-row manifest. It does not recursively scan or execute sources."}
+{"type":"break"}
+{"type":"text","text":"Upload the archive privately to the existing dot conversation or Library."}
+{"type":"text","text":"Never commit the archive, sources, cases, baseline observations, dictionaries"}
+{"type":"text","text":"or imported directory to public Git. Communicate the SHA256 printed by the"}
+{"type":"text","text":"export command independently in the private conversation. Do not derive the"}
+{"type":"text","text":"trusted hash from an unverified downloaded archive or its internal receipt."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Import on dot"}
+{"type":"break"}
+{"type":"text","text":"After the private upload is materialized locally, replace `PRIVATE_ARCHIVE_PATH`,"}
+{"type":"text","text":"`NEW_PRIVATE_DESTINATION` and `VERIFIED_EXPORT_SHA256` with the privately supplied"}
+{"type":"text","text":"local paths and independently received export hash. Run from the repository root:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 -B projects/algorithm_solver/literals/readable-joint-blocks-v1/transfer.py import \\"}
+{"type":"code","text":"  --archive PRIVATE_ARCHIVE_PATH \\"}
+{"type":"code","text":"  --archive-sha256 VERIFIED_EXPORT_SHA256 \\"}
+{"type":"code","text":"  --destination NEW_PRIVATE_DESTINATION"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The destination must not exist. The importer checks the archive hash, exact"}
+{"type":"text","text":"member allowlist and every pinned payload hash before writing. It rejects"}
+{"type":"text","text":"extras, duplicate members, symlinks, path traversal and nonzero trailing data."}
+{"type":"text","text":"Filtered metadata is saved as `population400/manifest.json`. Do not rename it"}
+{"type":"text","text":"to the original manifest or claim its bytes match the original full-manifest"}
+{"type":"text","text":"hash. A SHA256 commitment to the complete original cannot authenticate a"}
+{"type":"text","text":"filtered subset by itself; the trusted export hash binds that derivation."}
+{"type":"break"}
+{"type":"text","text":"The final held-out 100 and protected 66 remain excluded. Do not run historical"}
+{"type":"field","key":"all-500 pool loaders","space":" ","value":"some read all sources before selecting the development"}
+{"type":"text","text":"partition. New consumers must apply this explicit allowlist before opening"}
+{"type":"text","text":"files. Import success establishes transfer integrity, not correctness,"}
+{"type":"text","text":"independent confirmation, M1, M2 or M3. Candidate qualification still requires"}
+{"type":"text","text":"the repository's functioning isolated judge; do not bypass it."}
+{"type":"break"}
+{"type":"text","text":"Focused synthetic verification, requiring Python's standard library only:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 -B -m unittest discover \\"}
+{"type":"code","text":"  -s projects/algorithm_solver/literals/readable-joint-blocks-v1 \\"}
+{"type":"code","text":"  -p test_transfer.py -v"}
+{"type":"endCode","marker":"```"}

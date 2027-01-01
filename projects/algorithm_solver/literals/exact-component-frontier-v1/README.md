@@ -170,7 +170,7 @@ controls; these real sources have many characters and that fix does not change
 this pair's result. Historical receipt code pins are preserved, while final code
 pins are recorded separately. The next same-language19-JavaScript-family proposal
 and its missing exact receipt/source-freeze bridge are in
-[`NEXT-JS-GLOBAL-IMPACT.md`](NEXT-JS-GLOBAL-IMPACT.md).
+[`NEXT-JS-GLOBAL-IMPACT.md`](NEXT-JS-GLOBAL-IMPACT.doc.jsonl).
 
 ## Full300-fit JavaScript impact (completed bounded follow-through)
 
@@ -190,13 +190,13 @@ reviewed fold helper retires as unused. The gain is from one ordinary literal,
 not a fold-component victory or M1 qualification. All26 nondominated retained
 states share the baseline source-choice hash. No global-optimality claim.
 
-See [`NEXT-JS-GLOBAL-IMPACT.md`](NEXT-JS-GLOBAL-IMPACT.md) for precise bindings,
+See [`NEXT-JS-GLOBAL-IMPACT.md`](NEXT-JS-GLOBAL-IMPACT.doc.jsonl) for precise bindings,
 method, preserved failed/partial receipts and completedv3 outcome. v3 finished in
 41.56s at60.2MiB peak; CPU is idle after handoff. No live optimizer state was changed.
 
 ## New actual joint source/helper gain
 
-The [indexed long-span and complementary repair experiment](LONG-SPAN-RESULTS.md)
+The [indexed long-span and complementary repair experiment](LONG-SPAN-RESULTS.doc.jsonl)
 now yields a **255-entry** bounded candidate over the same875variants/300fit:
 N35,402 ->35,086, absoluteC14,932 ->14,892,median90 ->88.5,p95=248.123 problems
 improve,none worsen; **two qualified fold variants switch in and the reviewed

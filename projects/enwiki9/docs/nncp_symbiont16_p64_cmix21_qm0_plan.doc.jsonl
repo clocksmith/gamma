@@ -1,0 +1,26 @@
+{"type":"document","version":1,"sha256":"df3d5eaf6e07468e5f89e2c1807d332a8f504857dd0075714debeecc27dbec8a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"SYMBIONT-16 P64 crossing screen"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_symbiont16_p64_cmix21_qm0_v1`"}
+{"type":"break"}
+{"type":"text","text":"This is a frozen compatibility screen between the receipt-bound full-corpus"}
+{"type":"text","text":"NNCP symbol frontend and the existing byte-native cmix21 binary backend. It"}
+{"type":"text","text":"does not claim that either parent's score transfers to the composition."}
+{"type":"break"}
+{"type":"text","text":"The identical first `1,048,576` big-endian U16 symbols feed three layouts:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`I16`: the original interleaved high/low bytes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`P64`: for each natural 64-symbol block, 64 high bytes followed by 64 low"}
+{"type":"text","text":"  bytes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`P64R`: the same planes, but each high lane is paired with the next block's"}
+{"type":"text","text":"  low lane under a cyclic one-block rotation."}
+{"type":"break"}
+{"type":"text","text":"Every layout is exactly inverted after cmix decode. `P64` is encoded twice and"}
+{"type":"text","text":"must be byte-identical. The source artifact, compressed backend, decoded bytes,"}
+{"type":"text","text":"and all arm archives are hash-bound in the decision receipt."}
+{"type":"break"}
+{"type":"text","text":"Promotion requires `P64 <= 4.30` actual payload bits per symbol and a strict"}
+{"type":"text","text":"payload win over both `I16` and `P64R`, with exact inverses and decimal-memory"}
+{"type":"text","text":"compliance. This only authorizes one native CMIX16 design; it is not full-score"}
+{"type":"text","text":"evidence. Any miss retires this byte-layout crossing without endian, block,"}
+{"type":"text","text":"plane-width, dictionary, or backend-parameter sweeps."}

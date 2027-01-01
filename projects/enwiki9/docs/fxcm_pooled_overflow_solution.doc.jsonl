@@ -1,0 +1,229 @@
+{"type":"document","version":1,"sha256":"5079020a4199fc923f33f3bbfc1249477b5b45b2090ee2d406ea12509e8a2045","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"PO-1 Solution: Pooled Overflow for Uneven Buckets"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Required overflow"}
+{"type":"break"}
+{"type":"text","text":"Bucket \\(i\\) can retain"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\min(n_i,a)"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"entries privately. Its excess is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"(n_i-a)_+=\\max(0,n_i-a)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Since an overflow slot stores one excess entry and may serve any bucket, the"}
+{"type":"text","text":"minimum pool size that retains every entry is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"R_a(n)=\\sum_{i=1}^{B}(n_i-a)_+."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Necessity follows because no excess entry fits privately. Sufficiency follows"}
+{"type":"text","text":"by assigning one distinct overflow slot to every excess entry."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Maximum retained count"}
+{"type":"break"}
+{"type":"text","text":"The private arrays retain"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"L_a(n)=\\sum_{i=1}^{B}\\min(n_i,a)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"There are \\(R_a(n)\\) excess entries, of which the pool retains at most"}
+{"type":"text","text":"\\(\\min(P,R_a(n))\\). Therefore the exact optimum is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"L_a(n)+\\min(P,R_a(n))."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"It is attained by filling private slots first and assigning pool slots to any"}
+{"type":"text","text":"fixed ordering of the excess entries."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Global slot optimality"}
+{"type":"break"}
+{"type":"text","text":"Let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"N=\\sum_i n_i."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Every entry is either private or excess, so"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"N=L_a(n)+R_a(n)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Using \\(K=aB+P\\), note first that \\(L_a(n)\\le aB\\). Then"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\begin{aligned}"}
+{"type":"text","text":"L_a(n)+\\min(P,R_a(n))"}
+{"type":"text","text":"&="}
+{"type":"text","text":"\\min(L_a(n)+P,L_a(n)+R_a(n))\\\\"}
+{"type":"text","text":"&="}
+{"type":"text","text":"\\min(L_a(n)+P,N)."}
+{"type":"text","text":"\\end{aligned}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"If some private slots are unused, then \\(L_a(n)<aB\\). Those unused slots occur"}
+{"type":"text","text":"only in buckets with \\(n_i<a\\), while excess occurs elsewhere. The physical"}
+{"type":"text","text":"model in the problem does not allow an unused private slot to change owners."}
+{"type":"text","text":"Consequently the expression need not equal \\(\\min(N,K)\\) for arbitrary"}
+{"type":"text","text":"\\(a,B,P,n\\)."}
+{"type":"break"}
+{"type":"text","text":"An explicit counterexample is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"B=2,\\quad a=2,\\quad P=0,\\quad n=(0,4)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Here \\(K=4=N\\), but private allocation retains only two entries."}
+{"type":"break"}
+{"type":"text","text":"Thus clause 3, as posed, is false."}
+{"type":"break"}
+{"type":"text","text":"The corrected globally pooled model must permit all \\(K\\) slots, including the"}
+{"type":"text","text":"nominal private slots, to be reassigned among buckets. Under that stronger"}
+{"type":"text","text":"model, no bucket-specific constraint remains, and the exact optimum is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{\\min(N,K).}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For the original private-plus-overflow model, the exact answer remains"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"L_a(n)+\\min(P,R_a(n))."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"field","key":"This distinction is operationally important","space":" ","value":"a small overflow pool does not"}
+{"type":"text","text":"magically reclaim unused slots embedded in fixed private cells."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Uniform unpooled allocation"}
+{"type":"break"}
+{"type":"text","text":"With \\(k\\) fixed slots per bucket and no pool, the retained count is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"U_k(n)=\\sum_i\\min(n_i,k)."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"It loses entries exactly when some bucket is overloaded:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"U_k(n)<N"}
+{"type":"text","text":"\\quad\\Longleftrightarrow\\quad"}
+{"type":"text","text":"\\exists i:\\ n_i>k."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"It can lose entries even when its total slot count is sufficient:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"kB\\ge N"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\max_i n_i>k"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"may hold simultaneously. Equivalently, the representation has stranded free"}
+{"type":"text","text":"capacity:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\sum_i(k-n_i)_+>0"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"while another bucket has excess."}
+{"type":"break"}
+{"type":"text","text":"The private-plus-overflow layout retains all entries exactly when"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{P\\ge R_a(n).}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Canonical allocation"}
+{"type":"break"}
+{"type":"text","text":"Order buckets by identifier and entries within each bucket by the frozen entry"}
+{"type":"text","text":"order."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Put the first \\(\\min(n_i,a)\\) entries of bucket \\(i\\) in its private slots."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"List all remaining entries in bucket-major order."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Put the first \\(\\min(P,R_a(n))\\) listed entries in overflow slots"}
+{"type":"text","text":"   \\(0,\\ldots,P-1\\)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Drop the remaining excess entries."}
+{"type":"break"}
+{"type":"text","text":"The allocation is finite, deterministic, and reconstructible from the bucket"}
+{"type":"text","text":"contents and the frozen orders. An overflow record must identify its owning"}
+{"type":"text","text":"bucket unless the physical index itself encodes ownership."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"6. Weighted entries"}
+{"type":"break"}
+{"type":"text","text":"Let entry \\(e\\) have nonnegative weight \\(w_e\\). Private and overflow placement"}
+{"type":"field","key":"now interact","space":" ","value":"assigning a low-weight entry privately may displace a high-weight"}
+{"type":"text","text":"entry from the limited overflow pool."}
+{"type":"break"}
+{"type":"text","text":"An exact finite optimizer enumerates, for each bucket, every subset of at most"}
+{"type":"text","text":"\\(a\\) private entries. For each resulting choice:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"collect all unselected entries;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"retain the \\(P\\) greatest-weight remaining entries in overflow, resolving"}
+{"type":"text","text":"   ties canonically;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"sum private and overflow weights;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"retain the lexicographically first maximum."}
+{"type":"break"}
+{"type":"text","text":"Because every bucket has at most \\(A\\) entries, the number of private choices is"}
+{"type":"text","text":"at most"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\prod_{i=1}^{B}"}
+{"type":"text","text":"\\left("}
+{"type":"text","text":"\\sum_{j=0}^{a}\\binom{n_i}{j}"}
+{"type":"text","text":"\\right),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"which is finite. This proves existence and gives a constructive exact"}
+{"type":"text","text":"algorithm, though not necessarily an efficient one."}
+{"type":"break"}
+{"type":"text","text":"If private placement is fixed by entry order, the optimum overflow selection is"}
+{"type":"text","text":"simply the \\(P\\) highest-weight excess entries."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"7. Transfer boundary"}
+{"type":"break"}
+{"type":"text","text":"PO-1 proves allocation facts about abstract equal-sized slots. A cmix21"}
+{"type":"text","text":"implementation must additionally count:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"overflow owner identifiers;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"per-bucket heads or ranges;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"links, indexes, and alignment;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"lookup and update instructions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"extra source and package bytes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"changed replacement and eviction behavior;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"cache locality and runtime;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"complete prediction feedback."}
+{"type":"break"}
+{"type":"field","key":"The false clause in the original problem is itself useful","space":" ","value":"fixed private cells"}
+{"type":"text","text":"leave stranded capacity, so a valid implementation must either pay for a"}
+{"type":"text","text":"sufficient overflow pool or redesign all slots as globally assignable."}
+{"type":"break"}
+{"type":"text","text":"Before implementation, Gamma must measure the actual overflow-demand"}
+{"type":"text","text":"distribution"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"R_a(n)"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"on causal mature traces. Without that measurement, pooled overflow is only a"}
+{"type":"text","text":"representation proposal with zero compression credit."}
+{"type":"break"}

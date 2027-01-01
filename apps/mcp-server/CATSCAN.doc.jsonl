@@ -1,0 +1,41 @@
+{"type":"document","version":1,"sha256":"714b1cd78c98fd0ac2f93a6becb5da81a7f8f50d4bdbc92d2aeb3ac792187c0b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CATSCAN: Gamma MCP server"}
+{"type":"break"}
+{"type":"field","key":"Parent","space":" ","value":"[Gamma](../../CATSCAN.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target"}
+{"type":"break"}
+{"type":"text","text":"Expose explicitly supported Gamma capabilities through a bounded, installable MCP server interface."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authority"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Owns MCP tool/resource definitions, request validation, server packaging, and transport behavior."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Does not broaden underlying Gamma capabilities or expose research state by default."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scope"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Applies to MCP tool/resource definitions, request validation, server packaging, and transport behavior."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Contracts"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Input: Valid MCP requests and package configuration from [`pyproject.toml`](pyproject.toml)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Output: Typed MCP responses, explicit errors, and documented server behavior."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Invariants"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exposed operations are allowlisted and validate inputs."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Errors and unavailable dependencies remain explicit."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Server transport does not alter the semantics of the called Gamma capability."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Acceptance"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The server builds from declared metadata and its documented interface matches implementation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Evidence: [package metadata](pyproject.toml) and [server documentation](README.md)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Non-goals"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Making every repository script remotely callable."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Freedom"}
+{"type":"break"}
+{"type":"text","text":"Any mechanism is permitted if it preserves these boundaries and passes the acceptance evidence."}

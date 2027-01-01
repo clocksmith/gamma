@@ -2,7 +2,7 @@
 
 When two cases have opposite answers, an increasing recalibration can move the cutoff between them only if the scores are already in the right order. V11 asks whether a pretrained model ranks new policy decisions badly enough to test a corrective edit. It also rechecks whether the previous adapters actually fitted their training examples.
 
-[Gate and stopping rule](PLAN.md) · [Development results](TABLES.md) · [Factual control](facts/TABLES.md) · [Exact additive bounds](geometry/README.md) · [Replication](REPLAY.md) · [Working manuscript](../manuscript/working.pdf)
+[Gate and stopping rule](PLAN.doc.jsonl) · [Development results](TABLES.doc.jsonl) · [Factual control](facts/TABLES.doc.jsonl) · [Exact additive bounds](geometry/README.md) · [Replication](REPLAY.doc.jsonl) · [Working manuscript](../manuscript/working.pdf)
 
 ## Where v10 stopped
 
@@ -33,14 +33,14 @@ Both unprompted representations got 76/128 decisions right, ordered 38/64 pairs 
 * **Permission** failed both raw limits. The base already ordered every pair. A fitted intercept using the known positive count recovered all 16 complete pairs. So did eight examples. Even the bag of character and word features ordered every pair. Requiring overrides was insufficient to force a new separation.
 * **Amendment parity** qualified. Q16 predicted YES on every record. It nevertheless ordered six pairs. The offset completed three pairs and either demonstration count completed four. The paired text classifier completed six.
 
-[Every contrast](CASES.md) includes the paired texts and margins. The [independent verdict](verdict.json) was identical on Jupiter and the Mac. The text comparator was scored separately from enrollment. Its 256 predictions were validated as their own arms after the report writer initially sent them to a scorer that intentionally accepts only the four main arms. The frozen scorer, data and gates are unchanged.
+[Every contrast](CASES.doc.jsonl) includes the paired texts and margins. The [independent verdict](verdict.json) was identical on Jupiter and the Mac. The text comparator was scored separately from enrollment. Its 256 predictions were validated as their own arms after the report writer initially sent them to a scorer that intentionally accepts only the four main arms. The frozen scorer, data and gates are unchanged.
 
 No task was dropped to rescue the experiment. We verified that the conditional trainer refuses this panel. The 25-step Inkling fit, compact coupling optimization, retention and rollback trials, GPU switches and blind confirmation did not run. All 216 separately authored inputs remain with their author. The two promising tasks are exploratory leads only.
 
 ## Ask for facts, then apply the policy
 
-A [separate control](facts/PLAN.md) asked the same unedited Q16 model for each of the relevant facts, then combined its binary predictions in code. The [frozen scorer](judge_facts.py) credited a gain of at least three complete pairs in two of four tasks. Disagreement rose from five to eight and exactly two from three to nine. Across all policies it returned 85/128 correct decisions and 27/64 complete pairs. Eight demonstrations still gave 102/128 and 39/64. The strongest method varies by policy.
+A [separate control](facts/PLAN.doc.jsonl) asked the same unedited Q16 model for each of the relevant facts, then combined its binary predictions in code. The [frozen scorer](judge_facts.py) credited a gain of at least three complete pairs in two of four tasks. Disagreement rose from five to eight and exactly two from three to nine. Across all policies it returned 85/128 correct decisions and 27/64 complete pairs. Eight demonstrations still gave 102/128 and 39/64. The strongest method varies by policy.
 
 The control used 416 questions and about 561 seconds of CPU evaluation against 128 direct questions and 113 seconds for Q16. It ordered 15/16 exactly-two pairs, up from six. It got all 64 injury and service questions right, while record loss and physical damage supplied the eight factual errors. On amendments it got all four facts right in only four of 32 cases. Ten of its 14 correct final answers had a wrong intermediate fact. Scoring only the final decision would conceal most of that failure.
 
-The additional result identifies a potentially useful external control for an editor to beat. It cannot qualify the original panel. All counts come from development data. See [factual predictions and costs](facts/TABLES.md) and the [cache and gradient test](recurrent/README.md).
+The additional result identifies a potentially useful external control for an editor to beat. It cannot qualify the original panel. All counts come from development data. See [factual predictions and costs](facts/TABLES.doc.jsonl) and the [cache and gradient test](recurrent/README.md).

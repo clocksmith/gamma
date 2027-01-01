@@ -1,6 +1,6 @@
 # Capacity-aware character-fraction certificate
 
-[Freeze](FREEZE.md); [review/run receipt](REVIEW.md); [metadata evidence](evidence/results.json). Private pools, multipliers, dictionaries, sources and packets are not published.
+[Freeze](FREEZE.doc.jsonl); [review/run receipt](REVIEW.doc.jsonl); [metadata evidence](evidence/results.json). Private pools, multipliers, dictionaries, sources and packets are not published.
 
 This diagnostic bounds F=10C−N over all segmentations and all capacity-feasible dictionaries in each stated pool. A strictly positive integer lower bound excludes a10%character fraction for that complete300-program fit cohort/model. A nonpositive bound is inconclusive unless a decoded feasible witness reaches F<=0. These are fixed-source/pool bounds, not M1-wide impossibility or source-rewriting conclusions. No validation source values were loaded.
 

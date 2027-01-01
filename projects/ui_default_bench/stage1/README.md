@@ -1,14 +1,14 @@
 # Stage 1: Inventory desk, three-link chains
 
-The design is in the [study protocol](../STUDY_PROTOCOL.md#stage-1-proposal-harder-because-requirements-collide).
+The design is in the [study protocol](../STUDY_PROTOCOL.doc.jsonl#stage-1-proposal-harder-because-requirements-collide).
 The owner scoped this run on 2026-12-05: one challenge, three arms, three
 chains per arm, the Stage 0 limits, one set of hidden checks for every arm.
 
-**State: run 2026-12-06 from the freeze in [SEALED.json](SEALED.json). Results are in [RESULT.md](RESULT.md).**
+**State: run 2026-12-06 from the freeze in [SEALED.json](SEALED.json). Results are in [RESULT.md](RESULT.doc.jsonl).**
 
 | Path | What it is | Who sees it |
 | --- | --- | --- |
-| [briefs/inventory.md](briefs/inventory.md) | What the app must do, and the page contract the tests use | Builders, maintainers, check author |
+| [briefs/inventory.md](briefs/inventory.doc.jsonl) | What the app must do, and the page contract the tests use | Builders, maintainers, check author |
 | [sim/](sim/) | The service simulator, used unmodified through the whole chain | Everyone |
 | [stage1.json](stage1.json) | Model, the four pinned starters, time and dollar limits | Runner |
 | [runner/run.mjs](runner/run.mjs) | Launches one link or one chain and scores it | Operator |
@@ -32,7 +32,7 @@ TypeScript one. Both against R1 is the comparison with React. The Stage 0
 revisions of both starters (V0, R0) are not run.
 
 V1 and R1 are frozen as round 1 left them; the three rough edges the pinned V1
-build showed are recorded in [ROUND-1.md](../improvement/ROUND-1.md) and are
+build showed are recorded in [ROUND-1.md](../improvement/ROUND-1.doc.jsonl) and are
 not fixed. V2 was converted and repaired from a code audit by a session that
 was told not to read the Inventory brief, simulator, changes or checks.
 

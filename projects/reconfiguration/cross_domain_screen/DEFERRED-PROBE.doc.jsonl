@@ -1,0 +1,60 @@
+{"type":"document","version":1,"sha256":"5ff651a5beba6ad4f19c50561557713f9be1ab61835e919846e5b7f6722f297d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Deferred 27B exposed WGSL probe"}
+{"type":"break"}
+{"type":"text","text":"This remains an unexecuted four-generation mechanics and baseline-quality probe:"}
+{"type":"text","text":"base and fixed negative gain on each of the two previously exposed WGSL smoke"}
+{"type":"text","text":"tasks, plus two reset-prefill diagnostics. The output cap remains 768. All four"}
+{"type":"text","text":"outputs are sealed before the original public shader checks, using the qualified"}
+{"type":"text","text":"explicit-layout verifier repair. There is no candidate tuning or confirmation."}
+{"type":"break"}
+{"type":"text","text":"The probe protocol records the 24 completed 27B cross-domain requests and their"}
+{"type":"text","text":"known neutral corrected outcomes. It has seen zero outputs from this probe. The"}
+{"type":"text","text":"separate probe configuration changes only the execution-context description;"}
+{"type":"text","text":"the completed screen's locked configuration and sources remain unchanged."}
+{"type":"break"}
+{"type":"text","text":"Root must review the source and create `probe-runtime-lock-02.json` before launch."}
+{"type":"text","text":"The lock includes the wrapper, completion gate and exact schedule, as well as the"}
+{"type":"text","text":"probe/runtime sources, model assets, inputs and complete repaired-verifier identity."}
+{"type":"text","text":"From the private Gamma snapshot on Jupiter:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"node projects/reconfiguration/cross_domain_screen/probe.mjs \\"}
+{"type":"code","text":"  --action lock \\"}
+{"type":"code","text":"  --protocol projects/reconfiguration/cross_domain_screen/probe-protocol.json \\"}
+{"type":"code","text":"  --config projects/reconfiguration/cross_domain_screen/native-jupiter-27b-probe-config.json \\"}
+{"type":"code","text":"  --tokenizer-preflight projects/reconfiguration/cross_domain_screen/tokenizer-preflight-27b-probe-01.json \\"}
+{"type":"code","text":"  --corpus projects/distillation/wgsl/channel_gain/corpus-v1 \\"}
+{"type":"code","text":"  --runtime-lock projects/reconfiguration/cross_domain_screen/probe-runtime-lock-02.json"}
+{"type":"code","text":""}
+{"type":"code","text":"python3 projects/reconfiguration/cross_domain_screen/run_deferred_probe.py \\"}
+{"type":"code","text":"  --schedule projects/reconfiguration/cross_domain_screen/probe-schedule.json \\"}
+{"type":"code","text":"  --attempt-dir projects/reconfiguration/cross_domain_screen/probe-attempt-01 \\"}
+{"type":"code","text":"  --gpu-authorized"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The second command waits without model execution for the exact self-hashed 9B"}
+{"type":"field","key":"confirmation receipt","space":" ","value":"terminal confirmation status, 176 generated requests, and"}
+{"type":"text","text":"the frozen runtime/stage identities in the schedule. It then waits for the"}
+{"type":"text","text":"cooperative timing lock in exclusive mode. This intentionally permits the 9B"}
+{"type":"text","text":"process to release its shared lock after writing its receipt. The fresh service"}
+{"type":"text","text":"guard must report allowed, zero admitted stages, and an inactive/dead provider"}
+{"type":"text","text":"with PID zero; it is checked again after lock acquisition and during probe work."}
+{"type":"break"}
+{"type":"text","text":"The wrapper holds the exclusive lock throughout the probe and passes its open"}
+{"type":"text","text":"file description to the Node child. Direct probe execution requires that same"}
+{"type":"text","text":"inherited, matching, exclusively locked Linux FD plus the completed receipt."}
+{"type":"text","text":"Waiting, acquisition, launch and process exit have UTC journal events. A new"}
+{"type":"text","text":"attempt directory is mandatory; errors and partial outputs are retained. There"}
+{"type":"text","text":"is no service control, GPU reset or automatic retry. Interruptions signal only"}
+{"type":"text","text":"the wrapper's own child process group."}
+{"type":"break"}
+{"type":"text","text":"Exclusive admission excludes cooperating lock users. Global device isolation"}
+{"type":"text","text":"remains unqualified pending live observation; neither the lock nor prior"}
+{"type":"text","text":"qualification establishes isolated timing. The 593/592-token full-prefill probe"}
+{"type":"text","text":"also remains separately unqualified despite the completed shorter screen."}
+{"type":"break"}
+{"type":"field","key":"Focused CPU checks","space":" ","value":"five Node tests passed; the two platform-independent Python"}
+{"type":"text","text":"tests passed on Mac; all three Python tests passed on Jupiter, including actual"}
+{"type":"text","text":"inherited-FD checks that reject absent/shared/wrong-file locks and admit an"}
+{"type":"text","text":"exclusive lock. The blocking-lock fixture waited for a shared holder to release."}
+{"type":"text","text":"No GPU or model execution was part of these checks."}

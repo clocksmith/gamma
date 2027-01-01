@@ -2,9 +2,9 @@
 
 Both reversible readouts beat every one of the eight primary rank-four and rank-eight controls in **all ten CLINC150 domains**. The advantage can shrink to **2.08 percentage points** in a domain, below the five-point target used for the whole panel. The best edit tied or lost to other methods on several domains.
 
-This sensitivity check follows the [original scores](../route/README.md). We knew individual outcomes before fixing the [coarser analysis](PLAN.md). No additional model calls, tuning or new requests. The observations remain one set of 1,024 public development requests under one assignment of destination tokens.
+This sensitivity check follows the [original scores](../route/README.md). We knew individual outcomes before fixing the [coarser analysis](PLAN.doc.jsonl). No additional model calls, tuning or new requests. The observations remain one set of 1,024 public development requests under one assignment of destination tokens.
 
-[Counts and all mixtures](TABLES.md) · [Per-destination corrections and regressions](verdict.json) · [Domain membership](mapping.json)
+[Counts and all mixtures](TABLES.doc.jsonl) · [Per-destination corrections and regressions](verdict.json) · [Domain membership](mapping.json)
 
 ## What survives grouping
 

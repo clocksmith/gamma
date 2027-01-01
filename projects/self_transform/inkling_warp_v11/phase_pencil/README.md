@@ -8,4 +8,4 @@ Across the nine pinned public Inkling 2 Mini attention adapters, we fitted every
 
 This separates two questions. Complex multiplication can recover a pair of small transformations which independent gains cannot express at the chosen width. That exact result does not recover information already lost by sharing the outer directions. The comparison here concerns these fixed rounded arrays. One public release is only a numerical fixture. No prompts were scored, no weights installed, and no autonomous selection occurred.
 
-[All 36 pairs](TABLES.md) · [Mathematics and constraints](PROOF.md) · [Decision before execution](PLAN.md) · [Independent verification](REPLAY.md) · [Numerical sources](../peft_check/USE.md)
+[All 36 pairs](TABLES.doc.jsonl) · [Mathematics and constraints](PROOF.doc.jsonl) · [Decision before execution](PLAN.doc.jsonl) · [Independent verification](REPLAY.doc.jsonl) · [Numerical sources](../peft_check/USE.doc.jsonl)

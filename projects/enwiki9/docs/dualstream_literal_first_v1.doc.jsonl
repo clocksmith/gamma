@@ -1,0 +1,58 @@
+{"type":"document","version":1,"sha256":"090566d51b8300b87eabd1f78e88b6e627c5f072f9cd48c4c9e7bd82cebe732c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Literal-first grammar codec"}
+{"type":"break"}
+{"type":"text","text":"This successor tests whether selected exact templates can pay inside ordinary"}
+{"type":"text","text":"Deflate. It changes the representation search. The previous event-context and"}
+{"type":"text","text":"enumerative configurations remain sealed and parked."}
+{"type":"break"}
+{"type":"text","text":"`tools/dualstream_literal_first_v1.py` discovers complete page and LF-delimited"}
+{"type":"text","text":"spans in each independent frame. It reuses the existing exact schema proposal"}
+{"type":"text","text":"generator, including repeated argument bindings. Unmatched spans remain literal"}
+{"type":"text","text":"bytes; neither unique words nor one-off arguments enter a global dictionary."}
+{"type":"break"}
+{"type":"text","text":"The fixed search retains at most 1,024 spans and 48 proposals per frame. Each"}
+{"type":"text","text":"round measures every remaining eligible proposal against the whole current"}
+{"type":"text","text":"frame and accepts the smallest strictly improving result. At most eight rules"}
+{"type":"text","text":"are admitted. Overlapping spans are excluded. Counts before and after caps,"}
+{"type":"text","text":"every measured candidate, accepted deltas and hashes are retained. This is a"}
+{"type":"text","text":"bounded greedy search, not a proof that its final representation is optimal."}
+{"type":"break"}
+{"type":"text","text":"The selected representation contains backward-only template definitions,"}
+{"type":"text","text":"length-delimited literal runs, calls and arguments. A supplied argument may be"}
+{"type":"text","text":"used repeatedly. The interpreter supports nested backward calls with explicit"}
+{"type":"text","text":"bindings; this discovery realization proposes direct templates only. Unused"}
+{"type":"text","text":"definitions, unused arguments, forward references, excessive work/output,"}
+{"type":"text","text":"trailing data and corrupt frames are rejected. No text normalization occurs."}
+{"type":"break"}
+{"type":"text","text":"One level-9 Deflate payload encodes the complete selected representation. The"}
+{"type":"text","text":"existing 24-byte archive and 57-byte frame headers retain their sizes. Selected"}
+{"type":"text","text":"archives use `D2LIT001`; an archive whose frames all fall back uses the exact"}
+{"type":"text","text":"existing `D2GRAM02` plain bytes. Frame mode 4 identifies a selected program."}
+{"type":"text","text":"The decoder does no discovery. It also recompresses the decoded representation"}
+{"type":"text","text":"to check canonical Deflate bytes; measured decode costs include that check."}
+{"type":"break"}
+{"type":"text","text":"Run the implementation on bounded files:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/dualstream_literal_first_v1.py encode input.raw candidate.d2g --mode D"}
+{"type":"code","text":"python3 tools/dualstream_literal_first_v1.py decode candidate.d2g restored.raw"}
+{"type":"code","text":"cmp input.raw restored.raw"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The input limit is 1,000,000 bytes, with frames at most 65,536 bytes. Existing"}
+{"type":"text","text":"output paths are refused. Corpus runs use the published queue driver and its"}
+{"type":"text","text":"separate execution bounds, after ownership publication and fresh admission."}
+{"type":"break"}
+{"type":"text","text":"P invokes the unchanged argtokens codec in plain mode. K discovers and measures"}
+{"type":"text","text":"proposals with admission disabled, and must produce exactly P. D admits only"}
+{"type":"text","text":"positive complete-frame savings. Each repeated encoder starts again from exact"}
+{"type":"text","text":"raw bytes. Decoder reports compare all transmitted-program and execution"}
+{"type":"text","text":"projections; discovery decisions belong only to encoder reports."}
+{"type":"break"}
+{"type":"text","text":"Archive costs are jointly compressed payload plus framing. The separate"}
+{"type":"text","text":"`representation_costs` table counts bytes before Deflate and must not be"}
+{"type":"text","text":"interpreted as per-category compressed savings. Source/runtime inventory and"}
+{"type":"text","text":"complete package qualification are separate. The opening development gate"}
+{"type":"text","text":"permits a separately frozen confirmation only when D is strictly smaller than"}
+{"type":"text","text":"P; fallback equality grants no confirmation or compression credit. The active"}
+{"type":"text","text":"99,000,000-byte complete target remains unproved."}

@@ -1,0 +1,36 @@
+{"type":"document","version":1,"sha256":"0650e691451b5ac70accec24a400bc9a0a35da447153da42a43752dda9e327b1","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Checklist"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Pipeline"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Confirm base model is available locally (HF cache or local directory)."}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Choose corpora per language (plain text, UTF-8)."}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Generate hard-mode eval datasets with metadata (`meta.difficulty=hard`)."}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Run tokenizer coverage report against base model tokenizer."}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Run keep-list generation (token frequency scan)."}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Decide `top_k` per language (start at 50k; adjust after size/quality checks)."}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Prune checkpoint weights and save to `safetensors`."}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Record outputs:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","check":" ","gap":" ","text":"`kept_token_ids.json`"}
+{"type":"item","indent":"  ","marker":"-","space":" ","check":" ","gap":" ","text":"`id_remap.json`"}
+{"type":"item","indent":"  ","marker":"-","space":" ","check":" ","gap":" ","text":"`stats.json`"}
+{"type":"item","indent":"  ","marker":"-","space":" ","check":" ","gap":" ","text":"`prune_info.json` (if checkpoint written)"}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Validate that the pruned checkpoint loads and the embedding layer shape matches the new vocab size."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Quality / Safety"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Implement a runtime remap wrapper for evaluation (old ids -> new ids, fallback to `unk`)."}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Smoke test with a small set of in-language queries."}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Measure retrieval quality delta on a small labeled set (if available)."}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Check OOV rate for the target language (fraction of token ids mapped to fallback)."}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Track quality retention vs base (`recall@1_subset / recall@1_base`, `mrr@10_subset / mrr@10_base`)."}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Track speedup vs base (`subset_qps / base_qps`) and size-vs-quality frontier."}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Run repeated benchmarks (`repeats >= 5`) and report 95% CI."}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Record prefill latency and peak VRAM on target hardware."}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Distill subset students with contrastive + teacher losses and re-benchmark against base."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Release"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Standardize naming scheme: `embeddinggemma-300m-<tag>-vocab<k>` (or similar)."}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Generate per-subset model card (source model, corpus, top_k, remap note)."}
+{"type":"item","indent":"","marker":"-","space":" ","check":" ","gap":" ","text":"Convert to RDRR later if needed (Doppler)."}

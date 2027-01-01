@@ -4,7 +4,7 @@
 
 ## What changed
 
-All three frozen maps act on the first two heads of each triplet at layers 11, 17 and 23. The other head must still participate in inference. We kept its values in BF16. Bit 14 of each source word is zero on the admitted domain. The writer uses that bit to store the ordinal information for the *edited* heads. The reader removes it before the inactive coefficient enters a product. See the [domain and proof](PROOF.md) and [three functions in C](heads.c). Both representations have the same integer centers on every edited coordinate.
+All three frozen maps act on the first two heads of each triplet at layers 11, 17 and 23. The other head must still participate in inference. We kept its values in BF16. Bit 14 of each source word is zero on the admitted domain. The writer uses that bit to store the ordinal information for the *edited* heads. The reader removes it before the inactive coefficient enters a product. See the [domain and proof](PROOF.doc.jsonl) and [three functions in C](heads.c). Both representations have the same integer centers on every edited coordinate.
 
 | Representation | External recovery bytes including offsets | Joint error over the seven nonempty stacks |
 |---|---:|---:|
@@ -15,11 +15,11 @@ All three frozen maps act on the first two heads of each triplet at layers 11, 1
 
 Each row uses a 42,467,328-byte weight allocation. The percentages are error norms divided by the norm of the intended move using the previous fine-grid definition. For the two mixed representations this is a controlled comparison of the storage location alone. Both require the original signed program order and packets, a reader for the representation, 6,912 bytes of scale exponents and working memory. The [ledger](numerical.json) counts packet, coefficient, digest, scratch and index data separately.
 
-The 216 tiles each have 32,768 available bits. The worst one needed 7,649. The complete stream used 1,043,501 bits, of which 397,649 were ones. Those 397,649 BF16 words changed physically while the values exposed for inference were identical. The practical side stream occupies 130,528 bytes before 868 bytes of offsets. Within the exact assumptions of the [conditional count](PROOF.md), a single ideal-length fixed field for all ambiguous cells would require 878,039 bits, or 109,755 whole bytes before framing.
+The 216 tiles each have 32,768 available bits. The worst one needed 7,649. The complete stream used 1,043,501 bits, of which 397,649 were ones. Those 397,649 BF16 words changed physically while the values exposed for inference were identical. The practical side stream occupies 130,528 bytes before 868 bytes of offsets. Within the exact assumptions of the [conditional count](PROOF.doc.jsonl), a single ideal-length fixed field for all ambiguous cells would require 878,039 bits, or 109,755 whole bytes before framing.
 
 ## Six-thread CPU replay
 
-On Jupiter [both orders passed](CPU.md) the strict 100-change test with all 96 paired products identical. The worst masked call was 12.21 ms against 10.72 ms for the index. Neither method consistently finished first. Direct product ratios ranged from 0.988 to 1.045 across the four batch sizes and two orders. In the second order the masked reader was slower at every size. These measurements include more verification bytes for the index, so the [full-model comparison](../head_service/AMENDMENT.md) equalizes that work. Run `python3 -B tables_cpu.py | cmp - CPU.md` to regenerate the report from the two checked summaries.
+On Jupiter [both orders passed](CPU.doc.jsonl) the strict 100-change test with all 96 paired products identical. The worst masked call was 12.21 ms against 10.72 ms for the index. Neither method consistently finished first. Direct product ratios ranged from 0.988 to 1.045 across the four batch sizes and two orders. In the second order the masked reader was slower at every size. These measurements include more verification bytes for the index, so the [full-model comparison](../head_service/AMENDMENT.doc.jsonl) equalizes that work. Run `python3 -B tables_cpu.py | cmp - CPU.md` to regenerate the report from the two checked summaries.
 
 ## Scope
 
@@ -29,4 +29,4 @@ On the first attempted check, the masked stream completed. Preflight rejected th
 
 ## Reproduction
 
-Run `WITH_TENSORS=1 bash verify.sh` for the audit and local tests, including the saturation, partial-byte and damaged-suffix cases. With the model installed as for [the previous writer](../integer_complex/README.md), `bash replay.sh` independently regenerates the reference and the C results. The original byte stream is consumed separately by each process. The 32-row FP64 reference workspace is outside the measured product kernel. [Timing protocol](CLOCK.md). The six-thread run is a separate test.
+Run `WITH_TENSORS=1 bash verify.sh` for the audit and local tests, including the saturation, partial-byte and damaged-suffix cases. With the model installed as for [the previous writer](../integer_complex/README.md), `bash replay.sh` independently regenerates the reference and the C results. The original byte stream is consumed separately by each process. The 32-row FP64 reference workspace is outside the measured product kernel. [Timing protocol](CLOCK.doc.jsonl). The six-thread run is a separate test.

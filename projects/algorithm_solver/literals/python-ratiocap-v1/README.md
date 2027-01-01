@@ -1,6 +1,6 @@
 # python-ratiocap-v1: an aggregate fit-fraction constraint for the Python repair (board item 69, T4)
 
-[Freeze](FREEZE.md) `fccaff872`, with [amendment 1](AMENDMENT-1.md) `ca57568bd` adding integral arcs and the
+[Freeze](FREEZE.doc.jsonl) `fccaff872`, with [amendment 1](AMENDMENT-1.doc.jsonl) `ca57568bd` adding integral arcs and the
 conditional canonical-N check (codex-approved). The run started at 04:56Z on cores 8–11, one per arm. Each arm used
 its 900 s LNS budget, and all exited 0.
 

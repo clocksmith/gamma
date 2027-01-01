@@ -49,6 +49,6 @@ legacy counters field reports four threads, while the preserved affinity and
 launch scope show two for continuation. No GPU training, installs or downloads.
 
 [Summary](summary.json), [raw artifact manifest](artifact-manifest.json),
-[approved scope](../typed-literal-objective-proposal-128-v1/OWNER_APPROVAL.md).
+[approved scope](../typed-literal-objective-proposal-128-v1/OWNER_APPROVAL.doc.jsonl).
 The prior measured GPU guard remains the editor's explicit development composer;
 this new candidate supplies no promotion or expanded search authority.

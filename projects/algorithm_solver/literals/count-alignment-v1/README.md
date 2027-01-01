@@ -2,7 +2,7 @@
 
 This goals 2a/2b pilot asks whether general, complete count-read and count-increment definitions can align correct sources across problems 560 and 781. Preserve both helper-aligned and no-helper alternatives as candidates for input, storage and readability tradeoffs. Readability and memorability have not yet been measured; larger installation storage alone does not reject the design.
 
-The [component charter](CATSCAN.md) preserves the existing Algorithm Solver authority and gates. [Aggregate evidence](evidence.json) records source and artifact hashes without exporting full private programs, original test bodies, claim tokens or ledger contents.
+The [component charter](CATSCAN.doc.jsonl) preserves the existing Algorithm Solver authority and gates. [Aggregate evidence](evidence.json) records source and artifact hashes without exporting full private programs, original test bodies, claim tokens or ledger contents.
 
 ## Mechanism and contract
 

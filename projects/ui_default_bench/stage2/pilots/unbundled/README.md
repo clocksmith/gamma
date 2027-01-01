@@ -1,7 +1,7 @@
 # Stage 2 pilot: the vanilla apps served unbundled
 
 Status: **pilot, run 2026-12-10, outside the sealed study.** It answers one question the
-[Stage 2 result](../../RESULT.md) left open. It changes no Stage 2 verdict.
+[Stage 2 result](../../RESULT.doc.jsonl) left open. It changes no Stage 2 verdict.
 
 ## Question
 
@@ -31,7 +31,7 @@ Size of the same four finished vanilla apps, counted from their files:
 ## Method
 
 - **Apps.** The four `v2` and four `r2` apps at their submitted second-change commits, from the
-  archive named in the [result](../../RESULT.md#raw-records) (its SHA-256 was checked).
+  archive named in the [result](../../RESULT.doc.jsonl#raw-records) (its SHA-256 was checked).
 - **Timing.** The sealed check's metrics run, alone: `check.mjs` with `--only` set to an id that
   matches no gate. The file's SHA-256 matches [SEALED.json](../../SEALED.json). Chromium through
   Playwright 1.58.0, Node 22.20.0, with the check's own 4x CPU throttle.

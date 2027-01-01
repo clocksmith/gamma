@@ -1,0 +1,664 @@
+{"type":"document","version":1,"sha256":"86556048e349ad0781a25c45b47ff141d9634b11ac22ec11d4da165390bf76aa","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"A Rigorous Systems and Information-Theoretic Report on the `enwik9` Compression Optimization Project"}
+{"type":"break"}
+{"type":"text","text":"**Date:** June 26, 2026"}
+{"type":"text","text":"**Target corpus:** `enwik9`, exactly $10^9$ bytes of English Wikipedia XML/text"}
+{"type":"text","text":"**Project phase:** active benchmarking, memory shaping, and determinism validation"}
+{"type":"text","text":"**Primary objective:** minimize the Hutter-style ledger score while preserving exact reconstruction under the memory/time envelope"}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Executive thesis"}
+{"type":"break"}
+{"type":"text","text":"This project is not primarily a search for a clever textual preprocessor. It is a constrained sequential prediction problem. A lossless compressor wins by assigning high probability to the exact next bit before that bit is known. A systems implementation wins only if the reduction in negative log-likelihood is larger than the additional bytes required to ship the code, tables, dictionaries, transforms, and wrappers that make the prediction possible."}
+{"type":"break"}
+{"type":"text","text":"The correct optimization target is therefore not raw transformed size, local compression ratio, or isolated benchmark score at 1 MB. The target is the ledger-adjusted description length"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"S = A + P,"}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"where $A$ is the final archive/self-extracting payload in bytes and $P$ is the byte cost of all shipped executable logic and runtime resources that are counted by the benchmark/prize rules."}
+{"type":"break"}
+{"type":"text","text":"At the bit level, if the compressor predicts bit $y_t \\in \\{0,1\\}$ with causal probability $q_t = P(y_t=1 \\mid y_{<t})$, then the ideal arithmetic/range-coding length is"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"L(q;y_{1:T}) = \\sum_{t=1}^{T}"}
+{"type":"text","text":"\\ell_t(q_t,y_t)"}
+{"type":"text","text":"= \\sum_{t=1}^{T}"}
+{"type":"text","text":"\\left[-y_t\\log_2 q_t - (1-y_t)\\log_2(1-q_t)\\right],"}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"up to small coder overhead and file-format overhead. Since `enwik9` has $T=8\\cdot10^9$ bits, a score improvement of 1 byte corresponds to 8 bits of codelength. The engineering problem is therefore:"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\min_{\\theta,\\,\\text{program}} \\quad"}
+{"type":"text","text":"\\frac{1}{8} L(q_\\theta;y_{1:T}) + P(\\theta,\\text{program})"}
+{"type":"text","text":"\\quad\\text{subject to}\\quad"}
+{"type":"text","text":"\\text{RSS}_{\\max}\\le M_{\\max},\\;\\text{decode}(\\text{archive})=\\texttt{enwik9}."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"This formulation forces every proposed change to answer three questions:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Does it reduce causal log-loss?**"}
+{"type":"text","text":"   Measure $\\Delta L$ in bits using an exact shadow coder or paired online log-loss trace."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Does it cost bytes?**"}
+{"type":"text","text":"   Include compiled code, static data, dictionaries, sort keys, wrappers, and metadata."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Does it survive resource constraints?**"}
+{"type":"text","text":"   Verify peak RSS, deterministic roundtrip, and wall-clock behavior on compression and decompression, not only on compression."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Benchmark ledger and quantitative targets"}
+{"type":"break"}
+{"type":"text","text":"The public Hutter-style record to beat is currently associated with `fx2-cmix`, with total size"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"L = 110{,}793{,}128\\text{ bytes}."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"A formal 1% improvement threshold is"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"S \\le \\lfloor 0.99L\\rfloor = 109{,}685{,}196\\text{ bytes},"}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"or equivalently $S < 109{,}685{,}197$ bytes."}
+{"type":"break"}
+{"type":"text","text":"Your project target"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"S_{\\text{target}} = 109{,}500{,}000\\text{ bytes}"}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"is stricter than the 1% threshold by"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"109{,}685{,}196 - 109{,}500{,}000 = 185{,}196\\text{ bytes}."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"If the calibrated internal baseline is"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"S_{\\text{baseline}} = 110{,}181{,}114\\text{ bytes},"}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"then the project needs"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\Delta S_{\\text{baseline}\\to\\text{target}}"}
+{"type":"text","text":"= 110{,}181{,}114 - 109{,}500{,}000"}
+{"type":"text","text":"= 681{,}114\\text{ bytes}"}
+{"type":"text","text":"= 5{,}448{,}912\\text{ bits}."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"Normalized to the input size, this is"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\Delta\\mathrm{bpb}"}
+{"type":"text","text":"= \\frac{8\\cdot681{,}114}{10^9}"}
+{"type":"text","text":"= 0.005448912\\text{ bits/input byte}."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"At a 10 MB screening scale, a naive linear target would be"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"681{,}114\\cdot\\frac{10^7}{10^9}=6{,}811.14\\text{ bytes}."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"That number is useful as a first-order screening heuristic, but it is not a proof. Wikipedia is heterogeneous: article starts, XML metadata, lists, references, infoboxes, math, tables, redirects, and natural prose do not scale identically. Any candidate that passes 10 MB must still be checked on larger prefixes and, ideally, on page-stratified samples."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Ledger interpretation"}
+{"type":"break"}
+{"type":"text","text":"A change with archive saving $\\Delta A$ and program/resource overhead $\\Delta P$ is beneficial only when"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\Delta S = \\Delta A - \\Delta P > 0."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"Equivalently, in bits:"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\Delta L_{\\text{bits}} > 8\\Delta P."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"This is the Minimum Description Length (MDL) discipline for the project: no helper parser, sort routine, finite-state machine, table, or dictionary should be merged unless its measured causal log-loss reduction exceeds its shipped byte cost by a safety margin."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Compression as sequential probability estimation"}
+{"type":"break"}
+{"type":"text","text":"A modern high-ratio text compressor can be viewed as two separable components:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"A **predictor** that computes $q_t=P(y_t=1\\mid H_t)$ from the decoded history $H_t=y_{<t}$."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"A **range/arithmetic coder** that converts those probabilities into bits close to the cross-entropy bound."}
+{"type":"break"}
+{"type":"text","text":"The range coder is nearly optimal once the probabilities are fixed. Almost all meaningful improvement must therefore come from better causal probability estimates or from a reversible transform that exposes easier-to-predict structure without costing too many bytes."}
+{"type":"break"}
+{"type":"text","text":"For two predictors $A$ and $B$, the exact log-loss delta over a test stream is"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\Delta L_{A\\to B}"}
+{"type":"text","text":"= \\sum_t \\left[\\ell_t(q^A_t,y_t)-\\ell_t(q^B_t,y_t)\\right]."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"If $\\Delta L_{A\\to B}=80{,}000$ bits, the ideal archive saving is about $10{,}000$ bytes before headers and coder rounding. If the implementation adds a 12,000-byte parser, the net ledger change is negative even though the statistical model improved."}
+{"type":"break"}
+{"type":"text","text":"This is why the project should report every experiment in four units:"}
+{"type":"break"}
+{"type":"columns","cells":[" Quantity "," Symbol "," Unit "," Why it matters "]}
+{"type":"alignment","cells":["---","---:","---:","---"]}
+{"type":"row","cells":[" Causal log-loss delta "," $\\Delta L$ "," bits "," The real statistical gain "]}
+{"type":"row","cells":[" Archive delta "," $\\Delta A$ "," bytes "," What the coder actually saved "]}
+{"type":"row","cells":[" Program/resource delta "," $\\Delta P$ "," bytes "," What the ledger charges "]}
+{"type":"row","cells":[" Memory delta "," $\\Delta M$ "," KiB "," Whether the candidate is admissible "]}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Algorithmic context, corrected and grounded"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"4.1 Prediction by Partial Matching (PPM)"}
+{"type":"break"}
+{"type":"text","text":"PPM is a variable-order Markov model over symbols. For a context $c=x_{t-k}^{t-1}$, it stores counts $n_c(a)$ for observed next symbols $a$. If the symbol has been seen in the longest context, it is encoded with a probability derived from the count table. If not, the model emits an escape event and backs off to a shorter context."}
+{"type":"break"}
+{"type":"text","text":"A generic PPM backoff distribution can be written as"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"P(a\\mid c)="}
+{"type":"text","text":"\\begin{cases}"}
+{"type":"text","text":"\\widehat P_c(a), & n_c(a)>0,\\\\[4pt]"}
+{"type":"text","text":"P_{\\mathrm{esc}}(c)\\,P(a\\mid \\operatorname{suffix}(c)), & n_c(a)=0,"}
+{"type":"text","text":"\\end{cases}"}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"with exclusion rules preventing symbols already assigned probability in higher contexts from being double counted at lower orders. Different PPM variants are mostly different choices of $\\widehat P_c(a)$, $P_{\\mathrm{esc}}(c)$, update rules, exclusion rules, and memory management."}
+{"type":"break"}
+{"type":"text","text":"The important project-level point is not one specific escape formula. The important point is that PPM trades **context specificity** against **statistical support**. Longer contexts reduce bias when they have enough observations, but increase variance and memory pressure when counts are sparse. That is exactly the same bias-variance problem encountered in context maps, APMs, and expert routers."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"4.2 LZ-style parsing"}
+{"type":"break"}
+{"type":"text","text":"LZ77/LZMA-style methods encode repeated substrings as backward references. Their strength is exact repetition. They are theoretically universal under broad stationary assumptions, but on a finite 1 GB heterogeneous XML/prose corpus, exact-match parsing alone cannot exploit every semantic, syntactic, and markup regularity. It also competes with memory constraints: longer dictionaries improve match discovery but increase working-set pressure."}
+{"type":"break"}
+{"type":"text","text":"For this project, LZ-like preprocessing should be treated as useful only when it preserves the statistical context expected by the downstream model. Replacing frequent XML fragments with private opcodes may help a simpler backend, but it can harm a context mixer that already has strong byte, word, match, and markup models trained on the natural byte stream."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"4.3 Burrows-Wheeler transform (BWT)"}
+{"type":"break"}
+{"type":"text","text":"BWT is a reversible block transform. It sorts cyclic rotations or, equivalently in practical implementations, uses suffix-array-like structure to group symbols that share following contexts. The transformed block often contains runs that are easy to compress with move-to-front, run-length coding, and entropy coding."}
+{"type":"break"}
+{"type":"text","text":"The key limitation for this project is not that BWT is mathematically weak. It is that a BWT pipeline and a PAQ/cmix pipeline optimize different objects. BWT is a block transform; cmix-like systems are online bit predictors with dense adaptive state. A BWT transform may destroy byte-level temporal features that existing high-order models use. Therefore, any transform must be judged by downstream log-loss, not by raw transformed file size."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"4.4 Context mixing and PAQ/cmix-style prediction"}
+{"type":"break"}
+{"type":"text","text":"A context mixer combines predictions from many weak or specialized models. Let model $i$ output $p_i=P_i(y_t=1\\mid H_t)$. The usual logistic mixing form is"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"x_i = \\operatorname{logit}(p_i)=\\ln\\frac{p_i}{1-p_i},"}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"q_t = \\sigma\\left(b+\\sum_i w_i x_i\\right),"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"\\sigma(z)=\\frac{1}{1+e^{-z}}."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"The cross-entropy loss in bits is"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\ell_t(q_t,y_t)= -y_t\\log_2 q_t-(1-y_t)\\log_2(1-q_t)."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"The gradient is"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\frac{\\partial \\ell_t}{\\partial w_i}"}
+{"type":"text","text":"= \\frac{q_t-y_t}{\\ln 2}\\,x_i."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"Absorbing $1/\\ln 2$ into the learning rate gives the standard online update"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"w_i \\leftarrow w_i + \\eta (y_t-q_t)x_i."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"This formula explains why hard probability forcing is dangerous. If the final emitted probability is clamped to $\\epsilon$ or $1-\\epsilon$ without making the mixer state and training update consistent, the coder, the model, and the online learner no longer optimize the same loss. A wrong high-confidence clamp is catastrophic:"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"-\\log_2(\\epsilon)\\quad\\text{bits}"}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"for one bit. With $\\epsilon=2^{-15}$, one wrong forced bit costs 15 bits, enough to erase many tiny gains."}
+{"type":"break"}
+{"type":"text","text":"A safer intervention is to add a bounded, trainable logit feature:"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"q'_t = \\sigma\\left(\\operatorname{logit}(q_t)+\\alpha z_t\\right),"}
+{"type":"text","text":"\\qquad |z_t|\\le z_{\\max},"}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"where $z_t$ is a causal parser feature and $\\alpha$ is learned or MDL-gated. This changes probabilities softly and preserves the training objective."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Lessons from failed interventions"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"5.1 Raw byte-stream rewriting failed because it optimized the wrong backend"}
+{"type":"break"}
+{"type":"text","text":"The opcode preprocessor reduced apparent repetition, but it changed the distribution that the downstream context mixer had learned to exploit. In a PAQ/cmix-style model, the raw byte stream is not just data; it is the coordinate system for high-order contexts, sparse contexts, word models, match models, and APM keys."}
+{"type":"break"}
+{"type":"text","text":"Let $h_t=f(y_{<t})$ be a high-order context hash. A transform $T$ is safe only if the new context process $f(T(y)_{<t})$ preserves or improves the sufficient statistics used by the predictor. An opcode transform can reduce raw length while increasing"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\sum_t -\\log_2 q_t(T(y)_t\\mid T(y)_{<t}),"}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"because existing contexts no longer collide with useful historical states."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"5.2 Hard hash mutation caused context-space dilution"}
+{"type":"break"}
+{"type":"text","text":"Suppose a table entry originally receives $n$ updates for a context $c$. If a structural variable $z\\in\\{1,\\ldots,K\\}$ is appended to the primary hash, the expected count in state $(c,z)$ becomes approximately $n\\pi_z$. If $K$ is large or imbalanced, many cells have low support."}
+{"type":"break"}
+{"type":"text","text":"For a Bernoulli estimate, the variance term is roughly"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\operatorname{Var}(\\widehat p)\\approx \\frac{p(1-p)}{n}."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"After splitting by $z$, the variance becomes"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\operatorname{Var}(\\widehat p_z)\\approx \\frac{p_z(1-p_z)}{n\\pi_z}."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"Unless the conditional distributions $p_z$ differ enough to compensate for the loss of sample size, the split increases redundancy. This is the formal version of context-space dilution."}
+{"type":"break"}
+{"type":"text","text":"The correct rule is:"}
+{"type":"break"}
+{"type":"text","text":"> Do not split high-order base contexts unless the measured reduction in conditional entropy exceeds the variance and memory cost of the split."}
+{"type":"break"}
+{"type":"text","text":"Therefore structural state should enter late, softly, and with abstention: as an APM/SSE coordinate, a bounded logit feature, or a small expert-router state--not as a mutation of the primary byte-history hash."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"5.3 Small 10 MB wins are not automatically scalable"}
+{"type":"break"}
+{"type":"text","text":"A 33-byte gain at 10 MB is positive, but it is statistically fragile. The paired log-loss delta should be reported by page block or byte block:"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"d_b = \\sum_{t\\in b} \\left[\\ell_t(q^A_t,y_t)-\\ell_t(q^B_t,y_t)\\right]."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"Then estimate whether $\\mathbb{E}[d_b] > 0$ across heterogeneous blocks. A candidate is credible when gains appear across multiple content classes or when losses are explainable and bounded."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"6. Proposed architecture, expressed as testable algorithms"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Path 1: Memory-lensed `cmix21` allocation"}
+{"type":"break"}
+{"type":"text","text":"Treat each large table or model family as a memory budget variable $m_i$. The objective is constrained empirical risk minimization:"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\min_{m_1,\\ldots,m_k} L(m_1,"}
+{"type":"text","text":"\\ldots,m_k)"}
+{"type":"text","text":"\\quad\\text{subject to}\\quad"}
+{"type":"text","text":"\\sum_i m_i + M_{\\text{fixed}} \\le M_{\\max}."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"For each table $i$, estimate the finite-difference memory efficiency"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\gamma_i"}
+{"type":"text","text":"= \\frac{L(m_i-\\Delta m_i)-L(m_i)}{\\Delta m_i}"}
+{"type":"text","text":"\\quad"}
+{"type":"text","text":"\\left[\\frac{\\text{bits lost}}{\\text{KiB saved}}\\right]."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"A lower $\\gamma_i$ means memory can be removed more cheaply. The allocator-search rule is:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Measure $\\gamma_i$ for each candidate table under identical seeds, compiler, input prefix, and logging mode."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Cut the table with the smallest stable $\\gamma_i$."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Re-measure because interactions are nonlinear."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Stop when $\\text{RSS}_{\\max}$ has a safety margin, not merely when the average RSS is below the guard."}
+{"type":"break"}
+{"type":"text","text":"The current `ppmd22m` result should be described as a promising observation, not yet proof of a general regularization effect. The claim \"smaller PPMD improved compression\" is credible only if repeated across enough blocks to rule out run noise or prefix-specific effects."}
+{"type":"break"}
+{"type":"heading","level":4,"space":" ","title":"Fast range reduction"}
+{"type":"break"}
+{"type":"text","text":"For a uniform 32-bit hash $h$, the mapping"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"cpp"}
+{"type":"code","text":"inline uint32_t fast_range_reduce(uint32_t h, uint32_t n) {"}
+{"type":"code","text":"    return (uint32_t)(((uint64_t)h * (uint64_t)n) >> 32);"}
+{"type":"code","text":"}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"computes"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\left\\lfloor\\frac{h n}{2^{32}}\\right\\rfloor."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"It maps into $[0,n)$ without division. If $h$ is close to uniform, each bucket receives either $\\lfloor 2^{32}/n\\rfloor$ or $\\lceil 2^{32}/n\\rceil$ hash values, so the bias is negligible for compression tables. The important implementation requirement is that the upstream hash must be well mixed; fast range reduction does not fix a biased hash."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Path 2: Page-geometry ordering as an invertible transform"}
+{"type":"break"}
+{"type":"text","text":"Let pages be $p_1,\\ldots,p_N$. A page ordering $\\pi$ changes the compression objective to"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"L(\\pi)=\\sum_{j=1}^{N} -\\log_2 Q(p_{\\pi_j}\\mid p_{\\pi_1},\\ldots,p_{\\pi_{j-1}})."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"A perfect optimizer is intractable. The practical approximation is to define a transition cost"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"c(i,j)=L(p_j\\mid\\text{history ending in }p_i)-L(p_j\\mid\\text{reset or average history}),"}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"then search for an ordering that reduces total transition cost. Semantic embeddings, title features, namespaces, redirects, infobox templates, categories, and article length are only heuristics for minimizing this empirical transition loss."}
+{"type":"break"}
+{"type":"text","text":"The transform is valid only if it is exactly invertible. There are two clean designs:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Stored permutation:** store enough information to invert the order. This has direct ledger cost."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Deterministic key:** decode pages in transformed order, then reconstruct original order using page IDs, stable XML metadata, or another deterministic key already present in the decoded page content. The sorting logic must be shipped, but the permutation itself need not be."}
+{"type":"break"}
+{"type":"text","text":"The MDL test is:"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\Delta S_{\\text{page-sort}}"}
+{"type":"text","text":"= \\frac{L_{\\text{original order}}-L_{\\text{sorted order}}}{8}"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"P_{\\text{sort logic}}"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"P_{\\text{metadata}}"}
+{"type":"text","text":">0."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"Offline deep embeddings may be used during research to discover a simple deterministic key, but the deployed decompressor cannot depend on an unshipped neural embedding model or a hidden future-derived table. If the discovered rule is \"sort by deterministic page features already decoded,\" it is admissible as an algorithm. If the rule requires a learned table or model, that object belongs in the ledger."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Path 3: Causal parser state as soft calibration, not stream mutation"}
+{"type":"break"}
+{"type":"text","text":"Define a parser state"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"z_t = g(y_{<t})"}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"where $g$ is deterministic and uses only the decoded prefix. Examples include XML tag state, wiki-link depth, template depth, URL state, numeric/table mode, and paragraph/list mode."}
+{"type":"break"}
+{"type":"text","text":"A safe calibration layer does not replace the base predictor. It adjusts it:"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"q'_t = \\operatorname{APM}(q_t,z_t,b_t),"}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"where $b_t$ is bit position within the byte or another small causal coordinate. A standard APM table can store calibrated probabilities indexed by a quantized prediction bin and context key:"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"q'_t=(1-\\lambda)T[k,j]+\\lambda T[k,j+1],"}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"with an online update toward $y_t$:"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"T[k,j] \\leftarrow T[k,j] + \\eta(y_t-T[k,j])."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"The parser state should abstain when support is weak. Replace raw confidence ratios with a Bayesian or MDL criterion. For a candidate feature $z$, compute the empirical gain over a validation stream:"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"G_z = \\sum_{t:z_t=z}"}
+{"type":"text","text":"\\left[\\ell_t(q_t,y_t)-\\ell_t(q'_t,y_t)\\right]."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"Activate the feature only if"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"G_z > 8P_z + \\tau_z,"}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"where $P_z$ is the byte cost of implementing/storing that feature and $\\tau_z$ is a safety margin for statistical uncertainty."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Expert router with regret control"}
+{"type":"break"}
+{"type":"text","text":"Instead of hard-selecting one expert, maintain $K$ small experts with probabilities $p_{j,t}$. A mathematically grounded causal mixture is exponential weighting:"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"w_{j,t} = \\frac{\\exp(-\\eta L_{j,t})}{\\sum_{r=1}^{K}\\exp(-\\eta L_{r,t})},"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"q_t = \\sum_{j=1}^{K} w_{j,t}p_{j,t},"}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"where"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"L_{j,t}=\\sum_{\\tau=t-W}^{t-1} -\\log_2 P_j(y_\\tau)."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"This has two advantages over a hard argmin router:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"It is fully causal and requires no side information."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"It avoids abrupt transitions when the best local expert changes."}
+{"type":"break"}
+{"type":"text","text":"For implementation, the weights can be quantized or converted into a small SSE/APM context coordinate, but the measured criterion remains the same: net reduction in causal log-loss after counting code size."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"7. Empirical status of the current candidate"}
+{"type":"break"}
+{"type":"text","text":"The current project log describes the active candidate as:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"cmix21_text_mmap_paq5_ppmd22m_fxcmidx13div2_fxcmrcm20_ppmdguard2_rcm32_bufthirtysecond_minmaps_v1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Internal reported gates:"}
+{"type":"break"}
+{"type":"columns","cells":[" Gate "," Reported archive size "," Status "," Interpretation "]}
+{"type":"alignment","cells":["---:","---:","---","---"]}
+{"type":"row","cells":[" 1 KB "," 247 bytes "," passed "," smoke test only "]}
+{"type":"row","cells":[" 250 KB "," 45,178 bytes "," passed "," early sanity check "]}
+{"type":"row","cells":[" 1 MB "," 174,531 bytes "," passed "," near unconstrained baseline, reported +133 bytes "]}
+{"type":"row","cells":[" 10 MB "," 1,638,101 bytes "," compression completed "," reported 33 bytes better than `ppmd23m`; needs replay proof and larger scale "]}
+{"type":"break"}
+{"type":"text","text":"The reported replay RSS sample is"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"10{,}472{,}900\\text{ KiB},"}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"against an internal guard of"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"10{,}485{,}760\\text{ KiB}."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"The reported headroom is therefore"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"10{,}485{,}760 - 10{,}472{,}900 = 12{,}860\\text{ KiB}."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"This is too narrow for comfort. A production-grade validation should track:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"peak RSS sampled at high frequency;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`/proc/self/status` high-water mark where available;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"major/minor page faults;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"mmap-backed versus anonymous resident memory;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"compression and decompression separately;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"deterministic roundtrip hash of the restored bytes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"sensitivity to ASLR, allocator, compiler version, and environment."}
+{"type":"break"}
+{"type":"text","text":"A candidate should be called \"admissible\" only after deterministic decompression finishes and the restored byte stream matches `enwik9` exactly."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"8. Validation protocol"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"8.1 Exact shadow coder"}
+{"type":"break"}
+{"type":"text","text":"For each candidate, run the baseline and modified predictor on the same stream and log paired deltas:"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\delta_t = \\ell_t(q^{\\text{base}}_t,y_t)-\\ell_t(q^{\\text{cand}}_t,y_t)."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"Then aggregate by content block:"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"D_b = \\sum_{t\\in b}\\delta_t."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"Report:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"total $\\sum_b D_b$ in bits;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"expected byte saving $\\sum_b D_b/8$;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"block-level median and quartiles;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"number of blocks won/lost;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"largest negative block;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"content type of largest losses."}
+{"type":"break"}
+{"type":"text","text":"This prevents a single favorable prefix from masquerading as a robust full-corpus improvement."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"8.2 MDL gate"}
+{"type":"break"}
+{"type":"text","text":"For each feature branch:"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\mathrm{NetBytes}"}
+{"type":"text","text":"= \\frac{\\Delta L_{\\text{bits}}}{8}"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"\\Delta P_{\\text{bytes}}."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"Merge only if:"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\mathrm{NetBytes}>\\text{safety margin}."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"A reasonable safety margin should scale with feature complexity and validation uncertainty. For tiny code changes, a few hundred bytes may be enough. For parser logic, routing, or tables, require a larger margin and validation at multiple corpus scales."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"8.3 Memory gate"}
+{"type":"break"}
+{"type":"text","text":"Use memory as a first-class metric:"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\text{SafetyRSS}=M_{\\max}-\\max_t\\text{RSS}(t)."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"Do not accept a configuration whose only evidence is average RSS. Peak memory kills the run. For the current 12.56 MB reported margin, allocator noise alone can matter. The next systems priority is to reduce transient allocation spikes and make table allocation deterministic."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"8.4 Scale gate"}
+{"type":"break"}
+{"type":"text","text":"Use a ladder that detects overfitting:"}
+{"type":"break"}
+{"type":"columns","cells":[" Gate "," Purpose "," Required evidence "]}
+{"type":"alignment","cells":["---:","---","---"]}
+{"type":"row","cells":[" 1 KB "," build/decode sanity "," exact roundtrip "]}
+{"type":"row","cells":[" 250 KB "," parser and table smoke test "," exact roundtrip, no memory blow-up "]}
+{"type":"row","cells":[" 1 MB "," early log-loss signal "," paired log-loss positive or explainable "]}
+{"type":"row","cells":[" 10 MB "," first real heterogeneity test "," archive delta plus replay proof "]}
+{"type":"row","cells":[" 100 MB "," scale promotion "," block-level wins, stable memory "]}
+{"type":"row","cells":[" 1 GB "," final proof "," exact full roundtrip and ledger score "]}
+{"type":"break"}
+{"type":"text","text":"Do not extrapolate the final score from the 10 MB result without at least one larger promotion gate."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"9. Immediate research plan"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Priority 1: Stabilize memory before adding features"}
+{"type":"break"}
+{"type":"text","text":"The current reported RSS margin is small. Before adding new parser or router code, reduce memory volatility:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"preallocate all large tables during initialization;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"avoid late allocations during page transitions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"replace dynamic growth with bounded arenas;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"log every mmap/munmap or allocator region at debug level;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"verify decompression, not just compression."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Priority 2: Build the allocation-efficiency map"}
+{"type":"break"}
+{"type":"text","text":"Run controlled ablations for PPMD, FXCM maps, run-context maps, sparse maps, APMs, and match buffers. Record"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"(\\Delta L_i,\\Delta A_i,\\Delta M_i,\\Delta P_i)."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"Then cut memory by lowest $\\gamma_i$ instead of manually stepping parameters."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Priority 3: Replace hard feature injection with MDL-gated soft calibration"}
+{"type":"break"}
+{"type":"text","text":"The strongest low-risk path is not another opcode preprocessor. It is a causal parser whose state is visible only to late calibration layers and only when validated."}
+{"type":"break"}
+{"type":"text","text":"Recommended first states:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"XML tag mode: title/text/revision/id/timestamp/comment."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Wiki template depth and link depth."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"URL/external-link mode."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Numeric/table/list mode."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Sentence/paragraph boundary mode."}
+{"type":"break"}
+{"type":"text","text":"Each state must have an abstain path and must be removable if it fails the MDL gate."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Priority 4: Formalize page-order experiments"}
+{"type":"break"}
+{"type":"text","text":"For any page-order transform, report:"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\Delta S_{\\text{sort}}"}
+{"type":"text","text":"= \\frac{L_{\\text{native}}-L_{\\text{sorted}}}{8}"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"P_{\\text{sort/invert}}."}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"Also prove invertibility with a separate transform roundtrip:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"original enwik9 -> parse pages -> transformed page order -> inverse transform -> original enwik9"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Only then should it be integrated into the compression pipeline."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"10. Claims that should be softened or removed"}
+{"type":"break"}
+{"type":"text","text":"The original report is directionally strong, but several claims should be downgraded from assertions to hypotheses unless you have full logs:"}
+{"type":"break"}
+{"type":"columns","cells":[" Original style of claim "," More rigorous replacement "]}
+{"type":"alignment","cells":["---","---"]}
+{"type":"row","cells":[" \"This proves `ppmd22m` regularizes the model.\" "," \"On the 10 MB prefix, `ppmd22m` is 33 bytes smaller than `ppmd23m`; block-level and larger-scale tests are needed to determine whether this is true regularization or prefix noise.\" "]}
+{"type":"row","cells":[" \"Output forcing caused gradient desynchronization.\" "," \"Hard clamping changes the probability used by the coder without an equivalent consistent update to model state; wrong high-confidence bits have large log-loss, and observed runs showed net degradation.\" "]}
+{"type":"row","cells":[" \"SVM-derived sort keys restore optimal page sequence for free.\" "," \"A deterministic key can reduce the cost of storing a permutation, but its implementation still has ledger cost and the transform must be exactly invertible.\" "]}
+{"type":"row","cells":[" \"LLM compressors are inadmissible.\" "," \"Large pretrained LLM payloads are generally ledger-prohibitive unless the model/program is small enough or generated from counted code/resources; each neural approach must be evaluated by the same MDL ledger.\" "]}
+{"type":"row","cells":[" \"BWT cannot adapt bit-by-bit.\" "," \"BWT is a block transform rather than an online adaptive bit predictor; it can be excellent in the right pipeline but may not preserve the context structure exploited by cmix-like predictors.\" "]}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"11. Final decision rule"}
+{"type":"break"}
+{"type":"text","text":"A candidate is worth promoting only if all of the following hold:"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\frac{\\Delta L}{8} - \\Delta P > 0,"}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\text{RSS}_{\\max} \\le M_{\\max}-\\text{safety margin},"}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"$$"}
+{"type":"text","text":"\\operatorname{decode}(\\operatorname{encode}(\\texttt{enwik9})) = \\texttt{enwik9},"}
+{"type":"text","text":"$$"}
+{"type":"break"}
+{"type":"text","text":"and the gain remains positive across larger, more heterogeneous validation scales."}
+{"type":"break"}
+{"type":"text","text":"This is the project’s strongest technical framing: every architectural idea is either a measured reduction in sequential cross-entropy under a resource constraint, or it is noise."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"12. References and source anchors"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Cleary, J. G., and Witten, I. H. \"Data Compression Using Adaptive Coding and Partial String Matching.\" IEEE Transactions on Communications, 1984."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Moffat, A. \"Implementing the PPM Data Compression Scheme.\" IEEE Transactions on Communications, 1990."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Burrows, M., and Wheeler, D. J. \"A Block-Sorting Lossless Data Compression Algorithm.\" DEC SRC Technical Report 124, 1994."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Mahoney, M. V. \"Adaptive Weighing of Context Models for Lossless Data Compression.\" Technical Report CS-2005-16, 2005."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Byron Knoll, `cmix` project documentation and benchmark notes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Kaido Orav and Byron Knoll, `fx2-cmix` Hutter Prize submission documentation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Hutter Prize / Human Knowledge Compression Contest public rules and FAQ."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Matt Mahoney, Large Text Compression Benchmark rules and test-data documentation."}

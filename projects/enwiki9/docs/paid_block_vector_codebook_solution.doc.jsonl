@@ -1,0 +1,140 @@
+{"type":"document","version":1,"sha256":"f33d6395b8c4a00e44d47e4481dc7a1e0ed9b2a1867b2e38169dcb4bd49f95f0","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution: Paid Block Vector Codebooks"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"P1. Exact legality and reconstruction"}
+{"type":"break"}
+{"type":"text","text":"Serialize every entry of \\(C\\) in the stated codebook order using"}
+{"type":"text","text":"\\(\\lceil\\log_2M\\rceil\\) bits. Serialize every \\(z_j-1\\) using"}
+{"type":"text","text":"\\(h=\\lceil\\log_2K\\rceil\\) bits and pad the final label byte with zeroes. Then"}
+{"type":"text","text":"run \\(\\mathcal A\\) once from \\(s_0\\) over all \\(n\\) corrected probabilities,"}
+{"type":"text","text":"without resetting it at block boundaries."}
+{"type":"break"}
+{"type":"text","text":"The decoder first reads \\(C\\) and all labels. At time \\(t\\), the block index"}
+{"type":"text","text":"\\(j\\), bucket \\(b_t\\), baseline probability \\(p_t\\), codeword \\(c_{z_j}\\), and"}
+{"type":"text","text":"map \\(r_{c_{z_j,b_t}}\\) are known before the coded bit is requested. Therefore"}
+{"type":"text","text":"encoder and decoder supply the same integer probability to \\(\\mathcal A\\)."}
+{"type":"break"}
+{"type":"text","text":"Induct on \\(t\\). Before the first bit both coder states equal \\(s_0\\). If states"}
+{"type":"text","text":"and decoded prefixes agree before \\(t\\), decoder-visible causality gives equal"}
+{"type":"text","text":"\\((p_t,b_t)\\); the already decoded label gives the same corrected probability;"}
+{"type":"text","text":"and deterministic \\(U\\) selects the same bit interval and successor state."}
+{"type":"text","text":"Thus the decoded bit and next state agree. Induction proves exact"}
+{"type":"text","text":"reconstruction. Deterministic \\(F\\) completes the same payload."}
+{"type":"break"}
+{"type":"text","text":"The labels may depend on the complete source because they are transmitted"}
+{"type":"text","text":"before the payload. No future fact is hidden from the decoder."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"P2. Exact accounting"}
+{"type":"break"}
+{"type":"text","text":"The four disjoint contributions are:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"D_0,\\qquad"}
+{"type":"text","text":"KB\\lceil\\log_2M\\rceil,\\qquad"}
+{"type":"text","text":"8\\left\\lceil\\frac{Jh}{8}\\right\\rceil,\\qquad"}
+{"type":"text","text":"L_{\\mathcal A}(q(C,z),y)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Their sum is the complete counted length."}
+{"type":"break"}
+{"type":"text","text":"Let \\(L_0=L_{\\mathcal A}(p,y)\\). The construction beats the uncorrected"}
+{"type":"text","text":"payload exactly when"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"L_0-L_{\\mathcal A}(q(C,z),y)"}
+{"type":"text","text":">"}
+{"type":"text","text":"D_0+KB\\lceil\\log_2M\\rceil+"}
+{"type":"text","text":"8\\left\\lceil\\frac{Jh}{8}\\right\\rceil."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Equality ties rather than beats the baseline. This condition is both necessary"}
+{"type":"text","text":"and sufficient because every archive contribution is disjoint and included."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"P3. Finite global optimization"}
+{"type":"break"}
+{"type":"text","text":"There are"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"M^{BK}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"ordered codebooks and \\(K^J\\) label vectors. Both sets are finite. Enumerate"}
+{"type":"text","text":"codebooks lexicographically by their correction indices, then labels"}
+{"type":"text","text":"lexicographically. For each pair, replay \\(\\mathcal A\\), add every counted"}
+{"type":"text","text":"term from P2, and retain the first pair having the smallest total."}
+{"type":"break"}
+{"type":"text","text":"This process terminates and returns a global optimum. Its tie rule is complete:"}
+{"type":"text","text":"lexicographically first codebook, then lexicographically first label vector."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"P4. Additive surrogate"}
+{"type":"break"}
+{"type":"text","text":"For codeword \\(k\\) and block \\(j\\), define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"H_{jk}(C)="}
+{"type":"text","text":"\\sum_{t\\in I_j}"}
+{"type":"text","text":"\\ell\\!\\left(r_{c_{k,b_t}}(p_t),y_t\\right)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For fixed \\(C\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\sum_{j=1}^J H_{j,z_j}(C)"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"contains no term involving two labels. Hence"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"z_j="}
+{"type":"text","text":"\\min\\operatorname*{argmin}_{1\\le k\\le K}H_{jk}(C)"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"independently minimizes each block, where the minimum resolves ties."}
+{"type":"break"}
+{"type":"text","text":"Now fix a nonempty assigned block set \\(A\\). For bucket \\(b\\) and correction"}
+{"type":"text","text":"index \\(m\\), define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"G_{b,m}(A)="}
+{"type":"text","text":"\\sum_{j\\in A}\\ \\sum_{\\substack{t\\in I_j\\\\b_t=b}}"}
+{"type":"text","text":"\\ell(r_m(p_t),y_t)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The assigned loss is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\sum_{b=1}^B G_{b,c_b}(A),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"so each coordinate is independently minimized by"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"c_b="}
+{"type":"text","text":"\\min\\operatorname*{argmin}_{1\\le m\\le M}G_{b,m}(A)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"If bucket \\(b\\) is unused, every value ties. The canonical rule chooses the"}
+{"type":"text","text":"distinguished identity correction when one is supplied, otherwise index one."}
+{"type":"text","text":"Alternating these two exact conditional minimizations never increases"}
+{"type":"text","text":"surrogate loss, although it need not find the finite global optimum from P3."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"P5. Claim boundary"}
+{"type":"break"}
+{"type":"text","text":"Surrogate loss is additive, while a finite-state coder's emitted length also"}
+{"type":"text","text":"depends on state, renormalization, carry behavior, and finalization. Two"}
+{"type":"text","text":"probability sequences can have the same ordering by surrogate loss but a"}
+{"type":"text","text":"different ordering by exact emitted bits. Therefore no surrogate inequality"}
+{"type":"text","text":"alone proves an archive-byte improvement for arbitrary \\(\\mathcal A\\)."}
+{"type":"break"}
+{"type":"text","text":"Counted credit requires a fresh deterministic replay of the complete selected"}
+{"type":"text","text":"probability trajectory through the specified coder, including label bytes,"}
+{"type":"text","text":"codebook bytes, implementation charge, and finalization. The replay must"}
+{"type":"text","text":"produce the claimed exact payload and exact reconstruction."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Transfer boundary"}
+{"type":"break"}
+{"type":"text","text":"The theorem guarantees legality, complete accounting, finite optimal"}
+{"type":"text","text":"existence, and exact conditional minimizers for a supplied finite correction"}
+{"type":"text","text":"family. It does not guarantee that any supplied baseline has profitable"}
+{"type":"text","text":"blockwise residual structure. That antecedent must be measured by exact replay."}
+{"type":"break"}

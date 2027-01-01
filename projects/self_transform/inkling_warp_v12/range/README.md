@@ -1,6 +1,6 @@
 # A wider exact range costs numerical accuracy
 
-The 2⁻²³ center step need not change. Reducing the carried fraction to **one bit** lets every valid three-program stack of the tested type fit the FP32 representation on these Inkling projections. The [sufficient bound](BOUND.md) starts from the observed BF16 maximum of 0.59375. It does not apply to all finite FP32 numbers. Three bits suffice for every single such program. Both shorter widths surpassed the [old skip rule](../residues/README.md) on the two predeclared weight errors. Seven bits were much more accurate on the actual edits, which already fit their tighter limit.
+The 2⁻²³ center step need not change. Reducing the carried fraction to **one bit** lets every valid three-program stack of the tested type fit the FP32 representation on these Inkling projections. The [sufficient bound](BOUND.doc.jsonl) starts from the observed BF16 maximum of 0.59375. It does not apply to all finite FP32 numbers. Three bits suffice for every single such program. Both shorter widths surpassed the [old skip rule](../residues/README.md) on the two predeclared weight errors. Seven bits were much more accurate on the actual edits, which already fit their tighter limit.
 
 ## Adversarial trials
 
@@ -18,7 +18,7 @@ The moderate ABC chain finished for all 393,216 pairs at each width. The large c
 
 ## Actual weight error
 
-The denominator is the norm of that program's intended update. A is the sibling edit. Q is the two-bit adapter. Their targets differ and are defined in the [first experiment](../residues/PLAN.md). These are measurements before the projection matmul.
+The denominator is the norm of that program's intended update. A is the sibling edit. Q is the two-bit adapter. Their targets differ and are defined in the [first experiment](../residues/PLAN.doc.jsonl). These are measurements before the projection matmul.
 
 | Convention | A relative error | Q relative error | A maximum entry error | Q maximum entry error |
 |---|---:|---:|---:|---:|

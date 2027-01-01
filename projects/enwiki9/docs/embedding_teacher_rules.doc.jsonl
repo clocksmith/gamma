@@ -1,0 +1,225 @@
+{"type":"document","version":1,"sha256":"41f59b43919602f4c5ca5cd9ead386620edf1c0c9c2d435471dd6d2a103c19bf","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Embedding-Teacher Rule Distillation"}
+{"type":"break"}
+{"type":"text","text":"Embedding models can help `enwik9` only as offline teachers unless their full"}
+{"type":"text","text":"artifact bytes are counted and beaten. The final Hutter decompressor should"}
+{"type":"text","text":"ship tiny deterministic rules, not a large embedding model. The active"}
+{"type":"text","text":"target-bearing candidate is"}
+{"type":"text","text":"`fx2_sidecar_geometry_title_dictcmix_zlibpy_min_v1`; teacher work should feed"}
+{"type":"text","text":"residual/layout discovery around the strongest substrate, not raw uncounted"}
+{"type":"text","text":"model knowledge."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Correct Use"}
+{"type":"break"}
+{"type":"text","text":"Use Qwen/Gemma-style embeddings or other semantic models to discover:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"page families;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"namespace and title patterns;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"template families;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"citation and reference clusters;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"URL and infobox regimes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"ordering keys that improve locality;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"structural modes where the base compressor has residual error."}
+{"type":"break"}
+{"type":"text","text":"Then distill the discovery into one of:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a deterministic parser state;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a small hash projection;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a bounded causal trie rule;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a hand-written title or namespace key;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a deterministic SimHash/minhash sketch used by"}
+{"type":"text","text":"  `docs/streaming_retrieval_mixer.md`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a tiny table whose bytes are counted;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"an offline report that guides residual modeling, reversible layout, routing,"}
+{"type":"text","text":"  dictionaries, or sidecar/SRSTC integration."}
+{"type":"break"}
+{"type":"text","text":"Distillation boundary:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"teacher/oracle/embedding trace -> deterministic prefix-rebuildable rule -> counted replay"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A teacher result can choose an experiment. It does not change the score claim"}
+{"type":"text","text":"until it becomes a counted decoder component with exact archive, roundtrip,"}
+{"type":"text","text":"determinism, memory, and accounting receipts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Forbidden Shortcut"}
+{"type":"break"}
+{"type":"text","text":"Do not treat the embedding model as free compression. If the decoder needs the"}
+{"type":"text","text":"model to reconstruct a cluster, feature, or order, then the model or an exact"}
+{"type":"text","text":"replacement for it is part of the counted submission payload."}
+{"type":"break"}
+{"type":"text","text":"The ledger rule is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"archive_saved_bytes > model_or_rule_bytes + integration_code_bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For multi-megabyte models, this usually destroys the target unless the archive"}
+{"type":"text","text":"gain is also multi-megabyte."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Candidate Distilled Rules"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"SRSTC Loss-Regime Teacher"}
+{"type":"break"}
+{"type":"text","text":"The older target-closing aggregate SRSTC receipt has a supervised"}
+{"type":"text","text":"offline-teacher manifest at"}
+{"type":"text","text":"`docs/streaming_retrieval_block_teacher_manifest.jsonl`. It exposes all `4,000`"}
+{"type":"text","text":"block offsets, continuous gain labels, and regression labels for the pre-router"}
+{"type":"text","text":"shape. The newer block-posterior raw receipt has zero block regressions and"}
+{"type":"text","text":"`900,464` net saved bytes, but its unchanged aggregate expert is negative on a"}
+{"type":"text","text":"complete fx2 transfer trace. The teacher task has therefore shifted from"}
+{"type":"text","text":"explaining raw-shadow block losses to discovering prefix-observable fx2"}
+{"type":"text","text":"residual regimes and reversible layout rules."}
+{"type":"break"}
+{"type":"text","text":"A Gemma, Doppler, or embedding teacher may read the full labeled block to ask:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"which semantic or structural regimes predict SRSTC regret?"}
+{"type":"code","text":"which prefix-observable features separate them from weak positive controls?"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The teacher output is not a router. It must be distilled into a rule using only"}
+{"type":"text","text":"the manifest's `512`, `2,048`, or `8,192` byte prefix checkpoints, decoded loss"}
+{"type":"text","text":"history, and counted constants. Compare every distilled rule with the"}
+{"type":"text","text":"fixed-point block-posterior baseline in"}
+{"type":"text","text":"`programs/srstc_raw_order2_aggregate_sketch_blockposterior_v1/`. Reject any"}
+{"type":"text","text":"result that needs the block ID, full-block embedding, topic label, or teacher"}
+{"type":"text","text":"weights during decode."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Title Family Key"}
+{"type":"break"}
+{"type":"text","text":"Rule shape:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"family = hash(namespace, lowercase_title_prefix, title_suffix_class)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Use:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"outer_sse_bucket ^= family & mask"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Risk","space":" ","value":"title clusters may be too sparse; use only after held-out shadow proof."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Template Family Key"}
+{"type":"break"}
+{"type":"text","text":"Rule shape:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"template_family = hash(template_name_prefix, normalized_template_name_shape)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Use:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"calibrate template argument keys and separators"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Risk","space":" ","value":"malformed templates and rare names require abstention."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Page-Local Schema Trie"}
+{"type":"break"}
+{"type":"text","text":"Rule shape:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"learn keys and reference names only after they are decoded"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Use:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"predict repeated parameter keys, ref names, and URL prefixes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Risk","space":" ","value":"unbounded tries can exceed memory or code discipline; cap nodes and"}
+{"type":"text","text":"evict by recency/frequency."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Embedding-Discovered Ordering Key"}
+{"type":"break"}
+{"type":"text","text":"Rule shape:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"offline embedding suggests deterministic sort key;"}
+{"type":"code","text":"decoder reproduces key from decoded page text or counted metadata"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Use:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"improve locality for match models"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Risk","space":" ","value":"arbitrary page permutation has a large information cost. Sorting is valid"}
+{"type":"text","text":"only if inverse recovery is deterministic or the permutation metadata is"}
+{"type":"text","text":"counted."}
+{"type":"break"}
+{"type":"text","text":"The first deterministic content-SimHash distillation screen is terminal"}
+{"type":"text","text":"negative at the proxy boundary. On the `10,000,000`-byte slice,"}
+{"type":"text","text":"`(redirect, category, template, topic, simhash)` scored `5,042.654` adjacency"}
+{"type":"text","text":"versus `5,066.252` for the existing geometry key. The broader"}
+{"type":"text","text":"`(kind, simhash, shape, size)` key scored `4,256.734`. Because neither beats the"}
+{"type":"text","text":"existing proxy, no fx2 compression gate is authorized for these exact keys."}
+{"type":"text","text":"Future embedding teachers must distill a rule that beats geometry on held-out"}
+{"type":"text","text":"page families, not merely reproduce a content hash."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Receipt: `results/page_order_gepa/geometry_simhash_limit10000000.json`"}
+{"type":"break"}
+{"type":"text","text":"At `100,000,000` bytes, the upstream embedding-order teacher and the direct"}
+{"type":"text","text":"locality proxy disagree. Geometry retains stronger teacher neighborhoods than"}
+{"type":"text","text":"the highest proxy keys, but the public teacher order itself is weaker than the"}
+{"type":"text","text":"geometry forecast. The strongest new proxy key is"}
+{"type":"text","text":"`(template, mh2, mh4)`: adjacency `47,804.159` versus geometry `46,608.218`,"}
+{"type":"text","text":"while its teacher-neighborhood recall is worse. That conflict authorizes one"}
+{"type":"text","text":"exact fx2 archive gate; only real archive bytes can decide between the two"}
+{"type":"text","text":"surrogates. No teacher or MinHash payload is credited as compression evidence."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Proxy receipt: `results/page_order_gepa/geometry_simhash_limit100000000.json`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Teacher receipt: `results/page_order_gepa/upstream_embedding_teacher_distill_limit100000000_all.json`"}
+{"type":"break"}
+{"type":"text","text":"That exact target-bearing gate is now terminal negative. On the canonical"}
+{"type":"text","text":"`10,000,000`-byte prefix, native arithmetic-coder output reached `1,635,664`"}
+{"type":"text","text":"bytes at `94.78%` input coverage, already `2,995` bytes above the"}
+{"type":"text","text":"`1,632,669`-byte promotion ceiling before final flush. The run was stopped"}
+{"type":"text","text":"without claiming a completed archive, roundtrip, determinism result, or Hutter"}
+{"type":"text","text":"score. The monotonic native-output lower bound is sufficient to reject this"}
+{"type":"text","text":"ordering shape for the `109,500,000` target, so it does not earn a `100M`"}
+{"type":"text","text":"replay. This is direct evidence that the locality proxy did not transfer to the"}
+{"type":"text","text":"target-bearing coder threshold."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Target-ceiling receipt: `results/fx2_gepa_template_mh2_mh4_dictcmix_zlibpy_v1/10m_target_ceiling_abort.json`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Preserved coder trace: `results/fx2_gepa_template_mh2_mh4_dictcmix_zlibpy_v1/10m_target_ceiling_progress.log`"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Streaming Sketch Retrieval Key"}
+{"type":"break"}
+{"type":"text","text":"Rule shape:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"sketch = simhash(byte_ngrams, token_minhash, schema_state, suffix_bytes)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Use:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"retrieve similar prior chunks and mix their following bytes as a soft probability"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Risk","space":" ","value":"the sketch must be integer deterministic and history-derived. The final"}
+{"type":"text","text":"decoder may not ship an embedding index or depend on floating-point cosine"}
+{"type":"text","text":"similarity."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Acceptance Rule"}
+{"type":"break"}
+{"type":"text","text":"Every distilled rule needs a receipt:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"teacher_artifact: offline only"}
+{"type":"code","text":"distilled_rule_bytes: counted"}
+{"type":"code","text":"integration_code_bytes: counted"}
+{"type":"code","text":"shadow_or_driver_saved_bytes: measured"}
+{"type":"code","text":"net_saved_bytes: saved - counted"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"If the decoder cannot recompute the rule from history and counted constants,"}
+{"type":"text","text":"the rule is not valid for the final archive."}

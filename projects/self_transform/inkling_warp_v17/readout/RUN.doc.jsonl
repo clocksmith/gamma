@@ -1,0 +1,18 @@
+{"type":"document","version":1,"sha256":"6044bf27e579895d753c7382e5939209727e76cc7a88ba4d845502cb12debc66","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Independent decision files"}
+{"type":"break"}
+{"type":"text","text":"**120 out of 120 removal checks repeated the same answer and exact score on the same observations from two practice jobs.** Those checks remove one decision file from the evaluator's input. They cannot establish how a prompt containing that project's prior examples changes on removal. The device comparison rebuilds those histories separately."}
+{"type":"break"}
+{"type":"text","text":"Use [the extraction instructions](REHEARSE.md) for each presentation except the two-step reply. Run [the tests](test.py) and the [frozen comparison](FIT.md) in two separate processes. Use new directories. Do not share private model weights, observations or files computed from them. From the parent directory run"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"shasum -a 256 -sc readout/FIT.sha256"}
+{"type":"code","text":"python3 -B readout/test.py"}
+{"type":"code","text":"python3 -B readout/learn.py learn \"$SPLIT\" \"$PRIVATE/allowed.raw\" \"$NEW\""}
+{"type":"code","text":"pin=$(shasum -a 256 \"$NEW/lessons.json\" | cut -d ' ' -f1)"}
+{"type":"code","text":"python3 -B readout/learn.py predict \"$SPLIT\" \"$PRIVATE/allowed.raw\" \"$LATER\" \"$NEW\" \"$pin\""}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The [model](model.py) contains no request text. The [runner](learn.py) binds the lesson to the checkpoint rows, job, role, representation, answers in that role and its observed states. A fitting record includes all earlier decisions as well as every file and revision digest. Each decision reads the file again and checks its expected length, checksum, approved hash, address and contents. File replacement uses a private single-writer directory. This is a development test. It does not implement a multi-writer or crash-safe registry."}
+{"type":"break"}
+{"type":"text","text":"Tests train and reload 35 variants with made-up observations, invert a partner's labels and change its independent observations, reject swapped and damaged files, verify that the final label cannot affect its prediction, and check behavior with one file physically missing. Practice used all 39 configurations on two toy families from Doppler before the stream was scored. Later replay must match answers and score hashes on the original runtime. The timing and memory fields vary on replay."}

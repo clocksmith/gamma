@@ -23,7 +23,7 @@ have no covering dictionaries. Larger budgets remain inconclusive; this is no
 unrestricted10% impossibility, optimized-potential claim, new dictionary or M1
 qualification. Source rewriting changes the target and is outside this bound.
 
-The [complete report](evidence/REPORT.md) and [all257 paired rows per cohort](evidence/results.json)
+The [complete report](evidence/REPORT.doc.jsonl) and [all257 paired rows per cohort](evidence/results.json)
 retain item53, exact charge reductions, work and commitments. Both cohorts
 improve255 of257 raw and integer budgets. At k256, R improves by1,876,312 integer
 units and naming by1,651,567, while both bounds remain negative. Predictions
@@ -39,7 +39,7 @@ are684,632/663,332KiB for R/naming; these are process peaks, not aggregate memor
 There were no validation/case reads, source executions, new qualification jobs
 or witness packets. Exact original13 qualification is reused, with item23's
 later unchanged-source exit137 preserved separately. Currentbest51flat and M1
-thresholds are unchanged. See [review](REVIEW.md) for identities and boundaries.
+thresholds are unchanged. See [review](REVIEW.doc.jsonl) for identities and boundaries.
 
 ## Earlier invented evidence
 
@@ -49,7 +49,7 @@ fixed, and caps each owner's one-owner penalty contribution by the maximum
 weight of a nonoverlapping interval schedule. Shared penalties keep their old
 occurrence-sum upper bound.
 
-The [proof](DRAFT.md) shows that capped owner prefixes are discrete concave,
+The [proof](DRAFT.doc.jsonl) shows that capped owner prefixes are discrete concave,
 that stable marginal allocation is exact for the numerical relaxation, and
 that the resulting lower bound never weakens the old support-class bound.
 Top B entry weights per owner suffice for allocation. The interval schedule
@@ -70,7 +70,7 @@ full-graph scheduling calculation and receive a separate freeze and review.
 ## Accepted invented measurement
 
 The single reviewed measurement at commit `e51880108` completed under the
-[fixed synthetic protocol](SYNTHETIC-SPEC.md) and
+[fixed synthetic protocol](SYNTHETIC-SPEC.doc.jsonl) and
 [specification](synthetic-spec.json). Both exact item 53 invented fixtures were
 retained. [Results and complete curves](synthetic-results.json) and the
 [supervisor receipt](synthetic-supervisor.json) are complete with integer exit 0.
@@ -111,4 +111,4 @@ entries and inspected 6,006,000 endpoints per traversal.
 
 This supplies correctness evidence on the tested inputs and one bounded
 complexity observation only. No private corpus, source execution, fresh qualification,
-multiplier search, witness packet, M1 admission or promotion occurred. The later corpus freeze and review are recorded above. See [review record](REVIEW.md).
+multiplier search, witness packet, M1 admission or promotion occurred. The later corpus freeze and review are recorded above. See [review record](REVIEW.doc.jsonl).

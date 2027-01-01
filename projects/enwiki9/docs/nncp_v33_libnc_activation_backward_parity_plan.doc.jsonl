@@ -1,0 +1,45 @@
+{"type":"document","version":1,"sha256":"d9f0b15e36d3816778ca241cf2673a5489abd9da30ce4c8eb4388b584cb4bfe2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC activation-backward parity localization"}
+{"type":"break"}
+{"type":"field","key":"Proposal","space":" ","value":"`nncp_v33_libnc_activation_backward_parity_v1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"The bound NNCP v3.3 miniature matches LibNC's frozen forward distributions but"}
+{"type":"text","text":"diverges after the first online update. The previous gradient interposition"}
+{"type":"text","text":"localized the disagreement to internal backward paths while leaving the output"}
+{"type":"text","text":"gradient nearly exact. Before treating all PyTorch autograd as incompatible,"}
+{"type":"field","key":"this gate asks whether the first nonlinear primitive differs","space":" ","value":"LibNC's"}
+{"type":"text","text":"`nc_gelu` forward or backward contract versus PyTorch `gelu`."}
+{"type":"break"}
+{"type":"text","text":"The official graph computes GEGLU as `nc_gelu(left) * right`, so a mismatched"}
+{"type":"text","text":"GELU derivative would propagate into feed-forward, residual, attention, and"}
+{"type":"text","text":"embedding gradients while preserving close frozen inference."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen primitive gate"}
+{"type":"break"}
+{"type":"text","text":"Use the public API from the receipt-bound NNCP 2024-06-05 package. Evaluate"}
+{"type":"text","text":"`nc_gelu` and its automatic derivative on a fixed F32 grid from -8 through 8,"}
+{"type":"text","text":"including dense points around zero. Run the standalone LibNC executable twice"}
+{"type":"text","text":"and require byte-identical output."}
+{"type":"break"}
+{"type":"text","text":"Compare the values and derivatives to:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"PyTorch's exact erf GELU."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"PyTorch's tanh-approximate GELU."}
+{"type":"break"}
+{"type":"text","text":"Record the maximum absolute and relative errors for forward values and"}
+{"type":"text","text":"derivatives. The tool, compiler command, header, library, and result are all"}
+{"type":"text","text":"hash-bound."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision"}
+{"type":"break"}
+{"type":"text","text":"Promote exactly one corrected bound miniature replay only if one frozen"}
+{"type":"text","text":"PyTorch formula matches LibNC's primitive derivative within `2e-6` maximum"}
+{"type":"text","text":"absolute error and the repeated LibNC result is byte-identical. Otherwise"}
+{"type":"text","text":"retire GELU backward as the cause."}
+{"type":"break"}
+{"type":"text","text":"A primitive pass receives zero score credit. The subsequent full-gradient gate"}
+{"type":"text","text":"must still reduce every named gradient and the first completed update below"}
+{"type":"text","text":"the prior `2e-5` maximum-error threshold. No mature NNCP trace, codec port, or"}
+{"type":"text","text":"full-corpus claim is authorized by this gate."}

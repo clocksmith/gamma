@@ -1,0 +1,41 @@
+{"type":"document","version":1,"sha256":"790e289f73f2d4ebe6eed5163772a0b92b3ed717f5293307e808321760fcfd9a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CATSCAN: Benchmarking"}
+{"type":"break"}
+{"type":"field","key":"Parent","space":" ","value":"[Gamma Python runtime](../CATSCAN.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target"}
+{"type":"break"}
+{"type":"text","text":"Produce matched, traceable measurements for named models, engines, and workloads."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authority"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Owns benchmark execution, timing boundaries, statistics, workload identity, and comparison receipts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Does not own engine behavior or generalize a narrow result beyond its workload."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scope"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Applies to benchmark execution, timing boundaries, statistics, workload identity, and comparison receipts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Contracts"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Input: Explicit engine, model, workload, sample, warmup, and metric contracts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Output: Raw observations and derived statistics with enough provenance to replay the comparison."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Invariants"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Compared rows perform equivalent named work under compatible timing scopes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Warmup and timed samples remain distinguishable."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Missing, asymmetric, or fallback work makes a comparison non-promotable."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Acceptance"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Statistics and performance telemetry remain deterministic from their raw rows."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Evidence: [statistics tests](../../tests/test_statistics.py), [KV-cache latency tests](../../tests/test_kv_cache_latency.py), and [benchmarking guide](../../docs/BENCHMARKING.md)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Non-goals"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Manufacturing a winner by changing work, scope, or missing-value policy."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Freedom"}
+{"type":"break"}
+{"type":"text","text":"Any mechanism is permitted if it preserves these boundaries and passes the acceptance evidence."}

@@ -1,7 +1,7 @@
 # palette-names-v1: multi-character naming palette (board item 27)
 
-[Freeze](FREEZE.md) `1e9176876`, [amendment 1](AMENDMENT-1.md) `203e8b3cf` (codex-approved),
-[launch note](NOTE-2026-10-23-launch.md) `cd6dc266b`. Run once, 2026-10-23 21:43Z, parent pinned to cores 11–15,
+[Freeze](FREEZE.doc.jsonl) `1e9176876`, [amendment 1](AMENDMENT-1.doc.jsonl) `203e8b3cf` (codex-approved),
+[launch note](NOTE-2026-10-23-launch.doc.jsonl) `cd6dc266b`. Run once, 2026-10-23 21:43Z, parent pinned to cores 11–15,
 65.5 s wall, exit 0. [Evidence](evidence/results.json) holds only aggregates, IDs and hashes.
 
 **Result: null. The palette had nothing to offer.** On item 13's dictionary, the frozen palette rule produced

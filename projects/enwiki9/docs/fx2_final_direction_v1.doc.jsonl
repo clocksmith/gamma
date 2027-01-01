@@ -1,0 +1,52 @@
+{"type":"document","version":1,"sha256":"65d417b61ce0a7fd4ed73c43b36170723dbab97c889fd7c07a75730b968a61d1","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Fixed recorded probability path"}
+{"type":"break"}
+{"type":"text","text":"This diagnostic concerns the closed opening250KB P/D and P/S traces. It does"}
+{"type":"text","text":"not change a codec, transmit a coefficient, or establish a finite archive size."}
+{"type":"text","text":"The prospective bounds and exact inputs are in the"}
+{"type":"text","text":"[plan](../operations/provenance/fx2_final_direction_v1_plan.json)."}
+{"type":"break"}
+{"type":"text","text":"For each recorded bit let `p=P_count/65536`, `q=arm_count/65536`, and truth `y`."}
+{"type":"text","text":"Both counts are in1..65535. Fix `delta=logit(q)-logit(p)` and define"}
+{"type":"text","text":"`r(alpha)=sigmoid(logit(p)+alpha*delta)` for real `alpha`."}
+{"type":"text","text":"Let `G(alpha)` be summed log likelihood under `r(alpha)` minus that under `p`,"}
+{"type":"text","text":"measured in nats. Differentiating gives"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"G(0) = 0"}
+{"type":"code","text":"G'(0) = sum((y-p)*delta)"}
+{"type":"code","text":"G''(alpha) = -sum(r(alpha)*(1-r(alpha))*delta*delta) <= 0"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Consequently, an upper bound `G'(0)<=0` proves `G(alpha)<=0` for every"}
+{"type":"text","text":"`alpha>=0` on this fixed analytic path. A strictly positive lower bound proves"}
+{"type":"text","text":"that some positive neighborhood improves ideal log likelihood. Neither result"}
+{"type":"text","text":"alone proves an improvement in a quantized arithmetic archive."}
+{"type":"break"}
+{"type":"text","text":"The implementation aggregates exact integer coefficients of `ln(n)` for"}
+{"type":"text","text":"`1<=n<=65535`; there is no floating point accumulation in the certificate."}
+{"type":"text","text":"For an event, weight `65536*y-P_count` multiplies the arm-count logit and its"}
+{"type":"text","text":"negative multiplies the parent-count logit. Expand each logit as"}
+{"type":"text","text":"`ln(count)-ln(65536-count)` and collect equal logarithms."}
+{"type":"break"}
+{"type":"text","text":"Python documents `Decimal.ln` as correctly rounded with ROUND_HALF_EVEN;"}
+{"type":"text","text":"the installed runtime exposes the same contract in its method documentation."}
+{"type":"text","text":"See [the primary documentation](https://docs.python.org/3.14/library/decimal.html#decimal.Decimal.ln)."}
+{"type":"text","text":"Here logarithms are evaluated at80 significant digits. Since their magnitude"}
+{"type":"text","text":"is below12, rounding error is below10^-77. The exact rational representation"}
+{"type":"text","text":"of each returned Decimal is scaled by10^40 and floored using integer division."}
+{"type":"text","text":"If that integer is `k`, `[k-1,k+2]/10^40` encloses the mathematical logarithm."}
+{"type":"text","text":"Signed integer interval multiplication and addition then enclose `G'(0)`;"}
+{"type":"text","text":"the reported numerators and positive denominator are the authoritative bounds."}
+{"type":"text","text":"An approximate bit-unit rendering is diagnostic only."}
+{"type":"break"}
+{"type":"text","text":"The certificate assumes the documented Decimal contract and correct execution"}
+{"type":"text","text":"of the retained source. Synthetic tests compare independent direct expressions"}
+{"type":"text","text":"at140 digits, test known signs and exact cancellation, and reject malformed"}
+{"type":"text","text":"trace alignment. Both full computations must produce identical witnesses."}
+{"type":"break"}
+{"type":"field","key":"Scope matters","space":" ","value":"these endpoints are the recorded Q16 probabilities. Their logit"}
+{"type":"text","text":"interpolation is not identical to scaling the native odds multiplier before"}
+{"type":"text","text":"its original rounding. The result therefore does not exclude every weakened"}
+{"type":"text","text":"native rule, online strength selection, another information source, another"}
+{"type":"text","text":"population, or finite-coder effects. Package costs remain unpaid."}

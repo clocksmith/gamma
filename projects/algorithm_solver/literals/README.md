@@ -1,18 +1,18 @@
 # BITS literal research
 
-Start with the [research map](RESEARCH_MAP.md). The
-[fixed-source v1 results](fixed-source-v1/RESULTS.md) use the frozen two-file
-rule. The [unrestricted v2 results](fixed-source-v2/RESULTS.md) compare all
+Start with the [research map](RESEARCH_MAP.doc.jsonl). The
+[fixed-source v1 results](fixed-source-v1/RESULTS.doc.jsonl) use the frozen two-file
+rule. The [unrestricted v2 results](fixed-source-v2/RESULTS.doc.jsonl) compare all
 source substrings with a matched v1-rule control on the same source. The
-[v3 results](fixed-source-v3/RESULTS.md) count total encoded size, dictionary
+[v3 results](fixed-source-v3/RESULTS.doc.jsonl) count total encoded size, dictionary
 included, and close this lane. The
 [pure-literal packet replay](pure-literal-compare-v1/README.md) is its historical
-engineering baseline. The [capacity verifier](bits-reproduce-v1/MANIFEST.md)
+engineering baseline. The [capacity verifier](bits-reproduce-v1/MANIFEST.doc.jsonl)
 checks separate mathematical results. Neither claims autonomous solving.
 
 ## Historical pilot: joint source and vocabulary optimization
 
-[Experiment index: versions, lineage, languages, evidence and proposals](INDEX.md).
+[Experiment index: versions, lineage, languages, evidence and proposals](INDEX.doc.jsonl).
 
 The current goal is to recompose correct solutions into consistent, reusable
 literal pieces and measure the vocabulary/storage/program-length tradeoff.
@@ -177,7 +177,7 @@ accounting. An alternative140-literal language fits8 bits per selection.
 
 The human user owns 1a/1b and the corpus continuation. This task owns only
 `literals/`, its new literal goal contract, and scoped goal/status documentation.
-[Ownership and handoff](OWNERSHIP.md) records the boundary and corpus snapshot.
+[Ownership and handoff](OWNERSHIP.doc.jsonl) records the boundary and corpus snapshot.
 Existing macro work and the 256one application are unchanged by this pilot.
 
 The completed [joint recomposition experiment](pass2/README.md) adds a guarded

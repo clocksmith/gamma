@@ -1,0 +1,51 @@
+{"type":"document","version":1,"sha256":"a0f28973a86b9b3e79c33eb0934539bae767dcd1c8da7299c678a85ae0b74b30","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"PO-1: Pooled Overflow for Uneven Buckets"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Status"}
+{"type":"break"}
+{"type":"text","text":"Independent finite mathematics problem. Its transfer target is a"}
+{"type":"text","text":"memory-bounded set-associative predictor with shared overflow capacity."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Problem"}
+{"type":"break"}
+{"type":"text","text":"There are \\(B\\) buckets. Bucket \\(i\\) contains \\(n_i\\) live entries, where"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"0\\le n_i\\le A."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Every bucket has \\(a\\) private slots, with \\(0\\le a\\le A\\). A shared overflow"}
+{"type":"text","text":"pool contains \\(P\\) additional slots that may be assigned to any bucket. Each"}
+{"type":"text","text":"entry occupies exactly one slot."}
+{"type":"break"}
+{"type":"text","text":"Solve all clauses."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Determine the minimum number of overflow slots required to retain every"}
+{"type":"text","text":"   entry."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Determine the maximum number of entries retainable with a pool of size"}
+{"type":"text","text":"   \\(P\\)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Let"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   K=aB+P"}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"text","text":"   be the total number of slots. Prove that pooled allocation retains"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\min\\left(\\sum_i n_i,K\\right)"}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"text","text":"   entries, and is therefore globally slot-optimal."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Compare this with a uniform unpooled capacity of \\(k\\) slots per bucket."}
+{"type":"text","text":"   Characterize exactly when the unpooled representation loses entries despite"}
+{"type":"text","text":"   having at least as many total slots as live entries."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Give a canonical finite allocation and reconstruction algorithm."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Extend the theorem to nonnegative entry weights and give an exact finite"}
+{"type":"text","text":"   optimizer for the maximum retained weight."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"State which parts of the theorem fail to imply a compression gain when"}
+{"type":"text","text":"   overflow entries require owner identifiers, links, alignment, lookup work,"}
+{"type":"text","text":"   or different eviction semantics."}
+{"type":"break"}
+{"type":"text","text":"All bucket orders, entry orders, ties, and integer representations are fixed."}
+{"type":"break"}

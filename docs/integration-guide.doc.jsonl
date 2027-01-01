@@ -1,0 +1,101 @@
+{"type":"document","version":1,"sha256":"8cb8e10af4558e5e96a95d1237aeae2523fb0890b63cd74a40d9fd2726c8cb38","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Integration Guide"}
+{"type":"break"}
+{"type":"text","text":"Use GAMMA engines with common API and framework surfaces."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Integration Modules"}
+{"type":"break"}
+{"type":"text","text":"The integration code lives in `gamma/integrations/`:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`openai_compat.py`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`langchain_compat.py`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`ecosystem_utils.py`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"OpenAI-Compatible Wrapper"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"from gamma.engines.native.pytorch_engine import PyTorchEngine"}
+{"type":"code","text":"from gamma.integrations.openai_compat import OpenAICompatibleEngine"}
+{"type":"code","text":""}
+{"type":"code","text":"engine = PyTorchEngine(\"google/gemma-2-2b-it\")"}
+{"type":"code","text":"engine.load()"}
+{"type":"code","text":"compat = OpenAICompatibleEngine(engine)"}
+{"type":"code","text":""}
+{"type":"code","text":"response = compat.chat_completion("}
+{"type":"code","text":"    messages=["}
+{"type":"code","text":"        {\"role\": \"system\", \"content\": \"You are a helpful assistant.\"},"}
+{"type":"code","text":"        {\"role\": \"user\", \"content\": \"Hello!\"}"}
+{"type":"code","text":"    ],"}
+{"type":"code","text":"    max_tokens=50,"}
+{"type":"code","text":"    temperature=0.7,"}
+{"type":"code","text":")"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Supported surface:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`chat_completion`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`completion`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"streaming responses"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"prompt templates (`llama2`, `chatml`, `alpaca`)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"LangChain Wrapper"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"from gamma.engines.native.pytorch_engine import PyTorchEngine"}
+{"type":"code","text":"from gamma.integrations.langchain_compat import GAMMALangChainLLM"}
+{"type":"code","text":"from langchain.chains import LLMChain"}
+{"type":"code","text":"from langchain.prompts import PromptTemplate"}
+{"type":"code","text":""}
+{"type":"code","text":"engine = PyTorchEngine(\"google/gemma-2-2b-it\")"}
+{"type":"code","text":"engine.load()"}
+{"type":"code","text":"llm = GAMMALangChainLLM(engine=engine, max_tokens=100)"}
+{"type":"code","text":""}
+{"type":"code","text":"prompt = PromptTemplate(input_variables=[\"question\"], template=\"Question: {question}\\nAnswer:\")"}
+{"type":"code","text":"chain = LLMChain(llm=llm, prompt=prompt)"}
+{"type":"code","text":"result = chain.run(question=\"What is Python?\")"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Embeddings wrapper:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"from gamma.integrations.langchain_compat import GAMMAEmbeddings"}
+{"type":"code","text":""}
+{"type":"code","text":"embeddings = GAMMAEmbeddings(engine=engine)"}
+{"type":"code","text":"vectors = embeddings.embed_documents([\"Hello world\", \"Goodbye\"])"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Ecosystem Recommendation Helpers"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"from gamma.integrations.ecosystem_utils import ("}
+{"type":"code","text":"    get_available_frameworks,"}
+{"type":"code","text":"    suggest_framework_for_model,"}
+{"type":"code","text":"    get_recommended_engine_for_model,"}
+{"type":"code","text":")"}
+{"type":"code","text":""}
+{"type":"code","text":"frameworks = get_available_frameworks()"}
+{"type":"code","text":"framework_pick = suggest_framework_for_model(model_name=\"llama-7b-q4.gguf\", available_vram_gb=8)"}
+{"type":"code","text":"engine_pick = get_recommended_engine_for_model(model_name=\"llama-7b-q4.gguf\", use_case=\"speed\")"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"API Server"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python tools/run_api_server.py --host 0.0.0.0 --port 8000"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Endpoints:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`GET /v1/models`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`POST /v1/completions`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`POST /v1/chat/completions`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`GET /health`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"MCP Integration"}
+{"type":"break"}
+{"type":"text","text":"GAMMA also ships an MCP server. See [../apps/mcp-server/README.md](../apps/mcp-server/README.md)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Notes"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Wrapper/API engines generally do not expose raw logits."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Features that require logits (for example Mind Meld/certain comparison flows) must use native engines."}

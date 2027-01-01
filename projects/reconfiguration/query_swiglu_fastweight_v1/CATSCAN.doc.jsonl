@@ -1,0 +1,41 @@
+{"type":"document","version":1,"sha256":"b5fa313ad4b6a3a58ac0392a846faf47cd67d9746e07bb99931ec818421ba4fe","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CATSCAN: Query-aligned SwiGLU fast-weight reconfiguration study"}
+{"type":"break"}
+{"type":"field","key":"Parent","space":" ","value":"[Request-specific reconfiguration experiments](../CATSCAN.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target"}
+{"type":"break"}
+{"type":"text","text":"Test whether a frozen single-prefill prompt-derived SwiGLU fast-weight transformation improves multi-token accuracy over `base`, `zero`, `wrong_context`, `random`, and `matched_compute` controls across unseen seeds, holdout task families, and model sizes (`270M` to `2B`) at low setup overhead."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authority"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Owns frozen candidate transforms, task generators, unit checks, PyTorch MPS and Doppler WebGPU evaluation harnesses, and receipts under `projects/reconfiguration/query_swiglu_fastweight_v1/`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Does not modify base model weights, Doppler runtime sources, or prior `projects/reconfiguration/*` artifacts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scope"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Stage 1 selection (`seed=810001`), Stage 2 confirmation (`seed=920001` plus holdout families `seed=930001`), and cross-model transfer across `Gemma-3-270M-IT`, `Qwen3-0.6B`, `Qwen3.5-0.8B`, and `Qwen3.5-2B`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Contracts"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Input: [reconfiguration charter](../CATSCAN.md), pinned local checkpoints, and hashed protocol locks written before generation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Output: JSON receipts recording outputs, setup/first-token/decode/total latency, fast-weight bytes, RSS, and paired sign-test statistics."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Invariants"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Context fast-weight derivation reads strictly tokens `< context_len` with zero query-answer leakage."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Candidate selection freezes on `seed=810001` before any `seed=920001`, `seed=930001`, or cross-model run executes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`wrong_context` charges donor setup plus target inference; `matched_compute_base` spends equal-or-greater unmodified inference compute."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Provenance of `Qwen3-0.6B-NHS` is disclosed separately from untouched `Gemma-3` and `Qwen3.5` checkpoints."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Acceptance"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Unit tests](test_query_swiglu_fastweight.py) pass and protocol hashes match sealed receipts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Non-goals"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Retuning after Stage 1 freeze, downloading weights, or claiming general reasoning gains beyond measured task families."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Freedom"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Any implementation preserving these boundaries, frozen candidate hashes, and full cost accounting."}

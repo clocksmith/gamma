@@ -1,0 +1,318 @@
+{"type":"document","version":1,"sha256":"3af25a389d8ee2df87f4a6521b2a3d4721eb4517c1cfe0a82b816e81e5a1f83c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Research Register Archive 014"}
+{"type":"break"}
+{"type":"text","text":"[Register index](../README.md) | [Current register](../../research_register.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - Mature train-length retry crosses first block boundary"}
+{"type":"break"}
+{"type":"text","text":"The infrastructure retry for"}
+{"type":"text","text":"`nncp_libnc_trainlen32_mature_1998848_qm2_v1` remains live and has now crossed"}
+{"type":"text","text":"its first authoritative input boundary. The NNCP input descriptor advanced"}
+{"type":"text","text":"from `999,424` to `1,998,848` physical bytes. Because the receipt-bound symbol"}
+{"type":"text","text":"artifact is big-endian `uint16`, those positions correspond to `499,712` and"}
+{"type":"text","text":"`999,424` loaded symbols respectively. This proves forward progress through"}
+{"type":"text","text":"the first native block and its intervening compute path; it supersedes any"}
+{"type":"text","text":"interpretation of the earlier stable descriptor as a stalled process."}
+{"type":"break"}
+{"type":"text","text":"At the observation, PID `510946` remained compute-active at approximately"}
+{"type":"text","text":"`294%` CPU with `5,691,344 KiB` RSS. The guard reported a healthy running state,"}
+{"type":"text","text":"`5,691,344 KiB` maximum single-process RSS, `5,711,868 KiB` maximum process-tree"}
+{"type":"text","text":"RSS, and no limit violation against `9,765,625 KiB`. The output descriptor"}
+{"type":"text","text":"remained `573,440` physical bytes, which is buffered live state and receives no"}
+{"type":"text","text":"partial score or pass credit. The frozen terminal gates remain candidate"}
+{"type":"text","text":"archive at most `2,012,820` bytes for the `30,000`-byte scientific threshold"}
+{"type":"text","text":"and at most `2,009,770` bytes for the `33,050`-byte package-aware threshold."}
+{"type":"text","text":"No candidate source, command, population, or threshold was changed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - NNCP chronology must follow original coordinates"}
+{"type":"break"}
+{"type":"text","text":"Read-only audit of `process_block()` corrects the chronology contract for the"}
+{"type":"text","text":"conditional observer. NNCP divides each native block into 32 contiguous corpus"}
+{"type":"text","text":"streams, then codes one local state from every stream before advancing to the"}
+{"type":"text","text":"next state. Consequently, the first third of `write_sym()` calls is not the"}
+{"type":"text","text":"first chronological third of the corpus. A cloned-coder checkpoint selected"}
+{"type":"text","text":"only by execution-row count would silently mix positions from all 32 corpus"}
+{"type":"text","text":"regions and cannot support a chronological-third claim."}
+{"type":"break"}
+{"type":"text","text":"For the active mature population, the four complete native blocks provide the"}
+{"type":"text","text":"clean exact solution. A cloned live coder flushed after each completed"}
+{"type":"text","text":"`499,712`-symbol block yields same-stream physical archive prefixes at original"}
+{"type":"text","text":"coordinates `499,712`, `999,424`, `1,499,136`, and `1,998,848`. These are valid"}
+{"type":"text","text":"chronological quartile boundaries because every block is completed before the"}
+{"type":"text","text":"next block is read. The observer must trigger from `process_block()` completion,"}
+{"type":"text","text":"not merely from a global count of symbol-write calls."}
+{"type":"break"}
+{"type":"text","text":"The exact `65,536`-symbol `P/K/O/OK/F/S` population fits inside one native"}
+{"type":"text","text":"block, so execution-prefix checkpoints cannot produce raw chronological"}
+{"type":"text","text":"thirds. Its archive-neutral observer must carry the already decoder-visible"}
+{"type":"text","text":"original symbol index into the symbol writer and route each consumed integer"}
+{"type":"text","text":"branch probability and truth bit into one of three independent count-only"}
+{"type":"text","text":"shadow arithmetic coders by original-coordinate third. Flushing those shadow"}
+{"type":"text","text":"coders gives exact physical arithmetic bytes for each third with matched"}
+{"type":"text","text":"termination overhead, while the single live coder and model trajectory remain"}
+{"type":"text","text":"unchanged. Whole-archive promotion still uses the actual live archive; the"}
+{"type":"text","text":"three shadows are attribution evidence only. The candidate must retain at"}
+{"type":"text","text":"least `80%` of `F`'s gain in each matched shadow stream and remain positive in"}
+{"type":"text","text":"all three. An observer-enabled repeat must remain byte-identical to the"}
+{"type":"text","text":"observer-disabled live archive."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - Attribution identity excludes the schedule header byte"}
+{"type":"break"}
+{"type":"text","text":"The proposed single versioned `P/K/O/OK/F/S` schedule enum creates an exact"}
+{"type":"text","text":"but important distinction between control identity and whole-file identity."}
+{"type":"text","text":"If each arm serializes its schedule so the same decoder binary can reproduce"}
+{"type":"text","text":"the correct update path, `K` and `P` necessarily differ in that header byte;"}
+{"type":"text","text":"likewise `OK` and `O`. Requiring those complete archive files to be"}
+{"type":"text","text":"byte-identical would contradict the self-describing archive contract."}
+{"type":"break"}
+{"type":"text","text":"The frozen implementation invariant is therefore:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"K versus P    same archive length, parsed arithmetic payload byte-identical,"}
+{"type":"code","text":"              model/optimizer trajectory byte-identical after every segment"}
+{"type":"code","text":"OK versus O   same archive length, parsed arithmetic payload byte-identical,"}
+{"type":"code","text":"              model/optimizer trajectory byte-identical after every segment"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The parser must identify the exact one-byte schedule field and the arithmetic"}
+{"type":"text","text":"payload offset rather than comparing hand-selected suffixes. Every arm must"}
+{"type":"text","text":"still decode independently under its serialized schedule and reproduce the"}
+{"type":"text","text":"exact symbol population and raw prefix. Each arm's repeated encode must be"}
+{"type":"text","text":"whole-file byte-identical to itself. Archive scoring counts the full file,"}
+{"type":"text","text":"including the schedule byte; the cross-arm payload comparison is only a"}
+{"type":"text","text":"correctness and attribution invariant. This correction changes no frozen gain,"}
+{"type":"text","text":"source-package, chronology, memory, or shifted-control threshold."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - Mature train-length screen includes relative-position geometry"}
+{"type":"break"}
+{"type":"text","text":"Read-only command and source parity audit identifies one more strict boundary"}
+{"type":"text","text":"on the active mature surrogate. Its faithful baseline uses the unmodified"}
+{"type":"text","text":"`enwik9` profile with `train_len=64`, `mem_len=256`, and `d_pos=320`. The active"}
+{"type":"text","text":"candidate explicitly uses `train_len=32`, `mem_len=256`, and `d_pos=288`."}
+{"type":"text","text":"Both therefore preserve full relative-position coverage"}
+{"type":"text","text":"`d_pos = mem_len + train_len`, but the comparison does not hold the learned"}
+{"type":"text","text":"parameter geometry fixed."}
+{"type":"break"}
+{"type":"text","text":"With 20 layers, 8 heads, and `d_key=128`, reducing `d_pos` by 32 removes"}
+{"type":"text","text":"exactly `20 * 8 * 128 * 32 = 655,360` untied `w_r` weights, in addition to the"}
+{"type":"text","text":"smaller graph and key/value state schedule. The different `w_r` tensor sizes"}
+{"type":"text","text":"also consume different numbers of seeded initialization draws before later"}
+{"type":"text","text":"parameters are initialized, so equal seed `123` does not imply coefficient"}
+{"type":"text","text":"identity for the remaining model. The lower live RSS is consequently a joint"}
+{"type":"text","text":"effect of shorter graph geometry and a smaller relative-position parameter"}
+{"type":"text","text":"set, not pure update cadence."}
+{"type":"break"}
+{"type":"text","text":"This does not change the already-running command or its frozen `30,000` and"}
+{"type":"text","text":"`33,050` terminal thresholds. A pass remains an authorization screen when"}
+{"type":"text","text":"combined with the separate exact same-geometry midpoint success; it transfers"}
+{"type":"text","text":"no archive bytes or parameter-level attribution to that candidate. A miss"}
+{"type":"text","text":"retires this frozen mature `train_len=32,d_pos=288` realization under the"}
+{"type":"text","text":"no-sweep contract, but must not be stated as a mathematical impossibility"}
+{"type":"text","text":"result for every fixed-geometry midpoint schedule. Only the conditional"}
+{"type":"text","text":"`P/K/O/OK/F/S` exact-native gate can attribute the measured midpoint mechanism"}
+{"type":"text","text":"while holding the 64-state model geometry fixed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - Production alphabet requires a native midpoint bridge"}
+{"type":"break"}
+{"type":"text","text":"Cross-receipt audit reveals that the two midpoint antecedents do not share an"}
+{"type":"text","text":"alphabet. The exact source-native q3 archive serialized vocabulary `336`,"}
+{"type":"text","text":"generated by applying the local `16384,512` preprocessor to the first-1M raw"}
+{"type":"text","text":"input. The active mature screen consumes the receipt-bound full-corpus symbol"}
+{"type":"text","text":"artifact with fixed vocabulary `16,392` and external dictionary"}
+{"type":"text","text":"`950683b4...5a0a1`. These are distinct coded objects and output-head shapes."}
+{"type":"break"}
+{"type":"text","text":"Strong production-alphabet evidence already exists, but in the separate ROCm"}
+{"type":"text","text":"constructive backend. On the exact full-dictionary population,"}
+{"type":"text","text":"`nncp_midsegment32_update_qm0_v1` reduced the 65,536-symbol archive from"}
+{"type":"text","text":"`96,142` to `91,351` bytes, an actual `4,791`-byte gain with all thirds"}
+{"type":"text","text":"positive. Its 262,144-symbol successor reduced `341,558` to `324,373`, an"}
+{"type":"text","text":"actual `17,185`-byte gain with positive mature tail evidence. Those receipts"}
+{"type":"text","text":"prove a causal full-vocabulary mechanism in that implementation; they do not"}
+{"type":"text","text":"prove that the patched CPU LibNC source produces the same probabilities,"}
+{"type":"text","text":"rounding trajectory, archive, or gain."}
+{"type":"break"}
+{"type":"text","text":"Consequently, the small-vocabulary q3 values `P=44,786`, `F=41,564`, and"}
+{"type":"text","text":"`G_F=3,222` remain valid only for their local-vocabulary source-transfer gate."}
+{"type":"text","text":"They cannot set production-head `O` retention thresholds or authorize"}
+{"type":"text","text":"`MIDAS-G1024` over a `16,392 x 1,024` head. The previously frozen whole-byte"}
+{"type":"text","text":"`O <= 42,208` and aligned-versus-shifted `323` thresholds are superseded for"}
+{"type":"text","text":"the production realization."}
+{"type":"break"}
+{"type":"text","text":"After the active mature screen terminalizes, the next exact source bridge—if"}
+{"type":"text","text":"the midpoint route remains authorized—must run native parent `P` and full"}
+{"type":"text","text":"midpoint `F` on the identical first 65,536 symbols of"}
+{"type":"text","text":"`preprocessed.bin`, using the receipt-bound external dictionary and"}
+{"type":"text","text":"`n_symb=16,392`. It must independently decode those symbols, apply the official"}
+{"type":"text","text":"dictionary inverse to the exact raw boundary, repeat byte-identically, parse"}
+{"type":"text","text":"the serialized schedule, and pass the decimal-memory guard. Require at least"}
+{"type":"text","text":"`3,000` actual native bytes and positive original-coordinate thirds; otherwise"}
+{"type":"text","text":"retire native full-dictionary transfer."}
+{"type":"break"}
+{"type":"text","text":"Only a passing bridge may materialize `K/O/OK/S` on that same full-dictionary"}
+{"type":"text","text":"population. Its thresholds are derived from the bridge's newly measured native"}
+{"type":"text","text":"`G_F`: aligned `O` must retain `ceil(0.80 * G_F)`, shifted `S` must trail by at"}
+{"type":"text","text":"least `ceil(0.10 * G_F)`, and every matched original-coordinate shadow stream"}
+{"type":"text","text":"must be positive. This is not a fourth family or a parameter sweep; it closes"}
+{"type":"text","text":"the missing backend-by-alphabet cell before spending evidence on a compact"}
+{"type":"text","text":"production head."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - Full-dictionary native bridge contract bound"}
+{"type":"break"}
+{"type":"text","text":"Direct source audit closes the bridge's preprocessing and inverse semantics."}
+{"type":"text","text":"For command `c`, supplying `--dict` sets NNCP's preprocessing flag, treats the"}
+{"type":"text","text":"input as an already-preprocessed big-endian U16 symbol stream, embeds a"}
+{"type":"text","text":"compressed copy of the supplied dictionary in the archive, and records the"}
+{"type":"text","text":"preprocessed symbol count. Ordinary command `d` extracts that embedded"}
+{"type":"text","text":"dictionary, arithmetic-decodes the U16 symbols, and invokes `word_decode()` to"}
+{"type":"text","text":"produce raw output. The bridge decoder therefore requires no external"}
+{"type":"text","text":"dictionary; the dictionary bytes are present and counted in both `P` and `F`."}
+{"type":"break"}
+{"type":"text","text":"The frozen production bridge population is now byte-bound:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"full preprocessed artifact SHA-256   c82bfca1...f9605a5"}
+{"type":"code","text":"dictionary SHA-256                   950683b4...5a0a1"}
+{"type":"code","text":"modeled symbols                      65,536"}
+{"type":"code","text":"modeled U16 bytes                    131,072"}
+{"type":"code","text":"modeled U16 prefix SHA-256           6e4e2e7d...e4cb"}
+{"type":"code","text":"expected raw bytes                   322,978"}
+{"type":"code","text":"expected raw SHA-256                 a5daeae0...b7e9"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The expected raw artifact already exists under the receipt-bound"}
+{"type":"text","text":"`nncp_midsegment32_update_qm0_v1` result and passes a direct `cmp` against the"}
+{"type":"text","text":"first `322,978` canonical corpus bytes. The native commands must be exactly the"}
+{"type":"text","text":"same except for the candidate's serialized midpoint schedule:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"P: --profile enwik9 --n_symb 16392 --dict DICTIONARY --max_size 65536"}
+{"type":"code","text":"F: --profile enwik9 --n_symb 16392 --dict DICTIONARY --midsegment32"}
+{"type":"code","text":"   --max_size 65536"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Both use train length 64 and `d_pos=320` from the unchanged profile. Bridge"}
+{"type":"text","text":"evidence requires one clean-source parent encode, two patched candidate"}
+{"type":"text","text":"encodes, one patched candidate decode, parsed vocabulary `16,392` and schedule"}
+{"type":"text","text":"header, candidate repeat identity, exact `322,978`-byte raw identity, fully"}
+{"type":"text","text":"counted source package, and the decimal-memory guard. Cross-arm size comparison"}
+{"type":"text","text":"is valid because both archives embed the identical dictionary; no dictionary"}
+{"type":"text","text":"byte may be subtracted as common free information."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - Indexed native observer scalar-site bug fixed"}
+{"type":"break"}
+{"type":"text","text":"Temporary source-composition audit found a correctness defect in"}
+{"type":"text","text":"`materialize_nncp_native_indexed_trace_observer.py`. The clean NNCP source has"}
+{"type":"text","text":"two identical scalar `write_sym()` call strings. The materializer replaced the"}
+{"type":"text","text":"first occurrence with text that still contained the same call string, then"}
+{"type":"text","text":"performed the same one-occurrence replacement again. The second replacement"}
+{"type":"text","text":"therefore inserted a duplicate original-index setter at the first site and"}
+{"type":"text","text":"left the true second scalar/remainder site uninstrumented. Its final count of"}
+{"type":"text","text":"four setter calls passed despite incomplete coverage."}
+{"type":"break"}
+{"type":"text","text":"This does not invalidate the prior complete-block encode-only receipts: their"}
+{"type":"text","text":"paying path uses the separately instrumented vector call, and their frozen"}
+{"type":"text","text":"populations have no remainder. It does invalidate any claim that the old"}
+{"type":"text","text":"materializer generically covered every scalar/remainder encoder path."}
+{"type":"break"}
+{"type":"text","text":"The tracked tool now requires exactly two clean-source scalar sites and"}
+{"type":"text","text":"replaces both atomically. An altered call graph therefore fails rather than"}
+{"type":"text","text":"silently producing a partial trace. The midpoint patch has four matching"}
+{"type":"text","text":"scalar sites—two new paying midpoint calls plus the ordinary and remainder"}
+{"type":"text","text":"paths—so the corrected clean-source materializer deliberately rejects it. The"}
+{"type":"text","text":"future full-dictionary bridge needs a dedicated combined materializer that"}
+{"type":"text","text":"indexes every midpoint paying call and proves trace-on versus trace-off archive"}
+{"type":"text","text":"identity. Offline chronology may then replay the exact recorded integer"}
+{"type":"text","text":"branches into three original-coordinate shadow arithmetic coders; no live"}
+{"type":"text","text":"model or archive trajectory needs to change."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - Midpoint indexed observer composition materialized"}
+{"type":"break"}
+{"type":"text","text":"The dedicated source-only materializer"}
+{"type":"text","text":"`materialize_nncp_midsegment32_indexed_trace_observer.py` now composes the"}
+{"type":"text","text":"exact midpoint schedule with the archive-neutral original-coordinate observer."}
+{"type":"text","text":"It requires the midpoint patch up front, indexes both new first/second-half"}
+{"type":"text","text":"paying calls, both inherited scalar paths, and both encode-only vector paths,"}
+{"type":"text","text":"and fails unless all six setters are present."}
+{"type":"break"}
+{"type":"text","text":"A clean temporary extraction of the receipt-bound NNCP source accepted the"}
+{"type":"text","text":"frozen q3 midpoint patch and produced a 14,687-byte combined observer patch"}
+{"type":"text","text":"with SHA-256"}
+{"type":"text","text":"`23d0428c9bdd687e270847f3914ec94e9ae676d18a75628475db2906a5b4a235`."}
+{"type":"text","text":"The source audit found exactly six indexed writes and one `NNNTR4` trace"}
+{"type":"text","text":"header. No NNCP encode, decode, compression comparison, or score claim was"}
+{"type":"text","text":"executed; the temporary extraction and generated patch were deleted after the"}
+{"type":"text","text":"audit."}
+{"type":"break"}
+{"type":"text","text":"This closes the previously identified source-composition gap but does not"}
+{"type":"text","text":"authorize the production-alphabet bridge. The running mature train-length gate"}
+{"type":"text","text":"remains its antecedent. A future bridge still must prove trace-on versus"}
+{"type":"text","text":"trace-off archive identity before using indexed branches for exact"}
+{"type":"text","text":"original-coordinate thirds."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - Exact CPU-only midpoint package reduces the target-bearing gate"}
+{"type":"break"}
+{"type":"text","text":"Package candidate `nncp_libnc_midsegment32_cpu_xz_package_qm0_v1` exposed an"}
+{"type":"text","text":"invalid verifier condition rather than a codec failure. NNCP is compiled with"}
+{"type":"text","text":"`-g`; q3's raw ELF therefore embeds its random temporary build directory and"}
+{"type":"text","text":"a path-derived GNU build ID. The q0 certificate correctly failed when it"}
+{"type":"text","text":"required a different-directory rebuild to reproduce that path-specific ELF."}
+{"type":"text","text":"Job `20260809T130601Z_c472791b18` is an infrastructure failure and provides no"}
+{"type":"text","text":"compression verdict."}
+{"type":"break"}
+{"type":"text","text":"Its unique successor"}
+{"type":"text","text":"`nncp_libnc_midsegment32_cpu_xz_package_qm1_v1` fixes the proof object without"}
+{"type":"text","text":"weakening it. The donor and CPU-only source subset are built sequentially at"}
+{"type":"text","text":"one identical path, using the same initial build, exact midpoint patch, and"}
+{"type":"text","text":"relink sequence. All sixteen retained CPU source/library files match the"}
+{"type":"text","text":"receipt-bound donor byte-for-byte; the only omitted files are `Changelog`,"}
+{"type":"text","text":"`readme.txt`, and the unused `libnc_cuda.so`. The two raw normalized-path"}
+{"type":"text","text":"ELFs are byte-identical, SHA-256"}
+{"type":"text","text":"`6462dd93bbc2f6914d2059b3c1a94efe6f3d132226cbfb73baaa3b5bdca21903`,"}
+{"type":"text","text":"and the self-contained wrapper independently rebuilds that same ELF."}
+{"type":"break"}
+{"type":"text","text":"The complete counted candidate directory is `253,913` bytes, below its"}
+{"type":"text","text":"`260,000` gate. It saves `930,648` bytes versus q3's `1,184,561`-byte"}
+{"type":"text","text":"package and is `375,042` bytes smaller than the published NNCP package. With"}
+{"type":"text","text":"the external published archive held only as a planning normalization,"}
+{"type":"text","text":"`106,632,363 + 253,913 = 106,886,276`; the debt to 105M is `1,886,276`."}
+{"type":"text","text":"Adding the frozen `500,000` reserve requires `2,386,276` full-symbol archive"}
+{"type":"text","text":"bytes, or `23,777` bytes on the exact `1,998,848 / 200,608,961` mature"}
+{"type":"text","text":"population. This supersedes the earlier `33,050` package-aware screen for"}
+{"type":"text","text":"this exact package child; the running `30,000` scientific gate is therefore"}
+{"type":"text","text":"already target-bearing under the reduced package normalization."}
+{"type":"break"}
+{"type":"text","text":"The guarded certificate passed with `64,676 KiB` maximum single-process RSS,"}
+{"type":"text","text":"`93,908 KiB` maximum tree RSS, exact parent patch/archive provenance, and no"}
+{"type":"text","text":"failed conditions. This is package-only evidence with zero score credit. It"}
+{"type":"text","text":"does not inherit the published NNCP archive as a local full-1G result and does"}
+{"type":"text","text":"not authorize a victory claim. Evidence:"}
+{"type":"text","text":"`results/nncp_libnc_midsegment32_cpu_xz_package_qm1_v1/decision.json`,"}
+{"type":"text","text":"`results/nncp_libnc_midsegment32_cpu_xz_package_qm1_guard_v1.json`, and job"}
+{"type":"text","text":"`20260809T130931Z_069decf804`."}
+{"type":"break"}
+{"type":"text","text":"Official-rule audit preserves one remaining accounting condition. A submitted"}
+{"type":"text","text":"source ZIP is accepted, but separate compressor/decompressor accounting is"}
+{"type":"text","text":"`comp + 2*decomp + archive`; the program multiplier falls to one only when"}
+{"type":"text","text":"the submitted compressor and decompressor are the same program. Command-line"}
+{"type":"text","text":"option length is also counted. The q1 normalization therefore assumes this"}
+{"type":"text","text":"single shared wrapper and conservatively charges its uncompressed candidate"}
+{"type":"text","text":"directory; a final submission must replace that proxy with the actual source"}
+{"type":"text","text":"ZIP and option-byte measurements. Authority:"}
+{"type":"text","text":"`https://prize.hutter1.net/hrules.htm`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - Shared research-register partition is lint-enforced"}
+{"type":"break"}
+{"type":"text","text":"The research register is one logical shared ledger with one bounded append"}
+{"type":"text","text":"surface, not an unstructured oversized Markdown file. The current append file"}
+{"type":"text","text":"has `412` lines before this entry. Its thirteen semantic archive parts range"}
+{"type":"text","text":"from `622` to `754` lines, all below the frozen `800`-line ceiling. Parts are"}
+{"type":"text","text":"numbered contiguously from `part-001.md` through `part-013.md`; the current"}
+{"type":"text","text":"register, register index, and archive index each link every part once."}
+{"type":"break"}
+{"type":"text","text":"`enwiki9_doc_lint.py` now enforces the partition instead of relying on operator"}
+{"type":"text","text":"memory. It rejects an oversized current file or archive part, missing or"}
+{"type":"text","text":"noncontiguous part numbers, missing archive titles/navigation, archive content"}
+{"type":"text","text":"that does not start on an H2 boundary, nested H1 records, or drift among the"}
+{"type":"text","text":"three indexes. Seven historical JANUS/FXCM records in `part-005.md` were"}
+{"type":"text","text":"normalized from H1 to H2 without changing their text or order. This is durable"}
+{"type":"text","text":"shared-state correctness only and receives zero compression score credit."}

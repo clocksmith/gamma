@@ -2,7 +2,7 @@
 
 The same model calls can support very different decisions. On the first narrative panel, code combining binary factual answers completed 27 of 64 opposite-answer pairs. We asked how much better *any* decision rule could do on those exact answers, even if it knew the validation labels. This is a retrospective limit, never a classifier to deploy.
 
-[Numbers](TABLES.md) · [Prior specification of the calculation](PLAN.md) · [Per-task witnesses](bounds.json) · [Original questions](../facts/infer.py)
+[Numbers](TABLES.doc.jsonl) · [Prior specification of the calculation](PLAN.doc.jsonl) · [Per-task witnesses](bounds.json) · [Original questions](../facts/infer.py)
 
 ## A finite bound
 

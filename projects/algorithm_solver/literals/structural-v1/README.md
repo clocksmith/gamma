@@ -1,6 +1,6 @@
 # structural-v1: typed, parameterized components on dev-val (negative result)
 
-Frozen design: [FREEZE.md](FREEZE.md) and [contract.json](contract.json) (commit `98cf5b8f9`).
+Frozen design: [FREEZE.md](FREEZE.doc.jsonl) and [contract.json](contract.json) (commit `98cf5b8f9`).
 Public evidence: [evidence/results.json](evidence/results.json), written by
 [evidence.py](evidence.py). It holds per-arm aggregates, per-problem counts, dictionary hashes and
 the dev-fit audit counts. Sources, dictionaries and sequences stay private. All 12 arms ran on

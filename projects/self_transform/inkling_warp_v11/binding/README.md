@@ -1,6 +1,6 @@
 # Does changing only the queried subject defeat the simple controls?
 
-[Protocol](PLAN.md) · [Outcomes](TABLES.md) · [All contrasts](CASES.md) · [Rewrite](focus/TABLES.md) · [Verification](REPLAY.md)
+[Protocol](PLAN.doc.jsonl) · [Outcomes](TABLES.doc.jsonl) · [All contrasts](CASES.doc.jsonl) · [Rewrite](focus/TABLES.doc.jsonl) · [Verification](REPLAY.doc.jsonl)
 
 The original four-policy screen failed. This separate study changed how evidence is presented while keeping every policy and all enrollment cutoffs. Each narrative describes two subjects. Both questions include the entire report, with only the name in the last sentence changed. Both responses must be right for the pair to count. Every name and position occurs equally often with each answer. The new 216-case independent confirmation was kept outside this repository. Its author supplied only [file commitments](SEALED.sha256) and counts. The [development freeze](https://github.com/clocksmith/gamma/tree/679d57c999484131d02db042c0699c5502d90b74/projects/self_transform/inkling_warp_v11/binding) precedes model evaluation.
 
@@ -22,4 +22,4 @@ The paired lexical classifier completed six of 64 pairs. Changing its input to m
 
 After the lexical comparison, before reading this panel's Inkling predictions, we [froze one further control](https://github.com/clocksmith/gamma/tree/9af53b382fbeefdfc46f436f1cc39136b8a19615/projects/self_transform/inkling_warp_v11/binding/focus). On the same 128 inputs, marking the roles corrected three decisions but broke three others. The unedited Q16 scores remained 71 correct, 36 pairs ordered and eight complete. No policy gained four pairs. The tag effect in the lexical classifier did not carry over.
 
-Both input variants used 13,558 logical tokens. Marking a subject inside the report changed the first differing token within a pair. Prefix sharing consequently saved less work. The two batches processed 2,854 distinct prefix nodes for the original and 4,141 for the rewrite. Prefix construction and model evaluation took about 129 and 196 seconds. This is a sequential diagnostic on a shared CPU. See the [cases and costs](focus/TABLES.md) for all four settings of the text controls, both model passes and changed IDs.
+Both input variants used 13,558 logical tokens. Marking a subject inside the report changed the first differing token within a pair. Prefix sharing consequently saved less work. The two batches processed 2,854 distinct prefix nodes for the original and 4,141 for the rewrite. Prefix construction and model evaluation took about 129 and 196 seconds. This is a sequential diagnostic on a shared CPU. See the [cases and costs](focus/TABLES.doc.jsonl) for all four settings of the text controls, both model passes and changed IDs.

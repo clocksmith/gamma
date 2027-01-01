@@ -1,0 +1,141 @@
+{"type":"document","version":1,"sha256":"c69aaa0496ad5c97c161e0854031d8b462005cb35167f2c890da26cd7916ae24","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Translation Distillation Session Status"}
+{"type":"break"}
+{"type":"field","key":"Last updated","space":" ","value":"2026-03-12 (America/New_York)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Goal"}
+{"type":"break"}
+{"type":"text","text":"Distill `google/translategemma-4b-it` into a Gemma 3 1B student for EN<->ES translation, and determine whether Stage B improves quality relative to Stage A on independent evals."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Canonical Files (Read First)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`RUN_INDEX.md`  "}
+{"type":"text","text":"   Auto-generated index of runs and eval summaries."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"`RUN_COMPARE.md`  "}
+{"type":"text","text":"   Normalized one-row-per-checkpoint comparison across eval2/eval3."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"`<run>/train_summary.json` or `<run>/logs/*.log`  "}
+{"type":"text","text":"   Ground truth for what training inputs/settings a run actually used."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"`<run>/<eval_dir>/compare_eval_summary.json`  "}
+{"type":"text","text":"   BLEU/chrF on specific eval datasets."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Key Run Timeline"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`translategemma4b_es_en_gemma3_1b_full_train1280_20260303_114100`"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Effective train input: `translate_distill_pairs.jsonl` (`1280` rows)."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Historical proof point for this recipe."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Stage A `checkpoint-032000` is near-teacher on external `eval2` and strong on indomain `eval3`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"`translategemma4b_es_en_gemma3_1b_stagebfix02_train1152_kd0p05_trip0_steps4k_20260304_101041`"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Resume bug fix applied before this run."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Stage B continuation from the older Stage A `checkpoint-032000`."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Effective Stage B input: `translate_distill_pairs.train.jsonl` (`1152` rows)."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Best greedy early stop is `stage_b/checkpoint-002000`, but it still stays below the older Stage A baseline."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"`translategemma4b_es_en_gemma3_1b_full_train17532_real1b_20260305_210210`"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Effective train input: `translate_distill_pairs_en_es_2way.train.merged.jsonl` (`17532` rows)."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Canonical metadata now comes from `logs/train_cpu.log` plus normalized eval summaries in `RUN_INDEX.md` and `RUN_COMPARE.md`."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Evaluated checkpoints so far: Stage A `checkpoint-{012000,022000,032000}` and Stage B `checkpoint-002000`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Normalized Checkpoint View"}
+{"type":"break"}
+{"type":"text","text":"All rows below use greedy decode on the same two eval datasets:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`translate_distill_pairs.eval2_wmt13_enes_128.jsonl`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`translate_distill_pairs.eval3_indomain_clean_merged_128.jsonl`"}
+{"type":"break"}
+{"type":"columns","cells":[" run "," checkpoint "," train rows "," eval2 BLEU "," eval2 chrF "," eval3 BLEU "," eval3 chrF "," reading "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "," --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" `full_train1280_20260303_114100` "," `stage_a/checkpoint-032000` "," `1280` "," `26.3488` "," `56.7732` "," `46.9378` "," `70.0786` "," Near-teacher external baseline "]}
+{"type":"row","cells":[" `stagebfix02_train1152_...` "," `stage_b/checkpoint-002000` "," `1152` "," `23.1991` "," `52.6160` "," `44.9824` "," `67.7587` "," Best fixed-resume Stage B on old recipe, still below old Stage A "]}
+{"type":"row","cells":[" `full_train17532_real1b_20260305_210210` "," `stage_a/checkpoint-012000` "," `17532` "," `7.0652` "," `34.9801` "," `86.5173` "," `96.6936` "," Weak external, very strong indomain "]}
+{"type":"row","cells":[" `full_train17532_real1b_20260305_210210` "," `stage_a/checkpoint-022000` "," `17532` "," `5.6350` "," `33.7260` "," `87.1698` "," `97.2928` "," Worse external than 12k, better indomain "]}
+{"type":"row","cells":[" `full_train17532_real1b_20260305_210210` "," `stage_a/checkpoint-032000` "," `17532` "," `6.4642` "," `33.9828` "," `87.4218` "," `97.4243` "," Same split persists through 32k "]}
+{"type":"row","cells":[" `full_train17532_real1b_20260305_210210` "," `stage_b/checkpoint-002000` "," `17532` "," `7.9159` "," `35.6396` "," `87.3266` "," `97.2802` "," Slight external lift vs new Stage A, still far below old baseline "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Current Conclusions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The good Stage A BLEU result is real, but it belongs to the older `1280`-row run, not the newer `17532_real1b` run."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"The newer `17532_real1b` recipe behaves very differently: all checked Stage A and Stage B checkpoints are excellent on indomain `eval3` and poor on external `eval2`."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"The best-known externally generalizing checkpoint is still the old Stage A `checkpoint-032000` from `full_train1280_20260303_114100`."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"On the newer `17532_real1b` run, Stage B `checkpoint-002000` slightly improves external BLEU over Stage A `checkpoint-032000` (`7.9159` vs `6.4642`), but the whole run family remains far below the old external baseline (`26.3488`)."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"The main open question is now recipe shift, not mere checkpoint selection: why did the `17532`-row training path move toward very high indomain scores without preserving external generalization?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Current Shard-Mix Decision"}
+{"type":"break"}
+{"type":"text","text":"The pack search is now stable enough to freeze one Stage A mainline pack mix:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Frozen Stage A mainline packs: `01,02,03,04,06`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Run: `translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1600_bf16_confirm_best5`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Best external checkpoint: `stage_a/checkpoint-002000`"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"`eval2_external`: BLEU `33.3780`, chrF `58.8324`"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"`eval3_indomain_clean`: BLEU `53.0393`, chrF `72.3284`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Same run, later checkpoint:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"`stage_a/checkpoint-004000`"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"`eval2_external`: BLEU `33.0257`, chrF `59.2763`"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"`eval3_indomain_clean`: BLEU `54.0257`, chrF `72.2480`"}
+{"type":"break"}
+{"type":"text","text":"Supporting confirmations:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`best-6` anchor (`01,02,03,04,05,06`) peaked at external BLEU `32.4566`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`best-7` (`01,02,03,04,05,06,08`) peaked at external BLEU `32.8224`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Interpretation:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"the current best external BLEU came from the `5`-pack, not a `6`-pack or `7`-pack"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"future work should improve inside `01,02,03,04,06` before revisiting pack count"}
+{"type":"break"}
+{"type":"text","text":"Operational rule:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Treat `01,02,03,04,06` as the frozen Stage A data mix for the mainline."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Use `checkpoint-002000` as the current external BLEU winner for this mix."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Keep `checkpoint-004000` as a secondary reference because chrF and indomain metrics remain competitive there."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Immediate Next Experiments"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Prune or refine rows inside the frozen `01,02,03,04,06` pack mix."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Run one or more row-pruned variants of the same `5`-pack to test whether the current winner is still slightly diluted."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Focus pruning attention first on packs `04` and `06`."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"`01,02,03` look like the high-value core."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"`04` and `06` help, but only modestly in the pack model, so they are the most likely source of removable weak rows."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Keep Stage B as a separate, small branch from the frozen Stage A winner rather than the default continuation path."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Preferred resume candidate: `translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1600_bf16_confirm_best5/stage_a/checkpoint-002000`"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Keep `RUN_INDEX.md`, `RUN_COMPARE.md`, and CSV outputs as the normalized source of truth after every rerun."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Latest Completed Sweep (2026-03-04)"}
+{"type":"break"}
+{"type":"text","text":"Run:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`python3 projects/distillation/translation/pipeline/run_stage_b_checkpoint_sweep.py ... --hsa-override-gfx-version 11.0.0 --decode greedy`"}
+{"type":"break"}
+{"type":"text","text":"Sweep root:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagebfix02_train1152_kd0p05_trip0_steps4k_20260304_101041/checkpoint_sweep_stagebfix02_greedy`"}
+{"type":"break"}
+{"type":"text","text":"Results (greedy):"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`checkpoint-002000` (best average across eval2+eval3)"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"eval2_external: BLEU 23.1991, chrF 52.6160"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"eval3_indomain_clean: BLEU 44.9824, chrF 67.7587"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"`checkpoint-001000`"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"eval2_external: BLEU 21.2332, chrF 51.7220"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"eval3_indomain_clean: BLEU 46.3200, chrF 69.0042"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"`checkpoint-003000`"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"eval2_external: BLEU 21.7518, chrF 51.2917"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"eval3_indomain_clean: BLEU 43.1380, chrF 65.4203"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"`checkpoint-004000`"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"eval2_external: BLEU 21.2374, chrF 51.1064"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"eval3_indomain_clean: BLEU 43.2251, chrF 66.3185"}
+{"type":"break"}
+{"type":"text","text":"Conclusion from sweep:"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Best Stage B early-stop within this run is `checkpoint-002000`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Even best Stage B checkpoint remains below Stage A checkpoint-032000 baseline on both eval2 and eval3."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Next priority is data-size isolation with same fixed Stage B method: 1152 vs 17532 rows."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Update Protocol (for humans/agents)"}
+{"type":"break"}
+{"type":"text","text":"After every training/eval cycle:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Add/refresh `RUN_INDEX.md` and CSV files via:"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"`python3 projects/distillation/translation/pipeline/build_run_index.py`"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Append concise notes here:"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"what changed,"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"what was measured,"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"conclusion,"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"exact next action."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Never report a metric without linking it to:"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"run name,"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"checkpoint/model path,"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"eval dataset path,"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"decode mode."}

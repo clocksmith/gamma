@@ -159,7 +159,7 @@ print(f"Saved {results['memory_saved_mb']:.1f} MB")
 
 ## Documentation
 
-See [docs/optimization-guide.md](../../docs/optimization-guide.md) for detailed examples and best practices.
+See [docs/optimization-guide.md](../../docs/optimization-guide.doc.jsonl) for detailed examples and best practices.
 
 ## Requirements
 

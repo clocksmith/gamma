@@ -1,0 +1,802 @@
+{"type":"document","version":1,"sha256":"1b80ed5dee6c9d9dfb1363d063122aec04ad00db101902baf269807c6315287f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Structural-Cognitive Context Mixing: A Recomputable Sidecar Lens for Lossless Wikipedia Compression"}
+{"type":"break"}
+{"type":"text","text":"**Document type:** paper-style design thesis"}
+{"type":"break"}
+{"type":"text","text":"**Companion implementation roadmap:** [FX2_SC.md](FX2_SC.md)"}
+{"type":"break"}
+{"type":"text","text":"**Corpus:** `enwik9`, the first \\(10^9\\) bytes of the English Wikipedia XML dump"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Abstract"}
+{"type":"break"}
+{"type":"text","text":"Lossless compression of the 1 GB `enwik9` corpus is a benchmark for practical"}
+{"type":"field","key":"sequence modeling under a strict accounting rule","space":" ","value":"the score \\(S\\) is the sum of"}
+{"type":"text","text":"compressed payload bytes and counted decoder bytes. Mature context-mixing"}
+{"type":"text","text":"systems already exploit deep byte histories, word contexts, match models,"}
+{"type":"text","text":"adaptive probability maps, and online-learned mixing weights. Their remaining"}
+{"type":"text","text":"weakness is not lack of generic sequence capacity; it is that Wikipedia's"}
+{"type":"text","text":"schema, template, table, citation, and entity structure is only inferred"}
+{"type":"text","text":"indirectly from the byte stream."}
+{"type":"break"}
+{"type":"text","text":"This paper defines Structural-Cognitive Context Mixing, abbreviated FX2-SC, as"}
+{"type":"text","text":"a non-destructive sidecar architecture for exploiting that structure. FX2-SC"}
+{"type":"text","text":"preserves the raw byte stream exactly and runs a deterministic parser in"}
+{"type":"text","text":"parallel with the encoder and decoder. The parser emits recomputable structural"}
+{"type":"text","text":"coordinates at each byte position. These coordinates are not serialized into"}
+{"type":"text","text":"the archive. They are used as sparse context keys, calibration gates, and"}
+{"type":"text","text":"bounded recurrent selectors for an existing context-mixing backend."}
+{"type":"break"}
+{"type":"text","text":"The proposed contribution is architectural rather than primitive. FX2-SC does"}
+{"type":"text","text":"not introduce a new entropy coder, nor does it replace arithmetic coding,"}
+{"type":"text","text":"context mixing, Prediction by Partial Matching (PPM), or match coding. It"}
+{"type":"text","text":"instead formalizes a topology that couples syntax-directed compression,"}
+{"type":"text","text":"sidecar state reconstruction, gated secondary symbol estimation, fixed-point"}
+{"type":"text","text":"online adaptation, and lossless rate accounting without shattering the"}
+{"type":"text","text":"historical byte context used by high-order mixers."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Problem Statement"}
+{"type":"break"}
+{"type":"text","text":"Let the input corpus be a byte sequence"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"B = (b_1, b_2, \\ldots, b_N), \\qquad b_t \\in \\mathcal{A}, \\quad"}
+{"type":"text","text":"\\mathcal{A} = \\{0,1,\\ldots,255\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The Hutter-style score is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"S = L_{\\text{archive}} + |D_{\\text{decoder}}|,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where \\(L_{\\text{archive}}\\) is the compressed payload size and"}
+{"type":"text","text":"\\(|D_{\\text{decoder}}|\\) is the counted decoder footprint. A structural feature"}
+{"type":"text","text":"is useful only if its archive-byte reduction exceeds its counted decoder growth:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\Delta S ="}
+{"type":"text","text":"(L_{\\text{baseline}} - L_{\\text{experiment}})"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"(|D_{\\text{experiment}}| - |D_{\\text{baseline}}|) > 0."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The engineering challenge is that Wikipedia has strong structure, but many"}
+{"type":"text","text":"obvious transforms damage the exact evidence that context mixers use. Physical"}
+{"type":"text","text":"stream splitting can isolate XML fields, titles, prose, timestamps, and"}
+{"type":"text","text":"templates into cleaner local streams. That helps some dictionary and LZMA-style"}
+{"type":"text","text":"backends. For context mixers, however, it can remove mutual information between"}
+{"type":"text","text":"neighboring byte regimes. A `<timestamp>` tag predicts digits; a template pipe"}
+{"type":"text","text":"predicts argument syntax; a title field predicts later body text. Splitting"}
+{"type":"text","text":"these signals into separate files can starve the mixer of useful cross-stream"}
+{"type":"text","text":"evidence."}
+{"type":"break"}
+{"type":"text","text":"FX2-SC therefore imposes the following constraint:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\text{The byte history observed by the backend is never rewritten.}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The compressor may parse structure. It may not mutate the primary stream unless"}
+{"type":"text","text":"a separate lossless rate ledger proves that an explicit event representation"}
+{"type":"text","text":"pays for all metadata and recovery costs."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Architectural Thesis"}
+{"type":"break"}
+{"type":"text","text":"At position \\(t\\), the ordinary compression history is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\mathcal{H}_t = (b_1, b_2, \\ldots, b_{t-1})."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"FX2-SC defines a deterministic parser \\(\\mathcal{P}\\) over already-decoded"}
+{"type":"text","text":"history:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\mathbf{D}_t = \\mathcal{P}(\\mathcal{H}_t)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The sidecar state \\(\\mathbf{D}_t\\) may include structural axes such as"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\mathbf{D}_t ="}
+{"type":"text","text":"\\begin{bmatrix}"}
+{"type":"text","text":"D_{\\text{spatial}} \\\\"}
+{"type":"text","text":"D_{\\text{syntax}} \\\\"}
+{"type":"text","text":"D_{\\text{schema}} \\\\"}
+{"type":"text","text":"D_{\\text{semantic}} \\\\"}
+{"type":"text","text":"D_{\\text{trajectory}}"}
+{"type":"text","text":"\\end{bmatrix}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"These axes describe where the byte occurs in the Wikipedia rendering process:"}
+{"type":"text","text":"page kind, namespace, template identity, argument index, table coordinate, XML"}
+{"type":"text","text":"field, title-token recurrence, citation-anchor rank, URL state, numeric class,"}
+{"type":"text","text":"and a small recurrent trajectory bucket."}
+{"type":"break"}
+{"type":"text","text":"The critical property is recomputability:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\mathbf{D}_t^{\\text{encoder}} = \\mathbf{D}_t^{\\text{decoder}}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"because both sides derive \\(\\mathbf{D}_t\\) from the same decoded prefix"}
+{"type":"text","text":"\\(\\mathcal{H}_t\\). No sidecar stream is transmitted."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Sparse Context Projection"}
+{"type":"break"}
+{"type":"text","text":"The first implementation target is a schema coordinate derived from existing"}
+{"type":"text","text":"sidecar fields. A compact key is formed by bit-packing structural state:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"K_t ="}
+{"type":"text","text":"(D_{\\text{schema}} \\ll 16)"}
+{"type":"text","text":"\\oplus ((D_{\\text{semantic}} \\ \\&\\ 15) \\ll 8)"}
+{"type":"text","text":"\\oplus (D_{\\text{syntax}} \\ \\&\\ 15)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For the concrete template ablation:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"K_{\\text{template}} ="}
+{"type":"text","text":"(\\texttt{side\\_template\\_hash} \\ll 16)"}
+{"type":"text","text":"\\oplus ((\\texttt{side\\_template\\_arg} \\ \\&\\ 15) \\ll 8)"}
+{"type":"text","text":"\\oplus (\\texttt{side\\_slot} \\ \\&\\ 15)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The low-order buckets are deliberately bounded. A sparse context is useful only"}
+{"type":"text","text":"if it clusters examples. If argument or slot state explodes into a high-cardinal"}
+{"type":"text","text":"coordinate, the map disperses statistics and becomes noise."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Coordinate-Gated Context Mixing"}
+{"type":"break"}
+{"type":"text","text":"Context mixers operate at the bit level. Let \\(y_t \\in \\{0,1\\}\\) be the current"}
+{"type":"text","text":"target bit. Model \\(i\\) emits"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"p_{t,i} = P_i(y_t = 1 \\mid \\mathcal{H}_t)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The probability is mapped into logit space:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"x_{t,i} = \\operatorname{stretch}(p_{t,i})"}
+{"type":"text","text":"= \\log \\frac{p_{t,i}}{1 - p_{t,i}}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The sidecar key \\(K_t\\) contributes an additional probability estimate. A"}
+{"type":"text","text":"simple count-form model is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"P_{\\text{sidecar}}(y_t = 1 \\mid K_t)"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\frac{C(K_t,1) + \\frac{1}{2}}"}
+{"type":"text","text":"     {C(K_t,0) + C(K_t,1) + 1}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The mixed logit is then"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\hat{L}_t ="}
+{"type":"text","text":"\\sum_{i=1}^{M} w_{t,i} x_{t,i}"}
+{"type":"item","indent":"","marker":"+","space":" ","text":"w_{t,\\text{sidecar}}"}
+{"type":"text","text":"  \\operatorname{stretch}(P_{\\text{sidecar}}(y_t = 1 \\mid K_t))."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The final bit probability is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"P_{\\text{mix}}(y_t = 1) ="}
+{"type":"text","text":"\\sigma(\\hat{L}_t)"}
+{"type":"text","text":"= \\frac{1}{1 + e^{-\\hat{L}_t}}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Online adaptation minimizes local binary cross-entropy. In the floating-point"}
+{"type":"text","text":"idealization:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\mathbf{w}_{t+1}"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\mathbf{w}_{t}"}
+{"type":"item","indent":"","marker":"+","space":" ","text":"\\eta (y_t - P_{\\text{mix}}(y_t = 1)) \\mathbf{x}_t."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For a Hutter-grade implementation, the actual update must be fixed-point and"}
+{"type":"text","text":"bounded:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\mathbf{w}_{t+1}"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\Pi\\left("}
+{"type":"text","text":"\\mathbf{w}_{t}"}
+{"type":"item","indent":"","marker":"+","space":" ","text":"\\eta (y_t - P_{\\text{mix}}(y_t = 1)) \\mathbf{x}_t"}
+{"type":"text","text":"\\right),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"with element-wise clipping"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\Pi(w_i) = \\max(-M_{\\text{clip}}, \\min(M_{\\text{clip}}, w_i))."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"This prevents high-frequency structural keys from driving mixer weights into"}
+{"type":"text","text":"overflow or saturating adjacent low-frequency contexts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Gated Secondary Symbol Estimation"}
+{"type":"break"}
+{"type":"text","text":"Secondary Symbol Estimation (SSE) is a nonlinear calibration stage used by"}
+{"type":"text","text":"high-performance compressors to correct biased probability estimates. FX2-SC"}
+{"type":"text","text":"extends the sidecar from the primary mixer into the calibration layer:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"P_{\\text{sse}}(y_t = 1)"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\operatorname{SSE}(P_{\\text{mix}}(y_t = 1), K_t)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The value \\(K_t\\) gates a local remapping table. The table updates online after"}
+{"type":"text","text":"the true bit is known, allowing structural contexts to correct systematic"}
+{"type":"text","text":"errors without forcing the main mixer to relearn every boundary behavior."}
+{"type":"break"}
+{"type":"text","text":"Examples:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"inside a numeric template field, the primary mixer may over-predict spaces;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at a template-to-prose boundary, it may over-predict markup;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"inside a URL, it may under-predict punctuation such as `/`, `?`, `&`, and `=`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"inside an XML timestamp, it may under-predict fixed separator positions."}
+{"type":"break"}
+{"type":"text","text":"Sidecar-gated SSE is therefore a natural integration point for FX2-SC because"}
+{"type":"text","text":"the sidecar coordinate is not only a predictive feature; it is also a"}
+{"type":"text","text":"calibration coordinate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"6. Soft Schema Biasing"}
+{"type":"break"}
+{"type":"text","text":"Hard masks are invalid for noisy Wikipedia source. A field that appears numeric"}
+{"type":"text","text":"can contain references, ranges, words, HTML entities, comments, malformed"}
+{"type":"text","text":"syntax, or editor-specific annotations. Assigning zero probability to any byte"}
+{"type":"text","text":"risks arithmetic-coder failure."}
+{"type":"break"}
+{"type":"text","text":"FX2-SC allows soft schema biasing. One safe form mixes the backend's native"}
+{"type":"text","text":"probability with a schema prior:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"P_{\\text{safe}}(b \\mid s)"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\lambda P_{\\text{raw}}(b)"}
+{"type":"item","indent":"","marker":"+","space":" ","text":"(1-\\lambda) P_{\\text{schema}}(b \\mid s),"}
+{"type":"text","text":"\\qquad 0 < \\lambda \\le 1."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Another safe form allocates an explicit uniform floor:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"P_{\\text{safe}}(b \\mid s)"}
+{"type":"text","text":"="}
+{"type":"text","text":"(1-\\epsilon) P_{\\text{schema}}(b \\mid s)"}
+{"type":"item","indent":"","marker":"+","space":" ","text":"\\epsilon \\frac{1}{256}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"If the schema assigns zero probability to an anomalous byte, then"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"P_{\\text{safe}}(b \\mid s) \\ge \\frac{\\epsilon}{256}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The maximum anomalous-byte code length is therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"-\\log_2 P_{\\text{safe}}(b \\mid s)"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"-\\log_2 \\frac{\\epsilon}{256}"}
+{"type":"text","text":"="}
+{"type":"text","text":"8 - \\log_2 \\epsilon."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For \\(\\epsilon = 0.01\\), this ceiling is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"8 - \\log_2(0.01) = 14.643856 \\text{ bits}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"field","key":"The conclusion is operational","space":" ","value":"malformed syntax becomes expensive, not"}
+{"type":"text","text":"impossible."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"7. Fixed-Point Trajectory Selector"}
+{"type":"break"}
+{"type":"text","text":"FX2-SC may use a small recurrent state to summarize broad document trajectory,"}
+{"type":"text","text":"but this state must not become a dense neural byte predictor. Its job is to"}
+{"type":"text","text":"gate existing sparse context families."}
+{"type":"break"}
+{"type":"text","text":"Let the hidden state be"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\mathbf{h}_t \\in \\mathbb{Z}^K."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"A deterministic integer recurrence can be written as"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\mathbf{h}_t ="}
+{"type":"text","text":"(\\mathbf{A}\\mathbf{h}_{t-1} + \\mathbf{B}\\mathbf{D}_t)"}
+{"type":"text","text":"\\bmod 2^{16},"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where \\(\\mathbf{A}\\) and \\(\\mathbf{B}\\) are fixed integer matrices generated"}
+{"type":"text","text":"from a deterministic seed."}
+{"type":"break"}
+{"type":"text","text":"The C++ implementation must avoid signed overflow. State variables should use"}
+{"type":"text","text":"fixed-width unsigned types and explicit masks:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"cpp"}
+{"type":"code","text":"uint32_t acc = uint32_t(a) * uint32_t(prev)"}
+{"type":"code","text":"             + uint32_t(b) * uint32_t(coord);"}
+{"type":"code","text":"uint16_t next = uint16_t(acc & 0xFFFFu);"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The trajectory is reduced to a tiny gate:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\gamma_t = \\operatorname{bucket}(\\|\\mathbf{h}_t\\|) \\ \\&\\ 7,"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"\\gamma_t \\in \\{0,\\ldots,7\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Example gates:"}
+{"type":"break"}
+{"type":"columns","cells":[" \\(\\gamma_t\\) "," Interpretation "," Contexts to favor "]}
+{"type":"alignment","cells":["---:","---","---"]}
+{"type":"row","cells":[" 0 "," neutral prose "," word/byte contexts "]}
+{"type":"row","cells":[" 1 "," list or table rhythm "," table column contexts "]}
+{"type":"row","cells":[" 2 "," citation-heavy prose "," ref-name and URL contexts "]}
+{"type":"row","cells":[" 3 "," template boilerplate "," template hash and slot contexts "]}
+{"type":"row","cells":[" 4 "," entity-dense article "," title/link/entity contexts "]}
+{"type":"row","cells":[" 5 "," numeric/date sequence "," numeric and timestamp contexts "]}
+{"type":"row","cells":[" 6 "," category or link listing "," category/link contexts "]}
+{"type":"row","cells":[" 7 "," mixed or unknown "," neutral fallback "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"8. Local Entropy Traps In Wikipedia"}
+{"type":"break"}
+{"type":"text","text":"FX2-SC targets several localized structures that generic byte models learn only"}
+{"type":"text","text":"after repeated exposure."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"8.1 Table Coordinates"}
+{"type":"break"}
+{"type":"text","text":"MediaWiki tables often preserve column-local type:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"| 1995 || United Kingdom || 58,000,000"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Column 0 may be year-like, column 1 entity-like, and column 2 numeric-like."}
+{"type":"text","text":"Useful payload:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"side_table_depth"}
+{"type":"code","text":"side_table_col"}
+{"type":"code","text":"side_cell_class"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The parser must include a truncation guard:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"if previous_byte == '|' and current_byte == '-':"}
+{"type":"code","text":"    side_table_col = 0"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The same reset policy applies at table close, page boundary, and file/asset"}
+{"type":"text","text":"boundaries. This prevents one malformed row from poisoning downstream"}
+{"type":"text","text":"coordinates."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"8.2 Title-To-Body Priming"}
+{"type":"break"}
+{"type":"text","text":"At page start, the parser hashes a small set of title tokens. During body text,"}
+{"type":"text","text":"it exposes whether the current word prefix matches one of them:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"side_title_prefix_flag"}
+{"type":"code","text":"side_title_prefix_rank"}
+{"type":"code","text":"side_title_prefix_len_bucket"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This captures the fact that the page title is likely to recur in prose,"}
+{"type":"text","text":"links, categories, and references."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"8.3 Namespace Partitioning"}
+{"type":"break"}
+{"type":"text","text":"Mainspace articles, category pages, template pages, file pages, user pages, and"}
+{"type":"text","text":"talk pages have different byte distributions. Namespace and page-kind state are"}
+{"type":"text","text":"cheap persistent priors:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"side_namespace_id"}
+{"type":"code","text":"side_page_kind"}
+{"type":"code","text":"side_category_state"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"8.4 Numeric Successor Tracking"}
+{"type":"break"}
+{"type":"text","text":"Chronological tables and lists often contain arithmetic progressions:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"1991, 1992, 1993"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Payload:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"side_numeric_successor_flag"}
+{"type":"code","text":"side_numeric_delta_bucket"}
+{"type":"code","text":"side_digit_position_bucket"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This must be a soft context. It may suggest the next digit pattern; it must not"}
+{"type":"text","text":"force one."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"8.5 Citation Anchor Chains"}
+{"type":"break"}
+{"type":"text","text":"Wikipedia reference names are arbitrary but page-local:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"<ref name=\"smith2004\">...</ref>"}
+{"type":"code","text":"<ref name=\"smith2004\" />"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A bounded move-to-front queue can expose recurrence:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"side_ref_name_mtf_rank"}
+{"type":"code","text":"side_ref_prefix_len_bucket"}
+{"type":"code","text":"side_ref_context_active"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"8.6 XML Metadata And ISO Timestamps"}
+{"type":"break"}
+{"type":"text","text":"Revision headers contain constrained metadata such as timestamps and numeric"}
+{"type":"text","text":"contributor identifiers:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"2026-06-06T15:00:00Z"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Payload:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"side_xml_timestamp_flag"}
+{"type":"code","text":"side_timestamp_char_index"}
+{"type":"code","text":"side_xml_numeric_field_flag"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Inside a verified `<timestamp>` block, fixed character positions strongly"}
+{"type":"text","text":"predict separators. Index 4 is `-`, index 7 is `-`, index 10 is `T`, and later"}
+{"type":"text","text":"positions are colon or terminal-marker candidates depending on the observed"}
+{"type":"text","text":"format. This is a metadata model, not a general natural-language date parser."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"9. Lossless Rate Ledger"}
+{"type":"break"}
+{"type":"text","text":"For a custom backend, structural transforms should be selected by exact rate"}
+{"type":"text","text":"accounting rather than global heuristics. For a span \\(\\mathcal{T}\\), define:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\operatorname{mode}^*"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\arg\\min_{\\mathcal{M} \\in \\{\\text{Literal}, \\text{Macro}, \\text{Copy}\\}}"}
+{"type":"text","text":"J_{\\mathcal{M}}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Candidate costs:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"J_{\\text{Literal}}"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\sum_{b \\in \\mathcal{T}}"}
+{"type":"text","text":"-\\log_2 P_{\\text{mix}}(b \\mid \\mathcal{M}_{\\text{native}}),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"J_{\\text{Macro}}"}
+{"type":"text","text":"="}
+{"type":"text","text":"R_{\\text{pointer}} + R_{\\text{args}}"}
+{"type":"text","text":"+"}
+{"type":"text","text":"\\sum_{b \\in \\mathcal{T}}"}
+{"type":"text","text":"-\\log_2 P_{\\text{mask}}(b \\mid \\mathbf{D}_t),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"J_{\\text{Copy}}"}
+{"type":"text","text":"="}
+{"type":"text","text":"R_{\\text{offset}} + R_{\\text{length}}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"This is not lossy rate-distortion optimization. There is no distortion term."}
+{"type":"text","text":"It is a lossless rate ledger over alternative reversible encodings. For the"}
+{"type":"text","text":"cmix-sidecar lane, the near-term form is not explicit macro selection; it is"}
+{"type":"text","text":"sidecar context injection. Explicit events belong in a custom backend until"}
+{"type":"text","text":"they prove their metadata cost."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"10. Reordering And Permutation Cost"}
+{"type":"break"}
+{"type":"text","text":"Article sorting can improve locality, but it is not free. If \\(M\\) independent"}
+{"type":"text","text":"page frames are reordered arbitrarily, the decoder must recover one of \\(M!\\)"}
+{"type":"text","text":"possible permutations."}
+{"type":"break"}
+{"type":"text","text":"The information floor is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"L_{\\text{perm}} ="}
+{"type":"text","text":"\\lceil \\log_2(M!) \\rceil."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"By Stirling approximation,"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"L_{\\text{perm}}"}
+{"type":"text","text":"\\approx"}
+{"type":"text","text":"\\left\\lceil"}
+{"type":"text","text":"M\\log_2\\left(\\frac{M}{e}\\right)"}
+{"type":"item","indent":"","marker":"+","space":" ","text":"\\frac{1}{2}\\log_2(2\\pi M)"}
+{"type":"text","text":"\\right\\rceil"}
+{"type":"text","text":"\\quad \\text{bits}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Any geometry-sort experiment must charge this cost to either the archive or"}
+{"type":"text","text":"counted decoder assets unless the inverse order is derived deterministically"}
+{"type":"text","text":"from data already available during decompression. A sort that omits this ledger"}
+{"type":"text","text":"is an invalid compression claim."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"11. DOPPLER-REPLOID Software Boundary"}
+{"type":"break"}
+{"type":"text","text":"FX2-SC can be named as two mutually gated implementation layers:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"DOPPLER:"}
+{"type":"code","text":"Deterministic Out-of-band Parallel Predictor Linking Entropy to REPLOID"}
+{"type":"code","text":""}
+{"type":"code","text":"REPLOID:"}
+{"type":"code","text":"Reversible Entity-gated Predictive Lens Optimizing Intermediate DOPPLER"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"DOPPLER is the streaming predictor boundary. It lives conceptually at the"}
+{"type":"text","text":"`predictor.cpp` layer: it receives recomputed sidecar coordinates, packs them"}
+{"type":"text","text":"into sparse keys, and routes them through `Indirect`-style predictor maps or"}
+{"type":"text","text":"SSE calibration tables."}
+{"type":"break"}
+{"type":"text","text":"REPLOID is the symbolic observer boundary. It lives conceptually at the"}
+{"type":"text","text":"`context-manager.cpp` layer: it parses already-decoded bytes, maintains bounded"}
+{"type":"text","text":"page-local memories, updates fixed-point trajectory state, and exposes the"}
+{"type":"text","text":"current structural matrix to DOPPLER."}
+{"type":"break"}
+{"type":"text","text":"The closed loop is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"raw byte history"}
+{"type":"code","text":"    -> REPLOID symbolic lens"}
+{"type":"code","text":"    -> DOPPLER sparse predictor activation"}
+{"type":"code","text":"    -> context mixer / SSE / arithmetic coder"}
+{"type":"code","text":"    -> decoded byte history"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"11.1 DOPPLER Interface"}
+{"type":"break"}
+{"type":"text","text":"The DOPPLER boundary can be represented by a compact coordinate structure:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"cpp"}
+{"type":"code","text":"struct DopplerCoordinates {"}
+{"type":"code","text":"    uint32_t template_hash;"}
+{"type":"code","text":"    uint8_t template_arg;"}
+{"type":"code","text":"    uint8_t slot_kind;"}
+{"type":"code","text":"    uint8_t table_column;"}
+{"type":"code","text":"    uint8_t xml_field;"}
+{"type":"code","text":"};"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The corresponding context key is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"cpp"}
+{"type":"code","text":"uint64_t K ="}
+{"type":"code","text":"    (uint64_t(coords.template_hash) << 32)"}
+{"type":"code","text":"  ^ (uint64_t(coords.template_arg & 15) << 28)"}
+{"type":"code","text":"  ^ (uint64_t(coords.slot_kind & 7) << 24)"}
+{"type":"code","text":"  ^ (uint64_t(coords.table_column & 15) << 20)"}
+{"type":"code","text":"  ^ (uint64_t(coords.xml_field & 15) << 16)"}
+{"type":"code","text":"  ^ uint64_t(trajectory & 7);"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The mask widths are part of the statistical design. They keep low-order"}
+{"type":"text","text":"coordinates dense enough to train while leaving the high-order template hash"}
+{"type":"text","text":"available for schema identity."}
+{"type":"break"}
+{"type":"text","text":"A trajectory gate prevents context dilution:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"cpp"}
+{"type":"code","text":"static const uint8_t kGate[8] = {"}
+{"type":"code","text":"    0b00000001, // neutral prose"}
+{"type":"code","text":"    0b00000110, // markup and template states"}
+{"type":"code","text":"    0b00001000, // table states"}
+{"type":"code","text":"    0b00000010, // URL and reference states"}
+{"type":"code","text":"    0b00000000, // reserved"}
+{"type":"code","text":"    0b00000000, // reserved"}
+{"type":"code","text":"    0b00000000, // reserved"}
+{"type":"code","text":"    0b00000001  // fallback"}
+{"type":"code","text":"};"}
+{"type":"code","text":""}
+{"type":"code","text":"bool active = (kGate[trajectory & 7] & (1u << (slot_kind & 7))) != 0;"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"If `active` is false, the DOPPLER context family is skipped for that byte or"}
+{"type":"text","text":"bit. This preserves the capacity of the raw sequence models in regimes where"}
+{"type":"text","text":"the structural coordinate is not expected to help."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"11.2 REPLOID Lens"}
+{"type":"break"}
+{"type":"text","text":"REPLOID maintains the symbolic state that DOPPLER consumes. A minimal boundary"}
+{"type":"text","text":"is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"cpp"}
+{"type":"code","text":"class ReploidLens {"}
+{"type":"code","text":"public:"}
+{"type":"code","text":"    void ProcessByte(uint8_t byte);"}
+{"type":"code","text":"    DopplerCoordinates Coordinates() const;"}
+{"type":"code","text":"    uint8_t Trajectory() const;"}
+{"type":"code","text":""}
+{"type":"code","text":"private:"}
+{"type":"code","text":"    uint16_t ssm_state_[8];"}
+{"type":"code","text":"    uint8_t trajectory_;"}
+{"type":"code","text":"    // Bounded page-local queues for titles, links, refs, and entities."}
+{"type":"code","text":"};"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The fixed-point update must use explicit unsigned modular arithmetic:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"cpp"}
+{"type":"code","text":"uint32_t acc = uint32_t(input) * uint32_t(i + 1)"}
+{"type":"code","text":"             + uint32_t(ssm_state_[i]) * 3u;"}
+{"type":"code","text":"uint16_t update = uint16_t(acc & 0xFFFFu);"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"No signed overflow is permitted. REPLOID must be deterministic under GCC,"}
+{"type":"text","text":"Clang, MSVC, x86_64, and ARM64 if the same decoded byte prefix is supplied."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"11.3 Gated Probability Mixture"}
+{"type":"break"}
+{"type":"text","text":"Let \\(P_{\\text{raw}}(y_t = 1 \\mid \\mathcal{H}_t)\\) be the probability emitted"}
+{"type":"text","text":"by the ordinary predictor ensemble. Let \\(P_{\\text{DOPPLER}}(y_t = 1 \\mid K_t)\\)"}
+{"type":"text","text":"be the probability from the active sparse structural key. Let"}
+{"type":"text","text":"\\(\\gamma_t \\in \\{0,\\ldots,7\\}\\) be the REPLOID trajectory bucket."}
+{"type":"break"}
+{"type":"text","text":"The gate can be written as"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"P_{\\text{mix}}(y_t = 1)"}
+{"type":"text","text":"="}
+{"type":"text","text":"(1-\\lambda_{\\gamma_t})"}
+{"type":"text","text":"P_{\\text{raw}}(y_t = 1 \\mid \\mathcal{H}_t)"}
+{"type":"text","text":"+"}
+{"type":"text","text":"\\lambda_{\\gamma_t}"}
+{"type":"text","text":"P_{\\text{DOPPLER}}(y_t = 1 \\mid K_t),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where \\(\\lambda_{\\gamma_t} \\in [0,1]\\). A structured regime such as template,"}
+{"type":"text","text":"table, URL, or timestamp state may raise \\(\\lambda_{\\gamma_t}\\). Noisy prose may"}
+{"type":"text","text":"lower it toward zero."}
+{"type":"break"}
+{"type":"text","text":"In a cmix-style backend, this interpolation can be implemented directly,"}
+{"type":"text","text":"through mixer weights, through sidecar-gated SSE tables, or by choosing whether"}
+{"type":"text","text":"to activate a sidecar `Indirect` family for the current bit. The ablation should"}
+{"type":"text","text":"test those choices separately."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"11.4 Verification Ledger"}
+{"type":"break"}
+{"type":"text","text":"DOPPLER-REPLOID variants must be tested as isolated compile variants. The"}
+{"type":"text","text":"minimum ledger is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"control_archive_bytes"}
+{"type":"code","text":"experiment_archive_bytes"}
+{"type":"code","text":"control_decoder_bytes"}
+{"type":"code","text":"experiment_decoder_bytes"}
+{"type":"code","text":"archive_delta = control_archive_bytes - experiment_archive_bytes"}
+{"type":"code","text":"program_delta = experiment_decoder_bytes - control_decoder_bytes"}
+{"type":"code","text":"score_delta = archive_delta - program_delta"}
+{"type":"code","text":"roundtrip_ok"}
+{"type":"code","text":"input_hash"}
+{"type":"code","text":"archive_hash"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The pass condition is:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\Delta S > 0"}
+{"type":"text","text":"\\quad \\land \\quad"}
+{"type":"text","text":"\\texttt{roundtrip\\_ok} = \\texttt{true}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The verification script should use the same input bytes, compare decoded output"}
+{"type":"text","text":"with the original input, and report both archive and counted decoder sizes. The"}
+{"type":"text","text":"script is part of the empirical harness, not evidence by itself."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"12. Prior Art And Novelty"}
+{"type":"break"}
+{"type":"text","text":"FX2-SC is best described as an architectural synthesis. Its components have"}
+{"type":"text","text":"clear precedents:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"XMLPPM and XMill established syntax-directed compression for structured"}
+{"type":"text","text":"  documents."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"PPM escape mechanisms and Lidstone-style smoothing established nonzero"}
+{"type":"text","text":"  probability floors."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"PAQ, cmix, and fx2-style compressors established high-order context mixing,"}
+{"type":"text","text":"  online model weighting, SSE, and arithmetic coding."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"NNCP-style neural compressors established synchronized online learning from"}
+{"type":"text","text":"  decoded history."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Count-Min Sketch established compact streaming frequency estimation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Video-codec rate selection established explicit rate-ledger thinking for"}
+{"type":"text","text":"  competing representations."}
+{"type":"break"}
+{"type":"text","text":"The specific FX2-SC contributions are:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"A continuous-stream sidecar lens that preserves byte history while exposing"}
+{"type":"text","text":"   schema state."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Sparse structural coordinates for template, table, title, reference,"}
+{"type":"text","text":"   namespace, URL, numeric, and XML metadata regimes."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Sidecar-gated SSE calibration rather than only primary-mixer feature"}
+{"type":"text","text":"   injection."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Bounded fixed-point recurrent trajectory selection instead of dense neural"}
+{"type":"text","text":"   byte logits."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"A falsification protocol requiring each context to pass the \\(S\\)-ledger"}
+{"type":"text","text":"   with exact roundtrip."}
+{"type":"break"}
+{"type":"text","text":"Thus FX2-SC is not a new entropy coder. It is a Hutter-specific compression"}
+{"type":"text","text":"system topology for using recomputable Wikipedia structure without destroying"}
+{"type":"text","text":"the evidence that context mixers already exploit."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"12.1 Current Repository Mapping"}
+{"type":"break"}
+{"type":"text","text":"The current repository separates proof-bearing implementation from research"}
+{"type":"text","text":"supporting machinery:"}
+{"type":"break"}
+{"type":"columns","cells":[" Item "," Repository role "," Final-archive role "]}
+{"type":"alignment","cells":["---","---","---"]}
+{"type":"row","cells":[" `cmix21` memory shaping "," Active target lane for archive slope and admissibility. "," Direct candidate substrate if it survives `1G` and official accounting. "]}
+{"type":"row","cells":[" FX2-SC residual/SSE compiler "," Structural patch lane for tiny causal corrections. "," Possible add-on only if exact shadow coding proves positive MDL. "]}
+{"type":"row","cells":[" Causal schema trie / seed dictionary "," Research lane for history-derived structural priors. "," Possible add-on only with bounded state and no uncounted dictionary. "]}
+{"type":"row","cells":[" Embedding-teacher ordering "," Offline discovery lane for semantic clusters and deterministic keys. "," No shipped model unless counted savings exceed model bytes. "]}
+{"type":"row","cells":[" Functional tensor descriptors and runtime manifests "," Model/runtime research in other repositories. "," Not part of the `enwik9` decompressor unless distilled to tiny counted rules. "]}
+{"type":"break"}
+{"type":"text","text":"This keeps the novelty claim narrow. FX2-SC does not assert that external"}
+{"type":"text","text":"embedding models, distributed runtimes, or physics-style ledgers are part of a"}
+{"type":"text","text":"valid Hutter submission. They are useful only when they produce a small,"}
+{"type":"text","text":"deterministic rule that improves exact compressed bytes after all costs are"}
+{"type":"text","text":"counted."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"13. Empirical Rollout"}
+{"type":"break"}
+{"type":"text","text":"The paper version intentionally does not claim measured wins for unrun"}
+{"type":"text","text":"features. The companion roadmap in [FX2_SC.md](FX2_SC.md) defines pass/kill"}
+{"type":"text","text":"gates. The execution order is:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Schema baseline: template hash, argument index, field, slot."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Soft symbol reduction: URL, numeric, timestamp, date, and table class."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Lexical priming: title tokens, citation MTF, link/entity recency."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Namespace and page-kind partitioning."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Active geometry as stream-order context."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Reversible geometry sorting only with permutation accounting."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Role-specific copy hints."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"Shallow grammar in stable prose spans."}
+{"type":"item","indent":"","marker":"9.","space":" ","text":"Bounded fixed-point SSM gating."}
+{"type":"item","indent":"","marker":"10.","space":" ","text":"Custom backend event tests for explicit macro and copy paths."}
+{"type":"break"}
+{"type":"text","text":"Each phase must report:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\Delta S ="}
+{"type":"text","text":"(L_{\\text{baseline}} - L_{\\text{experiment}})"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"(|D_{\\text{experiment}}| - |D_{\\text{baseline}}|),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"plus input hash, archive hash, counted program bytes, and `roundtrip_ok`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"References"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Cheney, J. XMLPPM: XML Compression using PPM."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Liefke, H. and Suciu, D. XMill: an Efficient Compressor for XML Data."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Mahoney, M. Adaptive Weighing of Context Models for Lossless Data Compression."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Knoll, B. cmix lossless data compression program family."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Bellard, F. NNCP-style neural lossless text compression."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Cormode, G. and Muthukrishnan, S. Count-Min Sketch frequency estimation."}

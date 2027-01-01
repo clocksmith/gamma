@@ -1,0 +1,76 @@
+{"type":"document","version":1,"sha256":"665cad1030685d4300f82b7b56817b1e4e0f477e4fc6aea3e5e953ad4c2d67b8","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CMIX-obias PPM0 Disk Joint q0 v3 Contract"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Purpose"}
+{"type":"break"}
+{"type":"text","text":"This is a zero-credit infrastructure experiment. It tests whether forcing the"}
+{"type":"text","text":"existing file-backed PPM mapping out of resident memory preserves the exact"}
+{"type":"text","text":"arithmetic payload while using non-memory-backed scratch and satisfying the"}
+{"type":"text","text":"resource, inverse, repeat, package, and cleanup boundaries on the opening"}
+{"type":"text","text":"250,000-byte population."}
+{"type":"break"}
+{"type":"text","text":"It does not test a compression improvement and cannot earn objective savings."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen arms"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`P`: clean matched source build using the parent PPM residency policy."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`N`: matched source build with `CMIX_PPMD_RSS_BUDGET_MB=0ULL`."}
+{"type":"break"}
+{"type":"text","text":"Both arms use the same source revision, corpus prefix, preprocessing,"}
+{"type":"text","text":"probability model, arithmetic coder, package boundary, compiler family, and"}
+{"type":"text","text":"disk-scratch helper. The only treatment difference is the compile-time PPM"}
+{"type":"text","text":"residency budget."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen implementation identities"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"clean runner SHA-256     26c5858bcd036b574618ddb367ed565b948045e2dd50652535695af00e723751"}
+{"type":"code","text":"PPM0 runner SHA-256      1ca9f2d978b45a1ff30b638ffe3ddbb2fe9e68070f2b59de194048ebe4173c39"}
+{"type":"code","text":"joint evaluator SHA-256  dbc171b46b55acd3514df925d8908c1922739ac1e699616db1ca28cd0248b8e1"}
+{"type":"code","text":"disk helper SHA-256      4e29af0a4724a05bc8a1af467c428ed332c287445c991b21aa8bb39dbf829c08"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The scratch root is supplied through `GAMMA_ENWIK9_DISK_SCRATCH` and must be"}
+{"type":"text","text":"mounted on neither `tmpfs` nor `ramfs`. Each runner records the resolved mount,"}
+{"type":"text","text":"source, filesystem type, options, and free bytes before execution."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Required evidence"}
+{"type":"break"}
+{"type":"text","text":"Each arm must produce a terminal receipt binding build definitions, executable"}
+{"type":"text","text":"identity, input identity, encode and bare-decode return codes, durable payload"}
+{"type":"text","text":"path, payload byte count, payload SHA-256, direct inverse identity, repeat"}
+{"type":"text","text":"identity, process and process-tree resource maxima, scratch allocation before"}
+{"type":"text","text":"cleanup, scratch allocation after cleanup, and package bytes."}
+{"type":"break"}
+{"type":"text","text":"The joint decision must require all of the following:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"P exact inverse"}
+{"type":"code","text":"N exact inverse"}
+{"type":"code","text":"P deterministic repeat"}
+{"type":"code","text":"N deterministic repeat"}
+{"type":"code","text":"P and N payload byte counts equal"}
+{"type":"code","text":"P and N payload SHA-256 equal"}
+{"type":"code","text":"P and N durable payload files directly byte-equal"}
+{"type":"code","text":"N compile definition exactly CMIX_PPMD_RSS_BUDGET_MB=0ULL"}
+{"type":"code","text":"all scratch mounts non-memory-backed"}
+{"type":"code","text":"every process-tree RSS peak <= 9,765,625 KiB"}
+{"type":"code","text":"every allocated scratch peak <= 100,000,000,000 bytes"}
+{"type":"code","text":"all scratch removed after cleanup"}
+{"type":"code","text":"incremental required package bytes <= 65,536"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Equal payload size alone is insufficient. A missing durable payload, receipt,"}
+{"type":"text","text":"hash, direct comparison, inverse, repeat, resource record, or cleanup record is"}
+{"type":"text","text":"a failure, not an inferred pass."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision boundary"}
+{"type":"break"}
+{"type":"text","text":"A pass establishes only that PPM0 is a byte-preserving, disk-backed resource"}
+{"type":"text","text":"correction on this frozen 250KB population. It authorizes subsequent candidates"}
+{"type":"text","text":"to request the same correction under their own matched contracts. It does not"}
+{"type":"text","text":"establish full-corpus memory compliance, archive savings, official eligibility,"}
+{"type":"text","text":"or any Gamma compression credit."}
+{"type":"break"}
+{"type":"text","text":"A failure blocks use of PPM0 as qualified infrastructure. Any correction must"}
+{"type":"text","text":"receive a new version and preserve this result unchanged."}

@@ -1,0 +1,61 @@
+{"type":"document","version":1,"sha256":"c558c82460bed6e6a0f92a3e5723b2fe5b270989f1c91077f4e9385a66904ac8","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution to BP-1: Fixed-Range Bucket Packing"}
+{"type":"break"}
+{"type":"text","text":"One record requires a two-byte checksum and seven state bytes, hence nine"}
+{"type":"text","text":"bytes. The replacement history requires one additional byte. Any"}
+{"type":"text","text":"field-preserving representation therefore needs at least"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"9A+1"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"bytes. With cell length constrained to a multiple of \\(q\\), the exact minimum"}
+{"type":"text","text":"is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"B_q(A)=q\\left\\lceil\\frac{9A+1}{q}\\right\\rceil."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The lower bound follows by counting required field bytes. Rounding that count"}
+{"type":"text","text":"up to the next legal multiple constructs a matching cell, so the bound is"}
+{"type":"text","text":"attained."}
+{"type":"break"}
+{"type":"text","text":"For \\(q=32\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"B_{32}(14)=32\\left\\lceil\\frac{127}{32}\\right\\rceil=128,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"B_{32}(10)=32\\left\\lceil\\frac{91}{32}\\right\\rceil=96."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Keep \\(H\\), the hash function, and the mask \\(H-1\\) fixed. Then every context"}
+{"type":"text","text":"hash selects exactly the same bucket before and after packing. Only the"}
+{"type":"text","text":"within-bucket search and replacement set changes from 14 records to 10."}
+{"type":"break"}
+{"type":"text","text":"Ignoring the fixed alignment tail, allocation changes from \\(128H\\) to"}
+{"type":"text","text":"\\(96H\\), an exact reduction of"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"1-\\frac{96}{128}=\\frac14."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Entry capacity changes from \\(14H\\) to \\(10H\\), retaining"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{10}{14}=\\frac57."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For any coded prefix, both encoder and decoder have the same initial table,"}
+{"type":"text","text":"observe the same previously decoded symbols, execute the same hash, search,"}
+{"type":"text","text":"replacement, state transition, and probability calculation, and therefore"}
+{"type":"text","text":"produce the same next-symbol probability. Induction on the coded symbols"}
+{"type":"text","text":"proves exact decoder synchronization. This proves reversibility of the"}
+{"type":"text","text":"deterministic construction, not equality with the 14-way archive."}
+{"type":"break"}
+{"type":"text","text":"On a 3,841 MiB surface, the nominal reduction is approximately 960.25 MiB,"}
+{"type":"text","text":"which exceeds 720,203 KiB. The exact executable must still establish actual"}
+{"type":"text","text":"RSS, archive bytes, source size, runtime, deterministic replay, and roundtrip."}

@@ -277,7 +277,7 @@ Shared concrete strings between these examples include:
 
 ## Reproduction and next decision
 
-[Reproduction instructions](REPRODUCE.md) use retained originals, the frozen split,
+[Reproduction instructions](REPRODUCE.doc.jsonl) use retained originals, the frozen split,
 existing Node/Acorn/eslint-scope/escodegen and compatible Python. No corpus access,
 new training or download is required to reproduce the published source experiments.
 The installed system Python/old venv mismatch on 128 is avoided with the existing

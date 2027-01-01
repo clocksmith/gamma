@@ -1,0 +1,80 @@
+{"type":"document","version":1,"sha256":"10aa6c5a794665b7550e3af9c6488c364c1213747ecebfd85ccf0d43166f6d51","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Conditional cost of the fixed KDA trajectories"}
+{"type":"break"}
+{"type":"text","text":"Candidate `fx2_kda_conditional_cost250k_v1`, owner `root_kda_attribution`,"}
+{"type":"text","text":"applies the prior reflection's distinction between global archive loss and"}
+{"type":"text","text":"conditional predictive information. The fixed carry codec remains retired:"}
+{"type":"text","text":"its measured archive gains are `g_P=-3` and `g_S=11` on exposed `[0,250000)`."}
+{"type":"text","text":"This audit changes no codec and runs no native model."}
+{"type":"break"}
+{"type":"text","text":"The [frozen contract](../operations/adaptive/experiments/fx2_kda_conditional_cost250k_v1.json)"}
+{"type":"text","text":"binds 38 inputs, including independent P/K/D/S archives, coder traces and reset"}
+{"type":"text","text":"states. It rechecks byte identity, all truth/count coordinates and exact WRT"}
+{"type":"text","text":"inversion. Two separate subprocesses must emit byte-identical numerical receipts."}
+{"type":"text","text":"The scope is 250,000 raw bytes, 151,210 modeled bytes, 1,209,680 bit records"}
+{"type":"text","text":"and 98 native reset pieces. Original cold initialization is unchanged."}
+{"type":"break"}
+{"type":"text","text":"The audit retains every piece's P/D/S ideal cost and groups gains by causal"}
+{"type":"field","key":"piece age","space":" ","value":"`[0,1)`, `[1,4)`, `[4,16)`, `[16,64)`, `[64,256)`, `[256,1024)`"}
+{"type":"text","text":"and `[1024,infinity)`. It also records previous completed piece length."}
+{"type":"text","text":"Selecting favorable pieces or age bins after observing their gains is hindsight;"}
+{"type":"text","text":"these tables do not implement a causal selector."}
+{"type":"break"}
+{"type":"text","text":"For each bit, let `p` be P's integer truth count and `m` the maximum truth count"}
+{"type":"text","text":"across the fixed supplied trajectories. Any selection or convex mixture of"}
+{"type":"text","text":"those same distributions gives truth mass at most `m/65536`. Products of"}
+{"type":"text","text":"`m/p` over 4,096 strictly beneficial events, with exact integer log2 ceilings,"}
+{"type":"text","text":"therefore bound ideal gain even when selection and simultaneous model access"}
+{"type":"text","text":"are free. P/D and P/D/S bounds are recorded separately."}
+{"type":"break"}
+{"type":"text","text":"This is not a finite-archive bound. It does not cover changed feedback, new"}
+{"type":"text","text":"trajectories, a native reset gated by a new rule, or full-corpus behavior."}
+{"type":"text","text":"The frozen 4,096-ideal-bit floor is a development-budget decision, not a theorem"}
+{"type":"text","text":"about minimum implementation cost. A miss stops selection work over these"}
+{"type":"text","text":"specific supplied streams; it does not erase any positive conditional effects."}
+{"type":"break"}
+{"type":"text","text":"Five [synthetic tests](../tests/test_fx2_kda_conditional_cost_v1.py) pass:"}
+{"type":"text","text":"hand-computed gains, zero gain, last-bit misalignment rejection, exact chunk"}
+{"type":"text","text":"rollover, and decoded-only boundaries with fixed age bins. Resource stops are"}
+{"type":"text","text":"CPU2, 1,073,741,824 memory bytes, zero swap, 16,777,216 scratch bytes and"}
+{"type":"text","text":"300 elapsed seconds. No new archive gain, complete package or prize score is"}
+{"type":"text","text":"claimed; the target remains 90,000,000 bytes (9.0000000%), full score unknown,"}
+{"type":"text","text":"best counted forecast 109,389,323, distance +19,389,323 bytes."}
+{"type":"break"}
+{"type":"text","text":"The [closed receipt](../operations/provenance/fx2_kda_conditional_terminal_20260914.json)"}
+{"type":"text","text":"finds 45 pieces with positive D ideal gains, 52 negative and one unchanged."}
+{"type":"text","text":"D loses 29.467964 ideal bits overall; S loses 118.714483. The measured native"}
+{"type":"text","text":"archive comparison remains the separate `g_P=-3`, `g_S=11` result."}
+{"type":"break"}
+{"type":"columns","cells":[" Causal piece age in modeled bytes "," D ideal bits saved "," S ideal bits saved "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "]}
+{"type":"row","cells":[" `[0,1)` "," 0.002121 "," -0.055473 "]}
+{"type":"row","cells":[" `[1,4)` "," 1.326218 "," -4.293659 "]}
+{"type":"row","cells":[" `[4,16)` "," 2.315345 "," -5.726754 "]}
+{"type":"row","cells":[" `[16,64)` "," 0.842557 "," -2.285307 "]}
+{"type":"row","cells":[" `[64,256)` "," 4.200987 "," 1.708551 "]}
+{"type":"row","cells":[" `[256,1024)` "," -11.025610 "," -35.209858 "]}
+{"type":"row","cells":[" `[1024,infinity)` "," -27.129580 "," -72.851985 "]}
+{"type":"break"}
+{"type":"text","text":"Hindsight selection by whole piece yields 90.732972 ideal bits; selection of"}
+{"type":"text","text":"favorable age bins yields 8.687226 ideal bits. These are small opportunities,"}
+{"type":"text","text":"even before selecting rules or maintaining both native trajectories costs"}
+{"type":"text","text":"anything. They do not justify treating the native reset as a bug or launching"}
+{"type":"text","text":"an age-window sweep. A new gated reset would have different feedback and is"}
+{"type":"text","text":"outside this fixed-trajectory calculation."}
+{"type":"break"}
+{"type":"text","text":"Clairvoyant bit selection yields 6,917.505203 ideal bits for P/D and"}
+{"type":"text","text":"10,562.953633 for P/D/S. The respective exact integer ceilings are **6,962**"}
+{"type":"text","text":"and **10,629 ideal bits**. The 4,096-bit screening floor passes. This is an"}
+{"type":"field","key":"oracle result","space":" ","value":"the larger opportunity does not establish causal selectability,"}
+{"type":"text","text":"a practical shared-state implementation, a finite archive gain, or transfer."}
+{"type":"break"}
+{"type":"text","text":"Two independent attribution phases produce identical receipts. All 38 inputs,"}
+{"type":"text","text":"1,209,680 truth/count records and exact raw reconstruction checks pass. The"}
+{"type":"text","text":"complete guard has no violations, with 197,799,936 peak memory bytes and"}
+{"type":"text","text":"233,472 allocated scratch bytes; child/cgroup cleanup completes."}
+{"type":"text","text":"The [validated reflection](../operations/adaptive/reflections/20260914T151205Z_d5306a1d7c.json)"}
+{"type":"text","text":"supports the headroom predicate and holds native integration, retaining two"}
+{"type":"text","text":"diagnostic ledger rows and all 98 piece measurements. The remaining question"}
+{"type":"text","text":"is a separately bounded causal bit-selection feasibility test; no selector,"}
+{"type":"text","text":"retention sweep or larger native run is implemented by this audit."}

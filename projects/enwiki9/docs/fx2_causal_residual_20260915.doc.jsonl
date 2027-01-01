@@ -1,0 +1,62 @@
+{"type":"document","version":1,"sha256":"456d3cb38aba36fa1b7b4e161da7b7bdad685cb11ba71b7545aca010d55747ae","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Causal residual projection on a protected parent"}
+{"type":"break"}
+{"type":"text","text":"This separately frozen hypothesis asks whether local decoded errors predict later"}
+{"type":"text","text":"errors, rather than buying a global coefficient table. Dense and sparse static"}
+{"type":"text","text":"table rejections remain unchanged. Lenses 8 and 9 motivate a compact causal state"}
+{"type":"text","text":"and a final-coder comparison. No teacher MIDAS savings are inherited."}
+{"type":"break"}
+{"type":"text","text":"Use the verified native pre-truth ternary features and exact final Q16 counts on"}
+{"type":"text","text":"exposed raw `[0,250000)` (151210 modeled WRT bytes). The source parent remains"}
+{"type":"text","text":"the trimmed FX2 release. There is no native inference in this screening gate."}
+{"type":"break"}
+{"type":"text","text":"For each fixed 64 modeled-byte block, the first 32 bytes keep parent counts."}
+{"type":"text","text":"For each bit-position row, accumulate `m = sum(phi * (Q*y-c))`. Freeze it at the"}
+{"type":"text","text":"midpoint. In the second half compute `psi = dot(m,phi)/sum(abs(m))`, or zero"}
+{"type":"text","text":"when the denominator is zero. Reset at block end; a short tail learns only its"}
+{"type":"text","text":"first 32 bytes and corrects any remaining bytes. No second-half update is used."}
+{"type":"break"}
+{"type":"text","text":"The control rotates first-half residuals by 17 byte positions within each row"}
+{"type":"text","text":"before pairing them with the same first-half features. This preserves values,"}
+{"type":"text","text":"capacity and availability while changing alignment. Control equality is measured,"}
+{"type":"text","text":"never assumed. No fixed feature permutation is presented as a negative control."}
+{"type":"break"}
+{"type":"text","text":"One shared nonnegative amplitude `a` gives `q=p+p*(1-p)*a*psi`. The finite"}
+{"type":"text","text":"development family is `a in {0,1/32,1/16,1/8,1/4,1/2}`. Parent probabilities"}
+{"type":"text","text":"and learning do not depend on `a`. For `x=psi*(y-p)`, the ideal gain is therefore"}
+{"type":"text","text":"`F(a)=sum(log(1+a*x))`, concave, and `F(a)<=a*G` with `G=sum(x)`."}
+{"type":"text","text":"Every `a in [0,1/2]` is bounded by `max(0,G)/2`. The implementation encloses G"}
+{"type":"text","text":"by summing floor values on a common exact 2^-64 grid, adding one grid unit for"}
+{"type":"text","text":"every nonzero term. It adds a conservative Q16 rounding allowance and uses the"}
+{"type":"text","text":"previous exact rational ln(2) bound. This is an ideal-likelihood bound, not an"}
+{"type":"text","text":"archive-length bound."}
+{"type":"break"}
+{"type":"text","text":"If the aligned rounded upper cannot pay 16 header bits, stop before finite"}
+{"type":"text","text":"replay. Otherwise encode all six amplitudes for D and S. Each candidate pays a"}
+{"type":"text","text":"version byte and an amplitude-index byte in addition to native framing/payload."}
+{"type":"text","text":"Select smallest complete conditional archive, tie-breaking by lower index,"}
+{"type":"text","text":"separately for D and S. Zero correction, after stripping those two paid header"}
+{"type":"text","text":"bytes, must be byte-identical to the native parent. This is P/K identity."}
+{"type":"break"}
+{"type":"text","text":"Rounding is nearest with exact half ties upward, clamped to 1..65535. Compute"}
+{"type":"text","text":"`c' = round(c + c*(Q-c)*k*A/(Q*32768*M))`, where `a=k/32768`, `A=dot(m,phi)`"}
+{"type":"text","text":"and `M=sum(abs(m))`. Missing features and M=0 produce zero correction. Python"}
+{"type":"text","text":"integers are exact; a future native implementation needs signed 128-bit products."}
+{"type":"break"}
+{"type":"text","text":"Independently decode the selected D and S archives using only decoded truths"}
+{"type":"text","text":"for controller updates. Verify the complete controller state at every byte,"}
+{"type":"text","text":"every corrected count, canonical arithmetic termination, and exact WRT raw"}
+{"type":"text","text":"inverse. Repeat the entire calculation in a separate subprocess and require all"}
+{"type":"text","text":"artifacts byte-identical. The recorded truth field is ignored during decoding."}
+{"type":"break"}
+{"type":"field","key":"These are conditional archives","space":" ","value":"counts and feature records remain supplied"}
+{"type":"text","text":"research dependencies, whose sizes are reported. The existing native observation"}
+{"type":"text","text":"proved their causal origin; this gate does not regenerate them. Native integration,"}
+{"type":"text","text":"complete code costs, source closure and independent confirmation remain required."}
+{"type":"text","text":"No score or full-corpus credit is granted. Promotion requires D to beat both P"}
+{"type":"text","text":"and the best S after its two-byte header. A positive upper alone cannot promote."}
+{"type":"break"}
+{"type":"text","text":"Synthetic evidence covers aligned versus misaligned slopes, exact rounded"}
+{"type":"text","text":"counts, complete-state arithmetic roundtrip, no second-half truth learning,"}
+{"type":"text","text":"partial blocks, reset, deterministic replay, missing features and malformed"}
+{"type":"text","text":"record rejection. Source and tests are frozen before corpus analysis."}

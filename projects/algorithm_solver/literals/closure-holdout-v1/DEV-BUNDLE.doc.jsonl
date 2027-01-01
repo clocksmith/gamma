@@ -1,0 +1,81 @@
+{"type":"document","version":1,"sha256":"cad6b590ff893f6aa5596501b55fb244addf3dee33115a70843e296e878a58a8","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Development test: can a closure-preserving bundle rule match open token gain in training?"}
+{"type":"break"}
+{"type":"text","text":"Written and committed before any bundle chain was built. **Development only**: training files (CodeNet `primary`,"}
+{"type":"text","text":"400 files) for the decision; `dev` tokens are reported as description. No held-out set is opened and no claim of the"}
+{"type":"text","text":"paper's held-out results changes. A miss measures the price of this bundle rule; it does not show what caused the"}
+{"type":"text","text":"held-out reversal."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms (all: policy `s1-whole`, L = 16, same 171-byte singleton inventory, exact shortest-path parser)"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Candidates at each step "," Score "," Trainer "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" open "," any fragment "," Delta(w) "," exact greedy (`out/exact/exact-entry-s1-whole.txt`) "]}
+{"type":"row","cells":[" pair "," closed: w = uv, u, v in V "," Delta(w) "," exact greedy (`exact-closed`) "]}
+{"type":"row","cells":[" bundle "," for each fragment w: the missing entries B(w) of the left chain of prefixes along one minimum V-spelling t_1..t_s (t_1t_2, t_1t_2t_3, ..., w); s = 2 gives B = {w}, a pair "," Delta(B) / \\|B\\| "," lazy greedy (heuristic) "]}
+{"type":"row","cells":[" open-byte "," any fragment "," Delta(w) / (1 + \\|w\\|) "," exact greedy (`exact-byte`) "]}
+{"type":"row","cells":[" pair-byte "," closed "," Delta(w) / (1 + \\|w\\|) "," exact greedy (new mode `exact-closed-byte`) "]}
+{"type":"row","cells":[" bundle-byte "," as bundle "," Delta(B) / sum over B of (1 + \\|e\\|) "," lazy greedy (heuristic) "]}
+{"type":"break"}
+{"type":"text","text":"Delta(B) is the exact drop in training tokens from adding all of B at once. Bundle entries are written in prefix order,"}
+{"type":"text","text":"so every prefix of a bundle chain is closed (each entry is the concatenation of two earlier entries or bytes)."}
+{"type":"field","key":"pair-byte is the control for bundle-byte","space":" ","value":"it separates buying bundles from charging for size."}
+{"type":"field","key":"Calibration of the heuristic trainer","space":" ","value":"the bundle engine with bundles capped at one entry is lazy pair selection; its"}
+{"type":"text","text":"gap to exact pair selection bounds how much the lazy trainer costs."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Budgets and tolerance (fixed now)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Equal slots:** 84 and 3,924 fragments. Reference: open, 135,219 and 39,204 training tokens."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Equal serialized bytes:** fragment bytes sum(1 + |e|) of 566 and 43,480 (open's at 84 and 3,924 fragments). Each"}
+{"type":"text","text":"  arm is its longest chain prefix within the budget. Reference: the fewer training tokens of open and open-byte."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Match:** an arm matches if its training tokens are at most 1.02 x the reference at a budget (equal slots:"}
+{"type":"text","text":"  137,923 and 39,988)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions (made before running)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"bundle misses at 3,924 slots (slot-tax corollary in NORMALIZED-PAIRS.md)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"bundle misses at 84 slots."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"At equal bytes, bundle-byte is closer to the reference than bundle is at equal slots, and still misses at 43,480 bytes."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"bundle uses fewer training tokens than pair at 3,924 slots (it can choose every pair); if not, the heuristic trainer"}
+{"type":"text","text":"   is the limit and the test is inconclusive."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What follows"}
+{"type":"break"}
+{"type":"field","key":"A miss","space":" ","value":"report the price of this bundle rule at each budget. A match at both sizes of a budget: the bundle rule becomes"}
+{"type":"text","text":"eligible for a held-out comparison, to be preregistered separately; nothing is run on held-out data here."}
+{"type":"break"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Results (added after the runs; plan above unchanged)"}
+{"type":"break"}
+{"type":"field","key":"Chains","space":" ","value":"`out/bundle/` (closure of every pair and bundle chain checked: each entry is two earlier entries); scores:"}
+{"type":"text","text":"`explore_bundle.py`, `out/dev-bundle.json`. The byte-priced pair arm uses lazy selection (the exact run was stopped"}
+{"type":"text","text":"at 2,586 fragments; at 84 fragments exact and lazy differ by 0.24%). Lazy pair selection is within 0.33% of exact"}
+{"type":"text","text":"pair selection at 3,924 fragments."}
+{"type":"break"}
+{"type":"text","text":"Training tokens against the reference (open at equal slots; the better of open and open-byte at equal bytes):"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," 84 slots "," 3,924 slots "," 566 bytes "," 43,480 bytes "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" open "," +0.0% "," +0.0% "," +4.6% "," +1.2% "]}
+{"type":"row","cells":[" pair "," +14.6% "," +24.8% "," +7.3% "," +9.7% "]}
+{"type":"row","cells":[" bundle "," +14.7% "," +25.2% "," +7.5% "," +10.5% "]}
+{"type":"row","cells":[" open-byte "," +7.8% "," +20.2% "," +0.0% "," +0.0% "]}
+{"type":"row","cells":[" pair-byte (lazy) "," +16.5% "," +31.1% "," +4.8% "," +7.3% "]}
+{"type":"row","cells":[" bundle-byte "," +16.2% "," +31.2% "," +4.8% "," +7.4% "]}
+{"type":"break"}
+{"type":"field","key":"Tolerance","space":" ","value":"match at +2.0% or less. No pair or bundle arm matches at any budget."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Prediction 1 (bundle misses at 3,924 slots): holds, +25.2%."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Prediction 2 (misses at 84 slots): holds, +14.7%."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Prediction 3 (bundle-byte closer at equal bytes, still misses): holds (+4.8% and"}
+{"type":"text","text":"  +7.4%). The pair-byte control is the same distance away (+4.8% and"}
+{"type":"text","text":"  +7.3%), so the narrowing comes from charging for size, not from buying bundles."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Prediction 4 (bundle beats pair at 3,924 slots): fails (49,093 against 48,916)."}
+{"type":"text","text":"  Under the plan this makes the test inconclusive about bundles in general. Diagnostic: the bundle rule bought 46"}
+{"type":"text","text":"  entries beyond one per bundle in 5,855 fragments (byte-priced: 42 in 7,276), and its chain is within 0.03% of lazy"}
+{"type":"text","text":"  pair selection (49,077), so as built it reduces to pair selection; a different bundle family or an exact bundle"}
+{"type":"text","text":"  trainer could behave differently."}
+{"type":"break"}
+{"type":"field","key":"Reading","space":" ","value":"this bundle rule pays the closure price measured above at every budget; it does not reach open token gain's"}
+{"type":"text","text":"training fit, so it cannot serve as the matched closure-preserving arm, and it says nothing about what caused the"}
+{"type":"text","text":"held-out reversal. Dev tokens are in `out/dev-bundle.json` as description only."}

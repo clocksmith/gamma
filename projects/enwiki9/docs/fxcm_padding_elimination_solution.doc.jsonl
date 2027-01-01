@@ -1,0 +1,194 @@
+{"type":"document","version":1,"sha256":"bbf395558f776887b5ec1e9873994d52b8922f726d251611220bbf7637de3138","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"PE-1 Solution: Padding-Free State Serialization"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Canonical bijection"}
+{"type":"break"}
+{"type":"text","text":"For field \\(i\\), let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"e_i:X_i\\to\\{0,1\\}^{b_i}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"be its supplied canonical fixed-width bijection onto its legal codewords. Define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\Phi(x_1,\\ldots,x_m)"}
+{"type":"text","text":"="}
+{"type":"text","text":"e_1(x_1)\\Vert e_2(x_2)\\Vert\\cdots\\Vert e_m(x_m),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where \\(\\Vert\\) denotes concatenation."}
+{"type":"break"}
+{"type":"text","text":"Because every field encoding is injective and its boundaries are fixed,"}
+{"type":"text","text":"\\(\\Phi\\) is injective. Splitting an \\(r\\)-bit string at the frozen boundaries"}
+{"type":"text","text":"and applying each inverse \\(e_i^{-1}\\) reconstructs the unique logical record."}
+{"type":"text","text":"Thus \\(\\Phi\\) is a bijection between \\(X\\) and the set of legal packed strings."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Logical accessors"}
+{"type":"break"}
+{"type":"text","text":"Let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"o_i=\\sum_{j<i}b_j"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"be field \\(i\\)'s bit offset."}
+{"type":"break"}
+{"type":"text","text":"`read_i` extracts bits"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"o_i,\\ldots,o_i+b_i-1"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and applies \\(e_i^{-1}\\)."}
+{"type":"break"}
+{"type":"text","text":"`write_i(v)` replaces exactly those bits by \\(e_i(v)\\), leaving every other bit"}
+{"type":"text","text":"unchanged."}
+{"type":"break"}
+{"type":"text","text":"Therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\operatorname{read}_i(\\Phi(x))=x_i"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\operatorname{write}_i(\\Phi(x),v)"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\Phi(x_1,\\ldots,x_{i-1},v,x_{i+1},\\ldots,x_m)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The operations are mutually consistent and preserve all non-target fields."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. State conjugacy"}
+{"type":"break"}
+{"type":"text","text":"Let \\(L_t\\) be the complete logical array state after \\(t\\) updates in the"}
+{"type":"text","text":"aligned implementation, and let \\(P_t\\) be the packed byte state. Initialize"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"P_0=\\Phi^{B}(L_0),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where \\(\\Phi^{B}\\) applies the encoding record by record."}
+{"type":"break"}
+{"type":"text","text":"Assume inductively that"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"P_t=\\Phi^{B}(L_t)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Every logical read in the packed implementation returns the same field value by"}
+{"type":"text","text":"the accessor theorem. Consequently both implementations choose the same"}
+{"type":"text","text":"deterministic update and prediction. Every logical write produces exactly the"}
+{"type":"text","text":"packed encoding of the aligned implementation's updated field. Hence"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"P_{t+1}=\\Phi^{B}(L_{t+1})."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"By induction, the relation holds for all \\(t\\), and every prediction is"}
+{"type":"text","text":"identical."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Archive identity"}
+{"type":"break"}
+{"type":"text","text":"If the encoder and decoder use the same deterministic arithmetic-coder"}
+{"type":"text","text":"semantics, identical input histories and identical predictions imply identical"}
+{"type":"text","text":"coder state after every symbol. Identical finalization then gives the same"}
+{"type":"text","text":"archive bytes."}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\text{logical conjugacy}+\\text{identical coder}"}
+{"type":"text","text":"\\Longrightarrow"}
+{"type":"text","text":"\\text{archive identity}."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"This is stronger than an equal-length claim."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Exact payload saving"}
+{"type":"break"}
+{"type":"text","text":"The aligned array uses"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"Bs"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"bytes. The packed array uses"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"B(r/8)"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"bytes. Therefore the exact payload saving is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"B\\left(s-\\frac r8\\right)."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"This excludes allocator headers, array descriptors, and executable changes,"}
+{"type":"text","text":"which must be counted separately."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"6. ContextMap2 specialization"}
+{"type":"break"}
+{"type":"text","text":"Fourteen 16-bit fingerprints require"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"14\\cdot2=28"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"bytes. Ninety-eight predictor-state bytes and one shared byte give"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"28+98+1=127"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"logical bytes."}
+{"type":"break"}
+{"type":"text","text":"Against a 128-byte aligned cell, padding-free serialization saves exactly one"}
+{"type":"text","text":"byte per bucket:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{B\\text{ bytes over }B\\text{ buckets}.}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"It preserves all fourteen ways and all sixteen fingerprint bits."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"7. Language-level safety"}
+{"type":"break"}
+{"type":"text","text":"Declaring a C++ structure `packed` may create unaligned `uint16_t` objects."}
+{"type":"text","text":"Forming or dereferencing misaligned typed references may be undefined,"}
+{"type":"text","text":"implementation-defined, or slower depending on the language and target."}
+{"type":"text","text":"Therefore a layout attribute alone does not establish the accessor identities"}
+{"type":"text","text":"used in the proof."}
+{"type":"break"}
+{"type":"text","text":"A conforming implementation can use:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"explicit byte arrays;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"fixed shifts and masks; or"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`memcpy` between aligned scalar temporaries and packed bytes."}
+{"type":"break"}
+{"type":"text","text":"The generated values must use a frozen byte order. Compiler behavior and target"}
+{"type":"text","text":"flags become part of the package evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"8. Transfer boundary"}
+{"type":"break"}
+{"type":"text","text":"PE-1 licenses an archive-identical implementation only after Gamma verifies:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"every logical field is represented and no hidden padding is observed;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"all reads and writes use the proved accessors;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact per-event probabilities match the parent;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"coder-state hashes match;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the final archive hash matches;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"roundtrip and deterministic second archive pass;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"measured RSS decreases after allocator effects;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"runtime remains eligible;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"source/package growth is counted."}
+{"type":"break"}
+{"type":"text","text":"If any prediction differs, PE-1's hypothesis was not instantiated and the"}
+{"type":"text","text":"candidate becomes a score-changing model variant rather than an"}
+{"type":"text","text":"archive-preserving compaction."}
+{"type":"break"}

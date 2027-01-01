@@ -3,7 +3,7 @@
 [tools/enwiki9_lab.py](../../tools/enwiki9_lab.py) owns this directory.
 
 Use the [ledger](../../ledger/README.md) to browse this state and the
-[adaptive workflow](../../ADAPTIVE_WORKFLOW.md) for exact commands. Follow
+[adaptive workflow](../../ADAPTIVE_WORKFLOW.doc.jsonl) for exact commands. Follow
 the project [AGENTS.md](../../AGENTS.md).
 
 At runtime it creates:

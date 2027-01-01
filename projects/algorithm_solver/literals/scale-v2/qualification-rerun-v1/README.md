@@ -15,7 +15,7 @@ wall-clock `seconds` across 255 sandbox calls; elapsed time was 17.94 s against
 
 It ran on 128 at commit `9c3e5d2bf` from a fresh git archive under `/tmp` (deleted
 afterwards), with the Python 3.13.15 recorded in
-[clusters-v1/REPRODUCE.md](../../clusters-v1/REPRODUCE.md), node v22.22.1 and the
+[clusters-v1/REPRODUCE.md](../../clusters-v1/REPRODUCE.doc.jsonl), node v22.22.1 and the
 existing bwrap sandbox. Judge and lane acceptance passed (37/37) first. Exact
 commands, environment and both report hashes are in [comparison.json](comparison.json);
 [report.json](report.json) is the receipt as written by `verify.py`.

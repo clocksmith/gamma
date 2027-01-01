@@ -1,0 +1,125 @@
+{"type":"document","version":1,"sha256":"4c037a47b7e82f4acb10e59c182080d16fa161387cae2690660e2c549c543937","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Reversible weight programs on Inkling 2 Mini"}
+{"type":"break"}
+{"type":"text","text":"Can a model construct, select and combine small weight edits that help on new"}
+{"type":"text","text":"requests, then recover its starting weights exactly at a competitive total cost?"}
+{"type":"break"}
+{"type":"text","text":"Only the [engineering gate](GATE.md) is frozen for execution. The six tests"}
+{"type":"text","text":"below are a design for a subsequent independent study. No blind set is open."}
+{"type":"text","text":"Keep this work separate from the matched-state optimizer manuscript."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What geometry predicts"}
+{"type":"break"}
+{"type":"text","text":"[Transformer², section 3](https://arxiv.org/html/2501.06252v1) trains"}
+{"type":"text","text":"expert vectors by reinforcement learning and adapts singular values in"}
+{"type":"text","text":"a fixed basis. For one matrix and its fixed thin SVD, permitted differences"}
+{"type":"text","text":"lie in the span of the paired outer products uᵢvᵢᵀ. For a unit rank-one"}
+{"type":"text","text":"target baᵀ the unrestricted diagonal projection captures"}
+{"type":"break"}
+{"type":"text","text":"    sum_i (u_iᵀ b)^2 (v_iᵀ a)^2."}
+{"type":"break"}
+{"type":"text","text":"This follows from Frobenius orthonormality. An unmatched pair u₁v₂ᵀ has"}
+{"type":"text","text":"zero capture and a matched pair u₁v₁ᵀ has full capture. For independent"}
+{"type":"text","text":"isotropic unit vectors in dimensions m and n, the expectation is r/(mn)"}
+{"type":"text","text":"for r available pairs. It becomes 1/d for a full rank square d by d matrix."}
+{"type":"text","text":"There is no isotropy assumption on Inkling's fitted directions. Integer"}
+{"type":"text","text":"rounding can also change the rank of a sum of eight outer products."}
+{"type":"break"}
+{"type":"text","text":"IQ03 can couple input keys to output contrasts outside the diagonal span."}
+{"type":"text","text":"This property concerns a single matrix. It implies no ordering of downstream"}
+{"type":"text","text":"task accuracy. The [older cubic curve](../inkling_warp_v1/GEOMETRY.md)"}
+{"type":"text","text":"only explored two coefficients per matrix. Its 7/48 score cannot stand in"}
+{"type":"text","text":"for trained SVF. A direct test would project the *same fitted change* into"}
+{"type":"text","text":"the diagonal span and compare it to the full change and a norm-matched"}
+{"type":"text","text":"control, with the same site, examples, scale search and evaluation."}
+{"type":"break"}
+{"type":"text","text":"[LoraHub](https://arxiv.org/abs/2307.13269) searches compositions of"}
+{"type":"text","text":"previously trained adapters. Its [reference code](https://github.com/sail-sg/lorahub/blob/main/lorahub/algorithm.py)"}
+{"type":"text","text":"combines state-dict tensors. Mixing both factors can introduce cross terms"}
+{"type":"text","text":"BᵢAⱼ, so claiming that every effective update lies in the span of the original"}
+{"type":"text","text":"products would overstate the restriction. Measure shared bases, expanded"}
+{"type":"text","text":"weights and recipes separately. The earlier seeded Inkling LoRA has a"}
+{"type":"text","text":"[32-byte recipe](../inkling_warp_v1/seed_replay.py)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Six decisions for a future study"}
+{"type":"break"}
+{"type":"columns","cells":[" Test "," Evidence needed "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" 1. Useful edit "," One pinned GPU implementation both edits and generates. Report complete exact answers, syntax, content, newly fixed and newly broken IDs, split by family. Compare native FP16 and the quantized base. "]}
+{"type":"row","cells":[" 2. Reversal "," Reconstruct every direction using only the packet, current weights and pinned decoder. Hash codes, scales and serving views at every state. Verify fresh-state outputs. Count all shared state. "]}
+{"type":"row","cells":[" 3. Breadth "," Independently qualify serialization, missing-field abstention and symbolic unit conversion. Require 10–60% base accuracy, at least 14/16 base retention, and a positive adapter control on each development family before sealing. "]}
+{"type":"row","cells":[" 4. Model direction "," Separate base dispatch, library choice, composition and new compilation. Compare the model with fixed routing, a fixed compiler and an oracle dispatcher. Include unnecessary edits and synthesis failures in the denominator. "]}
+{"type":"row","cells":[" 5. Composition "," Test one resident three-skill stack and unseen rule–envelope combinations. Require gains on both constituent decisions and verified removal against standalone hashes. "]}
+{"type":"row","cells":[" 6. Cost "," Match quality and retention against the strongest feasible baseline at each resource limit. Count all construction, prompt, cache, replay, verification, switching and decode costs over identical interleaved requests. "]}
+{"type":"break"}
+{"type":"text","text":"Before an unseen run, have independent authors and scorers seal disjoint"}
+{"type":"text","text":"templates and record generators. Pin sample sizes, the comparison family,"}
+{"type":"text","text":"practical effect sizes, equivalence tolerances, multiplicity correction,"}
+{"type":"text","text":"compute limits and failure rules. Use paired outcomes by underlying record"}
+{"type":"text","text":"and contract. Repeated phrasings do not create independent contracts."}
+{"type":"text","text":"A failed positive control remains in the report. Never replace its test"}
+{"type":"text","text":"set or refit on it. The same implementation must meet all claimed conditions."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Dispatch and constructive compilation"}
+{"type":"break"}
+{"type":"text","text":"Use only the written specification for the zero-example arm. Have the"}
+{"type":"text","text":"unedited model produce four input–target pairs, with no evaluation records,"}
+{"type":"text","text":"answers or hidden verifier feedback. Preserve the raw proposals. A public"}
+{"type":"text","text":"syntax checker may reject malformed proposals, without repairing them."}
+{"type":"text","text":"A separate supplied-example arm measures the cost of synthesizing support."}
+{"type":"break"}
+{"type":"text","text":"Run the four supports through the clean checkpoint. At each target position,"}
+{"type":"text","text":"mask out the target ID and record the highest-logit alternative, breaking"}
+{"type":"text","text":"ties by token ID. Abstain with step zero when every target is already the"}
+{"type":"text","text":"greedy winner. Otherwise let the model choose the site and entry/interior"}
+{"type":"text","text":"positions from the support trace. Store the exact choices, contrasts and"}
+{"type":"text","text":"coefficients in the packet. Never regenerate competitors from edited logits."}
+{"type":"text","text":"The present JSON-only packet codec must be extended and measured anew for"}
+{"type":"text","text":"prose and other contracts. Include checksums, prompt text, token addresses"}
+{"type":"text","text":"and any shared conventions. Reject programs over 512 bytes."}
+{"type":"break"}
+{"type":"text","text":"Charge selector calls, generated supports, validators, failed candidates and"}
+{"type":"text","text":"support scoring. Count one forward evaluation per example even if batched."}
+{"type":"text","text":"Compare against seeded rank-one fitting at identical example and token"}
+{"type":"text","text":"budgets, diagonal SVF-style fitting, trained resident LoRA, cached examples,"}
+{"type":"text","text":"and unmodified weights. Keep full-budget references separate. Measure"}
+{"type":"text","text":"incremental latency against a warmed runtime and cold total latency. One"}
+{"type":"text","text":"generation after installation does not make selection or compilation free."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Meaningful composition and recurrent safety"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"For one resident ABC stack, interleave serialization, abstention, unit"}
+{"type":"text","text":"  conversion and unrelated requests without per-request swaps. Include"}
+{"type":"text","text":"  complete and incomplete records. Score both false refusals and missed"}
+{"type":"text","text":"  refusals. Check each item against its specialist alone and the base."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"For unseen combinations, fit rules A₁ and A₂ under plain rendering and"}
+{"type":"text","text":"  envelopes B₁ and B₂ on neutral content. Exclude crossed cases from every"}
+{"type":"text","text":"  fitting and selection step. Compare A alone, B alone, both and neither."}
+{"type":"text","text":"  Score the correct value, wrapper and joint answer on the same item."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"For layer 17 require stepId 17, passId 0 and readsPriorPass false in"}
+{"type":"text","text":"  Doppler. Steps 29 and 41 reuse the edited weights and must never overwrite"}
+{"type":"text","text":"  the captured key. [Schedule test](schedule-test.mjs) checks the actual"}
+{"type":"text","text":"  compiler. A separate live test must prove key equality and coverage for"}
+{"type":"text","text":"  each chunk before using this arm. Layer 23 is execution step 47."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Apply deepest first against a clean prefix. Undo shallowest first. For"}
+{"type":"text","text":"  removal from an overlapping stack, fully clear, restore and replay the"}
+{"type":"text","text":"  survivors, then compare to their standalone hashes. Charge the replay."}
+{"type":"text","text":"  Never assume direct out-of-order subtraction works for dependent keys."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Context and cost"}
+{"type":"break"}
+{"type":"text","text":"Measure short prompts, a constrained 512-token session and payloads above"}
+{"type":"text","text":"1,024 tokens in a larger verified session, with an equal output reserve."}
+{"type":"text","text":"The installed profile specifies 8,192. A 1,024-token local window does"}
+{"type":"text","text":"not eliminate the eight global attention applications or indirect paths."}
+{"type":"text","text":"Allow best-fitting demonstrations and consistent prefix reuse. Measure"}
+{"type":"text","text":"actual hit rates, truncations and tokens. Include both frequent switches"}
+{"type":"text","text":"and long runs between switches. A packet saves demonstration tokens after"}
+{"type":"text","text":"installation. Ordinary query KV storage still exists."}
+{"type":"break"}
+{"type":"text","text":"The FP16 consumer needs a second 28,311,552-byte Q16 device buffer plus"}
+{"type":"text","text":"18,432 bytes of scales for two sites. Changing the pair to three distinct"}
+{"type":"text","text":"sites changes these totals. Charge resident factors, temporary key and"}
+{"type":"text","text":"hash buffers and per-specialist storage separately. Report measured peak"}
+{"type":"text","text":"memory and amortized cost by library size. Treat a fused Q16 matmul as"}
+{"type":"text","text":"a different implementation requiring parity and throughput checks."}

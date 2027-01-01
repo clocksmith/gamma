@@ -1,6 +1,6 @@
 # A small gain from complex codes and a penalty for rotating live weights
 
-On all nine real adapters at the reserved layer 11, paired phase codes reduced error compared with the best of seven controls at the same per-site packet size. Only **one of seven** publisher groups cleared the [required 1% relative improvement](PLAN.md). All seven were required. This configuration fails its transfer test. It remains useful for understanding which part of the computation matters.
+On all nine real adapters at the reserved layer 11, paired phase codes reduced error compared with the best of seven controls at the same per-site packet size. Only **one of seven** publisher groups cleared the [required 1% relative improvement](PLAN.doc.jsonl). All seven were required. This configuration fails its transfer test. It remains useful for understanding which part of the computation matters.
 
 The two best representations use an angle per attention head to turn the **update factors** before coding, then decode and undo that turn before adding the update to the resident weights. The difference is the alphabet available to the factors. On the reserved matrices, 96 of the 254 left and right factors selected a new phase code. All 96 used concentric rings. None selected the sinusoidal phase twist. The analysis counts factor vectors, not bit positions.
 
@@ -15,7 +15,7 @@ The two best representations use an angle per attention head to turn the **updat
 
 In each of the 27 paired comparisons, rotating the actual weights, translating, and unwinding the rotation gave **larger** error than turning the same field outside the weights and rounding once. An exact inverse does not make intermediate rounding harmless. All 270 installations reversed to the starting quantized digests. The verifier also reproduced the 36 earlier four-bit and eight-bit reference digests. No recovery of the unquantized base is implied.
 
-[All fits and timing](TABLES.md) · [Methods and implementation freeze](DECISION.md) · [Independent decision](verdict.json) · [Per-site selection](measured/selection.json)
+[All fits and timing](TABLES.doc.jsonl) · [Methods and implementation freeze](DECISION.doc.jsonl) · [Independent decision](verdict.json) · [Per-site selection](measured/selection.json)
 
 ## Limits and reproduction
 

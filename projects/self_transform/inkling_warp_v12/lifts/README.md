@@ -2,7 +2,7 @@
 
 **Generated checks only.** With a signed-byte parameterization the decoder transforms each covered pair in place on a fixed integer grid. It restores exactly the original single-precision words, even when not every original value belongs to the grid. It stores no original words, clipping record or membership mask. A 492-byte program covers three projections by sharing parameters. An unshared program for the same three sites is 30,012 bytes. This is a CPU reference. Accuracy, the transfer to other precision and usefulness on Inkling are separate tests.
 
-[Before the run](PLAN.md) · [Decoder](program12.py) · [Kernel](pair.c) · [Independent implementation](scalar12.py) · [Raw generated measurements](generated.json)
+[Before the run](PLAN.doc.jsonl) · [Decoder](program12.py) · [Kernel](pair.c) · [Independent implementation](scalar12.py) · [Raw generated measurements](generated.json)
 
 ## Program and domain
 

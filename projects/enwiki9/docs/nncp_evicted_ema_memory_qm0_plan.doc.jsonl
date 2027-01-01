@@ -1,0 +1,42 @@
+{"type":"document","version":1,"sha256":"2ddf2670f9fbcb4764a131ffcedcc15cfd19e0743edc6d040beb3daba1f1c66f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP Evicted-State EMA Memory QM0"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen 65,536-symbol constructive child; zero score credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Does a single decoder-built summary of NNCP hidden states that have just fallen"}
+{"type":"text","text":"outside the 256-position attention memory add target-bearing information without"}
+{"type":"text","text":"adding parameters or resident memory?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen mechanism"}
+{"type":"break"}
+{"type":"text","text":"For every layer and native stream, retain 255 exact recent hidden states. The"}
+{"type":"text","text":"oldest memory slot contains a bfloat16 exponential summary. At each existing"}
+{"type":"text","text":"64-symbol update, average the 64 oldest exact slots excluding the prior summary,"}
+{"type":"text","text":"then update:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"summary_next = 0.5 * summary_previous + 0.5 * mean(oldest_64_exact_states)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The summary occupies the same tensor slot it replaces. Attention, relative"}
+{"type":"text","text":"position logic, model parameters, arithmetic alphabet, optimizer, update"}
+{"type":"text","text":"schedule, incremental-KV prediction path, and exact NNCP inverse remain"}
+{"type":"text","text":"unchanged. Encoder and decoder rebuild the summary from already known states."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gate"}
+{"type":"break"}
+{"type":"text","text":"Compare against the receipt-bound faithful 96,142-byte archive over exactly"}
+{"type":"text","text":"65,536 symbols. Require two encoders and one decoder to reproduce identical"}
+{"type":"text","text":"archives, branch frequencies, symbols, losses, and complete states; require the"}
+{"type":"text","text":"official NNCP inverse; and require allocated and reserved device memory below"}
+{"type":"text","text":"decimal 10 GB."}
+{"type":"break"}
+{"type":"text","text":"Promotion additionally requires at least 800 actual archive bytes and positive"}
+{"type":"text","text":"aligned ideal branch gain in every true corpus-chronological third. The"}
+{"type":"text","text":"compressed incremental diagnostic source must not exceed 65,536 bytes."}
+{"type":"break"}
+{"type":"text","text":"A miss retires this one-slot, decay-0.5, oldest-64 mean mechanism. There is no"}
+{"type":"text","text":"decay, slot-count, pooling, or context-length rescue sweep. This finite gate"}
+{"type":"text","text":"cannot inherit NNCP's published score and makes no full-corpus forecast."}

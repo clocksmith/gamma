@@ -1,8 +1,8 @@
 # ST14 | A shared weight program on Inkling 2 Mini
 
-**After fitting complete answers, a 15,944-byte shared rank-one edit solved 15 of 16 Hemlock requests. The sine and linear lifts each solved one. Four examples solved all 16.** The additive baseline led the compact edits. No method could beat prompting on development accuracy. Under the [frozen comparison](PLAN.md), the independent reserve stays closed and ST14 remains at Rung 2.
+**After fitting complete answers, a 15,944-byte shared rank-one edit solved 15 of 16 Hemlock requests. The sine and linear lifts each solved one. Four examples solved all 16.** The additive baseline led the compact edits. No method could beat prompting on development accuracy. Under the [frozen comparison](PLAN.doc.jsonl), the independent reserve stays closed and ST14 remains at Rung 2.
 
-[Decision](DECISION.md) · [Reconstructed tables and paired results](TABLES.md) · [Saved packets](task_packets/) · [Reproduction](REPLAY.md)
+[Decision](DECISION.doc.jsonl) · [Reconstructed tables and paired results](TABLES.doc.jsonl) · [Saved packets](task_packets/) · [Reproduction](REPLAY.doc.jsonl)
 
 ## Fitting answers on one resident model
 
@@ -17,7 +17,7 @@
 | Rank four, two bits | 0 | 10 | 15 |
 | VeRA | 0 | 1 | 15 |
 
-The [five direct fits](DIRECT.md) started from the activation fits below, enabled all 24 routers and used 16 training functions. Four validation functions selected between steps 8 and 16. All five selected step 16. Rank refers to the additive factors before grid rounding and skipped pairs. All five kept the 15 factual answers the base model got right. After removal the [run log](receipts/direct.jsonl) records the original whole-model and probe hashes.
+The [five direct fits](DIRECT.doc.jsonl) started from the activation fits below, enabled all 24 routers and used 16 training functions. Four validation functions selected between steps 8 and 16. All five selected step 16. Rank refers to the additive factors before grid rounding and skipped pairs. All five kept the 15 factual answers the base model got right. After removal the [run log](receipts/direct.jsonl) records the original whole-model and probe hashes.
 
 The [rank-one edit](receipts/direct_rank1.score.json) and the [public specialist](receipts/teacher.score.json) passed 14 requests in common. The edit solved `studio` but failed `star` with only 22 of 324 inputs correct. The specialist did the reverse. The edit kept all nine solutions from base plus translation and added six. The two lifts passed the same cases despite eight differences in generated text. Their one native success, `levels`, was already recoverable with translation.
 
@@ -25,13 +25,13 @@ The compact fits used both specialist responses and labelled examples. Equal tot
 
 ## Replaying the saved edits
 
-After [two setup failures](REPLAY.md#initial-attempts), a [fresh process](receipts/replay.jsonl) rebuilt on the original host reproduced all 48 predictions byte for byte. The unedited model generated 624 tokens, the sine lifts 751 and rank one 666. All six batches matched their original first logits and token sequences. The separate scorer reproduced all three score files. After each removal, the FP32 and BF16 site hashes, full model hash and original factual logits matched. The replay used the same 16 development requests without the teacher or Hemlock training examples. It checks reproducibility on the same machine.
+After [two setup failures](REPLAY.doc.jsonl#initial-attempts), a [fresh process](receipts/replay.jsonl) rebuilt on the original host reproduced all 48 predictions byte for byte. The unedited model generated 624 tokens, the sine lifts 751 and rank one 666. All six batches matched their original first logits and token sequences. The separate scorer reproduced all three score files. After each removal, the FP32 and BF16 site hashes, full model hash and original factual logits matched. The replay used the same 16 development requests without the teacher or Hemlock training examples. It checks reproducibility on the same machine.
 
 ## Fitting the specialist's internal responses first
 
-The [frozen comparison](PLAN.md) uses a real Hemlock specialist. Its [reference log](receipts/reference.jsonl) records all 144 attention products, the expert and vocabulary updates, and captured query, key and value responses for 16 fitting and four validation requests. The full teacher has no expert-router update. A total of 72 selected matrices have targets. The same matrix may be called three times on a token. The 24 layers execute 48 times in total.
+The [frozen comparison](PLAN.doc.jsonl) uses a real Hemlock specialist. Its [reference log](receipts/reference.jsonl) records all 144 attention products, the expert and vocabulary updates, and captured query, key and value responses for 16 fitting and four validation requests. The full teacher has no expert-router update. A total of 72 selected matrices have targets. The same matrix may be called three times on a token. The 24 layers execute 48 times in total.
 
-Each [packet](packets/) takes 14,464 bytes for four shared coefficient pairs, 1,440 bytes for 96 local instructions and 40 bytes for framing and checksum. The router portion reserves 2,792 of those bytes and has zero gain in the activation fit. Initialization, controls and selection are in [the protocol](MECHANISM.md). The first comparison uses one seed. No skill selection happens inside Inkling.
+Each [packet](packets/) takes 14,464 bytes for four shared coefficient pairs, 1,440 bytes for 96 local instructions and 40 bytes for framing and checksum. The router portion reserves 2,792 of those bytes and has zero gain in the activation fit. Initialization, controls and selection are in [the protocol](MECHANISM.doc.jsonl). The first comparison uses one seed. No skill selection happens inside Inkling.
 
 | Development method | Native functions /16 | Including translation /16 | Kept /15 |
 |---|---:|---:|---:|
@@ -54,13 +54,13 @@ The [full generation log](receipts/contest.jsonl) links each packet to its score
 
 ## What the specialist contributes
 
-In the [follow-up](COVERAGE.md), [removing the query, key and value updates](receipts/rest.score.json) preserved every pass and failure. Only the text of the passing `star` response changed. With [those updates alone](receipts/qkv.score.json) the specialist produced no native function that parsed. Keeping [all 144 attention updates](receipts/attention.score.json) still yielded zero. The experts and vocabulary head were present together in both successful configurations. These tests do not distinguish their contributions or rule out other ways to train the attention weights.
+In the [follow-up](COVERAGE.doc.jsonl), [removing the query, key and value updates](receipts/rest.score.json) preserved every pass and failure. Only the text of the passing `star` response changed. With [those updates alone](receipts/qkv.score.json) the specialist produced no native function that parsed. Keeping [all 144 attention updates](receipts/attention.score.json) still yielded zero. The experts and vocabulary head were present together in both successful configurations. These tests do not distinguish their contributions or rule out other ways to train the attention weights.
 
 The [mask log](receipts/coverage.jsonl) records full-strength factors with zeroed contributions. The all-zero mask restored base factual logits. Restoring all factors recovered the complete specialist's factual digest after each mask. Detaching the specialist restored the original model and factual digests. Mask sizes count active contributions only. The full specialist remained loaded.
 
 ## A different failure on the ST13-C calls
 
-We replayed the [original 32 MASSIVE requests](VOCABULARY.md) using the unedited checkpoint and both saved LoRA fits. Their original prompts reproduced all 96 token streams. All 384 grades agreed with the original exact-string scorer. The two lists contain only the 16 intent names and 19 argument names seen in training. The latter list covers all required names on 31 requests.
+We replayed the [original 32 MASSIVE requests](VOCABULARY.doc.jsonl) using the unedited checkpoint and both saved LoRA fits. Their original prompts reproduced all 96 token streams. All 384 grades agreed with the original exact-string scorer. The two lists contain only the 16 intent names and 19 argument names seen in training. The latter list covers all required names on 31 requests.
 
 | Complete calls /32 | No list | Intents | Arguments | Both |
 |---|---:|---:|---:|---:|
@@ -70,7 +70,7 @@ We replayed the [original 32 MASSIVE requests](VOCABULARY.md) using the unedited
 
 Intent names alone gave base 31 correct intents. Argument names alone gave it ten exact argument sequences. Neither solved a complete call. Across all 12 combinations, [19 requests failed every time](receipts/calls.json). More information and extra prompt tokens helped with part of the task. The original zero cannot identify a matrix rank requirement.
 
-The [ten single-site interventions](receipts/vocabulary.jsonl) also narrow an attribution in the [ST13-C verdict](../inkling_warp_v13/st13c/ST13C_STAGE1_VERDICT.md). The layer-23 value update alone lost factual answer 11. Omitting it from the five-site fit recovered 06, lost 00 and still missed 11. No individual site lost 06 alone. These results do not show that the large norm of one update caused both failures. The replay used a 38,928,384-byte copy of the five original matrices and recovered the initial model and probe hashes.
+The [ten single-site interventions](receipts/vocabulary.jsonl) also narrow an attribution in the [ST13-C verdict](../inkling_warp_v13/st13c/ST13C_STAGE1_VERDICT.doc.jsonl). The layer-23 value update alone lost factual answer 11. Omitting it from the five-site fit recovered 06, lost 00 and still missed 11. No individual site lost 06 alone. These results do not show that the large norm of one update caused both failures. The replay used a 38,928,384-byte copy of the five original matrices and recovered the initial model and probe hashes.
 
 ## How much came from the original pairing?
 
@@ -86,4 +86,4 @@ On the [teacher response comparison](receipts/fits.jsonl), wave reduced mean nor
 
 The 290,193,408 words cost 580,386,816 bytes as BF16 and 1,160,773,632 bytes in active FP32. No backup supplied recovery. The FP32 expansion costs as much space as a BF16 copy. In one wave application 117,654 of 145,096,704 pairs lay outside the supported grid and were left alone. Across tested switches the median was 927.85 ms before hashing and 1,405.81 ms with readback. The worst verified change took 4,561.17 ms, far beyond 20 ms. VeRA separately used 2,662,440,960 bytes in expanded bases and vectors in this implementation. [Earlier two-byte work](../inkling_warp_v12/integer_bridge/README.md) stored signed integers while active and restored BF16 at exit on three other sites.
 
-[Original synthetic comparison](SCREEN.md) · [teacher coverage check](COVERAGE.md) · [paired repeat protocol](STABILITY.md) · [direct task fit](DIRECT.md) · [vocabulary intervention](VOCABULARY.md)
+[Original synthetic comparison](SCREEN.doc.jsonl) · [teacher coverage check](COVERAGE.doc.jsonl) · [paired repeat protocol](STABILITY.doc.jsonl) · [direct task fit](DIRECT.doc.jsonl) · [vocabulary intervention](VOCABULARY.doc.jsonl)

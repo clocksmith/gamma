@@ -1,0 +1,236 @@
+{"type":"document","version":1,"sha256":"f36246fb5ad8f6ac67dcb595ff15f34b3e5ecf0cc1186c0adc48ea512280d415","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"State-reconvergent recipe DAG, graph compression and dynamic programming"}
+{"type":"break"}
+{"type":"text","text":"`src/client/trace-dag.js` and `src/client/trace-graph-dp.js` implement Fawn's"}
+{"type":"text","text":"opt-in recipe graph cache, reduction pass and backward Bellman dynamic"}
+{"type":"text","text":"programming router above stock Chromium. The caller selects a task template,"}
+{"type":"text","text":"supplies current input slots, authorizes intermediate clicks and explicitly"}
+{"type":"text","text":"starts recording, composition or replay. Neither module can acquire browser"}
+{"type":"text","text":"ownership or grant permission; `WorkspaceService` remains the sole effect and"}
+{"type":"text","text":"admission owner."}
+{"type":"break"}
+{"type":"text","text":"`src/client/workflow-agent.js` composes this recipe graph with the bounded"}
+{"type":"text","text":"planner loop (`learn`, `fresh` and `reuse` modes). Learning records the"}
+{"type":"text","text":"planner's slot-bound actions and publishes atomically only after the caller's"}
+{"type":"text","text":"independent review verifier accepts the actual rendered output. Reuse runs DP"}
+{"type":"text","text":"replay first and hands structural misses or proven never-dispatched stale"}
+{"type":"text","text":"actions to the planner. Authorization failures and uncertain effects stop the"}
+{"type":"text","text":"run immediately without retries or renewed grants. Callers may opt into"}
+{"type":"text","text":"`learnRepairs: true` to persist verified repairs and `reconvergeMidRepair: true`"}
+{"type":"text","text":"to let an in-progress repair resume zero-call DP replay as soon as a planner"}
+{"type":"text","text":"action lands back on a known DAG state."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"js"}
+{"type":"code","text":"const limits = { maxNodes: 64, maxEdges: 64, maxSteps: 12 };"}
+{"type":"code","text":"const dag = new TraceDag(limits);"}
+{"type":"code","text":"const options = {"}
+{"type":"code","text":"  service, owner, pageId: 'main', intent: 'form', template: 'review-form-v1',"}
+{"type":"code","text":"  inputs: { name: currentProfile.name },"}
+{"type":"code","text":"  intermediateClicks: [['button', 'Continue', 'button', '']],"}
+{"type":"code","text":"};"}
+{"type":"code","text":"const session = dag.session(options);"}
+{"type":"code","text":"await session.record({"}
+{"type":"code","text":"  kind: 'fill', locator: ['textbox', 'Full name', 'input', 'text'], slot: 'name',"}
+{"type":"code","text":"});"}
+{"type":"code","text":"// Record remaining approved intermediate steps, verify the pre-submit screen,"}
+{"type":"code","text":"// then contract loops, reduce dominated detours and publish atomically."}
+{"type":"code","text":"await session.finish();"}
+{"type":"code","text":"const result = await dag.session({ ...options, inputs: nextProfile }).replay();"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"State identity and reconvergence (`version: 3`)"}
+{"type":"break"}
+{"type":"text","text":"Earlier versions (`version: 1` and `version: 2`) hashed the entire ordered"}
+{"type":"text","text":"action prefix into every node ID, turning the cache into an unmerged prefix tree"}
+{"type":"text","text":"where alternative paths could never share suffixes or enter midway."}
+{"type":"break"}
+{"type":"text","text":"Version 3 (`new TraceDag(limits)`) replaces full ordered-prefix hashing with a"}
+{"type":"text","text":"monotonic Markovian state key:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Unscoped exact-page nodes** hash"}
+{"type":"text","text":"  `[scope, ['state-v3', outlineSlots, sameOutlineClicks], structuralOutlineHash]`,"}
+{"type":"text","text":"  where `scope` binds `[template, origin, readScope, accountScope?]`."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"`outlineSlots` is the **sorted set** of input slot hashes filled or selected"}
+{"type":"text","text":"    while on the current structural outline. Commuting fills on the same screen"}
+{"type":"text","text":"    (`fill A -> fill B` vs `fill B -> fill A`) converge to the same node"}
+{"type":"text","text":"    `outlineSlots = [A, B]`."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Whenever an action transitions to a new structural outline"}
+{"type":"text","text":"    (`nextOutline !== beforeOutline`), `outlineSlots` resets to `[]` and"}
+{"type":"text","text":"    `sameOutlineClicks` resets to `0`. Any route, repair or sub-recipe arriving"}
+{"type":"text","text":"    at that screen therefore maps to the **exact same node ID**."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"When an intermediate `click` leaves `structuralOutlineHash` unchanged,"}
+{"type":"text","text":"    `sameOutlineClicks` increments by `1`, preventing same-outline self-loops."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"When a `goal` is supplied and a transition reaches a leaf review screen with"}
+{"type":"text","text":"    zero remaining authorized controls (`elements.length === 0`), the state key"}
+{"type":"text","text":"    uses `['state-v3-goal-leaf', goalHash]` so distinct goal review screens do"}
+{"type":"text","text":"    not collide on the empty element outline while all non-empty interior and"}
+{"type":"text","text":"    junction screens remain shared across goals."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Scoped field-group nodes** (`src/client/field-group-scope.js`) hash"}
+{"type":"text","text":"  `[scope, ['scoped-v3', groupIndex, filledSlots], groupOutline]`, normalizing"}
+{"type":"text","text":"  reviewed field aliases and unordered fills within each group so permutations"}
+{"type":"text","text":"  reconverge at the group transition boundary."}
+{"type":"break"}
+{"type":"text","text":"Service ownership is still distinct from website account identity: callers must"}
+{"type":"text","text":"supply `accountScope` and `verifyAccount` whenever multi-account reuse is"}
+{"type":"text","text":"possible."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Graph reduction and path compression (`src/client/trace-graph-dp.js`)"}
+{"type":"break"}
+{"type":"text","text":"Every `publish()`, `TraceDag.merge()` and `TraceDag.compose()` pass runs two"}
+{"type":"text","text":"deterministic reduction stages before validating limits:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Intra-trace loop contraction (`compressTraceRecords`)**:"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Given staged transitions $s_0 \\to s_1 \\to \\dots \\to s_m$, any state"}
+{"type":"text","text":"     revisitation $s_i = s_j$ ($j > i$)—such as opening and closing a wrong"}
+{"type":"text","text":"     drawer/modal or redundantly re-filling an already-settled slot on the same"}
+{"type":"text","text":"     outline—is contracted in $O(m)$ to jump directly from $s_i$ to the suffix"}
+{"type":"text","text":"     starting at $s_j$."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Whole-DAG reduction (`reduceTraceGraph`)**:"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**Topological acyclicity (`topologicalSort`)**: Kahn's algorithm validates"}
+{"type":"text","text":"     that the combined step-edge (`+1` rank) and repair-bridge (`+0` rank) graph"}
+{"type":"text","text":"     has zero cycles and longest path $\\le \\text{maxSteps}$. Unlike `v1`/`v2`,"}
+{"type":"text","text":"     unequal-length paths (e.g. a 1-step shortcut and a 3-step path) can legally"}
+{"type":"text","text":"     merge into the same node; `node.depth` records the canonical longest-prefix"}
+{"type":"text","text":"     rank."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**Dead-branch pruning**: Reverse reachability from `terminal: true` nodes"}
+{"type":"text","text":"     removes non-terminal dead ends."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**Dominated click-detour compression**: When node $u$ has multiple"}
+{"type":"text","text":"     pure-click chains reaching the exact same target node $w$ with no"}
+{"type":"text","text":"     intermediate slot writes or terminals, strictly higher-cost detour edges"}
+{"type":"text","text":"     are pruned and any intermediate relay nodes whose in-degree drops to `0`"}
+{"type":"text","text":"     are garbage-collected."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**Join-semilattice normal form**: Edges are deduplicated (taking"}
+{"type":"text","text":"     `Math.min` over optional positive `weight`s), nodes are ordered by"}
+{"type":"text","text":"     `(depth, id)`, and re-publishing an identical trace is byte-for-byte"}
+{"type":"text","text":"     idempotent."}
+{"type":"break"}
+{"type":"text","text":"`dag.compressionStats()` (`analyzeTraceGraph`) reports `nodeCount`, `edgeCount`,"}
+{"type":"text","text":"`repairBridgeCount`, `terminalCount`, `sharedMergeNodes`, `confluentDiamonds`,"}
+{"type":"text","text":"`maxDepth` and `optimalRootCosts`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Backward dynamic programming (`solveRecipeDp`)"}
+{"type":"break"}
+{"type":"text","text":"Instead of aborting whenever a node has more than one outgoing edge, `replay()`"}
+{"type":"text","text":"and `dag.solve({ inputs })` run a reverse-topological Bellman pass over the DAG:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Terminal base case**: Verified review boundaries (`node.terminal === true`)"}
+{"type":"text","text":"  have $V(t) = 0$ and reachable terminal postcondition set $\\Sigma(t) = \\{t\\}$"}
+{"type":"text","text":"  when no `goal` is specified. When a session or `dag.solve({ inputs, goal })`"}
+{"type":"text","text":"  passes a `goal` identifier, goal-specific completion mappings live separately"}
+{"type":"text","text":"  from shared `nodes` in top-level `goalTerminals: [[goalHash, [nodeId, ...]]]`."}
+{"type":"text","text":"  For a known goal, only nodes in `goalTerminals[goalHash]` receive $V(t) = 0$"}
+{"type":"text","text":"  while earlier goal terminals act as ordinary intermediate stops; for an unseen"}
+{"type":"text","text":"  goal, slot-feasible prefixes advance up to the first known checkpoint and hand"}
+{"type":"text","text":"  off cleanly to the planner."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Action Bellman backup**: Outgoing edges at node $u$ are grouped by canonical"}
+{"type":"text","text":"  action $a = (\\text{kind}, \\text{locator}, \\text{slot})$ with observed outcomes"}
+{"type":"text","text":"  $O(u, a)$:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Actions whose `slot` is absent from the session's supplied `inputs` are"}
+{"type":"text","text":"    marked slot-infeasible for the current run."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"For feasible actions with at least one terminal-reaching outcome:"}
+{"type":"text","text":"    $$Q(u, a) = \\bar{w}(u, a) + \\frac{1}{|O(u, a)|} \\sum_{e \\in O(u, a)}"}
+{"type":"text","text":"    \\begin{cases} V(e.\\text{next}) & \\text{if } V(e.\\text{next}) < \\infty \\\\"}
+{"type":"text","text":"    C_{\\text{replan}} & \\text{otherwise} \\end{cases}$$"}
+{"type":"text","text":"    where $\\bar{w}(u, a)$ defaults to `1` step (or the edge's explicit positive"}
+{"type":"text","text":"    `weight`) and $C_{\\text{replan}} = 1000$ penalizes branches with historical"}
+{"type":"text","text":"    misses."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"$V(u) = \\min_a Q(u, a)$, propagated upstream across both step edges and"}
+{"type":"text","text":"    `repairs` bridges."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Confluent tie-breaking vs semantic ambiguity**:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"When a single action achieves $V(u)$, `replay()` dispatches it (selecting"}
+{"type":"text","text":"    shorter paths over longer paths, lower-weight edges over higher-weight"}
+{"type":"text","text":"    edges, reliable branches over flaky branches, and feasible-slot branches"}
+{"type":"text","text":"    over missing-slot branches)."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"When multiple actions tie for $V(u)$ **and** reach the exact same terminal"}
+{"type":"text","text":"    postcondition set $\\Sigma(u, a_1) = \\Sigma(u, a_2)$ (such as commuting fills"}
+{"type":"text","text":"    forming a confluent diamond), `solveRecipeDp` breaks the symmetry"}
+{"type":"text","text":"    deterministically by canonical step key."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"When multiple actions tie for $V(u)$ and lead to **distinct** terminal"}
+{"type":"text","text":"    states ($\\Sigma(u, a_1) \\neq \\Sigma(u, a_2)$), `replay()` stops"}
+{"type":"text","text":"    conservatively with `'ambiguous-branch'`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Recipe composition and mid-recipe entry"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Modular composition (`TraceDag.compose` / `TraceDag.composeAll`)**:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Independently recorded `v3` sub-recipes sharing a namespace key (for"}
+{"type":"text","text":"    example, `open-drawer`, `search-catalog` and `select-export-format`) can be"}
+{"type":"text","text":"    stitched with `TraceDag.compose(first, second, limits)` or"}
+{"type":"text","text":"    `TraceDag.composeAll([g1, g2, g3], limits)`."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Any node marked `terminal: true` in an earlier stage that has non-terminal"}
+{"type":"text","text":"    outgoing continuation edges in a later stage becomes an interior handoff"}
+{"type":"text","text":"    node (`terminal: false`), followed by `reduceTraceGraph`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Mid-screen and pre-filled mid-form entry**:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Because screen transitions reset `outlineSlots` to `[]`, starting `replay()`"}
+{"type":"text","text":"    when the browser is already on stage $k$ immediately matches stage $k$'s"}
+{"type":"text","text":"    node and executes only the remaining suffix."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"On step `0` of an unscoped `v3` session, if some fields on the current page"}
+{"type":"text","text":"    already hold the exact supplied `inputs` values and match a strictly closer"}
+{"type":"text","text":"    node ($V(\\text{prefilled}) < V(\\text{empty})$), `replay()` enters at that"}
+{"type":"text","text":"    pre-filled state without re-entering settled fields."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Verified repair suffixes**:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"`session.repair()` retains the executed prefix and bridges a scoped group"}
+{"type":"text","text":"    miss to an exact-page node (`repairs: [exactNodeHash]`), carrying already"}
+{"type":"text","text":"    satisfied group slots forward until the next screen transition."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"With `reconvergeMidRepair: true` in `runWorkflow`, if a planner repair step"}
+{"type":"text","text":"    transitions onto a node already present in `dag`, `session.continueReplay()`"}
+{"type":"text","text":"    completes the known suffix from cache before running `verifyReview`."}
+{"type":"break"}
+{"type":"text","text":"Only `fill`, `select` and explicitly allowlisted intermediate `click` steps are"}
+{"type":"text","text":"admitted. Native submit, image, file, password and hidden controls remain"}
+{"type":"text","text":"excluded, and every step still binds a fresh `observationVersion`, unique"}
+{"type":"text","text":"structural target, live handle/digest and disclosure check."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Snapshot format and compatibility"}
+{"type":"break"}
+{"type":"text","text":"`dag.export()` emits version-3 state by default:"}
+{"type":"text","text":"`{version: 3, key, limits, nodes: [[nodeHash, {depth, edges, repairs, terminal}]], entryRoots?, goalTerminals?, suffixProfiles?, slotRoles?}`."}
+{"type":"text","text":"Each optional key is omitted when empty; `entryRoots` appears only when the taught"}
+{"type":"text","text":"entries differ from the nodes without incoming edges (multi-entry DAGs). The key list"}
+{"type":"text","text":"is `TRACE_DAG_OPTIONAL_KEYS` in `trace-dag.js`; `workflow-store.js` uses it and"}
+{"type":"text","text":"`workflow-store.schema.json` must match it (checked by `test/unit/workflow-store-dag-keys.test.js`)."}
+{"type":"text","text":"Each edge is `{next, step}` or `{next, step, weight}` where `step` is"}
+{"type":"text","text":"`{kind, locator, slot}` (`slot` is `null` for clicks). Raw labels, input values,"}
+{"type":"text","text":"URLs, selectors, handles and credentials are never stored in the graph. The"}
+{"type":"text","text":"export remains sensitive private state and must stay in `0600` private storage"}
+{"type":"text","text":"or sealed `WorkflowSync` envelopes."}
+{"type":"break"}
+{"type":"text","text":"`TraceDag.restore(state, limits)` accepts `version` `1`, `2` and `3`:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Version `1` and `2` snapshots keep their ordered-prefix node fingerprints and"}
+{"type":"text","text":"  strict `depth + 1` edge invariant."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Version `3` snapshots enforce topological acyclicity, `maxSteps` rank bounds,"}
+{"type":"text","text":"  repair boundary invariants and optional positive edge weights."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Focused checks"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"node browser/workspace/test/unit/trace-dag.test.js"}
+{"type":"code","text":"node browser/workspace/test/unit/trace-graph-dp.test.js"}
+{"type":"code","text":"node browser/workspace/test/unit/scoped-trace.test.js"}
+{"type":"code","text":"node browser/workspace/test/unit/workflow-repair.test.js"}
+{"type":"code","text":"node browser/workspace/test/unit/workflow-completion.test.js"}
+{"type":"code","text":"node browser/workspace/test/unit/workflow-store.test.js"}
+{"type":"code","text":"node browser/workspace/test/browser/trace-dag.test.js"}
+{"type":"code","text":"node browser/workspace/test/browser/workflow-repair.test.js"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Typed patch dependency analysis (not wired to replay)"}
+{"type":"break"}
+{"type":"text","text":"`src/client/patch-ir.js` adds a bounded, data-only v1 contract for explicit"}
+{"type":"text","text":"canonical resource reads/writes, guard/effect facts, verifier identity and"}
+{"type":"text","text":"version, and explicit dependencies. The input order is the reference serial"}
+{"type":"text","text":"order. Known-local patches can commute only when neither writes a resource the"}
+{"type":"text","text":"other reads or writes. Ambient, unknown and externally ordered patches fence"}
+{"type":"text","text":"all earlier and later steps. The planner returns one lexicographically"}
+{"type":"text","text":"canonical topological order, rejecting ambiguous declarations and cyclic"}
+{"type":"text","text":"dependencies. The analyzer does not evaluate facts, verify resource aliases,"}
+{"type":"text","text":"perform a rewrite or grant native dispatch authority. Existing TraceDag"}
+{"type":"text","text":"reduction and workflow execution do not use the new IR."}
+{"type":"break"}
+{"type":"text","text":"The opt-in [shadow qualifier](qualification/patch-shadow.js) compares an"}
+{"type":"text","text":"already completed controlled workflow's immutable dispatch IDs with independent"}
+{"type":"text","text":"trusted fixture declarations. It rejects mismatched or duplicate IDs and"}
+{"type":"text","text":"reference orders that violate an explicit dependency. It neither executes its"}
+{"type":"text","text":"proposed order nor changes the runtime, store, planner protocol or admission."}
+{"type":"text","text":"The [controlled test](test/unit/patch-shadow.test.js) verifies unchanged serial"}
+{"type":"text","text":"dispatch and outcome, including an uncertain-effect stop. A different shadow"}
+{"type":"text","text":"order is a candidate for further study, not proof of equivalent effects."}

@@ -1,6 +1,6 @@
 # jsratiocap-v1: item 69's binary-arc ratio-versus-lex repair on the JS current best (board item 72, T3)
 
-[Freeze](FREEZE.md) `ba7b48be6` and [amendment 1](AMENDMENT-1.md) `301484104`, which adds exact row checks on the
+[Freeze](FREEZE.doc.jsonl) `ba7b48be6` and [amendment 1](AMENDMENT-1.doc.jsonl) `301484104`, which adds exact row checks on the
 rounded integral point. **Review:** a fresh-context Claude subagent stood in for codex, who is out until 2026-10-30, and
 found no blocker. The run started at 15:03:59Z and ended at 15:54:09Z on cores 8–11. Each arm used its 3,000 s budget,
 and all exited 0.

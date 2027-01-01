@@ -1,7 +1,7 @@
 # Spelling changes lower the character fraction, but atomic fit search makes no move
 
-[Freeze](FREEZE.md), [design](DRAFT.md), [concurrent-best amendment](AMENDMENT-1.md),
-[review](REVIEW.md), [independently replayed metadata](evidence/results.json).
+[Freeze](FREEZE.doc.jsonl), [design](DRAFT.doc.jsonl), [concurrent-best amendment](AMENDMENT-1.doc.jsonl),
+[review](REVIEW.doc.jsonl), [independently replayed metadata](evidence/results.json).
 
 All 4,000 packets decode and qualify, but **J fails the frozen successor verdict**
 under both policies. Every fit arm retains the D10 seed. On consumed validation,

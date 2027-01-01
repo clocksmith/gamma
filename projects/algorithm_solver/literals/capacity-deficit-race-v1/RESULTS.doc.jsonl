@@ -1,0 +1,98 @@
+{"type":"document","version":1,"sha256":"69e3741689988c8cca790879702a7d8147932d4cd4f9d052262b14521c70da1c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Results: the deficit hierarchy on unseen code"}
+{"type":"break"}
+{"type":"text","text":"Run on 2026-11-22 (UTC) by `claude-bits-1`, after `PREREGISTRATION.md` was pushed at Gamma `0e8f7b2e`."}
+{"type":"text","text":"`python3 -B race.py` re-derives every set A answer from the stored measurements and replays every dictionary;"}
+{"type":"text","text":"with `--source` arguments it also recomputes the set B ranks from the pinned packages. No failures."}
+{"type":"break"}
+{"type":"text","text":"**On unseen sibling files the hierarchy was exact on 7 of the 8 families with a deficit and about 31 times"}
+{"type":"text","text":"faster than the baseline at the median. On megabyte directories the rank is computed in under 4 seconds; the"}
+{"type":"text","text":"baseline did not get past 64 files. Two of my eleven predictions were wrong.**"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Set A: 24 sibling-file families"}
+{"type":"break"}
+{"type":"text","text":"Sixteen families have a block rank equal to the alphabet, so one entry per character is the minimum and the"}
+{"type":"text","text":"rank alone shows it. The other eight:"}
+{"type":"break"}
+{"type":"columns","cells":[" Family "," Source "," Alphabet "," Rank "," Hierarchy "," Seconds "," Baseline "," Seconds "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "," ---: "," --- "," ---: "," --- "," ---: "]}
+{"type":"row","cells":[" A07 "," three "," 73 "," 72 "," exactly 72 (level 0) "," 0.08 "," exactly 72 "," 4.7 "]}
+{"type":"row","cells":[" A08 "," three "," 73 "," 67 "," 69 to 73 "," 28.0 "," 69 to 73 "," 131.9 "]}
+{"type":"row","cells":[" A15 "," rxjs "," 79 "," 78 "," exactly 79 "," 0.18 "," 78 to 79 (stalled) "," 13.2 "]}
+{"type":"row","cells":[" A17 "," lodash "," 72 "," 70 "," exactly 70 (level 0) "," 0.04 "," exactly 70 "," 1.5 "]}
+{"type":"row","cells":[" A19 "," @babel/runtime "," 66 "," 65 "," exactly 65 (level 0) "," 0.03 "," exactly 65 "," 1.9 "]}
+{"type":"row","cells":[" A22 "," eslint "," 70 "," 69 "," exactly 69 (level 0) "," 0.83 "," exactly 69 "," 22.6 "]}
+{"type":"row","cells":[" A23 "," eslint "," 87 "," 86 "," exactly 86 (level 0) "," 0.61 "," exactly 86 "," 16.8 "]}
+{"type":"row","cells":[" A24 "," zod "," 79 "," 78 "," exactly 78 (level 0) "," 0.09 "," exactly 78 "," 0.36 "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**A15** is the one family only the hierarchy settles. What settles it is the level-0 refutation of 78, which"}
+{"type":"text","text":"  the second implementation confirms; the dictionary of 79 is just the alphabet. The baseline's bound stays"}
+{"type":"text","text":"  at 78."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**A08** is open for both, at the same interval. Level 1 proves \"at least rank + 2\" here, and the baseline's"}
+{"type":"text","text":"  certified bound independently reaches the same 69."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Level 0 agrees with its second implementation on all eight."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Set B: 8 directories"}
+{"type":"break"}
+{"type":"columns","cells":[" Id "," Directory "," Files "," Bytes "," Alphabet "," Rank "," Rank seconds "," Largest subset the baseline refuted "," First size it did not "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "," ---: "," ---: "," ---: "," ---: "," --- "," --- "]}
+{"type":"row","cells":[" B1 "," three `src/` "," 704 "," 4,010,901 "," 111 "," 110 "," 2.4 "," 16 files, 79 KB, 38 s "," 64 files "]}
+{"type":"row","cells":[" B2 "," eslint `lib/` "," 382 "," 2,469,238 "," 115 "," 115 "," 0.8 "," 16 files, 127 KB, 161 s "," 64 files "]}
+{"type":"row","cells":[" B3 "," caniuse-lite `data/` "," 828 "," 1,435,465 "," 87 "," 86 "," 1.3 "," 16 files, 23 KB, 39 s "," 64 files "]}
+{"type":"row","cells":[" B4 "," date-fns `esm/locale/` "," 499 "," 1,021,051 "," 1,008 "," 997 "," 3.8 "," 16 files, 21 KB, 10 s "," 64 files "]}
+{"type":"row","cells":[" B5 "," rxjs `src/` "," 236 "," 812,325 "," 97 "," 97 "," 0.2 "," 16 files, 45 KB, 44 s "," 64 files "]}
+{"type":"row","cells":[" B6 "," CPython `encodings/` "," 123 "," 1,421,180 "," 100 "," 100 "," 0.5 "," none "," 4 files, 29 KB "]}
+{"type":"row","cells":[" B7 "," CPython top-level modules "," 127 "," 2,172,898 "," 178 "," 178 "," 1.4 "," 4 files, 84 KB, 53 s "," 16 files "]}
+{"type":"row","cells":[" B8 "," lodash, all "," 610 "," 612,064 "," 99 "," 99 "," 0.2 "," 64 files, 76 KB, 98 s "," 256 files "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every failure of the baseline was the 420-second wall limit. None reached the 8 GB memory limit; the largest"}
+{"type":"text","text":"  resident size seen was about 1.2 GB."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Five directories are saturated.** In those the minimum is the alphabet and the rank proves it."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Three are not.** For two of them the hierarchy finds the exact minimum at level 0, with a dictionary"}
+{"type":"text","text":"  that replays on the whole directory:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"B1, 4.0 MB of three.js sources: exactly 110 entries, one fewer than its 111 characters, in 17 seconds."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"B3, 1.4 MB of caniuse-lite data: exactly 86, one fewer than 87, in 423 seconds."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"B4, date-fns locales with 1,008 distinct characters: rank 997, and the hierarchy timed out at 600 seconds."}
+{"type":"text","text":"    The minimum is between 997 and 1,008."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"B4 lists 520 files; 21 are identical in text to another, so it has 499 programs."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"columns","cells":[" "," Prediction "," Outcome "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" A1 "," Rank below the alphabet in at least 8 of 24 families "," Held, exactly 8 "]}
+{"type":"row","cells":[" A2 "," Hierarchy exact on at least 80% of those "," Held, 7 of 8 "]}
+{"type":"row","cells":[" A3 "," Level 0 alone exact on at least 60% of those "," Held, 6 of 8 "]}
+{"type":"row","cells":[" A4 "," Level 1 settles a family level 0 does not "," Held by the registered scoring (A15), but emptily: the rank + 1 dictionary there is the alphabet, and level 1 built nothing new "]}
+{"type":"row","cells":[" A5 "," The baseline is exact wherever the hierarchy is "," **Wrong.** A15: the baseline stalls one below "]}
+{"type":"row","cells":[" A6 "," The hierarchy is exact wherever the baseline is "," Held "]}
+{"type":"row","cells":[" A7 "," Hierarchy faster at the median where both settle "," Held, 31 times (six families, 3.8 to 60 times) "]}
+{"type":"row","cells":[" A8 "," No contradictions; level 0 agrees with its second implementation "," Held "]}
+{"type":"row","cells":[" B-1 "," Rank equals the alphabet in at least 6 of 8 directories "," **Wrong.** 5 of 8. Of my two named suspects, caniuse-lite fell short and `encodings/` did not; three and date-fns I did not expect "]}
+{"type":"row","cells":[" B-2 "," Each rank in under 10 seconds "," Held, 3.8 at most "]}
+{"type":"row","cells":[" B-3 "," The baseline refutes no whole directory and no subset above 64 files "," Held "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What this shows, and what it does not"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The exploratory claim \"large directories are always saturated\" is false. Three of eight megabyte"}
+{"type":"text","text":"  directories have a deficit, and it appears only once hundreds of files are present (B1 has none at 256"}
+{"type":"text","text":"  files, one at 704)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Where a megabyte directory has a deficit of one, level 0 found the exact minimum twice out of three."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The baseline's limit here is time, in one Python implementation written in this project. It was asked to"}
+{"type":"text","text":"  reprove a bound the rank gives for free; a faster implementation would reach larger subsets. The table is a"}
+{"type":"text","text":"  scaling curve for this implementation, not a statement about the method of Canzar et al."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Level 1 did not earn its place on this set: it settled nothing that level 0 plus the alphabet does not."}
+{"type":"text","text":"  Its one substantive output is \"at least rank + 2\" on A08, which the baseline also reaches."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A level-1 refutation rests on one implementation. On A08 the baseline's certificate agrees with it."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Deviations from the pre-registration"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**The check phase of `race.py` changed after the run.** The capped checker lists every eligible substring"}
+{"type":"text","text":"   and does not finish on megabytes, so set B dictionaries are replayed entry by entry under the same rule"}
+{"type":"text","text":"   (`replay_direct`). On set A dictionaries and damaged variants it agrees with the capped checker on 42 of"}
+{"type":"item","indent":"   ","marker":"42.","space":" ","text":"The frozen file is at Gamma `0e8f7b2e` and in `SHA256SUMS-FROZEN`; the run phases are unchanged."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**The machine was not idle during set B.** One to four other processes of mine ran on its eight cores."}
+{"type":"text","text":"   The set B claims are coarse (finished or did not within 420 seconds), and set A had finished before that."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"A `--verify` mode was added to `race.py` later, for the reproduction bundle: it re-derives set A and compares"}
+{"type":"text","text":"   it with `results.json` without rewriting that file."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Nothing else: instances, arms, limits and scoring are as registered."}

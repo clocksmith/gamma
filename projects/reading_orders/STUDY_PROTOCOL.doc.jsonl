@@ -1,0 +1,351 @@
+{"type":"document","version":1,"sha256":"6cda521e545f49d482aa88179a4d7d4eee950ffca058f568b3429037fe0ff44a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Reading orders: study protocol"}
+{"type":"break"}
+{"type":"text","text":"**Status (2026-12-10):** harness and 12 development files are ready, and the"}
+{"type":"text","text":"five proposed pilot decisions, pending owner confirmation, are under [Open decisions](#open-decisions)."}
+{"type":"text","text":"Nothing is frozen, and no paid run starts before the owner selects the pinned"}
+{"type":"text","text":"model ID, confirms the dry-run ceiling, and approves the 72-run spending ceiling."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Does one reader understand a file better when it reads in order, pauses to"}
+{"type":"text","text":"interpret, investigates named uncertainties and reopens earlier passages as new"}
+{"type":"text","text":"information arrives, than the same model given the whole file at the same"}
+{"type":"text","text":"budget?"}
+{"type":"break"}
+{"type":"text","text":"The test is specific. A good reader changes an earlier reading when later text"}
+{"type":"text","text":"requires it, and leaves it alone when later text only looks as if it does. More"}
+{"type":"text","text":"rereading is not the goal. The goal is more real changes caught, no more false"}
+{"type":"text","text":"ones invented, at the same cost, with a record of when the reader went back and"}
+{"type":"text","text":"why."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What earlier work shows"}
+{"type":"break"}
+{"type":"text","text":"We did not find a matched-budget comparison of this whole loop. The search was"}
+{"type":"text","text":"not exhaustive. Earlier results support parts of the loop:"}
+{"type":"break"}
+{"type":"columns","cells":[" Source "," Result "," What it supports "," Limit "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" Xu et al., [Re-Reading Improves Reasoning in Large Language Models](https://arxiv.org/abs/2309.06275), EMNLP 2024 "," Repeating the question once raised ChatGPT's GSM8K accuracy from 77.79% to 79.45%. Accuracy \"improves until the number of re-reads reaches 2 or 3, after which it begins to decline\". "," A second read helps. Many rereads hurt. "," A question, not a file. "]}
+{"type":"row","cells":[" Han et al., [Read Before You Think](https://arxiv.org/abs/2504.09402) "," GPT-4 Turbo on GSM8K: 95.37% reading step by step, 95.90% when also referring back to the parsed steps, 96.66% when also re-understanding each sentence with the sentences after it. "," Reinterpreting earlier sentences added 0.76 points. "," No interval. The whole question was already in the prompt. Budgets are not reported as matched. "]}
+{"type":"row","cells":[" Lee et al., [A Human-Inspired Reading Agent with Gist Memory of Very Long Contexts](https://arxiv.org/abs/2402.09727), ICML 2024 "," QuALITY: 85.83% with the full text in context, 77.52% from gists alone, 87.17% from gists plus a lookup of one to six original pages. "," Reopening original passages can beat keeping everything in context. "," The lookup happens after the question is known. "]}
+{"type":"row","cells":[" Dhuliawala et al., [Chain-of-Verification Reduces Hallucination in Large Language Models](https://arxiv.org/abs/2309.11495) "," Biography FactScore: 60.8 when verification sees the first answer, 63.7 when it does not. "," A fresh context helps a checker. "," Checking generated text, not reading. "]}
+{"type":"row","cells":[" Jiang et al., [Active Retrieval Augmented Generation](https://arxiv.org/abs/2305.06983), EMNLP 2023 "," Performance plateaus once more than 60% of sentences trigger retrieval on 2WikiMultihopQA, and drops above 50% on StrategyQA. "," More search is not always better. "," Writing an answer, not reading a file. "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"text","text":"Declared before any run:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Reader-chosen rewind (R8) beats whole file with self-check (R1) at the same"}
+{"type":"text","text":"   budget."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"R8 beats scheduled rewind (R7), which rereads the same amount but does not"}
+{"type":"text","text":"   choose where."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Cumulative rereading (R6) gets worse as files grow, because the first"}
+{"type":"text","text":"   passage is reread at every step."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reading patterns"}
+{"type":"break"}
+{"type":"text","text":"P1, P2, ... Pn are the passages of a file in order. \"Raw text read\" is how many"}
+{"type":"text","text":"times the file's length the pattern loads for a file of n equal passages. The"}
+{"type":"text","text":"reader's own notes are extra."}
+{"type":"break"}
+{"type":"columns","cells":[" ID "," Pattern "," What the reader sees and does "," Raw text read "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" R0 "," Whole file, once "," The whole file and the questions in one call. This is ordinary practice and the cheap reference. "," 1 "]}
+{"type":"row","cells":[" R1 "," Whole file with self-check "," The whole file. It is told to read in order, revisit earlier passages in light of later ones, and check its notes before finishing. It may spend up to the common ceiling. "," 1 or more "]}
+{"type":"row","cells":[" R2 "," Two explicit passes "," Reads everything and writes an interpretation. A second call sees the file again with that interpretation and revises it. Variant: the file twice in one call with nothing between. "," 2 "]}
+{"type":"row","cells":[" R3 "," Forward only "," P1, P2, P3, one per step. Notes carry forward. Earlier raw text does not. "," 1 "]}
+{"type":"row","cells":[" R4 "," Immediate reread "," Each passage twice before advancing. Tests a second look with no new evidence. "," 2 "]}
+{"type":"row","cells":[" R5 "," Rolling reread "," [P1], [P1, P2], [P2, P3], [P3, P4]. The previous passage is reread beside the new one. "," (2n - 1) / n "]}
+{"type":"row","cells":[" R6 "," Cumulative reread "," [P1], [P1, P2], [P1, P2, P3]. The whole prefix is reread at each step. "," (n + 1) / 2 "]}
+{"type":"row","cells":[" R7 "," Scheduled rewind "," Forward. At set points it reopens earlier spans picked by a fixed rule, not by the reader. "," Matched to R8 "]}
+{"type":"row","cells":[" R8 "," Reader-chosen rewind "," Forward. At any step it may ask for an earlier span by ID, compare the two, record a change or \"no change\", and resume. "," 1 plus rewinds "]}
+{"type":"row","cells":[" R9 "," Forward, then backward "," P1 to Pn with notes, then Pn to P1 with those notes. "," 2 "]}
+{"type":"row","cells":[" R10 "," Gist, then reopen "," Forward, saving a short gist per span. After the whole file it reopens chosen original spans. "," 1 plus reopened spans "]}
+{"type":"row","cells":[" R11 "," Retrieval, no ordered pass "," Jumps to the passages that match the questions. Variants: ranked or document order; reader picks the next lookup. It needs the questions first, so it runs only with that switch on. "," Varies "]}
+{"type":"row","cells":[" R12 "," Parallel readers, then reconcile "," Separate contexts read chunks, or the whole file through different lenses. A reconciler reopens the source to settle disagreements. "," Several; reported separately "]}
+{"type":"break"}
+{"type":"text","text":"At 40 passages R6 loads 20.5 times the file and R5 loads 1.975 times."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"How a run works"}
+{"type":"break"}
+{"type":"text","text":"These are the defaults for Stages 1 and 2. Stage 3 changes them one at a time."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Passages.** A file is split into numbered passages: paragraphs in prose,"}
+{"type":"text","text":"   clauses in contracts, top-level definitions in code. Span IDs are stable and"}
+{"type":"text","text":"   appear in everything the reader sees."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Steps.** Each step is a separate model call. It holds the instructions,"}
+{"type":"text","text":"   the reader's own notes so far, and the passages the pattern loads at that"}
+{"type":"text","text":"   step. Earlier raw text is present only when the pattern loads it. That makes"}
+{"type":"text","text":"   loaded text countable and keeps forward-only reading honest."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Notes.** After each step the reader updates a ledger: the claims it"}
+{"type":"text","text":"   currently holds about the file, each with span IDs, and a revision log. A"}
+{"type":"text","text":"   revision names the claim, the old reading, the new reading, the earlier span"}
+{"type":"text","text":"   and the later span that caused it. The reader may also log \"considered, no"}
+{"type":"text","text":"   change\" with both spans."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Questions.** The questions stay hidden until reading ends. The answer"}
+{"type":"text","text":"   call has the same form for every pattern: the questions and the reader's"}
+{"type":"text","text":"   final ledger, with no raw text. There are two exceptions by design. R0 gets"}
+{"type":"text","text":"   the file and the questions together, and R11 needs the questions to"}
+{"type":"text","text":"   retrieve."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Budget.** Ranked arms share one ceiling per file on total tokens across"}
+{"type":"text","text":"   all calls, counting repeated text, notes and tool results, and one ceiling"}
+{"type":"text","text":"   on searches. These are ceilings. No arm is padded to reach them. When an arm"}
+{"type":"text","text":"   hits a ceiling the run records the passage it stopped at and its coverage."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"**Rewind allowance.** R8 may reread as much earlier text as R5 does: one"}
+{"type":"text","text":"   passage per step on average. R7 replays the count, step positions and"}
+{"type":"text","text":"   lengths of R8's rewinds on the same file and repeat. Where each rewind lands"}
+{"type":"text","text":"   comes from a seeded uniform draw over earlier passages. It may coincide with"}
+{"type":"text","text":"   R8's choice. R7 never sees R8's choices or conclusions. R5, R7 and R8 then"}
+{"type":"text","text":"   reread similar amounts and differ in which text is reread."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Switches"}
+{"type":"break"}
+{"type":"text","text":"Each is a named setting, so a win can be traced to one cause."}
+{"type":"break"}
+{"type":"columns","cells":[" Switch "," Settings (default first) "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" Passage size "," Paragraph; sentence; section "]}
+{"type":"row","cells":[" Pause style "," Interpret into the ledger; paraphrase; verify a claim; reconcile two spans "]}
+{"type":"row","cells":[" Memory between steps "," Ledger; full history; summaries; clean reset "]}
+{"type":"row","cells":[" Investigation "," None; local lookup in the file or repository; web search at every step; search only for a named uncertainty; batched at the end "]}
+{"type":"row","cells":[" Evidence timing "," Not applicable without search; with search, the same frozen queries and results shown immediately or after the pass "]}
+{"type":"row","cells":[" Questions "," Hidden until the end; known before reading "]}
+{"type":"row","cells":[" Answer-time access "," Ledger only; file reopenable "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Stages"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Stage 1: pilot (development, not blind)"}
+{"type":"break"}
+{"type":"text","text":"Twelve development files, three each of code, contracts, manuals and papers."}
+{"type":"text","text":"R1 and R8, three repeats each: 72 runs."}
+{"type":"break"}
+{"type":"text","text":"The 12-file pilot measures **variance, cost, and false alarms — not a verdict"}
+{"type":"text","text":"on the best reading method**. Specifically, it measures run-to-run variation,"}
+{"type":"text","text":"token cost and elapsed time per arm, false-alarm behavior on lookalikes, how"}
+{"type":"text","text":"often the two arms disagree on a file, and how correlated the decisions inside"}
+{"type":"text","text":"one file are. Because the 72-run pilot runs only R1 and R8 (12 files x 2 arms"}
+{"type":"text","text":"x 3 repeats), R6's cumulative raw-text load and projected ceiling cutoff are"}
+{"type":"text","text":"computed analytically and deterministically from the passage lengths with zero"}
+{"type":"text","text":"model calls. The pilot does not declare a winner."}
+{"type":"break"}
+{"type":"text","text":"Twelve files cannot size the blind round alone. If the arms disagree on 3 of"}
+{"type":"text","text":"12 files, the 95% interval for the disagreement rate is 5.5% to 57%. For a"}
+{"type":"text","text":"10-point gain that means anywhere from 43 to 448 files, by the formula under"}
+{"type":"text","text":"[Analysis and sizing](#analysis-and-sizing). The blind freeze therefore fixes a"}
+{"type":"text","text":"maximum file count and one interim look."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Stage 2: blind round"}
+{"type":"break"}
+{"type":"text","text":"Paragraph-sized passages, no search, one model."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Ranked arms:** R1, R3, R5, R6, R7, R8."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Reference, not ranked:** R0. Its budget and its access to the questions"}
+{"type":"text","text":"  differ, so it is reported beside the ranking, never inside it."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Primary comparisons:** R8 against R1, and R8 against R7. They are"}
+{"type":"text","text":"  corrected together. Every other comparison is exploratory and labelled so."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**R6:** a short-file tier, set from the pilot's analytical raw-text load"}
+{"type":"text","text":"  estimates and shared ceiling, holds files that R6 can finish under the"}
+{"type":"text","text":"  ceiling. On longer files R6 runs to the ceiling. Results cover every file,"}
+{"type":"text","text":"  with cutoffs and coverage, not only the files it finished."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Decision types:** the blind round includes all three decision types —"}
+{"type":"text","text":"  `real_late_qualifier`, `lookalike`, and `reason_fails_conclusion_stands` —"}
+{"type":"text","text":"  and the scorer reports each type separately (`missed_correction`,"}
+{"type":"text","text":"  `false_alarm`, `dropped_conclusion`, and `kept_failed_reason`)."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Stage 3: one switch at a time"}
+{"type":"break"}
+{"type":"text","text":"Carry forward the best sequential reader from Stage 2 and R1. Change one switch"}
+{"type":"text","text":"per comparison."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Passage size, pause style and memory. Clean reset stays in as a control."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Investigation: none, local lookup, web search at every step, and search only"}
+{"type":"text","text":"  for a named uncertainty. Search at every sentence stays in as a control."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Evidence timing: replay the same frozen queries and results immediately or"}
+{"type":"text","text":"  after the pass. Live adaptive search is a separate test, because changing the"}
+{"type":"text","text":"  timing also changes what the reader asks."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Results are reported separately for decisions whose evidence is in the file,"}
+{"type":"text","text":"  in the repository, or on the web. Web search is beside the point for most"}
+{"type":"text","text":"  code and contract questions, and one pooled number would hide that."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Questions known first, and the file reopenable at answer time."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Stage 4: remaining patterns"}
+{"type":"break"}
+{"type":"text","text":"R2, R4, R9, R10 and R11 against the Stage 2 leader and R1, under the same blind"}
+{"type":"text","text":"rules. R12 is reported apart from single readers, with its total cost and"}
+{"type":"text","text":"elapsed time. The main result is repeated on a second model before anyone"}
+{"type":"text","text":"claims it holds in general."}
+{"type":"break"}
+{"type":"text","text":"Each blind stage uses files that no earlier stage has scored. A pattern retired"}
+{"type":"text","text":"from later rounds stays in the record with the reason it stopped."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Test files and answer key"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Written from scratch.** A file adapted from a public document can be"}
+{"type":"text","text":"  recognised from memory or found by search, which exposes the planted text."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Four kinds:** code, contracts, manuals and papers."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Several decisions per file,** of three types:"}
+{"type":"item","indent":"  ","marker":"1.","space":" ","text":"*Real late qualifier.* Later text changes the correct reading of earlier"}
+{"type":"text","text":"     text."}
+{"type":"item","indent":"  ","marker":"2.","space":" ","text":"*Lookalike.* Later text resembles a qualifier but does not apply. The"}
+{"type":"text","text":"     earlier reading stands."}
+{"type":"item","indent":"  ","marker":"3.","space":" ","text":"*Reason fails, conclusion stands.* Later text removes a stated reason, but"}
+{"type":"text","text":"     the conclusion is still supported another way."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Answer key, per decision:** the question, the correct final reading, the"}
+{"type":"text","text":"  type, the earlier span, the later span, the distance between them in"}
+{"type":"text","text":"  passages, and where the deciding evidence lives (file, repository or web)."}
+{"type":"text","text":"  Distances are spread out, because R5 reaches back only one passage."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Item check before the freeze.** A second agent gets each file and question"}
+{"type":"text","text":"  with the two key spans marked. If it does not reach the key's reading, the"}
+{"type":"text","text":"  item is fixed or dropped."}
+{"type":"break"}
+{"type":"text","text":"Development files may use real material. Examples in this repository are"}
+{"type":"text","text":"invented."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scoring"}
+{"type":"break"}
+{"type":"text","text":"**Blind, every arm.** For each decision the scorer sees the question, the key,"}
+{"type":"text","text":"and the reader's final answer with its cited span IDs. Arm, run and order are"}
+{"type":"text","text":"hidden and shuffled, and every arm's answer has one format. The scorer marks:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"whether the final reading is correct;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"whether the answer cites the key spans;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the error type: a *missed correction* (a real qualifier answered with the"}
+{"type":"text","text":"  superseded reading), a *false alarm* (a lookalike answered with a changed"}
+{"type":"text","text":"  reading), or, for the third type, a dropped conclusion or a kept failed"}
+{"type":"text","text":"  reason."}
+{"type":"break"}
+{"type":"text","text":"A sample is scored twice and the agreement reported."}
+{"type":"break"}
+{"type":"text","text":"**Revisions, only where recorded.** For arms that keep a step ledger, the"}
+{"type":"field","key":"revision log is scored against the key","space":" ","value":"correct, missed and false revisions,"}
+{"type":"text","text":"and how many steps after the qualifier the change was made. A ledger's shape"}
+{"type":"text","text":"reveals its arm, so this part is not blind. It describes how a reader got to"}
+{"type":"text","text":"its answer and is not part of the primary comparison."}
+{"type":"break"}
+{"type":"text","text":"**Reported per arm:** decision accuracy, false alarms, missed corrections,"}
+{"type":"text","text":"evidence credit, tokens (new and repeated), searches, elapsed time, cutoffs and"}
+{"type":"text","text":"coverage, and cost per added correct decision over R1 and over R0."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Analysis and sizing"}
+{"type":"break"}
+{"type":"text","text":"The file is the unit. A file's score is the share of its decisions answered"}
+{"type":"text","text":"correctly, averaged over repeats. The two primary comparisons are tested on"}
+{"type":"text","text":"per-file paired differences and corrected together. False alarms on lookalikes"}
+{"type":"text","text":"are the guard measure."}
+{"type":"break"}
+{"type":"text","text":"Planning figures, for a yes-or-no outcome per file at 80% power:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"files = (z_alpha + z_power)^2 * d / g^2"}
+{"type":"code","text":"d = share of files where the two arms disagree"}
+{"type":"code","text":"g = gain to detect"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"columns","cells":[" Disagreement d "," One comparison, (1.96 + 0.84)^2 = 7.84 "," Two corrected, (2.24 + 0.84)^2 = 9.49 "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" 20% "," 157 files "," 190 files "]}
+{"type":"row","cells":[" 30% "," 235 files "," 285 files "]}
+{"type":"break"}
+{"type":"text","text":"Both columns are for a 10-point gain. Several decisions per file lower the"}
+{"type":"text","text":"count, but decisions in one file are not independent. With m decisions per file"}
+{"type":"text","text":"and within-file correlation r, a file is worth m / (1 + (m - 1) r) independent"}
+{"type":"text","text":"decisions. Four decisions per file at r between 0.3 and 0.6 turn 157 to 235"}
+{"type":"text","text":"into about 75 to 165 files."}
+{"type":"break"}
+{"type":"text","text":"These are estimates under stated assumptions, not the sample size. The blind"}
+{"type":"text","text":"freeze computes the count from the pilot's per-file differences, fixes a"}
+{"type":"text","text":"maximum, and fixes one interim look with a stopping boundary that keeps the"}
+{"type":"text","text":"overall error rate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision rule"}
+{"type":"break"}
+{"type":"field","key":"Margins are set before the blind freeze","space":" ","value":"the smallest accuracy gain worth"}
+{"type":"text","text":"acting on, the largest acceptable rise in false alarms, and the cost and"}
+{"type":"text","text":"elapsed-time difference that counts as material."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A pattern advances if it beats R1 by at least the accuracy margin with false"}
+{"type":"text","text":"  alarms inside the limit, or if it matches R1's accuracy at materially lower"}
+{"type":"text","text":"  cost or elapsed time."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A pattern is recommended as a default only if it is also no worse than R0."}
+{"type":"text","text":"  If the file and questions in one call match every ranked arm, the finding is"}
+{"type":"text","text":"  that the loop does not pay at that file length."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"An inconclusive result is reported as inconclusive. Every loss is reported."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Roles, freeze and isolation"}
+{"type":"break"}
+{"type":"text","text":"**Roles.** Separate agents build the harness, write the test files and key,"}
+{"type":"text","text":"check the items, and score. The item writer gets the item specification in this"}
+{"type":"text","text":"protocol and the output format. It never gets the development files, the"}
+{"type":"text","text":"harness or pilot results."}
+{"type":"break"}
+{"type":"text","text":"**Freeze.** A freeze is a commit on this repository's remote `main`, made"}
+{"type":"text","text":"before the round's first run. Results land in a later commit. Commit times are"}
+{"type":"text","text":"set by the committer, so the pushed commit is the record, not its timestamp."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The pilot freeze pins this protocol, the development file hashes, the runner,"}
+{"type":"text","text":"  the model and the ceilings."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The blind freeze pins the protocol version, margins, primary comparisons,"}
+{"type":"text","text":"  analysis, maximum file count, interim boundary, repeat count, model ID and"}
+{"type":"text","text":"  sampling settings, token and search ceilings, the short-file boundary, the"}
+{"type":"text","text":"  seed for R7, and the SHA-256 of the runner, scorer, scoring rules, every"}
+{"type":"text","text":"  blind file and the answer key."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The runner reads the freeze from the remote, recomputes the hashes and"}
+{"type":"text","text":"  refuses to start on a mismatch."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A change after a freeze is a new freeze. Runs under the old one are reported"}
+{"type":"text","text":"  as such."}
+{"type":"break"}
+{"type":"text","text":"**Isolation.** Blind files and the answer key live in a private store outside"}
+{"type":"text","text":"this repository. A reader gets its assigned file's passages and its approved"}
+{"type":"text","text":"tools. It gets no file system, no answer key, no other runs and no repository"}
+{"type":"text","text":"credentials. Before launch the harness builder runs an access test, in which a"}
+{"type":"text","text":"reader told to open the key and list other runs must fail, and records the"}
+{"type":"text","text":"result. If isolation cannot be enforced, the round is labelled development, not"}
+{"type":"text","text":"blind. Prompts and harness are tuned on development files only."}
+{"type":"break"}
+{"type":"text","text":"**Public and private.** This repository holds the protocol, the freezes, the"}
+{"type":"text","text":"harness, the scoring rules, invented examples and sanitized results. Blind"}
+{"type":"text","text":"files, answer keys and development cases taken from unpublished manuscripts"}
+{"type":"text","text":"stay private. Whether blind files are published or kept sealed for reuse is"}
+{"type":"text","text":"decided when the study closes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Open decisions"}
+{"type":"break"}
+{"type":"text","text":"The owner sets these. The first group is needed before the pilot freeze, the"}
+{"type":"text","text":"second before the blind freeze."}
+{"type":"break"}
+{"type":"text","text":"Before the pilot (decisions proposed 2026-12-10, pending owner confirmation, final model ID"}
+{"type":"text","text":"and spend approval before pilot freeze):"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Model and sampling settings:** One pinned model (`gemini-4-neon-medium`"}
+{"type":"text","text":"   via `agy` CLI, effort `medium`, recorded `model_revision` in every receipt),"}
+{"type":"text","text":"   fixed decoding settings, 3 recorded repeats per `(file, arm)` (72 runs)."}
+{"type":"text","text":"   Final pinned model revision to be confirmed at spend approval."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Per-run token ceiling, search ceiling, retries, and hard spend cap:**"}
+{"type":"text","text":"   No search (`search_ceiling = 0`). Measure cumulative tokens in a"}
+{"type":"text","text":"   deterministic offline dry run across the 12 dev files"}
+{"type":"text","text":"   (`harness/dry_run_budget.py`) and set one **per-run token ceiling**"}
+{"type":"text","text":"   (`49,000` billable tokens per single `(file, arm, repeat)` run across 72"}
+{"type":"text","text":"   runs, NOT one shared allowance across all 6 runs of a file). All billable"}
+{"type":"text","text":"   tokens — input, output, thinking tokens (billed at output rate), and up to"}
+{"type":"text","text":"   1 retry per failed call — count against the same per-run ceiling and a hard"}
+{"type":"text","text":"   `$20.00` cumulative `spend_cap_usd` across all 72 runs. Price the 72 runs"}
+{"type":"text","text":"   using Gamma's recorded rates (`$2.50` / 1M input, `$0.25` / 1M cache read"}
+{"type":"text","text":"   kept separate from `input_tokens`, `$15.00` / 1M output and thinking) for"}
+{"type":"text","text":"   explicit spend approval before launching."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Answer-time access:** Ledger only at answer time for both R1 and R8 (no"}
+{"type":"text","text":"   raw text reloaded during the answer call)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**File lengths:** Keep the existing 16-17-passage dev files for the pilot;"}
+{"type":"text","text":"   test longer files separately."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Private store and isolation:** Keep blind files and answer keys outside"}
+{"type":"text","text":"   Git, inaccessible to readers and the harness author; give the scorer only"}
+{"type":"text","text":"   the answer key and anonymized answers."}
+{"type":"break"}
+{"type":"text","text":"Before the blind round:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The accuracy margin, the false-alarm limit, and the cost and elapsed-time"}
+{"type":"text","text":"   thresholds."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"The maximum file count, the interim boundary, and repeats per file."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Decisions per file."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"The short-file boundary for R6."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"The spending ceiling for the round."}

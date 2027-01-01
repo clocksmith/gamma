@@ -1,8 +1,8 @@
 # Stage 2: a fresh task, production builds, serial timing
 
-**State: run complete, 2026-12-07. See the [results](RESULT.md).** Two arms, four chains each: eight chains, 24 steps, $12.80 spent of the $30.40 cap. This page describes the design; where the run differed from the first plan, it says so.
+**State: run complete, 2026-12-07. See the [results](RESULT.doc.jsonl).** Two arms, four chains each: eight chains, 24 steps, $12.80 spent of the $30.40 cap. This page describes the design; where the run differed from the first plan, it says so.
 
-Owner direction, 2026-12-06, after [Stage 1](../stage1/RESULT.md): preserve
+Owner direction, 2026-12-06, after [Stage 1](../stage1/RESULT.doc.jsonl): preserve
 Stage 1, fix the overbroad `__sim` rule, reproduce the shared release bug, then
 freeze a fresh task with matched production builds and serial browser timing.
 
@@ -24,7 +24,7 @@ freeze a fresh task with matched production builds and serial browser timing.
   `runner/measure-all.mjs` measures one passing link at a time in a seeded
   random order and waits while load per core is above 0.5. The reported run
   used a seed chosen so that the order strictly alternates the arms; the
-  [results](RESULT.md#measurement-order) say how.
+  [results](RESULT.doc.jsonl#measurement-order) say how.
 - **Scoring, timing and inheritance are pinned to the submitted commit.** Each
   clones the repository, checks out the commit the link's record names, and
   stops if that is not what it got. The score and the timing receipt record
@@ -62,7 +62,7 @@ sealed runner and all failing on the first-frozen one.
 
 ## The task and its checks
 
-- **Brief and simulator:** [briefs/editor.md](briefs/editor.md) and
+- **Brief and simulator:** [briefs/editor.md](briefs/editor.doc.jsonl) and
   [sim/editor-service.js](sim/editor-service.js). Panels are edited in place
   while other users reorder, insert and remove them and while slow saves and
   detail loads answer late; undo and redo cover the user's own confirmed edits

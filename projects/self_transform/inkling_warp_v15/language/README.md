@@ -2,11 +2,11 @@
 
 This open development comparison puts conversational change requests through [Reploid's chat scheduler](https://github.com/clocksmith/reploid/blob/5ebabeb901091d5a8d2732bb0c283b563eb1f76d/packages/reploid/src/chat/scheduler.js) on a disposable physical Doppler worker. One local session runs the model and owns its caches. No public endpoint, production account, CI action or model update is involved.
 
-[Predeclared comparison](PROTOCOL.md) · [Request pairs](requests.json) · [Independent rules](referee.py) · [Code rival](ordinary.mjs) · [Source checksums](CONTROL.sha256)
+[Predeclared comparison](PROTOCOL.doc.jsonl) · [Request pairs](requests.json) · [Independent rules](referee.py) · [Code rival](ordinary.mjs) · [Source checksums](CONTROL.sha256)
 
 ## Regrade without a GPU
 
-[The original planner got 113 of 128 decisions right](RESULT.md). The revised parser then [failed on seven of 32 new requests](followup/RESULT.md). All inputs here are fictional. Use Python 3.11 or later with tokenizers and Node 22. To run the interactive comparison, open the generated HTML in a browser. It runs the two ordinary parsers locally. Model answers appear only for the original measured text and defaults. Nothing launches a job or sends user input.
+[The original planner got 113 of 128 decisions right](RESULT.doc.jsonl). The revised parser then [failed on seven of 32 new requests](followup/RESULT.doc.jsonl). All inputs here are fictional. Use Python 3.11 or later with tokenizers and Node 22. To run the interactive comparison, open the generated HTML in a browser. It runs the two ordinary parsers locally. Model answers appear only for the original measured text and defaults. Nothing launches a job or sends user input.
 
 ~~~sh
 shasum -a 256 -c RESULT.sha256

@@ -1,0 +1,69 @@
+{"type":"document","version":1,"sha256":"1607178ece552a5409cd07abdf5ef235a39ee381618c276b98a8a9fadf2d0b53","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"WGSL Repair V13 Semantic Readiness"}
+{"type":"break"}
+{"type":"text","text":"V13 has moved from a frozen design to admitted calibration and checkpoint"}
+{"type":"text","text":"selection. It has not selected a seed, confirmed semantic capability, promoted"}
+{"type":"text","text":"an adapter, or authorized WGSL Doctor."}
+{"type":"break"}
+{"type":"text","text":"The canonical current receipt is"}
+{"type":"text","text":"`wgsl-repair-v13-semantic-readiness-2026-07-14.json`. The original"}
+{"type":"text","text":"2026-07-13 V1 receipt remains immutable historical evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Corrected predecessor state"}
+{"type":"break"}
+{"type":"text","text":"The hash-bound V12 portability receipt now passes for the base model and all"}
+{"type":"text","text":"three external20 adapters at seeds 11, 29, and 47. V2 readiness consumes that"}
+{"type":"text","text":"receipt directly rather than treating the V1 policy's historical blocker list"}
+{"type":"text","text":"as permanent state. V1 evaluation remains available for exact replay."}
+{"type":"break"}
+{"type":"text","text":"The current readiness receipt therefore removes"}
+{"type":"text","text":"`trainer_to_doppler_adapter_parity_absent`. It does not use the inspected"}
+{"type":"text","text":"parity probe to choose a seed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Executable semantic mechanics"}
+{"type":"break"}
+{"type":"text","text":"The reference-control harness ran three hand-authored qualification families"}
+{"type":"text","text":"through Chromium WebGPU on AMD RDNA 3. All 3 tasks and all 9 primary dispatch"}
+{"type":"text","text":"variants passed. Each task covered nominal, non-workgroup-multiple, and"}
+{"type":"text","text":"boundary/tail shapes plus 32- and 64-lane workgroups."}
+{"type":"break"}
+{"type":"text","text":"Every dispatch matched a hash-bound float32 CPU oracle, preserved 16-element"}
+{"type":"text","text":"prefix and suffix canaries, preserved output padding and read-only input bytes,"}
+{"type":"text","text":"and cleared input-permutation and tiling-equivalence checks. The receipt is"}
+{"type":"text","text":"`wgsl-repair-v13-reference-mechanics-2026-07-14.json` with file SHA-256"}
+{"type":"text","text":"`d76d33a3bdcc42a9554eca1ce2b380bdff9f753765089c09e15e5a13e214f122`."}
+{"type":"break"}
+{"type":"text","text":"This is reference mechanics evidence. It is not model capability evidence and"}
+{"type":"text","text":"has no selection authority."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen selection boundary"}
+{"type":"break"}
+{"type":"text","text":"Calibration and checkpoint-selection populations are now family-, source-,"}
+{"type":"text","text":"and input-seed-disjoint. Reference qualification passed 3/3 calibration tasks"}
+{"type":"text","text":"and 6/6 checkpoint-selection tasks. Seed confirmation and one-use promotion"}
+{"type":"text","text":"remain unmaterialized."}
+{"type":"break"}
+{"type":"text","text":"The frozen seed-selection policy is"}
+{"type":"text","text":"`tools/policies/wgsl-repair-v13-seed-selection-policy.json` with SHA-256"}
+{"type":"text","text":"`70644c10b6bf390f0acd091b7afd83f22ef2f41e257a02d32a21c1b2eace470f`."}
+{"type":"text","text":"It ranks semantic task passes, compiler passes, semantic variant passes, exact"}
+{"type":"text","text":"reference completions, then the lowest numeric seed. The policy was frozen"}
+{"type":"text","text":"before candidate evaluation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Current decision"}
+{"type":"break"}
+{"type":"text","text":"`calibrationAllowed` and `checkpointSelectionAllowed` are true."}
+{"type":"text","text":"`seedConfirmationAllowed`, `promotionEvaluationAllowed`,"}
+{"type":"text","text":"`semanticClaimAllowed`, `wgslDoctorAllowed`, and"}
+{"type":"text","text":"`autonomousShaderAuthorAllowed` are false."}
+{"type":"break"}
+{"type":"text","text":"The remaining blockers are:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"no external20 seed has been selected under the frozen policy;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the disjoint seed-confirmation population is unmaterialized;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the one-use promotion population is unmaterialized."}
+{"type":"break"}
+{"type":"text","text":"The next admissible action is deterministic generation and semantic dispatch"}
+{"type":"text","text":"for seeds 11, 29, and 47 on the frozen checkpoint-selection population,"}
+{"type":"text","text":"followed by the frozen ranking rule. That selection will authorize only a later"}
+{"type":"text","text":"seed-confirmation evaluation."}

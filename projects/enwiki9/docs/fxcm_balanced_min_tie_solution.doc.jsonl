@@ -1,0 +1,82 @@
+{"type":"document","version":1,"sha256":"5949769b6611efa43e3f9f239722a94e0d90305d8478585d2bdfe61526be66a3","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution: FXCM Balanced-Minimum Tie Selection"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Safety and priority"}
+{"type":"break"}
+{"type":"text","text":"By definition, every member of `E` is unprotected and has the minimum priority"}
+{"type":"text","text":"among unprotected slots. Since `h mod m` lies in `{0, ..., m-1}`,"}
+{"type":"text","text":"`e[h mod m]` is a member of `E`. Therefore the selected slot is unprotected and"}
+{"type":"text","text":"minimum-priority."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Balanced checksum counts"}
+{"type":"break"}
+{"type":"text","text":"Apply Euclidean division:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"2^16 = q m + r"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"with `0 <= r < m`."}
+{"type":"break"}
+{"type":"text","text":"Among the integers from `0` through `2^16 - 1`, residues `0` through `r - 1`"}
+{"type":"text","text":"occur `q + 1` times modulo `m`, and the remaining residues occur `q` times."}
+{"type":"text","text":"Therefore every tied slot is selected either:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"floor(2^16 / m)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"or:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"ceil(2^16 / m)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"times."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Imbalance"}
+{"type":"break"}
+{"type":"text","text":"The only possible selection counts are `q` and `q + 1`, so the difference"}
+{"type":"text","text":"between the largest and smallest count is at most one. This removes the"}
+{"type":"text","text":"control's unconditional lowest-index preference while retaining a canonical"}
+{"type":"text","text":"deterministic choice."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Algorithm"}
+{"type":"break"}
+{"type":"text","text":"The first scan preserves the existing checksum-hit test. For eligible misses it"}
+{"type":"text","text":"records the smallest priority and the number of slots attaining it. At least"}
+{"type":"text","text":"`A - 2 >= 1` slots are eligible, so the tie count is positive."}
+{"type":"break"}
+{"type":"text","text":"Compute:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"pick = h mod tie_count."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The second scan visits eligible minimum-priority slots in increasing index"}
+{"type":"text","text":"order and selects the slot at rank `pick`."}
+{"type":"break"}
+{"type":"text","text":"The algorithm uses `O(A)` time, two scans on a miss, one scan on a hit, and"}
+{"type":"text","text":"`O(1)` additional storage."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Deterministic synchronization"}
+{"type":"break"}
+{"type":"text","text":"Assume encoder and decoder states agree before an event. They therefore have"}
+{"type":"text","text":"identical:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"checksums;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"protected indices;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"priorities;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"input checksum `h`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"minimum tie set and tie count."}
+{"type":"break"}
+{"type":"text","text":"Both compute the same residue and select the same slot. They then apply the same"}
+{"type":"text","text":"existing state update to the same slot and decoded bit. Their states agree"}
+{"type":"text","text":"after the event. Induction over all events proves continued synchronization."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Transfer boundary"}
+{"type":"break"}
+{"type":"text","text":"The theorem proves deterministic balanced tie selection. It does not prove that"}
+{"type":"text","text":"the changed replacement sequence improves codelength. Exact native roundtrip,"}
+{"type":"text","text":"deterministic re-encode, archive bytes, package bytes, RSS, and runtime remain"}
+{"type":"text","text":"authoritative."}

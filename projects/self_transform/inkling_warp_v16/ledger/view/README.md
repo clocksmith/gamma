@@ -1,6 +1,6 @@
 # See which decisions changed
 
-**Keeping corrections helped on 40 later requests and hurt on 13.** Use the local comparison to see the two questions, the original text, both decisions, the owner's judgment and all 16 teachings for that job. The 84 entries are alternative readings of the same open study, including replays and one hindsight calculation. The [cost and coverage report](../RESULT.md) explains which runs can be compared.
+**Keeping corrections helped on 40 later requests and hurt on 13.** Use the local comparison to see the two questions, the original text, both decisions, the owner's judgment and all 16 teachings for that job. The 84 entries are alternative readings of the same open study, including replays and one hindsight calculation. The [cost and coverage report](../RESULT.doc.jsonl) explains which runs can be compared.
 
 Start from the version directory with Python 3.11 or newer and a new destination. Open the resulting HTML file locally. The file contains the fictional cases, feedback, scores and labels. It makes no network requests.
 

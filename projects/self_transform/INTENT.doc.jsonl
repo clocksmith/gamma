@@ -1,0 +1,124 @@
+{"type":"document","version":1,"sha256":"4437a9a6623ab9087b218c5f2a7078577bb7050cdbb62f30e218aba59d544255","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Self-Transform"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"North Star"}
+{"type":"break"}
+{"type":"text","text":"**Turn a working LoRA specialist into a compact, reversible function on"}
+{"type":"text","text":"Inkling 2 Mini’s weights.** Find which changes give the model the skill."}
+{"type":"text","text":"Reverse-engineer functions that reproduce those changes at the layer."}
+{"type":"text","text":"Remove the LoRA and show that Inkling still solves fresh requests."}
+{"type":"break"}
+{"type":"text","text":"<!-- Owner confirmation, 2026-12-19, on reverse-engineering a compact reversible"}
+{"type":"text","text":"function that reproduces the useful behavior of a larger learned weight update:"}
+{"type":"text","text":"\"YES THATS THE GOAL AND THE INTENT TO START WITH\" -->"}
+{"type":"break"}
+{"type":"text","text":"Follow the [ordered research goals](README.md#execution-order), starting with"}
+{"type":"text","text":"self-awareness. For [specialization](README.md#g4-specialization), qualify one"}
+{"type":"text","text":"skill before scaling. Test several"}
+{"type":"text","text":"transcendental functions and their compositions against simpler edits."}
+{"type":"text","text":"Stock Inkling is the control. A smaller function earns its place only if"}
+{"type":"text","text":"the specialist’s advantage survives and the full cost comparison favors it."}
+{"type":"break"}
+{"type":"text","text":"One resident model on consumer hardware should switch and combine skills"}
+{"type":"text","text":"mid-chat, check its work and undo any skill exactly. Prove this across"}
+{"type":"text","text":"**at least 20 recurring jobs**, then work toward [1,000](SPECIALTIES.md)."}
+{"type":"break"}
+{"type":"text","text":"Eventually, Inkling should **discover better transformations itself**."}
+{"type":"text","text":"It should decide when to change, learn from verified user feedback and"}
+{"type":"text","text":"authorized outside help, and need less help as it learns new jobs."}
+{"type":"break"}
+{"type":"text","text":"**If a simpler method wins at full cost, use it.**"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Permanent evidence requirements"}
+{"type":"break"}
+{"type":"text","text":"These are for claiming a result, not for starting work. [What done"}
+{"type":"text","text":"means](README.md#what-done-means) says which checks each step needs."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Test fresh work.** Freeze the method, cases, scoring and criteria before"}
+{"type":"text","text":"  evaluation. Use independently authored blind cases, independent scoring"}
+{"type":"text","text":"  and replay from pinned source and receipts for promotion."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Score complete answers.** Count repairs and regressions on the same"}
+{"type":"text","text":"  requests. A closer layer response alone cannot establish a skill."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Protect the rest of the model.** Test unrelated abilities while the"}
+{"type":"text","text":"  change is active. After removal, verify exact weight and runtime restoration"}
+{"type":"text","text":"  and compare the conversation and remaining skills with a clean replay."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Charge the full lifecycle.** Report preparation and use separately."}
+{"type":"text","text":"  Include the teacher, search, fitting, storage, peak RAM, switching, inference,"}
+{"type":"text","text":"  human effort, verification, context rebuild and undo. Charge every outside"}
+{"type":"text","text":"  call, including failures and rejected replies, for latency, credits and"}
+{"type":"text","text":"  context shared."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Match conditions.** Give rivals the same information, permissions,"}
+{"type":"text","text":"  hardware and resource limits. Respect operator grants for sharing data,"}
+{"type":"text","text":"  consulting a model and applying changes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Standard Rival Table"}
+{"type":"break"}
+{"type":"columns","cells":[" Compare with "," What to include "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" Stock Inkling 2 Mini "," Default prompt and the strongest thinking-enabled setting. Match prompt and thinking budget when isolating an edit. "]}
+{"type":"row","cells":[" Other Inkling 2 configurations "," Pass count, effort, runtime, quantization and other authorized, provisioned checkpoints. "]}
+{"type":"row","cells":[" Source LoRA and simpler weight changes "," Standard and Activated LoRA, quantized low-rank updates, translation and rotation at matched budgets. "]}
+{"type":"row","cells":[" Ordinary solutions "," Code, rules, cached prompts and examples, retrieval and compressed history. Include preparation and warm reuse. "]}
+{"type":"row","cells":[" Larger unspecialized model "," Standalone quality and which requests each model alone solves, even when the larger model trails overall. "]}
+{"type":"row","cells":[" Selective deferral "," Cached examples plus a confidence threshold or logit margin under the same call budget. "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Research milestones (Rung 3 vs. Rung 4)"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"The ladder"}
+{"type":"break"}
+{"type":"text","text":"**Current standing is Rung 2.** The [evidence](README.md#where-the-evidence-stands)"}
+{"type":"text","text":"explains why some edits failed. A competitive replacement remains open."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Observation.** Document a new result in a defined setting."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Understanding.** Explain when and why it holds or fails."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Method.** Win a meaningful tradeoff against the strongest fair rival."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Capability or principle.** Establish a new capability or a principle"}
+{"type":"text","text":"   that transfers beyond the original case."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Breakthrough.** Remove a major limitation or settle an open question"}
+{"type":"text","text":"   in a way others can verify and use."}
+{"type":"break"}
+{"type":"text","text":"Judge each claim against prior work. A negative result can advance"}
+{"type":"text","text":"understanding. Publication alone changes no rung."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Rung 3. Reversible multi-task specialization (Pareto tradeoff)"}
+{"type":"break"}
+{"type":"text","text":"Show a decisive, reproducible win on fresh blinded requests across"}
+{"type":"text","text":"`N >= 20` recurring jobs interleaved in live conversations. Beat the"}
+{"type":"text","text":"strongest matched alternatives on quality at equal full cost or on full"}
+{"type":"text","text":"cost at equal quality. Compare across budgets. Report complete answers,"}
+{"type":"text","text":"RAM, storage, switch latency and independent undo."}
+{"type":"break"}
+{"type":"text","text":"Prove local operation with outside calls disabled. Report assisted results"}
+{"type":"text","text":"separately. Prepared transformations qualify. In the separate [online"}
+{"type":"text","text":"learning study](README.md#g3-learning), measure learning from 10–50 verified"}
+{"type":"text","text":"examples per job under a fixed time budget in seconds."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Rung 4. Recursive learning improvement"}
+{"type":"break"}
+{"type":"text","text":"Add causal A-to-B-to-C evidence. Show that learner B improves on A, then"}
+{"type":"text","text":"isolate how B’s revised strategy helps it learn unfamiliar specialties at C."}
+{"type":"text","text":"Compare with a frozen strategy and one that resets between job groups."}
+{"type":"text","text":"All three learners keep their skills and receive matched feedback"}
+{"type":"text","text":"opportunities, time, memory and compute. Repeat on fresh groups."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Anti-Tunnel-Vision Guardrails"}
+{"type":"break"}
+{"type":"text","text":"Begin every frozen `PLAN.md` with two lines."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**North-star link** — Name the goal and what a win would establish."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Headroom check** — State the gain still possible over stock on separate"}
+{"type":"text","text":"   development jobs. A LoRA that beats stock there is enough to start fitting."}
+{"type":"text","text":"   Keep evaluation jobs and blind reserves untouched."}
+{"type":"break"}
+{"type":"text","text":"For a proposed helper or alternative operating mode, require a net lead of"}
+{"type":"text","text":"at least `3 × sqrt(repairs + losses)` over base Inkling on one development"}
+{"type":"text","text":"set and a lead on a second independently written set. For deferral, bound"}
+{"type":"text","text":"net repairs on unseen cases under a feasible routing and adoption policy"}
+{"type":"text","text":"with all costs charged. Hindsight gives only a ceiling."}
+{"type":"break"}
+{"type":"text","text":"After two consecutive misses or near-misses in the same setting, pause"}
+{"type":"text","text":"variations for a **Regime Audit**. Check task scale, budget limits, baseline"}
+{"type":"text","text":"strength and repairable errors. Pilot sizes, byte caps and speed targets"}
+{"type":"text","text":"can change between studies. Keep frozen criteria intact."}
+{"type":"break"}
+{"type":"text","text":"[Goals and evidence](README.md#project-goals) · [Study index](README.md) · [Charter](CATSCAN.md) · [Gamma intent](../../INTENT.md)"}

@@ -1,0 +1,92 @@
+{"type":"document","version":1,"sha256":"c08dfcb74cee824b8da74e84f78549c08a5d0be231c72794872f137f30970f5c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Deterministic reviewed-contract recognition documents"}
+{"type":"break"}
+{"type":"text","text":"`recognition_documents.py` builds documents, **not embeddings or recognizer"}
+{"type":"text","text":"verdicts**. No candidate, model, training job, downloader or case loader executes."}
+{"type":"text","text":"No description cohort or sealed confirmation file is an input."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Population and knowledge policy"}
+{"type":"break"}
+{"type":"text","text":"The production plan retains all **4,081** metadata identities in their original"}
+{"type":"text","text":"index order. Protected, unknown, unqualified and unavailable identities remain"}
+{"type":"text","text":"competitors. Access/qualification status is never used to remove or rerank rows."}
+{"type":"text","text":"The builder rejects an incomplete or reordered baseline index."}
+{"type":"break"}
+{"type":"text","text":"Every row starts with its exact title bytes. An optional externally pinned"}
+{"type":"text","text":"`baseline_documents` artifact binds the existing title-only index. Its"}
+{"type":"text","text":"`documents` rows must contain exactly `problem_id` and `text`, with the latter"}
+{"type":"text","text":"equal to the independently pinned metadata title. Unchanged rows preserve those"}
+{"type":"text","text":"bytes exactly—no ID prefix or trailing newline is silently added."}
+{"type":"break"}
+{"type":"text","text":"Only an explicitly listed, independently reviewed authority can append these"}
+{"type":"text","text":"fields, in fixed order: objective, result, input domain, ordered solve interface."}
+{"type":"text","text":"Structured values use deterministic JSON. No source, examples, cases, reviewer"}
+{"type":"text","text":"identity, availability flags or receipt text are copied into ranking text."}
+{"type":"text","text":"Stable IDs remain separate keys. Knowledge class, exact authority hashes and"}
+{"type":"text","text":"field provenance remain separate metadata, not encoder features."}
+{"type":"break"}
+{"type":"text","text":"**Title-only means unknown contract knowledge**, not false, unsupported,"}
+{"type":"text","text":"semantically inapplicable, or absent from the problem universe. Enriching a small"}
+{"type":"text","text":"subset introduces explicit knowledge asymmetry; subsequent measured results"}
+{"type":"text","text":"must disclose it. This representation cannot prove universal recognition safety."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Two authority adapters"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`normative-catalogue`: operator-pinned catalogue, universe and independently"}
+{"type":"text","text":"   verified receipts; exact global ID, chosen language and problem-contract hash."}
+{"type":"text","text":"   The existing catalogue validator checks interface, evidence class and all"}
+{"type":"text","text":"   receipt bindings. Only `normative-typed-effects` contracts from the supported"}
+{"type":"text","text":"   `public_foundation` or `public_batch` provenance shapes may supply text."}
+{"type":"text","text":"   Historical frozen-admitted evidence and compatibility probes cannot silently"}
+{"type":"text","text":"   become official-domain authority."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"`reviewed-public-batch`: operator-pinned independent authority review, freeze"}
+{"type":"text","text":"   and review receipt, all mutually hash-bound, with an exact per-ID statement"}
+{"type":"text","text":"   identity. This permits reviewed statement knowledge before source"}
+{"type":"text","text":"   qualification. It **does not create source qualification** or authorize a"}
+{"type":"text","text":"   returned implementation."}
+{"type":"break"}
+{"type":"text","text":"Artifact names/paths are operator inputs, never request inputs. Embedded paths"}
+{"type":"text","text":"are not followed. Operators must provide approved metadata/public-authority"}
+{"type":"text","text":"files only, never candidate or case files. Explicit roots, bounded regular-file"}
+{"type":"text","text":"reads, no-follow path components, duplicate-key rejection and exact SHA checks"}
+{"type":"text","text":"provide integrity, not a substitute for the operator's authorization."}
+{"type":"break"}
+{"type":"text","text":"Immediately before **each authority artifact open**, the builder calls the"}
+{"type":"text","text":"independent live boundary gate, rereading and validating all six boundary"}
+{"type":"text","text":"metadata pins for that ID and statement access. Reserved/unknown IDs cannot be"}
+{"type":"text","text":"enriched through a forged qualification flag. They still retain title-only"}
+{"type":"text","text":"competitor rows. A bad supplied authority fails the build; missing authority"}
+{"type":"text","text":"simply leaves a title-only document."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Cache discipline"}
+{"type":"break"}
+{"type":"text","text":"Each document records UTF-8 byte count, SHA256, baseline text SHA256 and whether"}
+{"type":"text","text":"its text changed. Output separately lists changed and unchanged stable IDs."}
+{"type":"text","text":"Only changed documents need new vectors **if** all other encoder/tokenizer,"}
+{"type":"text","text":"pooling, instruction, truncation and normalization identities remain identical."}
+{"type":"text","text":"Text equality alone does not validate those identities. This builder never loads"}
+{"type":"text","text":"or overwrites vectors. Existing title vectors and historical experiments remain"}
+{"type":"text","text":"immutable; an enriched representation requires its own linked policy/evaluation"}
+{"type":"text","text":"freeze before any measurements."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Operator usage"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"python -m projects.algorithm_solver.catalogue.recognition_documents \\"}
+{"type":"code","text":"  --plan /approved/private/plan.json --plan-sha256 APPROVED_SHA256 \\"}
+{"type":"code","text":"  --output /new/private/documents.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Plan schema","space":" ","value":"`gamma.recognition-document-plan.v1`; required fields are"}
+{"type":"text","text":"`title_metadata`, `boundary_gate`, `authority_roots`, `authorities`, and"}
+{"type":"text","text":"`expected_population`, with optional `baseline_documents`. Each pinned artifact"}
+{"type":"text","text":"descriptor contains an absolute `path` and SHA256. Output is created exclusively;"}
+{"type":"text","text":"existing files are not overwritten by the CLI."}
+{"type":"break"}
+{"type":"text","text":"Synthetic tests cover full competitor retention, deterministic document bytes,"}
+{"type":"text","text":"explicit title-only uncertainty, policy drift between reads, denied pre-open"}
+{"type":"text","text":"access, exact global identity, hash/authority/interface mismatch, source paths"}
+{"type":"text","text":"not followed, root symlinks, and exact baseline delta reuse. A private metadata-"}
+{"type":"text","text":"only smoke build retains all4,081 rows and enriches only20 already independently"}
+{"type":"text","text":"normative-qualified domains;4,061 title documents remain byte-identical. No"}
+{"type":"text","text":"encoder or confirmation cohort was accessed."}

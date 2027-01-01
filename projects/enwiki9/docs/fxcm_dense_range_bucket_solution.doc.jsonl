@@ -1,0 +1,265 @@
+{"type":"document","version":1,"sha256":"9980590d70341296fcb32355e751e85c244f7a6a4f1a4ec9ea8c49461269f28b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution to DRB-1: Dense Range Buckets"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"A. Dense allocation"}
+{"type":"break"}
+{"type":"text","text":"Every complete cell consumes \\(B\\) bytes. Thus \\(C\\) cells fit exactly when"}
+{"type":"text","text":"\\(BC\\le M\\), and the largest such integer is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{C(M,B)=\\lfloor M/B\\rfloor.}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Euclidean division gives"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"M=B\\lfloor M/B\\rfloor+(M\\bmod B),"}
+{"type":"text","text":"\\qquad 0\\le M\\bmod B<B,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"so the unused budget is exactly \\(M\\bmod B\\)."}
+{"type":"break"}
+{"type":"text","text":"For \\(M=128\\cdot2^k\\) and \\(B=96\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"N_1=\\left\\lfloor\\frac{128\\cdot2^k}{96}\\right\\rfloor"}
+{"type":"text","text":"=\\left\\lfloor\\frac{4\\cdot2^k}{3}\\right\\rfloor."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Writing \\(N_0=2^k\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{N_1}{N_0}"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\frac{\\lfloor4N_0/3\\rfloor}{N_0}"}
+{"type":"text","text":"\\ge"}
+{"type":"text","text":"\\frac43-\\frac1{N_0}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The strict floor error is less than one cell, so this is sharp as a uniform"}
+{"type":"text","text":"bound. Since powers of two are never divisible by three, the ratio is always"}
+{"type":"text","text":"strictly below \\(4/3\\), with deficit either \\(1/(3N_0)\\) or \\(2/(3N_0)\\)."}
+{"type":"break"}
+{"type":"text","text":"If \\(g\\) guard cells and \\(A\\) alignment bytes are outside the usable budget,"}
+{"type":"text","text":"the total allocation is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"B\\bigl(\\lfloor M/B\\rfloor+g\\bigr)+A,"}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"while exactly \\(\\lfloor M/B\\rfloor\\) cells are indexable."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"B. Permutation and balance"}
+{"type":"break"}
+{"type":"text","text":"For \\(0<r<w\\), the map"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"T_r(x)=x\\mathbin{\\mathtt{xor}}(x\\mathbin{\\mathtt{shr}}r)"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"is invertible. Its highest \\(r\\) output bits equal its highest \\(r\\) input"}
+{"type":"text","text":"bits. Successive groups of \\(r\\) lower input bits are then recovered from"}
+{"type":"text","text":"already recovered higher bits. Equivalently,"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"T_r^{-1}(y)"}
+{"type":"text","text":"=y\\mathbin{\\mathtt{xor}}(y\\mathbin{\\mathtt{shr}}r)"}
+{"type":"text","text":"\\mathbin{\\mathtt{xor}}(y\\mathbin{\\mathtt{shr}}2r)"}
+{"type":"text","text":"\\mathbin{\\mathtt{xor}}\\cdots"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"with shifts below \\(w\\)."}
+{"type":"break"}
+{"type":"text","text":"Addition by \\(b\\) is a permutation modulo \\(2^w\\). Multiplication by an odd"}
+{"type":"text","text":"integer is also a permutation because every odd integer is a unit modulo"}
+{"type":"text","text":"\\(2^w\\). Each stage defining \\(P\\) is therefore bijective, so"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{P\\text{ is a permutation}.}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Now write \\(Q=qN+r\\), \\(0\\le r<N\\). Bucket \\(j\\) of \\(R_N\\) is the set of"}
+{"type":"text","text":"integers satisfying"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{jQ}{N}\\le x<\\frac{(j+1)Q}{N}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Its integer cardinality is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\left\\lceil\\frac{(j+1)Q}{N}\\right\\rceil"}
+{"type":"text","text":"-"}
+{"type":"text","text":"\\left\\lceil\\frac{jQ}{N}\\right\\rceil,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"which is either \\(q\\) or \\(q+1\\). Summing all bucket sizes gives"}
+{"type":"text","text":"\\(qN+r\\), so exactly \\(r\\) buckets have size \\(q+1\\)."}
+{"type":"break"}
+{"type":"text","text":"Translation by \\(s\\) and \\(P\\) are permutations. They merely permute the"}
+{"type":"text","text":"domain before \\(R_N\\), so every \\(H_{N,s}\\) has the same preimage multiset."}
+{"type":"break"}
+{"type":"text","text":"For any map from \\(Q\\) points to \\(N\\) buckets, if all bucket sizes differed"}
+{"type":"text","text":"by less than one they would be equal. When \\(N\\nmid Q\\), equality is"}
+{"type":"text","text":"impossible, so maximum-minus-minimum is at least one. When \\(N\\mid Q\\), the"}
+{"type":"text","text":"minimum is zero. The sizes \\(q,q+1\\) attain these respective lower bounds."}
+{"type":"text","text":"Thus range reduction is optimally balanced."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"C. Exact collision law"}
+{"type":"break"}
+{"type":"text","text":"Let the bucket preimage sizes be \\(n_j\\). Independence and uniformity give"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\Pr[H(X)=H(Y)]"}
+{"type":"text","text":"=\\sum_j(n_j/Q)^2."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Substituting \\(r\\) sizes \\(q+1\\) and \\(N-r\\) sizes \\(q\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\Pr[H(X)=H(Y)]"}
+{"type":"text","text":"=\\frac{r(q+1)^2+(N-r)q^2}{Q^2}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Because \\(Q=qN+r\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"r(q+1)^2+(N-r)q^2"}
+{"type":"text","text":"=Nq^2+2rq+r"}
+{"type":"text","text":"=\\frac{Q^2}{N}+\\frac{r(N-r)}{N}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Hence"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\Pr[H(X)=H(Y)]"}
+{"type":"text","text":"=\\frac1N+\\frac{r(N-r)}{NQ^2}."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The correction is nonnegative. Also"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"r(N-r)\\le N^2/4,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"so"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\frac1N\\le\\Pr[H(X)=H(Y)]"}
+{"type":"text","text":"\\le\\frac1N+\\frac{N}{4Q^2}."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For \\(N_0=2^k\\mid Q\\), its remainder is zero and"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{C_0=1/N_0.}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For \\(N_1=\\lfloor4N_0/3\\rfloor\\), let"}
+{"type":"text","text":"\\(r_1=Q\\bmod N_1\\). Then the exact comparison is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"C_1-C_0"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\frac1{N_1}-\\frac1{N_0}"}
+{"type":"text","text":"+"}
+{"type":"text","text":"\\frac{r_1(N_1-r_1)}{N_1Q^2}."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The first term is negative. A sufficient explicit proof that the whole"}
+{"type":"text","text":"expression is negative is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{N_1}{4Q^2}"}
+{"type":"text","text":"<"}
+{"type":"text","text":"\\frac1{N_0}-\\frac1{N_1}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"This holds for the intended regime \\(N_1\\le Q\\) except possibly tiny"}
+{"type":"text","text":"degenerate word spaces, which the exact displayed formula decides directly."}
+{"type":"text","text":"No step treats two salts as independent; the result is only the marginal law"}
+{"type":"text","text":"for each fixed salt."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"D. Deterministic state equivalence"}
+{"type":"break"}
+{"type":"text","text":"Induct on the coded step \\(t\\)."}
+{"type":"break"}
+{"type":"text","text":"At \\(t=0\\), the arrays, coder states, and all auxiliary states are identical"}
+{"type":"text","text":"by hypothesis. Assume equality immediately before step \\(t\\). Both machines"}
+{"type":"text","text":"have the same decoded history and current state, so they form the same keys."}
+{"type":"text","text":"Fixed-width arithmetic, the same salt, the same permutation, and the same"}
+{"type":"text","text":"range reduction produce the same index for every key. The selected cells and"}
+{"type":"text","text":"their contents are therefore equal."}
+{"type":"break"}
+{"type":"text","text":"Identical replacement and prediction rules produce the same replacement"}
+{"type":"text","text":"choice and integer probability. The arithmetic coders apply the same integer"}
+{"type":"text","text":"transition to the same coder state and the same symbol. Finally, identical"}
+{"type":"text","text":"update rules write identical values to identical cells and auxiliary state."}
+{"type":"text","text":"The complete states are equal before step \\(t+1\\)."}
+{"type":"break"}
+{"type":"text","text":"By induction, every probability, coder transition, and model state agrees."}
+{"type":"text","text":"During decoding, the common probability partitions the coder interval in the"}
+{"type":"text","text":"same way as during encoding, so the same next symbol is recovered. Hash"}
+{"type":"text","text":"collisions can affect the probability sequence but cannot affect"}
+{"type":"text","text":"losslessness when both sides reproduce them exactly."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"E. Certificate and verifier"}
+{"type":"break"}
+{"type":"text","text":"A certificate contains:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"\\(w,N,B,M,g,A\\) as fixed-width unsigned integers;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"\\(a,b,c,r_1,r_2,r_3\\) and every salt;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"the claimed usable cell count and total allocation;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"a hash of the exact index routine or its finite instruction encoding;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"tuples \\((x,s,\\widehat j)\\) for all required test vectors."}
+{"type":"break"}
+{"type":"text","text":"The verifier checks:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"N=\\lfloor M/B\\rfloor,\\qquad"}
+{"type":"text","text":"\\text{allocation}=B(N+g)+A,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"oddness of \\(a,c\\), shift bounds, and \\(1\\le N\\le2^w\\). It evaluates the"}
+{"type":"text","text":"fixed-width routine on each tuple and requires"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\widehat j"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\left\\lfloor"}
+{"type":"text","text":"\\frac{N\\,P(x+s\\bmod2^w)}{2^w}"}
+{"type":"text","text":"\\right\\rfloor"}
+{"type":"text","text":"<N."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For \\(T\\) test tuples, direct verification performs exactly \\(T\\)"}
+{"type":"text","text":"permutation evaluations, \\(T\\) full-width products, \\(T\\) high-word"}
+{"type":"text","text":"extractions, and \\(T\\) equality-and-range checks, plus constant header work."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Transfer conclusion"}
+{"type":"break"}
+{"type":"text","text":"With a former budget \\(128\\cdot2^k\\), associativity ten currently uses"}
+{"type":"text","text":"\\(96\\cdot2^k\\) indexed bytes. DRB-1 permits"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\left\\lfloor\\frac{128\\cdot2^k}{96}\\right\\rfloor"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"indexed cells while staying within the former byte budget, apart from"}
+{"type":"text","text":"explicitly charged guards and alignment. This recovers almost one third more"}
+{"type":"text","text":"cells than the current associativity-ten realization."}
+{"type":"break"}
+{"type":"text","text":"The result is constructive and decoder-reproducible. It proves no compression"}
+{"type":"field","key":"gain","space":" ","value":"the new permutation changes collision identities, and only exact native"}
+{"type":"text","text":"arithmetic replay can determine whether those changes help the target stream."}
+{"type":"break"}

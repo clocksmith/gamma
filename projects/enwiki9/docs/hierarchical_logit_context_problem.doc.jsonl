@@ -1,0 +1,33 @@
+{"type":"document","version":1,"sha256":"14ca2bcee44cbe41448fc20b0c0274f61253592a5444c1fc8df125df452de578","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"HL-1: Exact MDL Selection on a Context Hierarchy"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Problem"}
+{"type":"break"}
+{"type":"text","text":"Let \\(T\\) be a finite rooted tree. Every observation reaches exactly one leaf,"}
+{"type":"text","text":"and therefore one node at each depth. Let \\(E=\\{e_1,\\ldots,e_K\\}\\) be a fixed"}
+{"type":"text","text":"finite family of deterministic predictors. For node \\(v\\), let"}
+{"type":"text","text":"\\(L_v(k)\\in\\mathbb Z_{\\ge0}\\) be the total training loss, in fixed integer"}
+{"type":"text","text":"quanta, of expert \\(e_k\\) on observations reaching \\(v\\)."}
+{"type":"break"}
+{"type":"text","text":"A model at \\(v\\) either:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"stops and stores one expert, paying \\(a_v\\) quanta; or"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"splits to all children, paying \\(b_v\\) quanta plus their model costs."}
+{"type":"break"}
+{"type":"text","text":"Prove that"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"D(v)=\\min\\left("}
+{"type":"text","text":"a_v+\\min_k L_v(k),"}
+{"type":"text","text":"b_v+\\sum_{u\\in\\operatorname{child}(v)}D(u)"}
+{"type":"text","text":"\\right)"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"is the exact minimum-description-length model for the subtree. Define the"}
+{"type":"text","text":"leaf case, a canonical tie rule, exact model reconstruction, and time and"}
+{"type":"text","text":"space bounds."}
+{"type":"break"}
+{"type":"text","text":"Then prove that if every context coordinate and chosen expert probability is"}
+{"type":"text","text":"computable from decoded history before the next truth value, the selected"}
+{"type":"text","text":"tree is a causal deterministic predictor. Distinguish mathematical model"}
+{"type":"text","text":"optimality on training data from compression performance on sealed holdout."}

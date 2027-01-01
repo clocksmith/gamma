@@ -1,0 +1,20 @@
+{"type":"document","version":1,"sha256":"f39cc4dcccb9d978e2fe1dbd8f0c38182a09a511edc248c374fc9879b0a9ebf2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Continuous GPU generation on development requests"}
+{"type":"break"}
+{"type":"text","text":"All base fact decisions match the CPU."}
+{"type":"break"}
+{"type":"columns","cells":[" Program "," Native /16 "," Translated or native /16 "," CPU facts /15 "," GPU facts /15 "," Texts same as CPU "," Passed on CPU only "," Passed on GPU only "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:","---:","---","---"]}
+{"type":"row","cells":[" fresh "," 16 "," 16 "," 15 "," 15 "," 15 "," — "," — "]}
+{"type":"row","cells":[" timed "," 16 "," 16 "," 15 "," 15 "," 16 "," — "," — "]}
+{"type":"row","cells":[" shots "," 16 "," 16 "," 15 "," 15 "," 16 "," — "," — "]}
+{"type":"break"}
+{"type":"columns","cells":[" Program "," Input tokens "," Output tokens "," Bind ms "," Detach ms "," 16 requests s "," Mean time to first logits s "," Uploaded GB "," Peer engine ms "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:","---:","---:","---:","---:"]}
+{"type":"row","cells":[" fresh "," 1303 "," 684 "," 0.36 "," 0.10 "," 202.415 "," 3.413 "," 413.533 "," 0.0 "]}
+{"type":"row","cells":[" timed "," 1303 "," 671 "," 3.04 "," 0.11 "," 196.874 "," 3.346 "," 408.674 "," 0.0 "]}
+{"type":"row","cells":[" shots "," 8183 "," 656 "," 0.00 "," 0.00 "," 445.065 "," 19.090 "," 1088.431 "," 889.3 "]}
+{"type":"break"}
+{"type":"text","text":"Load 60.44 s. Peak tracked GPU buffers 13,514,575,184 B. Highest sampled process RSS 9,733,394,432 B. Time for 96 single-position factual checks 196.83 s."}
+{"type":"break"}
+{"type":"text","text":"Fixed order on a shared device. No cache carried across requests. These times include instrumented expert transfers and logit checks. No speed ranking. Facts use the bare factual prompts, including in the demonstration arm."}

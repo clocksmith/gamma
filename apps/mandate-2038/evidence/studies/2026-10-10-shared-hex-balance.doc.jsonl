@@ -1,0 +1,145 @@
+{"type":"document","version":1,"sha256":"b6cf96577b696043947351d58b48275a97198067b5b48f1c9b21f96c4d7a920e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Shared-hex economy and physical-state repair — 2026-10-10"}
+{"type":"break"}
+{"type":"field","key":"User request","space":" ","value":"fix the simplified game and balance it. Preserve twelve turns,"}
+{"type":"text","text":"shared hexes, all lore, six Actions, and push-your-luck Training. No writing."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Baseline and exploratory selection"}
+{"type":"break"}
+{"type":"field","key":"Baseline source","space":" ","value":"`223c73d0b`, executable 0.24.2 / rules 0.14.0-rc.3-test."}
+{"type":"text","text":"The clean-source unified audit ran 960 games with seed"}
+{"type":"text","text":"`shared-hex-balance-20261010-baseline`, 3/4/5 players, registered weighted/greedy"}
+{"type":"text","text":"backend regimes, all six institutions and authored personas, variable/fixed"}
+{"type":"text","text":"objectives, plus its bounded adversarial slice. Zero integrity failures; observed"}
+{"type":"text","text":"balance is outside provisional bounds. Four-player faction win-share spread:"}
+{"type":"text","text":"0.150658; profile spread: 0.247335. Seats, openings and winning-path diversity"}
+{"type":"text","text":"passed their observed bounds. These aggregate margins are not a causal faction"}
+{"type":"text","text":"ranking or qualified dominance claim."}
+{"type":"break"}
+{"type":"text","text":"An exploratory 432-game opening study was followed by 3,456 matched games:"}
+{"type":"text","text":"3/4/5 players × 2 seed blocks × 6 faction rotations × all focal seats × 6 openings"}
+{"type":"text","text":"× 4 one-lever arms. Openings: adaptive, recruit twice, equip twice, Research twice,"}
+{"type":"text","text":"Deploy twice, Influence twice, where legal. All then use the same public-state"}
+{"type":"text","text":"heuristic. It neither sees hidden deck order nor represents optimal play."}
+{"type":"break"}
+{"type":"field","key":"Candidate arms","space":" ","value":"unchanged; Organize yields 1 Compute instead of 1 Runway;"}
+{"type":"text","text":"Organize yields 2 Runway; sole objective winners receive 3 instead of 2."}
+{"type":"text","text":"Recruit-first winner credit was 3.47%, 17.36%, 6.25%, and 4.17% respectively."}
+{"type":"text","text":"The Compute candidate merits confirmation; the other changes are not selected."}
+{"type":"break"}
+{"type":"field","key":"Fresh-seed confirmation","space":" ","value":"1,728 games, same rotations/openings and only unchanged"}
+{"type":"text","text":"versus Compute arms. Seed prefix `heldout-20261011`, disjoint from selection"}
+{"type":"text","text":"`opening-20261010`. Recruit-first credit improved 6.25% → 16.67%, mean score"}
+{"type":"text","text":"20.84 → 23.27. Equipment remained 23.96%; Research 25.69% → 28.47%."}
+{"type":"text","text":"No conclusion about human balance follows. Influence-first remains weak in this"}
+{"type":"text","text":"heuristic. Mixed player counts must also be inspected separately."}
+{"type":"break"}
+{"type":"text","text":"Raw JSON, exact study scripts (including their absolute local import paths), and"}
+{"type":"text","text":"the reproduced policy failure are retained locally under"}
+{"type":"text","text":"`evidence/studies/simulation/shared-hex-20261010/`. Hashes below bind those files."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Registered independent matrix confirmation"}
+{"type":"break"}
+{"type":"text","text":"Before choosing the canonical production change, run a clean committed source"}
+{"type":"text","text":"through `simulate:audit`, 1,920 matches, 3/4/5 players, same registered default"}
+{"type":"text","text":"personas/backends and objective modes, seed `shared-hex-20261011-confirmation`."}
+{"type":"field","key":"Two paired arms","space":" ","value":"canonical Runway versus `organizeProduction: compute`."}
+{"type":"text","text":"No threshold changes. Compare faction/seat/profile ranges, opening/path diversity,"}
+{"type":"text","text":"forced no-ops and integrity separately by supported count. Preserve unfavorable"}
+{"type":"text","text":"results. Improved recruit-first performance alone cannot qualify the change."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Implementation deltas and audited surfaces"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Physical/rules: remove pencil. Existing identity-card orientation encodes AGI;"}
+{"type":"text","text":"  its edge pointer encodes final score without disturbing holdings or Org positions."}
+{"type":"text","text":"  82 cards, 153 items. Print A5 mats, both identity faces and score ticks."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Policy: reproduce/fix the accepted Research/Deploy treatment's reads of removed"}
+{"type":"text","text":"  facilities/projects. Use public Orgs, destinations and Reputation instead."}
+{"type":"text","text":"  Complete-game regressions cover 2/3/4/5 players."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Engine: recruitment reads its owning configured cost rather than hard-coded 2;"}
+{"type":"text","text":"  experimental production overlay affects all three Organize hexes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"CLI: `--help`, unknown options and missing values cannot start experiments."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Browser: identity recognition is visible; game state remains owned by the match."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Canonical production, faction starts/abilities, deck composition, Action prices,"}
+{"type":"text","text":"  scoring and Training: unchanged pending the paired matrix."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Lore: no change. Historical sealed releases and raw evidence: no change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Reference/player aids: generated from the updated rules/configuration; no new aid."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Tests: policy/CLI/config regressions and physical output checks, plus existing"}
+{"type":"text","text":"  full source and browser checks. No manufactured or human-playtest claim."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Raw-file SHA-256"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`current-policy-before.log`: `2e684e3408c54296bfb30de4ef7a41c24c46516f1abe7b4eeec219a981b40e77`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`hex-candidate-study.mjs`: `490c3572502b5447aa1986a332a514f0e06531a1b9db7e4b90c9b460b1ef798d`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`hex-heldout-study.mjs`: `716c60537061ba53febb9ed5373971179e76f79b940f45f095bad21a93a20025`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`hex-opening-candidates.json`: `19491dd59be98c1d2a363af96dc8b0ed22e7200584ffef72f1b1e7087b323302`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`hex-opening-heldout.json`: `7fb89cc64afe76a5969f1fe343879f9025c39867055ba1473e537d3cff523246`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`hex-opening-results.json`: `39bc69d490ff315e8799bd78b92a228dffcc67033401bef8da56de29546ad33b`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`hex-opening-study.mjs`: `9c1f019be01107ab306e7e6d7caf7890c7f3d3f09984a1d7a390f5b5acb31594`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`mandate-balance-baseline.json`: `d2b8bbeef2b176d2c22450bb0d07dd0d5bd9236610fe65c296560587522830ee` (automatic simulation archive also retained)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Execution amendment before a result — larger batches"}
+{"type":"break"}
+{"type":"text","text":"The first paired matrix was stopped during adaptive sampling after initial"}
+{"type":"text","text":"coverage; no final result or numerical selection was accepted. Its progress log"}
+{"type":"text","text":"is retained locally as `/tmp/hex-matrix-interrupted.log`. Repeated two-game"}
+{"type":"text","text":"batch setup dominated runtime. Restart with explicit `--batch-size 24`, the same"}
+{"type":"text","text":"1,920-match ceiling, paired seed `shared-hex-20261011-confirmation`, four workers,"}
+{"type":"text","text":"all registered axes and unchanged thresholds. Batch allocation is therefore"}
+{"type":"text","text":"amended before examining final outcomes; the interrupted run is not evidence."}
+{"type":"break"}
+{"type":"text","text":"The repaired policy regression now passes all supported counts plus exploratory"}
+{"type":"text","text":"two-player play. The 225-test run had 224 passes and one source-identity failure"}
+{"type":"text","text":"because external workspace sync created `95823e180` during execution. The failed"}
+{"type":"text","text":"worker-determinism test passed unchanged when rerun against that stable commit."}
+{"type":"text","text":"Browser desktop/mobile complete games passed without page errors. A print check"}
+{"type":"text","text":"confirmed A5 mats and 63 × 88 mm identity cards without overflow. Pointer centering,"}
+{"type":"text","text":"full turn reference and the remaining card/token print dimensions were then refined."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Paired audit result and decision"}
+{"type":"break"}
+{"type":"text","text":"Completed **1,894 games** within the 1,920 ceiling: 912 matched pairs (1,824"}
+{"type":"text","text":"ordinary games), 70 adversarial games. Clean commit `4a5e751c3`; batch size 24,"}
+{"type":"text","text":"four workers, seed and axes as registered. Zero integrity violations, zero"}
+{"type":"text","text":"unmatched pairs, zero standing mismatches. The runner stops when no remaining"}
+{"type":"text","text":"registered allocation fits; 1,920 is a ceiling, not a fabricated completed count."}
+{"type":"break"}
+{"type":"text","text":"**Reject the Compute production change. Keep canonical Organize at 1 Runway.**"}
+{"type":"text","text":"Although it helped the forced recruitment opening and reduced the four-player"}
+{"type":"text","text":"faction range, it failed the three-player seat and faction observed bounds."}
+{"type":"text","text":"The canonical arm passed all configuration-by-player-count observed checks in"}
+{"type":"text","text":"this audit. No confidence-qualified dominance was detected in either arm;"}
+{"type":"text","text":"precision remains insufficient for promotion. Earlier unfavorable baseline"}
+{"type":"text","text":"observations remain retained; this later pass does not erase them."}
+{"type":"break"}
+{"type":"columns","cells":[" Measure "," Canonical Runway "," Compute candidate "," Bound "]}
+{"type":"alignment","cells":["---","---:","---:","---:"]}
+{"type":"row","cells":[" 3-player seat win-share range "," 0.172414 "," 0.142241 "," 0.10 "]}
+{"type":"row","cells":[" 3-player faction win-share range "," 0.154370 "," 0.183333 "," 0.15 "]}
+{"type":"row","cells":[" 4-player faction win-share range "," 0.104303 "," 0.067402 "," 0.15 "]}
+{"type":"row","cells":[" 5-player faction win-share range "," 0.067797 "," 0.069248 "," 0.15 "]}
+{"type":"break"}
+{"type":"text","text":"No faction ability, initial holding, Action price, scoring coefficient, Training"}
+{"type":"text","text":"card or canonical production yield changes. Repeated recruitment is not established"}
+{"type":"text","text":"as dominant. The one-resource experimental overlay remains available to reproduce"}
+{"type":"text","text":"the rejected candidate; it is not an ordinary-game option."}
+{"type":"break"}
+{"type":"text","text":"The raw automatic archive is"}
+{"type":"text","text":"`simulation/20261011T001208572Z-unified-matrix-audit-0-24-2-1233df087b38-shared-hex-20261011-confirmation-1894x4-unified-matrix-cli-4179c395-d281-44dc-96ff-736568cd55f3.json`."}
+{"type":"text","text":"SHA-256 of `/tmp/hex-matrix-confirmation.json`: `8155582eabce1c8a8522f4f093ee64eb5ea5d04d78e4ac2ba6048c9fc33e7532`."}
+{"type":"break"}
+{"type":"text","text":"All completed studies total **8,470 simulated games**, including exploratory and"}
+{"type":"text","text":"rejected arms; they are not 8,470 independent observations of the final rules."}
+{"type":"text","text":"No human or LLM holdout sessions were run. Balance remains provisional."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Final source acceptance"}
+{"type":"break"}
+{"type":"text","text":"Executable **0.24.3**, rules **0.14.0-rc.4-test**, engine **0.27.3**."}
+{"type":"text","text":"All **228 tests pass** in the final uninterrupted run; `npm run check` and"}
+{"type":"text","text":"`git diff --check` pass. `validate:table:browser` completes desktop and mobile"}
+{"type":"text","text":"games with no page errors, setup at 2–5 players, crowded-map updates and focus"}
+{"type":"text","text":"preservation. Print-media checks verify five A5 mats, all card faces at 63 × 88 mm,"}
+{"type":"text","text":"and forty Org faces at 24 mm, with no clipped content. They verify dimensions and"}
+{"type":"text","text":"rendering, not printed manufacture or human readability under table conditions."}
+{"type":"text","text":"Logs are retained locally under `simulation/shared-hex-20261010/`."}
+{"type":"text","text":"No deployment or human balance qualification is included."}

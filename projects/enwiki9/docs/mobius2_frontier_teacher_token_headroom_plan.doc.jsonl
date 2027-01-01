@@ -1,0 +1,133 @@
+{"type":"document","version":1,"sha256":"fadd729e45b21ffb475ef03381d2b8c4808aaa47facefea98faa5a1cdb48b922","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"MÖBIUS-2 frontier-teacher lexical headroom QH0"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`mobius2_frontier_teacher_token_headroom_qh0_v1`"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"zero-credit teacher oracle. This is not a codec, source-bound score,"}
+{"type":"text","text":"teacher package, or permission to ship a language model."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Does a locally provisioned causal language model assign enough proper"}
+{"type":"text","text":"probability mass to exact raw realizations of WRT lexical events to expose at"}
+{"type":"text","text":"least `3,000 B/M` of information that remains absent from the exact"}
+{"type":"text","text":"JANUS-plus-quotient trajectory?"}
+{"type":"break"}
+{"type":"text","text":"The experiment changes the information source. It does not add another WRT"}
+{"type":"text","text":"suffix table, sparse residual DAG, recurrent-width variant, prompted clause"}
+{"type":"text","text":"ontology, or copied-page prototype."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen population and alignment"}
+{"type":"break"}
+{"type":"text","text":"Use complete pages wholly contained in the opening `1,000,000` raw bytes of"}
+{"type":"text","text":"the canonical `10M` raw input. Split complete pages chronologically into first"}
+{"type":"text","text":"60 percent development, next 20 percent selection, and final 20 percent sealed"}
+{"type":"text","text":"confirmation."}
+{"type":"break"}
+{"type":"text","text":"Parse the exact WRT store into emission groups. A group contains any zero-raw"}
+{"type":"text","text":"control events followed by the first output-producing event. The fast Gemma"}
+{"type":"text","text":"tokenizer can represent one non-ASCII character as several byte-fallback token"}
+{"type":"text","text":"IDs that all carry the same character offset. Normalize each maximal run of"}
+{"type":"text","text":"overlapping tokenizer offsets into one tokenizer event and charge the sum of"}
+{"type":"text","text":"the proper token NLLs in that event. This is an exact partitioning repair, not"}
+{"type":"text","text":"an event selector. A Gemma tokenizer event is eligible only when:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"its tokenizer offsets roundtrip to the exact raw byte span;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"that span is an exact union of complete WRT emission groups;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"at least one covered WRT event is a dictionary-token event; and"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"the span lies wholly inside one complete page."}
+{"type":"break"}
+{"type":"text","text":"No partial WRT event, tokenizer-crossing byte, or future raw byte is admitted."}
+{"type":"text","text":"The exact joint qbit charge for an eligible token is the sum over the covered"}
+{"type":"text","text":"JANUS-plus-quotient P1 rows."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen teacher"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"model:        /home/x/models/hf/google/gemma-4-12B-it"}
+{"type":"code","text":"class:        Gemma4UnifiedForConditionalGeneration"}
+{"type":"code","text":"tokenizer:    local fast Gemma tokenizer"}
+{"type":"code","text":"dtype:        bfloat16 model execution, float32 log-sum-exp"}
+{"type":"code","text":"device:       ROCm cuda:0"}
+{"type":"code","text":"runtime:      HSA_OVERRIDE_GFX_VERSION=11.0.0"}
+{"type":"code","text":"dropout:      disabled by eval and inference modes"}
+{"type":"code","text":"context:      independent 512-token page-local blocks, each prefixed by BOS"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The fixed block reset is part of the probability model. It avoids hidden"}
+{"type":"text","text":"cross-page state and makes every probability decoder-causal. The language"}
+{"type":"text","text":"model, tokenizer, logits, weights, and runtime are supplied free only for this"}
+{"type":"text","text":"headroom question."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Controls"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"J0  exact JANUS-plus-quotient qbits on eligible WRT groups"}
+{"type":"code","text":"U0  add-one Gemma-token unigram fitted on development pages only"}
+{"type":"code","text":"G0  frozen causal Gemma distribution with the block reset above"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"U0 uses the complete Gemma vocabulary and remains frozen on selection and"}
+{"type":"text","text":"sealed pages. It distinguishes contextual language information from a mere"}
+{"type":"text","text":"change of lexical alphabet. Unknown or ineligible spans remain on J0 and do"}
+{"type":"text","text":"not contribute gain."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Measurement"}
+{"type":"break"}
+{"type":"text","text":"For each split `s`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"gain_G(s) = sum eligible [joint_qbits / 256 - gemma_nll_bits]"}
+{"type":"code","text":"gain_U(s) = sum eligible [joint_qbits / 256 - unigram_nll_bits]"}
+{"type":"code","text":"B/M       = gain_bytes * 1,000,000 / represented_raw_bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This is ideal proper-distribution codelength, not an arithmetic archive. No"}
+{"type":"text","text":"per-token oracle selector is permitted. Every eligible token is charged to the"}
+{"type":"text","text":"named teacher or control, including regressions."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Integrity gates"}
+{"type":"break"}
+{"type":"text","text":"Require:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"all input and model hashes recorded"}
+{"type":"code","text":"ROCm matrix compute in the declared runtime succeeds"}
+{"type":"code","text":"model logits finite and probabilities normalized by exact float32 logsumexp"}
+{"type":"code","text":"tokenizer page roundtrip exact"}
+{"type":"code","text":"WRT parse reconstructs the canonical raw bytes exactly"}
+{"type":"code","text":"joint P1 row count and truth alignment exact"}
+{"type":"code","text":"eligible spans nonoverlapping and emission-group exact"}
+{"type":"code","text":"repeat calibration NLL hash byte-identical"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A nonzero process status means malformed inputs, failed causality/alignment,"}
+{"type":"text","text":"invalid logits, nondeterminism, or runtime failure. A scientific `PASS` or"}
+{"type":"text","text":"`REJECT` exits zero."}
+{"type":"break"}
+{"type":"text","text":"Score development first. If complete development gain is nonpositive, emit a"}
+{"type":"text","text":"valid `REJECT` with selection and sealed confirmation marked `not_opened`."}
+{"type":"text","text":"This deterministic early kill follows directly from the promotion rule and"}
+{"type":"text","text":"prevents a negative teacher from consuming or informing later splits."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision rule"}
+{"type":"break"}
+{"type":"text","text":"Authorize one residual-directed compilation study only when:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"development G0 gain                  positive"}
+{"type":"code","text":"selection G0 gain                    positive"}
+{"type":"code","text":"sealed G0 gross gain                 >= 3,000 B/M"}
+{"type":"code","text":"sealed G0 codelength                 < sealed U0 codelength"}
+{"type":"code","text":"eligible sealed raw coverage         explicitly reported"}
+{"type":"code","text":"all integrity gates                  pass"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A pass grants no score credit and does not authorize model distillation,"}
+{"type":"text","text":"native integration, or a larger corpus run. It only permits attribution of"}
+{"type":"text","text":"the paying tokens and one compiled deterministic rule-language proposal."}
+{"type":"break"}
+{"type":"text","text":"A miss retires this exact Gemma-4 12B checkpoint, tokenizer-event alignment,"}
+{"type":"text","text":"512-token reset contract, and unigram control without model-size, prompt,"}
+{"type":"text","text":"context-width, tokenizer, or threshold sweeps. The next lane must use a"}
+{"type":"text","text":"different external knowledge source or a constructive corpus generator."}

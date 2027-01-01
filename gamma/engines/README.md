@@ -198,6 +198,6 @@ pip install -r requirements/rocm.txt      # AMD ROCm support
 
 ## See Also
 
-- [Engine Architecture](../../docs/ENGINE_ARCHITECTURE.md) - Detailed architecture documentation
+- [Engine Architecture](../../docs/ENGINE_ARCHITECTURE.doc.jsonl) - Detailed architecture documentation
 - [Core Module](../core/README.md) - Engine interface definitions
-- [Benchmarking Guide](../../docs/BENCHMARKING.md) - Performance testing
+- [Benchmarking Guide](../../docs/BENCHMARKING.doc.jsonl) - Performance testing

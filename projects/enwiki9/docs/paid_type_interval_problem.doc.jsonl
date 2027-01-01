@@ -1,0 +1,59 @@
+{"type":"document","version":1,"sha256":"b52e856de01fad6f5c66f96d1dcecee46cc215ebd6ede22e7ed660bdb82c49eb","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"TI-1: Paid Ordered Type-Interval Coding"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Problem"}
+{"type":"break"}
+{"type":"text","text":"Let \\(M\\ge1\\). Cell \\(j\\in\\{0,\\ldots,M-1\\}\\) contains a finite ordered"}
+{"type":"text","text":"binary sequence. For an interval \\(I=[a,b]\\), concatenate the sequences in"}
+{"type":"text","text":"their original global occurrence order and define:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"N_I=\\text{number of outcomes},\\qquad"}
+{"type":"text","text":"E_I=\\text{number of ones}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Let \\(C_I\\) be the baseline cost, in integer quanta, of those outcomes. A"}
+{"type":"text","text":"type-interval code transmits:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"a fixed \\(d\\)-bit interval descriptor;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"\\(E_I\\);"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"the lexicographic rank of the length-\\(N_I\\), weight-\\(E_I\\) binary"}
+{"type":"text","text":"   sequence."}
+{"type":"break"}
+{"type":"text","text":"Assume the descriptor price includes the endpoint and count fields. Define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"R_I=\\left\\lceil\\log_2{N_I\\choose E_I}\\right\\rceil"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and, for a fixed quantum scale \\(Q\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"W_I=C_I-Q(d+R_I)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Only pairwise disjoint cell intervals may be selected. Prove:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The fixed-weight outcome sequence has a canonical rank using exactly"}
+{"type":"text","text":"   \\(R_I\\) fixed-length bits in the worst case."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"The recurrence"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   D(t)=\\max\\left("}
+{"type":"text","text":"   D(t-1),"}
+{"type":"text","text":"   \\max_{0\\le a<t}\\{D(a)+W_{[a,t-1]}\\}"}
+{"type":"text","text":"   \\right),"}
+{"type":"text","text":"   \\qquad D(0)=0,"}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"text","text":"   returns the maximum total weight of disjoint intervals contained in"}
+{"type":"text","text":"   \\(\\{0,\\ldots,t-1\\}\\)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Preferring the skip branch on ties and then the least left endpoint gives"}
+{"type":"text","text":"   a deterministic inclusion-minimal optimum."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"If cell membership is computable before each outcome and all selected"}
+{"type":"text","text":"   descriptors and ranks are transmitted first, a decoder can reconstruct"}
+{"type":"text","text":"   the original sequence left to right, even when selected interval streams"}
+{"type":"text","text":"   are interleaved in time."}
+{"type":"break"}
+{"type":"text","text":"State exact \\(O(M^2)\\) time and \\(O(M)\\) dynamic-programming storage bounds,"}
+{"type":"text","text":"excluding storage of the supplied cell statistics."}

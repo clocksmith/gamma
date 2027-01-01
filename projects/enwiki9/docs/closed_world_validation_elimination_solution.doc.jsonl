@@ -1,0 +1,81 @@
+{"type":"document","version":1,"sha256":"e942026e8b775e803ef423314d9b3cbb42e255bcef245ba225245a4f6650ed3f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution: Closed-World Validation Elimination"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Closed-world relation"}
+{"type":"break"}
+{"type":"text","text":"Fix the unique packaged object \\(A\\). Relate a parent state immediately before"}
+{"type":"text","text":"a validation predicate to the child state immediately before the next"}
+{"type":"text","text":"successful-path operation. Require all ordinary variables, extracted bytes,"}
+{"type":"text","text":"private paths up to alpha-renaming, build labels, external inputs, and outputs"}
+{"type":"text","text":"to agree."}
+{"type":"break"}
+{"type":"text","text":"Every \\(P_i(A)\\) is true and pure. The parent evaluates it, takes the success"}
+{"type":"text","text":"edge, and changes no observable state. The child takes zero steps and remains"}
+{"type":"text","text":"related to the parent's successor. This is a stuttering bisimulation."}
+{"type":"break"}
+{"type":"text","text":"Between validations, both wrappers execute identical successful-path"}
+{"type":"text","text":"operations. Induction over the finite trace proves identical extracted"}
+{"type":"text","text":"members, restored auxiliary data, effective build labels, executable bytes,"}
+{"type":"text","text":"runtime arguments, and output bytes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Certified structural checks"}
+{"type":"break"}
+{"type":"text","text":"Bounds and path checks can be removed under the same argument when a finite"}
+{"type":"text","text":"certificate establishes, for every record:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"header and payload endpoints lie within \\(A\\);"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"the final cursor equals \\(|A|\\);"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"paths are nonempty, relative, contain no `..`, and are unique;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"BPDQ records are nonempty;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"every prefix length lies between zero and the prior word length."}
+{"type":"break"}
+{"type":"text","text":"The certificate evaluates the same relations once against the immutable object"}
+{"type":"text","text":"hash. The submitted wrapper need not reevaluate them on every construction."}
+{"type":"break"}
+{"type":"text","text":"The theorem does not apply if \\(A\\) is mutable, selected by a user, downloaded"}
+{"type":"text","text":"at runtime, or replaced without changing the package certificate. It does not"}
+{"type":"text","text":"apply to corpus bytes, compressed archive bytes, arithmetic-decoder state, or"}
+{"type":"text","text":"roundtrip output. Checks over those external values remain semantically live."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Certificate and score transfer"}
+{"type":"break"}
+{"type":"text","text":"The finite certificate contains:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"\\(A\\)'s bytes, length, and hash;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"the complete predicate list;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"every predicate result and structural witness;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"parent and child successful-path transition labels;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"parent and child wrapper bytes and hashes;"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"restored executable and auxiliary-data hashes;"}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"native archive and roundtrip receipts."}
+{"type":"break"}
+{"type":"text","text":"If parent and child archives and all other package members agree, then"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\operatorname{Score}(W)-\\operatorname{Score}(W')"}
+{"type":"text","text":"=|W|-|W'|."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Static validation elimination and restored-runtime identity are constructive"}
+{"type":"text","text":"package evidence only. Exact native archive identity, roundtrip, deterministic"}
+{"type":"text","text":"second archive, runtime, memory, and full score remain mandatory."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen B2 result"}
+{"type":"break"}
+{"type":"text","text":"The immutable closure certificate proves:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`74` unique, nonempty, relative FCF paths with no `..`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"every record endpoint within the `941936`-byte raw frame;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"final cursor exactly `941936`, with zero trailing bytes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`44515` nonempty BPDQ records;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"every prefix valid, with maximum LCP `17`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the migrated literal member present."}
+{"type":"break"}
+{"type":"text","text":"Removing only those certified internal checks reduces the wrapper from `1885`"}
+{"type":"text","text":"to `1381` bytes. The `269455`-byte source payload is unchanged, so package size"}
+{"type":"text","text":"falls from `271340` to `270836` bytes, an exact `504`-byte saving."}
+{"type":"break"}
+{"type":"text","text":"A clean build used `337936` KiB peak RSS and reproduced the exact"}
+{"type":"text","text":"`837176`-byte executable and `411996`-byte dictionary hashes. External corpus,"}
+{"type":"text","text":"archive, subprocess, and output behavior remains checked. The successor has"}
+{"type":"text","text":"zero score credit until its replacement native gate passes."}

@@ -1,0 +1,34 @@
+{"type":"document","version":1,"sha256":"7f77c0076f0c0589d592833b3fdfc62ad5b859762aaf5d90c953f36404285a99","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Corrected sealed-output replay"}
+{"type":"break"}
+{"type":"text","text":"Exploratory verified evaluator repair on existing sealed samples, not confirmation. Original scores retained separately; no broad transfer or efficiency claim."}
+{"type":"break"}
+{"type":"text","text":"The [replay receipt](screen-run-01/oracle-replay-v2.json) binds all inputs and"}
+{"type":"text","text":"changed checks. The [original restricted-grammar report](RAW-RESULTS-01.md)"}
+{"type":"text","text":"remains preserved alongside the [raw archive](screen-run-01/archive.json)."}
+{"type":"break"}
+{"type":"field","key":"Versioned syntax interpretation/expansion","space":" ","value":"allow bounded pure inline lambdas and ordinary sorted key/reverse keywords. The prompt allowed sorted but did not explicitly specify inline lambda/keyword support; the original restricted grammar is preserved. Behavioral expected cases, exact answers, strict output formatting and pass combination remain unchanged."}
+{"type":"break"}
+{"type":"columns","cells":[" Condition "," Original restricted semantic pass "," Corrected behavioral semantic pass "," Corrected wrong acceptances "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" base "," 4/6 "," 4/6 "," 2 "]}
+{"type":"row","cells":[" channel_gain "," 4/6 "," 4/6 "," 2 "]}
+{"type":"row","cells":[" shuffled_context "," 4/6 "," 4/6 "," 2 "]}
+{"type":"row","cells":[" permuted_gain "," 3/6 "," 4/6 "," 2 "]}
+{"type":"break"}
+{"type":"field","key":"Replayed all 24 original sealed outputs. New model/GPU calls","space":" ","value":"0. Changed score"}
+{"type":"field","key":"records","space":" ","value":"1 (`python-intervals/permuted_gain`). Original generation costs are"}
+{"type":"text","text":"unchanged; CPU replay wall time was 5,185.130 ms (5.185 seconds)."}
+{"type":"break"}
+{"type":"text","text":"Paired corrected outcomes against base:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"channel_gain: 0 wins, 0 losses, 6 ties."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"shuffled_context: 0 wins, 0 losses, 6 ties."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"permuted_gain: 0 wins, 0 losses, 6 ties."}
+{"type":"break"}
+{"type":"text","text":"The repaired scores show no gain advantage on these six families."}
+{"type":"break"}
+{"type":"text","text":"[Original oracle](oracles.py) SHA256: `a1f36a3f613e5f4a6a13fcf0604de49ab69baaa855826933a0e824ff85d9c364`."}
+{"type":"text","text":"[Versioned oracle](oracles_v2.py) SHA256: `8264910252460e4b5257cb8d13365470a88e6e8d1f261f1be567300f9e8af743`."}
+{"type":"field","key":"Original outputs seal","space":" ","value":"`10f81e8c2f5be07827f13a30afc0fdff52f2b4aee2152493aaa484c77e79401e`."}
+{"type":"field","key":"Replay","space":" ","value":"`e78a328076daa3a6c56af43526f3da091ecc6b519058e261bbd35ca335acfd92`."}

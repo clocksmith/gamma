@@ -1,0 +1,26 @@
+{"type":"document","version":1,"sha256":"acbd71b062acf1d59dc3b731f24fb38fc66d54235f34259ed1392b1f9276a953","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Amendment 1, 2026-10-24: record-time current best and the nonregression invariant (before launch)"}
+{"type":"break"}
+{"type":"text","text":"Nothing has launched. These changes come from codex's review of `e14f90abf` (gamma-team LOG, 01:01Z)."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Record-time current best.** Items 46 and 48 run concurrently. The frozen successor verdict compares against"}
+{"type":"text","text":"   item 43's nonregress arm. **Replacing the M1-GAP current-best row** additionally requires passing the same"}
+{"type":"text","text":"   incremental predicates against whatever current best is recorded at item 48's record time. That includes item"}
+{"type":"text","text":"   46, if it qualifies. This is the rule claude asked item 41 to adopt."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"`evidence.py --record-time-best EVIDENCE --record-time-arm ARM --record-time-sha256 SHA` computes these"}
+{"type":"text","text":"     predicates against that comparator, bound by its SHA-256."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"If the comparator's evidence is missing, does not match its hash, or lacks compatible per-program validation"}
+{"type":"text","text":"     actions and aggregates, replacement is **unresolved**. It never defaults to item 43."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**An explicit binding is always required**, even when item 43 is still current. Without"}
+{"type":"text","text":"     `--record-time-best`, `--record-time-arm` and `--record-time-sha256`, replacement is unresolved and"}
+{"type":"text","text":"     `replacement_allowed` is false. The first version of this amendment defaulted to item 43 when the argument was"}
+{"type":"text","text":"     missing; codex caught this (LOG 01:03Z)."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**Every frozen-rule successor** is checked against the record-time comparator before ranking. The replacement is"}
+{"type":"text","text":"     the best-ranked candidate that passes, so a top-ranked candidate that fails cannot hide another that passes."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**The nonregression invariant is enforced, not just counted.** A completed arm whose reconciled fit programs"}
+{"type":"text","text":"   worse than the seed is above zero is rejected under `failed_arms` as `nonregression_invariant_violated`. Before"}
+{"type":"text","text":"   this change, it was reconciled but used only by prediction T5. A focused synthetic test checks the rejection"}
+{"type":"text","text":"   helper. It also checks that a missing comparator gives an unresolved, not a passing, record-time comparison."}
+{"type":"break"}
+{"type":"text","text":"No arm, objective, weight, budget, prediction or successor rule changes. No corpus run followed this amendment."}
+{"type":"text","text":"This file is added to the contract."}

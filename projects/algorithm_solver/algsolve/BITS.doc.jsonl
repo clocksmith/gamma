@@ -1,0 +1,160 @@
+{"type":"document","version":1,"sha256":"4d77ec1400d0c1e5bd0c5c32b418541d33340634e0c6f3f6e08367cc87b0704d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Local BITS discovery"}
+{"type":"break"}
+{"type":"text","text":"256one owns the BITS editor. This adapter serves its existing public files locally"}
+{"type":"text","text":"and exposes only `POST /api/bits/recognize`. It returns candidate identities for an"}
+{"type":"text","text":"explicit human selection, never solution source or an accepted-answer verdict."}
+{"type":"text","text":"No Firebase configuration or deployed backend is changed."}
+{"type":"break"}
+{"type":"text","text":"From the Gamma root, with provisioned Doppler models and the original private"}
+{"type":"text","text":"boundary gate available:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"PYTHONPATH=.:projects/algorithm_solver .venv/bin/python -m algsolve.bits_server \\"}
+{"type":"code","text":"  --public-root ../256one/public \\"}
+{"type":"code","text":"  --keys projects/algorithm_solver/data/derived/corpus_embedding_keys.json \\"}
+{"type":"code","text":"  --vectors projects/algorithm_solver/data/derived/corpus_embeddings.npy \\"}
+{"type":"code","text":"  --gate /absolute/path/to/boundary-gate.json \\"}
+{"type":"code","text":"  --gate-sha256 ORIGINAL_TRUSTED_GATE_SHA256 \\"}
+{"type":"code","text":"  --doppler-root ../doppler \\"}
+{"type":"code","text":"  --embedding-model ../doppler/models/local/qwen-3-embedding-0-6b-q4k-ehf16-af32 \\"}
+{"type":"code","text":"  --reranker-model ../doppler/models/local/qwen-3-reranker-0-6b-f16-af32"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Open `http://127.0.0.1:8874/labs/two-button/?recognition=service`. Stop with Ctrl-C. Use a process-group"}
+{"type":"text","text":"supervisor with a hard memory and lifetime limit for unattended jobs. The server"}
+{"type":"text","text":"binds loopback only; it does not authorize a public reverse proxy. `--surface"}
+{"type":"text","text":"browser` selects the existing Doppler browser worker instead of Node. No weights"}
+{"type":"text","text":"are downloaded. Models load on the first semantic request; exact title/slug/ID"}
+{"type":"text","text":"lookups need no model execution."}
+{"type":"break"}
+{"type":"text","text":"The public BITS catalogue must exactly match the vector keys. The index identity"}
+{"type":"text","text":"binds vector/key hashes, public packet manifest, original source gate and Doppler"}
+{"type":"text","text":"runtime. These are existing frozen Qwen reference document vectors queried with"}
+{"type":"text","text":"Doppler embeddings, not a newly trained or qualified index. Semantic retrieval"}
+{"type":"text","text":"keeps ten candidates and ranks their permitted public statements (otherwise only"}
+{"type":"text","text":"their titles) by yes-minus-no logit. It returns up to three possible matches without"}
+{"type":"text","text":"probability claims or automatic acceptance. The default reranker configuration"}
+{"type":"text","text":"uses Doppler’s tiled F16 projections and head-128 attention with bounded 512-token"}
+{"type":"text","text":"synchronous prefill chunks. It pins the original model manifest and changes no"}
+{"type":"text","text":"weights, prompts or candidate count. Pull Doppler’s single-row selected-logit fix"}
+{"type":"text","text":"(`d1a8879e`) before using chunked reranking. The generated configuration and its"}
+{"type":"text","text":"provenance live under `config/bits-reranker-tiled-v1/`; a mismatching model fails"}
+{"type":"text","text":"before loading. `--reranker-config PATH` selects an explicitly supplied alternative"}
+{"type":"text","text":"which is also bound into the runtime identity. Truncated queries abstain. A poisoned"}
+{"type":"text","text":"runtime is replaced on retry only if its identity is unchanged."}
+{"type":"break"}
+{"type":"text","text":"The original source boundary is checked before opening each public statement."}
+{"type":"text","text":"Protected and unknown statement payloads remain closed. The endpoint does not"}
+{"type":"text","text":"open solution bodies, private tests, confirmation payloads or qualification"}
+{"type":"text","text":"receipts. The response binds the exact request text hash and request ID. No query"}
+{"type":"text","text":"text or private artifact path is logged by the HTTP handler. Only one semantic"}
+{"type":"text","text":"request executes at a time; concurrent requests fail busy rather than queueing."}
+{"type":"break"}
+{"type":"text","text":"Focused checks:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"PYTHONPATH=.:projects/algorithm_solver .venv/bin/python -m pytest -q \\"}
+{"type":"code","text":"  projects/algorithm_solver/tests/test_bits_recognition.py"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"These tests establish endpoint boundaries and selection mechanics, not population"}
+{"type":"text","text":"precision/recall. Recognition qualification, composition effort, human performance"}
+{"type":"text","text":"and solution qualification remain separate evidence contracts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Static browser publication"}
+{"type":"break"}
+{"type":"text","text":"The default hosted BITS finder now consumes a public, versioned bundle rather than"}
+{"type":"text","text":"requiring the loopback endpoint. Gamma owns its generation and policy; 256one owns"}
+{"type":"text","text":"the interface; Doppler owns browser inference and verified model storage. Export"}
+{"type":"text","text":"existing document vectors without re-embedding at browser startup:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"PYTHONPATH=.:projects/algorithm_solver .venv/bin/python -m algsolve.export_bits_browser \\"}
+{"type":"code","text":"  --public-root ../256one/public \\"}
+{"type":"code","text":"  --keys /absolute/path/to/corpus_embedding_keys.json \\"}
+{"type":"code","text":"  --vectors /absolute/path/to/corpus_embeddings.npy \\"}
+{"type":"code","text":"  --gate /absolute/path/to/boundary-gate.json \\"}
+{"type":"code","text":"  --gate-sha256 ORIGINAL_TRUSTED_GATE_SHA256 \\"}
+{"type":"code","text":"  --doppler-root ../doppler \\"}
+{"type":"code","text":"  --model-variants /absolute/path/to/verified-model-variants.json \\"}
+{"type":"code","text":"  --output ../256one/public/labs/two-button/recognition"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The model-variant input names embedding/rerank manifest paths, immutable Hugging"}
+{"type":"text","text":"Face weight URLs, manifest SHA-256 and variant IDs, and tokenizer SHA-256/size."}
+{"type":"text","text":"Provision it using Doppler's `tools/migrate-rdrr-shard-hashes.js` and independent"}
+{"type":"text","text":"pinned-revision LFS verification. Historical nonstandard shard digests are not"}
+{"type":"text","text":"accepted by weakening verification. Corrected SHA-256 variants preserve tensor"}
+{"type":"text","text":"bytes and recomputed tensor roots; qualification does not transfer automatically."}
+{"type":"text","text":"Only public manifest bytes, pins and immutable weight URLs enter the bundle."}
+{"type":"text","text":"The private input paths and migration receipts are not published."}
+{"type":"break"}
+{"type":"text","text":"Export calls the existing boundary gate before opening each statement. It emits"}
+{"type":"text","text":"3,353 identities/vectors, 2,872 permitted descriptions with source notices, and"}
+{"type":"text","text":"481 title-only records. Restricted competitors remain in retrieval. No solution"}
+{"type":"text","text":"bodies, private cases, source gates or qualification receipts are emitted."}
+{"type":"text","text":"Documents, vectors, reranker config and model manifests carry byte counts and"}
+{"type":"text","text":"SHA-256 pins; `release.js` pins the bundle manifest. Source vectors, keys, public"}
+{"type":"text","text":"packet manifest, exporter bytes and Doppler revision have provenance hashes."}
+{"type":"break"}
+{"type":"text","text":"The browser explicitly offers about 1.76 GB of model download, verifies shards and"}
+{"type":"text","text":"tokenizers, retains models for repeated queries, and reuses OPFS cache on later"}
+{"type":"text","text":"visits. It executes the original instruction, normalization, top-ten retrieval,"}
+{"type":"text","text":"bounded reranking overlay and yes-minus-no scoring. Queries stay on the device."}
+{"type":"text","text":"Exact title/slug/ID lookup does not need models. Optional local service behavior"}
+{"type":"text","text":"requires `?recognition=service`; browser asset failure never silently selects it."}
+{"type":"text","text":"Storage, unsupported GPU, cancellation and GPU loss have explicit retry paths."}
+{"type":"break"}
+{"type":"text","text":"Focused publication and endpoint checks:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"PYTHONPATH=.:projects/algorithm_solver .venv/bin/python -m unittest \\"}
+{"type":"code","text":"  projects.algorithm_solver.tests.test_bits_browser_export \\"}
+{"type":"code","text":"  projects.algorithm_solver.tests.test_bits_recognition"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"These establish publication boundaries and mechanics, not precision/recall or a"}
+{"type":"text","text":"portable latency claim. Measured browser integration records belong beside the"}
+{"type":"text","text":"corresponding deployed 256one revision; older comparison numbers below do not"}
+{"type":"text","text":"establish its cold-download or cross-device performance."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Diagnostics and measured limits"}
+{"type":"break"}
+{"type":"text","text":"The [retained comparison](../findings/bits-latency-v1/summary.json) profiles one"}
+{"type":"text","text":"authored query over ten unchanged candidates. The original resident worker took"}
+{"type":"text","text":"77.37 seconds warm, of which 77.01 seconds was reranker execution. The tiled"}
+{"type":"text","text":"512-token path took 1.87–1.91 seconds warm in Node and 2.06–2.07 seconds in the"}
+{"type":"text","text":"browser. Cold requests took 3.91 and 9.88 seconds respectively. These repeated"}
+{"type":"text","text":"query measurements are not population p50/p95, and the 250 ms target remains"}
+{"type":"text","text":"unmet. There is no judge in this discovery route. These measurements predate the static browser integration."}
+{"type":"break"}
+{"type":"text","text":"All ten candidate rankings and executed tokens matched; maximum paired logit"}
+{"type":"text","text":"change was 0.00735. Across the separate 24 consumed development queries with"}
+{"type":"text","text":"supplied candidates, all rankings/tokens also matched, with maximum change below"}
+{"type":"text","text":"0.00902. Floating-point differences can change threshold decisions: old acceptance"}
+{"type":"text","text":"calibration is not promoted to the new runtime. No fresh confirmation is claimed."}
+{"type":"break"}
+{"type":"text","text":"For stage timings, replace `algsolve.bits_server` in the startup command with"}
+{"type":"text","text":"`algsolve.bits_profile` and add `--query-file PATH --output NEW_DIRECTORY --repeats 3`."}
+{"type":"text","text":"The output binds model/index identities and retains every iteration, including"}
+{"type":"text","text":"failures. `algsolve.compare_bits_profiles REFERENCE CANDIDATE --output NEW_JSON`"}
+{"type":"text","text":"checks complete profiles for identical input tokens, documents and rankings."}
+{"type":"text","text":"The API response includes timings; detailed diagnostic logits remain outside the"}
+{"type":"text","text":"normal browser response. Run under a hard memory/lifetime process-group supervisor."}
+{"type":"break"}
+{"type":"text","text":"`algsolve.bits_retrieval_probe` takes the same startup arguments plus `--cohort`,"}
+{"type":"text","text":"`--review`, and `--output`; only a hash-bound, independently reviewed development"}
+{"type":"text","text":"cohort is accepted. The measured dense retriever hit 15/16 positive targets at"}
+{"type":"text","text":"rank one and 16/16 by rank eight over the existing 3,353 vectors. This is not a"}
+{"type":"text","text":"3,599-ID test: 727 non-protected eligible identities lack mapped vectors. Existing"}
+{"type":"text","text":"protected vectors remain in the frozen index as competing identities; their"}
+{"type":"text","text":"statement payloads remain closed. Qualified-source availability never filters"}
+{"type":"text","text":"this discovery ranking. Reviewed confusable candidates can still be absent at"}
+{"type":"text","text":"rank 32, so target recall alone is not adequate ambiguity evidence."}
+{"type":"break"}
+{"type":"text","text":"To regenerate the execution overlay, run `prepare_bits_kernel_config.mjs` with"}
+{"type":"text","text":"Doppler root, the provisioned F16 reranker directory, and a new output directory."}
+{"type":"text","text":"It delegates graph compilation and kernel digest checks to Doppler, preserves"}
+{"type":"text","text":"weights/manifests, and records provenance. Revalidate changed execution before"}
+{"type":"text","text":"replacing the maintained default; generation itself is not qualification."}

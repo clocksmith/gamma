@@ -1,0 +1,55 @@
+{"type":"document","version":1,"sha256":"caadac3ffdaf400df6f9e3443ae1277d72afed0ef465b1215d5f88db67cbc4c8","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Algorithm solver comparison: claude-v1"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"complete. Held out from our pipeline; prior model exposure unknown."}
+{"type":"break"}
+{"type":"text","text":"Initial comparison on a small frozen sample; not a ranking. Results describe the named solver with the contract budgets, not other backends or budgets. Frontier CLI solvers very likely saw these 2024-2025 problems; compare routes, not absolute rates."}
+{"type":"break"}
+{"type":"field","key":"Contract","space":" ","value":"`[run-contract] run_name=claude-v1 pairs_input_spec=contracts/sample_manifest.json@40da673a01f4 resume_from=none resume_stage=none decode=harness default (not greedy) eval_dataset_paths=data/derived/problems.jsonl,data/derived/tests device=cuda schedule=none runtime_mode=normal_rocm sweep_mode=live model=claude-opus-5-5@harness-mana solver=claude thinking=high route_wall_seconds=120 first_max_new_tokens=1024 repair_max_new_tokens=1024 repairs=1`"}
+{"type":"break"}
+{"type":"field","key":"Solver","space":" ","value":"`claude`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Recognition (known-problem lookup)"}
+{"type":"break"}
+{"type":"field","key":"not run here","space":" ","value":"lookup does not depend on the solver; see the baseline-v2 run"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Solving (held-out problems)"}
+{"type":"break"}
+{"type":"text","text":"150/150 problems finished all four routes; 121 of them have independent tests. Intervals resample problems."}
+{"type":"break"}
+{"type":"columns","cells":[" route "," independent pass "," example pass (all) "," first-attempt independent "," p50 / p95 route s "," p50 / p95 time to checked answer s "," budget exhausted "]}
+{"type":"alignment","cells":["---","---","---","---","---","---","---"]}
+{"type":"row","cells":[" lookup "," 0.000 [0.000, 0.000] (n=121) "," 0.000 [0.000, 0.000] (n=150) "," n/a "," 0.104 / 0.349 "," 0.104 / 0.349 "," 0 "]}
+{"type":"row","cells":[" model_alone "," 0.826 [0.752, 0.893] (n=121) "," 0.947 [0.907, 0.980] (n=150) "," 0.818 [0.744, 0.884] (n=121) "," 6.361 / 90.067 "," 6.527 / 90.31 "," 7 "]}
+{"type":"row","cells":[" retrieval "," 0.826 [0.752, 0.893] (n=121) "," 0.947 [0.907, 0.980] (n=150) "," 0.826 [0.752, 0.893] (n=121) "," 6.957 / 89.925 "," 7.238 / 90.154 "," 7 "]}
+{"type":"row","cells":[" classify_template "," 0.818 [0.744, 0.884] (n=121) "," 0.953 [0.920, 0.987] (n=150) "," 0.818 [0.744, 0.884] (n=121) "," 6.259 / 76.529 "," 6.772 / 77.098 "," 6 "]}
+{"type":"break"}
+{"type":"text","text":"Paired against model_alone (problems with independent tests):"}
+{"type":"break"}
+{"type":"columns","cells":[" route "," solved here only "," solved by model_alone only "," difference [95% CI] "]}
+{"type":"alignment","cells":["---","---","---","---"]}
+{"type":"row","cells":[" lookup "," 0 "," 100 "," -0.8264 [-0.8926, -0.7521] "]}
+{"type":"row","cells":[" retrieval "," 1 "," 1 "," 0.0 [-0.0248, 0.0248] "]}
+{"type":"row","cells":[" classify_template "," 0 "," 1 "," -0.0083 [-0.0248, 0.0] "]}
+{"type":"break"}
+{"type":"text","text":"Per-source counts (independent / example passes):"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"lookup: cf: 0/0 of 50; lcb: 0/0 of 50; lcd: 0/0 of 50"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"model_alone: cf: 17/43 of 50; lcb: 40/49 of 50; lcd: 43/50 of 50"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"retrieval: cf: 17/44 of 50; lcb: 39/48 of 50; lcd: 44/50 of 50"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"classify_template: cf: 17/44 of 50; lcb: 40/49 of 50; lcd: 42/50 of 50"}
+{"type":"break"}
+{"type":"text","text":"Mean stage seconds:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"lookup: embed=0.143, match=0.011, public_judge=0.066; GPU peak None GB"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"model_alone: generate=14.309, public_judge=0.04, repair_generate=20.015; GPU peak None GB; generation stopped by {'eos': 150, 'max_time': 7}; CLI calls 157, with tool items 0, reported cost $5.6705 (notional on subscription), models ['claude-opus-5-5']"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"retrieval: generate=14.297, public_judge=0.039, repair_generate=26.169, retrieve=0.153; GPU peak None GB; generation stopped by {'eos': 149, 'max_time': 7}; CLI calls 156, with tool items 0, reported cost $6.9784 (notional on subscription), models ['claude-opus-5-5']"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"classify_template: classify=0.002, generate=14.699, public_judge=0.039, repair_generate=14.049; GPU peak None GB; generation stopped by {'eos': 150, 'max_time': 6}; CLI calls 156, with tool items 0, reported cost $6.086 (notional on subscription), models ['claude-opus-5-5']"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence levels"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`example_passed`: passes the public examples shown in the statement"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`independent_tests_passed`: passes the problem's full hidden test set (LeetCodeDataset asserts, LiveCodeBench private tests, Codeforces official tests marked complete)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`benchmark_judge_accepted`: not evaluated in this run (LiveCodeBench's own judge was not run)"}
+{"type":"break"}
+{"type":"text","text":"Full numbers, thresholds, classifier metrics and per-route outcome counts are in report.json."}

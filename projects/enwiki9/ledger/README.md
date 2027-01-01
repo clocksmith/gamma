@@ -1,8 +1,8 @@
 # Research ledger
 
 [Open browser](index.html) · [JSON export](ledger.json) ·
-[Command manual](../ADAPTIVE_WORKFLOW.md#start-and-find-records) ·
-[Tool catalogue](../docs/tooling_inventory.md)
+[Command manual](../ADAPTIVE_WORKFLOW.doc.jsonl#start-and-find-records) ·
+[Tool catalogue](../docs/tooling_inventory.doc.jsonl)
 
 The ledger projects canonical research records into a searchable local view.
 From `gamma/projects/enwiki9/`, rebuild it with:
@@ -31,13 +31,13 @@ lineage and runs. Lists are paginated. Follow source links before using a claim.
 Search includes reflection lessons, causes, retired dimensions, uncertainties,
 and next actions. Candidate history keeps their source reflection links and
 recorded validity; finding a lesson does not validate its evidence.
-Use the [terminal recorder](../ADAPTIVE_WORKFLOW.md#record-a-closed-comparison)
+Use the [terminal recorder](../ADAPTIVE_WORKFLOW.doc.jsonl#record-a-closed-comparison)
 to publish a reviewed arm set to the existing run ledger. Routine refresh already
 rebuilds this browser; a separate browser-generation command is only needed when
 you want to refresh this view alone.
 
-For measured comparisons, open [best results](../docs/best_results.md) and the
-[evidence matrix](../docs/evidence_matrix.md). These views include tracked legacy
+For measured comparisons, open [best results](../docs/best_results.doc.jsonl) and the
+[evidence matrix](../docs/evidence_matrix.doc.jsonl). These views include tracked legacy
 results and terminal arm indexes verified through the existing recorder. Best
 results groups populations by raw-input hash; equal byte counts alone do not
 establish a matched comparison. Missing package costs remain unknown. Terminal
@@ -50,7 +50,7 @@ reason; consult their pinned historical sources without rewriting old bindings.
 | --- | --- |
 | Candidate identities and source | [Programs](../programs/), [curated registry](../index.json), [filesystem audit](../candidate_inventory.json) |
 | Lineage | [Mutation records](../operations/adaptive/mutations.jsonl), [candidate revisions](../operations/adaptive/candidate-revisions/) |
-| Ideas and proposals | [Research register](../docs/research_register.md), named portfolio JSONs in `docs/`, [proposals](../operations/adaptive/proposals/) |
+| Ideas and proposals | [Research register](../docs/research_register.doc.jsonl), named portfolio JSONs in `docs/`, [proposals](../operations/adaptive/proposals/) |
 | Jobs and decisions | [Adaptive state](../operations/adaptive/), [reflections](../operations/adaptive/reflections/) |
 | Frozen comparison | [Experiments](../operations/adaptive/experiments/) |
 | Scoped negative findings | [OMEGA exclusions](../operations/adaptive/exclusions/) |
@@ -58,12 +58,12 @@ reason; consult their pinned historical sources without rewriting old bindings.
 | Composition | [Explicit graphs](../operations/adaptive/composition/) and named composition portfolios in `docs/` |
 | Worker logs | [Adaptive logs](../run_logs/adaptive/) |
 | Counted proof frontier | [Frontier](../docs/hutter_frontier.json) and [proof run ledger](../docs/hutter_run_ledger.json) |
-| Generated operator report | [Status receipt](../docs/status_receipt.md) and its JSON companion; verify timestamp and process evidence |
+| Generated operator report | [Status receipt](../docs/status_receipt.doc.jsonl) and its JSON companion; verify timestamp and process evidence |
 | Atlas-Clockwork problem binding and activation | `docs/atlas_clockwork_seal_*.md` and [seal operations](../operations/atlas_clockwork_seal_v2/) |
 
 ## Evidence boundaries
 
-Edit canonical records through the [workflow](../ADAPTIVE_WORKFLOW.md), then
+Edit canonical records through the [workflow](../ADAPTIVE_WORKFLOW.doc.jsonl), then
 regenerate snapshots. This view creates no registry, queue, verdict, or launch
 authority. Completed jobs and reported passes alone do not establish scientific
 success; missing metrics stay missing. Lineage uses explicit recorded references.
@@ -72,7 +72,7 @@ A driver's `program_size` and `hutter_score` can count only its local candidate
 directory. Imported codec sources, runtimes, models and options may add required
 bytes. Read the linked terminal accounting and validated reflection before
 comparing package costs or choosing a descendant; a driver score is not a
-complete submission certificate. The [package workflow](../ADAPTIVE_WORKFLOW.md#compose-prize-facing-evidence)
+complete submission certificate. The [package workflow](../ADAPTIVE_WORKFLOW.doc.jsonl#compose-prize-facing-evidence)
 defines the separate package evidence.
 
 Unreadable or oversized summaries remain visible as source issues. The generator

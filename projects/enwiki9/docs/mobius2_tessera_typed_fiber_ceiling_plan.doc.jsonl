@@ -1,0 +1,188 @@
+{"type":"document","version":1,"sha256":"f98199321d822c46ff5b4ccd7a00e2666583c64493a5a7c5169b00bd40eaf25b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"MÖBIUS-2 TESSERA Typed Fiber Ceiling QH0"}
+{"type":"break"}
+{"type":"field","key":"Proposal","space":" ","value":"`mobius2_tessera_typed_fiber_ceiling_v1`"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`mobius2_tessera_typed_fiber_ceiling_qh0_v1`"}
+{"type":"break"}
+{"type":"text","text":"TESSERA is a state-preserving typed lexical event side-stream. It does not"}
+{"type":"text","text":"adjust JANUS-plus-quotient logits. It reconstructs selected complete WRT token"}
+{"type":"text","text":"events from a finite side alphabet, removes their truth bits from the residual"}
+{"type":"text","text":"arithmetic stream, and advances over the corresponding fixed P1 rows exactly"}
+{"type":"text","text":"as a later native decoder would update all parent state with the reconstructed"}
+{"type":"text","text":"bits."}
+{"type":"break"}
+{"type":"text","text":"The primary reference is the exact canonical opening-10M JANUS recurrent plus"}
+{"type":"text","text":"paid quotient trajectory. Endpoint428 is an overlap diagnostic only. Neither"}
+{"type":"text","text":"retired model receives forecast credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen input bindings"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"joint P1:"}
+{"type":"code","text":"  results/janus_recurrent_quotient_joint_trace_recovery_q0_v1/joint_candidate.p1"}
+{"type":"code","text":""}
+{"type":"code","text":"joint payload:"}
+{"type":"code","text":"  results/janus_recurrent_quotient_joint_10m_v1/joint/candidate.payload"}
+{"type":"code","text":""}
+{"type":"code","text":"endpoint428 P1 and archive:"}
+{"type":"code","text":"  results/endpoint428_pair_layer0_online_native_trace_10m_v1/native.p1"}
+{"type":"code","text":"  results/endpoint428_pair_layer0_online_native_trace_10m_v1/archive.bin"}
+{"type":"code","text":""}
+{"type":"code","text":"WRT truth:"}
+{"type":"code","text":"  results/endpoint428_pair_layer0_online_native_trace_10m_v1/wrt_store.bin"}
+{"type":"code","text":""}
+{"type":"code","text":"raw input:"}
+{"type":"code","text":"  data/enwik9_10000000.bin"}
+{"type":"code","text":""}
+{"type":"code","text":"dictionary:"}
+{"type":"code","text":"  /home/x/enwiki9-nonproof/results/"}
+{"type":"code","text":"  cmix21_lstm200_plus_fx2lite428_onlinepairlayer0_source_package_v17/"}
+{"type":"code","text":"  clean-build-b/build/english.dic"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The joint trace-recovery decision, joint decision, endpoint trace decision,"}
+{"type":"text","text":"and official WRT inverse receipt are mandatory hash bindings."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact event universe"}
+{"type":"break"}
+{"type":"text","text":"One eligible lexical event is one complete WRT dictionary-token event emitted"}
+{"type":"text","text":"by `tools/wrt_exact.py`. Literal runs, controls, escapes, segment headers, and"}
+{"type":"text","text":"partial token codes are never silently grouped. A typed record identifies the"}
+{"type":"text","text":"canonical lowercase decoded lexeme, morphology, surface class, and exact WRT"}
+{"type":"text","text":"encoded variant; the latter makes reconstruction byte-exact."}
+{"type":"break"}
+{"type":"text","text":"At every WRT event boundary, a role is computed from raw bytes decoded before"}
+{"type":"text","text":"that event. The frozen role alphabet is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"OUTSIDE PAGE_TITLE SECTION_HEADING PROSE_WORD LINK_TARGET LINK_LABEL"}
+{"type":"code","text":"TEMPLATE_NAME TEMPLATE_KEY TEMPLATE_VALUE CATEGORY REFERENCE_FIELD URL"}
+{"type":"code","text":"DATE NUMBER MEASUREMENT TABLE_CELL LIST_ITEM"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"An active role routes every event opportunity through the side coder. A known"}
+{"type":"text","text":"token uses a typed record. Every other event emits an explicit `ESCAPE` and is"}
+{"type":"text","text":"decoded from the residual JANUS-plus-quotient stream. Thus the gate has no"}
+{"type":"text","text":"per-occurrence future-informed selector. Inactive roles use residual coding"}
+{"type":"text","text":"without a side symbol."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Corpus-induced semantic graph"}
+{"type":"break"}
+{"type":"text","text":"Only complete development pages contribute model counts. Deterministic raw"}
+{"type":"text","text":"parsers extract page titles, link targets and labels, template names and keys,"}
+{"type":"text","text":"categories, headings, reference fields, lead text, title/lead overlap, and"}
+{"type":"text","text":"number/date/unit/URL shapes. These relations define each lexeme's initial"}
+{"type":"text","text":"self-annotation signature."}
+{"type":"break"}
+{"type":"text","text":"Initial signature groups are merged by one deterministic agglomerative MDL"}
+{"type":"text","text":"procedure. Its objective is the frozen 1/256-bit static side-symbol length plus"}
+{"type":"text","text":"an eight-byte provisional type-record charge. Only types with overlapping"}
+{"type":"text","text":"structural-role support are legal merge pairs. Apply the largest strictly"}
+{"type":"text","text":"positive saving, break exact ties by ascending type IDs, retain the smaller ID,"}
+{"type":"text","text":"and stop when no merge saves one qbit. There is no requested type count or"}
+{"type":"text","text":"merge threshold."}
+{"type":"break"}
+{"type":"text","text":"The shuffled control rotates type assignments once within exact bins of"}
+{"type":"text","text":"development frequency bucket, WRT encoded length, morphology, surface class,"}
+{"type":"text","text":"role-support count, and dictionary status."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Static finite side coder"}
+{"type":"break"}
+{"type":"text","text":"The Q24 side coder uses a 32-bit integer range and largest-remainder frequency"}
+{"type":"text","text":"projection. Every legal symbol has a nonzero frequency and each CDF totals"}
+{"type":"text","text":"`2^24`. Equal remainders break by ascending symbol ID. Coder termination is an"}
+{"type":"text","text":"actual finite byte string."}
+{"type":"break"}
+{"type":"text","text":"The event factorization is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"TAG(ESCAPE | TYPED)"}
+{"type":"code","text":"TYPE"}
+{"type":"code","text":"LEXEME"}
+{"type":"code","text":"MORPHOLOGY"}
+{"type":"code","text":"SURFACE"}
+{"type":"code","text":"EXACT_WRT_VARIANT"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"F1 and F2 retain the one-symbol collapsed TYPE field so framing and operation"}
+{"type":"text","text":"order remain matched. The side archive pays magic, schema, variant ID, raw/WRT"}
+{"type":"text","text":"lengths, residual length, side length, active-role mask, and termination."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Split discipline"}
+{"type":"break"}
+{"type":"text","text":"Complete pages are chronological:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"development          first 60%"}
+{"type":"code","text":"selection            next 20%"}
+{"type":"code","text":"sealed confirmation  final 20%"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Development builds the graph and static count tables. Selection chooses the"}
+{"type":"text","text":"active F3 role fibers by aggregate 1/256-bit economics. A role is active only"}
+{"type":"text","text":"when all its selection occurrences together have strictly positive displaced"}
+{"type":"text","text":"joint qbits after every F3 side symbol. The active set is then frozen and used"}
+{"type":"text","text":"unchanged for all controls and sealed confirmation. No event-level choice is"}
+{"type":"text","text":"made from true codelength."}
+{"type":"break"}
+{"type":"text","text":"Independently terminated split streams are diagnostics. One complete-stream"}
+{"type":"text","text":"archive supplies the identity certificate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen controls"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"F0  exact JANUS-plus-quotient parent replay"}
+{"type":"code","text":"F1  one global untyped lexeme dictionary"}
+{"type":"code","text":"F2  role-conditioned lexeme/morphology/surface fiber; semantic TYPE collapsed"}
+{"type":"code","text":"F3  full corpus-induced semantic types"}
+{"type":"code","text":"FR  frequency/length/shape/morphology/support-matched shuffled type assignment"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The identical active roles and event boundaries apply to F1, F2, F3, and FR."}
+{"type":"text","text":"The same F3 side operations are also run against endpoint428 solely to report"}
+{"type":"text","text":"`G_E` and `eta_orthogonal = G_J / G_E`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"QH0 accounting and gate"}
+{"type":"break"}
+{"type":"text","text":"Temporarily free:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"type graph and lexeme mapping"}
+{"type":"code","text":"static frequency tables"}
+{"type":"code","text":"decoder/source implementation"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Paid exactly:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"TAG, TYPE, LEXEME, MORPHOLOGY, SURFACE, and variant symbols"}
+{"type":"code","text":"ESCAPE symbols"}
+{"type":"code","text":"side-stream framing and termination"}
+{"type":"code","text":"remaining residual arithmetic bits and termination"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The canonical provisional model is serialized twice and compressed only for a"}
+{"type":"text","text":"diagnostic size. It is not charged at QH0 and earns no score credit."}
+{"type":"break"}
+{"type":"text","text":"Authorization requires:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"joint and endpoint parent payload identity       exact"}
+{"type":"code","text":"side and residual decode                          exact"}
+{"type":"code","text":"complete WRT reconstruction                       exact"}
+{"type":"code","text":"official raw inverse                              exact"}
+{"type":"code","text":"second model/side/residual build                   byte-identical"}
+{"type":"code","text":"all Q24 CDFs                                       legal and nonzero"}
+{"type":"code","text":"development, selection, sealed F3 gain             positive"}
+{"type":"code","text":"F3 incremental 10M gain over joint                 >= 30,000 bytes"}
+{"type":"code","text":"F3 total                                           < F1, F2, and FR totals"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"`REJECT` is a successful process result. Nonzero exit denotes broken evidence."}
+{"type":"text","text":"A miss retires this exact graph, factorization, merge objective, alphabet, event"}
+{"type":"text","text":"universe, and all enumerated rescue sweeps. A pass authorizes only a paid TSF1"}
+{"type":"text","text":"model gate requiring at least 2,100 package-adjusted B/M."}
+{"type":"break"}
+{"type":"text","text":"The forecast remains 109,389,323 bytes and the verified full-1G score remains"}
+{"type":"text","text":"unknown until a counted native codec exists."}

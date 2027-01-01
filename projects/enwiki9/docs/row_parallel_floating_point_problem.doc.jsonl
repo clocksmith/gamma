@@ -1,0 +1,42 @@
+{"type":"document","version":1,"sha256":"0dc3cd75133f74fae55d7789add5f789bdbeabc7102f78bfe280c7e828368b02","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Row-Parallel Floating-Point Equivalence Problem"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"independent constructive problem"}
+{"type":"field","key":"Version","space":" ","value":"`RPF-1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Given"}
+{"type":"break"}
+{"type":"text","text":"Fix one floating-point format, rounding mode, exception mode, and deterministic"}
+{"type":"text","text":"scalar operation \\(\\operatorname{fl}\\). For matrices \\(A,B\\), define every"}
+{"type":"text","text":"output coordinate by the ordered recurrence"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"s_0=0,\\qquad"}
+{"type":"text","text":"s_{k+1}=\\operatorname{fl}\\!\\left("}
+{"type":"text","text":"s_k+\\operatorname{fl}(A_{ik}B_{kj})"}
+{"type":"text","text":"\\right),"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"Y_{ij}=s_n."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"A serial evaluator computes output coordinates in lexicographic \\((i,j)\\)"}
+{"type":"text","text":"order. A parallel evaluator partitions the output-coordinate set among"}
+{"type":"text","text":"workers. Each worker computes its assigned coordinates using the identical"}
+{"type":"text","text":"ordered recurrence and writes only those coordinates. A barrier occurs before"}
+{"type":"text","text":"any consumer reads \\(Y\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Prove bitwise equality of every output coordinate under the serial and"}
+{"type":"text","text":"   parallel evaluators."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Extend the proof to a finite acyclic graph whose nodes are row-separable"}
+{"type":"text","text":"   matrix products or coordinatewise deterministic operations, with a barrier"}
+{"type":"text","text":"   between dependent nodes."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Extend it to gradients and parameter updates when every reduction retains"}
+{"type":"text","text":"   its exact within-coordinate order and updates occur after a barrier."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Give a finite ownership-and-order certificate and verifier."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Show by counterexample why partitioning a single dot-product reduction or"}
+{"type":"text","text":"   changing its parenthesization is not covered."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"State the exact evidence required before applying the theorem to a closed"}
+{"type":"text","text":"   numerical library."}
+{"type":"break"}

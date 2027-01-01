@@ -1,0 +1,134 @@
+{"type":"document","version":1,"sha256":"fa4c0c394fce00a32e14b62624881926f2ba818ad4a97182b34dd91fb5fe4785","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Concepts: tokens and molecules"}
+{"type":"break"}
+{"type":"text","text":"**An ideal mixture at equilibrium and a language model turn scores into odds with the same formula. That is mathematics, not an advantage: no useful speed, cost or accuracy has been shown.**"}
+{"type":"break"}
+{"type":"text","text":"This page collects the ideas behind using chemistry to draft tokens, and what is wrong with each. [PREFILL](PREFILL.md) is the worked-out interface for one of the two routes below. Every idea carries a label:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Known:** textbook, or in the cited source."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Arithmetic:** follows from stated numbers. Many of those are assumed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Proposed:** our idea. Nobody here has tested it."}
+{"type":"break"}
+{"type":"text","text":"The owner's direction on 2026-12-26: \"next tokens are picked in batches, imagine this on a mega scale with chemistry equilibriums and ways to map them back to tokens\"."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Same formula"}
+{"type":"break"}
+{"type":"text","text":"A language model gives every possible next token a score. Token `i` with score `z_i` is picked with probability"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"p_i = exp(z_i / T) / sum over j of exp(z_j / T)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Take a molecule that can change freely between states, in an ideal dilute mix. With standard free energy `G0_i` for state `i`, the share in that state at equilibrium is"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"p_i = exp(-G0_i / RT) / sum over j of exp(-G0_j / RT)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"So `-G0_i / RT` plays the part of `z_i / T`. **Known.** Letting one molecule stand for one drawn token is our use of it. **Proposed.**"}
+{"type":"break"}
+{"type":"text","text":"The two temperatures are not the same knob. A model's `T` is a free number and can go to zero. DNA works in a narrow range of real temperatures, and heating it also changes the energies. To sharpen or flatten the odds, the energies or concentrations must change."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Where the work is"}
+{"type":"break"}
+{"type":"text","text":"A model's scoring pass is fixed arithmetic. The same prompt gives the same scores, up to rounding. Chance enters only at the last step, when one token is drawn from those scores, and that draw costs almost nothing. **Known.**"}
+{"type":"break"}
+{"type":"text","text":"So replacing the dice with molecules saves nothing. Chemistry has to take over scoring work, or solve a drafting problem that a GPU finds hard. This is the main test for every idea on this page."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Silicon to chemistry"}
+{"type":"break"}
+{"type":"text","text":"The GPU reads the prompt once. Two ways to hand over what it knows:"}
+{"type":"break"}
+{"type":"columns","cells":[" "," Surface ([PREFILL](PREFILL.md)) "," Strands (this page) "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" What crosses "," 64 numbers from the model's last hidden row, 4 bits each "," A short list of candidate tokens for each of the next few positions, each with a score "]}
+{"type":"row","cells":[" Written as "," Light on 128 spots of a coupled film "," The concentration of one DNA strand per candidate and position "]}
+{"type":"row","cells":[" Learned weights sit in "," A linear readout on silicon "," Binding energies between strands, the same for every prompt "]}
+{"type":"row","cells":[" Reading gives "," One image, turned into four token numbers "," One sequence per molecule, each a full draft "]}
+{"type":"row","cells":[" Chance "," Unwanted noise "," The draw itself "]}
+{"type":"row","cells":[" Main doubt "," Does the film add anything to the 64 numbers? "," Can it beat a tiny piece of code? "]}
+{"type":"break"}
+{"type":"text","text":"For the strands, a candidate's concentration carries its score. In a dilute mix with strands in excess, a strand's chemical potential is `mu = mu0 + RT ln c`. If all candidates bind the site equally well, a score difference of `d` at `T = 1` is a concentration ratio of `exp(d)`. **Known** chemistry, **proposed** use."}
+{"type":"break"}
+{"type":"field","key":"A short way to say it","space":" ","value":"**concentrations carry the prompt, binding energies carry what was learned.** There is a partial precedent for the first half. A fixed set of 917 DNA tile species classified images given only as concentrations ([paper](https://doi.org/10.1038/s41586-023-06890-z), [open copy](https://arxiv.org/abs/2207.06399)). It took about 150 hours, and it worked through which structure started to grow first, not through equilibrium."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. What the strands compute"}
+{"type":"break"}
+{"type":"text","text":"Give a scaffold one site for each of the next `k` positions. Site `i` holds one candidate token `x_i`, and neighbours touch. Assume an excess of every strand, every site full, and no other contacts. Then the share of scaffolds holding the draft `x_1 ... x_k` at equilibrium is"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"P(x) = exp( sum over i = 1..k of h_i(x_i) + sum over i = 1..k-1 of J_i(x_i, x_(i+1)) ) / Z"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Here `h` comes from concentration and site binding, and `J` from the contact between neighbours, both in units of RT. **Known** for this ideal case."}
+{"type":"break"}
+{"type":"text","text":"[Model A](PROTOCOL.md), which [`sim/`](sim/) simulates, aims at the same form for two-state spins. It is a different device: its spins are shapes of the scaffold, its pockets are often empty, and its couplings are set for each case by the concentration of bridges. Its results don't carry over to strands with fixed binding energies."}
+{"type":"break"}
+{"type":"text","text":"Draft heads such as [Medusa's](https://arxiv.org/abs/2401.10774) guess several later tokens from one hidden row, each without seeing the others' picks. [Hydra](https://arxiv.org/abs/2402.05109) reports better drafts when each head also sees the earlier picks. `J` is a weaker stand-in for that. It is one fixed table of which tokens go together, the same for every prompt. It also acts backwards: a later site changes the odds of an earlier one. The GPU could correct for that beforehand, but the correction amounts to solving the chain. **Proposed.**"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Chemistry back to tokens"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Read whole molecules.** Each finished chain is one draft. Sequencing reads its tokens in order, with a barcode for the prompt. **Proposed.**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Total density or volume cannot carry a draft.** It adds up all chains in the tube. Half `A B` with half `C D` holds the same tokens as half `A D` with half `C B`. Which tokens belong together is lost. **Known.**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Local readings can.** Density, height or colour works if each reading has its own address, as [PREFILL](PREFILL.md#read-the-reaction) describes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"6. The GPU checks every draft"}
+{"type":"break"}
+{"type":"text","text":"This is the idea of [speculative decoding](https://arxiv.org/abs/2211.17192). The GPU scores the whole draft in one pass and keeps what passes a test. A bad draft costs time and doesn't change the answer."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**The published test** accepts a token with probability `min(1, p/q)` and redraws after a rejection. It needs the drafter's true probability `q`, which chemistry cannot report exactly. A token survives with probability `sum of min(p, q)`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**A simpler test** keeps a token only when it equals the GPU's own pick, drawn independently of the draft. It doesn't need `q`. A token then survives with probability `sum of p*q`, which is never higher. Even a perfect drafter with `q = p` only reaches `sum of p*p`. If the GPU always takes its top token, both tests accept equally often. **Known.**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Many molecules from one prompt give many drafts. The GPU can check them together as a [tree](https://arxiv.org/abs/2305.09781). This is the natural place for a large population. **Proposed.**"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"7. What stands against it"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**The simple version is too easy for a GPU.** Drawing exactly from the chain in section 4 takes about `(k - 1) * m * m` multiply-adds for `m` candidates a position. For four positions and 16 candidates that is 768. **Arithmetic.**"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**The real rivals see more.** Draft heads read the model's whole hidden row, which is already in the GPU's memory. Small draft models read the whole prompt themselves. Both also know their own `q`, so the better test applies. For the surface, a tiny network on the same 64 numbers, or a simulation of the film, needs no light, camera or reset. Chips that sample with physical noise are a third rival ([INTENT](INTENT.md#alternatives)). **Known** as methods. None has been measured here."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Rounds are slow.** One round gives at most `k + 1` tokens. At four slots, 1,000 tokens need at least 200 rounds. At an assumed hour of mixing and sequencing each, that is over eight days. **Arithmetic.**"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Drafting helps least where the GPU is busiest.** On one setup the speedup fell from 1.73 to 1.21 as the batch grew from 1 to 128 ([study](https://arxiv.org/abs/2601.11580)). Slow chemistry would need large batches. **Known.**"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Binding energies are not precise enough for faithful sampling.** The table below puts the project's own figures in score units. **Arithmetic.**"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"**Touching strands cannot hold a full table.** DNA pairing is nearly one partner to one strand. A free choice of energy for every pair of 64 classes means 4,096 separate values, probably through thousands of linker strands, and in our models [cross-talk](README.md#development-findings) already limits far smaller sets. Strong contacts also slow the mix down. **Proposed** as an objection. Nobody here has designed such a set."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"**The vocabulary does not fit.** A model with 131,072 tokens has 1.7e10 ordered pairs. Grouping tokens into 64 classes leaves the 4,096 above and loses detail. A stock for four positions still needs 524,288 strands. **Arithmetic.**"}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"**Rare strands can be slow.** A score gap of 10 is a 22,000-fold concentration ratio. Next to a strand at 1 uM the other sits at 45 pM. At an assumed association rate of 1e6 per molar per second it reaches an empty site about once in six hours. That is harmless while the strand stays rare. It stalls the mix when a strong `J` should make it common. **Arithmetic.**"}
+{"type":"item","indent":"","marker":"9.","space":" ","text":"**Equilibrium forgets.** The final mix depends on what is present, not on what happened before. So all context must come from the GPU, each round. **Known.**"}
+{"type":"item","indent":"","marker":"10.","space":" ","text":"**The price is tight.** The [ledger](ledger/ledger.md) has 250 USD for a deep run (unverified) and 1e9 reads (assumed), so 2.5e-7 USD a read. Suppose one read a prompt, every token accepted and free checking. Then a four-token draft saves four tokens of GPU work, 4e-7 to 4e-6 USD at an assumed 1e-7 to 1e-6 USD a token. Setting 64 concentrations for each prompt must then cost less than 2e-9 to 6e-8 USD a dose, with everything else free. Point 4 shrinks that further. The ledger has no price for a dose. **Arithmetic.**"}
+{"type":"break"}
+{"type":"columns","cells":[" Binding-energy error "," kcal/mol "," In score units, at 25 °C and `T = 1` "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" Allowed for faithful sampling, two development cases "," 0.01 to 0.02 "," 0.02 to 0.03 "]}
+{"type":"row","cells":[" A measured energy "," 0.14 "," 0.24 "]}
+{"type":"row","cells":[" Predicted from sequence "," 0.23 to 1.34 "," 0.4 to 2.3 "]}
+{"type":"break"}
+{"type":"text","text":"Drafting forgives errors that sampling does not, since the GPU checks. How much acceptance an error of 0.4 costs has not been computed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"8. Where that points"}
+{"type":"break"}
+{"type":"text","text":"**Proposed**, and an inference from section 7:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Bigger blocks.** Let one molecule hold a whole candidate answer that is cheap to check, not the next four tokens. That is closer to the [original challenge](INTENT.md#need), which set real-time tokens aside."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Harder couplings.** Sites that all touch each other, or a large share of the vocabulary at each site. A chain of neighbours is not worth a tube."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Offline work.** Many prompts at once, where hours do not matter."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"9. Cheapest tests, in order"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Price one round.** [PREFILL's own condition](PREFILL.md#decide-whether-to-continue) comes first. If checking, writing, reading and resetting together take longer than the GPU needs for the tokens the round commits, at most five for four slots, one request at a time will not get faster. Many requests at once need their own count."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Try to rule the surface out.** No chemistry needed. Take a small open model and the 64 numbers from [PREFILL](PREFILL.md#write-the-prompt-state), about 250 bits. Fit the linear readout on them directly, then a well-tuned nonlinear one. Compare the accepted tokens per draft."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**A tie rules it out** for that model. A surface that is reset each round cannot add information about the prompt. It can only make it easier to read."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**A win for the nonlinear readout does not rule it in.** A film cannot learn as a network can, and the network is itself a cheap rival. The film must then beat it."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**Score whole tokens as well.** PREFILL splits a token number into three base-64 digits. Those digits have no meaning, so a linear readout may fail on them alone and fake a gap."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**Beside both,** a draft head on the whole hidden row shows what the 250 bits throw away."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**How much binding error can a draft take?** Add errors of 0.24, 0.4 and 2.3 to a digital drafter's pair scores and count accepted tokens."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Price a dose.** One sourced figure settles much of point 10, and also the pooled search in [G3](G3.md)."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Only then** simulate a coupled film or a many-value scaffold, against the best digital drafter at equal cost."}
+{"type":"break"}
+{"type":"text","text":"None of these has run."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"10. Known gaps in the wider project"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No test uses a learned model yet. All cases are spin puzzles, logic puzzles or synthetic numbers."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No candidate survives on measured or sourced inputs. With one selection pass and nothing copied, chemistry's best factor is 10.7, where 10 was needed, on one of five 48-spin puzzles. That prices programming and cross-talk at zero. The digital side is plain Python, and a solver 7 percent faster undoes it. The planned test of a faster solver (B5) has not run."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"If survivors could be copied for nothing, the count of reads alone would allow factors from 19 to 63,000. New DNA for each run, at the one sourced price, cuts that to at most 2.7 ([G3](G3.md#candidates))."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Gates G1, G1 noise and G2 have not run on held-out cases, and nobody has attacked the [G3 decision](G3.md) yet."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[simulatte.world/chemistry](https://simulatte.world/chemistry) solves concentrations on a GPU. It is deterministic, draws no samples and drafts no tokens."}
+{"type":"break"}
+{"type":"text","text":"An independent reviewer from another model family read the first version of this page and found eight faults, and two more in the second. All ten are corrected here."}

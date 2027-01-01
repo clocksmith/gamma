@@ -1,6 +1,6 @@
 # Sequential parser persistence: equivalent invented work, lower elapsed time
 
-2026-10-24. The single pre-pinned [timing comparison](TIMING-SPEC.md) completed
+2026-10-24. The single pre-pinned [timing comparison](TIMING-SPEC.doc.jsonl) completed
 in 24.279 seconds. All four blocks matched on their exact semantic hashes and
 counts: 64 scalar calls, fit-derived menu, 480 proposals, two local acceptances,
 complete traces, 18 variants and 17 ledger encounters per block. No source
@@ -40,7 +40,7 @@ Twelve parser/equivalence/failure tests and seven supervisor fault tests passed
 before measurement. They check inherited scalar bans, chunking, original key
 shapes, both parser passes, complete untimed engine results, duplicate encounters,
 collision/failure prefixes, deadline propagation and actual child/grandchild
-termination and reaping. [Design](DRAFT.md) explains shared authority and limits.
+termination and reaping. [Design](DRAFT.doc.jsonl) explains shared authority and limits.
 
 Item46 remains an incomplete deadline-limited run. This measurement does not
 repair its evidence or authorize a scientific retry. A separate follow-up must

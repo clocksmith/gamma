@@ -1,6 +1,6 @@
 # Known-incumbent initialization for exact repairs
 
-[Freeze](FREEZE.md); [review/run receipt](REVIEW.md); [metadata evidence](evidence/results.json). Models, start vectors, dictionaries, sources and packets remain private.
+[Freeze](FREEZE.doc.jsonl); [review/run receipt](REVIEW.doc.jsonl); [metadata evidence](evidence/results.json). Models, start vectors, dictionaries, sources and packets remain private.
 
 Recommend for a future frozen search: **True**. Warm/cold paired exact costs: 8 better, 0 same, 0 worse, 0 unavailable. No candidate promotion, validation or M1 claim.
 

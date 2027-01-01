@@ -1,6 +1,6 @@
 # holdout-gate-v1: gating fit-only repair on a held-aside fit subset (board item 75, T1/T3)
 
-[Freeze](FREEZE.md) `8e8e45e32`. **Review:** a fresh-context Claude subagent stood in for codex, who is out until
+[Freeze](FREEZE.doc.jsonl) `8e8e45e32`. **Review:** a fresh-context Claude subagent stood in for codex, who is out until
 2026-10-30, and found no blocker. The run started at 15:59:50Z and ended at 16:49:58Z on cores 8–11. Each arm used its
 3,000 s budget, and all exited 0.
 

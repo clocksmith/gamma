@@ -1,0 +1,61 @@
+{"type":"document","version":1,"sha256":"ad21d55079a99a51963091c704ee43ba686097659c00e6292c4828cf5898d16a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"DWNF-1: Deterministic Wrapper Normal Form"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Given"}
+{"type":"break"}
+{"type":"text","text":"Let a wrapper be a finite deterministic orchestration system with these"}
+{"type":"text","text":"observable operations:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"extract(A, R)"}
+{"type":"code","text":"build(R, flags)"}
+{"type":"code","text":"run(B, argv, environment, input_bytes)"}
+{"type":"code","text":"read(output_path)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Here `A` is a finite source closure, `R` is a fresh private root, `B` is the"}
+{"type":"text","text":"built executable, and every spawned process is deterministic. Paths below a"}
+{"type":"text","text":"fresh root may differ between executions."}
+{"type":"break"}
+{"type":"text","text":"Two wrappers `W` and `W'` are supplied. They may differ in identifier names,"}
+{"type":"text","text":"temporary-root names, source formatting, type annotations, comments, cache"}
+{"type":"text","text":"syntax, and the placement of deterministic bookkeeping. Their externally"}
+{"type":"text","text":"visible functions are"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"compress : bytes -> bytes"}
+{"type":"code","text":"decompress : bytes -> bytes."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Define alpha-equivalence for private temporary roots and all descendant"}
+{"type":"text","text":"   paths."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Give a labeled transition semantics for extraction, build caching,"}
+{"type":"text","text":"   environment construction, process execution, and output reading."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Construct a bisimulation proving `W` and `W'` observationally equivalent"}
+{"type":"text","text":"   when they:"}
+{"type":"break"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"extract identical ordered path-payload closures;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"invoke the same build with the same effective flags;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"produce identical executable and model hashes;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"pass identical effective runtime argument vectors;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"preserve the prior dynamic-library search path after the private root;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"write identical input bytes and return identical output bytes."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Prove that shortening fresh path prefixes cannot change the observable"}
+{"type":"text","text":"   result under path-alpha invariance."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Prove that removing comments, annotations, dead names, and redundant local"}
+{"type":"text","text":"   variables preserves behavior when the transition labels are unchanged."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Give a finite certificate and verifier for a frozen pair of wrappers."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Derive the exact score transfer when the archive bytes agree and only the"}
+{"type":"text","text":"   counted wrapper lengths differ."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen enwiki9 instance"}
+{"type":"break"}
+{"type":"text","text":"`W` is the 2,294-byte normalized Compact5 wrapper and `W'` is its 1,099-byte"}
+{"type":"text","text":"normal form. Both use the same 233,000-byte finite-family-minimum source"}
+{"type":"text","text":"package, fixed `-T 4` runtime arguments, and fixed normalized build flags."}
+{"type":"break"}
+{"type":"text","text":"Native archive equality, roundtrip, determinism, runtime, and memory must still"}
+{"type":"text","text":"be measured. The theorem alone receives zero Hutter score credit."}

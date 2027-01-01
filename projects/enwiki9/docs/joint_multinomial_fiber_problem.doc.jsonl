@@ -1,0 +1,112 @@
+{"type":"document","version":1,"sha256":"3ac86a5177a6ed08bad1aa09408ffecb3141032c87211be540765a4f678f87e5","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"JMF-1: Joint Multinomial Symbol Fibers"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"`FROZEN RESEARCH PROBLEM`"}
+{"type":"field","key":"Version","space":" ","value":"`JMF-1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Definitions"}
+{"type":"break"}
+{"type":"text","text":"Let \\(x=x_1\\ldots x_n\\) be a word over a finite ordered alphabet \\(A\\)."}
+{"type":"text","text":"For \\(a\\in A\\), write"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"F_a=\\{i:x_i=a\\},\\qquad n_a=|F_a|."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Choose a set \\(S\\subseteq A\\) of extracted symbols and replace every"}
+{"type":"text","text":"unselected symbol by one residual category \\(\\rho\\). Put"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"n_\\rho=n-\\sum_{a\\in S}n_a."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The category word therefore has counts"}
+{"type":"text","text":"\\((n_\\rho,(n_a)_{a\\in S})\\). Each selected symbol has description price"}
+{"type":"text","text":"\\(d_a\\) bits, and a nonempty model has fixed framing price \\(h\\) bits."}
+{"type":"text","text":"The supplied parent ideal cost of all occurrences of \\(a\\) is \\(C_a\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"text","text":"Prove all of the following."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The selected fibers and the residual positions form a unique disjoint"}
+{"type":"text","text":"   partition of \\(\\{1,\\ldots,n\\}\\)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"The number of category words with the fixed counts is"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   M(S)="}
+{"type":"text","text":"   \\frac{n!}{n_\\rho!\\prod_{a\\in S}n_a!}."}
+{"type":"text","text":"   \\]"}
+{"type":"text","text":"   Consequently an injective fixed-length joint rank requires and suffices"}
+{"type":"text","text":"   with \\(\\lceil\\log_2 M(S)\\rceil\\) bits."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"In a left-to-right without-replacement model, assign the next category"}
+{"type":"text","text":"   probability \\(r_j/(n-i+1)\\), where \\(r_j\\) is its remaining count."}
+{"type":"text","text":"   Prove that the probability of every admissible category word is"}
+{"type":"text","text":"   \\(1/M(S)\\)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Factor every categorical choice through any fixed ordered binary tree"}
+{"type":"text","text":"   whose leaves are the categories. At an internal node, use the ratio of"}
+{"type":"text","text":"   the remaining count in the chosen child to the remaining count in the"}
+{"type":"text","text":"   node. Prove that the product along all paths is still \\(1/M(S)\\)."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Define the unrounded ideal saving"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   G(S)="}
+{"type":"text","text":"   \\sum_{a\\in S}(C_a-d_a)-h-\\log_2 M(S)"}
+{"type":"text","text":"   \\]"}
+{"type":"text","text":"   for nonempty \\(S\\), and \\(G(\\varnothing)=0\\). Prove that an exact optimum"}
+{"type":"text","text":"   is obtained by a zero-one knapsack over total extracted count. For an"}
+{"type":"text","text":"   item \\(a\\), use weight \\(n_a\\) and value"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   V_a=C_a-d_a+\\log_2(n_a!)."}
+{"type":"text","text":"   \\]"}
+{"type":"text","text":"   If \\(D(k)\\) is the maximum item value at total weight \\(k\\), prove"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\max_S G(S)="}
+{"type":"text","text":"   \\max\\left("}
+{"type":"text","text":"   0,\\max_{1\\le k\\le n}"}
+{"type":"text","text":"   \\left["}
+{"type":"text","text":"   D(k)-h-\\log_2\\frac{n!}{(n-k)!}"}
+{"type":"text","text":"   \\right]\\right)."}
+{"type":"text","text":"   \\]"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Give canonical exclusion-on-tie rules, a finite certificate, and"}
+{"type":"text","text":"   \\(O(|A|n)\\) time and \\(O(|A|n)\\) certificate-bit bounds."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Prove exact reconstruction when the category stream is decoded before the"}
+{"type":"text","text":"   residual stream and the parent predictor is updated with every"}
+{"type":"text","text":"   reconstructed symbol, including extracted symbols."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"State why real-valued multinomial optimality does not prove the byte"}
+{"type":"text","text":"   length of a finite-precision arithmetic implementation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen application"}
+{"type":"break"}
+{"type":"text","text":"Use the exact opening-1M endpoint trace represented by:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"results/wrt_wiki_shell_v1/trace_1m_v1/residual_cache.tsv"}
+{"type":"code","text":"results/wrt_wiki_shell_v1/trace_1m_v1/wrt_stream.bin"}
+{"type":"code","text":"results/wrt_wiki_shell_v1/trace_1m_v1/output.cmix"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The joint side stream uses:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"version and selected count: 2 bytes"}
+{"type":"code","text":"side-payload length:        4 bytes"}
+{"type":"code","text":"each selected symbol:       1 byte"}
+{"type":"code","text":"each selected count:        3 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The category sequence is coded by the frozen 16-bit binary-tree range model."}
+{"type":"text","text":"The residual symbols retain their exact parent bit probabilities. The empty"}
+{"type":"text","text":"selection emits the parent payload unchanged."}
+{"type":"break"}
+{"type":"text","text":"Promotion requires:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"parent payload identity"}
+{"type":"code","text":"exact side-coder roundtrip"}
+{"type":"code","text":"exact WRT reconstruction"}
+{"type":"code","text":"net gain at least 2,000 bytes per million raw bytes"}
+{"type":"code","text":"complete counted source cost"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Failure retires joint full-symbol multinomial extraction. It does not retire"}
+{"type":"text","text":"context-conditioned fibers, variable-length phrases, or a new information"}
+{"type":"text","text":"source."}

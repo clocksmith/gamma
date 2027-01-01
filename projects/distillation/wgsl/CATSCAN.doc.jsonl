@@ -1,0 +1,42 @@
+{"type":"document","version":1,"sha256":"192652a81b767b40b3dcfb0a1b32fe8abfdf8ece8b6d3abea124628ff8e2d10d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CATSCAN: WGSL distillation"}
+{"type":"break"}
+{"type":"field","key":"Parent","space":" ","value":"[Distillation research](../CATSCAN.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target"}
+{"type":"break"}
+{"type":"text","text":"Measure whether student models gain verifiable WGSL-generation capability under a frozen compile-and-test protocol."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authority"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Owns WGSL data, generation constraints, verifier protocol, and lane-specific evaluations."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Owns the WGSL repair/writer campaign moved from Doppler on 2026-10-29."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Does not own WebGPU runtime compatibility or general code-generation claims."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scope"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Applies to WGSL data, generation constraints, verifier protocol, lane-specific evaluations, and the [moved Doppler campaign](campaign/CATSCAN.md)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Contracts"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Input: Declared checkpoints, prompts, populations, and [lane protocol](README.md)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Output: Generated shaders, verifier outcomes, metrics, and replayable receipts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Invariants"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Syntax, validation, and semantic execution outcomes remain distinguishable."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Unverified text is not counted as a correct shader."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Evaluation populations and compiler/runtime identity remain explicit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Acceptance"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Training and evaluation obey the frozen WGSL protocol and preserve exact verifier results."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Evidence: [WGSL protocol tests](../../../tests/test_wgsl_training_protocol.py)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Non-goals"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Treating WGSL benchmark success as broad browser or GPU-runtime compatibility."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Freedom"}
+{"type":"break"}
+{"type":"text","text":"Any mechanism is permitted if it preserves these boundaries and passes the acceptance evidence."}

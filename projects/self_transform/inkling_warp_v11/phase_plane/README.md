@@ -2,7 +2,7 @@
 
 The plane matters. Across all nine real public Inkling LoRAs, a compact turn of a whole 3,072-weight row represented the desired change more closely than **the best single Q14 turn of every adjacent pair**, even crediting that older method with free quarter turns. It also beat the four-bit rank-eight approximation on every release. This is a reversal of the previous [finite comparison](../phase_exact/README.md). It does **not** establish an advantage over ordinary addition or in model behavior.
 
-[All measurements](TABLES.md) · [Decision](verdict.json) · [Frozen plan](PLAN.md) · [Construction](MATH.md) · [Reproduce](REPLAY.md)
+[All measurements](TABLES.doc.jsonl) · [Decision](verdict.json) · [Frozen plan](PLAN.doc.jsonl) · [Construction](MATH.doc.jsonl) · [Reproduce](REPLAY.doc.jsonl)
 
 ## What the extra freedom bought
 

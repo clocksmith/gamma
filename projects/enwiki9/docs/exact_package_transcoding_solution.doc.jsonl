@@ -1,0 +1,54 @@
+{"type":"document","version":1,"sha256":"52603d84dfe373eaa9732a373a4f5af2f456bb5614403102f8186371dc44f6af","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution to the Exact Package Transcoding Problem"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"complete constructive solution"}
+{"type":"field","key":"Version","space":" ","value":"`EPT-1-SOLUTION`"}
+{"type":"break"}
+{"type":"text","text":"For every package payload, the hypothesis gives bytewise equality after"}
+{"type":"text","text":"recovery:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"U_i(Z_i)=U'_i(Z'_i)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The wrappers pass these equal byte strings to equal interfaces in equal order."}
+{"type":"text","text":"Determinism and substitution of equals therefore make every subsequent state,"}
+{"type":"text","text":"system call argument, probability, coder transition, and output byte equal."}
+{"type":"text","text":"Thus compression archives are identical and decompression outputs are"}
+{"type":"text","text":"identical for every input."}
+{"type":"break"}
+{"type":"text","text":"If the old compressor is deterministic, two old executions have equal"}
+{"type":"text","text":"recovered payloads and equal archives. The new package recovers those same"}
+{"type":"text","text":"payloads, so two new executions also produce that archive. Deterministic"}
+{"type":"text","text":"second-archive identity transfers."}
+{"type":"break"}
+{"type":"text","text":"A finite verifier decodes every old and new payload, checks lengths and"}
+{"type":"text","text":"SHA-256 digests, and checks that the wrapper edit belongs to the frozen"}
+{"type":"text","text":"grammar:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"substitute the decoder module;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"substitute the encoded payload suffix;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"preserve recovered filenames, modes, arguments, and all remaining source."}
+{"type":"break"}
+{"type":"text","text":"All files are finite, so direct comparison terminates."}
+{"type":"break"}
+{"type":"text","text":"Let archive length be \\(A(X)\\), equal under both packages. Counted totals are"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"T=A(X)+P,\\qquad T'=A(X)+P'."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Hence"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"T'-T=P'-P."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"This is exact and requires no corpus projection."}
+{"type":"break"}
+{"type":"text","text":"The theorem does not prove that the new decoder library is available in the"}
+{"type":"text","text":"submission environment, that its startup is fast enough, or that its"}
+{"type":"text","text":"temporary and resident memory fit the rules. Those remain measured package"}
+{"type":"text","text":"and resource obligations. It also does not license any wrapper edit outside"}
+{"type":"text","text":"the frozen decoder-substitution grammar."}
+{"type":"break"}

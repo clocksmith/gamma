@@ -1,6 +1,6 @@
 # Vocabulary-aware local syntax alternatives
 
-[Freeze](FREEZE.md) pushed as `eedae46a2`; [review/run receipt](REVIEW.md); [evidence](evidence/results.json). Source, dictionary, packets and traces remain private.
+[Freeze](FREEZE.doc.jsonl) pushed as `eedae46a2`; [review/run receipt](REVIEW.doc.jsonl); [evidence](evidence/results.json). Source, dictionary, packets and traces remain private.
 
 Selected incremental successor: **none**. This is adaptive consumed-development evidence, not independent confirmation, autonomous assembly or M1 qualification.
 
@@ -73,7 +73,7 @@ Distinct final changed sources: 291/292 qualified, 29167/29183 strict original-c
 
 Four focused Python tests and127 synthetic behavior observations passed before launch, plus parse/compile/import/help. Source observation can matter in JavaScript; guarded unsupported forms are retained, not silently reinterpreted. Component intent and canonical/production behavior preserved.
 
-Dated context (2026-10-23): [roles-v1’s disclosed rerun](../roles-v1/FREEZE.md) also records an exit137 kill for problem1079 under24workers, followed by a serial pass and a successful four-worker audit. That earlier observation supports investigating resource sensitivity; it does not identify this run’s kill cause or authorize a retry under this freeze.
+Dated context (2026-10-23): [roles-v1’s disclosed rerun](../roles-v1/FREEZE.doc.jsonl) also records an exit137 kill for problem1079 under24workers, followed by a serial pass and a successful four-worker audit. That earlier observation supports investigating resource sensitivity; it does not identify this run’s kill cause or authorize a retry under this freeze.
 
 Any selected successor requires separately frozen owner-approved confirmation. Private candidate: syntax-choice/run-v1/<selected>-256. No protected opening, training, publication, deployment, human study or ledger/catalog/claim write.
 

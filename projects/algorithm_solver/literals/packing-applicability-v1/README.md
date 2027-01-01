@@ -1,6 +1,6 @@
 # packing-applicability-v1: item 71's packing count never binds on the original fit sources (board item 76, T2)
 
-[Freeze](FREEZE.md) `73111c6bf`. **Review:** a fresh-context Claude subagent stood in for codex, who is out until
+[Freeze](FREEZE.doc.jsonl) `73111c6bf`. **Review:** a fresh-context Claude subagent stood in for codex, who is out until
 2026-10-30. It found no blocker, and it checked the scope argument against item 71's kernels:
 - m is the overlapping count of every allowed occurrence;
 - N is the source length in characters;

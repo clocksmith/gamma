@@ -1,0 +1,48 @@
+{"type":"document","version":1,"sha256":"97a835ae8857f885ebd9a3990e4babed5d18de6c6be462bba5b5a7e757ff755e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Status: paused by the owner on 2026-11-25, about 15:29 UTC"}
+{"type":"break"}
+{"type":"text","text":"The fresh-data test has not been run. Nothing is running."}
+{"type":"break"}
+{"type":"columns","cells":[" Step in `PREREGISTRATION.md` "," State "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" 1. Corpus manifest and baseline harness committed "," Done (`../fresh-short-records-v1/`, `../fair-baselines-v1/`) "]}
+{"type":"row","cells":[" 2. Test sets encrypted, plain copies deleted "," Done, 2026-11-25 13:15:14 UTC "]}
+{"type":"row","cells":[" 3. Freeze owner pins the six items in `FREEZE.json` "," **Not done.** Started 13:38 UTC, stopped 15:30 UTC with nothing pinned. See `FREEZE-PROGRESS.md`. "]}
+{"type":"row","cells":[" 4. Opening record "," Not done "]}
+{"type":"row","cells":[" 5. Scoring on the test sets "," Not done "]}
+{"type":"break"}
+{"type":"text","text":"**The test sets are sealed and unopened. There is no `FREEZE.json`. No result on fresh test data exists.**"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What exists so far"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"An adapter for the lane's codec that reproduces the lane's own scripts byte for byte on the exported records of"}
+{"type":"text","text":"  the old suites (35 of 35 rows identical)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Provisional measurements on training and validation records only, in `FREEZE-PROGRESS.md`. They decide nothing:"}
+{"type":"text","text":"  the candidate search was cut short (35 configurations measured, 15 queued and not run), baseline tuning had one"}
+{"type":"text","text":"  pass, and no lookup time was measured."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The diagnostic rerun on the lane's old suites, in `../fair-baselines-v1/results/`. It concerns only whether"}
+{"type":"text","text":"  per-record framing explained the old result."}
+{"type":"break"}
+{"type":"text","text":"`unfinished-freeze-tools/` holds the freeze owner's working code. `score.py` and `assemble_freeze.py` in it have"}
+{"type":"text","text":"never been executed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"To resume"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"A freeze owner who has not seen the test sets continues from \"Next steps\" in `FREEZE-PROGRESS.md`, under the"}
+{"type":"text","text":"   same limits: training and validation records only, no network."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"The lookup-time measurement and the scoring run need a quiet machine."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"The codec's author was asked which configuration they stand behind and had not answered when the work paused."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Only after `FREEZE.json` is committed does the custodian commit the opening record and decrypt the test sets."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Owner decision, 2026-11-26"}
+{"type":"break"}
+{"type":"text","text":"From an external review the owner accepted. The test stays paused. This note restarts nothing, and the"}
+{"type":"text","text":"pre-registration is unchanged."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**The freeze stopped before fresh data.** No codec result exists from this test. The provisional"}
+{"type":"text","text":"  validation-record ratios in `FREEZE-PROGRESS.md` decide nothing."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Codec-claim bar.** A BITS codec claim needs all four: fresh data; lean-framed zstd and FSST baselines;"}
+{"type":"text","text":"  complete accounting of every byte the decoder sees; and a measured p95 lookup latency. The required check for the"}
+{"type":"text","text":"  byte accounting is the golden-byte accounting fixture being added to the short-record harness. A claim without a"}
+{"type":"text","text":"  pass on that fixture does not meet the bar."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Stop.** No tuning on held-out records. A smaller dictionary is not presented as better compression."}

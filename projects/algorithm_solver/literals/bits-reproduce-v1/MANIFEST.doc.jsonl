@@ -1,0 +1,69 @@
+{"type":"document","version":1,"sha256":"ed88edcef94ed42582bec6aec3297a4f1b354aea3e7e39da37c4450c53cdae59","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"BITS capacity results: reproduction manifest"}
+{"type":"break"}
+{"type":"text","text":"**This bundle verifies retained certificates and dictionaries. It does not rerun any solver search and it does not reproduce timings.**"}
+{"type":"break"}
+{"type":"text","text":"One command re-checks every capacity result without a solver:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 -B reproduce.py            # checksums and the quick checkers, about four minutes"}
+{"type":"code","text":"python3 -B reproduce.py --full     # adds the slow ones, about twenty minutes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Needs Python 3.10 or later and Git, run from a clone of `clocksmith/gamma` that contains commit"}
+{"type":"text","text":"`59ff04415ff2afd04ff2ed451340f4f02852bf18` (the pin of the matched80 sources)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What is reproduced"}
+{"type":"break"}
+{"type":"columns","cells":[" Result "," Folder "," Check "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" matched80 needs exactly 92 entries under the witness rule and 79 unrestricted, compact and canonical "," `witness-coverage-v1` "," `check_rank.py`: ranks in two prime fields and matching dictionaries "]}
+{"type":"row","cells":[" Witnessed coverage at every budget; exact at 24 of 93 "," `witness-coverage-v1` "," `check_coverage.py` replays every stored dictionary; `check_unrestricted.py` proves the ceiling (slow) "]}
+{"type":"row","cells":[" Tiny controls and the counterexamples to both early conjectures "," `capacity-theorems-v1` "," `evaluate.py`, `evaluate.py --round2`: exhaustive search "]}
+{"type":"row","cells":[" The capacity question is NP-complete under the witness rule; the potential certificate and where it fails "," `capacity-complexity-v1` "," `evaluate.py`: exhaustive search and 758 certificates in exact fractions "]}
+{"type":"row","cells":[" Deciding whether one entry per character is optimal is co-NP-complete "," `capacity-complexity-v1` "," `check_saturation.py`: the construction on 20 instances "]}
+{"type":"row","cells":[" Two C corpora: minimum 61 and 65 "," `capacity-complexity-v1` "," `evaluate_real.py`: certificate and replayed dictionary "]}
+{"type":"row","cells":[" Nine unseen projects near 64 characters "," `capacity-boundary-v1` "," `evaluate.py` (no length cap, as first run), `capped.py` (160-byte cap) "]}
+{"type":"row","cells":[" The rank-tight parsing test is sound and what it settles alone "," `capacity-kernel-audit-v1` "," `kernel_alone_real.py`, `independent_kernel.py`; `audit_kernel.py 1` (slow) "]}
+{"type":"row","cells":[" Twelve public projects, three arms "," `capacity-lagrangian-race-v1` "," `three_arm.py` re-derives every answer from the stored measurements (slow) "]}
+{"type":"row","cells":[" matched80 press certificates "," `sixbit-v1/reproducibility` "," `verify_bits.py` (slow) "]}
+{"type":"row","cells":[" The ladder on 59 real corpora: 56 exact, three intervals "," `capacity-ladder-v1` "," `verify_stored.py`: recomputed ranks, replayed dictionaries, defect-tree certificates verified by `check_certificate.py`, four damaged certificates rejected "]}
+{"type":"row","cells":[" The ladder and the level-1 method never give a wrong bound on small corpora "," `capacity-ladder-v1`, `capacity-deficit-v1` "," `audit_ladder.py 1 3`, `audit_deficit.py 1`: exhaustive search (slow) "]}
+{"type":"row","cells":[" 24 unseen families: which arm settles what "," `capacity-deficit-race-v1` "," `race.py --verify` re-derives set A from the stored measurements (slow) "]}
+{"type":"row","cells":[" Coverage of matched80 exact at 32 budgets, 33 with `--deep` "," `witness-coverage-addendum-v1` "," `check_addendum.py`: subset ranks and replayed dictionaries "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What is not reproduced by this command"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Anything a solver found.** Dictionaries and certificates are stored and re-checked; the searches that"}
+{"type":"text","text":"  found them (`find_certificates.py`, `find_real.py`, `run_benchmark.py`, `three_arm.py --run`) need scipy"}
+{"type":"text","text":"  and are not rerun."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Times.** They are single measurements on one laptop."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**The baseline's own certificates** in the three-arm race. Its \"fits\" answers are replayed; its \"does not"}
+{"type":"text","text":"  fit\" answers are checked only for agreement with the other arms."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**The encoding comparison** in `capacity-bakeoff-v1` and the first race in `capacity-race-v1`. They have"}
+{"type":"text","text":"  their own checksums and scripts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**`capacity-impossibility-v1` and `capacity-diagnostic-v1`.** They have their own tests."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**The megabyte directories.** They are stored as file lists with SHA-256 values. Their ranks and dictionaries"}
+{"type":"text","text":"  are rechecked by `race.py --source ID=PATH ...` in `capacity-deficit-race-v1` once the pinned packages are on disk."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**The ladder's own search.** `verify_stored.py` checks what was stored. One certificate (4,141 nodes, 8.9 MB) is"}
+{"type":"text","text":"  stored compressed. The quick command compares only its hash, which verifies nothing, and scores that corpus at its"}
+{"type":"text","text":"  rank; `--full` runs `verify_stored.py --deep`, which verifies it and takes more than ten minutes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**numpy.** `audit_ladder.py`, `check_addendum.py` and the megabyte recheck need it. No solver is used anywhere."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Pins"}
+{"type":"break"}
+{"type":"columns","cells":[" What "," Pin "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" matched80 source bytes "," Gamma `59ff04415ff2afd04ff2ed451340f4f02852bf18` "]}
+{"type":"row","cells":[" Kernel test as audited "," Gamma `30c74bee` (`capacity-diagnostic-v1/diagnostic.py`) "]}
+{"type":"row","cells":[" Audit and second implementation "," Gamma `7a2cfb66` "]}
+{"type":"row","cells":[" Three-arm race: pre-registration, results "," Gamma `51a3d650`, `789b063e` "]}
+{"type":"row","cells":[" Nine-project benchmark: pre-registration, results "," Gamma `64b1ea0d`, `59690402` "]}
+{"type":"row","cells":[" Hardness notes "," Gamma `fe4c0c10`, `59690402`, `5cdb48ba` "]}
+{"type":"row","cells":[" Level-1 method as pre-registered "," Gamma `47061f70` (`capacity-deficit-v1/deficit.py`) "]}
+{"type":"row","cells":[" Unseen race: pre-registration, results "," Gamma `0e8f7b2e`, `3d68c17a` "]}
+{"type":"row","cells":[" Ladder, certificates and checker "," Gamma `7451188d` "]}
+{"type":"row","cells":[" Sources of the unseen sets "," package versions and file hashes in `capacity-deficit-race-v1/instances-a.json` and `instances-b.json` "]}
+{"type":"row","cells":[" Public corpora "," upstream commits recorded in `capacity-lagrangian-race-v1/public-instances.json` "]}
+{"type":"break"}
+{"type":"text","text":"Each folder's `SHA256SUMS` file is verified first. A mismatch stops nothing but is reported as a failure."}

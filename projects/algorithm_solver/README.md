@@ -14,10 +14,10 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -m pytest -p no:cacheprovider -c pyproject.
 relationship. Existing `python -m algsolve.<command>` entrypoints below still run
 from this project directory. Keep sealed sources and receipts unchanged.
 
-Current milestone gates, evidence and status: [milestone registry view](catalogue/MILESTONES.md).
-[STATUS.md](STATUS.md) preserves dated historical scorecards; goals are tags, not completion units.
+Current milestone gates, evidence and status: [milestone registry view](catalogue/MILESTONES.doc.jsonl).
+[STATUS.md](STATUS.doc.jsonl) preserves dated historical scorecards; goals are tags, not completion units.
 For source-bound known answers and explicit editor insertion, see
-[qualified lookup usage](qualified-lookup.md) and its linked release decision.
+[qualified lookup usage](qualified-lookup.doc.jsonl) and its linked release decision.
 For one-step metadata lookup and grepping across all 4,096 official LeetCode
 problems and 1,048 Hack2Hire entries/variants without opening candidate source
 payloads or protected test cases, use
@@ -33,7 +33,7 @@ python3 projects/algorithm_solver/catalogue/find_problem.py --stats
 python3 projects/algorithm_solver/catalogue/find_problem.py --check
 ```
 
-The [experiment history](HISTORY.md) preserves prior checkpoints. The original
+The [experiment history](HISTORY.doc.jsonl) preserves prior checkpoints. The original
 comparison below remains a baseline, not the definition of the current goals.
 
 A bounded experiment: can known-answer lookup, retrieved examples, or an
@@ -116,7 +116,7 @@ The newest representation experiment is
 The older pilots below remain evidence; they are not the intended final component
 granularity or a qualified unfamiliar-problem solver.
 
-The two main goals and four subgoals are in [STATUS.md](STATUS.md): recognize
+The two main goals and four subgoals are in [STATUS.md](STATUS.doc.jsonl): recognize
 known statements (1a), understand natural descriptions (1b), autonomously compose
 known problems (2a), and autonomously handle nearby semantic variants (2b).
 The binary editor is optional and is not a prerequisite for either solving goal.
@@ -284,7 +284,7 @@ reservation launches training, search, teachers or protected scoring.
 
 ## Cleared authoring artifact preparation
 
-[Authoring artifact tools](AUTHORING_ARTIFACTS.md) organize explicitly supplied
+[Authoring artifact tools](AUTHORING_ARTIFACTS.doc.jsonl) organize explicitly supplied
 source variants and witnesses without qualification or admission. The
 [Python block inventory](literals/block-inventory-v1/README.md) adds complete
 statement/block candidates with conditional contracts, not semantic equivalence.

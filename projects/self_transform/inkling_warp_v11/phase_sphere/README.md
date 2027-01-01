@@ -8,7 +8,7 @@ The result concerns fitting the directions of existing, trained updates. It does
 
 Each original row and the intended LoRA displacement define a complex plane. The direction of their sum fixes the best continuous phase. Rounding it independently changed every row length. A length repair alone restored the lengths, yet the tested inverse still missed **307,713 codes on 35,161 rows**. Enforcing the length condition by itself does not supply an inverse.
 
-The new quantizer protects the small entries and uses gaps in the original BF16-derived grid for adjustments elsewhere. It recovers a scale from the edited squared length, which survives in the row itself. A separate decoder uses bisection and independently reconstructed bins. Every accepted change is checked before writing. Neither the old row length nor the fitted angle is saved. The installed integer row need not lie exactly in the ideal continuous plane. The [derivation](MATH.md) and [certificate](CERTIFICATE.md) separate the fit, the energy equality, the inverse and the lower bound.
+The new quantizer protects the small entries and uses gaps in the original BF16-derived grid for adjustments elsewhere. It recovers a scale from the edited squared length, which survives in the row itself. A separate decoder uses bisection and independently reconstructed bins. Every accepted change is checked before writing. Neither the old row length nor the fitted angle is saved. The installed integer row need not lie exactly in the ideal continuous plane. The [derivation](MATH.doc.jsonl) and [certificate](CERTIFICATE.doc.jsonl) separate the fit, the energy equality, the inverse and the lower bound.
 
 ## What wins under other conditions
 
@@ -18,4 +18,4 @@ The new quantizer protects the small entries and uses gaps in the original BF16-
 
 Median installation was 0.659 seconds and median undo 0.271 seconds **per matrix** on one CPU thread. This version retains the original factors and uses double precision when computing their products. It keeps no full starting matrix for undo. It is neither a 512-byte representation nor a test of full-model decoding. Undo restores the integer grid. It leaves the initial BF16 conversion outside its scope.
 
-[Prior test](PLAN.md) · [All results, costs and controls](TABLES.md) · [Independent count](grade_sphere.py) · [Reproduction](REPLAY.md)
+[Prior test](PLAN.doc.jsonl) · [All results, costs and controls](TABLES.doc.jsonl) · [Independent count](grade_sphere.py) · [Reproduction](REPLAY.doc.jsonl)

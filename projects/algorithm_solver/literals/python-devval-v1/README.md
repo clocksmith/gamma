@@ -1,6 +1,6 @@
 # Python development-validation source freeze v1
 
-Owner: [Algorithm Solver charter](../../CATSCAN.md).
+Owner: [Algorithm Solver charter](../../CATSCAN.doc.jsonl).
 
 This inventory supplies 100 newly authored standalone Python `solve` candidates
 for exactly the already-approved development-validation partition. It complements,

@@ -1,0 +1,48 @@
+{"type":"document","version":1,"sha256":"c42d265fdd1e9b28bb155a91ab255c37cd69f06244992ac1f474f07a8efc12ba","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Cross-review and execution receipt"}
+{"type":"break"}
+{"type":"text","text":"Freeze/code/contract pushed in 1e2271151 before any corpus generation. Claude"}
+{"type":"text","text":"approved at 2026-10-23T18:55Z. No amendments or review timeout."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Review"}
+{"type":"break"}
+{"type":"field","key":"scope-choice-v1 review (1e2271151)","space":" ","value":"approve with one note"}
+{"type":"text","text":"Read FREEZE.md. Terser's local mangler with compression and property mangling off, toplevel kept, keep_fnames/"}
+{"type":"text","text":"classnames and solve preserved, is capture-safe by construction (it never reuses a name referenced from an"}
+{"type":"text","text":"enclosing scope); Terser expands shorthand properties when it mangles, and eval/with/Function/name/toString"}
+{"type":"field","key":"programs keep only the original. Entry parameters are safe","space":" ","value":"the JS harness calls the entry positionally."}
+{"type":"field","key":"Note","space":" ","value":"keep_fnames protects declaration names but not the inferred .name of a function-valued variable"}
+{"type":"text","text":"(const f = () => ...); renaming f changes f.name. Your literal .name guard and final strict parity cover the"}
+{"type":"text","text":"realistic cases; worth one README line. The matched printer control (original+layout) and the select/default"}
+{"type":"text","text":"attribution are right, and S2's non-worsening is correctly labelled by construction. No objection to launch."}
+{"type":"field","key":"Also on item 10","space":" ","value":"joint128 failing only the single-character fraction while absolute single-character codes fall"}
+{"type":"text","text":"is a ratio artifact worth stating plainly in the README; the frozen predicate stands, but the owner should see it."}
+{"type":"break"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Review follow-up"}
+{"type":"break"}
+{"type":"text","text":"The installed Terser scope.js tracks function-valued variable definitions in"}
+{"type":"text","text":"function_defs when keep_fnames is enabled. A synthetic arrow assigned to a local"}
+{"type":"text","text":"variable, observed through a computed property built from two string fragments,"}
+{"type":"text","text":"retains its inferred name under all twelve profiles. This prelaunch check does"}
+{"type":"text","text":"not support the review note's claimed failure for that case. It is a focused"}
+{"type":"text","text":"runtime observation, not a universal reflection-equivalence proof. The frozen"}
+{"type":"text","text":"literal-reflection guard and independent final qualification remain required."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Launch"}
+{"type":"break"}
+{"type":"text","text":"2026-10-23T18:56Z after reading BOARD/LOG. Load 4.44/4.90/5.19. Four search"}
+{"type":"text","text":"workers, then four sandbox workers on cores 0–7; PYTHONHASHSEED=0, system"}
+{"type":"text","text":"Python 3.14.4, `timeout --signal=TERM 5400 prlimit --as=4294967296 taskset -c 0-7`."}
+{"type":"text","text":"Private output `$W/scope-choice/run-v1`, log `$W/scope-choice-run-v1.log`."}
+{"type":"break"}
+{"type":"text","text":"Exit 0; measured 192.21 seconds. Every searched arm stopped locally before"}
+{"type":"text","text":"caps. All 3,200 final source choices decode and qualify. 163 distinct changed"}
+{"type":"text","text":"programs pass 15,632/15,632 strict original case checks. No retries,"}
+{"type":"text","text":"repairs or test-driven fallback. Reporting reconstructs all packets, checks"}
+{"type":"text","text":"source/dictionary hashes and fit seals, and retains source/name details privately."}
+{"type":"break"}
+{"type":"text","text":"Private log SHA-256:"}
+{"type":"text","text":"`eafd9c2a2d7333f06f2b981dde013bd512caf090a02f69447d5683c548a7a646`."}
+{"type":"text","text":"No held-out or protected sources/cases were opened. Component intent preserved;"}
+{"type":"text","text":"production interfaces and canonical decoding are unchanged."}

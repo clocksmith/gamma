@@ -1,0 +1,148 @@
+{"type":"document","version":1,"sha256":"80b9982fadc8dfe8ba72ac6c154cfe736a9ceb471b14d991d3323ff714583f16","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CHIRON Frozen Residual LM Plan"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"terminal rejection"}
+{"type":"break"}
+{"type":"field","key":"Score credit","space":" ","value":"zero until a deterministic integer decoder is integrated and exact"}
+{"type":"text","text":"native replay passes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Can a compact frozen causal model predict a target-scale portion of the exact"}
+{"type":"text","text":"endpoint428 residual error that was not captured by static hashes, paid page"}
+{"type":"text","text":"labels, component routing, or the online compact-NNCP startup experiment?"}
+{"type":"break"}
+{"type":"text","text":"CHIRON is not an autonomous replacement predictor. It receives the exact"}
+{"type":"text","text":"endpoint428 probability for each coded bit and emits a bounded logit correction."}
+{"type":"text","text":"It is trained offline on chronological data, frozen, and evaluated using only"}
+{"type":"text","text":"already decoded WRT bytes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed Q0 architecture"}
+{"type":"break"}
+{"type":"text","text":"The first and only Q0 architecture is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"alphabet                 256 WRT bytes plus BOS"}
+{"type":"code","text":"causal block             256 completed WRT bytes"}
+{"type":"code","text":"state reset              every 256 WRT bytes"}
+{"type":"code","text":"embedding width          64"}
+{"type":"code","text":"GRU hidden width         96"}
+{"type":"code","text":"GRU layers               2"}
+{"type":"code","text":"readout                  255 binary-prefix nodes"}
+{"type":"code","text":"training epochs          8"}
+{"type":"code","text":"parameter quantization   signed int8 per tensor"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For byte position `t` in a block, the model consumes byte `t-1`, or BOS when"}
+{"type":"text","text":"`t=0`. Its state therefore depends only on completed bytes. The 255 outputs"}
+{"type":"text","text":"correspond to nodes in the depth-eight binary byte tree:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"node(bit_position, decoded_prefix)"}
+{"type":"code","text":"    = (1 << bit_position) - 1 + decoded_prefix"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The chosen node correction is added to the exact endpoint428 logit. Endpoint428"}
+{"type":"text","text":"state and probabilities are not changed."}
+{"type":"break"}
+{"type":"text","text":"Offline training may use batched blocks because block resets are part of the"}
+{"type":"text","text":"declared decoder. Holdout replay must use the identical reset and input schedule."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Population"}
+{"type":"break"}
+{"type":"text","text":"Use the receipt-bound opening-1M endpoint trace:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"/home/x/enwiki9-nonproof/results/endpoint428_pair_layer0_online_native_1m_v1/native.p1"}
+{"type":"code","text":"/home/x/enwiki9-nonproof/results/fx2_wrt_store_1m.bin"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The complete fixed blocks are divided chronologically:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"training     first 70%"}
+{"type":"code","text":"development next 15%"}
+{"type":"code","text":"holdout      final 15%"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"No model, optimizer, quantizer, threshold, or architecture choice may change"}
+{"type":"text","text":"after inspecting holdout."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Controls"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"C0  exact endpoint428 p1"}
+{"type":"code","text":"C1  one trained scalar residual per binary-prefix node"}
+{"type":"code","text":"C2  quantized CHIRON residual"}
+{"type":"code","text":"CS  C2 residuals circularly shifted by 4093 WRT bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The trace is valid only if C0 reproduces the exact recorded parent payload for"}
+{"type":"text","text":"the complete trace."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Accounting"}
+{"type":"break"}
+{"type":"text","text":"Report exact range-coded bytes on development and holdout. Convert holdout gain"}
+{"type":"text","text":"to bytes per million raw bytes using the receipt-bound WRT/raw ratio."}
+{"type":"break"}
+{"type":"text","text":"The provisional package charge is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"compressed int8 tensor certificate"}
+{"type":"code","text":"+ compressed oracle source"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This charge is an oracle screen, not final submission accounting."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authorization gate"}
+{"type":"break"}
+{"type":"text","text":"Authorize a constructive integer Q1 only when all conditions hold:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"C2 holdout gross gain             >= 3,000 B/M"}
+{"type":"code","text":"C2 holdout net gain               >= 2,100 B/M"}
+{"type":"code","text":"C2 exact gain                     > C1 exact gain"}
+{"type":"code","text":"C2 exact gain                     > CS exact gain"}
+{"type":"code","text":"C2 development exact gain         > 0"}
+{"type":"code","text":"complete C0 trace replay          exact"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"If the gate fails, reject the frozen residual neural lane unchanged. Do not run"}
+{"type":"text","text":"a width, depth, context, precision, optimizer, or epoch sweep."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What a positive Q0 would authorize"}
+{"type":"break"}
+{"type":"text","text":"A positive Q0 authorizes one deterministic integer implementation with explicit"}
+{"type":"text","text":"GRU accumulation, activation tables, probability quantization, model"}
+{"type":"text","text":"serialization, roundtrip, deterministic re-encode, package accounting, memory,"}
+{"type":"text","text":"and runtime receipts. Q0 itself receives no forecast or score credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What a negative Q0 closes"}
+{"type":"break"}
+{"type":"text","text":"A negative Q0 closes compact frozen recurrent correction trained directly on"}
+{"type":"text","text":"endpoint428 residuals at this information scale. It does not reopen online NNCP,"}
+{"type":"text","text":"LibNC reproduction, page prompts, component routing, static residual hashes, or"}
+{"type":"text","text":"teacher-hidden-state transfer."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Terminal result"}
+{"type":"break"}
+{"type":"text","text":"Job `20260728T185712Z_43dab2487d` completed the fixed Q0 experiment."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"complete parent replay          173,859 bytes, exact"}
+{"type":"code","text":"development baseline             25,593 bytes"}
+{"type":"code","text":"development CHIRON               25,602 bytes"}
+{"type":"code","text":"development gain                     -9 bytes"}
+{"type":"code","text":"holdout baseline                 23,417 bytes"}
+{"type":"code","text":"holdout CHIRON                   23,424 bytes"}
+{"type":"code","text":"holdout gain                         -7 bytes"}
+{"type":"code","text":"node-bias holdout gain              -61 bytes"}
+{"type":"code","text":"shift-null holdout gain             -46 bytes"}
+{"type":"code","text":"gross holdout rate               -46.534 B/M"}
+{"type":"code","text":"provisional package             147,056 bytes"}
+{"type":"code","text":"net holdout rate                -193.590 B/M"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The exact parent identity gate passed. Development, gross-rate, and net-rate"}
+{"type":"text","text":"gates failed. CHIRON is rejected with zero score credit. Q1 is not authorized,"}
+{"type":"text","text":"and no architecture or training sweep is permitted."}

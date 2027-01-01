@@ -1,10 +1,10 @@
 # Replacing two projections reproduced the same mistakes
 
-With the full public [AntiLoop adapter](https://huggingface.co/Chris0105/Inkling-2-Mini-AntiLoop-LoRA/tree/a530cd43104fd80b6759d48cd582a4430c3810ee), Inkling 2 Mini answered **13/16** parcel cases exactly. The base answered **15/16**. Removing the two output updates at 17 and 23 **increased** the adapter's score to 15/16. The [positive-control condition](PLAN.md) failed on both counts. These are development messages about dispatching parcels. They do not evaluate the publisher's own tasks.
+With the full public [AntiLoop adapter](https://huggingface.co/Chris0105/Inkling-2-Mini-AntiLoop-LoRA/tree/a530cd43104fd80b6759d48cd582a4430c3810ee), Inkling 2 Mini answered **13/16** parcel cases exactly. The base answered **15/16**. Removing the two output updates at 17 and 23 **increased** the adapter's score to 15/16. The [positive-control condition](PLAN.doc.jsonl) failed on both counts. These are development messages about dispatching parcels. They do not evaluate the publisher's own tasks.
 
 The reversible Cayley program reproduced all 16 three-token continuations of the full adapter. So did trained translation, the fixed four-bit rank-eight control and the program with its learned angle set to zero after fitting. Trained translation was closer in mean logit-distribution divergence. Computing the same lifted changes on every read matched the in-place outputs and full logit digests. We have no evidence of a behavioral benefit from the rotation, writing the changes in place, or this particular compression over competing representations.
 
-[All scores, costs and hashes](TABLES.md) · [Inputs and event annotations](turns.json) · [Decision checks](turn_score.py) · [Individual comparisons](observed/verdict.json)
+[All scores, costs and hashes](TABLES.doc.jsonl) · [Inputs and event annotations](turns.json) · [Decision checks](turn_score.py) · [Individual comparisons](observed/verdict.json)
 
 ## The four changed continuations
 
@@ -23,7 +23,7 @@ Only two of the 120 projection updates were replaced. Each replacement cost 21,7
 
 ## Replay
 
-Run **bash verify.sh** here for model-free scoring, including the choice rule from [the earlier weight study](../complex_lora/README.md). Use **WITH_TENSORS=1 bash verify.sh** to add the tensor tests. Run the separate [public adapter test](../peft_live/REPLAY.md) to reproduce the common quantized state first. To repeat generation use a new empty directory, the same pinned checkpoint and environment variables STUDY and MODEL as in that test.
+Run **bash verify.sh** here for model-free scoring, including the choice rule from [the earlier weight study](../complex_lora/README.md). Use **WITH_TENSORS=1 bash verify.sh** to add the tensor tests. Run the separate [public adapter test](../peft_live/REPLAY.doc.jsonl) to reproduce the common quantized state first. To repeat generation use a new empty directory, the same pinned checkpoint and environment variables STUDY and MODEL as in that test.
 
 ~~~sh
 src="$STUDY/inkling_warp_v11/complex_turn"

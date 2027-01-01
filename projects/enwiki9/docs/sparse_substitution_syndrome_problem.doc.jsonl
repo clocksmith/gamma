@@ -1,0 +1,60 @@
+{"type":"document","version":1,"sha256":"023ec74f883f7130ad1bf5923470c542a3085252bff31675e018964c4388f6b0","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Independent Problem SS-1: Sparse Substitution Syndromes"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"`FROZEN RESEARCH PROBLEM`"}
+{"type":"field","key":"Version","space":" ","value":"`SS-1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Definitions"}
+{"type":"break"}
+{"type":"text","text":"Let \\(a,b\\in\\Sigma^L\\). A substitution instruction is a pair"}
+{"type":"text","text":"\\((i,\\sigma)\\) with \\(0\\le i<L\\) and \\(\\sigma\\in\\Sigma\\). A valid script"}
+{"type":"text","text":"applies at most one instruction per position to \\(a\\) and must produce \\(b\\)."}
+{"type":"text","text":"Every instruction has the same positive cost."}
+{"type":"break"}
+{"type":"text","text":"For a finite ordered prototype family \\(A=\\{a_1,\\ldots,a_m\\}\\), prototype"}
+{"type":"text","text":"\\(a_j\\) also has a supplied nonnegative selection cost \\(d_j\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"text","text":"Prove all of the following."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Every valid script from \\(a\\) to \\(b\\) must contain an instruction at every"}
+{"type":"text","text":"   position where \\(a_i\\ne b_i\\)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"The unique minimum-cardinality canonical script is"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\{(i,b_i):a_i\\ne b_i\\},"}
+{"type":"text","text":"   \\]"}
+{"type":"text","text":"   ordered by increasing position."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"The minimum script size is the Hamming distance \\(d_H(a,b)\\)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"The minimum total reconstruction cost over the prototype family is"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\min_j[d_j+c\\,d_H(a_j,b)],"}
+{"type":"text","text":"   \\]"}
+{"type":"text","text":"   where \\(c\\) is the per-instruction cost. A fixed prototype order gives a"}
+{"type":"text","text":"   canonical minimizer."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"For independently framed target blocks, prove that selecting the cheapest"}
+{"type":"text","text":"   among literal coding and every prototype syndrome independently in each"}
+{"type":"text","text":"   block gives the exact global optimum."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Give a finite certificate and exact verifier cost."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen application"}
+{"type":"break"}
+{"type":"text","text":"The WRT stream is partitioned into aligned 64-byte blocks. Four deterministic"}
+{"type":"text","text":"eight-byte signatures sample residues \\(0,2,4,6\\) modulo eight. For each"}
+{"type":"text","text":"signature, only the four most recent prior matching blocks are prototype"}
+{"type":"text","text":"candidates. A candidate is admitted only with at most eight substitutions."}
+{"type":"break"}
+{"type":"text","text":"Every selected syndrome uses:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"target position: 3 bytes"}
+{"type":"code","text":"source distance: 3 bytes"}
+{"type":"code","text":"edit count:      1 byte"}
+{"type":"code","text":"each edit:       1-byte position + 1-byte value"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A four-byte count header is charged. Selected blocks are omitted from exact"}
+{"type":"text","text":"range replay and reconstructed before predictor update. Promotion requires"}
+{"type":"text","text":"parent payload identity, exact transform roundtrip, and at least 2,000 net"}
+{"type":"text","text":"bytes per million raw bytes. Failure retires this exact syndrome family without"}
+{"type":"text","text":"block-size, signature, edit-cap, or history sweeps."}

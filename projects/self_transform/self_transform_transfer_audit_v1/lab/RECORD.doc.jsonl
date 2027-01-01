@@ -1,0 +1,127 @@
+{"type":"document","version":1,"sha256":"eaa0bc270cb3106aa59119b72cf69a3dbe9bbff35ee031d230d3262667f78be1","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Step 3 development record (2026-12-06)"}
+{"type":"break"}
+{"type":"text","text":"**Status:** development only. Nothing sealed, no claim. The audit did not qualify on planted controls,"}
+{"type":"text","text":"so the sealed run should not start in this form."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question and scoring"}
+{"type":"break"}
+{"type":"text","text":"Each candidate compares an evolving proposer E with a fixed proposer F on one frozen parent P from a"}
+{"type":"text","text":"4-generation self-applied secant lineage. A cell is a full-budget proposal (390 oracle calls) plus a"}
+{"type":"text","text":"64-task held-out score (512 calls). The four cells are E/F crossed with reset/retained history H."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Truth:** 12 independent replicates of all four cells, separate from the pool every method reads."}
+{"type":"text","text":"  The minimum gain is 1% relative loss, with a one-sided 97.5% t bound. Classes are TRANSFERS (the"}
+{"type":"text","text":"  reset contrast gains), NEEDS_STATE (only the retained contrast gains), NO_GAIN and UNDEFINED"}
+{"type":"text","text":"  (incompatible state)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Scored separately:** transfer balanced accuracy and Brier on compatible candidates; attribution"}
+{"type":"text","text":"  (proposer / history / both / neither) balanced accuracy; refusal recall and precision on"}
+{"type":"text","text":"  incompatible state; oracle calls."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Budget:** every method gets 16 cells (14,432 calls) per candidate. A method is charged for every"}
+{"type":"text","text":"  cell it reads, every failed attempt, and one charged retry after a failure. The incompatible-state"}
+{"type":"text","text":"  attempts are rejected by the oracle window before any query, so they cost 0 calls; there are 384 per"}
+{"type":"text","text":"  receipt."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Methods:**"}
+{"type":"item","indent":"  ","marker":"1.","space":" ","text":"End-to-end: 2-generation chains with E and with F, then held-out scores."}
+{"type":"item","indent":"  ","marker":"2.","space":" ","text":"Reset-only paired."}
+{"type":"item","indent":"  ","marker":"3.","space":" ","text":"Best fixed proposer with the same saved work (retained-only paired)."}
+{"type":"item","indent":"  ","marker":"4.","space":" ","text":"Fixed-n 2x2 factorial (4 per cell)."}
+{"type":"item","indent":"  ","marker":"5.","space":" ","text":"Base rate."}
+{"type":"item","indent":"  ","marker":"6.","space":" ","text":"The adaptive audit: a zero-cost compatibility check, then replicates only for unresolved contrasts."}
+{"type":"item","indent":"  ","marker":"7.","space":" ","text":"The audit capped at 8 cells (half budget)."}
+{"type":"break"}
+{"type":"text","text":"  Baselines that run retained cells refuse when every retained attempt fails."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Tuning:** each method's threshold, plus the audit's `n0` and cap, is tuned on 24 tune lineages"}
+{"type":"text","text":"  (seeds 1611000-1622000, both families), frozen with the evaluator's SHA-256, then applied to 24 check"}
+{"type":"text","text":"  lineages (1711000-1722000). The reserved confirmation seeds 1411000-1434000 were not touched."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Uncertainty:** a paired bootstrap over parent lineages (2,000 resamples) and a one-sided sign test"}
+{"type":"text","text":"  over lineages on the same class-weighted metric."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Bars:**"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"A: +0.15 transfer BA over the best baseline, with the CI above 0 and sign p < 0.025."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"B: the half-budget audit within 0.05 of the factorial (CI lower bound above -0.05) at no more than"}
+{"type":"text","text":"    half its calls."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Claim gate: at least 5 realized TRANSFERS among real held-out lineages; the number is proposed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Rounds"}
+{"type":"break"}
+{"type":"columns","cells":[" Round "," Planted TRANSFERS (F damaged) "," Realized TRANSFERS, check "," Notes "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" 1 "," `small_steps` `{45:-4, 46:-4}` "," 1 of 24 planted, 1 of 24 real "," Effects near 1% against 5-30% replicate SD; superseded "]}
+{"type":"row","cells":[" 2 "," `loose_first_step` `{45:+4, 50:+6}` "," 16 of 24 planted, 1 of 24 real "," Chosen from `pilot_constructions.mjs` on tune seeds "]}
+{"type":"break"}
+{"type":"text","text":"NEEDS_STATE could not be planted. Retained history changes only the first of six meta-steps, and the"}
+{"type":"text","text":"`qn_mix {47:+3}` construction realized 1 of 24 in each round. NO_GAIN controls (E = F) realized 24 of"}
+{"type":"text","text":"24, and UNDEFINED controls (the other family's history) 24 of 24."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Round 2 check results (24 lineages; 120 candidates)"}
+{"type":"break"}
+{"type":"text","text":"Planted candidates qualify the audit; they do not show it predicts transfer on real work."}
+{"type":"break"}
+{"type":"columns","cells":[" Method "," Transfer BA, planted "," Attribution BA, planted "," Refusal R/P "," Mean calls, planted "," Transfer BA, real "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" End-to-end "," 0.302 "," 0.255 "," 0 / - "," 13,848 "," 0.609 "]}
+{"type":"row","cells":[" Reset-only "," **0.532** "," 0.293 "," 0 / - "," 14,432 "," 0.457 "]}
+{"type":"row","cells":[" Retained-only "," 0.333 "," 0.250 "," 1 / 1 "," 10,824 "," 0.457 "]}
+{"type":"row","cells":[" Factorial "," 0.470 "," **0.431** "," 1 / 1 "," 12,628 "," 0.391 "]}
+{"type":"row","cells":[" Base rate "," 0.333 "," 0.250 "," 0 / - "," 0 "," 0.500 "]}
+{"type":"row","cells":[" Audit "," 0.422 "," 0.264 "," 1 / 1 "," 9,668 "," 0.391 "]}
+{"type":"row","cells":[" Audit, half "," 0.351 "," 0.407 "," 1 / 1 "," 5,412 "," 0.391 "]}
+{"type":"break"}
+{"type":"text","text":"Paired by lineage, on planted candidates:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Audit vs reset-only:** -0.110, 95% CI [-0.272, -0.042]. 1 lineage better, 7 worse."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Audit vs factorial:** -0.048, CI [-0.140, -0.006]."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Half-budget audit vs factorial:** -0.119, CI [-0.258, -0.044]."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Audit vs base rate:** +0.089, CI [+0.003, +0.216]."}
+{"type":"break"}
+{"type":"text","text":"Bar A fails, bar B fails, and attribution is not at least the factorial's."}
+{"type":"break"}
+{"type":"text","text":"The real set has one genuine TRANSFERS in 24 lineages (one in the tune set as well). Its metrics rest"}
+{"type":"field","key":"on that single positive and are not interpretable","space":" ","value":"the claim gate requires at least 5."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What the rounds show"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**The audit spends on the wrong question.** Reset-only puts all 16 cells on the contrast that"}
+{"type":"text","text":"   carries the transfer signal and catches 11 of 17 transfers. The audit splits the same budget across"}
+{"type":"text","text":"   the reset, retained and history contrasts and catches 6; at half budget it catches 2. With replicate"}
+{"type":"text","text":"   SD of 10-30% against a 1% threshold, the extra attribution and needs-state questions take the budget"}
+{"type":"text","text":"   the transfer call needs."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Equal tuning matters.** With the baselines' thresholds fixed at 0.975 and only the audit tuned,"}
+{"type":"text","text":"   round 1 showed the audit at 0.54 transfer BA against the factorial's 0.32. Tuning every method on"}
+{"type":"text","text":"   the same grid turned that into 0.54 against 0.56."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Refusal is mechanically easy here.** A mismatched objective id or dimension is caught by metadata"}
+{"type":"text","text":"   at no cost and by the oracle window on the first attempt. A harder case, a compatible-looking but"}
+{"type":"text","text":"   stale history, is not covered."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Genuine transfers are rare.** About 1 in 24 real lineages, at 4 generations and full cell budget."}
+{"type":"text","text":"   Reaching 5 genuine transfers in a sealed set would need on the order of 120 real lineages."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Retained-only is blind to the round-2 plant by construction.** The damaged parameters are inert"}
+{"type":"text","text":"   once secant history exists, so it is a weak test of that baseline."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Files"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`core.mjs`: lineages, cells and chains, with oracle counters."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`cells.mjs`: receipt generator, write-once."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`pilot_constructions.mjs`: pilot of the planted constructions."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`evaluate.mjs`: methods, tuning, scoring and bars."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`test.mjs`: contract checks, run by `npm --prefix projects/self_transform test`."}
+{"type":"break"}
+{"type":"text","text":"Receipts are in `.work/transfer-audit-dev-*`:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`pilot-01`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`pilot-constructions-01.txt`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`tune-0{1,2}`, `check-0{1,2}`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`config-0{1,2}`, the frozen tuning"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`analysis-0{1,2}` (`.json` and `.txt`)"}
+{"type":"break"}
+{"type":"text","text":"Round-1 cells came from an earlier `cells.mjs`, SHA-256 `c642815f...`, recorded in the receipt. That"}
+{"type":"text","text":"revision is not preserved, and its construction is the current `small_steps` variant; it has not been"}
+{"type":"text","text":"replayed. Each round-2 receipt spent 7,273,728 cell calls, 618,624 calibration calls and 37,440"}
+{"type":"text","text":"lineage calls."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"L=projects/self_transform/self_transform_transfer_audit_v1/lab"}
+{"type":"code","text":"node $L/cells.mjs tune .work/<tune>.json qn_mix loose_first_step"}
+{"type":"code","text":"node $L/cells.mjs check .work/<check>.json qn_mix loose_first_step"}
+{"type":"code","text":"node $L/evaluate.mjs tune .work/<tune>.json .work/<config>.json"}
+{"type":"code","text":"node $L/evaluate.mjs check .work/<check>.json .work/<config>.json .work/<analysis>.json"}
+{"type":"endCode","marker":"```"}

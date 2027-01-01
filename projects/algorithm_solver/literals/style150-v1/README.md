@@ -1,6 +1,6 @@
 # style150-v1: shared-style rewrites of the first 150 programs
 
-Frozen design: [FREEZE.md](FREEZE.md) and [contract.json](contract.json) (commit `d97c61463`,
+Frozen design: [FREEZE.md](FREEZE.doc.jsonl) and [contract.json](contract.json) (commit `d97c61463`,
 before any rewrite or arm). Public evidence: [evidence/results.json](evidence/results.json)
 (per-arm aggregates, per-problem counts, dictionary and manifest hashes) and
 [evidence/pool-requalification.json](evidence/pool-requalification.json). Sources, cases,
@@ -8,7 +8,7 @@ dictionaries and sequences stay private.
 
 ## Result
 
-Rewriting all 150 programs to one shared style ([STYLE.md](STYLE.md)) gives the best
+Rewriting all 150 programs to one shared style ([STYLE.md](STYLE.doc.jsonl)) gives the best
 representation of these programs so far. Arm E (rewrites only, searched from the earlier
 best dictionary) uses **9,538 eight-bit selections**, median **55**, p95 **151**, with
 **50.1%** single-character selections and **18,091** dictionary-plus-packet bytes. The

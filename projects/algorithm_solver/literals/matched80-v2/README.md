@@ -1,7 +1,7 @@
 # Matched 80, iteration 2: ranking and shortlist width
 
 Goal v2:2a/2b. Frozen in [contract.json](contract.json) before any arm ran; it pins
-this runner, its tests, [BITS_PROMOTION.md](../BITS_PROMOTION.md) and the
+this runner, its tests, [BITS_PROMOTION.md](../BITS_PROMOTION.doc.jsonl) and the
 [matched80-v1](../matched80-v1/README.md) runner and contract, whose inputs it reuses.
 
 ## Why
@@ -30,14 +30,14 @@ Compute grows with shortlist width and is reported, not equalized.
 2. Wider shortlists use fewer selections than span-12.
 3. Hybrid uses no more selections than span at the same width.
 
-A result reaches BITS only through [BITS_PROMOTION.md](../BITS_PROMOTION.md): at least
+A result reaches BITS only through [BITS_PROMOTION.md](../BITS_PROMOTION.doc.jsonl): at least
 2% fewer selections than the live profile, package bytes at most 5% higher, a verified
 guide package and passing BITS checks.
 
 ## Outcome (2026-10-21)
 
 All 8 jobs completed on Mars in 136 s; no arm reached its time limit; every packet
-decodes to its qualified source hash ([RESULTS.md](RESULTS.md)).
+decodes to its qualified source hash ([RESULTS.md](RESULTS.doc.jsonl)).
 
 1. **Holds.** span-12 reproduces 10,155 and 6,413 exactly.
 2. **Mostly fails.** Wider shortlists change nothing at 128 entries and save at most
@@ -47,7 +47,7 @@ decodes to its qualified source hash ([RESULTS.md](RESULTS.md)).
 
 The joint polish from each size's best fixed arm reaches **9,910 selections at
 7 bits** (-2.41%, package -1.57%; all 80 compact sources are the ones already
-published) and 6,360 at 8 bits (-0.83%). Under [BITS_PROMOTION.md](../BITS_PROMOTION.md)
+published) and 6,360 at 8 bits (-0.83%). Under [BITS_PROMOTION.md](../BITS_PROMOTION.doc.jsonl)
 the 7-bit result qualifies to replace `bits-literal-joint80-7-v1`; the 8-bit result
 does not reach the 2% bar, so the live 8-bit profile stays.
 

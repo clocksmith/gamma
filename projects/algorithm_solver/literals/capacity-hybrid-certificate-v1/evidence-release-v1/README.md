@@ -1,6 +1,6 @@
 # Replaying the Six-Bit panel
 
-The [derived results table](TABLE1.md) covers 225 budget questions on 73 corpora. Its six rows distinguish checked dictionaries, checked lower bounds and historical solver verdicts. Five checks on four corpora exceeded the 30-second limit in the separate selective-search experiment.
+The [derived results table](TABLE1.doc.jsonl) covers 225 budget questions on 73 corpora. Its six rows distinguish checked dictionaries, checked lower bounds and historical solver verdicts. Five checks on four corpora exceeded the 30-second limit in the separate selective-search experiment.
 
 ## Replay the evidence
 

@@ -1,0 +1,497 @@
+{"type":"document","version":1,"sha256":"b1608aba53717c76f8190fb5a204cefa54c4f58847e38c7e44ba494b6aecf2a5","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"SAME-R Causal And Evidence Contracts"}
+{"type":"break"}
+{"type":"text","text":"This document is normative for per-intervention causality, run lineage,"}
+{"type":"text","text":"evaluation evidence, contamination, invalidation, and promotion under SAME-R."}
+{"type":"text","text":"The [outer-method specification](SPEC.md) owns the outer algorithm. The"}
+{"type":"text","text":"[selector contract](SELECTOR_AND_SATURATION.md) owns automatic, multi-model,"}
+{"type":"text","text":"cross-domain, and recursive selection. Machine-readable definitions live in"}
+{"type":"text","text":"[`contracts/`](contracts/README.md)."}
+{"type":"break"}
+{"type":"text","text":"`MUST`, `MUST NOT`, `SHOULD`, and `MAY` have their usual normative meanings."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Artifact Chain"}
+{"type":"break"}
+{"type":"text","text":"One trial produces or references these immutable objects:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"approach-registry revision;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"participant registrations;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"scoped label-authority receipts;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"per-intervention causal contract;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"lane manifests and ordered row-ID artifacts;"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"run contract for each lane and seed;"}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"attempt receipts, logs, checkpoints, and parameter manifests;"}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"contamination audit;"}
+{"type":"item","indent":"","marker":"9.","space":" ","text":"checkpoint evaluation receipts and typed metric evidence;"}
+{"type":"item","indent":"","marker":"10.","space":" ","text":"trial receipt and disposition;"}
+{"type":"item","indent":"","marker":"11.","space":" ","text":"selection receipt;"}
+{"type":"item","indent":"","marker":"12.","space":" ","text":"saturation decision; and"}
+{"type":"item","indent":"","marker":"13.","space":" ","text":"promotion, terminal-negative, blocked, or invalidation receipt."}
+{"type":"break"}
+{"type":"text","text":"Objects MAY live in different repositories. Every cross-repository pointer"}
+{"type":"text","text":"MUST bind repository, revision, repository-relative path, and SHA-256. A mutable"}
+{"type":"text","text":"branch name is discovery metadata, not evidence identity."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Per-Intervention Causal Contract"}
+{"type":"break"}
+{"type":"text","text":"Each intervention MUST have one causal contract before any result-bearing call."}
+{"type":"field","key":"The contract answers","space":" ","value":"what capability, for which population, changed by what"}
+{"type":"text","text":"single intervention, compared through which matched operation, judged by which"}
+{"type":"text","text":"metric and guardrails, under what budget, and interpreted how on failure."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Identity and ownership"}
+{"type":"break"}
+{"type":"text","text":"Required identity fields:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`experimentId` and `interventionId`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"domain owner, method owner, evaluator owner, artifact owner, and human"}
+{"type":"text","text":"  authority;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"approach-registry revision and `approachId`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"parent selection receipt when the intervention was selected automatically;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"parent SAME-R contract and recursion path when nested; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"canonical contract SHA-256."}
+{"type":"break"}
+{"type":"text","text":"The contract hash is computed from canonical JSON with the hash field omitted."}
+{"type":"text","text":"Changing any required field creates a new contract; it never edits the meaning"}
+{"type":"text","text":"of an existing receipt."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Capability and population"}
+{"type":"break"}
+{"type":"text","text":"The contract MUST record:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"named capability and externally observable behavior;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"target population definition;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"inclusion and exclusion rules;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"unit of analysis and grouping unit;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"languages, categories, families, repositories, matters, pages, blocks, or"}
+{"type":"text","text":"  other declared strata;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"source and split manifest pointers and hashes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"expected item denominator by split and stratum;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"legal, policy, and data-access constraints; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"populations explicitly outside the claim."}
+{"type":"break"}
+{"type":"text","text":"Population descriptions such as `public tasks`, `translation data`, or `legal"}
+{"type":"text","text":"documents` are insufficient without a manifest or deterministic construction"}
+{"type":"text","text":"rule."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Baseline and artifact lineage"}
+{"type":"break"}
+{"type":"text","text":"The baseline MUST identify:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"provider and model ID;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"immutable model revision;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact base checkpoint ID and SHA-256;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"tokenizer ID, revision, configuration, chat template, and hashes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"model configuration and parameter-manifest hashes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"conversion, quantization, or packaging identity when execution depends on"}
+{"type":"text","text":"  it; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"previously accepted adapter, router, rule, table, or serving configuration"}
+{"type":"text","text":"  when one is part of the baseline."}
+{"type":"break"}
+{"type":"text","text":"A model family name or local directory is not an artifact identity."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Intervention and causal hypothesis"}
+{"type":"break"}
+{"type":"text","text":"The intervention MUST name one independent variable and state:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact proposed change;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"causal mechanism expected to move the capability;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"expected direction and minimum meaningful effect;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"primary external metric;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"blocking guardrails;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"plausible confounders controlled by the matched lanes; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"failure interpretations for anchor equivalence, random-control equivalence,"}
+{"type":"text","text":"  guardrail failure, seed instability, contamination, and budget exhaustion."}
+{"type":"break"}
+{"type":"text","text":"If model, data, prompt, optimizer, schedule, evaluator, and serving behavior all"}
+{"type":"text","text":"change, those are separate axes unless the declared intervention is the full"}
+{"type":"text","text":"bundle and the claim is restricted to that bundle."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Matched Operation Contract"}
+{"type":"break"}
+{"type":"text","text":"The causal contract MUST describe the operation applied to anchor, targeted,"}
+{"type":"text","text":"and random-control lanes."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Data operations"}
+{"type":"break"}
+{"type":"text","text":"For keep, add, remove, replace, reorder, filter, weight, or relabel operations,"}
+{"type":"text","text":"record:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"operation kind;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"input and output row counts;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact row IDs affected;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact positions, or position-policy ID and SHA-256;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"replacement, removal, or insertion count;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"candidate-pool ID and hash;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"selection policy, seed, and policy hash;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"duplicate-removal policy and order;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"final ordered row-ID artifact and hash;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"shard boundaries;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"consumed-row count, consumed-prefix hash, and resume cursor; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"any row weights or sampling probabilities."}
+{"type":"break"}
+{"type":"text","text":"If targeted replaces 16 rows, random control MUST replace 16 rows at matched"}
+{"type":"text","text":"positions from a declared random pool. If positions differ, position is an"}
+{"type":"text","text":"additional independent variable."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Prompt and generation operations"}
+{"type":"break"}
+{"type":"text","text":"For teacher, proposer, critic, model judge, or synthetic-generation calls,"}
+{"type":"text","text":"record:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"participant registration and allowed role;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"model/provider ID and revision;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"system instruction, prompt template, few-shot set, tool list, response"}
+{"type":"text","text":"  schema, and hashes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"decoding, temperature, top-p, top-k, token ceiling, stop rules, seed, retry,"}
+{"type":"text","text":"  timeout, and failure policy;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"maximum calls, actual calls, tokens, invalid outputs, retries, and accepted"}
+{"type":"text","text":"  outputs;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"per-call input/output receipt pointers and hashes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"label-authority receipt authorizing each accepted label operation; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"whether a call can access qualification, training, public-diagnostic,"}
+{"type":"text","text":"  checkpoint-selection, or sealed-promotion data."}
+{"type":"break"}
+{"type":"text","text":"Prompt mutation itself is an intervention. A prompt cannot change silently"}
+{"type":"text","text":"inside a data-selection or optimizer comparison."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Model, optimizer, and serving operations"}
+{"type":"break"}
+{"type":"text","text":"For model or adapter interventions, record exact architecture, parameter,"}
+{"type":"text","text":"initialization, optimizer, schedule, precision, device, and execution-plan"}
+{"type":"text","text":"identities. For serving interventions, record model/output identity, prefix or"}
+{"type":"text","text":"KV state hash, reset point, cache ownership, invalidation policy, and parity"}
+{"type":"text","text":"contract."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Run Contract And Exact Lineage"}
+{"type":"break"}
+{"type":"text","text":"Every lane and seed freezes its planned identities, policies, and expected"}
+{"type":"text","text":"denominators before execution. The human-readable contract line summarizes"}
+{"type":"text","text":"that plan; it is not a serialized contract definition:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"[run-contract] experiment_id=<id> lane=<anchor|targeted|random_control> run_name=<name> teacher=<id|none> student=<id> base_revision=<hash> adapter=<targets/rank/alpha/dropout|none> dataset=<manifest> dataset_rows=<n> order_hash=<sha256> evals=<paths> evaluator=<id/hash> decode=<policy> optimizer=<type> schedule=<id> seed=<n> dtype=<dtype> device=<device> resume_from=<path|none> sweep_mode=<live|after_train>"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Actual consumed rows, final checkpoint hashes, and evaluation outcomes are"}
+{"type":"text","text":"completion evidence. Emit them after execution and retain the pre-execution"}
+{"type":"text","text":"plan and every attempt; do not overwrite a hashed plan to fill in results."}
+{"type":"text","text":"The [canonical suite](contracts/README.md#artifact-granularity) is a completed"}
+{"type":"text","text":"evidence bundle, not a demand to know execution outcomes before launch."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Model and adapter identity"}
+{"type":"break"}
+{"type":"text","text":"Required model lineage:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"model ID and immutable revision;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"base-checkpoint ID and SHA-256;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"tokenizer revision and SHA-256;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"model configuration and parameter-manifest SHA-256;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"adapter type, target modules, rank, alpha, dropout, and bias policy;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"adapter initialization method and seed;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"initial adapter-parameter SHA-256;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"ordered trainable-parameter names, shapes, dtypes, and manifest SHA-256;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"frozen-parameter manifest SHA-256 when feasible; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"final checkpoint and adapter parameter hashes."}
+{"type":"break"}
+{"type":"text","text":"Two lanes that start from different random adapter tensors are not a matched"}
+{"type":"text","text":"data comparison unless initialization is the declared axis."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Runtime and training identity"}
+{"type":"break"}
+{"type":"text","text":"Required execution fields:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"code repository revision and dirty-state policy;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"command, configuration, environment-lock, dependency, and container/runtime"}
+{"type":"text","text":"  hashes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"accelerator identity, runtime mode, precision, and deterministic settings;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"optimizer type and complete hyperparameters;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"learning-rate and scheduler state;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"batching, accumulation, clipping, update, example, and stopping budgets;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"stage and resume identities;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"checkpoint save cadence and selection rule; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"process, log, metrics, and terminal-status receipt pointers."}
+{"type":"break"}
+{"type":"text","text":"Environment visibility is not execution proof. The run receipt MUST show that"}
+{"type":"text","text":"the intended accelerator executed work and that metrics advanced."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Ordered rows and consumption"}
+{"type":"break"}
+{"type":"text","text":"The run contract records:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"dataset manifest and SHA-256;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"ordered row IDs as an artifact, not only a seed;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"order algorithm and seed;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"row-order SHA-256;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"total declared rows;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"total consumed rows;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"consumed-prefix SHA-256;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"epoch, shard, and batch boundaries;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"duplicate and invalid-row dispositions; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"resume cursor and prior-state hash."}
+{"type":"break"}
+{"type":"text","text":"Two lanes with different manifests but the same consumed prefix did not expose"}
+{"type":"text","text":"their declared difference. Such a comparison is invalid."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Retry And Attempt Contract"}
+{"type":"break"}
+{"type":"text","text":"Every invocation has an attempt receipt. The retry policy is frozen before the"}
+{"type":"text","text":"first attempt and declares:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"maximum attempts;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"retryable infrastructure failure codes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"whether retries preserve seed and inputs;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"backoff policy ID;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"which failures debit proposal, generation, training, and evaluation budgets;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"which failures remain in item, checkpoint, and run denominators; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"authority allowed to classify an infrastructure failure."}
+{"type":"break"}
+{"type":"text","text":"All attempts remain visible. A retry MUST NOT erase:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"malformed or contract-invalid model output;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"verifier, compiler, roundtrip, numerical, or task failure;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"timeout when timeout is part of the frozen capability contract;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"policy or safety failure;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"non-finite metric output; or"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"unfavorable but valid evaluation."}
+{"type":"break"}
+{"type":"text","text":"A recovered infrastructure failure MAY be excluded from the capability"}
+{"type":"text","text":"denominator only when the predeclared policy permits it and the receipt retains"}
+{"type":"text","text":"both attempts and the exclusion reason."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scoped Label Authority"}
+{"type":"break"}
+{"type":"text","text":"Teacher quality is not global. Each label-authority receipt binds:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"authority ID and human owner;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"teacher, curator, or adjudicator identity and immutable revision;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"qualification corpus, gold, instruction, wrapper, decode, retry, evaluator,"}
+{"type":"text","text":"  and threshold hashes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"qualification command and CLI/runtime version;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"domain, capability, population, language, category, task shape, input shape,"}
+{"type":"text","text":"  and output envelope;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"allowed actions: positive label, negative label, abstention, correction,"}
+{"type":"text","text":"  ranking, scoring, construction, or adjudication;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"denied and unqualified cells with failure metrics;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"valid-from event, superseded receipt, and invalidation triggers; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"every downstream row and manifest that consumed the authority."}
+{"type":"break"}
+{"type":"text","text":"Authority is denied when a required field is missing. It does not transfer:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"between Claude, Codex, Gemini, humans, or local models;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"between revisions of the same model;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"between categories, languages, populations, or task shapes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"from proposal or critique authority to labeling authority; or"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"from majority agreement to ground truth."}
+{"type":"break"}
+{"type":"text","text":"Multi-model outputs MAY be machine- or human-adjudicated. The adjudication"}
+{"type":"text","text":"receipt preserves each original output, disagreement, abstention, rubric,"}
+{"type":"text","text":"adjudicator identity, and final disposition."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Comprehensive Contamination Audit"}
+{"type":"break"}
+{"type":"text","text":"The audit MUST enumerate these populations separately:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"teacher qualification;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"participant prompt and instruction development;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"candidate and row construction;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"student training;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"public diagnostics;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"checkpoint selection;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"sealed promotion evaluation; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"selector meta-training and selector meta-evaluation."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Required overlap checks"}
+{"type":"break"}
+{"type":"text","text":"For every relevant population pair, run or explicitly mark not applicable:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact byte and canonical-content hashes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"normalized text or structure hashes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"loose duplicate and near-duplicate checks;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"template, generator, prompt, and few-shot overlap;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"source document, repository, family, matter, page, block, author, and time"}
+{"type":"text","text":"  grouping where applicable;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"semantic or paraphrase screening with frozen scorer identity;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"reference answer, label, span, fault, or expected-output overlap;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"retrieval-index, cache, memory, and generated-label provenance;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"prior prediction outputs reused as labels or prompts; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"checkpoint-selection access to sealed items."}
+{"type":"break"}
+{"type":"text","text":"Each check records checker ID/version/hash, threshold, compared population"}
+{"type":"text","text":"hashes, denominator, overlap count, item IDs, status, and disposition."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Access audit"}
+{"type":"break"}
+{"type":"text","text":"For each participant and artifact, record whether it had direct, indirect,"}
+{"type":"text","text":"tool-mediated, cached, or unknown access. Unknown access is blocking. The audit"}
+{"type":"text","text":"includes humans, Claude, Codex, Gemini, teachers, critics, selectors, local"}
+{"type":"text","text":"models, evaluators, scripts, retrieval systems, and logging systems."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Audit result"}
+{"type":"break"}
+{"type":"text","text":"The overall result is:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`pass`: every required check ran and no blocking overlap exists;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`fail`: blocking overlap exists and affected evidence is invalid; or"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`blocked`: required inputs, access history, hashes, or checks are missing."}
+{"type":"break"}
+{"type":"text","text":"An approved domain exception MUST name the authority, affected items, rationale,"}
+{"type":"text","text":"and narrower claim. It does not convert overlap into absence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Checkpoint And Denominator Completeness"}
+{"type":"break"}
+{"type":"text","text":"The checkpoint policy freezes expected checkpoint IDs or a deterministic"}
+{"type":"text","text":"cadence. The evaluation receipt reports:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"expected checkpoints;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"materialized checkpoints;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"attempted evaluations;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"successful evaluations;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"failed evaluations and all attempts;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"omitted checkpoints and reason codes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"expected, observed, missing, malformed, and excluded items per checkpoint;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"original and per-stratum item denominators; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"selection eligibility for every checkpoint."}
+{"type":"break"}
+{"type":"text","text":"The final checkpoint has no privilege. A failed or omitted checkpoint remains"}
+{"type":"text","text":"in the denominator and scoreboard. A selected checkpoint MUST be the winner"}
+{"type":"text","text":"under the predeclared lexicographic rule after all blocking gates. For the"}
+{"type":"text","text":"capability-transfer profile, that rule is:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"reject contract, safety, contamination, and policy failures;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"reject required category or regression guardrail failures;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"rank by the declared external capability metric;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"use declared secondary metrics only for ties; and"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"retain losing checkpoints and failure rows."}
+{"type":"break"}
+{"type":"text","text":"Checkpoint-selection and sealed promotion populations are distinct. Sealed"}
+{"type":"text","text":"promotion items MUST NOT be reused to choose a checkpoint; final access follows"}
+{"type":"text","text":"the frozen holdout and evaluator-look policy."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Typed Metric Evidence And Adjudication"}
+{"type":"break"}
+{"type":"text","text":"Metric evidence has independent measurement and adjudication axes."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Measurement types"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`deterministic_measurement`: exact executable, compiler, roundtrip, coder,"}
+{"type":"text","text":"  schema, hash, or numerical oracle;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`reference_scored`: versioned score against declared references;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`learned_metric`: frozen learned scorer with calibration evidence;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`ai_judged`: frozen model judge with prompt, tools, decoding, retry, and"}
+{"type":"text","text":"  failure behavior; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`human_judged`: identified reviewers applying a versioned rubric."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Adjudication types"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`none`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`machine_adjudicated`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`human_adjudicated`; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`human_and_machine_adjudicated`."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Required metric fields"}
+{"type":"break"}
+{"type":"text","text":"The serialized `decisionRole` values are defined in the canonical schema."}
+{"type":"text","text":"Examples distinguish a primary score, a blocking guardrail, supporting evidence,"}
+{"type":"text","text":"and a diagnostic; measurement type and adjudication type remain independent."}
+{"type":"text","text":"A deterministic result may have machine adjudication, while an AI-judged result"}
+{"type":"text","text":"may also receive human adjudication. Neither changes the measurement's origin."}
+{"type":"break"}
+{"type":"text","text":"Every primary, guardrail, supporting, and diagnostic metric records:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"metric ID, definition, unit, direction, threshold, and decision role;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"measurement and adjudication types;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"scorer/adjudicator ID, revision, policy hash, prompt hash, and calibration"}
+{"type":"text","text":"  pointer;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"population and item IDs or manifest hash;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"expected, scored, missing, malformed, excluded, and disputed denominators;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"value, uncertainty, paired deltas, and category/family strata;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"item-level evidence pointer and SHA-256;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"abstentions, disagreements, overrides, and original pre-adjudication result;"}
+{"type":"text","text":"  and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"receipt hash."}
+{"type":"break"}
+{"type":"text","text":"A scalar aggregation MUST NOT compensate for a blocking failure. Learned or AI"}
+{"type":"text","text":"judgments remain learned evidence even after consensus. Human adjudication does"}
+{"type":"text","text":"not erase machine evidence or dissent."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Failure Interpretation"}
+{"type":"break"}
+{"type":"text","text":"The causal contract precommits conclusions for:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"targeted equals anchor;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"targeted equals matched random control;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"training fit without external transfer;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"category, safety, policy, or contract regression;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"malformed-output increase;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"seed confirmation failure;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"public diagnostic improvement without sealed improvement;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"earlier checkpoint beating later checkpoints;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"serving parity failure;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"payload or integration cost consuming the measured gain;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"contamination failure;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"evaluator or adjudication disagreement; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"budget exhaustion without a winner."}
+{"type":"break"}
+{"type":"text","text":"Observed failure selects one of those conclusions. It does not trigger a new"}
+{"type":"text","text":"metric, threshold, retry policy, or holdout look inside the same contract."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Contract Invalidation"}
+{"type":"break"}
+{"type":"text","text":"An invalidation receipt is required when a frozen field changes or new evidence"}
+{"type":"text","text":"shows the old contract was false."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Invalidation triggers"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"capability, population, grouping, split, order, or denominator change;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"model, tokenizer, checkpoint, adapter initialization, parameter, or package"}
+{"type":"text","text":"  identity change;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"data, count, position, prompt, call, label-authority, teacher, or candidate"}
+{"type":"text","text":"  pool change;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"optimizer, schedule, precision, runtime, seed, retry, checkpoint, resume, or"}
+{"type":"text","text":"  stopping change;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"evaluator, metric, reference, rubric, judge, decode, guardrail, threshold, or"}
+{"type":"text","text":"  promotion change;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"search method, family, budget, adaptivity, multiplicity, recursion, selector,"}
+{"type":"text","text":"  or saturation change;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"discovered contamination, leakage, access, duplicate, or provenance defect;"}
+{"type":"text","text":"  or"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"missing, malformed, or contradictory receipt lineage."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Invalidation receipt"}
+{"type":"break"}
+{"type":"text","text":"Record old contract hash, trigger code, discovering participant, discovery"}
+{"type":"text","text":"event and timestamp, affected trials and claims, budget disposition,"}
+{"type":"text","text":"replacement contract hash, and whether artifacts remain usable for a narrower claim."}
+{"type":"break"}
+{"type":"text","text":"Retain the original receipts and append the invalidation receipt. In the new"}
+{"type":"text","text":"registry-history revision, affected trial IDs occur only in the `invalidated`"}
+{"type":"text","text":"collection, and their current trial receipts set `invalidated=true`. Earlier"}
+{"type":"text","text":"history snapshots preserve the former disposition; they are not rewritten."}
+{"type":"text","text":"Invalidated evidence cannot count toward selection, seed confirmation,"}
+{"type":"text","text":"saturation, or promotion. Re-running under a corrected contract creates new"}
+{"type":"text","text":"trial IDs. This follows the [disjoint history contract](SELECTOR_AND_SATURATION.md#typed-trial-history)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Promotion Completeness"}
+{"type":"break"}
+{"type":"text","text":"Promotion requires:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"valid causal and run contracts;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact model, checkpoint, adapter, data, and code lineage;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"passed contamination audit;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"complete label authority;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"matched anchor and control evidence;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"complete checkpoint and item denominators;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"primary and guardrail metric receipts;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"required seed confirmation;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"selection and saturation receipts when automatic selection was used;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"deployment/package constraints and runtime parity where applicable; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"named human or policy review status."}
+{"type":"break"}
+{"type":"text","text":"The domain promotion receipt binds the selected checkpoint and artifact hashes,"}
+{"type":"text","text":"claim and claim boundary, the evidence chain above, and the deployment decision."}
+{"type":"text","text":"Its domain-owned format is distinct from the canonical suite's trial and"}
+{"type":"text","text":"selection receipts."}
+{"type":"break"}
+{"type":"text","text":"Missing evidence is represented as missing and blocks promotion. It is never"}
+{"type":"text","text":"inferred from a README, aggregate score, provider reputation, or consensus."}

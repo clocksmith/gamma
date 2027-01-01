@@ -1,0 +1,748 @@
+{"type":"document","version":1,"sha256":"c1a6f63d94f8568ecd7b56968ad849977edfcd2c94a9c5ba11f24073f0055fa2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"The Atlas and Clockwork Mathematical Examination"}
+{"type":"break"}
+{"type":"field","key":"Distribution status","space":" ","value":"`DRAFT - EXPERT REVIEW ONLY`"}
+{"type":"field","key":"Problem version","space":" ","value":"`ACS-MATH-DRAFT-2`"}
+{"type":"break"}
+{"type":"text","text":"This document is a problem bank, not an authorized candidate examination."}
+{"type":"text","text":"`ACS-MATH-SEAL-2` is `UNBOUND`, and no route is authorized for solver"}
+{"type":"text","text":"distribution. This notice may be removed only after the committed Seal"}
+{"type":"text","text":"verifier reports `VALID_BOUND`."}
+{"type":"break"}
+{"type":"text","text":"This frozen mathematical draft incorporates the C1, D3, and D4 corrections discovered in"}
+{"type":"text","text":"the recorded solutions to `ACS-MATH-DRAFT-1`. It is not frozen for a solver"}
+{"type":"text","text":"submission under Seal-2 because the Seal remains `UNBOUND`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Instructions to solvers"}
+{"type":"break"}
+{"type":"text","text":"This is a pencil-and-paper examination in finite mathematics. It contains four"}
+{"type":"text","text":"independent problems. Each problem asks for a theorem, a constructive"}
+{"type":"text","text":"mathematical description, and a proof."}
+{"type":"break"}
+{"type":"text","text":"No numerical dataset, computer program, experiment, implementation, benchmark,"}
+{"type":"text","text":"or machine-generated certificate is part of the examination. A solver may use"}
+{"type":"text","text":"ordinary mathematical notation and established theorems, provided every"}
+{"type":"text","text":"nonstandard result used is stated precisely."}
+{"type":"break"}
+{"type":"text","text":"A complete solution to any one problem is accepted as a complete independent"}
+{"type":"text","text":"solution. No problem depends on a definition, lemma, or result from another"}
+{"type":"text","text":"problem."}
+{"type":"break"}
+{"type":"text","text":"The four subjects are:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Prefix-paid information and finite variational duality."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Predictive right congruences and Wheeler interval geometry."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Integer shadowing of contractive selective recurrences."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Unique reconstruction in energy-ordered parity cosets."}
+{"type":"break"}
+{"type":"text","text":"All logarithms are base two unless stated otherwise."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Problem A: The Paid-Information Variational Principle"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"A.1 Finite paid-information system"}
+{"type":"break"}
+{"type":"text","text":"Let \\(J\\) and \\(K\\) be positive integers and let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"G=(g_{jk})\\in\\mathbb R^{J\\times K}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Entry \\(g_{jk}\\) is the gain on block \\(j\\) when explanation \\(k\\) is selected"}
+{"type":"text","text":"before that block is revealed."}
+{"type":"break"}
+{"type":"text","text":"A binary prefix code on an active subset of \\(\\{1,\\ldots,K\\}\\) is represented"}
+{"type":"text","text":"by extended integer lengths"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\ell_k\\in\\overline{\\mathbb N}:=\\mathbb Z_{\\ge0}\\cup\\{\\infty\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Use \\(2^{-\\infty}=0\\) and \\(x-\\infty=-\\infty\\). At least one length is"}
+{"type":"text","text":"finite, and"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\sum_{k=1}^{K}2^{-\\ell_k}\\le1."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"A zero-length codeword is allowed exactly when it is the only active codeword."}
+{"type":"text","text":"Inactive explanations have length \\(\\infty\\). Define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"V_G(\\ell)=\\sum_{j=1}^{J}\\max_k(g_{jk}-\\ell_k)"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"V^*(G)="}
+{"type":"text","text":"\\sup_{\\ell\\in\\overline{\\mathbb N}^K:\\,\\sum_k2^{-\\ell_k}\\le1}"}
+{"type":"text","text":"V_G(\\ell)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Ties in a row may be resolved arbitrarily; prove that the value is independent"}
+{"type":"text","text":"of tie resolution."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"A.2 Relaxed weights"}
+{"type":"break"}
+{"type":"text","text":"Let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\Delta_K=\\left\\{q\\in[0,1]^K:\\sum_{k=1}^{K}q_k\\le1\\right\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Use \\(\\log0=-\\infty\\), and define"}
+{"type":"text","text":"\\(\\mathcal V_G(0,\\ldots,0)=-\\infty\\). For every other \\(q\\in\\Delta_K\\), let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\mathcal V_G(q)="}
+{"type":"text","text":"\\sum_{j=1}^{J}\\max_k(g_{jk}+\\log q_k)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For an assignment \\(z=(z_1,\\ldots,z_J)\\in\\{1,\\ldots,K\\}^J\\), define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"n_k(z)=|\\{j:z_j=k\\}|,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and use \\(0\\log0=0\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"A.3 Questions"}
+{"type":"break"}
+{"type":"text","text":"Prove all of the following."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"A1. Exact finite duality"}
+{"type":"break"}
+{"type":"text","text":"Prove"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\max_{q\\in\\Delta_K}\\mathcal V_G(q)"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\max_{z\\in\\{1,\\ldots,K\\}^J}"}
+{"type":"text","text":"\\left["}
+{"type":"text","text":"\\sum_{j=1}^{J}g_{j,z_j}"}
+{"type":"text","text":"+"}
+{"type":"text","text":"\\sum_{k:n_k(z)>0}n_k(z)\\log\\frac{n_k(z)}J"}
+{"type":"text","text":"\\right]."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Prove existence of an optimizer. Prove that \\(q\\) is optimizing if and only if"}
+{"type":"text","text":"there is an optimizing assignment \\(z\\), selected from the rowwise maximizers"}
+{"type":"text","text":"at \\(q\\), such that"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"q_k=\\frac{n_k(z)}J"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"for every \\(k\\). In particular, characterize all zero-count explanations."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"A2. Integer prefix penalty"}
+{"type":"break"}
+{"type":"text","text":"Writing"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\mathcal V^*(G)=\\max_{q\\in\\Delta_K}\\mathcal V_G(q),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"prove"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\mathcal V^*(G)-J\\le V^*(G)\\le\\mathcal V^*(G)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Construct an actual binary prefix code from an optimizing relaxed weight vector."}
+{"type":"text","text":"Zero weights must remain inactive rather than receiving finite codewords."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"A3. Description-priced explanations"}
+{"type":"break"}
+{"type":"text","text":"Let \\(d_1,\\ldots,d_K\\ge0\\). For a legal \\(\\ell\\) and an assignment using only"}
+{"type":"text","text":"finite-length explanations, define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"V_{G,d}(\\ell,z)"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\sum_{j=1}^{J}(g_{j,z_j}-\\ell_{z_j})"}
+{"type":"text","text":"-"}
+{"type":"text","text":"\\sum_{k:n_k(z)>0}d_k."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For \\(n\\in\\mathbb Z_{\\ge0}^K\\) with \\(\\sum_kn_k=J\\), define the exact finite"}
+{"type":"text","text":"prefix price"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"L(n)="}
+{"type":"text","text":"\\min_{\\ell:\\,\\sum_k2^{-\\ell_k}\\le1}"}
+{"type":"text","text":"\\sum_{k:n_k>0}n_k\\ell_k,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where coordinates with \\(n_k=0\\) may be set to \\(\\infty\\). Prove the exact"}
+{"type":"text","text":"necessary-and-sufficient condition"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\max_{z\\in\\{1,\\ldots,K\\}^J}"}
+{"type":"text","text":"\\left["}
+{"type":"text","text":"\\sum_jg_{j,z_j}"}
+{"type":"text","text":"-L(n(z))"}
+{"type":"text","text":"-\\sum_{k:n_k(z)>0}d_k"}
+{"type":"text","text":"\\right]>D"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"for \\(\\max_{\\ell,z}V_{G,d}(\\ell,z)>D\\). Prove that the minimum defining"}
+{"type":"text","text":"\\(L(n)\\) exists and give a finite constructive procedure for obtaining it."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"A4. Stability under perturbation"}
+{"type":"break"}
+{"type":"text","text":"If"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\max_{j,k}|g_{jk}-g'_{jk}|\\le\\varepsilon,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"prove"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"|V^*(G)-V^*(G')|\\le J\\varepsilon."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Prove that the coefficient \\(J\\) is optimal by giving equality cases."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"A.4 Strict solution requirement"}
+{"type":"break"}
+{"type":"text","text":"A complete solution must provide:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The stated exact dual formula and optimizer characterization."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The constructive prefix-code argument and zero-weight treatment."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The exact description-priced threshold theorem."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The sharp stated stability theorem."}
+{"type":"break"}
+{"type":"text","text":"Numerical optimization of particular matrices is not a solution."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Problem B: The Predictive Wheeler-Quotient Theorem"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"B.1 Colored deterministic system"}
+{"type":"break"}
+{"type":"text","text":"Let \\(H\\) be a nonempty finite set, \\(A\\) a finite totally ordered alphabet,"}
+{"type":"text","text":"\\(T:H\\times A\\to H\\) a total deterministic transition, and \\(c:H\\to C\\) a"}
+{"type":"text","text":"finite coloring. Extend \\(T\\) to words. For"}
+{"type":"text","text":"\\(u=a_1\\cdots a_m\\), define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\operatorname{Trace}(h,u)="}
+{"type":"text","text":"\\bigl(c(h),c(T(h,a_1)),\\ldots,c(T(h,a_1\\cdots a_m))\\bigr)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"h\\equiv h'"}
+{"type":"text","text":"\\quad\\Longleftrightarrow\\quad"}
+{"type":"text","text":"\\forall u\\in A^*,\\quad"}
+{"type":"text","text":"\\operatorname{Trace}(h,u)=\\operatorname{Trace}(h',u)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Let \\(Q=H/{\\equiv}\\), and write \\([h]\\) for the class of \\(h\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"B.2 Labeled quotient graph"}
+{"type":"break"}
+{"type":"text","text":"Form the directed labeled multigraph \\(G_Q\\) with vertex set \\(Q\\) and edges"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"[h]\\xrightarrow{a}[T(h,a)]."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"A total order \\(<\\) on \\(Q\\) is Wheeler when:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Every indegree-zero vertex precedes every positive-indegree vertex."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"If \\(u\\xrightarrow{a}v\\) and \\(u'\\xrightarrow{a'}v'\\) with \\(a<a'\\), then"}
+{"type":"text","text":"   \\(v<v'\\)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"If labels are equal and \\(u<u'\\), then \\(v\\le v'\\)."}
+{"type":"break"}
+{"type":"text","text":"For \\(w\\in A^*\\), define the continuation image from all quotient states by"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"I(w)=\\{\\overline T(q,w):q\\in Q\\}\\subseteq Q."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"B.3 Questions"}
+{"type":"break"}
+{"type":"text","text":"Prove all of the following."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"B1. Myhill-Nerode characterization"}
+{"type":"break"}
+{"type":"text","text":"Prove that \\(\\equiv\\) is the unique coarsest color-preserving right congruence"}
+{"type":"text","text":"for \\(T\\). Prove that two unequal classes admit a finite distinguishing word."}
+{"type":"text","text":"If \\(|Q|\\ge2\\), prove that a shortest distinguishing word has length at most"}
+{"type":"text","text":"\\(|Q|-2\\), and construct a family attaining this bound."}
+{"type":"break"}
+{"type":"text","text":"Give a finite minimality certificate containing one representative per class"}
+{"type":"text","text":"and one distinguishing word for each unordered pair of representatives."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"B2. Wheeler interval theorem"}
+{"type":"break"}
+{"type":"text","text":"Prove the following equivalence for a total order \\(<\\) on \\(Q\\):"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The order is Wheeler."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Indegree-zero vertices come first; each \\(I(a)\\), \\(a\\in A\\), is an"}
+{"type":"text","text":"   interval; for all \\(a<a'\\) with \\(I(a),I(a')\\ne\\varnothing\\),"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\max I(a)<\\min I(a');"}
+{"type":"text","text":"   \\]"}
+{"type":"text","text":"   and"}
+{"type":"text","text":"   \\(q\\mapsto T(q,a)\\) is nondecreasing for every fixed \\(a\\)."}
+{"type":"break"}
+{"type":"text","text":"Under either condition, prove by induction that every \\(I(w)\\) is an interval."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"B3. Finite Wheeler unfolding relative to a state order"}
+{"type":"break"}
+{"type":"text","text":"Fix \\(L\\in\\mathbb Z_{\\ge0}\\) and a total order on \\(Q\\). Define the depth-\\(L\\)"}
+{"type":"text","text":"path unfolding with vertices"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"(q,w)\\in Q\\times A^{\\le L},"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"tagged by terminal class \\(T(q,w)\\), and edges"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"(q,w)\\xrightarrow{a}(q,wa)"}
+{"type":"text","text":"\\qquad(|w|<L)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Order vertices first by colexicographic order of \\(w\\), then by the supplied"}
+{"type":"text","text":"order on \\(Q\\). Prove that this order-relative unfolding is Wheeler, never"}
+{"type":"text","text":"merges behaviorally unequal terminal classes, and has exactly"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"|Q|\\sum_{i=0}^{L}|A|^i"}
+{"type":"text","text":"\\quad\\text{vertices and}\\quad"}
+{"type":"text","text":"|Q|\\sum_{i=1}^{L}|A|^i"}
+{"type":"text","text":"\\quad\\text{edges}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For \\(u\\in A^{\\le L}\\), define its represented endpoint set by"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"J_L(u)="}
+{"type":"text","text":"\\{(q,wu):q\\in Q,\\ w\\in A^*,\\ |w|+|u|\\le L\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Prove that every \\(J_L(u)\\) occupies one interval. Give a finite certificate"}
+{"type":"text","text":"consisting of the supplied state order, ordered vertex list, terminal-class"}
+{"type":"text","text":"tags, and edge list."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"B4. Continuation multiplicity bound"}
+{"type":"break"}
+{"type":"text","text":"Let \\(n_Q=|Q|\\). Prove"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\left|\\{I(w):w\\in A^*\\}\\right|"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"1+\\frac{n_Q(n_Q+1)}2."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The extra one accounts for the empty set. Construct Wheeler systems with at"}
+{"type":"text","text":"least \\(n_Q\\) distinct continuation intervals, proving that no bound independent"}
+{"type":"text","text":"of \\(n_Q\\) is possible."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"B.4 Strict solution requirement"}
+{"type":"break"}
+{"type":"text","text":"A complete solution must provide:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The behavioral-equivalence theorem and sharp distinguishing-word bound."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Finite distinguishing certificates."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The stated Wheeler equivalence and interval theorem."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The depth-\\(L\\) Wheeler unfolding and exact size certificate."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The stated continuation-interval bound and lower-bound family."}
+{"type":"break"}
+{"type":"text","text":"An implementation of automaton minimization or graph indexing is not a"}
+{"type":"text","text":"solution."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Problem C: Integer Shadowing of Selective Recurrences"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"C.1 Contractive selective system"}
+{"type":"break"}
+{"type":"text","text":"Let \\(V=\\mathbb R^d\\) with Euclidean norm \\(\\|\\cdot\\|_2\\), using its induced"}
+{"type":"text","text":"operator norm for matrices. Let \\(\\mathcal A\\) be a finite alphabet. For every"}
+{"type":"text","text":"\\(a\\in\\mathcal A\\), let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"F_a(s)=A_as+b_a,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where \\(A_a\\in\\mathbb Q^{d\\times d}\\), \\(b_a\\in\\mathbb Q^d\\), and"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\|A_a\\|_2\\le\\rho<1."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For an input \\(a_1,\\ldots,a_n\\), define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"s_{t+1}=F_{a_t}(s_t),"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"y_t=c^Ts_t+\\gamma_{a_t},"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where \\(c\\in\\mathbb Q^d\\) and \\(\\gamma_a\\in\\mathbb Q\\). For"}
+{"type":"text","text":"\\(x\\in\\{0,1\\}\\), define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\lambda(x,y)=\\log_2(1+e^y)-\\frac{xy}{\\ln2}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"C.2 Integer shadow system"}
+{"type":"break"}
+{"type":"text","text":"For \\(m\\ge1\\), let \\(\\Lambda_m=2^{-m}\\mathbb Z^d\\). Let \\(R_m\\) round each"}
+{"type":"text","text":"coordinate to the nearest lattice point with a fixed tie rule. Prove and use"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\|R_m(v)-v\\|_2\\le\\eta_m:=\\sqrt d\\,2^{-m-1}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\widehat s_{t+1}"}
+{"type":"text","text":"="}
+{"type":"text","text":"R_m(\\widehat A_{a_t}\\widehat s_t+\\widehat b_{a_t}),"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"\\widehat y_t"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\widehat c^T\\widehat s_t+\\widehat\\gamma_{a_t}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The stored recurrent coefficients"}
+{"type":"text","text":"\\(\\widehat A_a,\\widehat b_a,\\widehat c,\\widehat\\gamma_a\\) and every stored state"}
+{"type":"text","text":"\\(\\widehat s_t\\) are dyadic with denominator dividing \\(2^m\\). Matrix-vector"}
+{"type":"text","text":"products may use exact widened rational intermediates, but \\(R_m\\) is applied"}
+{"type":"text","text":"before the next state is stored."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"C.3 Questions"}
+{"type":"break"}
+{"type":"text","text":"Prove all of the following."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"C1. Uniform shadowing"}
+{"type":"break"}
+{"type":"text","text":"Assume"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\|s_t\\|_2,\\|\\widehat s_t\\|_2\\le S,"}
+{"type":"text","text":"\\quad"}
+{"type":"text","text":"\\|A_a-\\widehat A_a\\|_2\\le\\varepsilon_A,"}
+{"type":"text","text":"\\quad"}
+{"type":"text","text":"\\|b_a-\\widehat b_a\\|_2\\le\\varepsilon_b."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Writing \\(e_t=\\|s_t-\\widehat s_t\\|_2\\), prove for every input sequence"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"e_t"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\rho^{t-1}e_1"}
+{"type":"text","text":"+"}
+{"type":"text","text":"\\frac{1-\\rho^{t-1}}{1-\\rho}"}
+{"type":"text","text":"(\\varepsilon_A S+\\varepsilon_b+\\eta_m)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Prove exact one-dimensional attainment of the coefficients of \\(e_1\\) and of"}
+{"type":"text","text":"the accumulated one-step error whenever \\(\\rho\\) is attainable by the permitted"}
+{"type":"text","text":"rational coefficient class. For every real \\(\\rho\\in[0,1)\\), prove that the"}
+{"type":"text","text":"same coefficients are sharp as suprema over admissible rational scalar"}
+{"type":"text","text":"contraction factors tending upward to \\(\\rho\\)."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"C2. Cumulative logistic-loss transfer"}
+{"type":"break"}
+{"type":"text","text":"Assume"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\|c-\\widehat c\\|_2\\le\\varepsilon_c,"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"|\\gamma_a-\\widehat\\gamma_a|\\le\\varepsilon_\\gamma."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Prove that the sharp global Lipschitz constant of \\(\\lambda(x,\\cdot)\\), uniformly"}
+{"type":"text","text":"in \\(x\\in\\{0,1\\}\\), is \\(1/\\ln2\\). Then prove, for every binary outcome"}
+{"type":"text","text":"sequence,"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\sum_{t=1}^{n}"}
+{"type":"text","text":"[\\lambda(x_t,\\widehat y_t)-\\lambda(x_t,y_t)]"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\frac1{\\ln2}"}
+{"type":"text","text":"\\sum_{t=1}^{n}"}
+{"type":"text","text":"(\\varepsilon_cS+\\|c\\|_2e_t+\\varepsilon_\\gamma)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Substitute C1 and simplify the geometric sums into a closed form."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"C3. Householder realization"}
+{"type":"break"}
+{"type":"text","text":"Suppose a rational matrix is supplied with the exact factorization"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"A=D\\prod_{j=1}^{k}H_j+E,"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"H_j=I-2\\frac{v_jv_j^T}{v_j^Tv_j},"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where \\(D\\) is diagonal and every nonzero \\(v_j\\) and every entry of \\(E\\) are"}
+{"type":"text","text":"rational. Suppose"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\|\\widehat D-D\\|_2\\le\\varepsilon_D,"}
+{"type":"text","text":"\\quad"}
+{"type":"text","text":"\\|\\widehat H_j-H_j\\|_2\\le\\varepsilon_H,"}
+{"type":"text","text":"\\quad"}
+{"type":"text","text":"\\|\\widehat E-E\\|_2\\le\\varepsilon_E,"}
+{"type":"text","text":"\\quad"}
+{"type":"text","text":"\\|D\\|_2\\le d_0."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Define the exact widened intermediate and its stored dyadic realization by"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\widetilde A"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\widehat D\\prod_{j=1}^{k}\\widehat H_j+\\widehat E,"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"\\widehat A=Q_m(\\widetilde A),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where \\(Q_m\\) rounds every entry to the nearest multiple of \\(2^{-m}\\) under a"}
+{"type":"text","text":"fixed tie rule. Prove"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\|Q_m(M)-M\\|_2"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\eta_{A,m}:=d\\,2^{-m-1}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"for every \\(d\\times d\\) matrix \\(M\\), and prove"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\|\\widehat A-A\\|_2"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\varepsilon_D(1+\\varepsilon_H)^k"}
+{"type":"text","text":"+d_0[(1+\\varepsilon_H)^k-1]"}
+{"type":"text","text":"+\\varepsilon_E"}
+{"type":"text","text":"+\\eta_{A,m}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Also prove that every rational orthogonal \\(d\\times d\\) matrix is a product of"}
+{"type":"text","text":"at most \\(d\\) rational Householder reflections."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"C4. Precision threshold"}
+{"type":"break"}
+{"type":"text","text":"Assume \\(n,d\\in\\mathbb Z_{>0}\\) and \\(\\varepsilon>0\\). Let \\(\\delta_A\\) be the"}
+{"type":"text","text":"complete C3 error, including"}
+{"type":"text","text":"\\(\\eta_{A,m}\\), and define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\varepsilon_{\\rm step}=\\delta_AS+\\varepsilon_b+\\eta_m."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Prove that"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac n{\\ln2}"}
+{"type":"text","text":"\\left["}
+{"type":"text","text":"\\varepsilon_cS+\\varepsilon_\\gamma"}
+{"type":"text","text":"+\\|c\\|_2"}
+{"type":"text","text":"\\left(e_1+\\frac{\\varepsilon_{\\rm step}}{1-\\rho}\\right)"}
+{"type":"text","text":"\\right]"}
+{"type":"text","text":"\\le\\varepsilon"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"is sufficient for cumulative excess logistic loss at most \\(\\varepsilon\\) on"}
+{"type":"text","text":"every sequence of length \\(n\\). Substitute the C3 expression for \\(\\delta_A\\)."}
+{"type":"text","text":"For nearest dyadic scalar rounding, state and prove explicit dimension-dependent"}
+{"type":"text","text":"bounds in \\(m\\) for vector and matrix approximation errors."}
+{"type":"break"}
+{"type":"text","text":"First assume every stored coefficient and the initial state are obtained by"}
+{"type":"text","text":"nearest-\\(m\\)-dyadic rounding. Substitute the resulting error functions to"}
+{"type":"text","text":"obtain a finite explicit sufficient lower bound on \\(m\\)."}
+{"type":"break"}
+{"type":"text","text":"Then treat the case where \\(e_1\\) or another approximation error is externally"}
+{"type":"text","text":"fixed rather than controlled by \\(m\\). State the explicit feasibility condition"}
+{"type":"text","text":"that the resulting \\(m\\)-independent loss floor is strictly below"}
+{"type":"text","text":"\\(\\varepsilon\\), derive a sufficient lower bound on \\(m\\) when that condition"}
+{"type":"text","text":"holds, and prove that no finite \\(m\\) is guaranteed by this bound when it fails."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"C.4 Strict solution requirement"}
+{"type":"break"}
+{"type":"text","text":"A complete solution must provide:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The stated uniform integer-shadowing theorem and sharpness construction."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The sharp logistic Lipschitz constant and cumulative-loss theorem."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The stated Householder perturbation inequality."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The rational-orthogonal factorization theorem."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The stated explicit precision threshold."}
+{"type":"break"}
+{"type":"text","text":"Numerical simulation of selected recurrences is not a solution."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Problem D: Energy-Ordered Parity Reconstruction"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"D.1 Ordered finite space"}
+{"type":"break"}
+{"type":"text","text":"Let \\(X=\\mathbb F_2^n\\). Let \\(E:X\\to\\mathbb R\\) be supplied by a finite exact"}
+{"type":"text","text":"representation with a decidable exact comparison procedure. Let \\(\\prec_E\\)"}
+{"type":"text","text":"be the total order obtained by increasing energy with lexicographic tie"}
+{"type":"text","text":"breaking. For \\(x\\in X\\), define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"r_E(x)=1+|\\{y\\in X:y\\prec_E x\\}|."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For \\(0\\le k\\le n\\), let \\(H_k:X\\to\\mathbb F_2^k\\) be a nested family of"}
+{"type":"field","key":"linear maps","space":" ","value":"\\(H_0\\) is the zero-row map, the first \\(k\\) rows of \\(H_{k+1}\\)"}
+{"type":"text","text":"coincide with \\(H_k\\), and \\(H_n\\) has rank \\(n\\). For"}
+{"type":"text","text":"\\(s\\in\\mathbb F_2^k\\), define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"D_k(s)=\\min_{\\prec_E}\\{y:H_k(y)=s\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"D.2 Questions"}
+{"type":"break"}
+{"type":"text","text":"Prove all of the following."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"D1. Exact collision characterization"}
+{"type":"break"}
+{"type":"text","text":"Prove"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"D_k(H_kx)=x"}
+{"type":"text","text":"\\quad\\Longleftrightarrow\\quad"}
+{"type":"text","text":"\\ker H_k\\cap\\{y+x:y\\prec_E x\\}=\\varnothing."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Deduce that the minimum successful depth in a fixed nested family is exactly"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\min\\{k:\\ker H_k\\cap\\{y+x:y\\prec_E x\\}=\\varnothing\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"D2. Finite separating maps"}
+{"type":"break"}
+{"type":"text","text":"For fixed \\(E\\) and \\(x\\), put"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"S_x=\\{y+x:y\\prec_E x\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Prove that whenever \\(2^k>|S_x|\\), there exists a linear map"}
+{"type":"text","text":"\\(H:\\mathbb F_2^n\\to\\mathbb F_2^k\\) with"}
+{"type":"text","text":"\\(\\ker H\\cap S_x=\\varnothing\\). Conclude that one may choose"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"k\\le\\min\\{n,\\lceil\\log_2r_E(x)\\rceil+1\\}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and recover \\(x\\) exactly. Give both a probabilistic proof and a deterministic"}
+{"type":"text","text":"finite construction by choosing the lexicographically first successful matrix."}
+{"type":"text","text":"Show how to delete dependent rows and extend its ordered rows to a nested"}
+{"type":"text","text":"full-rank family."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"D3. Structured residual sets"}
+{"type":"break"}
+{"type":"text","text":"For an arbitrary finite \\(B\\subseteq\\mathbb F_2^n\\), including"}
+{"type":"text","text":"\\(B=\\varnothing\\), prove that every coset of \\(\\ker H\\) meets \\(B\\) in at most"}
+{"type":"text","text":"one point if and only if"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\ker H\\cap(B-B)\\subseteq\\{0\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Prove that when \\(B\\ne\\varnothing\\), the inclusion is equivalent to"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\ker H\\cap(B-B)=\\{0\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For an integer \\(r\\in\\{0,\\ldots,n\\}\\), define the Hamming ball"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"B_r=\\{x\\in\\mathbb F_2^n:\\operatorname{wt}(x)\\le r\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Apply this theorem to \\(B_r\\), using"}
+{"type":"text","text":"\\(B_r-B_r=B_{\\min(2r,n)}\\). Prove that uniqueness is equivalent to the kernel"}
+{"type":"text","text":"code having minimum distance greater than \\(2r\\), with the zero code assigned"}
+{"type":"text","text":"infinite minimum distance, and derive"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"2^k\\ge|B_r|."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For \\(m\\in\\mathbb Z_{\\ge0}\\), centers"}
+{"type":"text","text":"\\(p_i\\in\\mathbb F_2^n\\), and radii"}
+{"type":"text","text":"\\(r_i\\in\\{0,\\ldots,n\\}\\), let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"B=\\bigcup_{i=1}^{m}(p_i+B_{r_i}),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"write and prove the exact pairwise-difference condition on \\(\\ker H\\) that is"}
+{"type":"text","text":"necessary and sufficient for unique coset intersection."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"D4. Bounded-search first-hit certificate"}
+{"type":"break"}
+{"type":"text","text":"Let \\(B\\in\\{0,\\ldots,2^n\\}\\), and let"}
+{"type":"text","text":"\\(S_B=(y_1,\\ldots,y_B)\\) be the first \\(B\\) candidates in energy order."}
+{"type":"text","text":"Define the bounded decoder to return the first \\(y_i\\) satisfying \\(H(y_i)=s\\),"}
+{"type":"text","text":"or `FAIL` if none exists."}
+{"type":"break"}
+{"type":"text","text":"When \\(B\\ge1\\), assume a verifier is given \\(H\\), \\(s\\), \\(S_B\\), and a"}
+{"type":"text","text":"claimed pair \\((j,x)\\) with \\(j\\in\\{1,\\ldots,B\\}\\). When \\(B=0\\), the decoder"}
+{"type":"text","text":"returns `FAIL` and no first-hit pair exists."}
+{"type":"text","text":"Prove that the pair is a valid finite first-hit certificate if and only if"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"x=y_j,"}
+{"type":"text","text":"\\qquad H(x)=s,"}
+{"type":"text","text":"\\qquad H(y_i)\\ne s\\quad(1\\le i<j)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Prove that these checks are necessary and sufficient for the bounded decoder to"}
+{"type":"text","text":"return \\(x\\). Define the canonical sequential verifier to evaluate"}
+{"type":"text","text":"\\(H(y_1),\\ldots,H(y_j)\\) in order, stopping at the claimed first hit. Prove"}
+{"type":"text","text":"that this verifier performs exactly \\(j\\) matrix-vector evaluations on a valid"}
+{"type":"text","text":"certificate. Do not claim this count as a lower bound for arbitrary verifiers"}
+{"type":"text","text":"that may preprocess the candidate span or reuse linear dependencies."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"D.3 Strict solution requirement"}
+{"type":"break"}
+{"type":"text","text":"A complete solution must provide:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The exact collision theorem and successful-depth expression."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The separating-map theorem, both existence proofs, and nested extension."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The exact difference-set theorem and its stated applications."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The bounded-search first-hit theorem and the exact canonical sequential"}
+{"type":"text","text":"  verification cost."}
+{"type":"break"}
+{"type":"text","text":"A parity-search implementation or empirical collision table is not a solution."}
+{"type":"break"}
+{"type":"text","text":"---"}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Final independence rule"}
+{"type":"break"}
+{"type":"text","text":"The four problems are logically independent:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Problem A concerns finite variational coding under Kraft's inequality."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Problem B concerns behavioral quotients and ordered graph geometry."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Problem C concerns shadowing and rational matrix approximation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Problem D concerns linear cosets and energy order."}
+{"type":"break"}
+{"type":"text","text":"A solution to one problem may use standard published mathematics but may not"}
+{"type":"text","text":"assume a result requested by another problem in this examination."}
+{"type":"break"}
+{"type":"text","text":"The solver submits only a mathematical manuscript containing definitions,"}
+{"type":"text","text":"lemmas, constructions, proofs, and counterexamples. No other artifact is"}
+{"type":"text","text":"required."}

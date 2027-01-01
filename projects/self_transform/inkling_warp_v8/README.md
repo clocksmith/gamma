@@ -7,13 +7,13 @@ program families and the unchanged model could also score at most
 scored 28/32. Only one of six original errors was fixed by any
 program, and translation already fixed it.
 
-[Table and individual decisions](TABLES.md) · [Reproduce](REPLAY.md) ·
-[Methods](OPERATOR.md) · [Independent recount](development.json) ·
+[Table and individual decisions](TABLES.doc.jsonl) · [Reproduce](REPLAY.doc.jsonl) ·
+[Methods](OPERATOR.doc.jsonl) · [Independent recount](development.json) ·
 [Working manuscript](../manuscript/working.pdf)
 
 ## Why the quality trial is closed
 
-The [protocol](PLAN.md) required 20–60% accuracy on each raw fitting
+The [protocol](PLAN.doc.jsonl) required 20–60% accuracy on each raw fitting
 set. The four results were 8/8, 8/8, 4/8 and 6/8. Only weekday
 deadlines qualified. The separately authored 72 questions and keys
 remain sealed. All reported decisions below are from the developer's
@@ -38,12 +38,12 @@ Translation lost two timely replies on the weekday task. Adding a
 rotation, adding sine, or adding both avoided those losses. The three
 methods made identical decisions and corrected no late replies. Any
 advantage over translation here is shared by the rotation control.
-The [post hoc oracle](ORACLE.md) excludes compositions and new fits.
+The [post hoc oracle](ORACLE.doc.jsonl) excludes compositions and new fits.
 
 The [input direction audit](coverage.json) found that 44 adjacent
 pairs contain 57.42% of the squared input-factor norm on the missing
 information supports. That number is no estimate of achievable gain.
-The [next test](next.md) isolates the cost of column selection by
+The [next test](next.doc.jsonl) isolates the cost of column selection by
 restricting an otherwise identical adapter before testing alternative
 representations on new evidence sufficiency judgments.
 
@@ -72,7 +72,7 @@ lossy. A sequential stack test verifies state, not combined behavior.
 The strict maximum failed on both attempts. In the first study a
 primitive took a median 0.87 ms in dispatch and synchronization, then
 9.12 ms in readback and hashing. Each primitive also had separate host
-service checks around it. The [second attempt](TRANSACTIONS.md) groups
+service checks around it. The [second attempt](TRANSACTIONS.doc.jsonl) groups
 all operations on a pair into a single ordered sequence, with one
 preflight, one commit and one full destination hash. Its outer timer
 includes the final guard but excludes the entry guard. It eliminates

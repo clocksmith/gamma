@@ -1,6 +1,6 @@
 # bits80-bridge-v1: committed dictionaries on the live 80-problem BITS slots
 
-Frozen design: [FREEZE.md](FREEZE.md) (commit `3184e4a41`, before any candidate was evaluated).
+Frozen design: [FREEZE.md](FREEZE.doc.jsonl) (commit `3184e4a41`, before any candidate was evaluated).
 Code: [bridge.py](bridge.py) and [macros.mjs](macros.mjs). Evidence:
 [evidence/results.json](evidence/results.json) has selections, package bytes, per-problem counts,
 categories and dictionary hashes for every candidate. Sources and dictionaries stay private.

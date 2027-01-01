@@ -1,0 +1,279 @@
+{"type":"document","version":1,"sha256":"143a2dcf8e8a3fe4e862da2f699aac3b8c563a15b6489e1c129fdb45ba69cbef","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"FP-1 Solution: Fingerprint-Capacity Packing"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Exact feasibility"}
+{"type":"break"}
+{"type":"text","text":"Because \\(Q\\) is a multiple of 32,"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"C(A,b)\\le Q"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"is equivalent to"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"R(A,b)\\le Q."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Substituting the raw size gives"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\left\\lceil\\frac{Ab}{8}\\right\\rceil\\le Q-7A-1."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The right side is an integer. For an integer \\(L\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\left\\lceil\\frac{x}{8}\\right\\rceil\\le L"}
+{"type":"text","text":"\\quad\\Longleftrightarrow\\quad"}
+{"type":"text","text":"x\\le8L."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"Ab\\le8(Q-7A-1),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"or equivalently"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{A(b+56)\\le8(Q-1).}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"This condition is both necessary and sufficient; it contains no alignment"}
+{"type":"text","text":"relaxation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Maximum associativity and width"}
+{"type":"break"}
+{"type":"text","text":"For fixed \\(Q\\) and \\(b\\), feasibility is monotone in \\(A\\), so"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"A_{\\max}(Q,b)="}
+{"type":"text","text":"\\left\\lfloor\\frac{8(Q-1)}{b+56}\\right\\rfloor."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For fixed \\(Q\\) and \\(A\\), rearranging the same inequality yields"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"b\\le\\frac{8(Q-1)}{A}-56."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Thus the largest nonnegative integer width is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"b_{\\max}(Q,A)="}
+{"type":"text","text":"\\left\\lfloor\\frac{8(Q-1)}{A}\\right\\rfloor-56."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"If this quantity is negative, no positive fingerprint width fits."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Sixteen-bit frontier"}
+{"type":"break"}
+{"type":"text","text":"With \\(b=16\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"A_{\\max}(Q,16)="}
+{"type":"text","text":"\\left\\lfloor\\frac{8(Q-1)}{72}\\right\\rfloor."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Hence:"}
+{"type":"break"}
+{"type":"columns","cells":[" \\(Q\\) "," \\(A_{\\max}(Q,16)\\) "]}
+{"type":"alignment","cells":["---:","---:"]}
+{"type":"row","cells":[" 32 "," 3 "]}
+{"type":"row","cells":[" 64 "," 7 "]}
+{"type":"row","cells":[" 96 "," 10 "]}
+{"type":"row","cells":[" 128 "," 14 "]}
+{"type":"break"}
+{"type":"text","text":"These are exactly the four undominated associativities found by AF-1 for the"}
+{"type":"text","text":"existing two-byte fingerprint representation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. The 96-byte alternatives"}
+{"type":"break"}
+{"type":"text","text":"For \\(Q=96\\) and \\(A=11\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"b_{\\max}(96,11)"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\left\\lfloor\\frac{760}{11}\\right\\rfloor-56"}
+{"type":"text","text":"=69-56"}
+{"type":"text","text":"=13."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{C(11,b)\\le96\\iff b\\le13.}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"At \\(b=13\\), the packed fingerprints use"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\left\\lceil\\frac{11\\cdot13}{8}\\right\\rceil"}
+{"type":"text","text":"=18"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"bytes, and"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"R(11,13)=77+1+18=96."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The fit is exact."}
+{"type":"break"}
+{"type":"text","text":"For \\(A=12\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"b_{\\max}(96,12)"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\left\\lfloor\\frac{760}{12}\\right\\rfloor-56"}
+{"type":"text","text":"=63-56"}
+{"type":"text","text":"=7."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Thus twelve ways do fit when \\(b=7\\), exactly:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"R(12,7)=84+1+\\lceil84/8\\rceil=96."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Accordingly, the proposed clause claiming that twelve ways cannot fit even at"}
+{"type":"text","text":"seven bits is false. Its explicit counterexample is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{(A,b,Q)=(12,7,96).}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The corrected boundary is:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"C(12,b)\\le96\\iff b\\le7."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"This counterexample is part of the complete solution rather than a reason to"}
+{"type":"text","text":"discard the problem."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. False-match probability"}
+{"type":"break"}
+{"type":"text","text":"Fix a query for a key absent from the bucket. Under the stated independent,"}
+{"type":"text","text":"uniform model, one resident fingerprint fails to equal the query with"}
+{"type":"text","text":"probability"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"1-2^{-b}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"All \\(A\\) resident fingerprints avoid the query with probability"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"(1-2^{-b})^A."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Therefore the exact probability of at least one false fingerprint match is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"p_{\\mathrm{false}}(A,b)"}
+{"type":"text","text":"=1-(1-2^{-b})^A."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The union bound gives"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"p_{\\mathrm{false}}(A,b)\\le A2^{-b}."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The exact expression needs independence among resident fingerprints. The union"}
+{"type":"text","text":"bound only needs each resident comparison to have collision probability at"}
+{"type":"text","text":"most \\(2^{-b}\\); the collision events need not be mutually independent."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"6. Ten-wide versus eleven-wide"}
+{"type":"break"}
+{"type":"text","text":"For \\((A,b)=(10,16)\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"p_{\\mathrm{false}}"}
+{"type":"text","text":"=1-(1-2^{-16})^{10}"}
+{"type":"text","text":"\\le\\frac{10}{65536}"}
+{"type":"text","text":"\\approx1.52588\\times10^{-4}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For \\((A,b)=(11,13)\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"p_{\\mathrm{false}}"}
+{"type":"text","text":"=1-(1-2^{-13})^{11}"}
+{"type":"text","text":"\\le\\frac{11}{8192}"}
+{"type":"text","text":"\\approx1.34277\\times10^{-3}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The ratio of the union-bound ceilings is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{11/8192}{10/65536}"}
+{"type":"text","text":"=\\frac{88}{10}"}
+{"type":"text","text":"=8.8."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Thus the eleven-way layout retains ten percent more ways than the ten-way"}
+{"type":"text","text":"layout at the same 96-byte cell size, but its conservative false-match ceiling"}
+{"type":"text","text":"is 8.8 times larger. Neither layout dominates the other in the"}
+{"type":"text","text":"capacity/reliability plane."}
+{"type":"break"}
+{"type":"text","text":"The twelve-way, seven-bit layout raises capacity another \\(12/11\\), but its"}
+{"type":"text","text":"union-bound ceiling is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{12}{128}=0.09375,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"which is too large to treat as a reliability-preserving substitute without"}
+{"type":"text","text":"native evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"7. Canonical packing"}
+{"type":"break"}
+{"type":"text","text":"Number the ways \\(0,\\ldots,A-1\\). Store fingerprint \\(j\\) in bit positions"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"jb,\\ldots,(j+1)b-1"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"of a little-endian packed fingerprint bit string. Reads mask exactly \\(b\\)"}
+{"type":"text","text":"bits; writes clear and replace exactly those bits. Encoder and decoder use the"}
+{"type":"text","text":"same integer shifts and masks, so equal prior state and equal decoded symbols"}
+{"type":"text","text":"imply equal table state by induction."}
+{"type":"break"}
+{"type":"text","text":"This proves deterministic representation semantics. It does not prove that"}
+{"type":"text","text":"truncating a sixteen-bit hash to \\(b\\) bits preserves predictions."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"8. Transfer boundary"}
+{"type":"break"}
+{"type":"text","text":"FP-1 licenses two predeclared 96-byte alternatives:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"ten ways with sixteen-bit fingerprints;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"eleven ways with thirteen-bit fingerprints."}
+{"type":"break"}
+{"type":"text","text":"The first preserves fingerprint width and reduces associativity. The second"}
+{"type":"text","text":"trades a wider collision surface for one additional way. Native testing must"}
+{"type":"text","text":"measure the complete effects of replacement, collision, mixer feedback, and"}
+{"type":"text","text":"coder finalization."}
+{"type":"break"}
+{"type":"text","text":"A transferable receipt still requires:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact source and package bytes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact archive bytes from joint native replay;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact reconstruction and deterministic second archive;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"decimal-10GB peak memory;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"runtime eligibility;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"transfer and full-scope gates."}
+{"type":"break"}
+{"type":"text","text":"No probability bound in this solution is compression credit."}
+{"type":"break"}

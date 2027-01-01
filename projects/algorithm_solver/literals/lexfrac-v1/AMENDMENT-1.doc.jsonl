@@ -1,0 +1,33 @@
+{"type":"document","version":1,"sha256":"894906737070c634ad6faf8ceaf6c65ceec970c6deadf93b9fa106bbd5c26193","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Amendment 1, 2026-10-24: disclosed pre-launch evidence stand-in (before launch)"}
+{"type":"break"}
+{"type":"text","text":"Nothing has launched. After the freeze commit `9276c3174`, evidence.py was run once end to end on a stand-in."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**What it was.** Two arms, each carrying item 43's unchanged sealed dictionary, plus a one-line synthetic"}
+{"type":"text","text":"  `moves.jsonl`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**What it measured.** It only re-measured item 43's existing results and did no search. It reproduced fit N"}
+{"type":"text","text":"  24,074, fit C 12,003 and dev-val 8,285."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**What it exercised.** The character-count reconciliation, the M·N + C objective reconciliation, the prediction"}
+{"type":"text","text":"  output, and a record-time binding to item 43's evidence. The binding resolved, with no eligible replacement."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Receipt.** `lexfrac/standin-prefreeze/results.json`, SHA-256 `215d378d…`."}
+{"type":"break"}
+{"type":"text","text":"FREEZE.md's \"no corpus search\" remains true. This stand-in is disclosed because it re-measured consumed data. No"}
+{"type":"text","text":"code, arm, budget, prediction or rule changes. This file is added to the contract."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. A fixed universe order for dictionary IDs (codex review, LOG 01:18Z)"}
+{"type":"break"}
+{"type":"text","text":"The frozen runner built each trial as `fixed + chosen`. An incumbent entry that was freed and then reselected"}
+{"type":"text","text":"therefore moved to the end. The same selected word set could then get different IDs, and through canonical ID"}
+{"type":"text","text":"tie-breaking, a different canonical C. That did not implement the fixed order agreed in LOG 01:09Z."}
+{"type":"break"}
+{"type":"text","text":"Now a **fixed universe order** is built once: item 43's actual seed order, followed by the sorted non-seed fit-pool"}
+{"type":"text","text":"entries. Every trial in **both** arms is serialized as its selected subset in that order (`run.ordered`). Relative"}
+{"type":"text","text":"canonical ties are therefore preserved across moves, including for removed and reintroduced entries. The seed"}
+{"type":"text","text":"serializes to itself, which is asserted."}
+{"type":"break"}
+{"type":"field","key":"A synthetic regression test shows the hazard","space":" ","value":"the same set in two orders gives different canonical C, while"}
+{"type":"text","text":"`ordered` serializes both identically. It also checks that new entries follow the seed entries in sorted order, and"}
+{"type":"text","text":"that an entry outside the universe is rejected. 10 of 10 tests pass."}
+{"type":"break"}
+{"type":"text","text":"This changes canonical identity, not the optimization objective. No corpus run followed it. The stand-in in item 1"}
+{"type":"text","text":"predates this change. The stand-in carried the unchanged seed, which `ordered` serializes to itself, so its"}
+{"type":"text","text":"re-measurement is unaffected."}

@@ -1,0 +1,81 @@
+{"type":"document","version":1,"sha256":"a0d3f75374aa5c13737c7b8c4843dfaf8837e2692b233b0aa0806141548bdbf0","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Independent Problem MC-1: Finite Monotone Bernoulli Calibration"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"`FROZEN RESEARCH PROBLEM`"}
+{"type":"field","key":"Version","space":" ","value":"`MC-1`"}
+{"type":"break"}
+{"type":"text","text":"This problem is mathematically independent of the Atlas-Clockwork problems."}
+{"type":"text","text":"Its application is frozen separately and does not affect the theorem."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Definitions"}
+{"type":"break"}
+{"type":"text","text":"Let \\(m\\ge1\\). For ordered cells \\(i=1,\\ldots,m\\), let"}
+{"type":"text","text":"\\(a_i,b_i\\in\\mathbb Z_{\\ge0}\\), not both zero, count observed zeros and ones."}
+{"type":"text","text":"For \\(p\\in[0,1]\\), define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\ell_i(p)=-a_i\\log_2(1-p)-b_i\\log_2p,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"using the standard extended-real conventions at zero and one."}
+{"type":"break"}
+{"type":"text","text":"A monotone calibration is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"0\\le p_1\\le\\cdots\\le p_m\\le1."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Its loss is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"L(p_1,\\ldots,p_m)=\\sum_{i=1}^m\\ell_i(p_i)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For a nonempty interval \\(I\\), write"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"A_I=\\sum_{i\\in I}a_i,\\qquad"}
+{"type":"text","text":"B_I=\\sum_{i\\in I}b_i,\\qquad"}
+{"type":"text","text":"\\mu_I=\\frac{B_I}{A_I+B_I}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"text","text":"Prove all of the following."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"An optimizer exists."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"There is a unique vector of fitted probabilities, although its partition"}
+{"type":"text","text":"   into adjacent equal-valued blocks need not be unique before equal blocks are"}
+{"type":"text","text":"   merged."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"The canonical coarsest optimizer is obtained by pool-adjacent-violators:"}
+{"type":"text","text":"   begin with singleton blocks and repeatedly merge adjacent blocks whenever"}
+{"type":"text","text":"   the left empirical mean is at least the right empirical mean."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Every final block \\(I\\) receives probability \\(\\mu_I\\), and final block"}
+{"type":"text","text":"   means are strictly increasing."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"The result is independent of the order in which violating adjacent pairs"}
+{"type":"text","text":"   are merged."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Give a finite certificate consisting of the final contiguous blocks, their"}
+{"type":"text","text":"   counts, and fitted probabilities, and give necessary and sufficient local"}
+{"type":"text","text":"   checks for optimality."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Let"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   Q_M=\\{1/M,2/M,\\ldots,(M-1)/M\\}."}
+{"type":"text","text":"   \\]"}
+{"type":"text","text":"   Replacing each final block mean by its smallest loss-minimizing member of"}
+{"type":"text","text":"   \\(Q_M\\) preserves monotonicity. Prove this claim and characterize the"}
+{"type":"text","text":"   minimizing grid point by comparing the two grid points adjacent to"}
+{"type":"text","text":"   \\(M\\mu_I\\), with endpoint clipping."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"If consecutive fitted blocks acquire the same grid probability, prove that"}
+{"type":"text","text":"   merging them preserves both monotonicity and quantized loss."}
+{"type":"break"}
+{"type":"text","text":"No numerical fitting or implementation is a solution."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen application gate"}
+{"type":"break"}
+{"type":"text","text":"The application uses exactly 256 ordered bins of the parent q16 probability."}
+{"type":"text","text":"It trains the canonical coarsest fit on the first half of an exact native trace,"}
+{"type":"text","text":"quantizes to \\(Q_{65536}\\), freezes the table, and range-codes the second half."}
+{"type":"text","text":"The table is charged three bytes per final block. The mechanism is promoted"}
+{"type":"text","text":"only if net savings are at least 2,000 bytes per million raw bytes. Otherwise"}
+{"type":"text","text":"global monotone recalibration is retired without alternate bin counts,"}
+{"type":"text","text":"regularizers, or table budgets."}

@@ -1,6 +1,6 @@
 # Tail search: alphabet and all-position proposals
 
-[Freeze](FREEZE.md) pushed as `4a409954b`; [review and run receipt](REVIEW.md). [Evidence](evidence/results.json) contains counts, IDs and hashes. Private source strings, dictionaries and sequences are excluded.
+[Freeze](FREEZE.doc.jsonl) pushed as `4a409954b`; [review and run receipt](REVIEW.doc.jsonl). [Evidence](evidence/results.json) contains counts, IDs and hashes. Private source strings, dictionaries and sequences are excluded.
 
 Development-ready selection: **none**. Readiness is only for a separately proposed confirmation. M1 qualification, unseen generalization and deployment are not established.
 

@@ -1,0 +1,76 @@
+{"type":"document","version":1,"sha256":"bdabbcabfa70853f5f69e972bc0783409f375a1df814372f009218c68295db17","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"style150-v1: frozen design"}
+{"type":"break"}
+{"type":"text","text":"Owner-approved source-rewriting experiment on the first 150 development problems"}
+{"type":"text","text":"([MILESTONES.md](../MILESTONES.md#owner-decision-2026-10-22), goal v2:2b). [contract.json](contract.json)"}
+{"type":"text","text":"pins every input by SHA-256 and states every budget, seed, rule and prediction. It was"}
+{"type":"text","text":"committed before any rewrite was written and before any arm ran. Results go in a separate commit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Hypothesis"}
+{"type":"break"}
+{"type":"text","text":"The current 150 sources mix equivalent phrasings (`i+=1` and `i++`, `const` and `let`, object"}
+{"type":"text","text":"maps and `Map`), so few long strings recur and the best 256-entry dictionary averages about"}
+{"type":"text","text":"3 bytes per selection (12,337 selections, 58% single-character). Rewriting every program to"}
+{"type":"text","text":"one shared style ([STYLE.md](STYLE.md)) should make whole statements recur across problems,"}
+{"type":"text","text":"so a dictionary covers more text per selection."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Treatment"}
+{"type":"break"}
+{"type":"text","text":"One rewrite per problem, written by rewriter agents from the original, the best existing"}
+{"type":"text","text":"compact variant and the statement, following STYLE.md. Rewriters see no dictionary, encoding"}
+{"type":"text","text":"or measurement output. Each rewrite must keep the algorithm and its asymptotic cost, and"}
+{"type":"text","text":"must pass every corpus case with the unchanged oracle and strict parity with the original's"}
+{"type":"field","key":"recorded observation","space":" ","value":"result, type, arguments after the call, and alias edges. Rewriters may"}
+{"type":"text","text":"run at most 8 parity checks per problem, then submit once. A failing rewrite is recorded and"}
+{"type":"text","text":"not replaced."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs fixed before the treatment"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Cases: the corpus independent cases for all 363 admitted problems, rebuilt uniformly by"}
+{"type":"text","text":"  [admission500-v1/population.py](../admission500-v1/population.py); all 363 originals pass"}
+{"type":"text","text":"  34,309 of 34,309."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Existing pool: of the 1,006 scale150 alternatives, 998 pass those cases with strict parity"}
+{"type":"text","text":"  ([evidence/pool-requalification.json](evidence/pool-requalification.json)). The 8 failures"}
+{"type":"text","text":"  (`legacy-shared` variants of 169 and 961) are excluded from every arm."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Starting dictionaries D0: scale150-refine token-input 128 and 256."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Held-out split: sha256(`style150-v1-heldout` + id), lowest 30 held out."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms (each at 128/7 and 256/8)"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Sources "," Dictionary "," Isolates "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" A "," existing pool S1 "," D0 fixed "," exact-parse control "]}
+{"type":"row","cells":[" A0 "," originals only "," D0 fixed "," one fixed source per problem "]}
+{"type":"row","cells":[" B "," S1 + rewrites "," D0 fixed "," source-only effect "]}
+{"type":"row","cells":[" C "," S1 "," search from D0 "," dictionary-only effect "]}
+{"type":"row","cells":[" D "," S1 + rewrites "," search from D0 "," joint effect "]}
+{"type":"row","cells":[" E "," rewrites only (original if a rewrite failed) "," search from D0 "," the style alone "]}
+{"type":"row","cells":[" CH, DH "," as C, D "," fitted on the 120 training problems from the fallback alphabet, then fixed "," held-out 30 "]}
+{"type":"break"}
+{"type":"text","text":"Search is matched80-v3's exact local search: deletion harm, 96 hybrid additions (3/4 joint-v1"}
+{"type":"text","text":"span order, 1/4 STYLE.md designed forms), 500 swaps and 150 double swaps per round, best exact"}
+{"type":"text","text":"move accepted. The same neighborhood and a 100,000-trial cap per search arm (4-hour safety"}
+{"type":"text","text":"limit) apply to every search arm. Every packet is decoded independently through the canonical"}
+{"type":"text","text":"codec to a qualified source hash."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"P1: at 256 entries, D uses at least 10% fewer selections than C."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"P2: at 256 entries, D's single-character selection fraction is at least 10 points below C's."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"P3: at 256 entries, E uses no more selections than C."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"P4: at 128 entries, D uses fewer selections than C."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"P5: on the held-out 30 at 256 entries, DH uses at least 10% fewer selections than CH."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"P6: at least 120 of the 150 rewrites qualify."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Disclosure"}
+{"type":"break"}
+{"type":"text","text":"Before freezing, the runner was smoke-tested end to end with a 300-trial cap and no rewrites,"}
+{"type":"text","text":"to check plumbing and timing (about 40 ms per exact trial on Jupiter). Arm A reproduced"}
+{"type":"text","text":"scale150-refine exactly (20,155 and 12,337 selections; 25,532 and 22,296 package bytes). Those"}
+{"type":"text","text":"smoke outputs are not results and were discarded. Only the trial cap was set after that run."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Not claimed"}
+{"type":"break"}
+{"type":"field","key":"M1 is not measured here","space":" ","value":"150 is not the frozen 500. Nothing here is autonomous assembly or"}
+{"type":"text","text":"unseen solving. A BITS candidate would still need [BITS_PROMOTION.md](../BITS_PROMOTION.md) on"}
+{"type":"text","text":"its own cohort slot."}

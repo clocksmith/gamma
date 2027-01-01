@@ -1,6 +1,6 @@
 # tailcap-v1: tail-weighted nonregression repair from the current best (board item 48)
 
-[Freeze](FREEZE.md) `e14f90abf`, [amendment 1](AMENDMENT-1.md) `39595d6a6` and `f8ab9ec5a` (codex-approved). The run
+[Freeze](FREEZE.doc.jsonl) `e14f90abf`, [amendment 1](AMENDMENT-1.doc.jsonl) `39595d6a6` and `f8ab9ec5a` (codex-approved). The run
 started at 01:05Z on cores 10 and 11, one per arm. Each arm used its 3,000 s LNS budget, and both exited 0.
 
 [evidence.py](evidence.py):

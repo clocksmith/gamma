@@ -1,0 +1,54 @@
+{"type":"document","version":1,"sha256":"b39d2ff946dd4f506bfc91e849f1702078a9f95c93883a4f8ec747f026ed5d46","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Literal Migration Compression"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Status"}
+{"type":"break"}
+{"type":"text","text":"`LMC-1` is an independent finite-object problem. It asks when moving a fixed"}
+{"type":"text","text":"runtime literal from wrapper source into an already compressed immutable"}
+{"type":"text","text":"closure reduces complete package size without changing execution."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Definitions"}
+{"type":"break"}
+{"type":"text","text":"Let \\(A=((p_1,x_1),\\ldots,(p_m,x_m))\\) be an ordered finite path-payload"}
+{"type":"text","text":"closure and let \\(C\\) be a deterministic injective codec on serialized"}
+{"type":"text","text":"closures. A deterministic wrapper \\(W\\) contains a literal byte string \\(L\\)"}
+{"type":"text","text":"and:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"decodes \\(C(A)\\);"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"extracts \\(A\\) below a fresh private root;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"uses \\(L\\) as one labeled argument in a deterministic build or run;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"returns only the resulting output bytes."}
+{"type":"break"}
+{"type":"text","text":"Choose a fresh safe path \\(p_*\\) and define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"A'=A\\mathbin{\\|}(p_*,L)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Construct \\(W'\\) by removing the source literal \\(L\\), decoding \\(C(A')\\), and"}
+{"type":"text","text":"reading the bytes at \\(p_*\\) at the point where \\(W\\) used \\(L\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"State sufficient path-safety and freshness conditions for \\(p_*\\)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Prove exact recovery of \\(A'\\) from \\(C(A')\\)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Construct a path-alpha bisimulation between \\(W\\) and \\(W'\\) when the read"}
+{"type":"text","text":"   literal equals \\(L\\) and every other effective transition label agrees."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Derive the exact complete-package change"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   (|W'|+|C(A')|)-(|W|+|C(A)|)."}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Prove that migration is beneficial if and only if the wrapper reduction"}
+{"type":"text","text":"   exceeds the compressed-closure increase."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Give a finite certificate for a frozen instance and distinguish package"}
+{"type":"text","text":"   identity from native codec evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen intended instance"}
+{"type":"break"}
+{"type":"text","text":"The source wrapper is the `4303`-byte FCF/BPDQ B2 wrapper. \\(L\\) is its fixed"}
+{"type":"text","text":"C++ build-flag string and \\(p_*\\) is `cmix21/.gamma_lflags`. The existing"}
+{"type":"text","text":"raw-LZMA2 closure payload is `269306` bytes. No score credit follows without"}
+{"type":"text","text":"restored executable/dictionary identity and a native archive gate."}
+{"type":"break"}

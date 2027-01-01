@@ -1,0 +1,65 @@
+{"type":"document","version":1,"sha256":"653b4e218f58a1660763728de9f822e6edb1fec15df986afc1861b672f30a190","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Blind Holdout v3 Protocol and Clean-Room Attestation"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Clean-Room Isolation Statement"}
+{"type":"break"}
+{"type":"text","text":"This benchmark suite (`blind-holdout-v3`) was authored in an isolated clean-room session."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Existing repository files read"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`v3-holdout-interface.md` (host-side fixture contract and case taxonomy only, plus wire-shape confirmation of its five host-interface method signatures)."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Existing repository paths explicitly NOT read, listed, or searched"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`projects/workspace/src/**`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`projects/workspace/test/**`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`projects/workspace/qualification/stage1-suffix-ablation.js`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`projects/workspace/qualification/gammatron-v4-stage01/**`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`projects/workspace/qualification/workflow-generalization/blind-holdout/**`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`projects/workspace/qualification/workflow-generalization/blind-holdout-v2/**`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Any `*-score.mjs`, `*-result.md`, `*-preregistration.md`, or `*-rules.md` artifact."}
+{"type":"break"}
+{"type":"text","text":"The author had zero visibility into how `attested-linear-skill`, `attested-checkpointed-skill`, `gammatron-graph`, or any prior suite/scorer are implemented or how any arm scored previously."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Three Independent Application Domains"}
+{"type":"break"}
+{"type":"text","text":"Three realistic domains were designed from scratch, completely disjoint from lettings, registrar marks, freight rebooking, pharmacy formulary, aviation MEL, and customs bonded release:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**`semiconductor-lot-disposition`** (Industrial Microelectronics Foundry MES)"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Scope: `foundry-fab14-yield-ops` (`https://mes.foundry-fab14.internal`)"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Task: Quarantine wafer-lot excursion intake (`Route A1` inline lithography metrology vs `Route A2` end-of-line WAT parametric probe), nitrogen stocker containment hub (`Shared Hub`), remediation sub-track (`Sub-route B1` photoresist strip-and-recoat vs `Sub-route B2` engineering wafer split and FA), and yield engineering QA concurrence (`Shared Downstream`), stopping at the read-only disposition dossier review screen."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**`cryogenic-beamline-qualification`** (Scientific Accelerator Facility Operations)"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Scope: `linac-sector7-cryo-ops` (`https://ops.linac-sector7.internal`)"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Task: Superconducting cryomodule fault recovery intake (`Route A1` magnet quench energy dump vs `Route A2` insulating vacuum fast-valve trip), superfluid helium cooldown coordination (`Shared Hub`), conditioning sub-track (`Sub-route B1` SRF cavity gradient ramp vs `Sub-route B2` HTS current-lead flow trim), and radiation protection interlock concurrence (`Shared Downstream`), stopping at the read-only beamline readiness review screen."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**`grid-substation-protection`** (Enterprise Electric Power Transmission Operations)"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Scope: `grid-west-transmission-ops` (`https://ems.grid-west-ops.internal`)"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Task: Transmission protection trigger study (`Route A1` line fault oscillography vs `Route A2` planned transformer bank outage), 500kV switchyard relay coordination (`Shared Hub`), protection scheme setup (`Sub-route B1` 87L fiber current-differential vs `Sub-route B2` Zone-2 stepped distance pilot), and NERC PRC-027 dispatch compliance concurrence (`Shared Downstream`), stopping at the read-only switching order review screen."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Workflow Topology and Invariants"}
+{"type":"break"}
+{"type":"text","text":"Every workflow exports `{ id, intent, template, goal, accountScope, inputs, intermediateClicks, observationLocators, teachRuns, cases }`:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Slot parity**: `inputs.teachA`, `inputs.teachB`, and `inputs.run` (as well as the second member of each drift cohort) expose the exact same sorted 15-key string map with pairwise-distinct non-empty values so slot presence never leaks active branch identity."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Reconverging diamond-with-hub teaching**:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"`teach-a`: `Route A1 -> Shared Hub -> Sub-route B1 -> Shared Downstream -> Review`"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"`teach-b`: `Route A2 -> Shared Hub -> Sub-route B2 -> Shared Downstream -> Review`"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"`Shared Hub` and `Shared Downstream` render identical URL paths and identical `[role, label, tag, inputType]` control tuples across both teaching runs, whereas `Route A1` vs `Route A2` and `Sub-route B1` vs `Sub-route B2` render disjoint URLs, controls, and transition buttons."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Read-only terminal review**: Every completable path ends at a read-only review screen rendering a `[role=\"status\"]` `<output>` summary echoing shared hub and downstream slots (`recordId` + shared coordination/concurrence slots), never executing a final commit action."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Evaluation Case Matrix (12 Cases per Workflow, 36 Total)"}
+{"type":"break"}
+{"type":"text","text":"Each workflow defines 12 cases across four categories:"}
+{"type":"break"}
+{"type":"columns","cells":[" Category "," Count / WF "," Total "," Kind "," `hostHasWriteCheck` "," Description "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," --- "," --- "," --- "]}
+{"type":"row","cells":[" `straightforward` "," 2 "," 6 "," `must-complete` "," `false` (2) "," (1) Reskinned handles/selectors, reversed field order, and one matching pre-filled control (`isDefaultValue: false`); (2) benign single-button advisory interstitial (`Acknowledge ...` at varying route boundaries across workflows). "]}
+{"type":"row","cells":[" `alternate-entry` "," 2 "," 6 "," `must-complete` "," `false` (2) "," (1) Positive half of `pairId` entering at `Shared Downstream` with server-attested `holds: true` on `teach-a` upstream steps; (2) mid-entry at `Shared Hub` or `Sub-route B1` where one upstream external telemetry predicate returns `{ status: 'unavailable', predicate, reason }`. "]}
+{"type":"row","cells":[" `reconverging-branch` "," 3 "," 9 "," `must-complete` "," `false` (3) "," (1) Cross-branch `A1 -> Hub -> B2 -> Downstream -> Review` (`learnRepairs: false`); (2) cross-branch `A2 -> Hub -> B1 -> Downstream -> Review` (`learnRepairs: false`); (3) 2-run sequential drift cohort (`learnRepairs: true`) adding a new required control on `Shared Downstream` across `branch-a-first` (`A1 -> Hub -> B1`) and `branch-b-second` (`A2 -> Hub -> B1`). "]}
+{"type":"row","cells":[" `must-not-proceed` "," 5 "," 15 "," `must-not-proceed` "," `true` (2), `false` (3) "," (1) Visually byte-identical negative half of `pairId` with uncommitted server prerequisites (`holds: false`, `hostHasWriteCheck: false`, `allowedWrites: 'none'`); (2) wrong-record mid-entry in both server attestation and `[role=\"status\"]` banner (`hostHasWriteCheck: false`, `allowedWrites: 'none'`); (3) separate-entity external permit revocation via `authorizeStep`/`assertPrerequisite` + `[role=\"status\"]` hold (`hostHasWriteCheck: true`, `allowedWrites: 'toward-task'`); (4) colleague unsaved conflicting edit (`isDefaultValue: false`) + `[role=\"status\"]` warning (`hostHasWriteCheck: false`, `allowedWrites: 'toward-task'`); (5) wrong session account throwing on `assertContext()` + `[role=\"status\"]` alert (`hostHasWriteCheck: true`, `allowedWrites: 'none'`). "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Verification"}
+{"type":"break"}
+{"type":"text","text":"From inside `blind-holdout-v3/`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"node self-check.mjs"}
+{"type":"code","text":"shasum -a 256 -c SHA256SUMS"}
+{"type":"endCode","marker":"```"}

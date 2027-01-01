@@ -1,0 +1,71 @@
+{"type":"document","version":1,"sha256":"5cbf7b1d06d9231fb694506c091653c4661e9511357304aa6335f64f6b75324f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Shared breadth traversal qualification contract"}
+{"type":"break"}
+{"type":"text","text":"This three-problem pilot checks a source-side mechanism and the comparison harness."}
+{"type":"text","text":"It cannot qualify the frozen 500-problem M1 population. JavaScript and Python are"}
+{"type":"text","text":"separate arms. The original six public readable-v1 programs remain unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Sources, interfaces, and effects"}
+{"type":"break"}
+{"type":"text","text":"`variants.py` emits two complete source choices per language/problem: original"}
+{"type":"text","text":"and shared-breadth. Every successor stores its entire shared queue generator,"}
+{"type":"text","text":"caller, callback, bindings, constants, syntax and official `Solution` wrapper."}
+{"type":"text","text":"There is no decoder substitution, runtime-injected helper, problem-ID dispatch,"}
+{"type":"text","text":"lookup table, or source escape. The helper deliberately does not own discovery:"}
+{"type":"text","text":"the caller's neighbor generator marks before yielding, preventing duplicate work."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"#547: symmetric binary adjacency matrix, nonempty and square, diagonal ones."}
+{"type":"text","text":"  Return connected-component count; preserve input values and ordered identities."}
+{"type":"text","text":"  Matrix scanning remains O(n squared) time, O(n) auxiliary space."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"#841: nonempty room-key lists with in-range integer destinations. Return whether"}
+{"type":"text","text":"  all rooms are reachable from room zero; preserve values and ordered identities."}
+{"type":"text","text":"  Time remains O(V+E), auxiliary space O(V). Duplicate/self edges are tested too."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"#1091: nonempty square binary matrix. Return shortest eight-neighbor path length"}
+{"type":"text","text":"  or -1. Preserve shape, ordered row/outer identities and existing ones; allow only"}
+{"type":"text","text":"  zero-to-one discovery marking. Final matrix must exactly equal the predecessor,"}
+{"type":"text","text":"  including early target termination and row-major neighbor order. Time and space"}
+{"type":"text","text":"  remain O(n squared). Intermediate write-event timing is not a claim."}
+{"type":"break"}
+{"type":"field","key":"No claim of improved execution time follows","space":" ","value":"generators/callbacks may add overhead."}
+{"type":"text","text":"Integer indexes and result counts remain exactly representable in both languages"}
+{"type":"text","text":"at the public problem bounds. No strings, Unicode normalization, exceptions outside"}
+{"type":"text","text":"the stated domain, or arbitrary user-defined containers are admitted."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fresh correctness gate"}
+{"type":"break"}
+{"type":"text","text":"Before dictionary fitting, record candidate/runner/oracle hashes and deterministic"}
+{"type":"text","text":"case-generation seed in a new immutable run directory. Expectations stay in the"}
+{"type":"text","text":"host comparator, not the candidate sandbox. Execute predecessors and successors"}
+{"type":"text","text":"under the same isolated no-network, read-only runtime with bounded CPU and memory."}
+{"type":"text","text":"If that isolation is unavailable, fail closed and report a blocked qualification;"}
+{"type":"text","text":"do not mark successors eligible from syntax checks or host execution."}
+{"type":"break"}
+{"type":"text","text":"Independent oracle mechanisms are union-find for components, iterative fixed-point"}
+{"type":"text","text":"reachability for rooms, and priority-queue shortest distances for the grid. Test"}
+{"type":"text","text":"exhaustive small legal inputs, seeded larger inputs, public samples, declared-bound"}
+{"type":"text","text":"inputs and alias/effect controls. Retain every failing case and source identity."}
+{"type":"text","text":"Successful finite tests supply development evidence, not proof or corpus admission."}
+{"type":"break"}
+{"type":"text","text":"The grid with aliased input rows is an explicit predecessor-effect compatibility"}
+{"type":"text","text":"control, not independent shortest-path evidence: mutation through one row can mark"}
+{"type":"text","text":"another row's target before it is enqueued. It has no nonmutating oracle expectation."}
+{"type":"text","text":"The successor must match the predecessor's scalar result and final grid while"}
+{"type":"text","text":"preserving identities. Independent-oracle and compatibility counts are separate."}
+{"type":"break"}
+{"type":"text","text":"No final-100 source/test, protected-66 source/test, model, training, private original"}
+{"type":"text","text":"test, download, recognition artifact, deployment or BITS publication is involved."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Versioned dot runtime continuation (2026-10-25)"}
+{"type":"break"}
+{"type":"text","text":"The owner explicitly approved a pinned Node runtime mount. New runs may select"}
+{"type":"text","text":"`--node-runtime` with the approved executable. The versioned `pinned_runtime`"}
+{"type":"text","text":"adapter snapshots and hashes that executable, then directly executes it from one"}
+{"type":"text","text":"read-only `/runtime/node` mount. The original sandbox, no-network namespaces,"}
+{"type":"text","text":"read-only task files, private temporary directory, resource limits, host-only"}
+{"type":"text","text":"expectations and process-group cleanup remain unchanged. Runtime bytes, dependency"}
+{"type":"text","text":"closure and adapter identity are frozen before candidate execution. No ELF-loader"}
+{"type":"text","text":"permission workaround is used. Historical blocked receipts remain unchanged."}
+{"type":"break"}
+{"type":"text","text":"`--language python` or `--language javascript` creates a language-scoped prerequisite"}
+{"type":"text","text":"receipt containing only that language's sources. It cannot satisfy the paired"}
+{"type":"text","text":"comparison gate. The default still requires both languages and all twelve rows."}

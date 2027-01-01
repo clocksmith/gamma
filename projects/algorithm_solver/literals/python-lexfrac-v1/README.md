@@ -1,6 +1,6 @@
 # python-lexfrac-v1: fraction-aware w8 continuation and smaller-k w7 on the Python panel (board item 67, T4)
 
-[Freeze](FREEZE.md) `acf686d0d` and [amendment 1](AMENDMENT-1.md) (codex-approved). The run started at 04:26Z on cores
+[Freeze](FREEZE.doc.jsonl) `acf686d0d` and [amendment 1](AMENDMENT-1.doc.jsonl) (codex-approved). The run started at 04:26Z on cores
 8, 9 and 10, one per arm. Each arm used its 900 s LNS budget, and all exited 0.
 
 [evidence.py](evidence.py):

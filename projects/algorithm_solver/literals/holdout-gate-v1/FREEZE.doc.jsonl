@@ -1,0 +1,126 @@
+{"type":"document","version":1,"sha256":"6a762334f62e7e7bc7b579e2e9ccd75ab3c8751f6593bb84c12110e678c7f6ee","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"holdout-gate-v1: gating fit-only repair on a held-aside fit subset (board item 75, T1/T3)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Three of the last four repair items gained on fit and lost on validation:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Item 72 (JS, `f6194beae`).** Capped repair from item 51 lowered fit selections by 16–22 with no fit program worse."}
+{"type":"text","text":"  Dev-val went from 8,283 to 8,286–8,290, with the median 62.5 → 63.5 and 2 programs worse."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Item 74 (Python, `98597484f`).** Relaxed caps lowered fit further, and validation got worse in every arm."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Item 73** found nothing at all."}
+{"type":"break"}
+{"type":"text","text":"The caps protect only the programs inside the model. A move can delete an entry that unseen programs relied on."}
+{"type":"break"}
+{"type":"text","text":"This stage asks whether that regression can be **detected without validation**. The 300 fit programs are split once"}
+{"type":"text","text":"into 240 **search** programs, which the model sees, and 60 **gate** programs, which it never sees. A search-improving"}
+{"type":"text","text":"move is accepted only if the gate subset does not get worse. The comparison is against the same search without the"}
+{"type":"text","text":"gate. The design is claude's. Codex is out until 2026-10-30, and a Claude subagent reviews in its place."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Seed.** Item 51's selected flat dictionary (`75ff15af…`), with item 51's universe order: item 43's order first"}
+{"type":"text","text":"  (`f53db5b5…`), then every other seed or search-pool entry sorted. The runner asserts that the seed serializes to"}
+{"type":"text","text":"  itself."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Sources.** Item 13's. `fit-sources.json` is pinned, and `sources.json` is read only after each seal."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Split.** `run.split` puts in the gate the 60 fit IDs with the smallest SHA-256 of `holdout-gate-v1:<id>`; the"}
+{"type":"text","text":"  other 240 form the search set. It is fixed before any run, and its ID list is pinned by SHA-256 in the contract."}
+{"type":"text","text":"  It uses no costs or texts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Data.** The qualified R allowlist: 300 fit and 100 consumed validation. This is adaptive development. The final"}
+{"type":"text","text":"  held-out 100 and the protected 66 stay closed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Pre-freeze runs.** No search on the corpus. [test_capped.py](test_capped.py) passes 8 synthetic tests:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"capped and lexicographic exhaustive optima;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"the split (a disjoint cover, order-independent, salt-dependent);"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"the gate rule;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"the fixed universe order;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"`measure_safe`;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"the evidence invariants and the binding refusal;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"the `-O` guard."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms (one core each, threads 1, warm-started)"}
+{"type":"break"}
+{"type":"text","text":"Shared settings:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"item 51's lexicographic M·N + C model on item 26's direct-HiGHS occurrence flow, with continuous arcs (item 26's"}
+{"type":"text","text":"  `solve`, which suffices without a ratio row);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"item 51's loop;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"candidates: the top 3,000 strings plus 1,000 random strings;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"300 s per repair and a 3,000 s LNS budget;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"characters never freed;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"LNS seed **11**, fresh relative to items 51 and 72."}
+{"type":"break"}
+{"type":"text","text":"**The pool, ranking, model and per-program nonregression caps use the 240 search programs only.** Legality bans cover"}
+{"type":"text","text":"all 300 fit programs."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," k "," Acceptance "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" gate24 "," 24 "," A strict lexicographic decrease of the search set's canonical (N, C), **and** the gate subset's canonical (total N, total C) does not rise lexicographically (`gate_ok`). "]}
+{"type":"row","cells":[" free24 "," 24 "," The search decrease only (matched control). "]}
+{"type":"row","cells":[" gate40 "," 40 "," As gate24. "]}
+{"type":"row","cells":[" free40 "," 40 "," As free24. "]}
+{"type":"break"}
+{"type":"text","text":"The gate subset is scored only for search-improving trials. A rejected trial is counted as `gate_rejected`. Accepted"}
+{"type":"text","text":"moves therefore never raise the gate's (N, C) relative to the incumbent, and so never relative to the seed. A gated"}
+{"type":"text","text":"arm whose end state breaks that is a retained failure."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Validation, checks and costs"}
+{"type":"break"}
+{"type":"text","text":"Validation opens after each seal, and it is never used in acceptance. The checks are those of jsratiocap-v1, adapted:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Contract first.**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Seed.** The seed's fresh replay must equal item 51's published per-program actions and aggregates, at 8,283."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Replay.** All 400 programs, coverage-safe."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Reconciliation.** These counters are reconciled with the replay and with `moves.jsonl`:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"search N, C and objective;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"gate (N, C) at start and end;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"search programs better and worse;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"moves, improving and accepted moves, gate rejections, statuses, and feasible and optimal counts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Invariants.**"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"No search program may be worse than the seed."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"A gated arm's gate (N, C) may not exceed the seed's."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Qualification.** Item 13's receipts are reused by exact source hash."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision rules (unchanged from items 51 and 72)"}
+{"type":"break"}
+{"type":"text","text":"**Readiness against R:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"full coverage, qualified, the audit clean and all 400 decoded;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 5% fewer dev-val actions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"median and p90 actions strictly lower;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 60 better and at most 25 worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"fraction no higher;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"package at most 105%."}
+{"type":"break"}
+{"type":"text","text":"**Successor of item 51:** ready, **and** against item 51:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"strictly fewer actions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"median, p90 and fraction no worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at most 25 worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"package at most 105%."}
+{"type":"break"}
+{"type":"text","text":"A **replacement** of the M1-GAP current-best row needs an explicit record-time binding. Ranking is by actions, then"}
+{"type":"text","text":"package bytes, then name. Each gated arm is also reported against its free control."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions (keys G1–G6 in evidence.py, three-valued)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**G1:** both gated arms accept at least 1 move."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**G2:** some gated arm's dev-val actions are at most item 51's 8,283."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**G3:** at both k, the gated arm reaches no more dev-val actions than its free control. This is the main question."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**G4:** some free arm's dev-val actions exceed 8,283, reproducing item 72's regression on a 240-program search set."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**G5:** some gated arm is a successor of item 51. I expect this to be false: even a perfect gate only blocks"}
+{"type":"text","text":"  regressions, and item 72's gains were small."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**G6:** full coverage, no failure."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What it can and cannot show"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Can show** whether a held-aside fit gate predicts and blocks the validation regression of fit-only repair. If it"}
+{"type":"text","text":"  does, held-aside gating becomes a standard guard for later repair stages."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Cannot show** confirmation, transfer, or a material change to the M1 gap. A null here is bounded by these"}
+{"type":"text","text":"  neighbourhoods and budgets."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Resources and rules"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Cores 8–11, one process per arm, the launcher under `taskset -c 8-11`, and `OMP`, `OPENBLAS` and `MKL` threads set to"}
+{"type":"text","text":"  1."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Each arm runs under `timeout --kill-after=10 4800` and a 10 GiB RLIMIT_AS. Optimized Python is refused."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A killed arm is a retained failure, and there are no restarts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Disclosed after the freeze, before launch:**"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"a fit-only runner smoke (`--smoke 1`, one 1 s move per arm, output discarded);"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"one evidence stand-in, in which each arm carries item 51's dictionary."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No training, learned scorer, private-source publication, protected opening, BITS deployment, human study, or ledger,"}
+{"type":"text","text":"  claim or catalog write."}

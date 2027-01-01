@@ -8,8 +8,8 @@ The [Stage 2 receipt](stage2/README.md) records checkpoint identity, state reset
 and fresh-process reload. The paired math replication and the matched-budget
 edit-selection study are pending. The latter still needs a protocol freeze.
 This file holds the goal, the plan and the audit of the paper we are answering. It follows the
-[experiment standard](../../distillation/wgsl/EXPERIMENT-PROTOCOL.md) and sits at
-[roadmap](../../distillation/wgsl/RECONFIGURATION-ROADMAP.md) rung 6, with one
+[experiment standard](../../distillation/wgsl/EXPERIMENT-PROTOCOL.doc.jsonl) and sits at
+[roadmap](../../distillation/wgsl/RECONFIGURATION-ROADMAP.doc.jsonl) rung 6, with one
 difference the roadmap calls out as a separate intervention: the base weights change.
 
 ## Goal
@@ -88,8 +88,8 @@ Verified in this repository:
   9B: base and every gain or control arm 0/16, trained adapter 11/16; every
   non-adapter output failed the shader interface before compilation, so numerical
   accuracy was never measured. 27B cross-domain replay: all four conditions 4/6.
-  [9B](../../distillation/wgsl/channel_gain/CONFIRMATION-RESULTS-04.md),
-  [27B](../cross_domain_screen/REPLAY-RESULTS-01.md).
+  [9B](../../distillation/wgsl/channel_gain/CONFIRMATION-RESULTS-04.doc.jsonl),
+  [27B](../cross_domain_screen/REPLAY-RESULTS-01.doc.jsonl).
 - **SwiGLU fast weights** (closed-form low-rank update, no gradient steps). On
   development tables the update with the table removed scored 739/768, the base
   with the table 700/768, and a plain readout 747/768. One model, development
@@ -146,7 +146,7 @@ Verified in this repository:
     replication was gated off.
   - `self_transform_transfer_audit_v1` (development only, nothing sealed;
     [README](../../self_transform/self_transform_transfer_audit_v1/README.md#L11-L14),
-    [lab record](../../self_transform/self_transform_transfer_audit_v1/lab/RECORD.md#L55-L79)):
+    [lab record](../../self_transform/self_transform_transfer_audit_v1/lab/RECORD.doc.jsonl#L55-L79)):
     exploratory `10/12 vs 7/12` probe did not reproduce; retrospective
     development groups had `0` positive transfers (44 none / 8 harm within
     cycle; 3 none / 3 harm next cycle); in step 3 lab (24 check lineages), the

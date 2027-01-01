@@ -1,0 +1,20 @@
+{"type":"document","version":1,"sha256":"db345cacaef7f832e85f95d9555a8f4dd6bbec557264d9701af18911f050bcc3","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Dated note, 2026-10-23: v1 superseded before any run"}
+{"type":"break"}
+{"type":"text","text":"[FREEZE.md](FREEZE.md) is unchanged, and nothing ran. Codex's review (gamma-team LOG, 18:37Z)"}
+{"type":"text","text":"found these problems:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Imports:** `audit.py` lost its import line in conversion, so it could not start."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Optimality wording:** HiGHS status 0 was described as a proof, with no `mip_rel_gap=0` and no"}
+{"type":"text","text":"  legality or decode checks."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Results only at the end:** they were held until the last worker finished."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Near-optimality rule:** it ignored that local-search proposals reach outside the restricted pool."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**No solved-count rule:** there was no minimum solved count per size."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Thread limit not enforced:** scipy exposes no HiGHS thread option."}
+{"type":"break"}
+{"type":"text","text":"The successor is [mip-audit-v2](../mip-audit-v2/FREEZE.md). It adds:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"solver-reported labelling with exact rescoring and decode checks;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a matched pool-restricted local arm;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"per-instance receipts;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a per-size solved minimum;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"CPU-affinity pinning;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"brute-force tests."}

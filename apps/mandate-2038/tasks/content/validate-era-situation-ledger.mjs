@@ -1,5 +1,5 @@
 import { parseComponentLore, worldPassages, parseWorldCopyFromText } from "./world-parser.mjs";
-import { readFile } from "node:fs/promises";
+import { readFile } from "./document-files.mjs";
 import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildScenarioIndex, scenarioSurfaces } from "./scenario-index.mjs";

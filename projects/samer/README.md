@@ -9,8 +9,8 @@ metric, guardrails, and replication policy stay fixed. Results belong to the
 specific workload and contract that produced them.
 
 This README owns the overview, current implementation status, and commands.
-The [full specification](SPEC.md) retains the method, application profiles, and
-historical evidence. Its [ownership map](SPEC.md#specification-ownership) links
+The [full specification](SPEC.doc.jsonl) retains the method, application profiles, and
+historical evidence. Its [ownership map](SPEC.doc.jsonl#specification-ownership) links
 each detailed rule to one authoritative document.
 
 ## How a comparison works
@@ -38,7 +38,7 @@ For example, to test targeted training-data replacement, compare an unchanged
 anchor, targeted replacement, and matched random replacement. Keep row count,
 replacement positions, training recipe, evaluation, and seed policy fixed. The
 targeted lane must satisfy the frozen rule against both controls. Lower training
-loss alone cannot establish the claimed gain. See the [controlled data lanes](SPEC.md#controlled-data-lanes)
+loss alone cannot establish the claimed gain. See the [controlled data lanes](SPEC.doc.jsonl#controlled-data-lanes)
 for the complete requirements.
 
 ## Who owns what
@@ -63,14 +63,14 @@ turn a result from one domain into a general capability claim.
 | [Experiment register](experiments/README.md) | Pointer-only records and validation of pinned revisions, hashes, and available evidence. Domain artifacts remain with their owners. |
 | [Selector prototype](selector.py) | In-memory registry and history, priority/effect-based approach selection, saturation checks, and selection receipts, covered by [unit tests](test_selector.py). |
 | Domain execution | Domain-specific scripts and evaluators, including [Simulatte construction](domains/simulatte/README.md) and [browser adapter evaluation](domains/tinker_browser/README.md). |
-| Automatic recursive selection | Specified, but no qualified integrated service or demonstrated selection advantage. The [implementation gate](SELECTOR_AND_SATURATION.md#implementation-gate) remains applicable. |
+| Automatic recursive selection | Specified, but no qualified integrated service or demonstrated selection advantage. The [implementation gate](SELECTOR_AND_SATURATION.doc.jsonl#implementation-gate) remains applicable. |
 
 The prototype's objects and receipts are not integrated with the full canonical
 contract suite. It does not enforce the complete participant, label-authority,
 recursive accounting, or promotion contract. Its tests establish bounded
 mechanics, not contract conformance or better experimental decisions.
 
-[Retained historical results](SPEC.md#evidence-for-the-outer-contract) came from
+[Retained historical results](SPEC.doc.jsonl#evidence-for-the-outer-contract) came from
 operator or domain-script selections. They do not qualify automatic cross-domain
 selection, recursive self-selection, or autonomous promotion. Historical profiles
 also do not reopen archived research lanes.
@@ -92,13 +92,13 @@ They do not download models, launch training, or rerun the registered experiment
 
 ## Detailed references
 
-- [Full specification](SPEC.md): outer algorithm, capability-transfer profile,
+- [Full specification](SPEC.doc.jsonl): outer algorithm, capability-transfer profile,
   operating loop, artifact layout, examples, and adoption checklist.
-- [Causal and evidence contracts](CAUSAL_AND_EVIDENCE_CONTRACTS.md): intervention
+- [Causal and evidence contracts](CAUSAL_AND_EVIDENCE_CONTRACTS.doc.jsonl): intervention
   attribution, lineage, contamination, invalidation, and promotion requirements.
-- [Selector and saturation contract](SELECTOR_AND_SATURATION.md): automatic,
+- [Selector and saturation contract](SELECTOR_AND_SATURATION.doc.jsonl): automatic,
   multi-model, cross-domain, and recursive selection requirements.
-- [Worked applications and claim boundaries](SPEC.md#worked-applications-and-claim-boundaries):
+- [Worked applications and claim boundaries](SPEC.doc.jsonl#worked-applications-and-claim-boundaries):
   retained translation, WGSL, and grounded-extraction examples.
-- [Verifier-guided learning taxonomy](../../docs/VERIFIER_GUIDED_LEARNING.md):
+- [Verifier-guided learning taxonomy](../../docs/VERIFIER_GUIDED_LEARNING.doc.jsonl):
   optimizer, reward, and RLVR terminology.

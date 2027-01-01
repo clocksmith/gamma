@@ -2,7 +2,7 @@
 
 A tiny value can disable both halves of a complex edit. At layers 11, 17 and 23, the old fixed grid excluded 10,444 of 21,233,664 original Inkling weights. On the sibling-head edit it consequently skipped 13,852 requested addresses. The new decoder covered all requested addresses and recovered every original FP32 bit in the three projections. This is a numerical result on existing fitted edits. There is no new answer score or timing claim.
 
-The [protocol](PLAN.md) and C code were frozen at [68cc4e36d](https://github.com/clocksmith/gamma/tree/68cc4e36d9f74102285b57666d72992331e91754/projects/self_transform/inkling_warp_v12/residues). See the [measurements](TABLES.md) and the [proof and limitations](PROOF.md). Each error measures the fraction of **intended movement** missed in Euclidean norm across all three matrices. For the complex instruction the target uses its own discrete arithmetic on all pairs. For the LoRA it is the unrounded two-bit-factor outer product.
+The [protocol](PLAN.doc.jsonl) and C code were frozen at [68cc4e36d](https://github.com/clocksmith/gamma/tree/68cc4e36d9f74102285b57666d72992331e91754/projects/self_transform/inkling_warp_v12/residues). See the [measurements](TABLES.doc.jsonl) and the [proof and limitations](PROOF.doc.jsonl). Each error measures the fraction of **intended movement** missed in Euclidean norm across all three matrices. For the complex instruction the target uses its own discrete arithmetic on all pairs. For the LoRA it is the unrounded two-bit-factor outer product.
 
 | Frozen program | Original error | New error | Improvement over finer grid alone |
 |---|---:|---:|---:|

@@ -1,0 +1,189 @@
+{"type":"document","version":1,"sha256":"cb57ba2aeda2fb3251dd212111c29210711d712bfaeabcba2a7d0f751a4b175b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Can an edit change the next decision before the answer is supplied?"}
+{"type":"break"}
+{"type":"text","text":"**Stage 1 frozen CPU reference. Stage 2 awaiting an owner GPU window.**"}
+{"type":"text","text":"No GPU reservation, model inference, task generation, holdout access or spend."}
+{"type":"text","text":"This freeze covers the intervention, packet format, diagnostic and stop rules."}
+{"type":"text","text":"The runtime binding, independent cases, scorer and schedule still need an"}
+{"type":"text","text":"execution manifest. Nothing here authorizes a launch."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence boundary"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Forward-only v1](../forward_only_v1/README.md) at `e18248901d` tested a"}
+{"type":"text","text":"  particular allocation of 16 scalar calls. Evolution split 12–12 with the frozen"}
+{"type":"text","text":"  basis and lost 17/24 streams to fixed Walsh. It tried three radii and spent six"}
+{"type":"text","text":"  calls updating directions. Both fixed arms tried nine radii. Scalar feedback"}
+{"type":"text","text":"  remains an open alternative. Here B3 and C have identical search schedules."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Inkling CPU v1](../inkling_cpu_v1/README.md) at `30ec39a544` cached final"}
+{"type":"text","text":"  features for two Yes/No head rows. Support cost 147.98 s for 64 numerals"}
+{"type":"text","text":"  with both prompts. Parity tied fixed search on validation. Internal edits"}
+{"type":"text","text":"  require fresh downstream computation. No timing projection from cached heads."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[November v5](../../reconfiguration/query_swiglu_fastweight_v5/README.md)"}
+{"type":"text","text":"  at `6f684ee52` scored 739/768 against 700 with a cached table and 747"}
+{"type":"text","text":"  for the plain activation classifier. These were development classifications."}
+{"type":"text","text":"  [Associative delta](../../reconfiguration/associative_delta_v1/README.md)"}
+{"type":"text","text":"  assumes a desired local value. Neither study supplies that value for generation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Reploid](https://github.com/clocksmith/reploid/blob/102d142224e1a408b751e69cabc39f1db150cb8a/docs/evidence/inkling-adapter-studies/README.md)"}
+{"type":"text","text":"  reported 2→18 and 4→15 correct out of 24 on two range tasks. Its trainer"}
+{"type":"text","text":"  used training and validation splits, ten scales and rank-one factors on"}
+{"type":"text","text":"  120 projections. The strict export was 2,218,848 bytes. Its original"}
+{"type":"text","text":"  twelve-pass preflight alone exceeds eight. Treat a capped refit as a new"}
+{"type":"text","text":"  comparator and require it to qualify independently."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"One proposed bridge from an answer to an edit"}
+{"type":"break"}
+{"type":"text","text":"A causal model sees identical information at identical prefixes. Later hidden"}
+{"type":"text","text":"states contain supplied tokens. We never subtract two continuations or feed"}
+{"type":"text","text":"the token being predicted. Fix physical layer 23, final application, the"}
+{"type":"text","text":"2,304 × 3,072 attention output matrix after gating and before the convolution."}
+{"type":"text","text":"This one site matches the output row width and avoids recurrent reuse."}
+{"type":"text","text":"The convolution, residual paths, state mixing and normalization can redirect"}
+{"type":"text","text":"or erase the signal. The following direction is a falsifiable proxy."}
+{"type":"break"}
+{"type":"text","text":"Four disjoint labeled supports per episode. Before inference the task author"}
+{"type":"text","text":"marks one canonical decision token in each answer (first required delimiter"}
+{"type":"text","text":"for format, first result digit for arithmetic, using the pinned tokenizer)."}
+{"type":"text","text":"Freeze the exact preceding tokens, including any earlier canonical answer"}
+{"type":"text","text":"tokens. Report how much prefix was supplied. A callback sees **only** that"}
+{"type":"text","text":"prefix and current weights. Actual query generation always starts at the"}
+{"type":"text","text":"prompt and receives zero answer tokens."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"On supports 1–3 capture the input key to this projection at the last"}
+{"type":"text","text":"   prefix position and the next-token logits. Normalize each key to unit"}
+{"type":"text","text":"   length to form X. Let t be the required token and b the current argmax."}
+{"type":"text","text":"   Use the frozen output row difference head[t] − head[b]. Divide it by"}
+{"type":"text","text":"   the fixed projection row scales, normalize it, then multiply by"}
+{"type":"text","text":"   8√(2304 × 3072) to form a row of Y. Already correct rows get zero."}
+{"type":"text","text":"   This posits an identity map from local output to final hidden state."}
+{"type":"text","text":"   It is neither a measured Jacobian nor an inferred correct activation."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Fit D = Yᵀ(XXᵀ + 0.1 I)⁻¹X in lattice units. Bound each entry by 2,048"}
+{"type":"text","text":"   via uniform shrink using the factor bound in [ridge.py](ridge.py)."}
+{"type":"text","text":"   Compile once before support 4. No sign, position or scale selection there."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"On **one identical fourth prefix** measure base, floating D, nearest-even"}
+{"type":"text","text":"   integer D, decoded packet, then its opposite. All start from Q0 and"}
+{"type":"text","text":"   fresh state. These five calls plus three fit calls exhaust the eight"}
+{"type":"text","text":"   passes. Record top token, correctness, target margin over the best other"}
+{"type":"text","text":"   token, and every fix and break. A better margin alone earns no correction."}
+{"type":"text","text":"   Never choose the opposite retrospectively. Return to Q0 on exceptions."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"The floating contrast diagnoses delivery of the proposed direction."}
+{"type":"text","text":"   The next contrast isolates rounding. The packet contrast measures the"}
+{"type":"text","text":"   extra loss from encoding. The reversed sign tests directionality."}
+{"type":"text","text":"   Passing these diagnostics still leaves autonomous generation unproven."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Undo and storage contract"}
+{"type":"break"}
+{"type":"text","text":"Convert this matrix once. Each positive row peak divided by 16,384 gives an"}
+{"type":"text","text":"FP32 scale (zero rows use 1). Round normalized values to nearest-even int16."}
+{"type":"text","text":"Hash the fixed site, dimensions, scales and Q bytes. This SHA-256 covers the"}
+{"type":"text","text":"edited lattice. Verify the unmodified checkpoint separately. Q0 restoration"}
+{"type":"text","text":"does not invert the original conversion from BF16."}
+{"type":"break"}
+{"type":"text","text":"Zero-pad D to powers of two. Compute two-sided Walsh coefficients divided by"}
+{"type":"text","text":"the padded area and take the 72 largest absolute values, ties by row then"}
+{"type":"text","text":"column. Frozen-slot arms refit just their specified coefficients. Multiply by"}
+{"type":"text","text":"256, shrink uniformly to fit ±32767 and an absolute sum ≤ 524288 with 36 units"}
+{"type":"text","text":"of rounding headroom. Round to nearest-even and omit zeros. The decoder sums"}
+{"type":"text","text":"signed Walsh outer products in int32 and divides by 256, rounding half away"}
+{"type":"text","text":"from zero **once per packet**. Apply or subtract that same integer matrix in"}
+{"type":"text","text":"tiles. No wraparound, clipping, activation cache or mutable basis at decode."}
+{"type":"text","text":"At most two active distinct packets give |Q| ≤ 16384 + 2 × 2048."}
+{"type":"break"}
+{"type":"columns","cells":[" Bytes per skill "," Contents "]}
+{"type":"alignment","cells":["---:","---"]}
+{"type":"row","cells":[" 42 "," Format and site, layer, count, dimensions, Q0 digest "]}
+{"type":"row","cells":[" ≤432 "," Up to 72 pairs of uint16 Walsh indices and int16 strengths "]}
+{"type":"row","cells":[" 32 "," SHA-256 of header and records "]}
+{"type":"row","cells":[" **≤506** "," All skill-specific apply and undo data, little endian "]}
+{"type":"break"}
+{"type":"text","text":"The common decoder and preexisting Q0 are required. Count the 9,216 scale"}
+{"type":"text","text":"bytes, two 32-byte live digests, packet membership, fitting and decode scratch,"}
+{"type":"text","text":"capture tensors, model copies and any backend repacking separately. The dense"}
+{"type":"text","text":"FP64 Walsh score matrix alone occupies 128 MiB at full shape. The reference"}
+{"type":"text","text":"materializes dense diagnostics. There is no total-memory or speed claim."}
+{"type":"text","text":"Proposer slots occupy up to 288 payload bytes per arm plus container overhead."}
+{"type":"text","text":"Require a fresh-process decode with only Q0, decoder and packet. Compare A,"}
+{"type":"text","text":"B, AB, BA, AB−A against B, BA−B against A, both final hashes and clean-state"}
+{"type":"text","text":"generation after each removal. Score both skills while stacked. An unchanged"}
+{"type":"text","text":"hash after rollback alone says nothing about stacked accuracy."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Stage 2 gates, in order"}
+{"type":"break"}
+{"type":"text","text":"One owner-specified overnight Jupiter window ending before Monday use."}
+{"type":"text","text":"Use the local Inkling 2 Mini text manifest"}
+{"type":"text","text":"`ddc09c8c476cdecd9959c531842907f43f02a7c7db65f2e2fe6f3b522bcead17`."}
+{"type":"text","text":"Require all 282 shards, runtime and tokenizer hashes, exact site/shape,"}
+{"type":"text","text":"causal prefix parity, deterministic reset, CPU/GPU packet agreement,"}
+{"type":"text","text":"full run time and memory projection with teardown reserve, and an idle host."}
+{"type":"text","text":"No competing service eviction, downloads, cloud spend or automatic extension."}
+{"type":"text","text":"Abort on contention, insufficient time, changed inputs or replay drift."}
+{"type":"text","text":"No partial run qualifies. Pin runner, independent scorer, disjoint task"}
+{"type":"text","text":"families, support order, queries and caps before access. A failed gate ends"}
+{"type":"text","text":"this version. Any replacement needs a new protocol and fresh cases."}
+{"type":"break"}
+{"type":"text","text":"**Development.** Two skills, strict emission contracts and multi-step byte"}
+{"type":"text","text":"arithmetic. Use 48 independently authored four-support episodes per skill"}
+{"type":"text","text":"and one fresh generation per episode plus separate unrelated controls."}
+{"type":"text","text":"Reject floor or ceiling (Q0 generation outside 10–65%), any original-model"}
+{"type":"text","text":"versus Q0 decision mismatch on development, or a capped reset adapter"}
+{"type":"text","text":"gaining under 10 percentage points on either skill. Require room beyond ICL"}
+{"type":"text","text":"(at least 10 errors per skill). On the fourth prefixes require positive net"}
+{"type":"text","text":"fixes for float and integer D. Require the packet to recover ≥50% of the"}
+{"type":"text","text":"floating net fixes, gain ≥5 net decisions over Q0 and beat the opposite by"}
+{"type":"text","text":"≥5 decisions per skill. Report per-item overlap. Require ≥5 net fresh"}
+{"type":"text","text":"generation fixes per skill over Q0 with no unrelated breaks on 48 controls per skill."}
+{"type":"text","text":"Stop here on failure. No proposer comparison without useful programs."}
+{"type":"break"}
+{"type":"text","text":"**Matched comparisons.** At most eight single-example adaptation forwards"}
+{"type":"text","text":"per arm per episode, 512 input tokens per pass, same four examples, no query"}
+{"type":"text","text":"feedback, gradients or free capture passes. Log all token counts, actual"}
+{"type":"text","text":"calls, fitting, transfers, peak bytes, apply and undo time, prefill and"}
+{"type":"text","text":"decode. Give all arms the same wall and compute ceilings fixed from runtime"}
+{"type":"text","text":"qualification. No padding away efficiency differences. Score greedy output"}
+{"type":"text","text":"through EOS or 64 tokens, invalid or unfinished answers wrong. Exact parse"}
+{"type":"text","text":"and value required. Keep format failures separate from arithmetic errors."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Untouched original and Q0, plus Q0 with exactly the four demonstrations in"}
+{"type":"text","text":"  context. Count their prompt cost. Require context fit without truncation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Fixed coordinate/head search, fixed Walsh slots, and episode-reset"}
+{"type":"text","text":"  ten-scale rank-one attention adapter. Pin their exact search menus and"}
+{"type":"text","text":"  seeds before development. Give each all eight calls. Include a direct"}
+{"type":"text","text":"  activation readout on the marked-token diagnostic and an output-row"}
+{"type":"text","text":"  correction on generation. No classifier gets credit for full answers."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Test the current-support packet against all of these. For the later"}
+{"type":"text","text":"  proposer comparison B3 and C inherit identical slots from the last of"}
+{"type":"text","text":"  four emission episodes. On four shifted arithmetic episodes both refit"}
+{"type":"text","text":"  strengths on the same three supports every time. After rewind both"}
+{"type":"text","text":"  compute the current top slots. B3 discards them, C adopts them for the"}
+{"type":"text","text":"  **next** episode only. First shifted packets must match. This tests a"}
+{"type":"text","text":"  one-episode memory rule. Include the history-free current-support packet"}
+{"type":"text","text":"  as a strong control. No decision or score from the fourth prefix or"}
+{"type":"text","text":"  queries may enter the update."}
+{"type":"break"}
+{"type":"text","text":"**Confirmation only after development.** Require a separate sealed manifest"}
+{"type":"text","text":"with 48 independent paired streams, disjoint templates and operands, at"}
+{"type":"text","text":"least 48 fresh generations per skill and 100 unrelated controls. Score"}
+{"type":"text","text":"per-stream exact accuracy differences (candidate minus comparator). Report ties, fixes, regressions,"}
+{"type":"text","text":"first shifted decisions and later episodes separately. Use one-sided exact"}
+{"type":"text","text":"paired sign tests excluding ties, Holm family alpha 0.025 over all primary"}
+{"type":"text","text":"skill × comparator contrasts per gate. Require ≥10 percentage points mean"}
+{"type":"text","text":"lift on each skill against each generation control, <2% previously correct"}
+{"type":"text","text":"controls broken (denominator = Q0-correct controls), and both stacked skills still above Q0 with exact unload."}
+{"type":"text","text":"Only this supports a scoped Rung 3 candidate. For evolving C also require"}
+{"type":"text","text":"≥3 points over B3, reset, fixed Walsh and history-free packets on all"}
+{"type":"text","text":"post-shift episodes averaged together, identical time and compute ceilings, exact base recovery and no retention breaks after reset. Require"}
+{"type":"text","text":"replication across independent models and shifts before any Rung 4 claim."}
+{"type":"text","text":"No existing evidence meets these gates."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Offline verification"}
+{"type":"break"}
+{"type":"text","text":"Run here with Python 3.13 and NumPy 2.2.3. No model or network required."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"shasum -a 256 -c FREEZE.sha256"}
+{"type":"code","text":"python3 -B -m unittest -v"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"[CPU receipt](qualification.json) records constructed sign and compression"}
+{"type":"text","text":"counterexamples and overlapping full-shape synthetic packets. Its examples"}
+{"type":"text","text":"test logic only. The real model's response and the feasibility of the"}
+{"type":"text","text":"eight-pass reset comparator remain unknown."}

@@ -8,10 +8,10 @@ same budget.
 
 **Status (2026-12-10):** harness + 12 dev files ready; 5 pilot decisions proposed (pending owner confirmation); awaiting pinned model ID, spend approval & pilot freeze.
 
-- [Study protocol](STUDY_PROTOCOL.md): the question, the thirteen reading
+- [Study protocol](STUDY_PROTOCOL.doc.jsonl): the question, the thirteen reading
   patterns, the stages, scoring, sizing, the decision rule, and the freeze and
   isolation rules.
-- [Component charter](CATSCAN.md): what this project owns and its invariants.
+- [Component charter](CATSCAN.doc.jsonl): what this project owns and its invariants.
 
 Blind test files and answer keys are kept outside this repository.
 

@@ -1,4 +1,4 @@
-import { readFile, readdir } from "node:fs/promises";
+import { readFile, readdir } from "./document-files.mjs";
 import { resolve } from "node:path";
 import { validateReferenceLayout } from "./authored.mjs";
 

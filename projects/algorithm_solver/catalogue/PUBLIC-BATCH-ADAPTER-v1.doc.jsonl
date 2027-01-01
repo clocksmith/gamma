@@ -1,0 +1,43 @@
+{"type":"document","version":1,"sha256":"631d8cc217b17e3eb10d75bff02b544c176f2e07a880c64022f8cdc33231f900","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Reviewed public-batch adoption mechanism v1"}
+{"type":"break"}
+{"type":"text","text":"`public_batch_adapter.py` is a prospective bridge over the existing canonical"}
+{"type":"text","text":"catalogue and independent judge receipts. It is not a second qualification owner."}
+{"type":"text","text":"No batch has been promoted by adding this module."}
+{"type":"break"}
+{"type":"text","text":"The trusted operator supplies a SHA256-pinned plan binding the full universe,"}
+{"type":"text","text":"predecessor catalogue/receipts, boundary gate, exact freeze, completed report,"}
+{"type":"text","text":"run contract, independent verification, execution review and separate statement"}
+{"type":"text","text":"identity/domain/interface/effects/complexity authority review. The authority"}
+{"type":"text","text":"review must bind every frozen numeric ID and its evidence hashes. A source's"}
+{"type":"text","text":"`official=true`, availability or a developer-test report cannot substitute for it."}
+{"type":"break"}
+{"type":"field","key":"Only three named sibling verifier lanes are supported","space":" ","value":"eight-v3, easy16-v1 and"}
+{"type":"text","text":"hard10-v1. There is no request-controlled module path. Code hashes are checked"}
+{"type":"text","text":"before importing the verifier; its actual full raw-observation replay must equal"}
+{"type":"text","text":"the externally pinned verification. Sources/statement authority are opened only"}
+{"type":"text","text":"after live boundary authorization. Failed outcomes remain failed; only exact"}
+{"type":"text","text":"source-specific passed outcomes can replace a canonical slot. Every prior receipt"}
+{"type":"text","text":"and unselected slot is preserved, and replacements archive the prior slot hash."}
+{"type":"break"}
+{"type":"text","text":"The mechanism returns in-memory successor artifacts, global-ID source locators"}
+{"type":"text","text":"and complete binding descriptors. The caller independently reviews and persists"}
+{"type":"text","text":"them. It grants neither publication nor candidate execution. The validator API"}
+{"type":"text","text":"checks the exact frozen input domain before any future candidate execution."}
+{"type":"text","text":"Finite tests remain finite evidence, not universal correctness or recognition."}
+{"type":"break"}
+{"type":"text","text":"Synthetic tests cover strict external pins, authority bindings, forbidden import"}
+{"type":"text","text":"paths, pre-import code drift, canonical replacement/receipt preservation and"}
+{"type":"text","text":"frozen input predicates. Actual adoption requires independently reviewed native"}
+{"type":"text","text":"execution evidence; these tests do not create it."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Bounded file reads"}
+{"type":"break"}
+{"type":"text","text":"Adapter metadata/authority, source and synthetic-case reads use anchored directory"}
+{"type":"text","text":"file descriptors with O_NOFOLLOW on every path component. Leaf files must be"}
+{"type":"text","text":"regular and bounded; O_NONBLOCK prevents FIFO hangs. Source bytes are capped at"}
+{"type":"text","text":"1MiB, observations at4MiB and metadata/case files at64MiB. Sources/cases are"}
+{"type":"text","text":"validated before invoking the verifier. The fixed verifier's local Path bindings"}
+{"type":"text","text":"are narrowed to the same guarded reader for actual rereads, closing replacement"}
+{"type":"text","text":"symlink/FIFO races; global pathlib and historical files remain untouched. This"}
+{"type":"text","text":"adapter-level I/O restriction changes no frozen expectation or verdict logic."}

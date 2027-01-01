@@ -1,0 +1,121 @@
+{"type":"document","version":1,"sha256":"ac92e34ca71fc61b4dfcce6d49da4af6859e8fa77489c9666311908d6205eb21","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"QSP-1 Constructive Solution"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Real-valued centroid"}
+{"type":"break"}
+{"type":"text","text":"Fix a context and write \\(R(a)\\) for its positive teacher mass and"}
+{"type":"text","text":"\\(W=\\sum_aR(a)\\). For any distribution \\(q\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"-\\sum_aR(a)\\log q_a"}
+{"type":"text","text":"=W H(\\bar R)+W D_{\\rm KL}(\\bar R\\Vert q),"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"\\bar R(a)=R(a)/W."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Gibbs' inequality makes the second term nonnegative, with equality only"}
+{"type":"text","text":"at \\(q=\\bar R\\). Strict positivity gives uniqueness."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Exact dyadic optimizer"}
+{"type":"break"}
+{"type":"text","text":"The integer objective differs from"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"-\\sum_aR(a)\\log k_a"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"only by the constant \\(W\\log M\\). Equivalently, maximize"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"F(k)=\\sum_aR(a)\\log k_a"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"subject to \\(k_a\\ge1\\) and \\(\\sum k_a=M\\)."}
+{"type":"break"}
+{"type":"text","text":"The gain from changing coordinate \\(a\\) from \\(j\\) to \\(j+1\\) is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\Delta_a(j)=R(a)\\log\\frac{j+1}{j}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For every \\(a\\), \\(\\Delta_a(j)\\) is nonincreasing in \\(j\\). Any feasible"}
+{"type":"text","text":"allocation selects \\(M-V\\) marginal gains, taking a prefix from each"}
+{"type":"text","text":"coordinate's decreasing gain sequence. Selecting the largest currently"}
+{"type":"text","text":"available gain preserves this prefix condition. An exchange of an"}
+{"type":"text","text":"unselected larger gain with a selected smaller gain cannot decrease the"}
+{"type":"text","text":"objective. Repeating exchanges yields the greedy allocation, so the"}
+{"type":"text","text":"greedy allocation is globally optimal."}
+{"type":"break"}
+{"type":"text","text":"The fixed symbol-order tie rule makes the result canonical."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Causality"}
+{"type":"break"}
+{"type":"text","text":"The model contains only a finite depth, the retained keys, and integer"}
+{"type":"text","text":"tables. At time \\(t\\), the encoder and decoder have reconstructed the"}
+{"type":"text","text":"same prefix. They therefore compute the same suffix key, choose the same"}
+{"type":"text","text":"retained table or root backoff, and obtain the same cumulative counts."}
+{"type":"text","text":"Teacher values are used only while constructing the shipped table."}
+{"type":"break"}
+{"type":"text","text":"The hard-label control uses exactly the same keys, denominator,"}
+{"type":"text","text":"serialization, and arithmetic coder. Only its table masses differ."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Arithmetic roundtrip"}
+{"type":"break"}
+{"type":"text","text":"Maintain an integer interval \\([L,H]\\). For a symbol with cumulative"}
+{"type":"text","text":"counts \\([C_a,C_{a+1})\\) and total \\(M\\), replace it by"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\begin{aligned}"}
+{"type":"text","text":"H'&=L+\\left\\lfloor"}
+{"type":"text","text":"\\frac{(H-L+1)C_{a+1}}M"}
+{"type":"text","text":"\\right\\rfloor-1,\\\\"}
+{"type":"text","text":"L'&=L+\\left\\lfloor"}
+{"type":"text","text":"\\frac{(H-L+1)C_a}M"}
+{"type":"text","text":"\\right\\rfloor."}
+{"type":"text","text":"\\end{aligned}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Apply the standard lower-half, upper-half, and middle-half"}
+{"type":"text","text":"renormalizations, preserving pending underflow bits. Finalization emits"}
+{"type":"text","text":"one distinguishing bit and its pending complements."}
+{"type":"break"}
+{"type":"text","text":"The decoder initializes its code register from the emitted stream,"}
+{"type":"text","text":"computes"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"v=\\left\\lfloor"}
+{"type":"text","text":"\\frac{((Z-L+1)M-1)}{H-L+1}"}
+{"type":"text","text":"\\right\\rfloor,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"selects the unique symbol whose cumulative interval contains \\(v\\), and"}
+{"type":"text","text":"performs the same interval update and renormalization."}
+{"type":"break"}
+{"type":"text","text":"Inductively, encoder and decoder intervals, context histories, and table"}
+{"type":"text","text":"choices agree before every symbol. The selected symbol interval contains"}
+{"type":"text","text":"the encoder's code value, so the decoder emits the encoded symbol. This"}
+{"type":"text","text":"proves exact roundtrip."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Accounting"}
+{"type":"break"}
+{"type":"text","text":"Serialize integers in fixed little-endian fields. Serialize the root"}
+{"type":"text","text":"table first, then context keys in lexicographic order with their count"}
+{"type":"text","text":"tables. The model description is the exact byte length of this stream or"}
+{"type":"text","text":"of its named deterministic lossless transcoding. The archive contains a"}
+{"type":"text","text":"magic value, the decoded symbol count, and the finalized arithmetic"}
+{"type":"text","text":"payload."}
+{"type":"break"}
+{"type":"text","text":"For either student,"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"S_{\\rm two\\ part}"}
+{"type":"text","text":"=|{\\rm serialized\\ model}|"}
+{"type":"text","text":"+|{\\rm archive\\ framing}|"}
+{"type":"text","text":"+|{\\rm arithmetic\\ payload}|."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"No teacher loss, unshipped table, or independently measured gain enters"}
+{"type":"text","text":"this total. A target claim requires a native full-corpus implementation,"}
+{"type":"text","text":"complete program accounting, exact reconstruction, determinism, runtime,"}
+{"type":"text","text":"and memory evidence."}
+{"type":"break"}

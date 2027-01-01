@@ -1,0 +1,190 @@
+{"type":"document","version":1,"sha256":"45dc86ab974371218b714831e1cfd11744d7b8c82668f1273261f34c14fb15f4","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Approval packet: paired literal-objective experiment on 128"}
+{"type":"break"}
+{"type":"text","text":"**No training has started.** Approve exactly `typed-literal-balanced-pair-128-v1`"}
+{"type":"text","text":"if the scope below is acceptable. This is two sequential 400-step arms, 800 total"}
+{"type":"text","text":"optimizer steps, using the original recovered development corpus. It does not"}
+{"type":"text","text":"approve the older rebuilt-corpus proposal, dependencies, public publication,"}
+{"type":"text","text":"protected scoring or service changes. [Machine-readable packet](owner-approval-packet.json)"}
+{"type":"text","text":"records full identities and budgets."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Original and proposed identities"}
+{"type":"break"}
+{"type":"columns","cells":[" Role "," Identity "," Initialization / representation "]}
+{"type":"alignment","cells":["---","---","---"]}
+{"type":"row","cells":[" Preserved original "," `runs/typed-student-v2/model.pt` "," Existing seed 17, step 400 checkpoint; CPU float32 encoder, original 1,024-token truncation. Neither new arm resumes it. "]}
+{"type":"row","cells":[" New control "," `typed-literal-balanced-pair-128-v1/control` "," Fresh seed 17 initialization; existing `typed_predictor.per_example_loss`; full 2,048-token inputs. "]}
+{"type":"row","cells":[" New candidate "," `typed-literal-balanced-pair-128-v1/balanced` "," Exactly the same initial tensors and inputs; only `typed_balanced_loss.per_example_balanced_loss` differs. "]}
+{"type":"break"}
+{"type":"text","text":"Original checkpoint SHA256:"}
+{"type":"text","text":"`25f9ca2ff223f5ae930f9511be21445efaa6dde49a697eccd5c648bdb918617c`."}
+{"type":"text","text":"Original corpus SHA256:"}
+{"type":"text","text":"`566d6b440d7fdd16bac0b86114b5e8dd35ba8bd646b6bd304f8cfbc5e201330e`."}
+{"type":"text","text":"Frozen codec identity:"}
+{"type":"text","text":"`e91aee58994ae952e2b43406606127689e10688404f2b5c774380dc7a77df7ad`."}
+{"type":"break"}
+{"type":"text","text":"Both proposed initial state manifests have SHA256"}
+{"type":"text","text":"`eccda374ddfea26a3c57246791e9200c24b9b017c0b448c1f30d365a2e65a7d0`."}
+{"type":"text","text":"This was verified by constructing the 197,612-parameter CPU predictor without any"}
+{"type":"text","text":"optimizer steps, encoder allocation, query inference or training. The receipt"}
+{"type":"text","text":"hashes each named tensor's bytes, shape and dtype. New trained checkpoint hashes"}
+{"type":"text","text":"cannot exist before training; they are explicitly null in the packet."}
+{"type":"break"}
+{"type":"text","text":"The exact opt-in candidate objective is implemented and tested. Its source SHA256"}
+{"type":"text","text":"is `ff21367f9cf5ac04094c420d2375b3c40aca9420bf36e7031753b81718975a57`."}
+{"type":"text","text":"The control source SHA256 is"}
+{"type":"text","text":"`e6732936965200cbc6ca76d41d1d209fcfdc0498d4bc89dd53329c338d8e5f9a`."}
+{"type":"text","text":"Eight focused tests plus two subtests pass, including class-gradient balance,"}
+{"type":"text","text":"ignored bits, missing classes and unchanged nonliteral-head gradients. These are"}
+{"type":"text","text":"software checks, not learning or solving results. The execution runner must bind"}
+{"type":"text","text":"these identities and the full launch contract before its first optimizer step;"}
+{"type":"text","text":"there is no authority to launch before owner approval."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Data separation and encoding change"}
+{"type":"break"}
+{"type":"text","text":"Use 15 qualified fit graphs from ten fit problems / ten sibling families. All"}
+{"type":"text","text":"alternative graphs for the same problem stay together. The nine audit graphs"}
+{"type":"text","text":"from eight different problems / eight sibling families are excluded from loss,"}
+{"type":"text","text":"retrieval memory and this proposed evaluation. Fit/audit sibling-family overlap"}
+{"type":"text","text":"is empty. Neither partition overlaps the protected 60-family reservation."}
+{"type":"text","text":"Shared algorithmic structures and primitive operations are allowed; this is not"}
+{"type":"text","text":"a claim that DSU, heap or sorting concepts are held out. The original audit set"}
+{"type":"text","text":"has prior comparison exposure and is not a fresh holdout."}
+{"type":"break"}
+{"type":"text","text":"All 66 reserved targets remain outside training and scoring. Evaluation uses only"}
+{"type":"text","text":"the ten already consumed fit inputs; independent expected outputs never enter"}
+{"type":"text","text":"training or public repair. The broader reservation and nearby variants remain"}
+{"type":"text","text":"unchanged."}
+{"type":"break"}
+{"type":"text","text":"Retain every original digest-plus-JSON fit-memory string and every signature-only"}
+{"type":"text","text":"query byte-for-byte. Two fit-memory strings need 1,565 and 1,660 tokens. Even"}
+{"type":"text","text":"lossless compact JSON needs 1,125 and 1,189, so the compact shortcut was rejected."}
+{"type":"text","text":"Both new arms instead use a **2,048-token local limit with truncation disabled**;"}
+{"type":"text","text":"all 25 fit/query inputs fit. The existing model permits 32,768 positions."}
+{"type":"text","text":"Do not modify the global serving limit or silently remove long examples. Since"}
+{"type":"text","text":"both new arms change context together, their difference tests the loss; neither"}
+{"type":"text","text":"is a reproduction of the truncated historical run."}
+{"type":"break"}
+{"type":"text","text":"Qwen3-Embedding-0.6B weights remain"}
+{"type":"text","text":"`0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd`,"}
+{"type":"text","text":"with tokenizer"}
+{"type":"text","text":"`def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a`."}
+{"type":"text","text":"Read existing local files in place. Encode CPU float32, batch one, then release"}
+{"type":"text","text":"encoder memory before predictor optimization. Frozen training vectors may be"}
+{"type":"text","text":"shared between arms; measured query evaluation must perform fresh embeddings."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Objective, configuration and acceptance"}
+{"type":"break"}
+{"type":"text","text":"The control averages masked BCE over all 129 bits of each supervised literal."}
+{"type":"text","text":"The candidate averages the mean BCE for positive bits and the mean BCE for"}
+{"type":"text","text":"negative bits **within each example**. Omit absent classes, ignore `-100`, and use"}
+{"type":"text","text":"zero for an all-masked example. Both losses equal log(2) at zero logits. The five"}
+{"type":"text","text":"nonliteral heads, minimum loss across qualified alternatives per problem, and"}
+{"type":"text","text":"mean across the ten fit problems remain unchanged. Only 74 / 15,093 fit literal"}
+{"type":"text","text":"bits are set; balancing is a hypothesis, not a proven remedy."}
+{"type":"break"}
+{"type":"text","text":"Both arms use seed 17, width 64, two transformer layers, full fit batch, AdamW"}
+{"type":"text","text":"lr 0.001, four fit-memory neighbors, unchanged 43 operation labels, 192 tree slots"}
+{"type":"text","text":"and 129 literal bits. One parallel prediction; no autoregressive source generation."}
+{"type":"text","text":"Select only fixed step 400. No sweep, early stopping, audit-driven selection,"}
+{"type":"text","text":"result-driven retries or expanded correction bounds."}
+{"type":"break"}
+{"type":"text","text":"After sealing both final checkpoints, compare raw, frozen guard repair and"}
+{"type":"text","text":"nearest fit graph on identical consumed fit requests. The nearest baseline uses"}
+{"type":"text","text":"the exact same 15 fit-memory embeddings, similarities and stable ranking; no"}
+{"type":"text","text":"known-answer catalog or expected UID may select a target. Keep four extra public"}
+{"type":"text","text":"executions / 0.25 seconds repair within two seconds total. Seal all public decisions"}
+{"type":"text","text":"for both arms before independently scoring with original hash-bound source tests."}
+{"type":"break"}
+{"type":"text","text":"A useful quality result requires **at least one additional correct raw answer and"}
+{"type":"text","text":"one additional correct guarded answer versus the new matched control**, no lost"}
+{"type":"text","text":"correct answers, zero wrong acceptances and zero infrastructure failures. Report"}
+{"type":"text","text":"whole-literal accuracy and executable correctness, not just bit accuracy. The"}
+{"type":"text","text":"unchanged full-route p95 limit of two seconds is a separate requirement; CPU"}
+{"type":"text","text":"latency failure must remain visible. No improvement is promised. A pass remains"}
+{"type":"text","text":"consumed-fit development evidence, not 2a completion or 2b generalization."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Total combined resource envelope"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Two sequential arms; **800 total optimizer steps**, at most two configurations."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Four CPU threads total**, CPUQuota 400%; **zero GPU training/encoding jobs**."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**8 GiB aggregate process-tree RSS** and **5 GiB referenced assets plus run disk**."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**900 seconds per training phase**, at most **1,800 seconds combined training**."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**2,400 seconds overall**, including preflight, encoding, both arms, fresh-query"}
+{"type":"text","text":"  evaluation, public decisions and independent scoring."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Finish or pause task-owned 1a compute before taking the full four-thread budget."}
+{"type":"text","text":"  Existing external contributors remain untouched. Preserve partial artifacts"}
+{"type":"text","text":"  and stop on any limit; no silent restart, extension or adaptive extra run."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Existing `/home/x/deco/gamma/.venv_rocm/bin/python`, torch 2.12.1+rocm7.2,"}
+{"type":"text","text":"  transformers 5.13.1 and NumPy 2.4.4. **No installs, downloads,"}
+{"type":"text","text":"  providers, model/catalog/framework changes or security changes.**"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What the GPU result does and does not establish"}
+{"type":"break"}
+{"type":"text","text":"The existing GPU route measured the frozen original checkpoint on ten consumed"}
+{"type":"field","key":"fit inputs","space":" ","value":"raw 4/10, guard 8/10 at **0.296-second p95**, nearest fit graph 9/10 at"}
+{"type":"text","text":"0.166-second p95, zero wrong answers. It used the same fit-memory library and"}
+{"type":"text","text":"similarities for the predictor and nearest baseline. The Qwen encoder ran its"}
+{"type":"text","text":"existing float16 GPU path on Radeon 8060S; the predictor stayed CPU float32."}
+{"type":"text","text":"Two CPU threads, real GPU matmul probe passed, no HSA override or new dependency."}
+{"type":"text","text":"Six full raw prediction records and one neighbor ordering differ from CPU;"}
+{"type":"text","text":"precision equivalence is not claimed. Ten GPU captures repeat exactly across"}
+{"type":"text","text":"the preserved failed and completed attempts."}
+{"type":"break"}
+{"type":"text","text":"Timing covers fresh query embedding, GPU synchronization/host transfer, retrieval,"}
+{"type":"text","text":"prediction, assembly and public verification. Cold setup, fit-memory embedding,"}
+{"type":"text","text":"warmup and independent scoring are separately reported. No query cache supplied"}
+{"type":"text","text":"these measurements. The CPU comparison reuses complete measured captures from the"}
+{"type":"text","text":"resource-rejected combined CPU/GPU process; the successful GPU-only process is"}
+{"type":"text","text":"separately frozen. No exclusive-host or simultaneous paired timing is claimed."}
+{"type":"break"}
+{"type":"text","text":"Both 27B contributor services were inactive with MainPID0. The 0.8B and 2B"}
+{"type":"text","text":"contributors remained running (PIDs 2707 / 2711); current recheck confirms this."}
+{"type":"text","text":"The GPU follow-up took 17.491 seconds; peak process RSS 3.805 GB plus peak GPU reserved"}
+{"type":"text","text":"memory 2.510 GB was below its 6 GiB allocation, with 2 GiB reserved for the parallel"}
+{"type":"text","text":"catalog work. This finite GPU result does **not** promise the same timing or"}
+{"type":"text","text":"precision behavior for new full-context training/evaluation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Catalog arithmetic and dependency approval are separate"}
+{"type":"break"}
+{"type":"text","text":"The historical index has 3,353 entries. Of 66 protected reservation keys, 65 are"}
+{"type":"field","key":"present and excluded","space":" ","value":"**3,353 − 65 = 3,288 eligible**. The absent metadata key is"}
+{"type":"text","text":"`lc:largest-local-values-in-a-matrix-ii`; it was not dropped or replaced by this"}
+{"type":"text","text":"work. The full 66-target / 60-family reservation remains intact. The 65-entry"}
+{"type":"text","text":"arithmetic is not lost solver coverage or 65 failed solutions."}
+{"type":"break"}
+{"type":"text","text":"The preserved baseline catalog has 2,481 approvals and 807 eligible exclusions: 685 missing"}
+{"type":"text","text":"independent tests, 75 public-path gaps, 26 runtime failures and 21 unusable evidence"}
+{"type":"text","text":"cases. Runtime failures split 15 missing Sorted Containers, 10 memory failures and"}
+{"type":"text","text":"one missing datetime import. Unusable evidence splits 19 in-place None-only cases"}
+{"type":"text","text":"and two checker/input mismatches. These are the requested baseline counts. Today's separately qualified named-output"}
+{"type":"text","text":"extension now approves 2,487 entries, leaving 801 exclusions: 685 missing tests,"}
+{"type":"text","text":"69 public paths, 26 runtime failures and 21 unusable evidence cases. All 3,288"}
+{"type":"text","text":"eligible queries were verified through its explicit wrapper with zero failures,"}
+{"type":"text","text":"and the original catalog remains unchanged. The frozen nine-case comparison"}
+{"type":"text","text":"returned 0/9 to 6/9 correct, zero wrong answers. See the"}
+{"type":"text","text":"[complete result and wrapper](../known-named-output-1a-128-v1/README.md)."}
+{"type":"text","text":"This extends exact-known coverage; it does not qualify new-description recognition."}
+{"type":"break"}
+{"type":"text","text":"Source imports do not pin a Sorted Containers version. Version 2.4.0 is a proposed"}
+{"type":"text","text":"version, not a historical requirement. The separately documented packaging proposal"}
+{"type":"text","text":"must specify an upstream artifact hash and judge-visible files because host-venv"}
+{"type":"text","text":"installation alone cannot work under `/usr/bin/python3 -I -S`. No dependency"}
+{"type":"text","text":"install or download is included in this training approval."}
+{"type":"break"}
+{"type":"field","key":"The separate dependency proposal is now exact","space":" ","value":"`sortedcontainers==2.4.0`,"}
+{"type":"text","text":"wheel `sortedcontainers-2.4.0-py2.py3-none-any.whl`, 29,575 bytes, SHA256"}
+{"type":"text","text":"`a163dcaede0f1c021485e957a39245190e74249897e2ae4b2aa38595db237ee0`,"}
+{"type":"text","text":"Apache-2.0; [official metadata](https://pypi.org/pypi/sortedcontainers/2.4.0/json)."}
+{"type":"field","key":"Only after separate approval","space":" ","value":"fetch the pinned wheel into a local vendor artifact"}
+{"type":"text","text":"and pass it as one fixed flat `/task` file. The current sandbox rejects nested"}
+{"type":"text","text":"task filenames, and `-I` excludes the script directory from imports. Use a fixed,"}
+{"type":"text","text":"manifest-bound zipimport/importlib bootstrap inside the isolated judge; preload"}
+{"type":"text","text":"the package and bind `SortedList` for 14 references with implicit usage while"}
+{"type":"text","text":"preserving the one explicit import. Keep `-I -S`, read-only mounts, no network and"}
+{"type":"text","text":"all existing resource limits. No global pip/venv installation or relaxed sandbox."}
+{"type":"text","text":"Separate judge-integration approval and fresh qualification are required; pin the"}
+{"type":"text","text":"wheel/bootstrap and replay the fixed 15 cases before new runtime/catalog approvals."}
+{"type":"text","text":"No download, packaging installation or judge modification happened here."}
+{"type":"break"}
+{"type":"text","text":"The [separate dependency proposal](../known-named-output-1a-128-v1/DEPENDENCY_PROPOSAL.md) records all 15 affected identities and the exact upstream wheel URL."}

@@ -1,0 +1,48 @@
+{"type":"document","version":1,"sha256":"9a58ff75e879b32b3b274b7338f67b5a33a0df6d781ef7633402ea8a1cf536cb","eol":"\n"}
+{"type":"startMetadata"}
+{"type":"metadata","key":"name","space":" ","value":"gamma-distillation"}
+{"type":"metadata","key":"description","space":" ","value":"Launch, resume, evaluate, or inspect a declared Gamma embedding or translation distillation run, or rebuild translation reports from existing artifacts."}
+{"type":"endMetadata"}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Gamma Distillation"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Prerequisites"}
+{"type":"break"}
+{"type":"text","text":"Work from the Gamma root and follow the [distillation process rules](../../AGENTS.md#distillation-process-rules-critical)."}
+{"type":"text","text":"For compute, identify the dataset and hashes, teacher/student revisions, device and"}
+{"type":"text","text":"runtime mode, run directory, and any resume stage or evaluation checkpoint."}
+{"type":"text","text":"Confirm authorization before starting compute or downloading weights."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Procedure"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Embedding launch, resume, or evaluation.** Use the [embedding runbook](../../projects/distillation/embedding/README.md)."}
+{"type":"text","text":"  Use the pipeline's resume options and bind standalone evaluation to the exact checkpoint."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Translation launch, resume, or inspection.** Use the [translation training runbook](../../projects/distillation/translation/training/TROUBLESHOOTING.md)."}
+{"type":"text","text":"  For a resumed run, confirm its checkpoint and stage. For an active run, check"}
+{"type":"text","text":"  process ownership, advancing step metrics, and the declared device."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Translation reporting.** Use the [results bundle rebuild](../../projects/distillation/translation/README.md#rebuild-cohesive-results-bundle)."}
+{"type":"text","text":"  The rebuild refreshes the run index itself. Keep incomplete artifacts distinct"}
+{"type":"text","text":"  from completed runs and retain each published row's source provenance."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Validation"}
+{"type":"break"}
+{"type":"text","text":"For compute, verify the run contract, device, checkpoint, and completed stage"}
+{"type":"text","text":"artifacts or live progress. For reporting, validate the generated rows against"}
+{"type":"text","text":"their source artifacts and confirm a repeat with unchanged inputs is idempotent."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Stop Conditions"}
+{"type":"break"}
+{"type":"text","text":"Stop compute on failed device probes, ambiguous data or model revisions, invalid"}
+{"type":"text","text":"checkpoints, stage or vocabulary mismatch, or undeclared fallback. Withhold any"}
+{"type":"text","text":"report row whose source cannot support it."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Outputs"}
+{"type":"break"}
+{"type":"text","text":"The exact command and run contract with logs and checkpoint/evaluation evidence,"}
+{"type":"text","text":"or regenerated reporting files with the source inputs and changed rows."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Side Effects"}
+{"type":"break"}
+{"type":"text","text":"Compute stages can write checkpoints, metrics, and evaluations. Reporting only"}
+{"type":"text","text":"rebuilds artifact-backed views. Checkpoint selection, promotion, and publication"}
+{"type":"text","text":"require separate authorization."}

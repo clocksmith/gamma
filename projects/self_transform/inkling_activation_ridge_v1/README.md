@@ -3,7 +3,7 @@
 Owner decision on 2026-12-12 for `sol-self-transform-research@mac`.
 **No Jupiter campaign. Neither Rung 3 nor Rung 4 was earned.**
 This decision supersedes the scheduling language in the
-[frozen protocol](PROTOCOL.md). The CPU reference and its
+[frozen protocol](PROTOCOL.doc.jsonl). The CPU reference and its
 [synthetic qualification](qualification.json) remain unchanged at
 `af6baec7819ee5148d26ff10914299d796c44a77`.
 

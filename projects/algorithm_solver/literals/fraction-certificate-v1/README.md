@@ -1,6 +1,6 @@
 # Exact minimum character fraction for fixed dictionaries
 
-[Freeze](FREEZE.md) pushed as `c956bb322`; [review/run receipt](REVIEW.md); [evidence](evidence/results.json). Private source, dictionary and sequence artifacts remain private.
+[Freeze](FREEZE.doc.jsonl) pushed as `c956bb322`; [review/run receipt](REVIEW.doc.jsonl); [evidence](evidence/results.json). Private source, dictionary and sequence artifacts remain private.
 
 This diagnostic minimizes the aggregate ratio C/N over every segmentation of each fixed source/codebook pair. It uses consumed development sources to choose separate coefficients for each split. It is not a transferable fitted encoder, a new candidate or a change to previous canonical results.
 

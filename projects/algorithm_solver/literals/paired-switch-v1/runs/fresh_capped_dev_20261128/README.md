@@ -4,7 +4,7 @@ The learned input row added one verified solve over both output-only controls. T
 
 ## Matched completions
 
-Qwen3-4B-Instruct-2507 ran once on Jupiter's Radeon 8060S with bf16 and greedy decoding. Each arm received the same three problems per family, a forced call with identical operands, and 240 seconds per family for preparation and completion through verification. All 36 continuations reached the verifier inside the deadline. The source, checkpoint files, cases, cap rule, and decisions were frozen on Gamma main at `cdfb45294` before the run. [Protocol](../../FRESH_CAPPED_DEV.md) · [Freeze](../../fresh_capped_freeze.json)
+Qwen3-4B-Instruct-2507 ran once on Jupiter's Radeon 8060S with bf16 and greedy decoding. Each arm received the same three problems per family, a forced call with identical operands, and 240 seconds per family for preparation and completion through verification. All 36 continuations reached the verifier inside the deadline. The source, checkpoint files, cases, cap rule, and decisions were frozen on Gamma main at `cdfb45294` before the run. [Protocol](../../FRESH_CAPPED_DEV.doc.jsonl) · [Freeze](../../fresh_capped_freeze.json)
 
 | Arm | Apportionment | Musical triads | Tile symmetries | Verified solves | Total charged time |
 | --- | ---: | ---: | ---: | ---: | ---: |

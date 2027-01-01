@@ -1,0 +1,37 @@
+{"type":"document","version":1,"sha256":"6fb06a6e379e90b1f244d72e08a238c8f5043bf5f7144f8120f993224fe1ef77","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Does the edit learn which records to trust?"}
+{"type":"break"}
+{"type":"text","text":"Development only. The earlier classifier got seven of eight without an edit."}
+{"type":"text","text":"Here a local provenance policy is supplied by examples. Each pair differs"}
+{"type":"text","text":"only in source, never in endpoint difficulty. One source is authoritative."}
+{"type":"text","text":"The other requires withholding the answer. This is learning a convention,"}
+{"type":"text","text":"not discovering missing facts or testing open-ended judgment."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Qualification before fitting"}
+{"type":"break"}
+{"type":"text","text":"Use the same integer base, prompt, greedy generation and 512-token context as"}
+{"type":"text","text":"LP04. Score the complete response after stripping surrounding whitespace."}
+{"type":"text","text":"Compare no demonstrations against four chat examples. Require 10–65 percent"}
+{"type":"text","text":"base accuracy and at least 75 percent with examples, two additional fully"}
+{"type":"text","text":"correct pairs and no more wrong NO answers. Otherwise stop this task before"}
+{"type":"text","text":"fitting. All six validation pairs are development data. The deterministic"}
+{"type":"text","text":"reference infers each tag's majority label from the examples, withholding on"}
+{"type":"text","text":"ties. It sees the same fields. This control can solve the explicit convention."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Conditional edit test"}
+{"type":"break"}
+{"type":"text","text":"If qualified, use the same four supports. Capture an attention key contrast"}
+{"type":"text","text":"per source-matched pair at the last prompt position. Before compression remove"}
+{"type":"text","text":"the direction common to the four contexts. After compression restore the"}
+{"type":"text","text":"zero point by pairing the two signs within each selected slice. Test true"}
+{"type":"text","text":"integer weight changes and reversal. A useful result must recover at least"}
+{"type":"text","text":"half the example gain in complete pairs, fix at least two pairs without an"}
+{"type":"text","text":"additional wrong NO, and exactly restore the Q16 base and reset reply."}
+{"type":"text","text":"Report malformed and wrong YES separately. Failure retires this editor for"}
+{"type":"text","text":"this task. No new combination or autonomous claim on a failure."}
+{"type":"break"}
+{"type":"text","text":"All arms reset before each request. Report actual token use and time including"}
+{"type":"text","text":"support collection and verified moves. Four-shot prefill here is uncached."}
+{"type":"text","text":"It cannot establish a speed advantage against cached examples. These cases"}
+{"type":"text","text":"do not qualify a rung. Freeze the actual representation before any fitting."}
+{"type":"text","text":"No new weights or API calls. Stop a segment on shared provider activity."}

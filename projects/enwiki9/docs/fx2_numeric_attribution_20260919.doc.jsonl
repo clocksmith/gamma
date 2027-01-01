@@ -1,0 +1,137 @@
+{"type":"document","version":1,"sha256":"ef29ec9c07a028204e8134155164e80b4c3dc50106a7c123aa8cbcaee93bbb22","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Fixed P/E numerical attribution"}
+{"type":"break"}
+{"type":"text","text":"**Both implementations find E worse than P on the declared inputs.** The"}
+{"type":"text","text":"numerical mismatch changes the size of the regression but does not reverse it."}
+{"type":"text","text":"No training, checkpoint selection, metadata addition or parameter update occurred."}
+{"type":"text","text":"The complete-byte target remains 96,000,000; this diagnostic earns zero score credit."}
+{"type":"break"}
+{"type":"text","text":"**Current follow-through:** the recommended"}
+{"type":"text","text":"[native-forward correction](fx2_native_forward_20260919.md) and"}
+{"type":"text","text":"[matched data-only/joint-cost training](fx2_matched_training_20260920.md) have"}
+{"type":"text","text":"already completed. The forward boundary matches pinned native outputs on its"}
+{"type":"text","text":"fixtures. A/J improve native training-window loss but worsen measured archives;"}
+{"type":"text","text":"J reduces fixed model bytes. Their approximate backward remains explicit."}
+{"type":"text","text":"The attribution below describes the earlier P/E diagnostic, not an outstanding"}
+{"type":"text","text":"instruction to repeat those stages."}
+{"type":"break"}
+{"type":"columns","cells":[" Population "," Scored predictions "," Reference E minus P, bits "," Native E minus P, bits "," Native minus reference change, bits "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" Synthetic tokens 0..7 "," 7 "," +7.457933 "," +6.327739 "," -1.130195 "]}
+{"type":"row","cells":[" First 2,048 retained native rows "," 2,043 "," +1,418.472146 "," +1,394.933194 "," -23.538952 "]}
+{"type":"break"}
+{"type":"text","text":"On the real fixture, P reference/native losses are 3,319.942112/3,329.616042 bits;"}
+{"type":"text","text":"E losses are 4,738.414257/4,724.549235 bits. These are sums of negative log2 of"}
+{"type":"text","text":"actual FP32 neural truth probabilities using FP64 logarithms and summation."}
+{"type":"text","text":"They are not final-mixer losses, archive sizes, or an attribution of the earlier"}
+{"type":"text","text":"22,938-byte 1MB archive regression. Parity alone cannot turn E into an improvement"}
+{"type":"text","text":"on these measured populations. This does not reject retraining as a general idea."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What was held fixed"}
+{"type":"break"}
+{"type":"text","text":"Candidate `fx2_numeric_attribution2048_q0_v1`, published before execution at"}
+{"type":"text","text":"`0317d2b4b`, binds the [plan](../operations/provenance/fx2_numeric_attribution2048_q0_v1_plan.json),"}
+{"type":"text","text":"[experiment](../operations/adaptive/experiments/fx2_numeric_attribution2048_q0_v1.json)"}
+{"type":"text","text":"and [original source closure](../operations/provenance/fx2_numeric_attribution2048_q0_v1_closure.json)."}
+{"type":"text","text":"P/E checkpoint files and the pinned native source are unchanged. The reference"}
+{"type":"text","text":"is the existing CPU adaptation used in development, with CPU Torch 2.11.0+cu130."}
+{"type":"text","text":"It retains its floating computation for this attribution; native semantics are"}
+{"type":"text","text":"the deployment reference for a future correction."}
+{"type":"break"}
+{"type":"text","text":"Real inputs are modeled-token rows from the retained opening250KB native capture,"}
+{"type":"text","text":"not 2,048 raw corpus bytes. The fixture overlaps development exposure, includes"}
+{"type":"text","text":"the opening training window, and does not cover all four old training windows."}
+{"type":"text","text":"Both implementations receive identical tokens, FP16 priors and cold initialization."}
+{"type":"text","text":"End markers are rows 934,1179,1494,1813; starts are 0,935,1180,1495,1814."}
+{"type":"text","text":"End rows and the final unpaired row are excluded from the loss. Each intervention"}
+{"type":"text","text":"replays the complete unchanged fixture, preserving reference batch shapes."}
+{"type":"break"}
+{"type":"text","text":"All 434 decoded tensors per checkpoint agree byte-for-byte across the native"}
+{"type":"text","text":"loader, packed-file decoder and checkpoint export. Parameter state is unchanged"}
+{"type":"text","text":"through evaluation. Instrumented versus uninstrumented native outputs agree"}
+{"type":"text","text":"bitwise, as do instrumented versus uninstrumented reference outputs. These are"}
+{"type":"text","text":"observer controls, not a claim of cross-implementation parity."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Where values diverge"}
+{"type":"break"}
+{"type":"text","text":"On the synthetic fixture, the first observed numeric difference for both models"}
+{"type":"text","text":"is normalized embedding row0, coordinate0: native 0.4663049876689911 versus"}
+{"type":"text","text":"reference 0.46630504727363586. Native normalization uses an explicit AVX FMA"}
+{"type":"text","text":"sum-of-squares reduction and division; the reference calls Torch RMS normalization."}
+{"type":"text","text":"Exact weights and scales do not imply identical intermediate reductions."}
+{"type":"break"}
+{"type":"text","text":"P's first synthetic integer mismatch is row5, block3 MLP-down input634. Its"}
+{"type":"field","key":"precursor is concrete","space":" ","value":"MLP-up's integer dot is 1300 in both implementations,"}
+{"type":"text","text":"but its output is 0.307280570268631 native versus 0.30728062987327576 reference."}
+{"type":"text","text":"Native applies a folded scale to an integer dot; the reference accumulates"}
+{"type":"text","text":"products of dequantized FP32 values. ReLU-squaring yields"}
+{"type":"text","text":"0.09442134946584702 versus 0.09442138671875. With the same 0.0269775390625 scale,"}
+{"type":"text","text":"the scaled values are 3.4999985694885254 versus 3.5 and the bins are 3 versus 4."}
+{"type":"text","text":"This localizes a computation mismatch before rounding; it does not indict ties-to-even."}
+{"type":"break"}
+{"type":"text","text":"E's first synthetic bin difference is row3, block10 forget-gate-up input97:"}
+{"type":"text","text":"scaled 1.5 native versus 1.4999942779541016 reference, bins 2 versus 1."}
+{"type":"break"}
+{"type":"text","text":"The real fixture has different first bin boundaries:"}
+{"type":"break"}
+{"type":"columns","cells":[" Checkpoint "," Row / operation / coordinate "," Scaled native / reference "," Integer native / reference "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" P "," 3 / block3 attention value input / 112 "," 21.499998092651367 / 21.5 "," 21 / 22 "]}
+{"type":"row","cells":[" E "," 27 / block8 MLP-up input / 17 "," -70.50000762939453 / -70.49999237060547 "," -71 / -70 "]}
+{"type":"break"}
+{"type":"text","text":"P first differs numerically at normalized embedding row0 coordinate2. E's first"}
+{"type":"text","text":"bit difference there is only +0 versus -0; its first numerically unequal observed"}
+{"type":"text","text":"value is block0 input coordinate0, after embedding/prior combination. The trace"}
+{"type":"field","key":"separates float bit differences from integer bins","space":" ","value":"signed zero is one integer bin."}
+{"type":"text","text":"The full arrays retain quantizer inputs, scales, scaled values, bins, integer dots,"}
+{"type":"text","text":"linear outputs, block boundaries, logits and probabilities. Reference integer dots"}
+{"type":"text","text":"are reconstructed from its actual integers; Torch itself uses FP32 accumulation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What the interventions establish"}
+{"type":"break"}
+{"type":"text","text":"The frozen limits were three cumulative first-value vector substitutions and"}
+{"type":"text","text":"eight cumulative first-integer scalar substitutions, in separate families."}
+{"type":"text","text":"Only the first 64 input rows are traced. Native intermediates are diagnostic"}
+{"type":"text","text":"substitutions in the reference, never hidden inputs to a deployed compressor."}
+{"type":"break"}
+{"type":"text","text":"On eight synthetic tokens, one integer substitution per checkpoint removes all"}
+{"type":"text","text":"remaining traced bin differences. Maximum logit gaps fall from 0.768214 to"}
+{"type":"text","text":"0.00000572 for P, and from 0.325458 to 0.00000477 for E. Small float differences remain."}
+{"type":"break"}
+{"type":"text","text":"On real inputs, two substitutions for P (rows3 and56) and three for E"}
+{"type":"text","text":"(rows27,53,60) remove all remaining bin differences within the first64 rows."}
+{"type":"text","text":"The resulting maximum probability differences within those rows are below"}
+{"type":"text","text":"0.00000072. However, full-fixture maximum logit gaps remain 1.771059 for P and"}
+{"type":"text","text":"2.888628 for E. Later operations were not traced; full parity is unproved."}
+{"type":"text","text":"Reference losses after those substitutions are 3,323.083116 and 4,726.728775 bits."}
+{"type":"text","text":"These are intervention measurements, not corrected deployed model results."}
+{"type":"text","text":"Three first-value vector substitutions do not change the fixture losses or"}
+{"type":"text","text":"remove the later bin divergence. Correcting the earliest float observation alone"}
+{"type":"text","text":"therefore does not explain all later mismatch."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence and decision"}
+{"type":"break"}
+{"type":"text","text":"[Comparison](../results/fx2_numeric_attribution2048_q0_v1/comparison.json),"}
+{"type":"text","text":"[retained loss/trace analysis](../results/fx2_numeric_attribution2048_q0_v1/analysis.json),"}
+{"type":"text","text":"[artifact manifest](../results/fx2_numeric_attribution2048_q0_v1/artifacts.json),"}
+{"type":"text","text":"[terminal arm index](../results/fx2_numeric_attribution2048_q0_v1/terminal-index.json),"}
+{"type":"text","text":"and [validated reflection](../operations/adaptive/reflections/20260920T023220Z_bded1a9e05.json)"}
+{"type":"text","text":"retain the result. Four diagnostic arm rows are recorded in the existing run ledger;"}
+{"type":"text","text":"archive, inversion and full-score fields remain null."}
+{"type":"break"}
+{"type":"text","text":"Job `20260920T023220Z_bded1a9e05` completed under CPU3, a 4GB resident cap,"}
+{"type":"text","text":"1.5GB scratch cap, no swap and a 1,800-second wall stop. Guard elapsed time was"}
+{"type":"text","text":"51.4202 seconds; peak cgroup memory 1,983,676,416 bytes; sampled peak scratch"}
+{"type":"text","text":"457,801,728 bytes. All guards and owned cleanup passed. Timing is diagnostic."}
+{"type":"text","text":"All 405 execution artifacts were rehashed. The architecture pure group passed"}
+{"type":"text","text":"143 tests and 54 subtests; the focused loss/comparator suite passed two tests."}
+{"type":"break"}
+{"type":"text","text":"The original next step was a separately frozen native-forward correction, followed"}
+{"type":"text","text":"by fixed-checkpoint parity and matched data-only/joint-cost training without"}
+{"type":"text","text":"metadata. Those stages are now closed in the linked reports. They reused the"}
+{"type":"text","text":"pinned native implementation without changing its rounding, epsilon or tolerance;"}
+{"type":"text","text":"the backward is still an explicitly approximate reference Jacobian. Preserve"}
+{"type":"text","text":"P/E/A/J, retired metadata checkpoints and all measured archives. The"}
+{"type":"text","text":"[current handoff](fx2_matched_training_20260920.md#current-research-priority)"}
+{"type":"text","text":"identifies the remaining training-window versus archive gap; this earlier"}
+{"type":"text","text":"numerical discrepancy does not justify another run of the closed profile."}

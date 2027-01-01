@@ -1,0 +1,74 @@
+{"type":"document","version":1,"sha256":"0ecf18c8074fcb7db968beb3fc79395f41a2580e19aa243f5b602dfda10301e7","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"JMF-1 Solution: Joint Multinomial Symbol Fibers"}
+{"type":"break"}
+{"type":"text","text":"Every position contains exactly one alphabet symbol. The fibers are therefore"}
+{"type":"text","text":"pairwise disjoint and cover all positions. Replacing all unselected fibers by"}
+{"type":"text","text":"\\(\\rho\\) preserves a unique partition into the selected fibers and the"}
+{"type":"text","text":"residual positions."}
+{"type":"break"}
+{"type":"text","text":"Choose the \\(n_\\rho\\) residual positions, then the \\(n_a\\) positions for each"}
+{"type":"text","text":"selected symbol. The number of choices is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\binom{n}{n_\\rho}"}
+{"type":"text","text":"\\binom{n-n_\\rho}{n_{a_1}}\\cdots"}
+{"type":"text","text":"=\\frac{n!}{n_\\rho!\\prod_{a\\in S}n_a!}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Lexicographic rank and unrank give a canonical bijection with"}
+{"type":"text","text":"\\(\\{0,\\ldots,M(S)-1\\}\\). An injective fixed-length code of \\(L\\) bits has at"}
+{"type":"text","text":"most \\(2^L\\) values, so \\(L\\ge\\lceil\\log_2M(S)\\rceil\\). A zero-padded rank"}
+{"type":"text","text":"attains the bound."}
+{"type":"break"}
+{"type":"text","text":"In the without-replacement model, a category \\(j\\) is used \\(n_j\\) times."}
+{"type":"text","text":"Its successive probability numerators are"}
+{"type":"text","text":"\\(n_j,n_j-1,\\ldots,1\\). All denominators are"}
+{"type":"text","text":"\\(n,n-1,\\ldots,1\\). Hence the category-word probability is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{\\prod_j n_j!}{n!}=\\frac1{M(S)}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"At a binary-tree node, the probability of a leaf equals the product of child"}
+{"type":"text","text":"count ratios on its root-to-leaf path because all intermediate subtree counts"}
+{"type":"text","text":"cancel. Multiplying over positions therefore gives the same categorical"}
+{"type":"text","text":"without-replacement probability and again \\(1/M(S)\\)."}
+{"type":"break"}
+{"type":"text","text":"For a subset with extracted total \\(k\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\begin{aligned}"}
+{"type":"text","text":"G(S)"}
+{"type":"text","text":"&=\\sum_{a\\in S}(C_a-d_a)-h\\\\"}
+{"type":"text","text":"&\\quad-\\log_2(n!)"}
+{"type":"text","text":"+\\log_2((n-k)!)"}
+{"type":"text","text":"+\\sum_{a\\in S}\\log_2(n_a!)\\\\"}
+{"type":"text","text":"&=\\sum_{a\\in S}V_a-h-\\log_2\\frac{n!}{(n-k)!}."}
+{"type":"text","text":"\\end{aligned}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For fixed \\(k\\), the final two terms are constant. A zero-one knapsack with"}
+{"type":"text","text":"item weight \\(n_a\\) and value \\(V_a\\) therefore computes the best subset at"}
+{"type":"text","text":"that weight. Scanning all reachable \\(k\\), together with the empty value zero,"}
+{"type":"text","text":"proves the displayed optimum."}
+{"type":"break"}
+{"type":"text","text":"Process symbols in alphabet order. Update a knapsack cell only on strict"}
+{"type":"text","text":"improvement, so equality inherits exclusion. Select the least extracted count"}
+{"type":"text","text":"on a global equality. Store one inclusion bit for every item and reachable"}
+{"type":"text","text":"weight plus the final weight. Backtracking gives the unique canonical subset."}
+{"type":"text","text":"The dynamic program uses \\(O(|A|n)\\) arithmetic operations, \\(O(n)\\) values,"}
+{"type":"text","text":"and \\(O(|A|n)\\) certificate bits. Direct verification recomputes every"}
+{"type":"text","text":"transition and tie."}
+{"type":"break"}
+{"type":"text","text":"For reconstruction, decode the complete category word first. Scan it from"}
+{"type":"text","text":"left to right. A selected category emits its known symbol. A residual category"}
+{"type":"text","text":"consumes the next symbol from the residual code. Feed either reconstructed"}
+{"type":"text","text":"symbol to the parent predictor before proceeding. Induction on position shows"}
+{"type":"text","text":"that encoder and decoder have the same prefix, predictor state, and next"}
+{"type":"text","text":"probabilities, and reconstruct exactly \\(x\\)."}
+{"type":"break"}
+{"type":"text","text":"The multinomial calculation is a real-valued ideal length. A finite range"}
+{"type":"text","text":"coder rounds probabilities, renormalizes, frames its streams, and finalizes"}
+{"type":"text","text":"them. Its exact byte length need not equal"}
+{"type":"text","text":"\\(\\lceil\\log_2M(S)\\rceil\\). The frozen application must therefore replay its"}
+{"type":"text","text":"actual integer coder and receives no credit from the ideal objective alone."}

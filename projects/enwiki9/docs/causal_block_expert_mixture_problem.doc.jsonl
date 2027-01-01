@@ -1,0 +1,81 @@
+{"type":"document","version":1,"sha256":"1724b79d7427116eac5f7b844ca848e87757186dbca8141afad83999923dcf7b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CBM-1: The Causal Block Expert-Mixture Problem"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Problem"}
+{"type":"break"}
+{"type":"text","text":"Let a binary string be divided into finite blocks. In one block, write the"}
+{"type":"text","text":"decoded bits as \\(x_1,\\ldots,x_n\\). Let \\(K\\ge 1\\), let"}
+{"type":"text","text":"\\(a_1,\\ldots,a_K\\) be positive integers, and put"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"A=\\sum_{k=1}^K a_k."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Expert \\(k\\) supplies, before \\(x_t\\) is known, positive rational"}
+{"type":"text","text":"probabilities"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"p_{k,t}(b\\mid x_{<t}),\\qquad b\\in\\{0,1\\},"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"that sum to one. Define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"P_k(x_{1:n})=\\prod_{t=1}^n p_{k,t}(x_t\\mid x_{<t})."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Solve the following independently of any compression corpus."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Construct one causal probability \\(q_t(b\\mid x_{<t})\\) from the experts"}
+{"type":"text","text":"   and the prior integers."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Prove the exact identity"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\prod_{t=1}^n q_t(x_t\\mid x_{<t})"}
+{"type":"text","text":"   ="}
+{"type":"text","text":"   \\frac1A\\sum_{k=1}^K a_kP_k(x_{1:n})."}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Deduce, for every expert \\(k\\), the regret inequality"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   -\\log_2 Q(x_{1:n})"}
+{"type":"text","text":"   \\le"}
+{"type":"text","text":"   -\\log_2P_k(x_{1:n})+\\log_2(A/a_k)."}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Extend the construction to independently restarted blocks and state the"}
+{"type":"text","text":"   resulting blockwise best-expert bound."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Prove that no expert label needs to be transmitted and that sequential"}
+{"type":"text","text":"   decoding is deterministic."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Suppose every expert probability is represented by positive integer"}
+{"type":"text","text":"   frequencies"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   p_{k,t}(b\\mid x_{<t})=r_{k,t}(b)/T,"}
+{"type":"text","text":"   \\qquad"}
+{"type":"text","text":"   r_{k,t}(0)+r_{k,t}(1)=T."}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"text","text":"   Give a canonical exact-integer procedure for computing the mixture"}
+{"type":"text","text":"   probability. Prove that dividing all posterior numerators by their gcd"}
+{"type":"text","text":"   changes no future mixture probability."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Quantize the mixture back to denominator \\(T\\) by a fixed nearest-integer"}
+{"type":"text","text":"   rule with a fixed tie rule. Give an exact identity separating ideal mixture"}
+{"type":"text","text":"   loss from quantization loss, and a universal per-bit upper bound."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"State precisely what this theorem guarantees and what still requires an"}
+{"type":"text","text":"   exact arithmetic-coder replay."}
+{"type":"break"}
+{"type":"text","text":"All logarithms are base two. A complete solution must be finite,"}
+{"type":"text","text":"constructive, and independent of any other Atlas-Clockwork or Gamma problem."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Hidden transfer reduction"}
+{"type":"break"}
+{"type":"text","text":"For a frozen enwiki9 parent probability trajectory, a finite correction"}
+{"type":"text","text":"codebook can be treated as the \\(K\\) experts. Restarting the theorem at fixed"}
+{"type":"text","text":"decoder-visible block boundaries produces one causal payload without paid"}
+{"type":"text","text":"per-block labels. The construction becomes target-bearing only after an exact"}
+{"type":"text","text":"trace proves that the supplied expert family contains enough gain and a native"}
+{"type":"text","text":"implementation counts its codebook, source, arithmetic bytes, runtime, and"}
+{"type":"text","text":"memory."}
+{"type":"break"}

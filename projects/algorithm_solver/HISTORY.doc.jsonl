@@ -1,0 +1,523 @@
+{"type":"document","version":1,"sha256":"3121a6ca0b9d6dbd5e13adb40b330a069d97df4892eb65d27dd4539c2a000d6a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Algorithm solver: experiment history"}
+{"type":"break"}
+{"type":"text","text":"Historical handoff preserved from `a048f2bdd` on 2026-10-18."}
+{"type":"text","text":"Active goals, gaps and next actions live in [STATUS.md](STATUS.md)."}
+{"type":"text","text":"Statements of “current” or “next” below belong to their recorded checkpoints."}
+{"type":"text","text":"Receipts and historical claims have not been changed by this move."}
+{"type":"break"}
+{"type":"field","key":"Updated 2026-10-18. Component","space":" ","value":"`algorithm_solver`. Intent preserved: fast known"}
+{"type":"text","text":"recognition and separately learned, generation-free composition. **The overall"}
+{"type":"text","text":"composition goal is not finished.** The current known-answer route has measured"}
+{"type":"text","text":"end-to-end evidence; the first composition student has no generalization win."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Two-button editor integration"}
+{"type":"break"}
+{"type":"field","key":"The owner clarified the input contract","space":" ","value":"ASCII is exactly 128 seven-bit entries;"}
+{"type":"text","text":"JavaScript and Python are each exactly 256 eight-bit entries, including commands."}
+{"type":"text","text":"`input_fixed_width.py` fits 123 recurring shortcuts from existing screened"}
+{"type":"text","text":"training rows; IDs 0–127 remain ASCII and IDs 251–255 are commands. No escape"}
+{"type":"text","text":"payloads or extra entries. The previous Huffman profiles remain immutable history."}
+{"type":"break"}
+{"type":"text","text":"[Fixed-width receipts](findings/binary-input-byte256-v1/) retain full press costs,"}
+{"type":"text","text":"profile/source hashes and prior-exposure limits. Development encoding costs are"}
+{"type":"text","text":"192,024/292,152 presses (JS versus ASCII) and 859,040/1,570,219 (Python versus ASCII)."}
+{"type":"text","text":"These are ideal encoding counts, not human productivity or solver improvements."}
+{"type":"break"}
+{"type":"text","text":"[Editor protocol](editor-protocol.md) now defines the paired loopback bridge,"}
+{"type":"text","text":"bounded Python/Node execution and optional known-answer retrieval. The static"}
+{"type":"text","text":"256.one UI owns typing and local effort counters; Gamma owns judging and retrieval."}
+{"type":"text","text":"[Workspace evidence](findings/editor-workspace-v1/) records both automated binary"}
+{"type":"text","text":"input journeys passing 3/3 public examples and explicit Python answer insertion"}
+{"type":"text","text":"without adding manual press counts. Independent tests were not run for these"}
+{"type":"text","text":"submitted queries. This does not complete unfamiliar composition or the broader"}
+{"type":"text","text":"recognition qualification queue below."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Two goals"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Recognize indexed problems despite rewriting and return an existing correct"}
+{"type":"text","text":"   solution without generating code. Distinguish siblings, abstain on uncertain"}
+{"type":"text","text":"   matches, preserve provenance, and verify the query's public examples."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Learned unfamiliar-problem composition: predict solutions by composing typed"}
+{"type":"text","text":"   functions, data-structure operations, explicit state and control flow. Reusable"}
+{"type":"text","text":"   recipes expand into those building blocks; recipes are not the primitive"}
+{"type":"text","text":"   vocabulary itself. A compact neural predictor selects and connects the pieces;"}
+{"type":"text","text":"   deterministic code assembles and validates the result without autoregressive"}
+{"type":"text","text":"   source generation at runtime. Count retrieval, prediction, assembly and checking."}
+{"type":"text","text":"   Search is a baseline/fallback. The three-algorithm-call limit belongs only to"}
+{"type":"text","text":"   the first implemented baseline, not this goal."}
+{"type":"break"}
+{"type":"text","text":"The all-corpus service index is for goal 1 only. Never use it to train or evaluate"}
+{"type":"text","text":"unfamiliar composition. Raw datasets, model checkpoints and per-query rows remain"}
+{"type":"text","text":"in ignored `data/` and `runs/` on `x@128.tail995236.ts.net`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Current known-answer qualification"}
+{"type":"break"}
+{"type":"text","text":"`findings/corpus-answer-gpu-v2/` records the actual answer route on all 200 frozen"}
+{"type":"text","text":"recognition queries, with no reranker, generation, repairs or threshold changes."}
+{"type":"field","key":"Hardware","space":" ","value":"Radeon 8060S, ROCm 7.2 / PyTorch 2.12.1; local Qwen3-Embedding-0.6B,"}
+{"type":"text","text":"float16. Stored solutions execute in the existing Linux sandbox."}
+{"type":"break"}
+{"type":"columns","cells":[" Query kind "," Returned / queries "," Passed independent tests "," Wrong accepted in these tests "," Median answered latency "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:"]}
+{"type":"row","cells":[" Exact "," 50/50 "," 50 "," 0 "," 154 ms "]}
+{"type":"row","cells":[" Paraphrase "," 48/50 "," 48 "," 0 "," 179 ms "]}
+{"type":"row","cells":[" Sibling paraphrase "," 46/50 "," 46 "," 0 "," 163 ms "]}
+{"type":"row","cells":[" Controlled absent "," 0/50 "," — "," 0 "," All abstained "]}
+{"type":"break"}
+{"type":"text","text":"This is **144 independently tested answers out of 150 known queries**, plus"}
+{"type":"text","text":"50/50 controlled abstentions. Warm answered p95 is 227–296 ms by known-query kind."}
+{"type":"text","text":"Embedding load is separately 3.00 seconds; independent scoring is outside response"}
+{"type":"text","text":"latency. These numbers do not establish natural absent-problem recognition, human"}
+{"type":"text","text":"paraphrase comprehension, unseen solving, or universal correctness."}
+{"type":"break"}
+{"type":"text","text":"Four sibling retrieval misidentifications remain. Three returned alternative"}
+{"type":"text","text":"stored solutions passed the available independent tests; that does not establish"}
+{"type":"text","text":"correct problem identity. Two controlled-absent retrieval matches were rejected"}
+{"type":"text","text":"by the public-example gate. Paraphrases retain original signatures and use the"}
+{"type":"text","text":"original public examples."}
+{"type":"break"}
+{"type":"text","text":"The first run returned only 117 answers because 29 known-query cases lacked"}
+{"type":"text","text":"parsed examples. `values.py` now recognizes JSON `true`, `false`, and `null` as"}
+{"type":"text","text":"AST literals; `importers.py` handles escaped carriage-return suffixes and preserves"}
+{"type":"text","text":"whitespace inside quoted strings. `public_examples.py` recovers complete explicit"}
+{"type":"text","text":"examples from the statement without hidden tests or model calls. Partial parsing"}
+{"type":"text","text":"still fails closed. Original imported files and the first run remain unchanged."}
+{"type":"break"}
+{"type":"text","text":"The matched 60-query GPU development check preserved every CPU decision and"}
+{"type":"text","text":"measured recognition-only p50/p95 of 96/192 ms. See"}
+{"type":"text","text":"`findings/corpus-embedding-gpu-dev-v1/`. The corpus still has 3,353 entries and"}
+{"type":"text","text":"2,538 stored solutions with prior independent validation; the remaining 815 are"}
+{"type":"text","text":"an evidence gap, not demonstrated incorrect solutions."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Use the answer interface"}
+{"type":"break"}
+{"type":"text","text":"On host 128, from `projects/algorithm_solver`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"../../.venv_rocm/bin/python -m algsolve.answer query.json --index corpus --device cuda"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The default is CPU and no generation. The Python API can retain the embedding"}
+{"type":"text","text":"model across calls. The CLI pays cold startup per process. Explicit statement"}
+{"type":"text","text":"examples may be parsed when `public_tests` is empty. See `editor-protocol.md`."}
+{"type":"text","text":"No editor/browser service or automatic insertion has been deployed."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Reranker: repaired execution, rejected configuration"}
+{"type":"break"}
+{"type":"text","text":"The long-query failure was traced to the manifest-selected serial streaming"}
+{"type":"text","text":"prefill path. An explicit existing Doppler head128 execution patch completed the"}
+{"type":"text","text":"same untruncated query and ten candidates. A second adapter bug rejected valid"}
+{"type":"text","text":"scores because Doppler trims outer whitespace; Gamma now canonicalizes before"}
+{"type":"text","text":"sending and retains exact response binding. No Doppler runtime or weights changed."}
+{"type":"text","text":"The default streaming path's failures remain in the earlier receipts."}
+{"type":"break"}
+{"type":"text","text":"The full 60-query development fit completed. At zero wrong matches, reranking"}
+{"type":"text","text":"accepted **30/50 known queries**, versus **49/50** for embedding retrieval; total"}
+{"type":"text","text":"p50 was **13.03 s** versus **1.23 s** on CPU embedding. This configuration was"}
+{"type":"text","text":"rejected before the 200-query reranker evaluation. Do not tune it on evaluation"}
+{"type":"field","key":"failures or enable it by default. Receipts","space":" ","value":"`findings/corpus-rerank-head128-v1/`"}
+{"type":"text","text":"and `findings/reranker-head128-20261017/`."}
+{"type":"break"}
+{"type":"text","text":"The optional answer CLI can load its exact frozen calibration with `--rerank-run`,"}
+{"type":"text","text":"`--doppler-cli`, and `--reranker-model` (CPU/corpus only). It verifies development"}
+{"type":"text","text":"rows, refits thresholds for identity checking, and rejects changed inputs, model,"}
+{"type":"text","text":"execution config or Doppler revision. This is a reproducibility interface, not"}
+{"type":"text","text":"promotion of the rejected reranker."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Composition: implemented and tested, not qualified"}
+{"type":"break"}
+{"type":"text","text":"V1 remains unchanged at `2cdc0dbf…`. Its earlier export still has one valid pair"}
+{"type":"text","text":"from 65 audit rows; preserve `findings/graph-targets-v1/` and the poor v1 audit"}
+{"type":"text","text":"coverage. Those results did not establish a ceiling on better decompositions."}
+{"type":"break"}
+{"type":"text","text":"`call_graph.py` retains the recorded v2 baseline: up to three explicit"}
+{"type":"text","text":"algorithm-call nodes, checked references, no dead algorithm nodes, and at most"}
+{"type":"text","text":"40 total glue AST nodes. It exposes existing v1 library algorithms directly."}
+{"type":"text","text":"Only fixed-width window sums is a new algorithm; it passed randomized slice-sum"}
+{"type":"text","text":"oracle tests and independent tests on three distinct development problems."}
+{"type":"break"}
+{"type":"text","text":"Of 23 manually composed, selected development proposals, **22 qualify** after"}
+{"type":"text","text":"fresh public and independent judging. One remains above the size bound. This is"}
+{"type":"text","text":"a training-data asset, not a random-sample coverage estimate. Research-index"}
+{"type":"text","text":"policy excludes solving, recognition and reserved confirmation sibling families."}
+{"type":"text","text":"Connected identities, sibling families and structural patterns remain together."}
+{"type":"field","key":"Receipts","space":" ","value":"`findings/call-graph-dev-v2-requalified/`; the earlier 19-pair run remains"}
+{"type":"text","text":"in `findings/call-graph-dev-v2/`."}
+{"type":"break"}
+{"type":"text","text":"Two test defects were fixed rather than fitting code to their outputs:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Course Schedule II now accepts any valid topological ordering, with cycle,"}
+{"type":"text","text":"  permutation and edge checks on the host. Candidate execution never sees answers."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Two imported vowel-range cases exceeded the declared array bounds. A versioned,"}
+{"type":"text","text":"  case-hash-bound overlay corrects the two endpoints, preserves all cases and"}
+{"type":"text","text":"  expected outputs, and checks them against a direct-count oracle. Raw files and"}
+{"type":"text","text":"  historical results remain unchanged; changed source cases fail closed."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Parallel predictor pilot"}
+{"type":"break"}
+{"type":"text","text":"`parallel_graph.py` implements a two-layer slot transformer with parallel"}
+{"type":"text","text":"component/EMPTY, expression-template and input/prior-output binding heads."}
+{"type":"text","text":"Retrieval supplies four component contracts. The 149,505-parameter graph head"}
+{"type":"text","text":"uses the frozen 0.6B embedding model; it is not the whole pipeline's model size."}
+{"type":"text","text":"No source tokens, autoregressive loop, search or retries occur at inference."}
+{"type":"break"}
+{"type":"text","text":"The frozen 17-training/5-development-pattern split trained for 200 CPU steps:"}
+{"type":"text","text":"17/17 training programs passed independent tests, **0/5 confirmation programs**"}
+{"type":"text","text":"did. The nearest-training-graph baseline also scored 0/5. Four confirmation"}
+{"type":"text","text":"targets need expression templates absent from training; three use operators"}
+{"type":"text","text":"without training examples. **None has complete training support.** This pilot"}
+{"type":"text","text":"proves fitting/assembly and exposes data/codec gaps, not learned composition"}
+{"type":"text","text":"quality. Do not infer that compositional learning cannot work."}
+{"type":"break"}
+{"type":"text","text":"The graph forward pass median was 0.73 ms on valid decoded graphs; warm total"}
+{"type":"text","text":"training-task latency was about 0.82 s, dominated by CPU embedding. Fast abstention"}
+{"type":"text","text":"on the five confirmation tasks is not useful solving. Receipts and support audit:"}
+{"type":"text","text":"`findings/parallel-graph-pilot-v1/`; checkpoint and raw rows remain in the remote run."}
+{"type":"break"}
+{"type":"text","text":"The 22 qualified teacher graphs, 17/17 training fit and 0/5 confirmation result"}
+{"type":"text","text":"describe that bounded baseline. They establish predictor/compiler infrastructure"}
+{"type":"text","text":"and missing operator/expression support, not a limit on learned composition."}
+{"type":"text","text":"The distinct finer-grained experiment below tests shared typed pieces and new"}
+{"type":"text","text":"connections. No learned unfamiliar-composition success is established until that"}
+{"type":"text","text":"system produces protected generalization results."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What remains, in order"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Keep the qualified retrieval/public-check route. Address sibling discrimination"}
+{"type":"text","text":"   using development-only negatives and a new natural-absence set, preserving the"}
+{"type":"text","text":"   current frozen evaluation. Extend independent stored-solution coverage."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"The frozen-codec corpus now has 24 qualified graphs / 18 problems. Its"}
+{"type":"text","text":"   development split passes support for all 9 audit targets against 15 fit targets."}
+{"type":"text","text":"   The 66-problem/60-sibling-family reservation and comparison policy are now bound"}
+{"type":"text","text":"   to `contracts/typed_confirmation_v1.json`. Next qualify teacher-only protected"}
+{"type":"text","text":"   targets against the frozen codec, fit-side feature support and pattern exclusion;"}
+{"type":"text","text":"   retain unsupported members in fixed-pool coverage. Keep examined rows as"}
+{"type":"text","text":"   development, preserve negatives and alternatives, and do not redraw the pool."}
+{"type":"text","text":"   Feature presence is necessary evidence, not proof that 24 graphs suffice to train."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Train the compact typed predictor under that frozen contract, then evaluate"}
+{"type":"text","text":"   the fresh set once. Report teacher coverage, student first-prediction"}
+{"type":"text","text":"   correctness, wrong acceptance and complete latency separately. Compare bounded"}
+{"type":"text","text":"   unguided/retrieval-guided search and the generative baseline on matched tasks."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"No RL campaign yet. The proposed library-growth and pass@8 RL gates remain"}
+{"type":"text","text":"   provisional; this pilot does not meet a useful-candidate gate. No new models,"}
+{"type":"text","text":"   downloads, Claude runs, or production UI are needed for the next development"}
+{"type":"text","text":"   data/compiler work."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Historical comparison and evidence boundaries"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Final Codex run: 150/150 complete, 121 independently tested problems. Model alone"}
+{"type":"text","text":"  and retrieval both 80.2%; templates 77.7%. Claude also gained nothing from the"}
+{"type":"text","text":"  tested retrieval route. Do not rank the two models from separate runs."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"V1 held-out audit stopped after 44 problems: 41 demonstrated expressible, 35 via"}
+{"type":"text","text":"  generic holes, six algorithm-specific, zero algorithm-specific under 40 nodes."}
+{"type":"text","text":"  Median holes: 58 nodes. Do not resume that exposed set as fresh confirmation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Structural mining: 3,207 permitted entries after reserving 66; 2,446 validated"}
+{"type":"text","text":"  references, 5,679 clusters, 79 recurring, 44 across families. Repeated structure"}
+{"type":"text","text":"  is not an independently verified component."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Protected test outputs never train the student or enter candidate sandboxes."}
+{"type":"text","text":"  Development independent tests qualify labels; final evaluation tests only score."}
+{"type":"text","text":"  Corpus self-retrieval, test agreement, and benchmark acceptance are distinct."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Verification and operations"}
+{"type":"break"}
+{"type":"text","text":"81 focused judge/lane/new-feature tests passed on host 128, plus all 12 existing"}
+{"type":"text","text":"synthesis component/grammar tests. macOS cannot run the bubblewrap checks; its"}
+{"type":"text","text":"three answer-fixture failures were rerun successfully on Linux. This is focused"}
+{"type":"text","text":"verification, not a claim that every Gamma CI or qualification suite ran."}
+{"type":"break"}
+{"type":"text","text":"All named runs above completed. No solver/training run is intentionally left"}
+{"type":"text","text":"running. The original local Qwen and Claude jobs were not restarted. Check live"}
+{"type":"text","text":"processes before resuming anything. Source, data and artifact hashes live in each"}
+{"type":"text","text":"run contract; original comparisons and failed receipts remain preserved."}
+{"type":"break"}
+{"type":"text","text":"Prior workspace notes, not re-audited here: the legacy plasma/mutecity checkout"}
+{"type":"text","text":"reconciliation and root scratch directories remain outside this Gamma task."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Hierarchical primitive experiment"}
+{"type":"break"}
+{"type":"text","text":"The user clarified that composition should assemble programming building blocks,"}
+{"type":"text","text":"not mostly choose complete algorithms. `typed_program.py`, `typed_recipes.py` and"}
+{"type":"text","text":"`typed_experiment.py` now provide a separate, dependency-free development lane."}
+{"type":"text","text":"Lookup, frozen v1 and call-graph v2 are unchanged. Inputs and bindings have types;"}
+{"type":"text","text":"comparisons, field projection, arithmetic, collection operations, branches, loops"}
+{"type":"text","text":"and accumulation are structured data. DSU, heap, queue and map operations carry"}
+{"type":"text","text":"explicit allocation/read/write effects. Four recipes expand hygienically into"}
+{"type":"text","text":"the same graph; no arbitrary Python expressions are accepted."}
+{"type":"break"}
+{"type":"text","text":"Eight hand-authored variants passed 800 seeded synthetic cases against independent"}
+{"type":"text","text":"oracles, both with recipes and after full expansion. The forest oracle exhausts"}
+{"type":"text","text":"small spanning forests rather than repeating Kruskal. Both old v2 and the new"}
+{"type":"text","text":"representation pass the same 100 minimum-forest cases. Expanded graphs contain"}
+{"type":"text","text":"11–29 operations; two three-statement fragments are shared between distinct"}
+{"type":"text","text":"recipes with binding identity preserved. Maximum versus minimum forest and"}
+{"type":"text","text":"forest weight versus component count each change one graph leaf. These are"}
+{"type":"text","text":"representation/edit-count observations, not measured human adaptation effort."}
+{"type":"break"}
+{"type":"text","text":"Two type-correct negative graphs have concrete failing inputs. Types establish"}
+{"type":"text","text":"structural compatibility, not fulfillment of the requested task. Focused tests"}
+{"type":"text","text":"also cover effect order, shadowing, branch scope, resource escape, bounds,"}
+{"type":"text","text":"budget exhaustion, fresh state and recipe expansion. 34 focused tests passed,"}
+{"type":"text","text":"including the existing v1 synthesis and v2 call-graph checks."}
+{"type":"break"}
+{"type":"field","key":"Receipts","space":" ","value":"[typed primitive development](findings/typed-primitives-dev-v3/summary.json),"}
+{"type":"text","text":"with source/input hashes and expanded graphs alongside it. Prediction latency and"}
+{"type":"text","text":"first-prediction correctness are **unmeasured**: no model has been trained for this"}
+{"type":"text","text":"representation. This is development scaffolding with execution evidence, not a"}
+{"type":"text","text":"new unfamiliar-problem solving result. Resources remain local to their recipes;"}
+{"type":"text","text":"cross-recipe resource borrowing, recursion and generic container types are not"}
+{"type":"text","text":"implemented. List append currently copies the list."}
+{"type":"break"}
+{"type":"text","text":"The five examined old confirmation cases are debugging material now. The target"}
+{"type":"text","text":"codec freeze and real-development corpus below advance the next step; no student"}
+{"type":"text","text":"has been trained on them. Verify feature support in the actual training partition"}
+{"type":"text","text":"and reserve fresh protected composition patterns/families before training."}
+{"type":"text","text":"None of these synthetic fixtures is fresh evaluation material. Then teach typed"}
+{"type":"text","text":"choices and bindings and score one predicted graph and complete latency; accept"}
+{"type":"text","text":"equivalent correct graphs and retain counterexample-backed hard negatives."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen typed codec and real development corpus"}
+{"type":"break"}
+{"type":"text","text":"`contracts/typed_codec_v1.json` freezes codec identity `e91aee58…`: typed-program"}
+{"type":"text","text":"schema v2, 14 pure operations, **14** stateful operations (adding `map.get`), the"}
+{"type":"text","text":"four recipe definitions, types/effects, bindings, expansion, serialization and"}
+{"type":"text","text":"limits. Positional invocation uses an explicit ordered `parameters` array;"}
+{"type":"text","text":"canonical JSON can sort every object key without changing argument order."}
+{"type":"text","text":"Tests cover nonalphabetical same-type ports through serialization and expansion."}
+{"type":"text","text":"`map.get` returns stored zero rather than a nonzero default, does not insert an"}
+{"type":"text","text":"absent key, and rejects boolean/noninteger defaults. `map.has` distinguishes"}
+{"type":"text","text":"presence when the stored value equals the default."}
+{"type":"break"}
+{"type":"text","text":"The frozen collection/resource capacity is 20,000, allowing the declared"}
+{"type":"text","text":"10,000-city bound plus the explicitly unused vertex zero. Qualification uses"}
+{"type":"text","text":"a 2,000,000-operation execution budget and the existing Linux sandbox limits."}
+{"type":"text","text":"This is a named bounded profile, not unrestricted runtime support. Prior codec"}
+{"type":"text","text":"and synthetic receipts remain historical; the algorithm-call v1/v2 baseline"}
+{"type":"text","text":"sources are unchanged."}
+{"type":"break"}
+{"type":"text","text":"`typed_pairs.py` now emits source-bound real development targets, provenance,"}
+{"type":"text","text":"graph/expansion hashes, required-feature inventories, recipe usage, requirement"}
+{"type":"text","text":"reviews, public/independent verdicts and declared-maximum input probes. It rejects"}
+{"type":"text","text":"protected or otherwise unpermitted problems before accessing their tests."}
+{"type":"text","text":"Different correct graphs stay together by problem/family/pattern identity."}
+{"type":"break"}
+{"type":"text","text":"The initial successful [qualification receipt](findings/typed-real-dev-v2/summary.json) records:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"16 accepted graphs across 12 selected problems, including four alternative"}
+{"type":"text","text":"  implementations; 41 public and 1,884 independent **test executions**, plus"}
+{"type":"text","text":"  16 declared-bound probes. Alternative graphs repeat some problem tests."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every admitted pure/effectful operation, resource and recipe appears in the"}
+{"type":"text","text":"  qualified corpus. This is corpus-wide presence, not split support or learning."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Four explicit exclusions for mandatory complexity, missing operations or"}
+{"type":"text","text":"  unsupported input bounds. No incorrect-answer fit was accepted to bypass them."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Two type-correct negatives have failing public counterexamples."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"81 focused tests and 816 subtests passed on host 128. The run used an isolated"}
+{"type":"text","text":"  source snapshot at `09dad3af2`, preserving the remote checkout's concurrent work."}
+{"type":"break"}
+{"type":"text","text":"The initial [run](findings/typed-real-dev-v1/summary.json) qualified 14 graphs and"}
+{"type":"text","text":"failed Missing Number and Redundant Connection. Tracing found invalid imported"}
+{"type":"field","key":"suites","space":" ","value":"7/47 Missing Number cases violated the value domain; 62/76 Redundant"}
+{"type":"text","text":"Connection cases violated endpoint or single-cycle graph constraints. Their"}
+{"type":"text","text":"original files, outputs and failure receipts remain unchanged. A source-hash-bound"}
+{"type":"text","text":"development repair rejects those suites as qualification authorities and supplies"}
+{"type":"text","text":"336 set-difference-oracle cases and 170 edge-removal/connectivity-oracle cases."}
+{"type":"text","text":"These are separately identified development tests, not benchmark rescoring."}
+{"type":"field","key":"Details","space":" ","value":"[test integrity](findings/typed-real-dev-v2/test_integrity.json)."}
+{"type":"break"}
+{"type":"text","text":"That [support audit](findings/typed-real-dev-v2/support_audit.json) blocked the"}
+{"type":"field","key":"proposed split","space":" ","value":"only 2/6 audit targets had complete support in its 10 fit targets;"}
+{"type":"text","text":"the split places every DSU example outside training. In leave-one-family-out"}
+{"type":"text","text":"diagnostics, 7/12 families have full feature support. Do not present that split as"}
+{"type":"text","text":"a fair generalization experiment or train against it. All examined targets remain"}
+{"type":"text","text":"development/debugging material. Fresh protected patterns/families have **not**"}
+{"type":"text","text":"been reserved for this codec; no new predictor, search comparison, or generalization"}
+{"type":"text","text":"result is claimed. The later support checkpoint below resolves that split's"}
+{"type":"text","text":"missing-feature blocker; protected reservation and training remain subsequent work."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Cross-family support checkpoint"}
+{"type":"break"}
+{"type":"text","text":"The [latest qualification](findings/typed-real-dev-v5/summary.json), from isolated"}
+{"type":"text","text":"source snapshot `a642cc293` on host 128, qualifies **24 graphs / 18 problems**."}
+{"type":"text","text":"The codec remains `e91aee58…`; no operations, recipe definitions, bounds or split"}
+{"type":"text","text":"rules changed. Additions cover tree validation, chronological connectivity,"}
+{"type":"text","text":"largest-unique-value selection, capacity packing, meeting compatibility and MST"}
+{"type":"text","text":"edge classification. The last task consumes either the forest cost or total cost"}
+{"type":"text","text":"minus cycle weight to classify edges; recipe calls are not unused support markers."}
+{"type":"text","text":"Meeting compatibility also has a maximum-cardinality interval-schedule alternative."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"57 public and 2,975 independent test executions; 24 declared-bound probes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**9/9 audit graphs have complete feature support in 15 fit graphs**, with no"}
+{"type":"text","text":"  same-problem, sibling-family or expanded-pattern overlap under the existing"}
+{"type":"text","text":"  grouping rules. Both alternatives for a problem remain together."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"All admitted operators and recipes occur in the fit partition. This is a"}
+{"type":"text","text":"  necessary support gate, not semantic novelty, useful coverage or learning proof."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Leave-one-family-out support is 17/18, diagnostic only. Edge classification is"}
+{"type":"text","text":"  the only family returning a pair of integer lists; that family is in fit here."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"60 focused tests plus 23 proposal subtests passed after the qualification"}
+{"type":"text","text":"  repairs. The final additional interval graph then passed the 15 affected tests"}
+{"type":"text","text":"  and all 24 proposal subtests, followed by the full development qualification."}
+{"type":"text","text":"  Seven local cross-family oracle tests also passed, including a maximum-size MST"}
+{"type":"text","text":"  graph exercising lighter-edge writes and critical-edge output within the same budget."}
+{"type":"break"}
+{"type":"text","text":"The [first expansion run](findings/typed-real-dev-v3/summary.json) preserved five"}
+{"type":"text","text":"failed graphs. Three additional imported suites violated their stated contracts:"}
+{"type":"text","text":"14/89 acquaintance cases, 3/89 largest-unique-value cases, and 10/101 meeting cases."}
+{"type":"text","text":"Whole source-hash-bound suites were rejected as qualification authorities; separate"}
+{"type":"text","text":"112-case reachability, 367-case frequency, and 179-case event-sweep development"}
+{"type":"text","text":"oracle suites replace them. No imported files or historical scores were rewritten."}
+{"type":"text","text":"The host judge also now honors arbitrary order *within* critical/pseudo-critical"}
+{"type":"text","text":"edge groups; group identity, exact membership, duplicates and integer indices are"}
+{"type":"text","text":"still checked. Normal list comparisons remain ordered. See"}
+{"type":"text","text":"[test integrity](findings/typed-real-dev-v5/test_integrity.json)."}
+{"type":"break"}
+{"type":"text","text":"The [intermediate audit](findings/typed-real-dev-v4/summary.json) reached 7/9 support;"}
+{"type":"text","text":"the final interval-schedule alternative supplied the remaining pair-list length"}
+{"type":"text","text":"binding without changing the split rule. All inspected targets remain development."}
+{"type":"text","text":"At that checkpoint, no typed protected reservation, trained predictor or learned"}
+{"type":"text","text":"generalization result existed. Recognition receipts and the separately owned two-button work remain"}
+{"type":"text","text":"independent; this run did not rescore recognition or modify editor input codes."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Typed confirmation reservation and comparison policy"}
+{"type":"break"}
+{"type":"text","text":"[The frozen contract](contracts/typed_confirmation_v1.json) retains all 66 entries"}
+{"type":"text","text":"and 60 sibling families from the existing pre-mining reservation. It does not draw"}
+{"type":"text","text":"replacement tasks or promote the nine inspected development audit graphs to"}
+{"type":"text","text":"protected evaluation. The source-bound exposure scan covers **37 artifacts**:"}
+{"type":"text","text":"composer audit identities, mined provenance, development pairs/verdicts, earlier"}
+{"type":"text","text":"solving runs and binary-input source exposure. None overlaps the reserved families."}
+{"type":"text","text":"This establishes exclusion under those recorded artifacts, not absence from"}
+{"type":"text","text":"foundation-model pretraining, the independent known-problem corpus, or unrecorded"}
+{"type":"text","text":"human inspection. Sibling grouping does not prove semantic-pattern novelty."}
+{"type":"break"}
+{"type":"text","text":"Metadata reports independent evidence available for 63 entries, numeric parameter"}
+{"type":"text","text":"interfaces for 47, and both for 44. These are **not qualified composition targets**."}
+{"type":"text","text":"No protected statements, references or tests were exported or evaluated by this"}
+{"type":"text","text":"step. Teacher-only target qualification must establish executable graphs, actual"}
+{"type":"text","text":"bounds, complete fit-side support and exclusion of previously examined graph"}
+{"type":"text","text":"patterns. Unsupported targets keep their rejection reasons and remain in the"}
+{"type":"text","text":"66-entry coverage denominator. The frozen codec may not grow in response."}
+{"type":"break"}
+{"type":"text","text":"The policy compares one parallel predicted graph, unguided bounded search,"}
+{"type":"text","text":"retrieval-guided bounded search and nearest-fit-graph lookup. Search is capped at"}
+{"type":"text","text":"128 candidates; all routes share a two-second warm decision budget including"}
+{"type":"text","text":"public checking. First-graph correctness is separate from fallback; incorrect"}
+{"type":"text","text":"publicly accepted answers count as wrong acceptance. Retrieval uses fit-side"}
+{"type":"text","text":"graphs and component contracts only, never the production index or audit targets."}
+{"type":"text","text":"No neural reranker or autoregressive source generator is introduced."}
+{"type":"break"}
+{"type":"text","text":"Report cold loading, warm embedding/retrieval, prediction/search, assembly,"}
+{"type":"text","text":"public checks and independent scoring separately, plus complete p50/p95/max"}
+{"type":"text","text":"decision latency including failed attempts. One-second warm p50 and two-second"}
+{"type":"text","text":"p95 are experiment targets, not measured wins. The historical 80.2% Codex result"}
+{"type":"text","text":"is not a matched comparison on this pool. No new external-model run was launched."}
+{"type":"break"}
+{"type":"text","text":"`typed_confirmation.py check` revalidates codec, corpus, reservation, implementation"}
+{"type":"text","text":"and exposure hashes and rejects new exposure inventory or changed graph identities."}
+{"type":"text","text":"Six focused tests passed; both real metadata freeze and check passed on host 128"}
+{"type":"text","text":"at source `c75312699`. At that checkpoint the guarded contract recorded **not"}
+{"type":"text","text":"evaluation ready**: protected targets were unqualified and no typed student was"}
+{"type":"text","text":"trained. Later receipts below advance those stages without rewriting the frozen"}
+{"type":"text","text":"reservation. Exact route/checkpoint/encoding artifacts must still be sealed"}
+{"type":"text","text":"before the one scoring pass."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Protected teacher qualification"}
+{"type":"break"}
+{"type":"text","text":"[Qualification receipt](findings/typed-confirmation-qualified-v1/summary.json):"}
+{"type":"text","text":"ten sealed teacher proposals qualified against the unchanged typed codec and"}
+{"type":"text","text":"15-graph fit partition. They passed **26 public tests, 1,052 independent test"}
+{"type":"text","text":"executions and ten declared-maximum-input probes**, with complete fit-side feature"}
+{"type":"text","text":"support and no expanded-pattern overlap with either development partition."}
+{"type":"text","text":"This is teacher coverage of **10/66**, not student solving or universal coverage."}
+{"type":"break"}
+{"type":"text","text":"The fixed denominator also retains 19 unsupported interfaces, 13 input-bound"}
+{"type":"text","text":"exclusions, three entries without independent evidence, and 21 entries for which"}
+{"type":"text","text":"no bounded teacher decomposition was submitted. The last category is not proof"}
+{"type":"text","text":"of missing operations or impossibility. No failed protected target was repaired,"}
+{"type":"text","text":"no protected suite was replaced, and no operation, recipe or development example"}
+{"type":"text","text":"was added from protected feedback. The development file remains"}
+{"type":"text","text":"`566d6b440d7fdd16bac0b86114b5e8dd35ba8bd646b6bd304f8cfbc5e201330e`."}
+{"type":"break"}
+{"type":"text","text":"`typed_target_qualification.py` seals all proposals before independent tests are"}
+{"type":"text","text":"loaded, checks fit-only support and fit/audit overlap, and retains exclusions and"}
+{"type":"text","text":"failure reasons. Its raw proposals, graphs and verdicts live separately under"}
+{"type":"text","text":"`runs/protected/typed-confirmation-qualified-v1/` on host 128. They are forbidden"}
+{"type":"text","text":"training/retrieval inputs; only the aggregate receipt is published. Independent"}
+{"type":"text","text":"means the test authority, not a separate human or agent author. Finite test"}
+{"type":"text","text":"agreement and maximum-size probes do not prove correctness or all resource bounds."}
+{"type":"text","text":"The source-bound reservation check passed again after qualification. The Linux"}
+{"type":"text","text":"judge/lane/qualification checks passed 39 tests at source `2d1fa9c02`."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"First typed-tree student: trained, no audit win"}
+{"type":"break"}
+{"type":"text","text":"[Development receipt](findings/typed-student-v2/summary.json) and"}
+{"type":"text","text":"[training contract](findings/typed-student-v2/contract.json) record one fixed"}
+{"type":"text","text":"400-step CPU configuration at source `c3a3bf185`: **197,612 parameters**, 192 tree"}
+{"type":"text","text":"slots, 15 fit graphs across ten problems, and nine audit graphs across eight"}
+{"type":"text","text":"problems. The prediction encoding is fitted on the fit partition only. Operation,"}
+{"type":"text","text":"first-child/next-sibling edge, binding, type and sign/magnitude literal heads run"}
+{"type":"text","text":"in one parallel forward. Recipes remain IR nodes with deterministic expansion;"}
+{"type":"text","text":"no arbitrary expression templates or autoregressive source generation are used."}
+{"type":"text","text":"The loss permits multiple qualified targets for a problem, rather than requiring"}
+{"type":"text","text":"one teacher's exact decomposition. This does not establish that every supplied"}
+{"type":"text","text":"alternative or operator was learned."}
+{"type":"break"}
+{"type":"columns","cells":[" Development partition "," Problems "," Structurally valid first graphs "," Independently correct first graphs "," Answered "," Wrong acceptance "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:","---:"]}
+{"type":"row","cells":[" Fit "," 10 "," 8 "," 4 "," 4 "," 0 "]}
+{"type":"row","cells":[" Audit "," 8 "," 0 "," 0 "," 0 "," 0 "]}
+{"type":"break"}
+{"type":"text","text":"Audit failures were five invalid root/nontrailing-empty layouts, one invalid tree"}
+{"type":"text","text":"edge, one expression-shape error and one statement-shape error. They are"}
+{"type":"text","text":"development evidence about structure prediction; protected diagnostics did not"}
+{"type":"text","text":"drive this encoding or training. No malformed graph was repaired for scoring."}
+{"type":"text","text":"All 24 development targets round-trip through the encoding to identical expanded"}
+{"type":"text","text":"graphs, including literal values and bindings. Seven focused encoding/predictor"}
+{"type":"text","text":"tests, including those 24 round-trip subtests, passed across the initial check and"}
+{"type":"text","text":"the affected adapter check."}
+{"type":"break"}
+{"type":"text","text":"The head's median forward-and-decision time was **0.832 ms**. Complete development"}
+{"type":"text","text":"fit p50/p95 were 1.084/1.933 seconds; audit p50/p95 were 0.717/0.921 seconds, all"}
+{"type":"text","text":"abstentions. These include warm embedding, retrieval ranking, prediction, assembly"}
+{"type":"text","text":"and public checking; independent scoring is separate. Cold embedding load was"}
+{"type":"text","text":"2.269 seconds and one-time fit-contract embedding was 28.188 seconds. Training"}
+{"type":"text","text":"took 8.336 seconds. **Fast graph prediction and fast abstention are not a solving"}
+{"type":"text","text":"win.** The current typed student has no learned generalization result."}
+{"type":"break"}
+{"type":"text","text":"The [first preparation failure](findings/typed-student-v1/failure.json) remains"}
+{"type":"field","key":"recorded","space":" ","value":"a signature-only starter lacked a body, and the new adapter rejected"}
+{"type":"text","text":"it before any optimizer step. Reusing the existing stub parser fixed that boundary"}
+{"type":"text","text":"without changing corpus bytes, codec, model configuration or protected targets."}
+{"type":"text","text":"The successful run and checkpoint are under `runs/typed-student-v2/` on host 128."}
+{"type":"text","text":"Checkpoint SHA256:"}
+{"type":"text","text":"`25f9ca2ff223f5ae930f9511be21445efaa6dde49a697eccd5c648bdb918617c`."}
+{"type":"break"}
+{"type":"text","text":"Protected student scoring remains unopened. The post-training reservation check"}
+{"type":"text","text":"still passed with the original 37 exposure authorities and unchanged development"}
+{"type":"text","text":"hash. Next work is development-only diagnosis of malformed first graphs and the"}
+{"type":"text","text":"matched deterministic-search routes; seal all route/checkpoint artifacts before"}
+{"type":"text","text":"the protected scoring pass. Keep protected exclusions out of library/training"}
+{"type":"text","text":"changes and retain all 66 entries in coverage reports. Recognition and the"}
+{"type":"text","text":"two-button editor were not changed by this campaign."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Binary-input vocabulary study (256one integration)"}
+{"type":"break"}
+{"type":"text","text":"The user also requested corpus-derived input vocabularies and challenge navigation."}
+{"type":"text","text":"This is an encoding study, not additional solver correctness evidence. Source"}
+{"type":"text","text":"acquisition, fitting and metadata export live in `algsolve/input_corpus.py`,"}
+{"type":"text","text":"`input_vocabulary.py` and `input_catalog.py`; the browser remains in 256one."}
+{"type":"text","text":"See [the retained receipt](findings/binary-input-v1/python-summary.json)."}
+{"type":"break"}
+{"type":"text","text":"Pinned Doocs sources (657 JavaScript and 3,418 TypeScript files, plus license and"}
+{"type":"text","text":"README) remain under ignored `data/raw/doocs__leetcode_input/<revision>/` on host"}
+{"type":"text","text":"128, with per-file Git blob and SHA256 verification. They have not been executed."}
+{"type":"text","text":"Python v1 fits 128 shortcuts on 1,831 permitted validated ASCII reference texts"}
+{"type":"field","key":"and scores 466 separate family-split development files","space":" ","value":"609,096 presses versus"}
+{"type":"text","text":"1,570,219 for ASCII, a 61.2% ideal encoding reduction. This does not measure human"}
+{"type":"text","text":"speed, prove optimal vocabulary selection, or change the frozen solver vocabulary."}
+{"type":"text","text":"Protected solving/recognition/reserved families remain excluded via the existing"}
+{"type":"text","text":"training policy. Raw rows and profiles stay in `runs/binary-python-v1/`."}
+{"type":"break"}
+{"type":"text","text":"The challenge export contains only titles, slugs and difficulties for 3,353 known"}
+{"type":"text","text":"problems. It is navigation, not an editor judge or deployed solver. Next: evaluate"}
+{"type":"text","text":"a JS successor using the pinned sources, count corrections/navigation effort,"}
+{"type":"text","text":"and compare fixed candidate vocabularies before replacing already learned codes."}

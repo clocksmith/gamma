@@ -13,7 +13,7 @@ and [v2](../enwik9-dict-neural-pilot-v2/README.md) stops stand.
 
 ## Adaptation and repeat memory
 
-[Plan](PLAN.md) revision 3 was reviewed before implementation. Both stages
+[Plan](PLAN.doc.jsonl) revision 3 was reviewed before implementation. Both stages
 received independent code review before their respective runs. All 13
 comparisons in the [stream ledger](e3.json) use measured lengths. Each
 warm payload is the size of the encoded 3 MB prefix minus the size of the

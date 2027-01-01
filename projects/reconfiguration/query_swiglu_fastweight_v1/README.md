@@ -1,6 +1,6 @@
 # B1 Study v1: Prompt-Conditioned SwiGLU Fast-Weight Transformation (`query_swiglu_fastweight_v1`)
 
-Charter: [CATSCAN.md](CATSCAN.md)
+Charter: [CATSCAN.md](CATSCAN.doc.jsonl)
 
 ## Overview
 

@@ -1,0 +1,41 @@
+{"type":"document","version":1,"sha256":"d3244ca289b836f376c8846a6b6c29b80a7d98c3d817f00a77588710e92cde5f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CATSCAN: Reading orders"}
+{"type":"break"}
+{"type":"field","key":"Parent","space":" ","value":"[Gamma research projects](../CATSCAN.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target"}
+{"type":"break"}
+{"type":"text","text":"Decide, under a protocol frozen before each run, whether one model understands a file better by reading in order with rereading than by taking the whole file at the same budget."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authority"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Owns the [study protocol](STUDY_PROTOCOL.md) and this project's harness, scoring rules, freezes and sanitized results."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Does not own the blind test files or answer keys, which stay outside this repository until the study closes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scope"}
+{"type":"break"}
+{"type":"text","text":"`projects/reading_orders/`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Contracts"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Input: the frozen protocol, and for each round a freeze commit that pins the runner, scorer, model, ceilings, margins and the hashes of the test files and answer key."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Output: per-run records, blind scores per arm, and one of advanced, not advanced or inconclusive for each pattern."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Invariants"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A freeze is pushed to the remote before its round's first run. A change after that is a new freeze."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Readers never see the answer key, other runs or the blind store. A round whose isolation cannot be enforced is labelled development."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The file is the unit of analysis. Decisions inside one file are not counted as independent files."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The whole-file reference is reported beside the ranked arms, and every loss is reported."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Acceptance"}
+{"type":"break"}
+{"type":"text","text":"No round has run. The first acceptance evidence is the pilot freeze commit and the access test recorded before the pilot."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Non-goals"}
+{"type":"break"}
+{"type":"text","text":"Ranking models, or measuring agents that change code."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Freedom"}
+{"type":"break"}
+{"type":"text","text":"Any harness that implements the patterns as the protocol defines them and passes the freeze and access checks."}

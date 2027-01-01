@@ -1,0 +1,55 @@
+{"type":"document","version":1,"sha256":"a3a13ebb2125e57618732884d150f9ff07e265311b36ee197b8e9156d018bfff","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Frozen predecessor replay on dot"}
+{"type":"break"}
+{"type":"text","text":"The paired alternatives are optional successors, not replacements for the"}
+{"type":"text","text":"historically qualified implementations. A domain mismatch in an alternative"}
+{"type":"text","text":"cannot remove a frozen problem or invalidate its original by assumption."}
+{"type":"break"}
+{"type":"text","text":"`baseline_replay.py` supports the exact 400 permitted development predecessors"}
+{"type":"text","text":"(300 fit plus the previously consumed 100 development-validation problems)."}
+{"type":"text","text":"The final held-out 100 and protected 66 remain closed. The 500-problem M1"}
+{"type":"text","text":"denominator and every compactness threshold remain unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence contract"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Derive the source/case/baseline allowlist from the pinned transfer contracts."}
+{"type":"text","text":"  Verify the transfer receipt, filtered metadata and each selected payload digest."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Reuse the byte-identical admission harnesses and `qualify_rules.py`, checked"}
+{"type":"text","text":"  against their historical contract hashes. List/tree markers and exact-integer"}
+{"type":"text","text":"  transport retain their existing behavior; only problem 633 always tags integers."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Run each original `solve` source through the approved pinned Node adapter."}
+{"type":"text","text":"  Cases enter the isolated task without expected values or historical outputs."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Require both the original host return oracle and exact historical observation"}
+{"type":"text","text":"  parity: result, result type, arguments before/after, alias edges and errors."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Retain stdout/stderr, failures and their hashes privately outside the repository."}
+{"type":"text","text":"  Missing cases, protocol failures and resource failures do not count as passes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Keep `m1_qualified: false`. Runtime replay establishes finite source-bound"}
+{"type":"text","text":"  correctness/parity evidence, not a complete literal-cost or M1 verdict."}
+{"type":"break"}
+{"type":"text","text":"The replay uses 32 cases per process, 3 CPU seconds, 8 wall seconds, 1 GiB address"}
+{"type":"text","text":"space and 4 MiB captured output. Its default total replay budget is 1,800 seconds;"}
+{"type":"text","text":"input verification and runtime hashing precede that replay timer, so callers must"}
+{"type":"text","text":"also bound the complete command. The existing process-group kill/reap behavior"}
+{"type":"text","text":"remains unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Run and independently verify"}
+{"type":"break"}
+{"type":"text","text":"On the authorized native dot desktop, with the approved executable and imported"}
+{"type":"text","text":"private package already materialized:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 baseline_replay.py --inputs \"$PRIVATE_IMPORT\" --output \"$NEW_PRIVATE_RUN\" \\"}
+{"type":"code","text":"  --node-path \"$PINNED_NODE\" --max-wall 1800"}
+{"type":"code","text":"python3 verify_baseline.py --inputs \"$PRIVATE_IMPORT\" \\"}
+{"type":"code","text":"  --report \"$NEW_PRIVATE_RUN/report.json\""}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Use a fresh output directory. `--ids` permits an explicitly named smoke subset;"}
+{"type":"text","text":"a subset does not satisfy the default full-400 verification gate."}
+{"type":"break"}
+{"type":"text","text":"`verify_baseline.py` independently checks input/runtime/code identities, all"}
+{"type":"text","text":"execution and observation hashes, complete per-case oracle/parity replay and"}
+{"type":"text","text":"aggregate coverage. It does not trust summary pass flags. Fitting must consume"}
+{"type":"text","text":"that verified source identity, not merely a passing count or a different source"}
+{"type":"text","text":"inventory. Synthetic tests cover forged observations, even when their reported"}
+{"type":"text","text":"hashes are updated, duplicate populations and false execution counts."}

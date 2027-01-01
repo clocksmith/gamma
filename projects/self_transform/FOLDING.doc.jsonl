@@ -1,0 +1,222 @@
+{"type":"document","version":1,"sha256":"af68fb016238945926253c0c42e1103d959393bb57737c428fb0a3f0fc0eddd2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Nonlinear layer folding in Inkling 2 Mini"}
+{"type":"break"}
+{"type":"text","text":"**Can Inkling learn a reversible change to how nonlinear operations compose"}
+{"type":"text","text":"so that two separately taught skills can solve one unfamiliar request together?**"}
+{"type":"text","text":"A second possible win is equal quality at lower full cost. A fold could add"}
+{"type":"text","text":"computation to gain a capability, or remove work while preserving one."}
+{"type":"break"}
+{"type":"text","text":"The [owner's topology question](README.md#current-owner-priority-2026-12-18)"}
+{"type":"text","text":"covers folding within a layer, across layers and diagonally. In the owner's"}
+{"type":"text","text":"words, folding the middle layers horizontally means mixing the layer's own"}
+{"type":"text","text":"mixture-of-experts buffers, and folding across the net means skipping"}
+{"type":"text","text":"layers. The owner is testing different combinations of reusing the layers."}
+{"type":"text","text":"The other examples below are hypotheses for [G4](README.md#g4-specialization). They leave the"}
+{"type":"text","text":"frozen studies and [current evidence at Rung 2](README.md#where-the-evidence-stands)"}
+{"type":"text","text":"unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What could change inside the network?"}
+{"type":"break"}
+{"type":"text","text":"Describe each endpoint by layer, operation, feature subspace and, for a"}
+{"type":"text","text":"repeated layer, pass. Draw the dependencies before and after the change."}
+{"type":"text","text":"Identify what gets computed, which signals meet before a nonlinearity and"}
+{"type":"text","text":"what information each must preserve. These possibilities can overlap."}
+{"type":"break"}
+{"type":"columns","cells":[" Form "," Example of a change to test "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" Within a layer (horizontal) "," Mix the layer's own mixture-of-experts buffers, the owner's example. Or let one feature group alter the gate of another before the layer combines their outputs. Measure whether the interaction depends on both inputs. "]}
+{"type":"row","cells":[" Across layers "," Skip layers or reuse them in a different combination, the owner's example. Or replace a span with a learned nonlinear operator, or reconnect an intermediate feature to a later operation. Account for every residual and message the rest of the model still uses. "]}
+{"type":"row","cells":[" Across passes "," Change how an earlier visit supplies evidence to a later visit of the same block while keeping its stored weights fixed. "]}
+{"type":"row","cells":[" Diagonal "," Couple different sites along more than one axis. For example, save a projection from layer 7 on pass 1 and use it directly in a different feature group at layer 14 on pass 3. "]}
+{"type":"row","cells":[" Compound "," Combine independently learned folds that share an intermediate state. Compare both orders and test how removing one changes the other. "]}
+{"type":"break"}
+{"type":"text","text":"The [CPU implementation](inkling_cpu_v1/cpu.py#L205-L237) makes 48 block"}
+{"type":"text","text":"calls using 24 stored blocks. Blocks 6 through 17 run three times. Each later"}
+{"type":"text","text":"pass restarts from a common anchor and [gates](inkling_cpu_v1/cpu.py#L139-L147)"}
+{"type":"text","text":"mixtures of states from the preceding pass into Q, K, V and the MLP. The"}
+{"type":"text","text":"diagonal example adds a direct path from pass 1 to pass 3. Charge the"}
+{"type":"text","text":"retained projection and its lifetime. Keep token causality intact."}
+{"type":"break"}
+{"type":"text","text":"Each block [scores 128 experts, runs the top eight and adds their outputs](inkling_cpu_v1/cpu.py#L96-L132)"}
+{"type":"text","text":"with weights that sum to eight. Our reading of the horizontal example is"}
+{"type":"text","text":"a change to which experts enter that sum, how they are weighted or how"}
+{"type":"text","text":"their outputs combine. The owner has not defined it further."}
+{"type":"break"}
+{"type":"text","text":"One possible coupling takes a source state `s` and a destination input `u`"}
+{"type":"text","text":"and feeds `u + U((V s) * sigmoid(G u))` to the destination nonlinearity."}
+{"type":"text","text":"Here `*` is elementwise multiplication. Compare with the link disabled,"}
+{"type":"text","text":"a linear link, an equally sized local transformation and a shuffled source."}
+{"type":"text","text":"If shuffling works just as well, the evidence for this particular source"}
+{"type":"text","text":"is weak. A different fold might absorb an entire nonlinear span. A single"}
+{"type":"text","text":"matrix generally cannot reproduce `W2 phi(W1 x)` for every input when"}
+{"type":"text","text":"`phi` is nonlinear. State which behavior the replacement must preserve"}
+{"type":"text","text":"and on what inputs, then test that claim separately from exact undo."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Which claim does a result support?"}
+{"type":"break"}
+{"type":"text","text":"Vary connectivity, weight transformation, strength and timing separately"}
+{"type":"text","text":"and jointly. An edit can implement a new dependency. A schedule can expose"}
+{"type":"text","text":"the same weights to different states. Skipping or reusing layers is a"}
+{"type":"text","text":"fold. A skip that fails bounds that skip and leaves other folds open."}
+{"type":"text","text":"Routing a request down an existing path changes no composition, so it"}
+{"type":"text","text":"cannot show that a fold caused a gain. Record who chose the change and"}
+{"type":"text","text":"what they could see."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[FQ01](inkling_warp_v11/fold/README.md) reversibly encodes weight words."}
+{"type":"text","text":"  Its [routing score](inkling_warp_v11/route/README.md) of 994/1,024 tied"}
+{"type":"text","text":"  an equal-size external classifier. This tested an output representation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Applying the edit on passes 1 and 3 at adjusted strength](inkling_warp_v15/VALUE-RESULT.md)"}
+{"type":"text","text":"  moved Q/K/V edits from 15 to 16 correct functions and value-only edits"}
+{"type":"text","text":"  from 15 to 9 on the same 16 reused cases. [All three passes ran](inkling_warp_v15/VISITS-RESULT.md)."}
+{"type":"text","text":"  [Four examples](inkling_warp_v15/DEVICE-RESULT.md) also solved all 16."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Reversing one pass](inkling_warp_v15/WORD-RESULT.md) changed information"}
+{"type":"text","text":"  flow but got 5/80 complete sentences against 6 for shuffled reading."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The [angle predictor](inkling_warp_v15/SHORTCUT.md) reduced validation"}
+{"type":"text","text":"  state error by 42.54% relative to exiting early. It [solved 0/16 functions](inkling_warp_v15/STATES-TABLE.md)"}
+{"type":"text","text":"  against 4 for the best replacement and 15 at full depth."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Changing recurrent messages](inkling_warp_v15/EXCHANGE-RESULT.md) solved"}
+{"type":"text","text":"  16/16 functions while preserving just 12/15 facts. Exact restoration"}
+{"type":"text","text":"  after removal cannot protect an answer given while the change is active."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Narrowing the expert mixture](inkling_warp_v15/NARROW-RESULT.md) saved"}
+{"type":"text","text":"  20.49% to 20.91% of GPU upload bytes across edits and examples. This"}
+{"type":"text","text":"  measures traffic. A latency advantage needs a separate measurement."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[One 3,160-byte change to the expert scores](inkling_warp_v15/BLEND-RESULT.md)"}
+{"type":"text","text":"  solved 15/16 functions and kept all 15 facts. Applied only to which"}
+{"type":"text","text":"  experts are chosen, or only to the weights of those already chosen, the"}
+{"type":"text","text":"  same table produced no parsable function. Three [selection-only fits](inkling_warp_v15/ROUTER-RESULT.md)"}
+{"type":"text","text":"  also solved 0/16."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[A nonlinear link between passes](lora_function/RESULT.md#trained-on-the-task-612-bytes-of-translation-keeps-11-and-15-of-15-a-fold-does-not-beat-it)"}
+{"type":"text","text":"  kept 28 of 30 repairs at 612 bytes, over two training runs. Plain"}
+{"type":"text","text":"  translation kept 26, the same link without the curve 30, and the fold"}
+{"type":"text","text":"  fed the wrong signal 29. [Asked for Python](lora_function/RESULT.md#translation-leaves-python-alone-and-the-linked-forms-do-not),"}
+{"type":"text","text":"  the fold and the linear link each broke 10 of 28 answers and translation"}
+{"type":"text","text":"  none. This bounds one fold on a job translation can already hold."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"On the [helper screen](helper_screen/RESULT.md), skipping the third pass"}
+{"type":"text","text":"  lost 85 of 230 correct answers and skipping two lost 139. Both skips"}
+{"type":"text","text":"  forced the answer."}
+{"type":"break"}
+{"type":"text","text":"Keep the [geometry and inverse arguments](inkling_warp_v15/GEOMETRY.md),"}
+{"type":"text","text":"[proposals](ST_NEXT_ROADMAP.json) and [study decisions](inkling_warp_v15/ROADMAP.md)"}
+{"type":"text","text":"distinct. Trace each mechanism by its operation and source. For example,"}
+{"type":"text","text":"`M1` names an immutable anchor subspace in the proposal file and a serving"}
+{"type":"text","text":"cost question in the study decisions."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What predicting a representation can and cannot buy"}
+{"type":"break"}
+{"type":"text","text":"[JEPA](https://arxiv.org/abs/2301.08243) learns by predicting the"}
+{"type":"text","text":"representation of one part of an input from another part. A session"}
+{"type":"text","text":"proposed borrowing that for Inkling's three visits. The owner has not"}
+{"type":"text","text":"adopted it, and this section is our reading. A predicted state could do"}
+{"type":"text","text":"three different jobs. The records settle the first for the predictors"}
+{"type":"text","text":"tried, bound the second and have not tried the third."}
+{"type":"break"}
+{"type":"columns","cells":[" Job "," Strongest record "," Standing "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" Stand in for a skipped visit "," Four [fitted predictors](inkling_warp_v15/SHORTCUT-RESULT.md) of the third visit's states solved 0 to 4 of 16 functions against 15 at full depth. "," Closed for those predictors and for mixtures of the two earlier states. "]}
+{"type":"row","cells":[" Decide whether to run a visit, or which visit's answer to keep "," On the [helper screen](helper_screen/RESULT.md#checks-made-after-grading), choosing between the second and third answers with the key gets 281 of 480 against 230 for always taking the third. Four score rules got 209 to 219. "," Bounded with the answer forced. Unmeasured with thinking allowed. "]}
+{"type":"row","cells":[" Supply the target when a fold is fitted "," None. "," Untested. The only job that bears on combining two skills. "]}
+{"type":"break"}
+{"type":"text","text":"**Standing in for a visit.** The predictor that removed 48.31% of the"}
+{"type":"text","text":"state error left by a two-visit exit solved no function. The one that"}
+{"type":"text","text":"removed 0.55% solved four. On 959 tagged words [no mixture of the two earlier states](inkling_warp_v15/CELLS-RESULT.md)"}
+{"type":"text","text":"could score above 644 with the original classifier inside its norm"}
+{"type":"text","text":"bound, or 722 at any magnitude, against 748 for the real third visit."}
+{"type":"text","text":"Each word got its own coefficients, chosen with the answer in hand. That"}
+{"type":"text","text":"bound covers"}
+{"type":"text","text":"mixtures. A nonlinear predictor stays possible, and its own cost counts"}
+{"type":"text","text":"against the twelve block calls it replaces. A smaller state error is"}
+{"type":"text","text":"not a better answer, so score any such predictor on complete answers."}
+{"type":"break"}
+{"type":"text","text":"**Deciding about a visit.** With the answer forced, the third visit"}
+{"type":"text","text":"repaired 136 second-visit misses and destroyed 51 correct answers. A"}
+{"type":"text","text":"perfect chooser gains those 51 and nothing more. Cost sets a second"}
+{"type":"text","text":"limit. Reading an answer after two visits runs 36 of the 48 block"}
+{"type":"text","text":"calls, and 54 if the third visit then runs. A rule that needs the early"}
+{"type":"text","text":"answer therefore saves block calls only when it stops on more than a"}
+{"type":"text","text":"third of requests. The third visit [changed the choice on 324 of the 480 requests](helper_screen/RESULT.md#checks-made-after-grading),"}
+{"type":"text","text":"so stopping leaves the answer alone on 156, just under a third. By our"}
+{"type":"text","text":"arithmetic such a rule cannot come out ahead here. A predictor that"}
+{"type":"text","text":"reads the state itself skips the six closing blocks, its one cost"}
+{"type":"text","text":"advantage over a confidence rule. At best it saves 12 block calls on"}
+{"type":"text","text":"those 156 requests, about 8% of all block calls. Agreement between the"}
+{"type":"text","text":"first two visits did not mark the stable answers. Generated text"}
+{"type":"field","key":"is less forgiving","space":" ","value":"[two of 16 functions survived](inkling_warp_v15/EXIT-RESULT.md)"}
+{"type":"text","text":"a two-visit exit. None of this is measured with thinking allowed. That"}
+{"type":"text","text":"test would compare a learned predictor with confidence and"}
+{"type":"text","text":"answer-change rules on fresh work and charge for the predictor."}
+{"type":"break"}
+{"type":"text","text":"**Supplying a target for a fold.** This one is our proposal. Take a"}
+{"type":"text","text":"first skill whose result a second skill needs, as in the"}
+{"type":"text","text":"[test below](#a-test-that-separates-interference-from-composition)."}
+{"type":"text","text":"Write each of its teaching requests twice, once with the result left to"}
+{"type":"text","text":"work out and once with the result stated in the text. Fit the fold so"}
+{"type":"text","text":"that on the first wording [the states one visit hands to the next](inkling_cpu_v1/cpu.py#L216-L225)"}
+{"type":"text","text":"match what the unchanged model holds on the second wording. The fold is"}
+{"type":"text","text":"then taught where to leave its result. This needs no solved joint"}
+{"type":"text","text":"example and no key for the second skill."}
+{"type":"break"}
+{"type":"text","text":"Two outside results say why the visit matters. In the language models"}
+{"type":"text","text":"studied, the first step of a two-step question [resolves in early layers and the second in later ones](https://arxiv.org/abs/2406.12775)."}
+{"type":"text","text":"Patching a later state back into an earlier layer produced the right"}
+{"type":"text","text":"answer in up to 66% of previously wrong cases. Inkling's second and"}
+{"type":"text","text":"third visits already receive the preceding visit's states in every"}
+{"type":"text","text":"block. Models fine-tuned on made-up facts [failed to compose two of them](https://arxiv.org/abs/2411.16353)"}
+{"type":"text","text":"and could succeed when one fact was already known. So let the first"}
+{"type":"text","text":"skill act on an earlier visit than the second and test the reverse"}
+{"type":"text","text":"placement. Start with a taught skill feeding an ability Inkling"}
+{"type":"text","text":"already has, then try two taught skills."}
+{"type":"break"}
+{"type":"text","text":"A win must beat the same fold fitted on answers alone at equal size,"}
+{"type":"text","text":"rewriting the request in ordinary code, cached examples, and Inkling"}
+{"type":"text","text":"[allowed to think](helper_screen/ADDED.md), which can carry the first"}
+{"type":"text","text":"result through its thought. Shuffle the targets across requests as a"}
+{"type":"text","text":"control. Drop the idea if answer-only fitting or shuffled targets do as"}
+{"type":"text","text":"well on complete joint requests."}
+{"type":"break"}
+{"type":"text","text":"Three records caution against it. Closer states gave worse programs"}
+{"type":"text","text":"above. [Sending one number per layer](inkling_warp_v15/CARRY-RESULT.md)"}
+{"type":"text","text":"from one visit to the next solved no function, against five for the"}
+{"type":"text","text":"same link inside a visit. [Two skills on separate visits](inkling_warp_v15/switch/RESULT.md)"}
+{"type":"text","text":"still interfered through shared states and got 2 of 8 pairs. Which"}
+{"type":"text","text":"states to match, whether one site is enough and what the extra forward"}
+{"type":"text","text":"passes cost are open. The nearest prior work [moves a teacher's written reasoning into hidden states](https://arxiv.org/abs/2311.01460)"}
+{"type":"text","text":"and [adds a representation objective to language-model fine-tuning](https://arxiv.org/abs/2509.14252)."}
+{"type":"text","text":"The difference to establish here is a removable fold on a repeated"}
+{"type":"text","text":"visit, with undo checked."}
+{"type":"break"}
+{"type":"text","text":"All three jobs are candidate mechanisms, not goals. Score each on the"}
+{"type":"text","text":"interleaved job set against the best plain Inkling 2 mode, in the"}
+{"type":"text","text":"[G4 qualification order](README.md#g4-specialization)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"A test that separates interference from composition"}
+{"type":"break"}
+{"type":"text","text":"[Two active skills](inkling_warp_v15/switch/RESULT.md) got 2/8 pairs of"}
+{"type":"text","text":"separate requests against 7/8 for cached examples. Joint tasks also have"}
+{"type":"text","text":"precedent. [Two weight programs](inkling_warp_v5/README.md#a-new-combination-tested-on-six-previously-unseen-pairs)"}
+{"type":"text","text":"got 9/12 against 12/12 for code. [Summed adapters](inkling_warp_v12/workflows/README.md)"}
+{"type":"text","text":"got 1/16 against 14/16 for examples, but one adapter got only 3/8 alone."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Teach A and B separately. Require both to qualify alone on held-out"}
+{"type":"text","text":"   work. Report all failures to qualify. Test each again with both active"}
+{"type":"text","text":"   in both installation orders."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Withhold solved joint examples. For instance, A decodes a mark into a"}
+{"type":"text","text":"   class and B applies that class's quantity limit. Vary the mark and the"}
+{"type":"text","text":"   quantity independently so either can change the correct answer. Include"}
+{"type":"text","text":"   irrelevant changes that should leave it fixed. Compare with A alone,"}
+{"type":"text","text":"   B alone, neither, explicit chaining outside the model, and Inkling"}
+{"type":"text","text":"   allowed to think, where A's result can pass through the thought."}
+{"type":"text","text":"   Check whether disabling only the proposed coupling removes the joint"}
+{"type":"text","text":"   gain."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Remove either skill. Compare the surviving program and model bytes with"}
+{"type":"text","text":"   a fresh installation of the survivor. Preserve visible conversation,"}
+{"type":"text","text":"   rebuild affected attention, convolution and recurrent state, and verify"}
+{"type":"text","text":"   continuation and unrelated abilities. Undo the edit without assuming an"}
+{"type":"text","text":"   inverse for the activations or commutativity of the edits."}
+{"type":"break"}
+{"type":"text","text":"Score complete requests against the [standard rivals](INTENT.md#standard-rival-table)"}
+{"type":"text","text":"and matched single changes. Keep [forced answers and effort zero](helper_screen/ADDED.md)"}
+{"type":"text","text":"separate. Charge search, training, installation, inference, retained state,"}
+{"type":"text","text":"consultation, verification, removal and replay. The [promotion requirements](INTENT.md#research-milestones-rung-3-vs-rung-4)"}
+{"type":"text","text":"still apply across at least 20 interleaved jobs. For [G6](README.md#g6-recursive-improvement),"}
+{"type":"text","text":"isolate whether learning how to choose, combine or decline folds transfers"}
+{"type":"text","text":"to unfamiliar jobs against frozen and reset strategies."}

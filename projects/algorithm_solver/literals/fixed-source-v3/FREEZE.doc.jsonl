@@ -1,0 +1,145 @@
+{"type":"document","version":1,"sha256":"7467d6495de57a1593b2204301977e2d920107d81520b61ef23723ada1cd9ed1","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Fixed-source comparison v3: frozen design"}
+{"type":"break"}
+{"type":"field","key":"Run ID","space":" ","value":"`fixed-source-v3-r1`. Written before any v3 dictionary was built on the real"}
+{"type":"text","text":"corpus. Only synthetic gates and a dry run on a generated corpus have run. The"}
+{"type":"text","text":"[v2 results](../fixed-source-v2/RESULTS.md) were already known, so this design and its"}
+{"type":"text","text":"predictions are informed by them. v1 and v2 stay unchanged."}
+{"type":"break"}
+{"type":"text","text":"**Question.** On the same paired Python and JavaScript programs, what is the smallest"}
+{"type":"text","text":"total encoded size, counting the dictionary, and when should two languages share a"}
+{"type":"text","text":"dictionary, share only its strings, or keep separate dictionaries?"}
+{"type":"break"}
+{"type":"text","text":"This is an in-sample measurement. It makes no claim about unseen code, model quality"}
+{"type":"text","text":"or a new algorithm. The certificate method used in v1 and v2 is Theorem 1 of"}
+{"type":"text","text":"[Du and Chen](https://arxiv.org/abs/2609.35869), and v3 claims no method novelty."}
+{"type":"text","text":"One shared dictionary can never need more tokens than two at the same combined budget,"}
+{"type":"text","text":"because their union fits that budget. Only byte-level trade-offs are open here."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs"}
+{"type":"break"}
+{"type":"text","text":"The [v1 manifest](../fixed-source-v1/manifest.json), SHA-256"}
+{"type":"text","text":"`fc014128dbc9505867c181d242ac0bd52b048dc8b3f483098adcd943bc66556a`: 400 problems, one"}
+{"type":"text","text":"Python and one JavaScript file each, 264,908 bytes. Every file is checked against its"}
+{"type":"text","text":"hash. Sources, dictionaries, parses and solver output stay private and outside Git."}
+{"type":"text","text":"Final held-out and protected problems stay closed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Primary outcome"}
+{"type":"break"}
+{"type":"text","text":"**Total encoded bytes**, with every file reconstructed byte for byte. Each file is"}
+{"type":"text","text":"parsed into the fewest tokens and written with a canonical Huffman code over the entries"}
+{"type":"text","text":"plus one end-of-file symbol."}
+{"type":"break"}
+{"type":"text","text":"Total bytes = dictionary (one length byte plus each entry) + one code-length byte per"}
+{"type":"text","text":"table symbol + payload, rounded up to whole bytes per table + 4 routing bytes when two"}
+{"type":"text","text":"tables are used. Token count is secondary."}
+{"type":"break"}
+{"type":"columns","cells":[" Design "," Dictionaries "," Code tables "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" A "," one shared "," one "]}
+{"type":"row","cells":[" B "," one shared "," one per language "]}
+{"type":"row","cells":[" C "," one per language "," one per language "]}
+{"type":"break"}
+{"type":"text","text":"A storage budget `B` limits dictionary bytes, plus the 4 routing bytes for designs B and"}
+{"type":"text","text":"C. A slot budget `K` limits the combined entries. Each design chooses its best verified"}
+{"type":"text","text":"dictionary and split within the same `K`, `L` and `B`, sampling chain prefixes every 16"}
+{"type":"text","text":"entries plus every grid boundary."}
+{"type":"break"}
+{"type":"text","text":"**Primary cells:** `L` in 8, 16, 32, 64; `K` in 128, 256, 512, 1024, 2048, 4096; `B` in"}
+{"type":"text","text":"4, 8, 16, 32, 64 KiB or uncapped. That is 144 cells per scenario."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scenarios"}
+{"type":"break"}
+{"type":"columns","cells":[" Name "," Rule "," Role "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" `s1-whole` "," any observed substring "," Primary "]}
+{"type":"row","cells":[" `s2-nowhole` "," in at least two files, no multibyte whole file "," Control "]}
+{"type":"row","cells":[" `p2-nowhole` "," in at least two problems, no multibyte whole file "," Control "]}
+{"type":"row","cells":[" `s1-whole-cuts` "," primary, but no piece may span a change of lexical class "," Explanatory ablation "]}
+{"type":"break"}
+{"type":"text","text":"The ablation explains where savings come from. It is not a headline and has no part in"}
+{"type":"text","text":"the kill bar."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms"}
+{"type":"break"}
+{"type":"text","text":"Every arm is scored by the same shortest-path parser and byte accounting."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`greedy-entry`, `greedy-byte`: exact marginal token reduction, analysed by Ion et al."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`bpe`: byte pair encoding, also recorded with its own segmentation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`pathpiece`: our implementation of the top-down pruning in Schmidt et al. (EMNLP 2024),"}
+{"type":"text","text":"  from a BPE vocabulary of up to 32,768 entries, removing the lowest-increase tenth of the"}
+{"type":"text","text":"  excess over the next grid size each round."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`freq-occ`, `freq-doc`: frequency times length minus one."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`greedtok`: Lim et al. (NeurIPS 2025), Algorithms 1 to 3, scored by the shared parser."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`lp-det`, `lp-bias`: Det and Bias rounding of the LP in Tempus et al. (2026), solved with"}
+{"type":"text","text":"  HiGHS PDLP on both languages at `L` = 16, `K` in 256, 1024, 4096, under `s1-whole` and"}
+{"type":"text","text":"  `s2-nowhole`. An LP value is reported only if the solver says optimal, and is never a"}
+{"type":"text","text":"  certificate. A rounding is kept only if the final point is primal feasible to 1e-3. An"}
+{"type":"text","text":"  unsolved cell is reported as unsolved."}
+{"type":"break"}
+{"type":"text","text":"BPE and PathPiece are not run in the cut ablation, because their merge and pruning rules"}
+{"type":"text","text":"do not define a restricted parse there."}
+{"type":"break"}
+{"type":"text","text":"**Search floors.** A looser rule also scores the dictionaries of its stricter rules. Each"}
+{"type":"text","text":"shared cell also scores the union of its best separate dictionaries when that union is"}
+{"type":"text","text":"legal and fits. These floors stop search noise from creating false regressions."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Hard time-box"}
+{"type":"break"}
+{"type":"text","text":"CPU only on Jupiter at the lowest priority. At most 8 chain workers, 30 minutes per chain,"}
+{"type":"text","text":"12 GiB of address space per engine process. At most 2 LP solves at once, 4 threads and"}
+{"type":"text","text":"1 hour each, 32 GiB of address space. The chain and LP stages have 3 hours each. The whole"}
+{"type":"text","text":"run has **8 wall-clock hours**. If a limit is hit, the run stops and reports what finished."}
+{"type":"text","text":"No extension without a new freeze and run ID."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gates"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`test_small.py` passes on synthetic data, including policy, cut, receipt, Huffman,"}
+{"type":"text","text":"   GreedTok, PathPiece and LP checks against brute force or a direct reference."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"`verify.py` rejects a missing or conflicting receipt, recounts support, honors cuts and"}
+{"type":"text","text":"   reconstructs every file at every scored prefix."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"`check_regression.py`: the greedy and frequency chains rebuild v2 entry for entry."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"`encoded.py` reconstructs every file it measures."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions, written first"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**V1.** Design A is smaller than C in at least 75% of feasible primary cells."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**V2.** Design B is lowest in fewer than 25% of feasible primary cells."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**V3.** The token-best dictionary is within 1% of the byte-best in at least 75% of"}
+{"type":"text","text":"  feasible primary cells."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**V4.** The best non-greedy baseline is within 2% of the best arm in at least 50% of"}
+{"type":"text","text":"  feasible primary cells."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**V5.** Forbidding boundary crossing raises design A's bytes by at least 3% at `K` = 1024,"}
+{"type":"text","text":"  `L` = 16, uncapped."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Kill bar"}
+{"type":"break"}
+{"type":"text","text":"A full paper is allowed only if at least one finding holds in at least **25%** of feasible"}
+{"type":"text","text":"cells under **each** of `s1-whole`, `s2-nowhole` and `p2-nowhole`:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**K1, design inversion:** design B or C is at least 1% smaller than design A."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**K2, objective inversion:** the token-best dictionary is at least 1% larger in total"}
+{"type":"text","text":"  bytes than the byte-best dictionary."}
+{"type":"break"}
+{"type":"text","text":"Otherwise BITS ends with a 4-to-6-page benchmark note of the measurements, including"}
+{"type":"text","text":"neutral and negative findings. Passing the bar still requires a prior-work comparison"}
+{"type":"text","text":"before any novelty claim. r2 stays archived and unsubmitted."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Code at freeze (SHA-256)"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"7331f1eb6d7866c6b71fbb0c19be6b1f8afdfa6ff9003c95604fa9051f8db19f  engine.c"}
+{"type":"code","text":"6feb429de3e4eaa39d5231ff3cdc7e3c701a14c1a636f52f8ee1e2e4bbcaae4f  verify.py"}
+{"type":"code","text":"bb783cfc824c699c2e73457b466f0e679604971578028a104aa3f0eb2fb3f71b  prepare.py"}
+{"type":"code","text":"d2578e68d254345e6add63da6437467b5427f0eddf44ef25d537f93381e08700  encoded.py"}
+{"type":"code","text":"7e08442279918c9b0a68c2945a8c91c1b9d7720697841535f3eedd8341798b52  score.py"}
+{"type":"code","text":"c2ea763aa80306770c990cc426092022402edf43ab5a3ccbd1ac88222d5d0731  solve_lp.py"}
+{"type":"code","text":"2c6017d3815a490847751adb251f3b43250334cf5c8398794f2f3e2d8d8f5f6b  check_regression.py"}
+{"type":"code","text":"102f88333de3f709dbbeae652f166feb9adbda00c37b964e530c3cc35a0abbdc  test_small.py"}
+{"type":"code","text":"5d4508aaf8bf1494eebcb5a0904bc1c678a438b55095a93dc1c44aaefdc1fbcf  run.sh"}
+{"type":"code","text":"082f1e32d92257ff1f265e1cc1edf88e598b68a736688877dae476390b5b68cd  pipeline.sh"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Tools","space":" ","value":"gcc 15.2.0, Python 3.14.4, HiGHS 1.16.0, NumPy 2.5.5, acorn 8.16.0. Any change to"}
+{"type":"text","text":"these files, the corpus, a rule, an endpoint or the kill bar is a new freeze and run ID."}
+{"type":"text","text":"This run stays on record, including misses."}

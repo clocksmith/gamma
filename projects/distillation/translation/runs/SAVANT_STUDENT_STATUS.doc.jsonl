@@ -1,0 +1,716 @@
+{"type":"document","version":1,"sha256":"b44a2ade05c43c23478666759150a284a686db35ed4b9225416060d17e22b43d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Savant Student Status"}
+{"type":"break"}
+{"type":"field","key":"Generated","space":" ","value":"2026-07-07"}
+{"type":"field","key":"Updated","space":" ","value":"2026-07-11 UTC"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target"}
+{"type":"break"}
+{"type":"text","text":"Distill `google/translategemma-4b-it` into the Gemma 3 1B student for EN<->ES"}
+{"type":"text","text":"with better external generalization than the current frozen best-5 mainline."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Strict Student-Beats-Teacher Proof"}
+{"type":"break"}
+{"type":"field","key":"Claim state","space":" ","value":"**pass**, scoped to the 128-row in-domain clean holdout."}
+{"type":"break"}
+{"type":"text","text":"Fresh paired greedy evaluation on the same ordered rows and ROCm runtime:"}
+{"type":"break"}
+{"type":"columns","cells":[" scope "," model "," BLEU "," chrF "," samples "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" in-domain clean "," Savant Gemma 3 1B "," 54.4500 "," 72.3516 "," 128 "]}
+{"type":"row","cells":[" in-domain clean "," TranslateGemma 4B "," 45.4563 "," 70.8387 "," 128 "]}
+{"type":"row","cells":[" in-domain clean "," student delta "," +8.9937 "," +1.5129 "," 128 "]}
+{"type":"break"}
+{"type":"text","text":"Direction checks also pass both metrics:"}
+{"type":"break"}
+{"type":"columns","cells":[" direction "," student BLEU "," teacher BLEU "," student chrF "," teacher chrF "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" EN->ES "," 57.7884 "," 51.3369 "," 73.0159 "," 72.9659 "]}
+{"type":"row","cells":[" ES->EN "," 50.3034 "," 37.7406 "," 71.5408 "," 68.2184 "]}
+{"type":"break"}
+{"type":"text","text":"Receipt:"}
+{"type":"text","text":"`projects/distillation/translation/runs/savant_student_teacher_paired_20260710/claim_receipt.md`"}
+{"type":"break"}
+{"type":"field","key":"Boundary","space":" ","value":"this does not claim an external WMT13 sweep. The same fresh paired"}
+{"type":"text","text":"external run scores the student at `33.7353 / 59.6065` and the teacher at"}
+{"type":"text","text":"`33.6973 / 60.8011`, for deltas of `+0.0380 BLEU / -1.1946 chrF`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Native-Prompt KD Follow-Up"}
+{"type":"break"}
+{"type":"text","text":"The trainer now encodes teacher batches with TranslateGemma's own tokenizer and"}
+{"type":"text","text":"chat template, then aligns matching target-token positions before computing"}
+{"type":"text","text":"KL. Historical Stage B used the student's prompt positions for both models."}
+{"type":"break"}
+{"type":"text","text":"New external Pareto candidates from the corrected KD lane:"}
+{"type":"break"}
+{"type":"columns","cells":[" candidate "," BLEU "," chrF "," result "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," --- "]}
+{"type":"row","cells":[" ES->EN native-KD checkpoint 100 "," 33.8753 "," 59.7127 "," new BLEU leader; improves both old metrics "]}
+{"type":"row","cells":[" balanced native-KD checkpoint 100 "," 33.8237 "," 59.7999 "," new chrF leader; improves both old metrics "]}
+{"type":"break"}
+{"type":"text","text":"Neither candidate clears external teacher chrF. Direct News Commentary SFT and"}
+{"type":"text","text":"beam-4 decoding were evaluated and rejected because both reduced external BLEU"}
+{"type":"text","text":"and chrF. The News Commentary builder pins dataset revision"}
+{"type":"text","text":"`bbaf548083e788e0e6d2ca68efc325283fe2aff5`, excludes exact and high-overlap"}
+{"type":"text","text":"eval matches, and marks the unknown-license output local-research-only."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reference-Free Selector Follow-Up"}
+{"type":"break"}
+{"type":"text","text":"The balanced native-prompt KD2 run produced the current single-checkpoint"}
+{"type":"text","text":"external leader at `mixed/checkpoint-000025`. A reference-free ES->EN selector"}
+{"type":"text","text":"then routed between that checkpoint and the older Stage A specialist while"}
+{"type":"text","text":"leaving the native-KD2 EN->ES predictions unchanged:"}
+{"type":"break"}
+{"type":"columns","cells":[" external WMT13 system "," BLEU "," chrF "," result "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," --- "]}
+{"type":"row","cells":[" native-KD2 checkpoint 25 "," 34.1896 "," 59.9388 "," current single-checkpoint leader "]}
+{"type":"row","cells":[" WMT12-trained MLP directional route "," 34.8274 "," 60.4653 "," current routed frontier "]}
+{"type":"row","cells":[" TranslateGemma 4B teacher "," 33.6973 "," 60.8011 "," paired teacher baseline "]}
+{"type":"row","cells":[" routed delta vs teacher "," +1.1302 "," -0.3358 "," BLEU win; chrF gap remains "]}
+{"type":"break"}
+{"type":"text","text":"The MLP selector was trained and five-fold cross-validated only on 640 WMT12"}
+{"type":"text","text":"ES->EN rows. It uses the two candidate likelihoods plus reference-free length,"}
+{"type":"text","text":"overlap, and numeric-preservation features. WMT13 target text was not available"}
+{"type":"text","text":"to selection. On the 64 external ES->EN rows it chose native-KD2 37 times and"}
+{"type":"text","text":"the specialist 27 times."}
+{"type":"break"}
+{"type":"field","key":"Boundary","space":" ","value":"the routed result composes two frozen Gemma 3 1B checkpoints and a"}
+{"type":"text","text":"small selector. It is not a single-student checkpoint and does not establish an"}
+{"type":"text","text":"external student-beats-teacher proof because teacher chrF remains higher."}
+{"type":"break"}
+{"type":"text","text":"A conservative attempt to distill the routed WMT12 choices into one checkpoint"}
+{"type":"text","text":"used 640 selected ES->EN rows plus 640 EN->ES replay rows, initialized from"}
+{"type":"text","text":"native-KD2 checkpoint 25, and ran for 30 steps at learning rate `1e-7`. The best"}
+{"type":"text","text":"BLEU checkpoint scored `33.8287 / 59.6799`; the best chrF checkpoint scored"}
+{"type":"text","text":"`33.8015 / 59.7271`. Both are below the initializer, so this continuation is"}
+{"type":"text","text":"rejected. A separate legacy sequence-SFT sweep could not start evaluation"}
+{"type":"text","text":"because its checkpoint directories contained no model weights; that failure is"}
+{"type":"text","text":"preserved in its sweep artifacts."}
+{"type":"break"}
+{"type":"text","text":"Receipts:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"selector scoreboard:"}
+{"type":"text","text":"  `projects/distillation/translation/runs/savant_nativekd2_candidate_logprob_rerank_20260710/selector/scoreboard.md`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"routed paired comparison:"}
+{"type":"text","text":"  `projects/distillation/translation/runs/savant_nativekd2_candidate_logprob_rerank_20260710/selector/external_wmt13_128_mlp/compare_eval_summary.json`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"single-checkpoint continuation scoreboard:"}
+{"type":"text","text":"  `projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_savant_selectorsft_balanced_lr1e7_steps30_20260710/stage_a_checkpoint_sweep_greedy_studentonly_external/scoreboard.md`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Current Artifact-Backed Proof Checkpoint"}
+{"type":"break"}
+{"type":"text","text":"New best local student:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1600_bf16_codexreplace05_pack06_defer_studentonly_v1/stage_a/checkpoint-004000"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Scores:"}
+{"type":"break"}
+{"type":"columns","cells":[" eval "," BLEU "," chrF "," samples "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" external WMT13 "," 33.7353 "," 59.6065 "," 128 "]}
+{"type":"row","cells":[" in-domain clean "," 54.4500 "," 72.3516 "," 128 "]}
+{"type":"break"}
+{"type":"text","text":"Previous artifact-backed external student leader:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1568_bf16_codexlow_pack06_prune10_defer_studentonly_v2/stage_a/checkpoint-003000"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Previous score","space":" ","value":"external BLEU `32.9055`, chrF `59.4631`."}
+{"type":"break"}
+{"type":"text","text":"Latest completed follow-up:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"gamma-codexreplace05-pack06-ckpt4000-lr5e6-1k-dense250-v1.service (stopped, success)"}
+{"type":"code","text":"projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1600_bf16_codexreplace05_pack06_ckpt4000_lr5e6_1k_dense250_v1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Input:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/training_data/frozen_best5_refine/frozen_best5.p05/pack_06/frozen_best5.pack_06.replace05.jsonl"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Result","space":" ","value":"low-LR polish initialized from the new `33.7353` checkpoint did not"}
+{"type":"text","text":"improve external generalization. Best polish checkpoint was `checkpoint-000250`"}
+{"type":"text","text":"with external BLEU `33.6283`, chrF `59.6061`, and in-domain BLEU `54.2064`,"}
+{"type":"text","text":"chrF `72.2358`."}
+{"type":"break"}
+{"type":"text","text":"Recent successful leader:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"gamma-codexreplace05-pack06-defer-studentonly-v1.service (stopped, success)"}
+{"type":"code","text":"projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1600_bf16_codexreplace05_pack06_defer_studentonly_v1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Input:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/training_data/frozen_best5_refine/frozen_best5.p05/pack_06/frozen_best5.pack_06.replace05.jsonl"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Result","space":" ","value":"`checkpoint-004000` is the current artifact-backed local student"}
+{"type":"text","text":"leader with external BLEU `33.7353`, chrF `59.6065`, and in-domain BLEU"}
+{"type":"text","text":"`54.4500`, chrF `72.3516`."}
+{"type":"break"}
+{"type":"text","text":"Recent completed non-leaders:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`codexprune05_pack06_defer_studentonly_v1`: best external BLEU `32.8755`,"}
+{"type":"text","text":"  chrF `58.9218` at `checkpoint-003500`; close to the previous `32.9055`"}
+{"type":"text","text":"  leader but not a replacement."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`codexreplace05_pack06_6k_dense500_defer_studentonly_v1`: best external BLEU"}
+{"type":"text","text":"  `33.2481`, chrF `59.4567` at `checkpoint-003000`; confirms the longer"}
+{"type":"text","text":"  schedule is weaker than the 4k `replace05` run for external WMT13."}
+{"type":"break"}
+{"type":"text","text":"Recent miss:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"gamma-codexseed7-pack06-prune10-defer-studentonly-v1.service (stopped, success)"}
+{"type":"code","text":"projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1568_bf16_codexseed7_pack06_prune10_defer_studentonly_v1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Best checkpoint","space":" ","value":"`checkpoint-004000`, external BLEU `31.8697`, chrF `58.7989`."}
+{"type":"text","text":"This seed-only rerun did not clear the external BLEU `32` target."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Implemented"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"CLI judge filter:"}
+{"type":"text","text":"  `projects/distillation/translation/pipeline/filter_translation_pairs_with_cli_judge.py`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Codex/GEPA-style recipe tournament:"}
+{"type":"text","text":"  `projects/distillation/translation/pipeline/run_cli_judge_tournament.py`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Stage A launcher now forwards `--allow-download` to the trainer when online"}
+{"type":"text","text":"  Hugging Face model fetches are required:"}
+{"type":"text","text":"  `projects/distillation/translation/pipeline/run_stage_a_gold_shard_grid.py`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Stage A launcher also supports `--student-only-sweep` so checkpoint ranking"}
+{"type":"text","text":"  can run without blocking on 4B teacher comparison."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Stage A launcher supports `--defer-live-sweeps`; this keeps training and"}
+{"type":"text","text":"  checkpoint scoring separated and then sweeps all ready checkpoints after the"}
+{"type":"text","text":"  trainer exits."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Stage A launcher defaults now use Hugging Face model IDs"}
+{"type":"text","text":"  (`google/translategemma-4b-it`, `google/gemma-3-1b-it`) instead of stale"}
+{"type":"text","text":"  local snapshot paths."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Codex sample tournament artifacts:"}
+{"type":"text","text":"  `projects/distillation/translation/training_data/cli_judge_tournament/pack04_replace10_codex_lowfruit/`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Full-candidate dataset QA:"}
+{"type":"text","text":"  `projects/distillation/translation/training_data/qa/frozen_best5_refine_full_candidates.*`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Random-candidate dataset QA:"}
+{"type":"text","text":"  `projects/distillation/translation/training_data/qa/frozen_best5_refine_random_candidates.*`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Low-Hanging Full Dataset Candidate"}
+{"type":"break"}
+{"type":"text","text":"The full candidate scorer ranks these complete datasets:"}
+{"type":"break"}
+{"type":"columns","cells":[" rank "," dataset "," rows "," overall "," external_match "," gold_similarity "," indomain_match "]}
+{"type":"alignment","cells":[" ---: "," --- "," ---: "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" 1 "," `frozen_best5.pack_06.replace10.jsonl` "," 1600 "," 81.7402 "," 54.5268 "," 72.0613 "," 44.9032 "]}
+{"type":"row","cells":[" 2 "," `frozen_best5.pack_04.replace10.jsonl` "," 1600 "," 81.6783 "," 54.5385 "," 71.7414 "," 44.9256 "]}
+{"type":"row","cells":[" 3 "," `frozen_best5.pack_06.prune10.jsonl` "," 1568 "," 81.6207 "," 54.5614 "," 71.3423 "," 44.8806 "]}
+{"type":"row","cells":[" 4 "," `frozen_best5.pack_04.prune10.jsonl` "," 1568 "," 81.5576 "," 54.5739 "," 71.0154 "," 44.9040 "]}
+{"type":"break"}
+{"type":"text","text":"Selected low-hanging Stage A candidate:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/training_data/frozen_best5_refine/frozen_best5.p10/pack_06/frozen_best5.pack_06.replace10.compat.jsonl"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Rationale","space":" ","value":"best overall full-dataset QA score, complete 1600-row replacement"}
+{"type":"text","text":"variant, and old queue logs show this was previously considered first in the"}
+{"type":"text","text":"row-refinement lane. Use the `.compat.jsonl` file for training because the raw"}
+{"type":"text","text":"file omits the trainer's compatibility aliases: `lang`, `query`, `pos`, `neg`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Codex Sample Tournament"}
+{"type":"break"}
+{"type":"text","text":"Sampled input:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/training_data/frozen_best5_refine/frozen_best5.p10/pack_04/frozen_best5.pack_04.replace10.jsonl"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Sample rows","space":" ","value":"8"}
+{"type":"break"}
+{"type":"text","text":"Result:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`entity_guard`: 8 keep, 0 drop, 0 review; champion by tournament weighting"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`strict_literal`: 8 keep, 0 drop, 0 review"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`external_wmt`: 2 keep, 6 drop, 0 review"}
+{"type":"break"}
+{"type":"field","key":"Interpretation","space":" ","value":"entity preservation is a useful low-friction judge recipe;"}
+{"type":"text","text":"external-style filtering is much stricter and should be used on a larger audit"}
+{"type":"text","text":"pass before it becomes a training dataset."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Launch Gate And Runtime"}
+{"type":"break"}
+{"type":"text","text":"Do not launch GPU training until the compute probe succeeds in the same runtime"}
+{"type":"text","text":"mode used by the run."}
+{"type":"break"}
+{"type":"text","text":"Historical host probes:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`.venv/bin/python`: fails importing `torch`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"system `python3`: imports CUDA torch, but `torch.cuda.is_available()` is false"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`.venv_rocm` with `torch 2.9.1+rocm6.3`: sees AMD Radeon 8060S, matmul fails"}
+{"type":"text","text":"  with `HIP error: no kernel image is available` or `invalid device function`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`.venv_rocm` with `torch 2.9.1+rocm6.4`: sees AMD Radeon 8060S, matmul fails"}
+{"type":"text","text":"  with `HIP error: no kernel image is available` or `invalid device function`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`.venv_rocm` with `torch 2.10.0+rocm7.0`: sees AMD Radeon 8060S, matmul"}
+{"type":"text","text":"  segfaults with no override, `HSA_OVERRIDE_GFX_VERSION=11.0.0`, and"}
+{"type":"text","text":"  `HSA_OVERRIDE_GFX_VERSION=11.5.1`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`.venv_rocm` with `torch 2.12.1+rocm7.2`: passes import, device discovery,"}
+{"type":"text","text":"  and CUDA matmul with no HSA override."}
+{"type":"break"}
+{"type":"text","text":"Current working runtime:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Python: `.venv_rocm/bin/python`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Torch: `2.12.1+rocm7.2`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Transformers: `4.57.6`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"HIP: `7.2.53211`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Device: `Radeon 8060S Graphics`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Runtime mode: normal ROCm, no `HSA_OVERRIDE_GFX_VERSION`"}
+{"type":"break"}
+{"type":"text","text":"`rocm-smi` reports:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Driver version: 7.0.0-22-generic"}
+{"type":"code","text":"Card Series: Radeon 8060S Graphics"}
+{"type":"code","text":"GFX Version: gfx1151"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"`rocminfo` reports:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Name: gfx1151"}
+{"type":"code","text":"ISA: amdgcn-amd-amdhsa--gfx1151"}
+{"type":"code","text":"ISA: amdgcn-amd-amdhsa--gfx11-generic"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Launch Attempts"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`codexlow_pack06_replace10_v1`: failed because the raw dataset omitted"}
+{"type":"text","text":"  `lang/query/pos/neg`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`codexlow_pack06_replace10c_v1`: failed because the launcher defaulted to"}
+{"type":"text","text":"  stale local Hugging Face snapshot paths."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`codexlow_pack06_replace10c_hf_v1`: failed because the trainer defaults to"}
+{"type":"text","text":"  local-cache-only model loading."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`codexlow_pack06_replace10c_hfdl_v1`: failed because the default Hugging Face"}
+{"type":"text","text":"  cache contains symlinks to an absent `/run/media/x/models` mount."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`codexlow_pack06_replace10c_hfcache_v1`: failed because the isolated"}
+{"type":"text","text":"  Hugging Face cache did not yet contain the token."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`codexlow_pack06_replace10c_hfcacheauth_v1`: completed Stage A training and"}
+{"type":"text","text":"  wrote `final`, but the automated teacher-compare sweep was stopped after"}
+{"type":"text","text":"  repeated teacher-tokenizer crashes."}
+{"type":"break"}
+{"type":"text","text":"The completed run uses:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"HF_HOME=/home/x/.cache/huggingface_gamma_rocm"}
+{"type":"code","text":"HF_HUB_CACHE=/home/x/.cache/huggingface_gamma_rocm/hub"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The original `~/.cache/huggingface/hub` layout was not changed; it still has"}
+{"type":"text","text":"model repo symlinks that expect `/run/media/x/models` to be mounted."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Probe Command"}
+{"type":"break"}
+{"type":"text","text":"Run this before launching:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":".venv_rocm/bin/python - <<'PY'"}
+{"type":"code","text":"import torch"}
+{"type":"code","text":"print(\"cuda_available\", torch.cuda.is_available())"}
+{"type":"code","text":"print(\"cuda_device_count\", torch.cuda.device_count())"}
+{"type":"code","text":"a = torch.randn((128, 128), device=\"cuda\")"}
+{"type":"code","text":"b = torch.randn((128, 128), device=\"cuda\")"}
+{"type":"code","text":"c = (a @ b).float().mean().item()"}
+{"type":"code","text":"torch.cuda.synchronize()"}
+{"type":"code","text":"print(\"cuda_matmul_ok\", c)"}
+{"type":"code","text":"PY"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Completed Stage A Run"}
+{"type":"break"}
+{"type":"text","text":"Systemd unit:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"gamma-codexlow-pack06-replace10c-hfcacheauth-v1.service (stopped)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Run root:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1600_bf16_codexlow_pack06_replace10c_hfcacheauth_v1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Logs:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/runs/codexlow_pack06_replace10c_hfcacheauth_v1.systemd.log"}
+{"type":"code","text":"projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1600_bf16_codexlow_pack06_replace10c_hfcacheauth_v1/logs/stage_a_gold_grid_train.log"}
+{"type":"code","text":"projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1600_bf16_codexlow_pack06_replace10c_hfcacheauth_v1/stage_a/metrics.jsonl"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Confirmed training completion:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"[A_then_B_stage_a] step=4000 loss=0.1457 ce=0.1457 kd=0.0000 tri=0.0000 lr=0.0"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Selected final:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1600_bf16_codexlow_pack06_replace10c_hfcacheauth_v1/final"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Student-only final eval, without teacher compare:"}
+{"type":"break"}
+{"type":"columns","cells":[" eval "," BLEU "," chrF "," samples "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" external WMT13 "," 32.6083 "," 58.6464 "," 128 "]}
+{"type":"row","cells":[" in-domain clean "," 53.9959 "," 72.0120 "," 128 "]}
+{"type":"break"}
+{"type":"text","text":"Best comparable historical rows found in existing scoreboards:"}
+{"type":"break"}
+{"type":"columns","cells":[" eval "," run/checkpoint "," BLEU "," chrF "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "," ---: "]}
+{"type":"row","cells":[" external WMT13 "," `rows2240_bf16_confirm_best7/checkpoint-002000` "," 32.8224 "," 59.4068 "]}
+{"type":"row","cells":[" in-domain clean "," `rows1920_bf16_20260310T224540/checkpoint-002000` "," 56.2174 "," 72.9556 "]}
+{"type":"break"}
+{"type":"field","key":"Conclusion","space":" ","value":"this produced a valid trained student, but it is not better than the"}
+{"type":"text","text":"best existing student by the current BLEU/chrF validation scoreboards."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Completed Blend Run"}
+{"type":"break"}
+{"type":"field","key":"Purpose","space":" ","value":"preserve the external score from `pack_06.replace10` while anchoring"}
+{"type":"text","text":"with high-quality rebucketed pack 08."}
+{"type":"break"}
+{"type":"text","text":"Code fix applied before launch:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`projects/distillation/translation/pipeline/run_stage_a_gold_shard_grid.py`"}
+{"type":"text","text":"  now forwards `--allow-download` to `run_stage_b_checkpoint_sweep.py`, so"}
+{"type":"text","text":"  teacher compare evals do not silently fall back to local-cache-only loading."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The same wrapper now supports `--student-only-sweep` for future runs. This"}
+{"type":"text","text":"  completed run was trained before that flag existed, so the teacher sweep was"}
+{"type":"text","text":"  stopped after training finished and a separate student-only checkpoint sweep"}
+{"type":"text","text":"  was run."}
+{"type":"break"}
+{"type":"text","text":"Systemd unit:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"gamma-codexblend-pack06r10-pack08-v1.service (stopped after training completion)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Run root:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1920_bf16_codexblend_pack06r10_pack08_v1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Input contract:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"merge_jsonl("}
+{"type":"code","text":"  projects/distillation/translation/training_data/frozen_best5_refine/frozen_best5.p10/pack_06/frozen_best5.pack_06.replace10.compat.jsonl,"}
+{"type":"code","text":"  projects/distillation/translation/training_data/gold_shards_rebucketed/gold_rebucketed_320.pack_08.q97_3716.rows320.jsonl"}
+{"type":"code","text":")"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Runtime:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"python=.venv_rocm/bin/python"}
+{"type":"code","text":"torch=2.12.1+rocm7.2"}
+{"type":"code","text":"runtime_mode=normal_rocm"}
+{"type":"code","text":"HF_HOME=/home/x/.cache/huggingface_gamma_rocm"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Confirmed active:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"[A_then_B_stage_a] step=4000 loss=0.0417 ce=0.0417 kd=0.0000 tri=0.0000 lr=0.0"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Trainer-selected checkpoint by loss:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1920_bf16_codexblend_pack06r10_pack08_v1/stage_a/checkpoint-004000"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Student-only checkpoint sweep:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1920_bf16_codexblend_pack06r10_pack08_v1/stage_a_checkpoint_sweep_greedy_studentonly/"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Checkpoint ranking:"}
+{"type":"break"}
+{"type":"columns","cells":[" checkpoint "," avg BLEU "," avg chrF "," external BLEU "," external chrF "," in-domain BLEU "," in-domain chrF "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" `checkpoint-004000` "," 42.8843 "," 65.9531 "," 31.6237 "," 58.6982 "," 54.1449 "," 73.2081 "]}
+{"type":"row","cells":[" `checkpoint-002000` "," 42.5377 "," 65.5767 "," 32.2180 "," 58.7093 "," 52.8574 "," 72.4442 "]}
+{"type":"row","cells":[" `checkpoint-003000` "," 42.5251 "," 65.8250 "," 31.5986 "," 58.6758 "," 53.4517 "," 72.9742 "]}
+{"type":"row","cells":[" `checkpoint-001000` "," 39.8837 "," 63.8845 "," 30.5462 "," 57.6860 "," 49.2213 "," 70.0831 "]}
+{"type":"break"}
+{"type":"text","text":"Best result from this run by target:"}
+{"type":"break"}
+{"type":"columns","cells":[" target "," checkpoint "," BLEU "," chrF "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "," ---: "]}
+{"type":"row","cells":[" external WMT13 "," `checkpoint-002000` "," 32.2180 "," 58.7093 "]}
+{"type":"row","cells":[" in-domain clean "," `checkpoint-004000` "," 54.1449 "," 73.2081 "]}
+{"type":"break"}
+{"type":"text","text":"Comparison to the best comparable historical rows already in the local"}
+{"type":"text","text":"scoreboards:"}
+{"type":"break"}
+{"type":"columns","cells":[" eval "," previous best "," this blend best "," result "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," --- "]}
+{"type":"row","cells":[" external WMT13 BLEU "," 32.8224 "," 32.2180 "," not better "]}
+{"type":"row","cells":[" external WMT13 chrF "," 59.4068 "," 58.7093 "," not better "]}
+{"type":"row","cells":[" in-domain BLEU "," 56.2174 "," 54.1449 "," not better "]}
+{"type":"row","cells":[" in-domain chrF "," 72.9556 "," 73.2081 "," new high in this comparable Stage A set "]}
+{"type":"break"}
+{"type":"field","key":"Conclusion","space":" ","value":"the blend still does not produce the savant external student, but"}
+{"type":"text","text":"it does improve in-domain chrF within the comparable Stage A gold-grid rows used"}
+{"type":"text","text":"for this decision. The low-hanging next move is to keep the external-winning"}
+{"type":"text","text":"checkpoint lane separate from the in-domain anchor lane instead of averaging"}
+{"type":"text","text":"them into one four-checkpoint training curve."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Completed External Candidate: pack04 random10"}
+{"type":"break"}
+{"type":"text","text":"Run root:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1568_bf16_codexlow_pack04_random10_defer_studentonly_v1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Input:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/training_data/frozen_best5_refine/frozen_best5.p10/pack_04/frozen_best5.pack_04.random10.jsonl"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Contract:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"schedule=A_then_B"}
+{"type":"code","text":"runtime_mode=normal_rocm"}
+{"type":"code","text":"sweep_mode=after_train"}
+{"type":"code","text":"sweep=student_only"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Student-only checkpoint sweep:"}
+{"type":"break"}
+{"type":"columns","cells":[" checkpoint "," avg BLEU "," avg chrF "," external BLEU "," external chrF "," in-domain BLEU "," in-domain chrF "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" `checkpoint-002000` "," 43.9764 "," 65.7881 "," 32.0233 "," 58.5229 "," 55.9294 "," 73.0533 "]}
+{"type":"row","cells":[" `checkpoint-003000` "," 43.8553 "," 65.9874 "," 32.1481 "," 58.7076 "," 55.5626 "," 73.2671 "]}
+{"type":"row","cells":[" `checkpoint-004000` "," 43.8534 "," 66.0290 "," 32.3030 "," 58.9223 "," 55.4039 "," 73.1358 "]}
+{"type":"row","cells":[" `checkpoint-001000` "," 42.2463 "," 65.0635 "," 30.8410 "," 58.3600 "," 53.6515 "," 71.7670 "]}
+{"type":"break"}
+{"type":"field","key":"Conclusion","space":" ","value":"not the external breakthrough. It improves the comparable Stage A"}
+{"type":"text","text":"in-domain lane, but its best external score is still below"}
+{"type":"text","text":"`rows2240_bf16_confirm_best7/checkpoint-002000`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Completed External Candidate: pack04 replace10"}
+{"type":"break"}
+{"type":"text","text":"Systemd unit:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"gamma-codexlow-pack04-replace10-defer-studentonly-v1.service (stopped)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Run root:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1600_bf16_codexlow_pack04_replace10_defer_studentonly_v1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Input:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/training_data/frozen_best5_refine/frozen_best5.p10/pack_04/frozen_best5.pack_04.replace10.jsonl"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Contract:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"[run-contract] run_name=translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1600_bf16_codexlow_pack04_replace10_defer_studentonly_v1 pairs_input_spec=/home/x/deco/gamma/projects/distillation/translation/training_data/frozen_best5_refine/frozen_best5.p10/pack_04/frozen_best5.pack_04.replace10.jsonl resume_from=none resume_stage=none decode=greedy eval_dataset_paths=/home/x/deco/gamma/projects/distillation/translation/training_data/translate_distill_pairs.eval2_wmt13_enes_128.jsonl,/home/x/deco/gamma/projects/distillation/translation/training_data/translate_distill_pairs.eval3_indomain_clean_merged_128.jsonl device=cuda schedule=A_then_B runtime_mode=normal_rocm sweep_mode=after_train"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Student-only checkpoint sweep:"}
+{"type":"break"}
+{"type":"columns","cells":[" checkpoint "," avg BLEU "," avg chrF "," external BLEU "," external chrF "," in-domain BLEU "," in-domain chrF "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" `checkpoint-004000` "," 43.3114 "," 65.5202 "," 32.5811 "," 58.9875 "," 54.0417 "," 72.0529 "]}
+{"type":"row","cells":[" `checkpoint-003000` "," 43.0721 "," 65.5461 "," 32.2489 "," 58.9322 "," 53.8952 "," 72.1599 "]}
+{"type":"row","cells":[" `checkpoint-002000` "," 42.5935 "," 65.1611 "," 31.8522 "," 58.6638 "," 53.3348 "," 71.6585 "]}
+{"type":"row","cells":[" `checkpoint-001000` "," 42.1849 "," 64.1236 "," 30.8992 "," 57.0933 "," 53.4706 "," 71.1539 "]}
+{"type":"break"}
+{"type":"text","text":"The launcher normalized the raw rows into:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1600_bf16_codexlow_pack04_replace10_defer_studentonly_v1/inputs/train_pairs.rows1600.normalized.jsonl"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Conclusion","space":" ","value":"not the external breakthrough. Its best external checkpoint is"}
+{"type":"text","text":"below `pack06_prune10_defer_studentonly_v2/checkpoint-003000`."}
+{"type":"break"}
+{"type":"text","text":"Reporting refresh:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"run_rows=88 eval_rows=267 compare_rows=139"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Completed Polish Candidate: pack06 prune10 checkpoint-003000"}
+{"type":"break"}
+{"type":"field","key":"Purpose","space":" ","value":"initialize from the current best local 1B student and run a"}
+{"type":"text","text":"1000-step lower-LR Stage A polish pass over the winning `pack_06.prune10`"}
+{"type":"text","text":"training set."}
+{"type":"break"}
+{"type":"text","text":"Systemd unit:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"gamma-codexpolish-pack06-prune10-ckpt3000-lr5e6-v1.service (stopped)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Run root:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1568_bf16_codexpolish_pack06_prune10_ckpt3000_lr5e6_v1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Student initializer:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1568_bf16_codexlow_pack06_prune10_defer_studentonly_v2/stage_a/checkpoint-003000"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Input:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/training_data/frozen_best5_refine/frozen_best5.p10/pack_06/frozen_best5.pack_06.prune10.jsonl"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Contract:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"[run-contract] run_name=translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1568_bf16_codexpolish_pack06_prune10_ckpt3000_lr5e6_v1 pairs_input_spec=/home/x/deco/gamma/projects/distillation/translation/training_data/frozen_best5_refine/frozen_best5.p10/pack_06/frozen_best5.pack_06.prune10.jsonl resume_from=none resume_stage=none decode=greedy eval_dataset_paths=/home/x/deco/gamma/projects/distillation/translation/training_data/translate_distill_pairs.eval2_wmt13_enes_128.jsonl,/home/x/deco/gamma/projects/distillation/translation/training_data/translate_distill_pairs.eval3_indomain_clean_merged_128.jsonl device=cuda schedule=A_then_B runtime_mode=normal_rocm sweep_mode=after_train"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Preflight:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"python=/home/x/deco/gamma/.venv_rocm/bin/python"}
+{"type":"code","text":"torch=2.12.1+rocm7.2"}
+{"type":"code","text":"transformers=4.57.6"}
+{"type":"code","text":"hip=7.2.53211"}
+{"type":"code","text":"cuda_available=true"}
+{"type":"code","text":"cuda_device_count=1"}
+{"type":"code","text":"cuda_matmul_ok=true"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Launch verification:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"[A_then_B_stage_a] step=20 loss=0.1046 ce=0.1046 kd=0.0000 tri=0.0000 lr=5.00e-06"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Student-only checkpoint sweep:"}
+{"type":"break"}
+{"type":"columns","cells":[" checkpoint "," avg BLEU "," avg chrF "," external BLEU "," external chrF "," in-domain BLEU "," in-domain chrF "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" `checkpoint-001000` "," 43.8653 "," 66.1316 "," 32.7147 "," 59.3117 "," 55.0160 "," 72.9515 "]}
+{"type":"row","cells":[" `checkpoint-000250` "," 43.6838 "," 66.1240 "," 32.5040 "," 59.2697 "," 54.8635 "," 72.9783 "]}
+{"type":"row","cells":[" `checkpoint-000500` "," 43.5446 "," 66.0134 "," 32.4609 "," 59.2292 "," 54.6283 "," 72.7976 "]}
+{"type":"row","cells":[" `checkpoint-000750` "," 43.5247 "," 65.9187 "," 32.5374 "," 59.1869 "," 54.5121 "," 72.6505 "]}
+{"type":"break"}
+{"type":"field","key":"Conclusion","space":" ","value":"the polish pass did not beat the current external champion. Its"}
+{"type":"text","text":"best external checkpoint, `checkpoint-001000`, sits below"}
+{"type":"text","text":"`pack06_prune10_defer_studentonly_v2/checkpoint-003000`."}
+{"type":"break"}
+{"type":"text","text":"Reporting refresh:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"run_rows=89 eval_rows=275 compare_rows=143"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Launch command:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"HF_HOME=/home/x/.cache/huggingface_gamma_rocm \\"}
+{"type":"code","text":"HF_HUB_CACHE=/home/x/.cache/huggingface_gamma_rocm/hub \\"}
+{"type":"code","text":".venv_rocm/bin/python projects/distillation/translation/pipeline/run_stage_a_gold_shard_grid.py \\"}
+{"type":"code","text":"  --sizes 1568 \\"}
+{"type":"code","text":"  --dataset 1568=projects/distillation/translation/training_data/frozen_best5_refine/frozen_best5.p10/pack_06/frozen_best5.pack_06.prune10.jsonl \\"}
+{"type":"code","text":"  --tag codexpolish_pack06_prune10_ckpt3000_lr5e6_v1 \\"}
+{"type":"code","text":"  --python-bin .venv_rocm/bin/python \\"}
+{"type":"code","text":"  --teacher-model google/translategemma-4b-it \\"}
+{"type":"code","text":"  --student-model projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1568_bf16_codexlow_pack06_prune10_defer_studentonly_v2/stage_a/checkpoint-003000 \\"}
+{"type":"code","text":"  --allow-download \\"}
+{"type":"code","text":"  --total-steps 1000 \\"}
+{"type":"code","text":"  --sft-steps 1000 \\"}
+{"type":"code","text":"  --save-every 250 \\"}
+{"type":"code","text":"  --keep-checkpoints 4 \\"}
+{"type":"code","text":"  --batch-size 1 \\"}
+{"type":"code","text":"  --lr 5e-6 \\"}
+{"type":"code","text":"  --log-every 20 \\"}
+{"type":"code","text":"  --max-prompt-length 256 \\"}
+{"type":"code","text":"  --max-new-tokens 192 \\"}
+{"type":"code","text":"  --device cuda \\"}
+{"type":"code","text":"  --eval-device cuda \\"}
+{"type":"code","text":"  --dtype bfloat16 \\"}
+{"type":"code","text":"  --eval-dtype bfloat16 \\"}
+{"type":"code","text":"  --student-only-sweep \\"}
+{"type":"code","text":"  --defer-live-sweeps \\"}
+{"type":"code","text":"  --hsa-override-gfx-version= \\"}
+{"type":"code","text":"  --launch"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Completed Dense Checkpoint Confirmation: pack06 prune10 seed42"}
+{"type":"break"}
+{"type":"field","key":"Purpose","space":" ","value":"rerun the current winning `pack_06.prune10` lane from the base 1B"}
+{"type":"text","text":"student with checkpoints every 500 steps, so the sweep can test the region"}
+{"type":"text","text":"around the previous 3000-step peak instead of only 1000-step intervals."}
+{"type":"break"}
+{"type":"text","text":"Systemd unit:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"gamma-codexdense-pack06-prune10-seed42-500ckpts-v1.service (stopped, success)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Run root:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1568_bf16_codexdense_pack06_prune10_seed42_500ckpts_v1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Input:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projects/distillation/translation/training_data/frozen_best5_refine/frozen_best5.p10/pack_06/frozen_best5.pack_06.prune10.jsonl"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Contract:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"[run-contract] run_name=translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1568_bf16_codexdense_pack06_prune10_seed42_500ckpts_v1 pairs_input_spec=/home/x/deco/gamma/projects/distillation/translation/training_data/frozen_best5_refine/frozen_best5.p10/pack_06/frozen_best5.pack_06.prune10.jsonl resume_from=none resume_stage=none decode=greedy eval_dataset_paths=/home/x/deco/gamma/projects/distillation/translation/training_data/translate_distill_pairs.eval2_wmt13_enes_128.jsonl,/home/x/deco/gamma/projects/distillation/translation/training_data/translate_distill_pairs.eval3_indomain_clean_merged_128.jsonl device=cuda schedule=A_then_B runtime_mode=normal_rocm sweep_mode=after_train"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Preflight:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"python=/home/x/deco/gamma/.venv_rocm/bin/python"}
+{"type":"code","text":"torch=2.12.1+rocm7.2"}
+{"type":"code","text":"transformers=4.57.6"}
+{"type":"code","text":"hip=7.2.53211"}
+{"type":"code","text":"cuda_available=true"}
+{"type":"code","text":"cuda_device_count=1"}
+{"type":"code","text":"cuda_matmul_ok=true"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Result:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"checkpoint-003000: external BLEU 32.9055, chrF 59.4631; in-domain BLEU 54.8940, chrF 72.8595"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Conclusion","space":" ","value":"denser 500-step checkpointing found the same peak as the"}
+{"type":"text","text":"`codexlow_pack06_prune10_defer_studentonly_v2` run and did not uncover a"}
+{"type":"text","text":"stronger adjacent checkpoint."}

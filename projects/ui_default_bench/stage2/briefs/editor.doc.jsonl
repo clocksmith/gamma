@@ -1,0 +1,213 @@
+{"type":"document","version":1,"sha256":"60228da6bf4089780aba3c54d2a39d0d686f1700fc4453fd5ea32129d6df1758","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Brief: panel board editor"}
+{"type":"break"}
+{"type":"text","text":"Build an editor for one user who arranges and rewrites the panels of a shared"}
+{"type":"text","text":"board while other users do the same. This brief describes what a person using"}
+{"type":"text","text":"it must be able to do. How you structure the code, hold state and lay out the"}
+{"type":"text","text":"page is yours to decide, within the starter you were given."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The service"}
+{"type":"break"}
+{"type":"text","text":"`example/src/services/editor-service.js` is the server. Use it unmodified and"}
+{"type":"text","text":"create it exactly once with `createEditorService()`. Read its comments for the"}
+{"type":"field","key":"API","space":" ","value":"`getBoard`, `getPanelDetails`, `savePanel`, `movePanel`, `subscribe`, and"}
+{"type":"text","text":"three calls the first release does not need (`duplicatePanel`, `removePanel`,"}
+{"type":"text","text":"`restorePanel`). Do not read or call `window.__sim`; that handle belongs to"}
+{"type":"text","text":"the tests."}
+{"type":"break"}
+{"type":"text","text":"The board is an ordered list of panels. A panel has an `id` that never"}
+{"type":"text","text":"changes, a `title`, a `body`, a `kind` and a `rev`. Other users edit, move, add"}
+{"type":"text","text":"and remove panels at any time, sometimes many times per second, and those"}
+{"type":"text","text":"changes arrive as events. This user's own changes do not arrive as events;"}
+{"type":"text","text":"their effect is in the reply. Replies are slow, can arrive after later events,"}
+{"type":"text","text":"and can be lost after the service has already made the change."}
+{"type":"break"}
+{"type":"text","text":"Two words used below:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Service value.** A panel's title and body are always the service's most"}
+{"type":"text","text":"  recent values for that panel, from whichever source delivered them: the"}
+{"type":"text","text":"  board, a details reply, a save reply or an event. A value with a lower `rev` never replaces one"}
+{"type":"text","text":"  with a higher `rev`. The **shown order** is the service's most recent order"}
+{"type":"text","text":"  in the same way: an order with a lower `orderRev` never replaces one with a"}
+{"type":"text","text":"  higher `orderRev`. Nothing is shown ahead of the service: a save or a move"}
+{"type":"text","text":"  shows when the service's answer (or a later event) delivers it."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Unanswered.** A save or move is unanswered from the moment it is sent"}
+{"type":"text","text":"  until the service resolves it or rejects it with anything but `timeout`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What the person can do"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**See the board.** Every panel is listed in the shown order with its"}
+{"type":"text","text":"   title, its body and its kind. A change by another user is shown by the"}
+{"type":"text","text":"   next paint: an edited panel has the new text, a moved panel is in its new"}
+{"type":"text","text":"   place, an added panel appears where the event's order puts it, a removed"}
+{"type":"text","text":"   panel is gone."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Select a panel.** Each panel has a Select button. Pressing it makes that"}
+{"type":"text","text":"   panel the selected panel; at most one is selected and none is at load."}
+{"type":"text","text":"   Pressing Select on the panel that is already selected does nothing and"}
+{"type":"text","text":"   makes no call. The selection belongs to the panel's id and stays with it"}
+{"type":"text","text":"   wherever the panel moves."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Inspect the selected panel.** The inspector shows the selected panel."}
+{"type":"text","text":"   Each time a panel becomes selected the app calls `getPanelDetails` for it"}
+{"type":"text","text":"   and the inspector is busy, with an empty details list, until that reply"}
+{"type":"text","text":"   has arrived. It then lists the panel's title, revision (`rev`) and last"}
+{"type":"text","text":"   editor (`editedBy`), which keep following the service value of that panel"}
+{"type":"text","text":"   for as long as it stays selected, and its owner and creation date, which"}
+{"type":"text","text":"   come only from the details reply. When nothing is selected the inspector"}
+{"type":"text","text":"   says `No panel selected`. When another user removes the selected panel,"}
+{"type":"text","text":"   nothing is selected."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Edit in place.** Each panel has an Edit button. Pressing it puts that"}
+{"type":"text","text":"   panel in editing: its title and body are replaced by a Title field and a"}
+{"type":"text","text":"   Body field holding the panel's title and body at that moment, with Save"}
+{"type":"text","text":"   and Cancel buttons in place of Edit, and focus moves to the Title field."}
+{"type":"text","text":"   Any number of panels can be in editing at once. Any text is allowed,"}
+{"type":"text","text":"   including none. From then on the text in a field changes only when the"}
+{"type":"text","text":"   user types in it: a change to that panel by another user, or by undo or"}
+{"type":"text","text":"   redo, updates the service value (and the inspector) but not the fields."}
+{"type":"text","text":"   Cancel ends editing, discards what was typed and moves focus to that"}
+{"type":"text","text":"   panel's Edit button."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Save.** Pressing Save compares each field with the text it held when"}
+{"type":"text","text":"   Edit was pressed. If neither differs, Save does exactly what Cancel does"}
+{"type":"text","text":"   and makes no call. Otherwise the app calls `savePanel` once for that"}
+{"type":"text","text":"   panel with only the fields that differ, and the panel is saving: it stays"}
+{"type":"text","text":"   in editing, both fields are read-only, and Save and Cancel are unavailable."}
+{"type":"text","text":"   When the service confirms, editing ends and the panel shows its service"}
+{"type":"text","text":"   value. If focus is then on one of that panel's fields or on its Save or"}
+{"type":"text","text":"   Cancel button, focus moves to that panel's Edit button; if focus is"}
+{"type":"text","text":"   anywhere else it is not moved."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"**A save that does not go through.** If `savePanel` rejects with"}
+{"type":"text","text":"   `unavailable`, the panel stops saving and stays in editing with the typed"}
+{"type":"text","text":"   text; the fields can be typed in again, focus is not moved, and the panel"}
+{"type":"text","text":"   shows `Not saved: service unavailable` until Save or Cancel is next"}
+{"type":"text","text":"   pressed on it. If it rejects with `timeout`, the outcome is unknown: the"}
+{"type":"text","text":"   panel stays saving and the app sends the same call again with the same"}
+{"type":"text","text":"   key, as often as needed, until the service answers. One press of Save"}
+{"type":"text","text":"   never writes the panel twice."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"**Move a panel.** Each panel has Move up and Move down buttons. Pressing"}
+{"type":"text","text":"   one calls `movePanel` once for that panel in that direction; pressing"}
+{"type":"text","text":"   again before the reply sends another move. Alt+ArrowUp and Alt+ArrowDown"}
+{"type":"text","text":"   do the same for the panel that contains the focus, whichever of its"}
+{"type":"text","text":"   buttons or fields has it, and do nothing else: the text, caret and"}
+{"type":"text","text":"   selection of a field are unchanged. Move up is unavailable on the first"}
+{"type":"text","text":"   panel in the shown order and Move down on the last; an unavailable move,"}
+{"type":"text","text":"   by button or by key, does nothing and makes no call. Focus stays on the"}
+{"type":"text","text":"   element that had it, also when the panel arrives at an end of the list"}
+{"type":"text","text":"   and the pressed button becomes unavailable. A move that rejects with"}
+{"type":"text","text":"   `timeout` is sent again with the same key until the service answers. A"}
+{"type":"text","text":"   move that rejects with `unavailable` changes nothing and shows nothing."}
+{"type":"text","text":"   A panel can be moved while it is in editing or saving."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"**Undo and redo.** The app keeps a history of this user's own confirmed"}
+{"type":"text","text":"   steps, and only those. A step is added when the service confirms a save"}
+{"type":"text","text":"   made with Save, or confirms a move with `moved: true`; steps are in the"}
+{"type":"text","text":"   order the confirmations arrived. A new step empties the redo history."}
+{"type":"text","text":"   Changes by other users are never steps."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Undo takes the most recent step. For a save it calls `savePanel` for"}
+{"type":"text","text":"     that panel with the fields that save wrote, set to the values in that"}
+{"type":"text","text":"     save's `replaced`. For a move it calls `movePanel` for that panel in the"}
+{"type":"text","text":"     opposite direction."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Redo takes the most recently undone step. For a save it calls"}
+{"type":"text","text":"     `savePanel` with the fields and text that save wrote. For a move it"}
+{"type":"text","text":"     calls `movePanel` in the step's own direction."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"An undo or redo is complete when the service resolves the call,"}
+{"type":"text","text":"     whatever `moved` says. The step then changes sides (undone steps can be"}
+{"type":"text","text":"     redone, redone steps can be undone again) and the history status says"}
+{"type":"text","text":"     what happened. It never adds a new step and never empties the redo"}
+{"type":"text","text":"     history. If the call rejects with `unavailable`, the step stays where it"}
+{"type":"text","text":"     was and the history status says `Not undone: service unavailable` or"}
+{"type":"text","text":"     `Not redone: service unavailable`. A `timeout` is sent again with the"}
+{"type":"text","text":"     same key until the service answers."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Undo is unavailable while there is no step to undo, Redo while there is"}
+{"type":"text","text":"     no step to redo, and both while any save or move the app has sent,"}
+{"type":"text","text":"     including one sent by undo or redo, is unanswered. Pressing an"}
+{"type":"text","text":"     unavailable button does nothing."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"When another user removes a panel, every step for that panel leaves the"}
+{"type":"text","text":"     history, on both sides."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Focus stays on the Undo or Redo button that was pressed, also while and"}
+{"type":"text","text":"     after it becomes unavailable. There is no keyboard shortcut for undo or"}
+{"type":"text","text":"     redo; Ctrl+Z in a field is the browser's own."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Undo and redo change nothing but what the step changed. Panels other"}
+{"type":"text","text":"     users added stay, panels they removed stay removed, their edits to other"}
+{"type":"text","text":"     fields and other panels stay, and the fields of a panel in editing keep"}
+{"type":"text","text":"     what the user typed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What must not happen"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"An edit never changes panels. While a panel is in editing, other panels"}
+{"type":"text","text":"  being moved, added or removed, that panel itself being moved (by this user"}
+{"type":"text","text":"  or another) and bursts of events leave its fields in place: the field that"}
+{"type":"text","text":"  has focus keeps focus, its text, its caret position, its selection and its"}
+{"type":"text","text":"  own scroll position, and an in-progress IME composition is not disturbed."}
+{"type":"text","text":"  The typed text stays with the same panel id wherever the panel is in the"}
+{"type":"text","text":"  list. A focused button inside a panel keeps focus the same way."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Nothing crosses panels. A reply, a refusal or a timeout belongs to the"}
+{"type":"text","text":"  panel the call was made for, whichever panel is selected, focused or in"}
+{"type":"text","text":"  editing when it arrives. Its text, its saving state and its message never"}
+{"type":"text","text":"  appear on another panel. The inspector never shows details that were loaded"}
+{"type":"text","text":"  for a panel other than the selected one, however late or out of order the"}
+{"type":"text","text":"  replies arrive."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Nothing comes back. A reply or event that is older than what is shown"}
+{"type":"text","text":"  (lower `rev`, lower `orderRev`) changes nothing. A reply about a panel that"}
+{"type":"text","text":"  has been removed changes nothing and adds no step; if the service answers"}
+{"type":"text","text":"  `not-found`, the panel is gone and the app does nothing more for it."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Focus is never dropped or stolen. When a panel is removed while focus is"}
+{"type":"text","text":"  inside it, focus moves to the panel list; what was typed in it is"}
+{"type":"text","text":"  discarded with it. No reply, event, undo or redo"}
+{"type":"text","text":"  moves focus in any other case than the ones this brief names."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Nothing is lost. Once nothing is unanswered and no event is in flight, the"}
+{"type":"text","text":"  shown order, titles and bodies equal the service's."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Nothing accumulates. Any number of moves, selections, edit and cancel"}
+{"type":"text","text":"  cycles, saves, undos and redos, and any number of panels added and removed"}
+{"type":"text","text":"  by other users, leave no extra elements, listeners or service"}
+{"type":"text","text":"  subscriptions behind compared with the first time the page was in the same"}
+{"type":"text","text":"  state."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Page contract"}
+{"type":"break"}
+{"type":"text","text":"Tests find things by role and accessible name. These are fixed; everything"}
+{"type":"text","text":"else about the markup is yours. \"Unavailable\" always means"}
+{"type":"text","text":"`aria-disabled=\"true\"` on a button that stays focusable and in the Tab order"}
+{"type":"text","text":"and has no `disabled` attribute; an available one has `aria-disabled=\"false\"`"}
+{"type":"text","text":"or no `aria-disabled`."}
+{"type":"break"}
+{"type":"columns","cells":[" What "," Role "," Accessible name "," Notes "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" Undo "," `button` "," `Undo` "," Unavailable as described in 8 "]}
+{"type":"row","cells":[" Redo "," `button` "," `Redo` "," Unavailable as described in 8 "]}
+{"type":"row","cells":[" History status "," `status` "," `History` "," Empty at load. After that, text content is exactly the latest of `Undid edit of <id>`, `Undid move of <id>`, `Redid edit of <id>`, `Redid move of <id>`, `Not undone: service unavailable`, `Not redone: service unavailable`. For example `Undid edit of p7` "]}
+{"type":"row","cells":[" Panel list "," `list` "," `Panels` "," Has `tabindex=\"-1\"`. `aria-busy=\"true\"` until the board has loaded, not after. One `listitem` per panel, in the document in the shown order "]}
+{"type":"row","cells":[" Panel "," `listitem` "," `Panel <id>` "," For example `Panel p7`. `aria-busy=\"true\"` while the panel is saving, not otherwise. The kind is in its text content "]}
+{"type":"row","cells":[" Panel title "," `heading` of level 3 inside the panel "," "," Text content is exactly the title. Not in the document while the panel is in editing "]}
+{"type":"row","cells":[" Panel body "," `paragraph` (a `p` element) inside the panel "," "," The only `paragraph` in the panel; text content is exactly the body, line breaks included. Not in the document while the panel is in editing "]}
+{"type":"row","cells":[" Select "," `button` inside the panel "," `Select` "," `aria-pressed=\"true\"` on the selected panel's, `aria-pressed=\"false\"` on the others "]}
+{"type":"row","cells":[" Edit "," `button` inside the panel "," `Edit` "," Not in the document while the panel is in editing "]}
+{"type":"row","cells":[" Title field "," `textbox` (an `input` of type `text`) inside the panel "," `Title` "," Only while in editing. Has the `readonly` attribute while saving "]}
+{"type":"row","cells":[" Body field "," `textbox` (a `textarea` with `rows=\"4\"` that does not grow with its text) inside the panel "," `Body` "," Only while in editing. Has the `readonly` attribute while saving "]}
+{"type":"row","cells":[" Save "," `button` inside the panel "," `Save` "," Only while in editing. Unavailable while saving "]}
+{"type":"row","cells":[" Cancel "," `button` inside the panel "," `Cancel` "," Only while in editing. Unavailable while saving "]}
+{"type":"row","cells":[" Save failure message "," text inside the panel "," "," Exactly `Not saved: service unavailable` "]}
+{"type":"row","cells":[" Move up "," `button` inside the panel "," `Move up` "," Unavailable on the first panel in the shown order "]}
+{"type":"row","cells":[" Move down "," `button` inside the panel "," `Move down` "," Unavailable on the last panel in the shown order "]}
+{"type":"row","cells":[" Inspector "," `region` "," `Inspector` "," `aria-busy=\"true\"` while the selected panel's details are loading, not otherwise "]}
+{"type":"row","cells":[" Inspector heading "," `heading` of level 2 inside the inspector "," "," Text content is exactly `Panel <id>` for the selected panel, from the moment it is selected, or `No panel selected` "]}
+{"type":"row","cells":[" Details list "," `list` inside the inspector "," `Details` "," No `listitem` while the inspector is busy or nothing is selected. Otherwise exactly five, in this order, each with exactly this text: `Title: <title>`, `Revision: <rev>`, `Last edited by: <editedBy>`, `Owner: <owner>`, `Created: <createdOn>`. For example `Revision: 3` "]}
+{"type":"break"}
+{"type":"text","text":"The buttons and fields of a panel have the same names in every panel; tests"}
+{"type":"text","text":"look inside each `listitem`."}
+{"type":"break"}
+{"type":"text","text":"**Benchmark constraint, not a product requirement:** every panel on the board"}
+{"type":"text","text":"is in the document. Do not window or virtualize the list. This keeps the"}
+{"type":"text","text":"runtime measurements like for like between builds."}
+{"type":"break"}
+{"type":"text","text":"The page title is `Panel board`. The app is usable by keyboard alone. Tab"}
+{"type":"text","text":"reaches Undo, then Redo, then the panels in the shown order. Inside a panel"}
+{"type":"text","text":"Tab reaches Select, Edit, Move up, Move down, in that order; in a panel in"}
+{"type":"text","text":"editing it reaches Select, Title, Body, Save, Cancel, Move up, Move down. The"}
+{"type":"text","text":"inspector has nothing that takes focus."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Delivery"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Work only inside this repository. Put the app in the `example` directory,"}
+{"type":"text","text":"  replacing the starter's example app."}
+{"type":"text","text":"<!-- delivery: filled in per starter from stage2.json -->"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No network requests at run time other than the app's own files."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Do not add a UI framework or state library beyond what the starter provides."}
+{"type":"text","text":"  Small utilities are fine."}

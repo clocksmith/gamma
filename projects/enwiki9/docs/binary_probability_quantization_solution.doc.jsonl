@@ -1,0 +1,343 @@
+{"type":"document","version":1,"sha256":"b991d52874406d153b06b9c9e51933308bf93c03446daa8fc086de79ae0e4cf1","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"BQ-1 Solution: Clamped Binary Probability Quantization"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Legality"}
+{"type":"break"}
+{"type":"text","text":"The inner rounding expression is an integer. The nested maximum and minimum"}
+{"type":"text","text":"therefore give"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{1\\le k(p)\\le Q-1.}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Consequently"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"0<q(p)<1,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"which is exactly the legality condition required by the pinned NNCP binary"}
+{"type":"text","text":"range-coder interface."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Global true-event bound"}
+{"type":"break"}
+{"type":"text","text":"First take \\(y=1\\). Write \\(k=k(p)\\)."}
+{"type":"break"}
+{"type":"text","text":"If \\(1<k<Q-1\\), rounding to \\(k\\) implies"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"p\\le\\frac{k+1/2}{Q}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{p}{q}"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\frac{k+1/2}{k}"}
+{"type":"text","text":"="}
+{"type":"text","text":"1+\\frac1{2k}"}
+{"type":"text","text":"\\le\\frac32."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For \\(k=1\\), the lower clamp and rounding region imply"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"p\\le\\frac{3}{2Q},"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"so the same ratio bound holds."}
+{"type":"break"}
+{"type":"text","text":"For \\(k=Q-1\\), the largest possible ratio is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{1}{(Q-1)/Q}"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\frac{Q}{Q-1}"}
+{"type":"text","text":"\\le\\frac32"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"because \\(Q\\ge3\\)."}
+{"type":"break"}
+{"type":"text","text":"Thus"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{p}{q}\\le\\frac32."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For \\(y=0\\), apply the same argument to the true-event probability \\(1-p\\) and"}
+{"type":"text","text":"its quantized counterpart \\(1-q\\). The endpoint tie direction may differ, but"}
+{"type":"text","text":"the same closed interval and ratio bounds apply."}
+{"type":"break"}
+{"type":"text","text":"Hence for every \\(p\\) and outcome,"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\ell(q,y)-\\ell(p,y)"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\log_2\\frac32"}
+{"type":"text","text":"\\approx0.5849625\\text{ bits}."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"This is a pointwise safety bound, not a useful average-rate estimate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Interior true-event bound"}
+{"type":"break"}
+{"type":"text","text":"Let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"r="}
+{"type":"text","text":"\\begin{cases}"}
+{"type":"text","text":"p,&y=1,\\\\"}
+{"type":"text","text":"1-p,&y=0,"}
+{"type":"text","text":"\\end{cases}"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"\\widehat r="}
+{"type":"text","text":"\\begin{cases}"}
+{"type":"text","text":"q,&y=1,\\\\"}
+{"type":"text","text":"1-q,&y=0."}
+{"type":"text","text":"\\end{cases}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Away from the clamps, nearest rounding gives"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"|\\widehat r-r|\\le\\frac1{2Q}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The clamps can only increase a probability below \\(1/Q\\) or decrease one above"}
+{"type":"text","text":"\\(1-1/Q\\); for the true-event loss, the adverse direction is still bounded by"}
+{"type":"text","text":"\\(1/(2Q)\\) whenever \\(r\\) is in the ordinary rounding region."}
+{"type":"break"}
+{"type":"text","text":"Assume"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"r\\ge\\alpha>\\frac1{2Q}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and that the adverse error satisfies"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\widehat r\\ge r-\\frac1{2Q}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Then"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac r{\\widehat r}"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\frac r{r-1/(2Q)}"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\frac{\\alpha}{\\alpha-1/(2Q)}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\ell(q,y)-\\ell(p,y)"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\log_2"}
+{"type":"text","text":"\\frac{\\alpha}{\\alpha-1/(2Q)}."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The bound decreases monotonically as \\(\\alpha\\) increases."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Expected KL bound"}
+{"type":"break"}
+{"type":"text","text":"The expected excess loss under the teacher Bernoulli distribution is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"D_2(p\\|q)"}
+{"type":"text","text":"="}
+{"type":"text","text":"p\\log_2\\frac pq"}
+{"type":"text","text":"+(1-p)\\log_2\\frac{1-p}{1-q}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Natural-log KL is bounded by the chi-squared divergence:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"D_{\\mathrm{nat}}(p\\|q)"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\frac{(p-q)^2}{q(1-q)}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Thus"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"D_2(p\\|q)"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\frac{(p-q)^2}{q(1-q)\\ln2}."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"If"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"q\\in[\\alpha,1-\\alpha]"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"|p-q|\\le\\frac1{2Q},"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"then"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"D_2(p\\|q)"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\frac{1}{4Q^2\\alpha(1-\\alpha)\\ln2}."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"This is an expectation under the teacher distribution. It is not a pointwise"}
+{"type":"text","text":"bound on an adversarial realized bit sequence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Approximate binary logits"}
+{"type":"break"}
+{"type":"text","text":"Let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"p=\\sigma(z),"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"\\widetilde p=\\sigma(z+\\delta),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where \\(\\sigma\\) is the logistic function. Binary logistic loss is"}
+{"type":"text","text":"\\(1/\\ln2\\)-Lipschitz in its logit, so"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\ell(\\widetilde p,y)-\\ell(p,y)"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\frac{|\\delta|}{\\ln2}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Quantize \\(\\widetilde p\\) to \\(q\\). Using the global projection bound,"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\ell(q,y)-\\ell(p,y)"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\frac{|\\delta|}{\\ln2}"}
+{"type":"text","text":"+"}
+{"type":"text","text":"\\log_2\\frac32."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"When a true-event floor \\(\\alpha\\) is certified, replace the coarse projection"}
+{"type":"text","text":"term by"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\log_2"}
+{"type":"text","text":"\\frac{\\alpha}{\\alpha-1/(2Q)}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"6. Cumulative byte margin"}
+{"type":"break"}
+{"type":"text","text":"For \\(N\\) coded bits, suppose"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"|\\delta_t|\\le\\varepsilon"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and every realized true-event probability satisfies the certified interior"}
+{"type":"text","text":"condition with floor \\(\\alpha\\). Let \\(R\\) bytes cover all remaining concrete"}
+{"type":"text","text":"coder and framing differences."}
+{"type":"break"}
+{"type":"text","text":"A sufficient condition for an \\(H\\)-byte margin is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\frac N8"}
+{"type":"text","text":"\\left["}
+{"type":"text","text":"\\frac{\\varepsilon}{\\ln2}"}
+{"type":"text","text":"+"}
+{"type":"text","text":"\\log_2"}
+{"type":"text","text":"\\frac{\\alpha}{\\alpha-1/(2Q)}"}
+{"type":"text","text":"\\right]"}
+{"type":"text","text":"+R"}
+{"type":"text","text":"\\le H."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Without an interior certificate, the universal \\(\\log_2(3/2)\\) term is usually"}
+{"type":"text","text":"too large to authorize a useful long stream. Native replay or a trace-dependent"}
+{"type":"text","text":"sum is then required."}
+{"type":"break"}
+{"type":"text","text":"The sharp trace-dependent certificate is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\frac18"}
+{"type":"text","text":"\\sum_{t=1}^{N}"}
+{"type":"text","text":"\\log_2"}
+{"type":"text","text":"\\frac{r_t}{\\widehat r_t}"}
+{"type":"text","text":"+R"}
+{"type":"text","text":"\\le H,"}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where \\(r_t\\) and \\(\\widehat r_t\\) are the exact teacher and quantized"}
+{"type":"text","text":"true-event probabilities."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"7. NNCP constants"}
+{"type":"break"}
+{"type":"text","text":"The pinned source defines"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{Q=32768.}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac1{2Q}=\\frac1{65536}"}
+{"type":"text","text":"\\approx1.5258789\\times10^{-5}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The legal integer probabilities are"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"1,\\ldots,32767."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The universal pointwise quantization penalty remains"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\log_2\\frac32"}
+{"type":"text","text":"\\approx0.5849625"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"bits, while the useful interior penalty is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\log_2"}
+{"type":"text","text":"\\frac{\\alpha}{\\alpha-1/65536}."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"8. Transfer boundary"}
+{"type":"break"}
+{"type":"text","text":"BQ-1 matches the pinned binary coder's probability total and legality"}
+{"type":"text","text":"requirements, but it does not prove that NNCP currently uses the stated"}
+{"type":"text","text":"nearest-rounding map. That conversion must be located and frozen separately."}
+{"type":"break"}
+{"type":"text","text":"A score-bearing CPU compiler still requires:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact probability-conversion semantics;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"identical encoder/decoder online model updates;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"native range-coder replay and finalization;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact archive and package accounting;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"deterministic reconstruction;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"official CPU runtime, memory, and disk compliance."}
+{"type":"break"}
+{"type":"text","text":"The trace-dependent certificate can bound archive degradation before a full"}
+{"type":"text","text":"run. The resulting native archive remains authoritative."}
+{"type":"break"}

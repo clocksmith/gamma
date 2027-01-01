@@ -1,6 +1,6 @@
 # Spelling reduces character share; current-best comparison is unresolved
 
-[Freeze](FREEZE.md), [review](REVIEW.md), [independent metadata](evidence/results.json), [generated report](evidence/REPORT.md), [comparator diagnosis](evidence/comparator-audit.json).
+[Freeze](FREEZE.doc.jsonl), [review](REVIEW.doc.jsonl), [independent metadata](evidence/results.json), [generated report](evidence/REPORT.doc.jsonl), [comparator diagnosis](evidence/comparator-audit.json).
 
 All three fixed-dictionary spelling pairs pass the frozen transfer predicates under both encoding policies on the 100 consumed-validation sources. Spelling reduces single-character selections without changing validation actions, quantiles or encoded package size. The separate item51 current-best comparison **does not resolve**: the frozen adapter rejects a JSON carrier hash mismatch before reading its private comparator inputs. P1–P3 pass; P4 is unknown. No replacement or M1 verdict follows, and item51 remains the recorded current best.
 

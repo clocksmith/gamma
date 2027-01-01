@@ -1,0 +1,100 @@
+{"type":"document","version":1,"sha256":"e4f3eb9e863e7e7790c070fc9d4a99ac94a4be223d7dd612e757de40978751f0","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item 40: coverage-preserving fraction repair"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"execution design prepared for root and Claude prelaunch review. Input"}
+{"type":"text","text":"hashes are bound from the public item 35 record `a0f43fc3b`; no private source,"}
+{"type":"text","text":"q or result file has been opened during preparation. This directory does not"}
+{"type":"text","text":"authorize launch."}
+{"type":"break"}
+{"type":"text","text":"This asks whether a bounded dictionary pool can produce a covering witness with"}
+{"type":"text","text":"`F = 10 C - N <= 0`, where C counts singleton selections and N counts all"}
+{"type":"text","text":"selections. The two eventual populations are the original fixed 300-program R"}
+{"type":"text","text":"and naming fit cohorts from items 33/35. No validation population is loaded."}
+{"type":"text","text":"Every singleton entry consumes a dictionary slot. There is no implicit alphabet."}
+{"type":"break"}
+{"type":"text","text":"The pool contains item 35's measured seed witness dictionary (with unused,"}
+{"type":"text","text":"nonoccurring entries already removed and recorded there), the union of the shortest-depth"}
+{"type":"text","text":"and longest-depth realizations of item 35's final-q top-256 selection, and words"}
+{"type":"text","text":"used on its verified relaxed minimum-cost paths. Retain the seed and selected"}
+{"type":"text","text":"tiers in full (at most 768 entries). Fill remaining slots, up to 2,048, with"}
+{"type":"text","text":"path words ranked by decreasing `path_use_count * (9 * length + 1)` for words"}
+{"type":"text","text":"longer than one character (zero for singletons), decreasing"}
+{"type":"text","text":"distinct path-owner count, increasing length, then lexicographic string. This"}
+{"type":"text","text":"ranking measures saved singleton cost for proposal allocation; the solver uses"}
+{"type":"text","text":"exact F, not this heuristic. Deduplicate exact strings before ranking. Record"}
+{"type":"text","text":"candidate provenance, proposed/admitted counts, omissions and all tie rules."}
+{"type":"text","text":"Every retained seed entry must occur in the fixed population; no legacy extras"}
+{"type":"text","text":"are added outside the full substring pool."}
+{"type":"break"}
+{"type":"text","text":"The exact complete-source/solve-body bans are inherited unchanged. Rebuild and"}
+{"type":"text","text":"independently verify the item 35 index, q and certificate before extracting pool"}
+{"type":"text","text":"words. A banned seed or missing seed coverage is a failed precondition, never"}
+{"type":"text","text":"silently repaired. Both endpoint realizations and every selected relaxed path"}
+{"type":"text","text":"word must already be allowed. One-owner strings and near-whole strings are"}
+{"type":"text","text":"permitted in this relaxation, with length/support diagnostics. This is not an"}
+{"type":"text","text":"M1 candidate and does not settle semantic reuse. A negative witness does not"}
+{"type":"text","text":"repair item 23's failed M1 result. Failure of this bounded pool does not prove"}
+{"type":"text","text":"failure of the full substring space."}
+{"type":"break"}
+{"type":"text","text":"For every word there is a binary activation y. For every exact occurrence there"}
+{"type":"text","text":"is a continuous flow variable f in [0,1]. Source-position flow conservation"}
+{"type":"text","text":"sends one unit from each program start to end. Add f <= y for every occurrence"}
+{"type":"text","text":"and sum(y) <= 256, including singletons. Occurrence cost is 9 for singleton"}
+{"type":"text","text":"words and -1 for longer words, so the objective is exactly F. All edges strictly"}
+{"type":"text","text":"advance within one source; negative costs create no cycle or unbounded path."}
+{"type":"text","text":"For fixed integral y, any feasible unit flow decomposes into paths. Therefore"}
+{"type":"text","text":"an exact minimum-F path costs no more than the solver flow. Conversely every"}
+{"type":"text","text":"dictionary and its paths give a feasible model point. This proves equivalence"}
+{"type":"text","text":"of the integer activation model and the bounded-pool dictionary optimum even"}
+{"type":"text","text":"though occurrence flow is continuous."}
+{"type":"break"}
+{"type":"text","text":"The warm point activates the seed and uses its exact minimum-F paths, with"}
+{"type":"text","text":"ties by total selections then entry-ID sequence. Check every variable bound,"}
+{"type":"text","text":"activation integrality, flow/link/capacity row, and objective before calling"}
+{"type":"text","text":"HiGHS. The cold solve uses exactly the same immutable model and solver options,"}
+{"type":"text","text":"without setSolution. Reuse item 26's checked solver adapter without editing it."}
+{"type":"field","key":"Independently rebuild exact paths for every returned dictionary","space":" ","value":"require full"}
+{"type":"text","text":"coverage, capacity, bans, exact concatenation, and F no greater than its reported"}
+{"type":"text","text":"flow objective within 1e-6. A warm solver losing its incumbent is a failure;"}
+{"type":"text","text":"never substitute a fallback and call it a successful solve. Report both arms,"}
+{"type":"text","text":"including infeasible/time-limited outcomes, and comparisons to the seed."}
+{"type":"break"}
+{"type":"text","text":"Review allocation, pending root scheduling and freeze: one CPU per cohort,"}
+{"type":"text","text":"one solver thread, 8 GiB per worker, R warm then cold and naming cold then warm,"}
+{"type":"text","text":"with 600 seconds for each solve,"}
+{"type":"text","text":"2,400 seconds total per cohort including index replay, pool construction,"}
+{"type":"text","text":"matrix construction and exact replay. Parent supervisor must bound the whole"}
+{"type":"text","text":"job and kill process groups. Two cohorts may run concurrently only after the"}
+{"type":"text","text":"assigned cores are free (R core 14, naming core 15, subject to Claude availability)."}
+{"type":"text","text":"An outer 2,500-second whole-job guard also covers both workers and all"}
+{"type":"text","text":"preflight/collection work. The parent independently enforces each cohort's"}
+{"type":"text","text":"2,400-second cap because Python alarms can be deferred inside a native solver."}
+{"type":"break"}
+{"type":"text","text":"Finite construction limits are 2,048 pool entries, 2,000,000 total"}
+{"type":"text","text":"pool characters, 20,000,000 source/trie transitions and 1,000,000 occurrence"}
+{"type":"text","text":"arcs. Breaches fail explicitly; no arc truncation. Trie construction costs"}
+{"type":"text","text":"O(total pool characters), occurrence scanning O(transitions + arcs), matrix"}
+{"type":"text","text":"storage O(source positions + pool entries + arcs). Source scanning can be"}
+{"type":"text","text":"quadratic for adversarial long common prefixes, which is why its independent"}
+{"type":"text","text":"transition cap and whole-process wall limit are required. Model matching is"}
+{"type":"text","text":"deterministic by program ID, source position, and increasing endpoint."}
+{"type":"break"}
+{"type":"text","text":"Known prior evidence, recorded before this freeze: item 35's exact bounds were"}
+{"type":"text","text":"-27,266 for R and -28,259 for naming. All 86 rounded proposals (42/44) failed"}
+{"type":"text","text":"coverage. Its final top-256 selection has 256 positive-weight entries in each"}
+{"type":"text","text":"cohort, zero selected multiplicity in bins 9/10 (lengths 129–256/257+), and no"}
+{"type":"text","text":"ambiguous cutoff selection. Thus there is no observed long-bin selection"}
+{"type":"text","text":"dominance to explain. Coverage-preserving repair tests a separate primal"}
+{"type":"text","text":"construction issue; it does not attribute the dual's residual weakness to any"}
+{"type":"text","text":"particular bin. These observed parent facts do not change the pool, ranking,"}
+{"type":"text","text":"budget, or registered predictions."}
+{"type":"break"}
+{"type":"field","key":"Registered predictions","space":" ","value":"warm returns a full-coverage nonregressing witness or"}
+{"type":"text","text":"fails explicitly; cold may spend its budget finding coverage. A nonpositive"}
+{"type":"text","text":"F is not predicted. Optional characters may be removed only if the complete"}
+{"type":"text","text":"population remains encodable. Report"}
+{"type":"text","text":"the seed, warm and cold F/C/N, fraction, entries, dictionary/packet bytes,"}
+{"type":"text","text":"per-program costs, entry length/support/near-whole diagnostics, exact source"}
+{"type":"text","text":"qualification pins, solver bound/gap, resource outcomes, and private artifacts."}
+{"type":"text","text":"Public reporting contains numeric metadata and hashes only, never source,"}
+{"type":"text","text":"dictionary strings, q, or packets."}

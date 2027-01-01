@@ -1,0 +1,42 @@
+{"type":"document","version":1,"sha256":"4443752156999cc6060b3569767348edf39bb7dc0176c58f24a5017407d03d70","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Exact Package Transcoding Problem"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"independent constructive problem"}
+{"type":"field","key":"Version","space":" ","value":"`EPT-1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Given"}
+{"type":"break"}
+{"type":"text","text":"Let a deterministic compressor program be a finite tuple"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\Pi=(W,C,D_1,\\ldots,D_r),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where \\(W\\) is wrapper source, \\(C\\) is an executable payload, and the \\(D_i\\)"}
+{"type":"text","text":"are auxiliary byte strings. Before compression or decompression, \\(W\\)"}
+{"type":"text","text":"recovers each payload by a total deterministic decoder \\(U_i\\)."}
+{"type":"break"}
+{"type":"text","text":"For each \\(i\\), let \\(Z_i\\) and \\(Z'_i\\) be two finite package encodings such"}
+{"type":"text","text":"that"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"U_i(Z_i)=U'_i(Z'_i)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Assume the old and new wrappers differ only by selecting \\(U_i,Z_i\\) versus"}
+{"type":"text","text":"\\(U'_i,Z'_i\\), and pass the recovered bytes to the same program interfaces in"}
+{"type":"text","text":"the same order."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Prove extensional identity of compression and decompression for every"}
+{"type":"text","text":"   input, including identical archive bytes."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Prove deterministic second-archive identity transfers from the old package"}
+{"type":"text","text":"   to the new package."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Give a finite verifier requiring hashes of every recovered payload and a"}
+{"type":"text","text":"   canonical wrapper-difference certificate."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"If old and new package lengths are \\(P\\) and \\(P'\\), prove the exact counted"}
+{"type":"text","text":"   score change is \\(P'-P\\)."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"State precisely what is not proved about startup time, peak memory, library"}
+{"type":"text","text":"   availability, and official eligibility."}
+{"type":"break"}

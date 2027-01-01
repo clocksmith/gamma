@@ -1,0 +1,59 @@
+{"type":"document","version":1,"sha256":"aac616649a4a7841466f3278a384ce369b6d137b6bc91b107bc7c510a6e5c13b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC tail backward composition"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_v33_libnc_tail_backward_composition_v1`"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen zero-credit source-bound localization diagnostic."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Purpose"}
+{"type":"break"}
+{"type":"text","text":"The receipt-bound four-symbol miniature has an exact LibNC forward trajectory,"}
+{"type":"text","text":"yet its first Adam update differs from the matched PyTorch replay at internal"}
+{"type":"text","text":"parameters. The first material gradient difference is `ff_bias2_0`; output"}
+{"type":"text","text":"projection and final-normalization parameter gradients are already close."}
+{"type":"break"}
+{"type":"text","text":"This gate isolates the complete downstream graph rather than another primitive."}
+{"type":"text","text":"It supplies the four exact source-captured `ff_out_bl` states to LibNC, adds one"}
+{"type":"text","text":"shared zero-valued parameter, and evaluates the original tail:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"RMSNorm -> gain/bias -> output projection/bias -> F32 -> softmax"}
+{"type":"code","text":"four-state concat optimization -> indexed log -> negative mean"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The gradient of the shared zero parameter must equal the gradient that reached"}
+{"type":"text","text":"`ff_bias2_0` in the complete bound graph."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Identity contract"}
+{"type":"break"}
+{"type":"text","text":"Two instrumented source executions must reproduce:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"archive SHA-256  8dd5482e51e5c85b92aab8e0ca9dffc8fc7d3458a2bfd2d669c2e9b1330646da"}
+{"type":"code","text":"trace SHA-256    cde241e346ea4b1bc2d62822f1b5645c1d5f204a155293def4915b6c1715fef4"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"All 28 source tensors must repeat byte-identically. Two direct tail executions"}
+{"type":"text","text":"must also repeat their complete probabilities and shared gradient"}
+{"type":"text","text":"byte-identically. Direct tail probabilities must match the bound teacher within"}
+{"type":"text","text":"`2e-6`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen comparison"}
+{"type":"break"}
+{"type":"text","text":"Compare the direct LibNC shared gradient and the matched PyTorch tail gradient"}
+{"type":"text","text":"to `run_07_bound/gradients/unknown_0006.bin`, whose prior source-order mapping"}
+{"type":"text","text":"is `ff_bias2_0`. Report maximum and mean absolute error, relative L2 error, and"}
+{"type":"text","text":"sign mismatches."}
+{"type":"break"}
+{"type":"text","text":"`TAIL_BACKWARD_LOCALIZED` requires the direct LibNC gradient to match within"}
+{"type":"text","text":"`2e-6` with no sign mismatch while PyTorch misses. This authorizes only a"}
+{"type":"text","text":"source-bound operation-order localization inside the composed tail."}
+{"type":"break"}
+{"type":"text","text":"If both implementations match, classify the full replay failure as forward"}
+{"type":"text","text":"rounding amplification rather than inventing a new backward rule. If direct"}
+{"type":"text","text":"LibNC does not match, reject the assumed mapping or the isolated graph. In no"}
+{"type":"text","text":"case may this diagnostic alter a proved forward primitive or receive score or"}
+{"type":"text","text":"forecast credit."}
+{"type":"break"}
+{"type":"text","text":"The planning forecast remains `109,389,323` bytes and the verified full-1G"}
+{"type":"text","text":"score remains unknown."}

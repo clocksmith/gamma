@@ -1,0 +1,84 @@
+{"type":"document","version":1,"sha256":"e1ec95109e89072efcfec5230ae14ddc71ca1db1c06e9ddbad518293c9f2f20d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Frozen Native Matrix for AF-1 and FP-1"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Purpose"}
+{"type":"break"}
+{"type":"text","text":"This matrix was frozen while the clean MV-2 10M screen was still running. It"}
+{"type":"text","text":"prevents that result from changing which aligned-cell layouts are tested or"}
+{"type":"text","text":"which gates they must pass."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed candidates"}
+{"type":"break"}
+{"type":"columns","cells":[" ID "," Bucket layout "," Range reductions "," Role "]}
+{"type":"alignment","cells":["---","---","---","---"]}
+{"type":"row","cells":[" `B0` "," 14 ways, 16-bit fingerprints, 128-byte cell "," index 13 divided by 2 "," compression-oriented reference "]}
+{"type":"row","cells":[" `B1` "," 14 ways, 16-bit fingerprints, 128-byte cell "," indices 5, 7-17 except 13 divided by 2, with index 13 already divided by 2 "," MV-2 selective-capacity candidate "]}
+{"type":"row","cells":[" `B2` "," 10 ways, 16-bit fingerprints, 96-byte cell "," index 13 divided by 2 only "," AF-1 uniform aligned-cell candidate "]}
+{"type":"row","cells":[" `B3` "," 11 ways, 13-bit packed fingerprints, 96-byte cell "," index 13 divided by 2 only "," FP-1 capacity/reliability alternative "]}
+{"type":"break"}
+{"type":"text","text":"`B3` is authorized only if `B2` passes memory and determinism but its 1M"}
+{"type":"text","text":"archive is worse than `B1`. It is not a parameter ladder: it changes the"}
+{"type":"text","text":"fingerprint representation and has a separately proved collision tradeoff."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gate sequence"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Gate 0: package"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Record exact build defines and source hash."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Count compressed executable, dictionary, wrapper, and metadata."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Reject package growth above 8,192 bytes relative to `B0`."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Gate 1: exact 250K"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exact reconstruction."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Deterministic second archive."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Maximum single-process RSS below 9,765,625 KiB."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"At least 100,000 KiB measured decimal-RSS margin."}
+{"type":"break"}
+{"type":"text","text":"Any failure retires that layout."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Gate 2: 1M one-pass screen"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Native archive only; no score credit."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`B2` must be no more than 32 bytes worse than the already measured `B1`"}
+{"type":"text","text":"  archive of 174,531 bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`B3` must beat `B2` by at least 8 bytes to repay its additional bit-packing"}
+{"type":"text","text":"  implementation and collision risk."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Gate 3: exact 10M"}
+{"type":"break"}
+{"type":"text","text":"Run only candidates surviving Gate 2."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exact reconstruction."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Deterministic second archive."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Decimal-10GB compliance."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Compare archive and complete package jointly."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A candidate remains eligible only if its counted 10M total is no worse than"}
+{"type":"text","text":"  the best memory-compliant candidate by more than 512 bytes."}
+{"type":"break"}
+{"type":"text","text":"The 512-byte tolerance is a continuation threshold, not score credit."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Gate 4: distant and mature transfer"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Freeze the candidate before distant evaluation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Require positive source-counted economics on every mandatory transfer scope."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Reject any unplanned representation or parameter change."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Gate 5: full corpus"}
+{"type":"break"}
+{"type":"text","text":"Only the final joint executable and archive decide the Hutter result. The"}
+{"type":"text","text":"required inequality is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\text{archive}+\\text{complete counted package}\\le108{,}000{,}000."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Runtime, memory, roundtrip, determinism, and self-containment remain separate"}
+{"type":"text","text":"mandatory certificates."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Interaction rule"}
+{"type":"break"}
+{"type":"text","text":"IC-1 permits isolated or pairwise interventions to screen candidates. It does"}
+{"type":"text","text":"not authorize addition of their measured penalties. Every promoted row in this"}
+{"type":"text","text":"matrix must be built and replayed as the complete joint configuration."}
+{"type":"break"}

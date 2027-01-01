@@ -1,0 +1,139 @@
+{"type":"document","version":1,"sha256":"c44a8c1e5c11b5734c33d3174ef944fb2f3bc1fd3efb2664b6ad11ae59537b5a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"MÖBIUS-2 frontier-teacher WRT event alphabet QH0"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`mobius2_frontier_teacher_wrt_event_alphabet_qh0_v1`"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"zero-credit dynamic-event-alphabet ceiling. This is not a codec,"}
+{"type":"text","text":"source-bound score, teacher package, or permission to ship a language model."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Can a causal language teacher rank exact, decoder-reconstructible WRT emission"}
+{"type":"text","text":"groups well enough to beat the JANUS-plus-quotient trajectory after paying an"}
+{"type":"text","text":"explicit escape symbol at every active structural-role opportunity?"}
+{"type":"break"}
+{"type":"text","text":"This is not a rescue sweep of the terminal full-vocabulary teacher. It changes"}
+{"type":"text","text":"the coded object from page-tokenizer tokens to exact WRT emission groups and"}
+{"type":"text","text":"changes the probability domain from the complete Gemma vocabulary to a proper"}
+{"type":"text","text":"finite event alphabet with an escape branch."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen event universe"}
+{"type":"break"}
+{"type":"text","text":"A WRT emission group contains zero or more zero-output controls followed by"}
+{"type":"text","text":"the first output-producing WRT event. Groups are exact, ordered, contiguous,"}
+{"type":"text","text":"and reconstruct the complete WRT stream."}
+{"type":"break"}
+{"type":"text","text":"Tokenize each group's decoded raw bytes independently with the frozen Gemma"}
+{"type":"field","key":"tokenizer. This event-local tokenization is causal","space":" ","value":"after a group is decoded,"}
+{"type":"text","text":"both encoder and decoder know its exact raw output and append the same local"}
+{"type":"text","text":"token IDs to the teacher state. It does not require whole-page tokenizer"}
+{"type":"text","text":"lookahead."}
+{"type":"break"}
+{"type":"text","text":"A group is a catalog candidate only when:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"it contains a WRT dictionary-token event;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"its decoded bytes are strict UTF-8;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"event-local tokenization produces exactly one Gemma token ID; and"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"its exact `(structural_role, token_id, WRT_program)` tuple occurs in"}
+{"type":"text","text":"   development."}
+{"type":"break"}
+{"type":"text","text":"The exact WRT program, not merely its raw surface or token ID, is the decoded"}
+{"type":"text","text":"side symbol. Multiple programs sharing one Gemma token split that token's mass"}
+{"type":"text","text":"with a development-frozen add-one variant distribution."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Population"}
+{"type":"break"}
+{"type":"text","text":"Use complete pages wholly contained in the opening raw 1M of the canonical"}
+{"type":"text","text":"10M store. Split pages chronologically 60/20/20 into development, selection,"}
+{"type":"text","text":"and sealed confirmation. Catalogs, escape rates, variant probabilities, and"}
+{"type":"text","text":"active roles use development only and remain frozen afterward."}
+{"type":"break"}
+{"type":"text","text":"The teacher consumes the concatenation of event-local token IDs inside each"}
+{"type":"text","text":"page. It resets to BOS every 512 local tokens. All decoded groups, including"}
+{"type":"text","text":"escapes and ineligible groups, update that token context."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Proper distributions"}
+{"type":"break"}
+{"type":"text","text":"For role `r`, let `A_r` be the development token-ID catalog, `m_r(h)` the"}
+{"type":"text","text":"teacher probability mass on `A_r`, and `epsilon_r` the Laplace-smoothed"}
+{"type":"text","text":"development escape rate."}
+{"type":"break"}
+{"type":"text","text":"Controls:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"J0  exact JANUS-plus-quotient qbits on candidate WRT programs"}
+{"type":"code","text":"S0  static add-one distribution over exact programs plus ESC"}
+{"type":"code","text":"GF  full-mass teacher: candidate mass is native Gemma mass; ESC gets 1-m_r"}
+{"type":"code","text":"GC  calibrated teacher: ESC gets epsilon_r; candidate IDs share 1-epsilon_r"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For candidate program `v` with token ID `z`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"GF(v|h,r) = P_Gemma(z|h) P(v|z,r)"}
+{"type":"code","text":"GC(v|h,r) = (1-epsilon_r) P_Gemma(z|h)/m_r(h) P(v|z,r)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For escapes:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"GF(ESC|h,r) = 1-m_r(h)"}
+{"type":"code","text":"GC(ESC|h,r) = epsilon_r"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Both are normalized proper distributions. An escape retains its complete WRT"}
+{"type":"text","text":"program on J0. A candidate program is omitted from J0 and charged to the named"}
+{"type":"text","text":"event distribution. Every opportunity in an active role pays one side symbol;"}
+{"type":"text","text":"there is no future-informed per-occurrence selector."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Structural prerequisite"}
+{"type":"break"}
+{"type":"text","text":"With candidate identities supplied free but the binary candidate/escape mode"}
+{"type":"text","text":"entropy paid, the development ceilings are:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"PROSE_WORD      40,775.706 B/M"}
+{"type":"code","text":"LINK_TARGET      6,721.670 B/M"}
+{"type":"code","text":"LIST_ITEM        3,887.863 B/M"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The exact static maximum-likelihood event alphabet loses 34,825.516 B/M in"}
+{"type":"text","text":"prose. GC therefore has to recover more than 4.07 identity bits per prose"}
+{"type":"text","text":"candidate event. This is the numeric kill condition that makes the teacher"}
+{"type":"text","text":"run target-bearing rather than speculative."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision procedure"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Build catalogs and distributions from development pages only."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Score development with deterministic BF16 Gemma inference and FP32"}
+{"type":"text","text":"   log-sum-exp."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Activate only roles whose development GC gain is positive and whose GC"}
+{"type":"text","text":"   codelength is strictly below S0."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"If no role activates, emit a valid `REJECT` and leave later pages unopened."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Score selection with the frozen catalogs and active roles. If aggregate GC"}
+{"type":"text","text":"   gain is nonpositive or GC does not beat S0, reject without opening sealed."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Score sealed confirmation exactly once."}
+{"type":"break"}
+{"type":"text","text":"Promotion requires:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"development GC gain                  positive"}
+{"type":"code","text":"selection GC gain                    positive"}
+{"type":"code","text":"sealed GC gain                       >= 3,000 B/M"}
+{"type":"code","text":"GC total                             < S0 total"}
+{"type":"code","text":"GC total                             < GF total"}
+{"type":"code","text":"event-local tokenization repeat      byte-identical"}
+{"type":"code","text":"teacher calibration repeat           byte-identical"}
+{"type":"code","text":"joint P1/WRT/raw alignment            exact"}
+{"type":"code","text":"all probabilities                    finite, normalized, nonzero"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A pass authorizes one finite Q24 side coder and residual arithmetic replay with"}
+{"type":"text","text":"the same catalog and roles. It grants no score credit and does not authorize"}
+{"type":"text","text":"distillation or native integration."}
+{"type":"break"}
+{"type":"text","text":"A miss retires this exact event-local tokenizer, single-token WRT program"}
+{"type":"text","text":"catalog, structural roles, escape calibration, teacher checkpoint, and reset"}
+{"type":"text","text":"contract without model, role, catalog, tokenizer, context, or smoothing"}
+{"type":"text","text":"sweeps. The next candidate must change the event language or information"}
+{"type":"text","text":"source."}

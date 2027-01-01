@@ -1,6 +1,6 @@
 # Coverage-preserving fraction repair: seeds preserved, no improvement
 
-[Freeze](FREEZE.md); [design](DRAFT.md); [metadata](evidence/results.json); [review](REVIEW.md); [reporting note](REPORTING-NOTE.md).
+[Freeze](FREEZE.doc.jsonl); [design](DRAFT.doc.jsonl); [metadata](evidence/results.json); [review](REVIEW.doc.jsonl); [reporting note](REPORTING-NOTE.doc.jsonl).
 
 All1,800witness packets independently replay. Warm starts preserve the seed in
 both cohorts; neither improves F. Cold selected dictionaries remain worse

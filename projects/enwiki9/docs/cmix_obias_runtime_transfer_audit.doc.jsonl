@@ -1,0 +1,172 @@
+{"type":"document","version":1,"sha256":"64abbf86eba798d84988e769be3c11e44256f9ea1da5715d77e09e051bbe06d5","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"`cmix-obias` runtime-transfer audit for endpoint428"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"read-only code-donor audit; zero score credit, zero runtime credit, no"}
+{"type":"text","text":"proposal, candidate, or adaptive job"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Does the public `cmix-obias` speed campaign expose a bounded runtime successor"}
+{"type":"text","text":"that endpoint428 has not already tested and that can plausibly close Gamma's"}
+{"type":"text","text":"single-core Hutter eligibility gap?"}
+{"type":"break"}
+{"type":"field","key":"Answer","space":" ","value":"it exposes several genuinely unported implementation primitives, but"}
+{"type":"text","text":"not a standalone target-bearing runtime successor. Even granting the external"}
+{"type":"text","text":"campaign's complete reported speedup without transfer loss leaves the current"}
+{"type":"text","text":"endpoint projection far above the published one-core allowance. Preserve the"}
+{"type":"text","text":"source as a donor for a future model-work-removal architecture; do not queue an"}
+{"type":"text","text":"endpoint-only port."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Bound inputs"}
+{"type":"break"}
+{"type":"text","text":"Recovered Gamma parent:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"source package ZIP"}
+{"type":"code","text":"  bytes       280,147"}
+{"type":"code","text":"  SHA-256     19ddcc4ec1b6f31958bed4aa19c0fbc83a56c78121933e1447e4ee011547aee0"}
+{"type":"code","text":""}
+{"type":"code","text":"source_bundle.sh"}
+{"type":"code","text":"  bytes       1,252,146"}
+{"type":"code","text":"  SHA-256     69ece8adc4635beba4e7e2716ddfe1b7e4a49b1716d1231fe2ad0a49ee181328"}
+{"type":"code","text":""}
+{"type":"code","text":"reconstructed src tree digest"}
+{"type":"code","text":"  SHA-256     bfe55428b0f076161425aed634f1b3b8e83552301ba82e35b6a917274b4cb73d"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The tree digest is SHA-256 over the sorted `sha256sum` rows for every file"}
+{"type":"text","text":"under `src/`."}
+{"type":"break"}
+{"type":"text","text":"External donor:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"repository    https://huggingface.co/dfreelan/cmix-obias"}
+{"type":"code","text":"commit        51488a0c1228dbeab7c1be837fc90ceaed351728"}
+{"type":"code","text":"commit date   2026-07-27T16:10:48-04:00"}
+{"type":"code","text":""}
+{"type":"code","text":"IMPORTED_SPEED_CHANGES.md"}
+{"type":"code","text":"  SHA-256     469db62962540ee6dad758e2a052bd456384ae3f9aa7d5ba6e0a3c8e4b3a9467"}
+{"type":"code","text":""}
+{"type":"code","text":"external src tree digest"}
+{"type":"code","text":"  SHA-256     14acc8c4bfe07bc2f64e9d2cb36f16f74c7a4893137ea64fe111636d03be4dd1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This audit did not build or execute the external codec. Its per-step speedups,"}
+{"type":"text","text":"compression-drift classification, and full-campaign `+76%` throughput are"}
+{"type":"text","text":"external self-reports, not Gamma receipts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Source comparison"}
+{"type":"break"}
+{"type":"text","text":"The exact endpoint source has no occurrences of the donor's decisive markers:"}
+{"type":"text","text":"`MADV_HUGEPAGE`, `CMIX_PPM_RSS_MB`, `BeginBit`, `prefetchRowAt`,"}
+{"type":"text","text":"`dcsmPrecomputeCx`, `F16DecodeRow`, or the live-output/rank-1 history"}
+{"type":"text","text":"representation. Its only matching `madvise` call is the older `MADV_RANDOM`"}
+{"type":"text","text":"mapping advice."}
+{"type":"break"}
+{"type":"text","text":"The trees are not patch-compatible variants. Representative no-index diff"}
+{"type":"text","text":"sizes are:"}
+{"type":"break"}
+{"type":"columns","cells":[" File "," Added from donor view "," Removed from endpoint view "]}
+{"type":"alignment","cells":["---","---:","---:"]}
+{"type":"row","cells":[" `context-manager.cpp` "," 194 "," 618 "]}
+{"type":"row","cells":[" `models/ppmd.cpp` "," 454 "," 606 "]}
+{"type":"row","cells":[" `models/fxcmv1.cpp` "," 3,389 "," 2,421 "]}
+{"type":"row","cells":[" `mixer/mixer.cpp` "," 96 "," 77 "]}
+{"type":"row","cells":[" `mixer/lstm.h` "," 72 "," 12 "]}
+{"type":"row","cells":[" `mixer/lstm-layer.h` "," 141 "," 29 "]}
+{"type":"break"}
+{"type":"text","text":"Endpoint428 has an attributable fused three-gate traversal, but still uses"}
+{"type":"text","text":"nested `valarray` recurrent weights and histories. The donor uses a different"}
+{"type":"text","text":"flat, padded recurrent representation and template implementation. Directly"}
+{"type":"text","text":"copying its LSTM files would replace endpoint428's measured predictor rather"}
+{"type":"text","text":"than optimize it."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Step classification"}
+{"type":"break"}
+{"type":"columns","cells":[" Donor step "," Mechanism "," Endpoint status "," Arithmetic class from donor "]}
+{"type":"alignment","cells":["---","---","---","---"]}
+{"type":"row","cells":[" `001_001` "," Flat recurrent matrices and fused gate matvec "," Partial conceptual overlap: endpoint fuses gate traversal, but not storage or kernels "," Floating-order drift "]}
+{"type":"row","cells":[" `001_002` "," AVX-512/AVX2 activations "," Absent "," Floating-order drift "]}
+{"type":"row","cells":[" `001_003` "," Huge-page advice for large tables "," Absent "," Value-exact "]}
+{"type":"row","cells":[" `001_004` "," FXCM context-bucket prefetch "," Absent "," Value-exact "]}
+{"type":"row","cells":[" `001_005` "," Aligned outer-mixer slab, one lookup, early prefetch "," Absent; materially different from the retired fixed `32K` context-table control "," Value-exact in donor "]}
+{"type":"row","cells":[" `001_006` "," RSS-aware PPM `MADV_DONTNEED` purge "," Absent "," Value-exact; residency only "]}
+{"type":"row","cells":[" `001_008` "," Branch-free FXCM CM3/CM4 probe and `mix3` "," Absent "," Value-exact "]}
+{"type":"row","cells":[" `001_009` "," Batched input marshaling and aligned mixer input "," Absent "," Value-exact "]}
+{"type":"row","cells":[" `001_010` "," FXCM hot/cold prediction split "," Absent "," Value-exact "]}
+{"type":"row","cells":[" `002_001` "," Remaining CM3/CM4 branch removal "," Absent "," Value-exact "]}
+{"type":"row","cells":[" `002_002` "," Deferred gradient outer products and interleaved Adam "," Absent "," Floating-order drift "]}
+{"type":"row","cells":[" `002_003` "," F16C shadow weight streams "," Absent; BF16 experiments are not this representation "," Quantization drift "]}
+{"type":"row","cells":[" `003_002` "," Live output matrix plus rank-1 history "," Absent "," Floating-order drift "]}
+{"type":"row","cells":[" `003_003` "," FXCM Mixer1 row prefetch "," Absent "," Value-exact "]}
+{"type":"row","cells":[" `003_006` "," FP16-only BPTT histories "," Absent "," Quantization drift "]}
+{"type":"row","cells":[" `004_003` "," Hoisted direct-state contexts and row prefetch "," Absent "," Value-exact "]}
+{"type":"break"}
+{"type":"text","text":"The local flat-mixer experiment replaced `unordered_map` with a fixed linear-"}
+{"type":"text","text":"probe table and regressed by `0.97%`. The donor instead retains a hash map for"}
+{"type":"text","text":"key-to-offset lookup, moves weights into one aligned slab, performs one lookup"}
+{"type":"text","text":"per bit, and prefetches the selected rows before mixing. The local rejection"}
+{"type":"text","text":"therefore does not falsify the donor mechanism, but it does warn against"}
+{"type":"text","text":"crediting a generic \"flat mixer\" label without a matched implementation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Runtime ceiling"}
+{"type":"break"}
+{"type":"text","text":"The current runtime frontier records an optimistic `88.7147 h` projection"}
+{"type":"text","text":"against a published one-core allowance of `14.9989 h`, requiring an `83.093%`"}
+{"type":"text","text":"wall-time reduction."}
+{"type":"break"}
+{"type":"text","text":"If the ten donor steps labeled value-exact were independent and their reported"}
+{"type":"text","text":"per-step throughput gains multiplied perfectly, their combined speed factor"}
+{"type":"text","text":"would be:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"1.358886755x throughput"}
+{"type":"code","text":"26.410351% wall-time reduction"}
+{"type":"code","text":"65.284837 h projected endpoint runtime"}
+{"type":"code","text":"4.352642x the allowance"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This calculation is deliberately optimistic. The measurements came from a"}
+{"type":"text","text":"different parent and machine, and endpoint428 has already changed its recurrent"}
+{"type":"text","text":"hot path."}
+{"type":"break"}
+{"type":"text","text":"Even granting the external document's complete `1.76x` kept-campaign speed"}
+{"type":"text","text":"factor, including its value-drifting FP changes, yields:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"43.181818% wall-time reduction"}
+{"type":"code","text":"50.406080 h projected endpoint runtime"}
+{"type":"code","text":"3.360652x the allowance"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Therefore no endpoint-only transfer can satisfy the frozen eligibility"}
+{"type":"text","text":"antecedent. The campaign is valuable engineering evidence, but cannot justify"}
+{"type":"text","text":"another standalone runtime candidate or heavy gate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Transfer rule"}
+{"type":"break"}
+{"type":"text","text":"Retain the value-exact pieces as implementation donors after a target-bearing"}
+{"type":"text","text":"model or representation change removes most recurrent work. Under the same"}
+{"type":"text","text":"optimistic factors:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"value-exact donor set becomes sufficient only if the new parent is <= 20.3818 h"}
+{"type":"code","text":"full reported 1.76x set becomes sufficient only if the new parent is <= 26.3981 h"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The second boundary includes changed floating arithmetic and must re-clear"}
+{"type":"text","text":"archive economics, exact decode, deterministic re-encode, package cost, and"}
+{"type":"text","text":"cross-machine behavior. Neither boundary authorizes a candidate today."}
+{"type":"break"}
+{"type":"text","text":"The useful order after a score-paying replacement exists is:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Port value-exact memory advice and prefetch only where the new profile shows"}
+{"type":"text","text":"   the same stalls."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Reproduce its parent archive and probability trace exactly."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Measure one frozen matched one-core runtime population."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Treat every FP16, activation, deferred-gradient, or rank-1 change as a new"}
+{"type":"text","text":"   score candidate, not a runtime-neutral optimization."}
+{"type":"break"}
+{"type":"text","text":"This closes `cmix-obias` speed import as an immediate endpoint428 lane while"}
+{"type":"text","text":"preserving its concrete code-level information for the compact-replacement,"}
+{"type":"text","text":"teacher-student, and state-preserving bypass successors."}

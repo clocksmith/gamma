@@ -1,0 +1,42 @@
+{"type":"document","version":1,"sha256":"e3ecea803caa4b4350ca1630985ff09c53b318bee353f6d4e3f01440175b6bb4","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"AGI Candidate greedy evolution v1"}
+{"type":"break"}
+{"type":"text","text":"**Date:** 2026-08-15  "}
+{"type":"text","text":"**Status:** rejected; optimizer clamp invalidated the training comparison  "}
+{"type":"text","text":"**Game / rules:** `0.14.3` / `0.8.0-rc.4-test`  "}
+{"type":"text","text":"**Source commit:** `41ac86c0`  "}
+{"type":"text","text":"**Backend / players:** greedy / five"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Purpose"}
+{"type":"break"}
+{"type":"text","text":"Train AGI Candidate against the exact backend and supported player count in"}
+{"type":"text","text":"which Infrastructure Compounder produced credible head-to-head dominance."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Invalid boundary"}
+{"type":"break"}
+{"type":"text","text":"The canonical AGI Candidate assigns weight `60` to the Dossier Program. The"}
+{"type":"text","text":"mutation helper applied a universal upper bound of `20`, so every non-baseline"}
+{"type":"text","text":"candidate changed `agi_dossier: 60 → 20` before its seeded multiplicative"}
+{"type":"text","text":"mutation could be compared. The first generation's apparent improvement from"}
+{"type":"text","text":"`16.25%` to `24.58%` training win share is therefore confounded by an"}
+{"type":"text","text":"unregistered forced normalization."}
+{"type":"break"}
+{"type":"text","text":"The final profile is not a valid candidate and must not enter a holdout or the"}
+{"type":"text","text":"canonical browser strategy set."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Correction"}
+{"type":"break"}
+{"type":"text","text":"The mutation bound now preserves any authored starting weight above `20` as"}
+{"type":"text","text":"that field's ceiling. The search may reduce the weight through its seeded"}
+{"type":"text","text":"factor, but cannot silently replace it with `20`. A regression starts from a"}
+{"type":"text","text":"weight of `60` and proves that one mutation remains above `20` and at or below"}
+{"type":"text","text":"the authored ceiling."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Artifact"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Seed: `mandate-2038-current-agi-greedy-evolution-v1`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Raw report: `2026-08-15-current-agi-greedy-evolution-v1.raw.json`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"SHA-256:"}
+{"type":"text","text":"  `67cb8345346d1ba9af0706721e2fd4826ad45e4815cc1bccd5febd4c705f7c59`"}
+{"type":"break"}
+{"type":"text","text":"This is rejected training evidence, not a balance result."}

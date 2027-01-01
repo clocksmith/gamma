@@ -1,6 +1,6 @@
 # Vocabulary-aware bound-name search
 
-[Freeze](FREEZE.md) pushed in `56e6c2dc1`; [review/run receipt](REVIEW.md). [Evidence](evidence/results.json) publishes only metadata. Source bodies, dictionaries, mappings, candidate traces and cases stay private.
+[Freeze](FREEZE.doc.jsonl) pushed in `56e6c2dc1`; [review/run receipt](REVIEW.doc.jsonl). [Evidence](evidence/results.json) publishes only metadata. Source bodies, dictionaries, mappings, candidate traces and cases stay private.
 
 Development-ready selection: **none**. This is offline optimization supplied with a known program. It establishes neither autonomous assembly nor fresh generalization.
 

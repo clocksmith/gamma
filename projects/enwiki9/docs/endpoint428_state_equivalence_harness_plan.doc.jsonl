@@ -1,0 +1,172 @@
+{"type":"document","version":1,"sha256":"14bd94fc1922ddb282bbcd3cea27122487c9d196458e24aae50dbb3789634605","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Endpoint428 State-Equivalence Harness Plan"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"reusable proof infrastructure, zero score credit, no candidate or job."}
+{"type":"text","text":"Implement against the recovered exact endpoint428 source only after a frozen"}
+{"type":"text","text":"WIKI event lane passes its trace-level paid gate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Purpose"}
+{"type":"break"}
+{"type":"text","text":"Prove that state-preserving bypass is native reality rather than a P1-trace"}
+{"type":"text","text":"assumption. A literal parent execution and a bypass execution must expose the"}
+{"type":"text","text":"same reconstructed WRT bits to every predictor and parser transition while"}
+{"type":"text","text":"only the arithmetic-coder interval/output state differs."}
+{"type":"break"}
+{"type":"text","text":"Bind the parent identities:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"reconstructive source package  280,147 bytes  19ddcc4ec1b6f31958bed4aa19c0fbc83a56c78121933e1447e4ee011547aee0"}
+{"type":"code","text":"minified counted package       261,125 bytes  b6fe6b09d6adbd8a287a08d284ca1f439ba72ff007b4d40c66bf7647a54a5d43"}
+{"type":"code","text":"wrapper                      2,326,416 bytes  37ee8cd73ade9845b1afcb39f3bbd9358956c3ff9aea3b69328da7441ee32361"}
+{"type":"code","text":"backend                      1,899,840 bytes  d1066630f0d58894e69bd84519ec7d0f608b9e2fce67ab9ebedde65c58eca194"}
+{"type":"code","text":"dictionary                     411,996 bytes  4c8568cca9343b9a6212477880f56f8efd162f8784224a25edd043097d36215a"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The two source hashes have different proof roles. `19dd...` is the original"}
+{"type":"text","text":"reconstructive package whose two bundles reproduce the same 102 source files"}
+{"type":"text","text":"and whose two clean builds emit the bound wrapper and backend. `b6fe...` is the"}
+{"type":"text","text":"comment-stripped package whose independent clean builds emit those same binary"}
+{"type":"text","text":"hashes and whose 19,022-byte reduction supplies the current `109,389,323`"}
+{"type":"field","key":"forecast. Recovering or naming only one is insufficient","space":" ","value":"native instrumentation"}
+{"type":"text","text":"must be traceable to the reconstructive source identity, while final child"}
+{"type":"text","text":"accounting must compare against the minified counted identity."}
+{"type":"break"}
+{"type":"text","text":"The recovered source seam is `build/src/predictor.cpp` at"}
+{"type":"text","text":"`Predictor::Predict()` and `Predictor::Perceive(int)`, with the asynchronous"}
+{"type":"text","text":"endpoint in `build/src/fx2lite/endpoint428.cpp` at `Endpoint::PredictSync()` and"}
+{"type":"text","text":"`Endpoint::PerceiveSync(int)`. A harness receipt must name the exact recovered"}
+{"type":"text","text":"bundle used to materialize this tree, its pre-edit source hash, the canonical"}
+{"type":"text","text":"child diff, and the resulting child package hash. The parent `b6fe...` package"}
+{"type":"text","text":"does not reconstruct or pay for the modified child merely because it builds the"}
+{"type":"text","text":"unchanged parent binary."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Dual execution"}
+{"type":"break"}
+{"type":"text","text":"Run the literal control and bypass child in separate clean processes. Do not"}
+{"type":"field","key":"instantiate two parent predictors in one process","space":" ","value":"compact FXCM and the renamed"}
+{"type":"text","text":"FX2 FXCM keep extensive namespace-global mutable state, so two objects would"}
+{"type":"text","text":"cross-contaminate and invalidate the comparison."}
+{"type":"break"}
+{"type":"text","text":"Bind identical vocabulary extraction, the six-byte stored WRT header,"}
+{"type":"text","text":"dictionary pretraining, source/backend configuration, and event schedule. The"}
+{"type":"text","text":"counted minified ZIP identifies the unchanged parent accounting baseline, not"}
+{"type":"text","text":"the modified child; also bind the child diff and child compressed-package hash."}
+{"type":"break"}
+{"type":"text","text":"The exact native seam is the existing two-call transition:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"literal control bit:"}
+{"type":"code","text":"    p = Predictor.Predict()"}
+{"type":"code","text":"    b = ParentArithmetic.Decode(p)"}
+{"type":"code","text":"    Predictor.Perceive(b)"}
+{"type":"code","text":""}
+{"type":"code","text":"bypass bit:"}
+{"type":"code","text":"    p = Predictor.Predict()"}
+{"type":"code","text":"    discard p for parent arithmetic consumption"}
+{"type":"code","text":"    b = reconstructed exact event bit"}
+{"type":"code","text":"    Predictor.Perceive(b)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"There is no `PerceiveAndUpdate(p, b)` interface: prediction-to-update caches are"}
+{"type":"text","text":"internal. The bypass path must execute the same `Predictor::Predict()` and"}
+{"type":"text","text":"`Predictor::Perceive(bit)` calls, in MSB-first WRT-store bit order, while"}
+{"type":"text","text":"omitting only the parent arithmetic interval/renormalization step. Calling"}
+{"type":"text","text":"`ContextManager::UpdateContexts`, an endpoint-only update, or any partial truth"}
+{"type":"text","text":"injection is invalid."}
+{"type":"break"}
+{"type":"text","text":"The least invasive first certificate records the discretized parent P1 before"}
+{"type":"text","text":"every truth bit in each isolated process. Require the literal and bypass P1"}
+{"type":"text","text":"streams to be byte-identical over the complete gate, with exact WRT/raw replay."}
+{"type":"text","text":"Identical initialization, identical truth, and literally identical deterministic"}
+{"type":"text","text":"transition calls give an induction proof of parent-state equality; component"}
+{"type":"text","text":"digests below are defense-in-depth against an incorrect native seam."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Hash boundary"}
+{"type":"break"}
+{"type":"text","text":"FX2 endpoint work is asynchronous. `Endpoint::Perceive` queues a bit and"}
+{"type":"text","text":"returns; hashing immediately afterward races `PerceiveSync` and the next"}
+{"type":"text","text":"`PredictSync`. Do not join the worker at checkpoints because join terminates"}
+{"type":"text","text":"the endpoint. At each completed bypass event, page close, and final population:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Call the next ordinary `Predictor::Predict()`. It waits for FX2 readiness and"}
+{"type":"text","text":"   establishes the next compact prediction caches. Retain that returned P1 for"}
+{"type":"text","text":"   the next truth bit; never call Predict twice for one bit. At final EOF, make"}
+{"type":"text","text":"   one symmetric unused Predict in both processes or add a wait-only quiesce"}
+{"type":"text","text":"   hook."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Canonically serialize logical predictor state with fixed integer widths and"}
+{"type":"text","text":"   byte order."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Hash the child incremental WRT-event parser, Wiki parser, and decoder-built"}
+{"type":"text","text":"   graph state separately."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Compare the literal and bypass hashes."}
+{"type":"break"}
+{"type":"text","text":"The parent hash must cover:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"every ContextManager scalar, history, word/recent-byte buffer, mutable context"}
+{"type":"text","text":"  table, stack, hash, and vector state;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Direct, DirectHash, Indirect, Match, Bracket, ByteModel, ByteMixer, main FXCM,"}
+{"type":"text","text":"  and renamed FX2 FXCM mutable state, outputs, predictions, counts, maps, match"}
+{"type":"text","text":"  buffers, parser scalars, and caches;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"both PPMD allocator arenas, free lists, contexts/statistics, masks, run/order"}
+{"type":"text","text":"  state, prepared-byte caches, and active pointers serialized as arena offsets;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"every mixer input, context entry, weights, steps, probability and active"}
+{"type":"text","text":"  prediction cache; serialize active entries by canonical keys, never pointers;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"complete recurrent input/history/state/error/weight/optimizer/normalization"}
+{"type":"text","text":"  arrays and all forward/update caches;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"SSE and adaptive calibration tables plus Predict-to-Perceive active caches;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"online residual global/local/regret/seen/features/context/base/hypothetical"}
+{"type":"text","text":"  state; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"FX2 logical phase flags, pending bit, cached prediction, bit context, and"}
+{"type":"text","text":"  complete asynchronous endpoint state after quiescence."}
+{"type":"break"}
+{"type":"text","text":"Sort unordered maps and encode all lengths and keys. Hash exact float bit"}
+{"type":"text","text":"patterns and logical integer values, not object bytes. Normalize every logical"}
+{"type":"text","text":"pointer to a stable table, context key, or arena offset. Immutable derived"}
+{"type":"text","text":"lookup tables and vocabulary may be bound once by source/config/dictionary"}
+{"type":"text","text":"hash rather than repeated at every checkpoint."}
+{"type":"break"}
+{"type":"text","text":"The current endpoint has no native WIKI-JOINT graph or incremental official WRT"}
+{"type":"text","text":"inverse. ContextManager's WRT-like contexts remain parent state, while the"}
+{"type":"text","text":"child's `WrtDecoderState`, Wiki state, page machine, and graph require separate"}
+{"type":"text","text":"native implementation and digest. The official `preprocessor::Decode` runs only"}
+{"type":"text","text":"after the complete WRT temp stream is reconstructed."}
+{"type":"break"}
+{"type":"text","text":"Exclude the parent arithmetic-coder interval/output buffer and the child's"}
+{"type":"text","text":"side/rank coder, residual input cursor, and framing state. Those must differ"}
+{"type":"text","text":"because bypass omits parent truth decisions. Archive equality is checked within"}
+{"type":"text","text":"each execution mode, not between literal and bypass archives. Thread, mutex,"}
+{"type":"text","text":"condition-variable, address, padding, clock, and file-descriptor bytes are also"}
+{"type":"text","text":"nonlogical and forbidden from the digest."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fail-closed controls"}
+{"type":"break"}
+{"type":"text","text":"Require:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"literal versus literal repeated run            all hashes identical"}
+{"type":"code","text":"bypass versus bypass repeated run              all hashes identical"}
+{"type":"code","text":"literal versus bypass                          all logical hashes identical"}
+{"type":"code","text":"one deliberately corrupted reconstructed bit  next quiescent mismatch exact"}
+{"type":"code","text":"one deliberately skipped Predict call          fail-closed abort at injected row"}
+{"type":"code","text":"WRT/raw reconstruction                         exact"}
+{"type":"code","text":"second bypass archive                          byte-identical"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Any missing state surface, nondeterministic quiescence, or mismatch is malformed"}
+{"type":"text","text":"proof evidence and exits nonzero. It cannot become a scientific compression"}
+{"type":"text","text":"rejection."}
+{"type":"break"}
+{"type":"text","text":"The existing WIKIBACK final digest is not this state certificate: it omits the"}
+{"type":"text","text":"live PageStage, Wiki state, active snapshots, global tail, and live counters."}
+{"type":"text","text":"Extend or replace it for native event-boundary comparison."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Activation"}
+{"type":"break"}
+{"type":"text","text":"Do not implement or run this harness speculatively. Activate it only for the"}
+{"type":"text","text":"first WIKIBACK, WIKISECTION, WIKIFORWARD, or later joint child whose actual"}
+{"type":"text","text":"finite side/residual gate passes. Bind that lane's exact event schedule and"}
+{"type":"text","text":"native source delta, then require state equality before distant, 100M, forecast,"}
+{"type":"text","text":"or full-1G promotion."}
+{"type":"break"}
+{"type":"text","text":"This harness does not solve endpoint428 runtime. Prediction and update still"}
+{"type":"text","text":"execute for bypassed bits, so runtime qualification remains an independent"}
+{"type":"text","text":"score-terminal condition."}

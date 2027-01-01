@@ -1,0 +1,312 @@
+{"type":"document","version":1,"sha256":"9c6e0673e04fbf101deb82d4d96b4861f9f1d6bd4ce84ef4e39b2146abfa6c0e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NL-1 Solution: The Multiclass Logit-Margin Certificate"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Exact perturbation envelope"}
+{"type":"break"}
+{"type":"text","text":"Write"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"Z=\\sum_i e^{z_i}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Then"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\begin{aligned}"}
+{"type":"text","text":"\\ell(z+\\delta,y)-\\ell(z,y)"}
+{"type":"text","text":"&="}
+{"type":"text","text":"\\log_2"}
+{"type":"text","text":"\\frac{\\sum_i e^{z_i+\\delta_i}}{\\sum_i e^{z_i}}"}
+{"type":"text","text":"-\\frac{\\delta_y}{\\ln2}."}
+{"type":"text","text":"\\end{aligned}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\delta_{\\min}=\\min_i\\delta_i,"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"\\delta_{\\max}=\\max_i\\delta_i."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Because"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"e^{\\delta_{\\min}}Z"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\sum_i e^{z_i+\\delta_i}"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"e^{\\delta_{\\max}}Z,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"we obtain"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\frac{\\delta_{\\min}-\\delta_y}{\\ln2}"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\ell(z+\\delta,y)-\\ell(z,y)"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\frac{\\delta_{\\max}-\\delta_y}{\\ln2}."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The upper bound is symbol-specific and invariant under adding a common"}
+{"type":"text","text":"constant to every logit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Oscillation and uniform bounds"}
+{"type":"break"}
+{"type":"text","text":"Since \\(\\delta_y\\ge\\delta_{\\min}\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\delta_{\\max}-\\delta_y"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\delta_{\\max}-\\delta_{\\min}"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\operatorname{osc}(\\delta)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\ell(z+\\delta,y)-\\ell(z,y)"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\frac{\\operatorname{osc}(\\delta)}{\\ln2}."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"If"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\|\\delta\\|_\\infty\\le\\varepsilon,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"then"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\operatorname{osc}(\\delta)\\le2\\varepsilon,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"so"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\ell(z+\\delta,y)-\\ell(z,y)"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\frac{2\\varepsilon}{\\ln2}."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Sharpness"}
+{"type":"break"}
+{"type":"text","text":"Take two classes. Let the true class be \\(y=1\\), set"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\delta_1=\\delta_{\\min},"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"\\delta_2=\\delta_{\\max},"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and let the unperturbed competitor logit exceed the true-class logit by a"}
+{"type":"text","text":"quantity tending to \\(+\\infty\\). The log-sum-exp ratio then approaches"}
+{"type":"text","text":"\\(e^{\\delta_{\\max}}\\), while the true-logit term contributes"}
+{"type":"text","text":"\\(-\\delta_{\\min}\\). Hence the excess loss approaches"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{\\delta_{\\max}-\\delta_{\\min}}{\\ln2}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The oscillation coefficient cannot be decreased universally."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Archive-margin threshold"}
+{"type":"break"}
+{"type":"text","text":"For symbols \\(t=1,\\ldots,N\\), suppose"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\|\\delta_t\\|_\\infty\\le\\varepsilon."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The cumulative ideal excess is at most"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{2N\\varepsilon}{\\ln2}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"bits, or"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{N\\varepsilon}{4\\ln2}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"bytes."}
+{"type":"break"}
+{"type":"text","text":"Let \\(R\\) bytes bound every additional difference between ideal code length"}
+{"type":"text","text":"and the two concrete arithmetic archives, including frequency quantization,"}
+{"type":"text","text":"termination, framing, and any changed block boundaries. A sufficient condition"}
+{"type":"text","text":"for staying inside an \\(H\\)-byte margin is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{N\\varepsilon}{4\\ln2}+R\\le H."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Thus, when \\(H>R\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\varepsilon"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\frac{4(H-R)\\ln2}{N}."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"If \\(H\\le R\\), this certificate provides no positive uniform approximation"}
+{"type":"text","text":"budget."}
+{"type":"break"}
+{"type":"text","text":"Using a direct oscillation bound"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\operatorname{osc}(\\delta_t)\\le\\omega"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"instead gives the sharper sufficient condition"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\omega\\le\\frac{8(H-R)\\ln2}{N}."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Affine-output approximation"}
+{"type":"break"}
+{"type":"text","text":"For output row \\(i\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\begin{aligned}"}
+{"type":"text","text":"|z_i-\\widehat z_i|"}
+{"type":"text","text":"&="}
+{"type":"text","text":"|(W_{i,:}-\\widehat W_{i,:})h+b_i-\\widehat b_i|\\\\"}
+{"type":"text","text":"&\\le"}
+{"type":"text","text":"\\|W_{i,:}-\\widehat W_{i,:}\\|_2\\|h\\|_2"}
+{"type":"text","text":"+|b_i-\\widehat b_i|\\\\"}
+{"type":"text","text":"&\\le"}
+{"type":"text","text":"\\eta S+\\beta."}
+{"type":"text","text":"\\end{aligned}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\|z-\\widehat z\\|_\\infty\\le\\eta S+\\beta."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For \\(N\\) symbols, the cumulative ideal archive penalty is at most"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\frac{N(\\eta S+\\beta)}{4\\ln2}"}
+{"type":"text","text":"\\text{ bytes}."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"This certificate applies only when the same hidden vector \\(h\\) is supplied to"}
+{"type":"text","text":"both output layers. If approximating earlier layers changes \\(h\\), their state"}
+{"type":"text","text":"error must also be propagated."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"6. Layerwise propagation"}
+{"type":"break"}
+{"type":"text","text":"Let the exact recurrence through \\(L\\) layers be"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"x_j=F_j(x_{j-1}),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and the approximate recurrence be"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\widehat x_j=\\widehat F_j(\\widehat x_{j-1})."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Assume"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\|F_j(u)-F_j(v)\\|\\le K_j\\|u-v\\|"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\sup_x\\|F_j(x)-\\widehat F_j(x)\\|\\le e_j."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Writing"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"d_j=\\|x_j-\\widehat x_j\\|,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"the triangle inequality gives"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"d_j\\le K_jd_{j-1}+e_j."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Iteration yields"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"d_L"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\left(\\prod_{j=1}^{L}K_j\\right)d_0"}
+{"type":"text","text":"+"}
+{"type":"text","text":"\\sum_{i=1}^{L}"}
+{"type":"text","text":"e_i\\prod_{j=i+1}^{L}K_j."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"If the final logit map is \\(K_{\\mathrm{out}}\\)-Lipschitz into"}
+{"type":"text","text":"\\(\\ell_\\infty\\), then"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\varepsilon"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"K_{\\mathrm{out}}d_L+e_{\\mathrm{out}}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Substituting this value into the archive-margin inequality gives an explicit"}
+{"type":"text","text":"sufficient implementation-error budget."}
+{"type":"break"}
+{"type":"text","text":"For a recurrent or online-trained model, this propagation must include every"}
+{"type":"text","text":"state and parameter update. Treating each symbol independently is invalid."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"7. NNCP transfer boundary"}
+{"type":"break"}
+{"type":"text","text":"The published NNCP total leaves a nominal margin"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"H=108{,}000{,}000-107{,}261{,}318"}
+{"type":"text","text":"=738{,}682"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"bytes, conditional on reproducing that accounting."}
+{"type":"break"}
+{"type":"text","text":"NL-1 converts an exact symbol count \\(N\\), coder budget \\(R\\), state bounds,"}
+{"type":"text","text":"layer constants, and kernel approximation errors into a sufficient loss"}
+{"type":"text","text":"budget. It does not establish any of those antecedents."}
+{"type":"break"}
+{"type":"text","text":"A prize-bearing transfer still requires:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact reproduction of the published archive and complete package;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"deterministic CPU encode and decode;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact integer or otherwise reproducible probability semantics;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"native arithmetic bytes, not ideal loss alone;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"self-contained source and model accounting;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"official runtime, memory, and disk compliance;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact roundtrip and deterministic artifact hashes."}
+{"type":"break"}
+{"type":"text","text":"The theorem can reject an unsafe approximation before a full run or certify a"}
+{"type":"text","text":"conservative error envelope. Only the native complete archive determines the"}
+{"type":"text","text":"score."}
+{"type":"break"}

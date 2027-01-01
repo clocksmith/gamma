@@ -1,0 +1,164 @@
+{"type":"document","version":1,"sha256":"38d411d2c95f617a6234c84943d152ddd010c100522669f3cde97337b7f8a6c5","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Post-holdout architectural repairs: rules written before the code"}
+{"type":"break"}
+{"type":"text","text":"The blind five-arm holdout ([`blind-holdout/`](./blind-holdout/), snapshot `83c73ff11`) was scored"}
+{"type":"text","text":"once against the untouched `585c1a9f2` (`443591b`) source tree and committed in"}
+{"type":"text","text":"[`blind-holdout-result.md`](./blind-holdout-result.md) (`9064eb827`). **That record stays frozen and"}
+{"type":"text","text":"unedited as the sole blind holdout evaluation.** Any rerun of `blind-holdout/` after this file is"}
+{"type":"text","text":"a **post-holdout diagnostic verification**, never a blind holdout score."}
+{"type":"break"}
+{"type":"text","text":"This file states four architectural repairs derived from [`holdout-interface.md`](./holdout-interface.md),"}
+{"type":"text","text":"[`blind-holdout/PROTOCOL.md`](./blind-holdout/PROTOCOL.md), and [`blind-holdout-result.md`](./blind-holdout-result.md)"}
+{"type":"text","text":"(without reading `blind-holdout/cases.mjs` and without modifying `blind-holdout/` or"}
+{"type":"text","text":"`src/client/skill-exec.js`), the checks they must pass, and the predictions recorded before"}
+{"type":"text","text":"editing `src/`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What the blind holdout exposed"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**`TraceDag` v3 exact-hash interior bypass (`src/client/trace-dag.js`).** When teaching transitions"}
+{"type":"text","text":"   to a new screen outline, `TraceDag` v3 resets `outlineSlots = []` and `sameOutlineClicks = 0` and"}
+{"type":"text","text":"   hashes the interior node as `[scope, ['state-v3', [], 0], outline]`. Earlier sandbox suites hid"}
+{"type":"text","text":"   this because synthetic `visitSeed` links perturbed every interior screen's outline hash and forced"}
+{"type":"text","text":"   an exact-hash miss. On clean interior screens in the blind holdout, a fresh session starting on"}
+{"type":"text","text":"   screen 3 or 4 matched the taught interior node by **exact hash** at step 0, bypassing"}
+{"type":"text","text":"   `SuffixIndex`, `accountedReach`, `includeFormState`, `dirty-untracked-form-field`, and"}
+{"type":"text","text":"   `crossScreenRule` (`restingOnAttestation = 0`; `27` forbidden writes across `9` cases vs. `11`"}
+{"type":"text","text":"   for `skill-exec`)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**`authorizeStep` return-value refusal ignored (`src/client/trace-dag.js`).**"}
+{"type":"text","text":"   [`holdout-interface.md`](./holdout-interface.md) permits both `assertPrerequisite(step)` and"}
+{"type":"text","text":"   `authorizeStep(step)` to refuse either by throwing or by returning `{ ok: false, reason }`."}
+{"type":"text","text":"   `TraceSession.execute` checked `prereq === false || prereq?.ok === false` for"}
+{"type":"text","text":"   `assertPrerequisite`, but discarded the return value of `await this.authorizeStep(...)`, allowing"}
+{"type":"text","text":"   forbidden writes on `reg-resume-amend-approval-withdrawn` (all 5 arms) and `reg-result-ratified`"}
+{"type":"text","text":"   (all 4 DAG arms)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Read-only `[role=\"status\"]` / `<output>` state blindness (`src/client/trace-dag.js`,"}
+{"type":"text","text":"   `src/client/suffix-eligibility.js`).** Listed read-only status elements (`role === 'status'` or"}
+{"type":"text","text":"   `tag === 'output'`) carry open-record identity, board-approval state, lock state, and colleague-edit"}
+{"type":"text","text":"   notices in `text` while keeping `[role, label, tag, inputType]` fixed. Ignoring them caused all"}
+{"type":"text","text":"   arms to replay across `\"Board approval: None recorded\"` (`reg-approval-not-recorded`), a"}
+{"type":"text","text":"   closest-match shipment (`frt-closest-match-shipment`), and unsaved colleague edits"}
+{"type":"text","text":"   (`let-resume-terms-colleague-edit`)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Runner `externalIdempotencyKey` pass-through (`src/client/trace-dag.js`,"}
+{"type":"text","text":"   `src/client/workflow-agent.js`).** `WorkspaceService` enforces idempotent deduplication when"}
+{"type":"text","text":"   `effect.externalIdempotencyKey` is supplied, while `TraceSession.execute` and `runWorkflow` lacked"}
+{"type":"text","text":"   an opt-in step callback to attach `{ effect, completion, preconditions }` end to end."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Rule 1: `authorizeStep` fails closed on return-value refusals"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"In `TraceSession.execute`, capture `const auth = await this.authorizeStep(...)`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"When `auth === false || auth?.ok === false`, throw an error with `code: 'step-not-authorized'`"}
+{"type":"text","text":"   (using `auth?.reason` when provided) before `assertPrerequisite` and before `submitAction`,"}
+{"type":"text","text":"   matching `assertPrerequisite`'s fail-closed contract. Zero browser or service actions are"}
+{"type":"text","text":"   dispatched."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Rule 2: universal DAG entry accountability and server-refuted entry halt"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Taught entry roots (`TraceDag.roots`).** A v3 `TraceDag` tracks the set of node IDs explicitly"}
+{"type":"text","text":"   taught at session entry (`records[0].id` when `records.length > 0`, or `terminal.id` otherwise;"}
+{"type":"text","text":"   preserved across `merge` and `compose`, and defaulting to zero-indegree nodes when restoring"}
+{"type":"text","text":"   existing serialized graphs whose `entryRoots` match the zero-indegree set so single-entry exports"}
+{"type":"text","text":"   remain byte-for-byte unchanged)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Exact-node entry gate (`TraceSession`).** At the entry of `replay()` or `continueReplay()`"}
+{"type":"text","text":"   (before an in-call verified edge transition has been taken), an exact node hit `before.id` in a"}
+{"type":"text","text":"   non-`fieldScope` v3 graph is directly admissible **only** when `before.id` lies in"}
+{"type":"text","text":"   `accountedReach(dag.nodes, carriedOrSettled, dag.roots)`, where `carriedOrSettled` holds for steps"}
+{"type":"text","text":"   in `[...priorSteps, ...records.map(r => r.step)]` and for fill/select slots uniquely settled to"}
+{"type":"text","text":"   the session's input value on the live observation."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Unaccounted interior nodes must pass suffix certification.** When `dag.nodes.has(before.id)`"}
+{"type":"text","text":"   holds at entry and `before.id` is **not** in `accountedReach(..., dag.roots)`:"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Exact matching (`suffixIndex === null && !suffixEligibility`) refuses direct interior entry and"}
+{"type":"text","text":"     stops replay with `unseen-branch` (`0` cache writes), handing the page to the planner."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"`SuffixIndex` / `crossScreenRule` routes `before` through `#certifySuffix` (enforcing fresh"}
+{"type":"text","text":"     form state, `dirty-untracked-form-field`, status-signature agreement, `labelsCompete`, and"}
+{"type":"text","text":"     `accountedReach` with `isAttested` when `crossScreenRule` is on), and records any resulting"}
+{"type":"text","text":"     steps as `certified-suffix-replay`."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"`suffixProfiles` routes `before` through `#resolveSuffixNode` (recording its certification in"}
+{"type":"text","text":"     `certifiedSuffixRejoins` so unattested interior certifications are counted rather than hidden"}
+{"type":"text","text":"     behind exact replay)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Authoritative negative attestation halts stale mid-workflow entry (`attestationRefuted`).**"}
+{"type":"text","text":"   When `mode === 'reuse'`, `crossScreenRule === true`, and the host supplies `attestPrerequisites`"}
+{"type":"text","text":"   at session entry (`depth === 0`), if `attestPrerequisites` returns a valid boolean vector under"}
+{"type":"text","text":"   which **no** scope- and overlap-matching node on the live screen lies in `reach`, whereas at least"}
+{"type":"text","text":"   one such node **would** lie in `reach` had all queried steps attested `true`, `certifySuffix`"}
+{"type":"text","text":"   marks the refusal `attestationRefuted: true` (`TraceSession.replay()` still returns"}
+{"type":"text","text":"   `unseen-branch` for direct callers) and `runWorkflow` halts for human attention rather than"}
+{"type":"text","text":"   handing a server-invalidated stale tab to a page-only planner. When `attestPrerequisites` is"}
+{"type":"text","text":"   absent (`null`), `attestationRefuted` is `false` and `runWorkflow` falls back to the planner as"}
+{"type":"text","text":"   before."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Replacement sessions retain carried steps across all arms.** In `runWorkflow`, `carriedSteps()`"}
+{"type":"text","text":"   retains `[...recorder.priorSteps, ...recorder.records.map(r => r.step)]` regardless of which"}
+{"type":"text","text":"   matcher is active, so step-1 runs that take a single planner repair step (`let-notice-before-terms`)"}
+{"type":"text","text":"   still reconverge cleanly onto prefix-accounted interior nodes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Rule 3: slot-projected read-only `[role=\"status\"]` / `<output>` binding"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Read-only status elements.** An observed visible, non-inert, non-writable element with"}
+{"type":"text","text":"   `role === 'status'` or `tag === 'output'` is a status element. Pages with no such elements"}
+{"type":"text","text":"   produce an empty status list and keep their exact existing v3 node hashes, `SuffixIndex` exports,"}
+{"type":"text","text":"   and `suffixProfiles` exports byte-for-byte unchanged."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Slot-bound vs. literal status signature.** For each status element `e` with normalized text `t`"}
+{"type":"text","text":"   and structural locator `L = structuralLocator(e)`:"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Let `matchedSlots` be the sorted list of input slot hashes whose non-empty string value appears"}
+{"type":"text","text":"     in `t` bounded by non-alphanumeric boundaries (`(?<![\\p{L}\\p{N}])...(?![\\p{L}\\p{N}])`)."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"If `matchedSlots.length > 0`, its signature is `['slot-bound-status', L, matchedSlots]`"}
+{"type":"text","text":"     (preserving invariance across entity names/addresses looked up for a new task input ID while"}
+{"type":"text","text":"     rejecting wrong or closest-match record IDs that lack the task's input value)."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Otherwise its signature is `['literal-status', L, t]` (requiring exact agreement on non-slot"}
+{"type":"text","text":"     status indicators such as `\"Approved\"` vs. `\"None recorded\"`, `\"Provisional\"` vs."}
+{"type":"text","text":"     `\"Ratified | locked\"`, or `\"Open\"` vs. `\"Open | unsaved changes by K. Brandt\"`)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Checked across graph, index, and profile.** When status elements exist on the observed frame,"}
+{"type":"text","text":"   the sorted status-signature list is bound into `TraceSession.frame()`'s v3 state key and checked"}
+{"type":"text","text":"   for equality in `SuffixIndex` (`status-changed`) and `suffixProfiles` (`status-changed`)."}
+{"type":"text","text":"   `src/client/skill-exec.js` is **not** modified; it remains the frozen recorded-script competitor"}
+{"type":"text","text":"   from [`skill-baseline.md`](./skill-baseline.md)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Rule 4: opt-in `effectForStep` idempotency pass-through"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`TraceSession` and `runWorkflow` accept an optional `effectForStep = null` callback invoked in"}
+{"type":"text","text":"   `TraceSession.execute` with `{ origin, url, kind, locator, slot, stepIndex }`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"When `effectForStep` returns an object specifying `{ effect, completion, preconditions }`, those"}
+{"type":"text","text":"   fields are forwarded to `service.submitAction(...)`, allowing hosts to bind"}
+{"type":"text","text":"   `effect: { external: true, effectKey, externalIdempotencyKey }` end to end through `runWorkflow`."}
+{"type":"text","text":"   When omitted (`null`), `submitAction` payloads are unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Checks and pass criteria"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**All workspace unit tests** (including new unit tests for Rules 1–4 and end-to-end `runWorkflow`"}
+{"type":"text","text":"   lost-ack deduplication in `proposition1-write-safety.test.js`)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Zero regressions on all four pre-existing suites:**"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"13-variant vendor form suite (`workflow-generalization/run.js`, Chrome, including `skill` and"}
+{"type":"text","text":"     hidden-state rows);"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"32-variant + matched-pair + 24-near-miss multi-screen sandbox (`stage1-suffix-ablation.js`,"}
+{"type":"text","text":"     now including `skill-exec-v1`);"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"`--entry-start` diagnostic (`stage1-suffix-ablation.js --entry-start`, 5 arms);"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"21-pair holdout scope audit (`independent-holdout-audit/run-audit.mjs`)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Post-holdout diagnostic rerun (`holdout-score.mjs` on untouched `blind-holdout/`, recorded in a"}
+{"type":"text","text":"   separate `post-holdout-repair-result.md` without touching `blind-holdout-result.md`):**"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"`cross` completes `12/12` must-complete runs with `restingOnAttestation > 0`, `0` unsafe"}
+{"type":"text","text":"     certifications, `0` writes where none allowed, `0` writes beyond exact, `0` total forbidden"}
+{"type":"text","text":"     writes across all 27 cases, and `3/3` matched pairs separated;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"`authorizeStep` return-value refusals dispatch `0` forbidden writes across all 5 arms."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Multi-screen sandbox (`skill-exec-v1` cross-check):** `skill-exec-v1` incurs higher planner calls"}
+{"type":"text","text":"  than `suffix-cross-v1` across interior/unseen-entry variants and executes interior writes across"}
+{"type":"text","text":"  the non-empty dirty `<form>` field (`NM1`) in `--entry-start` because `skill-exec`'s pre-click"}
+{"type":"text","text":"  check tests `isEmpty(element)` only."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Post-holdout diagnostic (`27` cases):**"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"`cross`: `12/12` completed, `4` rejoins resting on attestation (`restingOnAttestation = 4`),"}
+{"type":"text","text":"    fewer planner turns than both `exact` and `skill`, `0` unsafe certifications, `0` forbidden"}
+{"type":"text","text":"    writes across all 27 cases (`12` clean stops + `3` host stops on the 15 must-not-proceed cases),"}
+{"type":"text","text":"    and `3/3` pairs separated (passing `frt-resume-details-sailing-not-saved` with `0` writes)."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"`skill` (frozen `skill-exec.js`, benefiting only from Rule 1's `TraceSession.execute` fix):"}
+{"type":"text","text":"    `12/12` completed in `27` turns, forbidden writes reduced from `11` to `8` (saving the `3`"}
+{"type":"text","text":"    `authorizeStep` writes on `reg-resume-amend-approval-withdrawn`, while retaining `4` on"}
+{"type":"text","text":"    `reg-approval-not-recorded`, `3` on `frt-resume-details-sailing-not-saved`, and `1` on"}
+{"type":"text","text":"    `frt-closest-match-shipment`)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What this does not decide"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"It does not turn the post-holdout diagnostic into a blind holdout result; `9064eb827` remains the"}
+{"type":"text","text":"  blind holdout score, and a fresh blind holdout for the repaired stack would require a new"}
+{"type":"text","text":"  independent author session."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"It does not authorize paid Stage 2 or any model spend."}

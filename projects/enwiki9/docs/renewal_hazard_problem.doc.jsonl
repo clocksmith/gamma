@@ -1,0 +1,92 @@
+{"type":"document","version":1,"sha256":"3ebda0316ca96d1d3311b5b25e3331fc4e24f0656fed664f5d0b63e7406254fb","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Independent Problem RH-1: Grouped Logistic Renewal Hazards"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"`FROZEN RESEARCH PROBLEM`"}
+{"type":"field","key":"Version","space":" ","value":"`RH-1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Definitions"}
+{"type":"break"}
+{"type":"text","text":"For a finite nonempty group of observations, let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"e_t\\in(0,1),\\qquad r_t\\in\\{0,1\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For \\(\\theta\\in\\mathbb R\\), define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"q_t(\\theta)"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\sigma(\\operatorname{logit}(e_t)+\\theta),"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where \\(\\sigma(x)=(1+e^{-x})^{-1}\\). Define total natural-log loss"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\Phi(\\theta)"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\sum_t"}
+{"type":"text","text":"\\left["}
+{"type":"text","text":"\\log(1+e^{\\operatorname{logit}(e_t)+\\theta})"}
+{"type":"text","text":"-r_t(\\operatorname{logit}(e_t)+\\theta)"}
+{"type":"text","text":"\\right]."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"text","text":"Prove all of the following."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"\\(\\Phi\\) is convex and"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\Phi'(\\theta)=\\sum_t(q_t(\\theta)-r_t),\\qquad"}
+{"type":"text","text":"   \\Phi''(\\theta)=\\sum_tq_t(\\theta)(1-q_t(\\theta))."}
+{"type":"text","text":"   \\]"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"If the group contains both outcomes, \\(\\Phi\\) is strictly convex and has a"}
+{"type":"text","text":"   unique finite minimizer characterized by"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\sum_tq_t(\\theta)=\\sum_tr_t."}
+{"type":"text","text":"   \\]"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"If all outcomes are zero or all are one, characterize the extended-real"}
+{"type":"text","text":"   minimizing direction."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Prove that Newton iteration with exact line search, or bisection on"}
+{"type":"text","text":"   \\(\\Phi'\\), gives a finite deterministic approximation to any requested"}
+{"type":"text","text":"   rational interval width."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Let \\(\\lambda=e^\\theta\\). Prove"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   q_t(\\theta)=\\frac{\\lambda e_t}{1-e_t+\\lambda e_t}."}
+{"type":"text","text":"   \\]"}
+{"type":"text","text":"   For a finite ordered rational multiplier grid, prove that only the grid"}
+{"type":"text","text":"   points bracketing the continuous optimum need be compared."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Partition observations into finitely many states determined before the"}
+{"type":"text","text":"   current outcome. Prove that independently minimizing each state's offset is"}
+{"type":"text","text":"   globally optimal and decoder-causal after the offsets are frozen."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen application"}
+{"type":"break"}
+{"type":"text","text":"At each bit, let the baseline modal prediction be"}
+{"type":"text","text":"\\(\\mathbf1[p_t\\ge1/2]\\), the error outcome be"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"r_t=y_t\\mathbin{\\mathsf{xor}}\\mathbf1[p_t\\ge1/2],"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and the baseline error probability be"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"e_t=\\min(p_t,1-p_t)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The state is the number of preceding bits since the most recent modal error,"}
+{"type":"text","text":"using exactly these thirteen buckets:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"0, 1, 2, 3, 4-7, 8-15, 16-31, 32-63,"}
+{"type":"code","text":"64-127, 128-255, 256-511, 512-1023, >=1024"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Each bucket stores one unsigned Q12 rational odds multiplier in two bytes."}
+{"type":"text","text":"The first trace half fits the unique offsets; the second half uses exact"}
+{"type":"text","text":"integer odds conversion and exact range replay with carried renewal state."}
+{"type":"text","text":"Promotion requires at least 2,000 net bytes per million raw bytes. Failure"}
+{"type":"text","text":"retires this renewal-hazard representation without alternate buckets or"}
+{"type":"text","text":"multiplier precision."}

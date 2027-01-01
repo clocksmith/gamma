@@ -1,0 +1,60 @@
+{"type":"document","version":1,"sha256":"a1f189770c6107b014866c103d5e1f40e4a1491ade331c38ad71f73ad130608f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item 42 auxiliary reporting note — 2026-10-23"}
+{"type":"break"}
+{"type":"text","text":"This is an auxiliary diagnostic requested after the frozen production launch,"}
+{"type":"text","text":"before reading its private results. It changes none of the 121 pinned execution"}
+{"type":"text","text":"files, objectives, six q scales, predictions, bounds, budgets or acceptance rules."}
+{"type":"text","text":"The frozen active contract SHA256 is"}
+{"type":"text","text":"`9a7e6f65d6f83fbe5727386824e0a13f863783cf70a406c365e1ccd1e2be8009`."}
+{"type":"break"}
+{"type":"text","text":"`quantile_diagnostics.py` may run only after the owner/root confirms that the main"}
+{"type":"text","text":"independent replay is complete. Its caller must supply that accepted report's"}
+{"type":"text","text":"SHA256. The script verifies the contract, all frozen code/runtime pins, parent"}
+{"type":"text","text":"public evidence, complete production/replay supervisor receipts, the report's"}
+{"type":"text","text":"production-result hash, cohort source/q hash metadata and each retained point"}
+{"type":"text","text":"proof hash. It never opens source/q files, executes cases, reruns cardinality DP,"}
+{"type":"text","text":"solves an assignment or optimizes. It rechecks the retained integer assignment"}
+{"type":"text","text":"primal/dual or Hall proofs using the frozen pure checker. The main replay remains"}
+{"type":"text","text":"the authority for the cardinality costs and full-substring pool certificate."}
+{"type":"break"}
+{"type":"text","text":"For each q scale, report all minimizing median-union values of `a`. Choose the"}
+{"type":"text","text":"smallest minimizing `a`, and use its **retained** certified optimal assignment;"}
+{"type":"text","text":"do not search alternative optimal assignments. For each assigned capped class"}
+{"type":"text","text":"with cap `K`, find the minimum `k >= 1` with `d_p(k) == d_p(K)`. This is the"}
+{"type":"text","text":"minimum edge count among paths attaining that capped optimum, because the"}
+{"type":"text","text":"recorded `d_p(k)` minimizes over paths of at most `k` selections. The row is tight"}
+{"type":"text","text":"exactly when that minimum equals `K`, equivalently"}
+{"type":"text","text":"`d_p(K) < d_p(K-1)` with unavailable costs interpreted as positive infinity."}
+{"type":"text","text":"The arrays must be monotone, integer-valued where finite, and have no finite to"}
+{"type":"text","text":"unavailable transition."}
+{"type":"break"}
+{"type":"text","text":"Publish per-class cap, minimum-edge histogram, assigned count and tight count."}
+{"type":"text","text":"The 15 uncapped programs have no cap-tightness statistic and are excluded from"}
+{"type":"text","text":"the 285-program denominator. If the exact quantile family is certified empty,"}
+{"type":"text","text":"report no selected `a`, histogram or tightness fraction. Also publish exact-minus-"}
+{"type":"text","text":"necessary and necessary-minus-unrestricted **path numerator** differences over"}
+{"type":"text","text":"the unchanged denominator. These are not differences of rounded integer bounds."}
+{"type":"break"}
+{"type":"text","text":"The chosen assignment and minimizing-`a` ties matter. These diagnostics do not"}
+{"type":"text","text":"prove which constraint caused the bound, produce a capacity-feasible dictionary"}
+{"type":"text","text":"witness, or establish M1 or a 400/500-program exclusion. Selections exclude Finish;"}
+{"type":"text","text":"actions add one Finish per program. No source strings, q arrays, cost arrays,"}
+{"type":"text","text":"program assignments or dual potentials appear in public auxiliary output."}
+{"type":"break"}
+{"type":"field","key":"Only three new files belong to this change","space":" ","value":"this note, the auxiliary script and"}
+{"type":"text","text":"its focused test. Synthetic tests construct monotone cost arrays and exact dual"}
+{"type":"text","text":"receipts directly, including unique/tied minima, plateaus, infeasible families"}
+{"type":"text","text":"and corruptions. They do not run the production solver or cardinality DP."}
+{"type":"break"}
+{"type":"text","text":"Proposed later invocation, only after root supplies the accepted report hash:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"python -B quantile_diagnostics.py --run RUN --main-report MAIN_REPORT \\"}
+{"type":"code","text":"  --main-report-sha256 VERIFIED_SHA256 --output NEW_AUXILIARY_DIRECTORY --core 4"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The auxiliary process has a separate 120-second wall guard, 8 GiB address-space"}
+{"type":"text","text":"cap and one selected core (4 or 5). It cannot alter the production/main-report"}
+{"type":"text","text":"directories. Failure withdraws any previous auxiliary result; the main report and"}
+{"type":"text","text":"its certificate remain unchanged. No private receipt has been read to prepare"}
+{"type":"text","text":"this note or the implementation."}

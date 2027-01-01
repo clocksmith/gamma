@@ -1,0 +1,39 @@
+{"type":"document","version":1,"sha256":"07399b087f62931afc5941bb6149a2f90265f2ab40e343e92a59f0283ef4b3fe","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Which decisions lose the answer?"}
+{"type":"break"}
+{"type":"text","text":"Validation, 64 reference paths. The 422 choices are measured with every earlier token supplied correctly."}
+{"type":"break"}
+{"type":"columns","cells":[" Program "," Complete "," First wrong action "," Name "," Copied token "," Next field "," End "," Top two "," Top four "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:","---:","---:","---:","---:"]}
+{"type":"row","cells":[" base "," 16 "," 16 "," 24 "," 1 "," 3 "," 4 "," 44 "," 60 "]}
+{"type":"row","cells":[" plain "," 24 "," 5 "," 23 "," 4 "," 7 "," 1 "," 47 "," 60 "]}
+{"type":"row","cells":[" values "," 23 "," 9 "," 17 "," 4 "," 8 "," 3 "," 46 "," 59 "]}
+{"type":"row","cells":[" context "," 19 "," 12 "," 19 "," 5 "," 9 "," 0 "," 43 "," 55 "]}
+{"type":"row","cells":[" focused "," 18 "," 14 "," 20 "," 3 "," 6 "," 3 "," 50 "," 61 "]}
+{"type":"break"}
+{"type":"text","text":"Top two and four count whole paths with every required choice inside that many candidates. A fixed-width beam need not recover them."}
+{"type":"break"}
+{"type":"columns","cells":[" Program "," Action errors /112 "," Name errors /114 "," Copy errors /143 "," Next field /28 "," End /25 "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:","---:"]}
+{"type":"row","cells":[" base "," 16 "," 40 "," 5 "," 5 "," 16 "]}
+{"type":"row","cells":[" plain "," 5 "," 36 "," 8 "," 10 "," 4 "]}
+{"type":"row","cells":[" values "," 10 "," 32 "," 8 "," 17 "," 3 "]}
+{"type":"row","cells":[" context "," 12 "," 33 "," 13 "," 19 "," 1 "]}
+{"type":"row","cells":[" focused "," 15 "," 33 "," 8 "," 9 "," 3 "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Can turning the edit off at some stages help?"}
+{"type":"break"}
+{"type":"text","text":"A selects the action, N selects and finishes names, F begins a value, B extends or closes it. All schedules were compared on this same validation set. Selection is optimistic."}
+{"type":"break"}
+{"type":"columns","cells":[" Program "," Stages on "," Correct "," Gain over better standalone "," Perfect selection per answer "," Perfect selection per token "]}
+{"type":"alignment","cells":["---","---","---:","---:","---:","---:"]}
+{"type":"row","cells":[" plain "," ANB "," 25 "," 1 "," 28 "," 30 "]}
+{"type":"row","cells":[" values "," ANB "," 24 "," 1 "," 30 "," 32 "]}
+{"type":"row","cells":[" context "," AN "," 23 "," 4 "," 24 "," 31 "]}
+{"type":"row","cells":[" focused "," NB "," 21 "," 3 "," 25 "," 28 "]}
+{"type":"break"}
+{"type":"field","key":"Eligible schedule","space":" ","value":"none"}
+{"type":"break"}
+{"type":"text","text":"With all four packets, best fixed choice by stage 29. Perfect choice by request 32. Perfect choice by token 37."}
+{"type":"break"}
+{"type":"text","text":"Capture and scoring 214.32 s. Peak RSS 20,777,380 KiB. Every reference activation hash and restored model and factual logit hash matched."}

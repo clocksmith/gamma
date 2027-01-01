@@ -1,0 +1,136 @@
+{"type":"document","version":1,"sha256":"740bbca5362985ef4b686f1a9eb9a60eedc794080be4d837412272268bf51ea8","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"palette-names-v1: per-binding naming with a multi-character palette under exact literal cost"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"This is gamma-team board item 27 (claude; proposed by codex), goal 2b."}
+{"type":"text","text":"[binding-descent-v1](../binding-descent-v1/README.md) (item 13) renames eligible bindings to single letters a–z."}
+{"type":"text","text":"Multi-character names enter only through swaps of names already in the program. Yet a learned dictionary entry"}
+{"type":"text","text":"such as `total` is already paid for. Naming a binding with it can let longer entries such as `total+=a[i];`"}
+{"type":"text","text":"cover a whole statement. This stage widens only the target-name set, and keeps everything else matched."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Start point:** item 13's selected scope_joint256 dictionary and fit sources, pinned by hash in"}
+{"type":"text","text":"  [contract.json](contract.json)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Data:** the qualified R allowlist of 300 fit and 100 consumed-validation programs."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Exposure:** the seed was selected using dev-val outcomes, so this is adaptive development, not confirmation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Closed sets:** the final held-out 100 and the protected 66 stay closed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Pre-freeze runs:** none on the corpus. Only the four synthetic tests in [test_palette.py](test_palette.py) ran."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Policy"}
+{"type":"break"}
+{"type":"text","text":"**Unchanged from item 13.** These come from `binding-descent-v1/rewrite.py`, pinned and imported:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"scope records, capture constraints, `legal()` and `render()`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the eval/with/reflection guards."}
+{"type":"break"}
+{"type":"text","text":"[palette.py](palette.py)'s `optimize()` is item 13's scope-mode coordinate descent. Its single-binding target set is a"}
+{"type":"text","text":"parameter:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"2 sweeps and at most 6,000 exact scored trials per call;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"pair swaps as before;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a strict selection improvement is required, with ties broken by source bytes, then text."}
+{"type":"break"}
+{"type":"text","text":"**Palette.** At most **40 multi-character names**, in addition to a–z, in this order:"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"identifier-shaped learned entries of the current dictionary, 2–12 characters, longest first, then by text;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"binding spellings shared by at least two fit programs, most owners first, then by text."}
+{"type":"break"}
+{"type":"text","text":"Never used as names:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"JS keywords, and the contextual or strict-mode reserved words (await, yield, let, static, implements, interface,"}
+{"type":"text","text":"  package, private, protected, public, enum, async, of, get, set);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the literals undefined, NaN, Infinity, true, false and null;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"arguments, eval, solve, constructor and prototype;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"common builtins (Math, Number, String, Array, Object, JSON, Map, Set, console, globalThis and similar)."}
+{"type":"break"}
+{"type":"text","text":"Each binding's forbidden set of unresolved spellings still applies. In the joint arms the dictionary-derived part"}
+{"type":"text","text":"of the palette is recomputed each round from the current dictionary, using fit data only. The final palette is"}
+{"type":"text","text":"derived from the sealed dictionary and the selected fit sources, written to `palette.json`, and hashed into"}
+{"type":"text","text":"`fit-seal.json` **before** validation opens."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms (256 entries, eight-bit)"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Target names "," Dictionary "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" seed "," none (item 13 replay) "," fixed "]}
+{"type":"row","cells":[" az_fixed "," a–z (item 13's policy, continued; the matched control) "," fixed "]}
+{"type":"row","cells":[" palette_fixed "," a–z plus the palette "," fixed "]}
+{"type":"row","cells":[" az_joint "," a–z "," shared local search each round "]}
+{"type":"row","cells":[" palette_joint "," a–z plus the palette "," shared local search each round "]}
+{"type":"break"}
+{"type":"text","text":"The shared local search is matched80-v3 refill, swaps and pairs with the chosen-span proposer:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"30,000 trials or 600 s per round;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"refill shortlist 24;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the minify-control neighborhood."}
+{"type":"break"}
+{"type":"text","text":"**Fit procedure.** Two rounds. Original R, the seed and every prior variant are retained, and each round reselects the"}
+{"type":"text","text":"cheapest source exactly. Every complete source and solve body of every variant is banned from the dictionary."}
+{"type":"break"}
+{"type":"text","text":"**Validation.** It opens after the fit seal. For each program it chooses original R or the seed text by exact cost,"}
+{"type":"text","text":"then bytes, then text. It then runs two calls of the arm's own policy under the sealed dictionary and the sealed"}
+{"type":"text","text":"palette. There is no refit."}
+{"type":"break"}
+{"type":"text","text":"**Contrasts.** palette_fixed against az_fixed isolates the palette, and palette_joint against az_joint is the matched"}
+{"type":"text","text":"joint contrast."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Checks and qualification"}
+{"type":"break"}
+{"type":"text","text":"**Decode and audits.**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every final fit and validation source is reparsed by acorn, and a failure fails the run."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"All 2,000 final choices are encoded and decoded through the canonical codec."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The whole-solution audit covers the final dictionaries."}
+{"type":"break"}
+{"type":"text","text":"**Qualification.** A final source equal to the original R hash reuses the original receipt. Changed (id, hash) pairs"}
+{"type":"text","text":"reuse a passing receipt from item 13, 14 or 15 by exact hash. Every other changed pair is run on all pinned cases"}
+{"type":"field","key":"with strict observation parity","space":" ","value":"`style.parity`, 4 sandbox workers, no retry or repair. Failures stay in the"}
+{"type":"text","text":"denominator. Item 23's retained exit-137 failure on the unchanged seed source of 1079 is historical. This stage"}
+{"type":"text","text":"reuses the item 13 and 15 passing receipts for that hash, as item 24 did, and says so."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Costs and reporting"}
+{"type":"break"}
+{"type":"text","text":"**Charges:** all literal selections, one Finish, dictionary bytes, eight-bit payload, 41-byte frames and padding."}
+{"type":"break"}
+{"type":"text","text":"**Reported:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"fit and validation totals, median, p90, p95, worst, and the counts within 32 and 96;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"single-character codes and fraction;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**source bytes**, because longer names can lengthen sources without saving actions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"multi-character names introduced per call;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"paired better/same/worse counts, and package bytes."}
+{"type":"break"}
+{"type":"text","text":"[evidence.py](evidence.py) writes the public aggregates and applies the rules below."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P1:** seed reproduces item 13's validation actions (8,504)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P2:** az_fixed's validation actions are within ±0.3% of seed's (item 14 found no gain from continuing)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P3:** palette_fixed introduces multi-character names and has fewer fit selections than az_fixed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P4:** palette_fixed's validation actions are at least 0.2% below az_fixed's."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P5:** palette_joint has fewer validation actions than az_joint."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P6:** no palette arm passes the successor rule below."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P7:** all choices decode, reparse and qualify, and the audits are clean."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision rules (frozen in evidence.py)"}
+{"type":"break"}
+{"type":"text","text":"**Readiness.** Against the pinned R baseline (original sources under the pinned L-R-256) the rule is the standing"}
+{"type":"text","text":"bar:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"every program qualified and the audit clean;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 5% fewer validation actions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"median and p90 strictly lower;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 60 programs better and at most 25 worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the fraction no higher;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"package bytes at most 105%."}
+{"type":"break"}
+{"type":"text","text":"**Successor.** A palette arm is a successor only if it is ready against R **and** passes the incremental rule"}
+{"type":"text","text":"against **both** seed **and** its matched a–z arm:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"strictly fewer actions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"median, p90 and fraction no worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at most 25 worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"package bytes at most 105%."}
+{"type":"break"}
+{"type":"text","text":"Successors are ranked by actions, then package bytes, then name. A successor only motivates an owner-approved,"}
+{"type":"text","text":"separately frozen confirmation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Resources"}
+{"type":"break"}
+{"type":"text","text":"Five arms, four spawn workers, with each arm pinned to its own cores (16–25) by `sched_setaffinity`. Then four"}
+{"type":"text","text":"sandbox workers. PYTHONHASHSEED=0, about 4 GiB per process."}
+{"type":"break"}
+{"type":"text","text":"No training, protected opening, publication, BITS change, human study or M1 change."}

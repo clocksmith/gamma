@@ -1,0 +1,80 @@
+{"type":"document","version":1,"sha256":"5a212cc616ce6030092a202c86dd08304d0edf18ebb6ec050999df8ddf976af0","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Fixed-source vocabulary comparison v1: frozen design"}
+{"type":"break"}
+{"type":"text","text":"Written before any dictionary was built on this corpus. Only file counts, byte"}
+{"type":"text","text":"counts and alphabet sizes had been read. Owner direction, 2026-11-23: \"What is"}
+{"type":"text","text":"the best shared vocabulary for a fixed collection of real programs?\""}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs"}
+{"type":"break"}
+{"type":"text","text":"`manifest.json` freezes 400 problem IDs and one qualified reference solution per"}
+{"type":"text","text":"language, by SHA-256: 800 files, 148,488 bytes of Python and 116,420 of"}
+{"type":"text","text":"JavaScript, alphabets of 91, 92 and 94 together. These are the 300-fit and"}
+{"type":"text","text":"100-exposed development programs of `pure-literal-compare-v1`. The final held-out"}
+{"type":"text","text":"and protected problems stay closed. Source text, dictionaries and parses stay"}
+{"type":"text","text":"private and outside Git. Only hashes and aggregates are published here."}
+{"type":"break"}
+{"type":"text","text":"No rewriting, renaming, helpers or raw escape. One corpus chooses and evaluates"}
+{"type":"text","text":"every dictionary. This is in-sample by design and says nothing about unseen code."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Rules"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Corpora:** Python, JavaScript, both."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Entry:** a nonempty byte string of at most `L` bytes. A multi-byte entry must"}
+{"type":"text","text":"  occur in at least two different files and may not equal a whole file. Single"}
+{"type":"text","text":"  characters are always eligible, except in the no-singleton arm."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Grid:** `K` in 64, 96, 128, 192, 256, 384, 512, 768, 1024, 2048, 4096;"}
+{"type":"text","text":"  `L` in 1, 2, 4, 8, 16, 32, 64; stored bytes `B` in 1, 2, 4, 8, 16, 32, 64 KiB"}
+{"type":"text","text":"  or uncapped. Stored bytes are the sum over entries of one length byte plus the"}
+{"type":"text","text":"  entry. Two dictionaries also pay 4 bytes of routing header."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Score:** total token emissions over every file of the corpus, under the"}
+{"type":"text","text":"  shortest-path parse of that dictionary. Totals are compared only between"}
+{"type":"text","text":"  dictionaries that spell every file."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`char`: single characters only."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"`freq-occ`, `freq-doc`: alphabet, then eligible strings ranked by"}
+{"type":"text","text":"   (non-overlapping occurrences or file count) times (length - 1)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"`bpe`: byte pair encoding with the entry rule; `bpe-free`: without the"}
+{"type":"text","text":"   two-file rule. Each is reported with its ordinary merge segmentation and with"}
+{"type":"text","text":"   the shortest-path parse of the same codebook."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"`greedy-entry`, `greedy-byte`: alphabet, then the eligible string with the"}
+{"type":"text","text":"   largest exact drop in total emissions, per entry or per stored byte. Lazy"}
+{"type":"text","text":"   evaluation; a heuristic, with no optimality claim."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"`no-singleton`: entries of 2 to `L` bytes only."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"`shared` against `separate`: one dictionary for both languages against two"}
+{"type":"text","text":"   whose entries and stored bytes sum to the same budget, with the best split."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Labels"}
+{"type":"break"}
+{"type":"field","key":"Every number is one of","space":" ","value":"**verified construction** (a stored dictionary, every"}
+{"type":"text","text":"file decoded and compared byte for byte by a separate checker), **bound** (a"}
+{"type":"text","text":"stored dual certificate rechecked in exact integers), or **proved optimum**"}
+{"type":"text","text":"(construction equals bound). An uncovered corpus is either **proved impossible**"}
+{"type":"text","text":"(no eligible dictionary of that size or kind exists, by a rank or reachability"}
+{"type":"text","text":"certificate) or **no dictionary found**."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Work limits"}
+{"type":"break"}
+{"type":"text","text":"At most 8 worker processes at the lowest CPU priority, 45 minutes per chain, 32"}
+{"type":"text","text":"GB. A chain stopped by its limit is reported as stopped. Improving the search"}
+{"type":"text","text":"within these rules is allowed. A change to the corpus, eligibility, grid, or"}
+{"type":"text","text":"score is a named variant, and this run stays on record."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions, written first"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P1.** At `K` = 256 and `L` = 16 on both languages, `greedy-entry` uses at"}
+{"type":"text","text":"  least 5% fewer emissions than the best frequency or BPE arm under the same"}
+{"type":"text","text":"  shortest-path parser."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P2.** Shortest-path parsing lowers BPE's emissions by at least 3% at that cell."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P3.** At the same combined budget, one shared dictionary beats two separate"}
+{"type":"text","text":"  ones at every `K` up to 1024 with `L` = 16 and no byte cap."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P4.** At `K` = 4096 and `L` = 16, two separate dictionaries beat one shared."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P5.** The no-singleton arm cannot spell all 800 files at any `K` for `L` = 16,"}
+{"type":"text","text":"  and this is proved by reachability, not merely unfound."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P6.** No dictionary of fewer entries than the alphabet spells a whole corpus,"}
+{"type":"text","text":"  proved by block rank, for each corpus at `L` = 16."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P7.** At `K` = 256, `L` = 16 on both languages, entries that cross a lexical"}
+{"type":"text","text":"  boundary (for example a keyword with its following space and punctuation)"}
+{"type":"text","text":"  account for more than half of the emissions saved."}

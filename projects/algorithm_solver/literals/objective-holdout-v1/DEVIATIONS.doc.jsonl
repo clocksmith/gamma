@@ -1,0 +1,17 @@
+{"type":"document","version":1,"sha256":"17dd6e86ba18998272d23963fdac707e8e8dbe48d8113c8b81c1c78b6e981495","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Deviations from the preregistered order of work"}
+{"type":"break"}
+{"type":"text","text":"Each entry is written before any result it could affect is read."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. `frozen/train.log` was missing from the freeze commit (2026-11-26, recorded in commit `b82e3a89b` at 14:05:38 UTC)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**What happened.** `SHA256SUMS-FROZEN` lists `frozen/train.log`, the console log of `train_arms.py`. The"}
+{"type":"text","text":"  repository ignores `*.log`, so the file was not in freeze commit `9d7d54b9e`. The scorer exported that commit,"}
+{"type":"text","text":"  ran `sha256sum -c SHA256SUMS-FROZEN`, got 33 of 34 lines OK and one missing file, and stopped as the rules"}
+{"type":"text","text":"  require. No test file had been fetched and nothing had been scored."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**What the file is.** A log. No script reads it. Every header, the zstd dictionary, both set manifests,"}
+{"type":"text","text":"  `train-summary.json` and every script verified OK."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Fix.** The file is added to git by force in a follow-up commit, with the bytes whose hash the freeze"}
+{"type":"text","text":"  already lists (`3506ba96…`). `SHA256SUMS-FROZEN` is not edited. The scorer exports that one file from the"}
+{"type":"text","text":"  follow-up commit and reruns the full check before continuing."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Effect on results.** None possible: no frozen input to scoring changed."}

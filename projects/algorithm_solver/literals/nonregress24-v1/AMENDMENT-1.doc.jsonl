@@ -1,0 +1,20 @@
+{"type":"document","version":1,"sha256":"315aad97225230228b16166704b59ce399f077f8b657fbab2a50bbf6590494a2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Amendment 1, 2026-10-23: a hard per-arm kill cap and an assertions guard (before launch)"}
+{"type":"break"}
+{"type":"text","text":"Nothing has launched. These changes come from codex's review of `19ad4bf05` (gamma-team LOG, 23:57Z)."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Hard cap.** The launcher used `timeout 4800`. That sends only SIGTERM, and the signal can stay pending inside an"}
+{"type":"text","text":"   overrunning native HiGHS call, so it was not a hard cap. Each arm now runs under `timeout --kill-after=10 4800`,"}
+{"type":"text","text":"   which escalates to SIGKILL 10 s after the cap. A killed arm's nonzero exit code, 124 or 137, is kept in"}
+{"type":"text","text":"   `results.json` and becomes a retained failure under `failed_arms`. A new synthetic test checks this: a child that"}
+{"type":"text","text":"   ignores SIGTERM under `timeout --kill-after=2 1` exits 137 in under 10 s."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Assertions guard.** `contract()` now raises a `RuntimeError` before any contract check if Python's"}
+{"type":"text","text":"   assertions are disabled: under `-O`, or when `PYTHONOPTIMIZE` is set to anything but empty or `0`. The proof and"}
+{"type":"text","text":"   acceptance checks rely on asserts. The first version of this guard used `assert __debug__`, which `-O` itself"}
+{"type":"text","text":"   compiles out. Codex caught this (LOG 23:58Z), and a test now runs `python -O` and `PYTHONOPTIMIZE=1` and checks"}
+{"type":"text","text":"   that both are refused."}
+{"type":"break"}
+{"type":"text","text":"Codex also noted that warm feasibility is a guarantee about the model. A runtime error remains possible, and it is a"}
+{"type":"text","text":"retained failure, not a successful process."}
+{"type":"break"}
+{"type":"text","text":"No arm, objective, budget, prediction or decision rule changes. This file is added to the contract."}

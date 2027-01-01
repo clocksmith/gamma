@@ -1,0 +1,452 @@
+{"type":"document","version":1,"sha256":"0a03b3e0f00ace7ab89d13b90e859bb5cbcb7b64e193cb8bf83ce9c93d3543f7","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Suby handoff and reconstruction history through ff51719c0"}
+{"type":"break"}
+{"type":"text","text":"Historical status snapshot, retained unchanged below. Active status and current"}
+{"type":"text","text":"next actions are in [STATUS.md](STATUS.md). Historical blockers may be superseded"}
+{"type":"text","text":"by later dated receipts; retain their evidence and original scope."}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Gamma: Algorithm Recognition & Composition"}
+{"type":"break"}
+{"type":"text","text":"Gamma owns the research solver, internally `algorithm_solver`; 256.one owns its"}
+{"type":"text","text":"editor/interface. This descriptive title is not a separate product-name decision."}
+{"type":"break"}
+{"type":"text","text":"Updated 2026-10-19. Two main goals, each with two subgoals. Each subgoal"}
+{"type":"text","text":"summary is 50 words, excluding its title. Composition remains unproven."}
+{"type":"text","text":"[Experiment history and reproduction details](HISTORY.md) preserve the prior handoff."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Recognize problems and retrieve stored solutions"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"1a. Recognize known problem statements"}
+{"type":"break"}
+{"type":"text","text":"Recognize indexed problems from complete statements and paraphrases, returning qualified stored code without generation. All 3,288 eligible exact paths passed: 2,456 answers and 832 abstentions. Fresh recognition returned 13/20 correct known answers, zero wrong acceptances, and 4/4 absent rejections. The 18/20 gate failed; improve candidate comparison without lowering acceptance requirements."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"1b. Understand natural problem descriptions"}
+{"type":"break"}
+{"type":"text","text":"Recognize indexed problems from one natural description using the same retrieval and candidate comparison engine as 1a. Return justified stored code or abstain, with zero clarification questions. Missing distinctions must not become invented constraints. Next, evaluate complete and ambiguous descriptions independently; report first-attempt correctness, wrong acceptances, coverage, and complete latency."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Learn to compose executable solutions"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"2a. Autonomously compose known problems"}
+{"type":"break"}
+{"type":"text","text":"Automatically assemble correct programs for known LeetCode-style problems from reusable typed graph components, without human steering or runtime source generation. Existing infrastructure solved four of ten fitting problems and zero of eight audit problems. Next, constrain graph construction, fit verified development graphs reliably, and establish an autonomous graph-development learning loop."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"2b. Autonomously adapt nearby variants"}
+{"type":"break"}
+{"type":"text","text":"Automatically adapt or combine learned components for nearby variants with changed constants, conditions, filtering, aggregation, or outputs. Test unseen semantic changes independently; a familiar base problem is allowed. Preserve the existing 66-problem reservation as a separate broader experiment. Measure first-attempt correctness and complete latency without human steering or runtime generation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Matching and binary-input objectives"}
+{"type":"break"}
+{"type":"text","text":"Goal **1b** accepts natural-language descriptions and identifies the intended"}
+{"type":"text","text":"indexed problem and its requirements. Distinguish a requirement-equivalent match"}
+{"type":"text","text":"from a nearby candidate, an underspecified request and an absent problem. Similarity"}
+{"type":"text","text":"alone does not establish identity. Abstain when missing requirements change the answer; a twist that"}
+{"type":"text","text":"requires adapting code belongs to composition, not an exact-match claim. Goal"}
+{"type":"text","text":"**1a** retains complete statements and controlled paraphrases as its input scope."}
+{"type":"text","text":"Both use the same lookup engine, without generation or composition. Goal 1b is"}
+{"type":"text","text":"strictly one description, one decision, zero follow-up or confirmation questions."}
+{"type":"text","text":"The earlier assisted-dialogue results remain historical development experiments."}
+{"type":"text","text":"The [one-shot contract](contracts/description_oneshot_v1.json) supersedes the"}
+{"type":"text","text":"clarification provisions of the original recognition protocol for future 1b work."}
+{"type":"break"}
+{"type":"text","text":"The **binary editor is a separate, optional interface experiment**, not a dependency"}
+{"type":"text","text":"or acceptance gate for autonomous solving. Preserve seven-bit ASCII and eight-bit"}
+{"type":"text","text":"Python/JavaScript entry. A future composable vocabulary may use N <= 8 bits per"}
+{"type":"text","text":"entry; measure all selections, bindings, navigation, corrections and insertion."}
+{"type":"text","text":"Encoding savings and human effort remain distinct from solver correctness."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Two parallel tracks with independent qualification"}
+{"type":"break"}
+{"type":"text","text":"**Recognition (1a/1b):** improve single-shot candidate selection on development"}
+{"type":"text","text":"queries, then freeze and evaluate fresh recognition cases. Retain the qualified"}
+{"type":"text","text":"source catalog and failed release receipts. The 13/20 result measures recognition"}
+{"type":"text","text":"only; graph-construction changes do not improve that score. Missing source tests"}
+{"type":"text","text":"are a separate coverage task. No dialogue manager or weaker acceptance gate."}
+{"type":"break"}
+{"type":"text","text":"**Composition (2a/2b):** give the composer the problem directly. Development does"}
+{"type":"text","text":"not wait for recognition to pass or require an exact stored-answer match."}
+{"type":"text","text":"Retrieving permitted reusable components is optional assistance, not problem"}
+{"type":"text","text":"identification. The composition work proceeds as follows:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Interface and baselines:** use the bound typed IR and the new"}
+{"type":"text","text":"   [composer comparison contract](contracts/typed_composer_comparison_v1.json)."}
+{"type":"text","text":"   Freeze node/edge rules, inputs/outputs, invalid-graph behavior and abstention."}
+{"type":"text","text":"   Compare raw prediction, bounded correction of that same prediction, and nearest"}
+{"type":"text","text":"   frozen training graph. Preserve the old reservation's search-baseline obligations;"}
+{"type":"text","text":"   reconcile any addendum explicitly before protected scoring."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Development comparison:** use identical composition inputs. Preserve raw"}
+{"type":"text","text":"   graphs and edit traces. Report validity, executed correctness, abstentions,"}
+{"type":"text","text":"   wrong acceptances, useful/harmful corrections, construction/correction time and"}
+{"type":"text","text":"   total latency. A validity-only repair is not a solved problem. Select correction"}
+{"type":"text","text":"   using development cases; constraints cannot substitute a hand-authored solution."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Freeze, then score:** qualify all selected routes on development data and seal"}
+{"type":"text","text":"   implementations, configuration, checkpoint, encoding, components, evaluator,"}
+{"type":"text","text":"   budgets and baselines. Then run one protected composition comparison. No tuning"}
+{"type":"text","text":"   on its outcomes. Recognition passing is neither prerequisite nor evidence here."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Separate 2b:** evaluate freshly authored nearby semantic variants under their"}
+{"type":"text","text":"   own seal. Familiar bases may be allowed; changed requirements and answers remain"}
+{"type":"text","text":"   unseen. Do not tune the frozen 2a composer on those variants after evaluation"}
+{"type":"text","text":"   begins. Preserve the broader 66-problem reservation separately."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Autonomous graph-development loop — deferred:** launch only after raw"}
+{"type":"text","text":"   composition, constrained composition and protected scoring have independently"}
+{"type":"text","text":"   established receipts. Then, within a recorded compute budget, propose graph"}
+{"type":"text","text":"   edits, parameterizations and shared subgraphs on permitted development families;"}
+{"type":"text","text":"   validate types/effects/bounds and independent oracles, repair failures and retain"}
+{"type":"text","text":"   every attempt. Promote components only with contracts, tests and distinct-case"}
+{"type":"text","text":"   reuse. Training on qualified graphs produces a new composer version; protected"}
+{"type":"text","text":"   feedback does not become training data. Compare that later version against the"}
+{"type":"text","text":"   fixed-library and parameter-only baselines on fresh frozen tasks."}
+{"type":"break"}
+{"type":"field","key":"Current code boundary","space":" ","value":"`typed_predictor.decisions()` independently takes argmax"}
+{"type":"text","text":"for operation, child/sibling edges, bindings and types. `PredictionCodec.decode()`"}
+{"type":"text","text":"then rejects invalid trees and scope/type/effect violations; it performs no repair."}
+{"type":"text","text":"The new [matched runner](algsolve/synth/compare_typed.py) adds separate raw,"}
+{"type":"text","text":"bounded-correction and nearest-fit-graph routes. It retains logits, raw graphs,"}
+{"type":"text","text":"edit/rejection traces, final graphs and per-phase timings, freezes public decisions"}
+{"type":"text","text":"before independent scoring, and records source/dependency/input identities."}
+{"type":"text","text":"The [predeclared development configuration](contracts/typed_composer_development_v1.json)"}
+{"type":"field","key":"allows one correction configuration","space":" ","value":"at most two scalar edits, 128 candidates and"}
+{"type":"text","text":"0.2 seconds. Selection requires an additional correct audit answer, zero harmful"}
+{"type":"text","text":"corrections/wrong acceptances, preserved fitting successes and bounded latency;"}
+{"type":"text","text":"validity alone cannot qualify it. No new training campaign has started."}
+{"type":"break"}
+{"type":"text","text":"**Execution handoff:** suby is the primary execution computer, using"}
+{"type":"text","text":"`ssh -o HostKeyAlias=suby.tail995236.ts.net clocksmith@192.168.86.54` and"}
+{"type":"text","text":"`/home/clocksmith/deco/gamma`. Read its applicable instructions before work."}
+{"type":"text","text":"The original `runs/typed-student-v2/model.pt` and"}
+{"type":"text","text":"`runs/typed-real-dev-v5/pairs.jsonl` are absent on both the Mac and suby."}
+{"type":"text","text":"Host `128` and recovery after reboot remain unverified. Recover the original"}
+{"type":"text","text":"hash-matching assets; do not silently retrain or substitute another corpus."}
+{"type":"break"}
+{"type":"text","text":"[Historical suby software checks](findings/comparison-software-checks-suby/summary.json)"}
+{"type":"text","text":"at `47625acce` had 49 passing tests, 18 failures and 43 passing subtests; retain"}
+{"type":"text","text":"both earlier logs and the AppArmor startup-denial evidence. A later ordinary"}
+{"type":"text","text":"restricted task context also denied socket creation. Neither established that"}
+{"type":"text","text":"command-specific reviewed execution was unavailable."}
+{"type":"break"}
+{"type":"text","text":"**Current judge qualification:** the supported reviewed execution path now passes"}
+{"type":"text","text":"one harmless startup probe and **62 focused tests plus 19 subtests**, with zero"}
+{"type":"text","text":"failures, skips or deselections, in 10.88 seconds. These include actual sandbox"}
+{"type":"text","text":"execution and existing network/filesystem/process/resource containment checks."}
+{"type":"text","text":"[Reviewed qualification receipt and raw logs](findings/reviewed-execution-suby/summary.json)"}
+{"type":"text","text":"bind the source, context, command and results. The existing bubblewrap isolation"}
+{"type":"text","text":"was unchanged; no host security setting, key or credential was modified. Original"}
+{"type":"text","text":"model/corpus assets remain missing. After restoring and hash-verifying them, use"}
+{"type":"text","text":"the approved reviewed context for the existing development comparison:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"PYTHONPATH=projects/algorithm_solver .venv/bin/python -m algsolve.synth.compare_typed --name typed-comparison-dev-v1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The run writes `candidate.json`, `captures.jsonl`, `decisions.jsonl`, `scores.jsonl`,"}
+{"type":"text","text":"`summary.json` and `report.md` under its new run directory. A rejected candidate"}
+{"type":"text","text":"remains recorded and cannot open protected scoring. Each scored route is saved"}
+{"type":"text","text":"atomically under `scoring/`; resume only missing scores with the same `--name`"}
+{"type":"text","text":"and `--resume-scoring`. Candidate, decision, cohort or test-identity drift blocks"}
+{"type":"text","text":"resumption. Incomplete scores cannot produce a report. Recognition remains"}
+{"type":"text","text":"independent; no matched model report or development-qualified candidate exists yet."}
+{"type":"break"}
+{"type":"field","key":"Next checkpoint","space":" ","value":"a development-qualified frozen composer, agreed baselines and"}
+{"type":"text","text":"sealed metrics, followed by one protected composition run. The existing typed IR"}
+{"type":"text","text":"is frozen; matched execution, baseline qualification and the candidate seal remain"}
+{"type":"text","text":"open. Neither `03e290393` nor implementation/unit tests supply a solver result."}
+{"type":"text","text":"Existing typed interpretation is sufficient; no new editor, native compiler or"}
+{"type":"text","text":"replacement framework is required."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Suby development inspection, 2026-10-19"}
+{"type":"break"}
+{"type":"text","text":"Recognition development proceeded independently of blocked composition execution."}
+{"type":"text","text":"A synthetic caller-public-data probe found that candidate return-type filtering"}
+{"type":"text","text":"handled `return` but skipped the runner's default `return:exact`. The filter now"}
+{"type":"text","text":"checks that exact mode too, preserving exact judging's lossless integer/float"}
+{"type":"text","text":"equivalence without changing caller examples or relaxing input types. Non-exact"}
+{"type":"text","text":"comparison modes remain inconclusive at this filter. This fixes an interface"}
+{"type":"text","text":"boundary; passing software checks does not establish recognition or learned"}
+{"type":"text","text":"solving improvement. The source-bound approved catalog must be requalified for"}
+{"type":"text","text":"this changed runtime before new serving or evaluation claims; retain old catalog"}
+{"type":"text","text":"and raw receipts unchanged. No threshold or acceptance requirement changed."}
+{"type":"break"}
+{"type":"field","key":"Validation on suby","space":" ","value":"36 tests and seven subtests passed, one real-sandbox test"}
+{"type":"text","text":"deselected, using the command below. Touched-file compilation and module import"}
+{"type":"text","text":"also passed. These are software checks, not the earlier 49-pass/18-failure"}
+{"type":"text","text":"qualification campaign and not new corpus or protected evaluation evidence."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=projects/algorithm_solver:projects/algorithm_solver/tests .venv/bin/python -m pytest -q -p no:cacheprovider projects/algorithm_solver/tests/test_interface_compatibility.py projects/algorithm_solver/tests/test_approved_library.py projects/algorithm_solver/tests/test_declared_comparison.py tests/test_algorithm_solver_lane.py -k 'not test_declared_public_contract_survives_both_editor_execution_paths'"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Remaining gaps and next actions:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Local `data/` is absent, including the recognition catalog and embeddings;"}
+{"type":"text","text":"  original composition checkpoint and qualified corpus remain absent too."}
+{"type":"text","text":"  Recover original source-bound assets only through verified, authorized access;"}
+{"type":"text","text":"  do not substitute rebuilt assets under their identities."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"SSH to both configured aliases and the supplied 128 LAN address fails at"}
+{"type":"text","text":"  local socket creation (`Operation not permitted`), before any handshake."}
+{"type":"text","text":"  This establishes neither remote identity nor that 128 is offline."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The owner independently reverified Mac's live ED25519 fingerprint as"}
+{"type":"text","text":"  `SHA256:CvRB17NZ4kZcZFmCYQV75lz7f/q8b24KqCJOzlYO/cU`, matching the"}
+{"type":"text","text":"  already-stored key, and reports strict suby-to-Mac SSH succeeded outside this"}
+{"type":"text","text":"  restricted task. This supersedes the earlier `ZcBG...` inventory value;"}
+{"type":"text","text":"  the fingerprint discrepancy is resolved. No trust rewrite is needed."}
+{"type":"text","text":"  This task did not retry SSH or execute the authorization script, and its local"}
+{"type":"text","text":"  socket restriction remains distinct from the owner's successful connection."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The current bubblewrap probe fails before payload execution at"}
+{"type":"text","text":"  `Failed to create NETLINK_ROUTE socket: Operation not permitted`."}
+{"type":"text","text":"  The enclosing Codex process already inherits one seccomp filter,"}
+{"type":"text","text":"  `NoNewPrivs=1` and zero capabilities. Syscall tracing is denied too."}
+{"type":"text","text":"  No readable seccomp denial record identifies the exact filter rule; do not"}
+{"type":"text","text":"  attribute this current socket failure solely to AppArmor."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Separately, the kernel journal records earlier AppArmor denials of `net_admin`"}
+{"type":"text","text":"  and `setpcap` for bubblewrap under `unprivileged_userns` on 2026-10-18."}
+{"type":"text","text":"  A platform-approved execution session on suby must permit the needed SSH"}
+{"type":"text","text":"  sockets and nested bubblewrap setup while preserving the existing isolation"}
+{"type":"text","text":"  contract. An inherited filter cannot be removed by a child process. If host"}
+{"type":"text","text":"  AppArmor still denies the approved session, an administrator must supply an"}
+{"type":"text","text":"  approved judge execution profile. No host policy change or bypass is authorized"}
+{"type":"text","text":"  by this work; no unsandboxed fallback is permitted."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"After access, original assets and isolation are qualified, rerun the judge and"}
+{"type":"text","text":"  lane acceptance checks, then the declared development comparison command above"}
+{"type":"text","text":"  in the composition section. Historical search baselines and an explicit seal"}
+{"type":"text","text":"  remain required before protected composition scoring. For recognition, freeze"}
+{"type":"text","text":"  and requalify the changed runtime on permitted development assets before any"}
+{"type":"text","text":"  fresh independent evaluation. No sealed description cases were opened;"}
+{"type":"text","text":"  Goal 1b still permits one initial request and zero questions."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Further permitted software development, 2026-10-19"}
+{"type":"break"}
+{"type":"text","text":"Continued from the clean, owner-synchronized merge `960c485ac` without accessing"}
+{"type":"text","text":"128 or retrying denied network/sandbox operations. The recognition boundary now"}
+{"type":"field","key":"refuses malformed public-example subsets","space":" ","value":"unmatched explicit `Input` blocks are"}
+{"type":"text","text":"counted as dropped, and conversion/arithmetic failures in the restricted value"}
+{"type":"text","text":"parser become `Unsupported` data rather than uncaught host exceptions. A valid"}
+{"type":"text","text":"example followed by an unfinished or invalid example now produces one-shot"}
+{"type":"text","text":"abstention before lookup or judging. The parser still executes only its existing"}
+{"type":"text","text":"whitelist; no new expression forms, questions, thresholds or acceptance rules"}
+{"type":"text","text":"were added. Existing corpus bytes and qualification receipts remain untouched."}
+{"type":"break"}
+{"type":"text","text":"A separate composition scoring defect was reproduced with a synthetic callback:"}
+{"type":"text","text":"mutating one route's expected value changed subsequent routes' expectations from"}
+{"type":"text","text":"3 to 4 to 5. The scorer now owns a detached test snapshot, passes each route its"}
+{"type":"text","text":"own copy and verifies its test hash again before publishing a verdict. Mutation"}
+{"type":"text","text":"fails closed before that receipt is written; prior receipts survive and normal"}
+{"type":"text","text":"resumption uses the same sealed tests. This preserves the matched-evidence"}
+{"type":"text","text":"boundary without changing the frozen vocabulary or original asset identities."}
+{"type":"break"}
+{"type":"field","key":"Validation","space":" ","value":"**56 tests and 26 subtests passed in 0.43 seconds**, one real-sandbox"}
+{"type":"text","text":"comparison test deliberately deselected. All five touched Python files compiled"}
+{"type":"text","text":"and all changed modules imported. These synthetic fixtures and mocked verdicts"}
+{"type":"text","text":"are software checks only, not isolated-execution evidence, recognition accuracy"}
+{"type":"text","text":"or learned solving improvement. The earlier blocked judge campaign remains open."}
+{"type":"text","text":"[Source-bound software receipt](findings/development-software-boundaries-suby/summary.json)"}
+{"type":"text","text":"records the exact command, source hashes, reproductions and remaining gates."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=projects/algorithm_solver:projects/algorithm_solver/tests .venv/bin/python -m pytest -q -p no:cacheprovider projects/algorithm_solver/tests/test_public_examples.py tests/test_algorithm_solver_lane.py projects/algorithm_solver/tests/test_interface_compatibility.py projects/algorithm_solver/tests/test_approved_library.py projects/algorithm_solver/tests/test_typed_scoring.py projects/algorithm_solver/tests/test_typed_comparison.py -k 'not test_real_sandbox_distinguishes_invalid_repaired_and_valid_wrong'"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Next measurable recognition work requires the original development catalog,"}
+{"type":"text","text":"corpus embeddings and source-bound approval inputs, followed by an approved"}
+{"type":"text","text":"isolated judge and requalification of the changed serving runtime. Until those"}
+{"type":"text","text":"inputs are available, no catalog-level accuracy claim is supported. The original"}
+{"type":"text","text":"checkpoint/corpus matched composition run and its search-baseline obligations"}
+{"type":"text","text":"remain blocked as above. Do not replace missing originals, reopen protected"}
+{"type":"text","text":"cases, or treat this software validation as permission to freeze a composer."}
+{"type":"text","text":"Component intent is preserved; authority and lane boundaries are unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Goal completion gates and local prerequisites, 2026-10-19"}
+{"type":"break"}
+{"type":"text","text":"A read-only audit at `bccbf685e` found no permitted local experiment that can"}
+{"type":"text","text":"currently demonstrate another accepted correct answer. The historical approval"}
+{"type":"text","text":"manifest and authored description development receipts are retained, but the"}
+{"type":"text","text":"serving corpus, stored-code inputs, vectors, source tests and original composition"}
+{"type":"text","text":"assets are absent. The configured Qwen encoder directory is absent too. The local"}
+{"type":"text","text":"Doppler embedding directory contains only a tokenizer and manifest: **zero of"}
+{"type":"text","text":"nine weight shards are present**. It is not a provisioned substitute encoder."}
+{"type":"text","text":"[Readiness receipt](findings/goal-readiness-suby/summary.json) binds the governing"}
+{"type":"text","text":"contracts, exact missing paths, original hashes and the minimum unblock per goal."}
+{"type":"break"}
+{"type":"columns","cells":[" Goal "," Existing gate and result "," Next measurable step and minimum prerequisite "]}
+{"type":"alignment","cells":["---","---","---"]}
+{"type":"row","cells":[" 1a "," At least 18/20 correct known answers; zero wrong/unqualified acceptances; 4/4 absent rejections. Historical v2 reached 13/20 and failed. "," Restore the permitted source/index/test bundle and approved isolated judge; requalify actual exact answer paths. Exact lookup needs no encoder load. Paraphrase development additionally needs the frozen Qwen encoder. "]}
+{"type":"row","cells":[" 1b "," Correct identity plus qualified executed stored code, one initial description, zero questions and abstention on unresolved requirements. No numeric final coverage threshold is declared. "," Same assets and judge as 1a; measure first-attempt returned-correct development answers. Before future confirmation, agree a numeric coverage/correctness criterion while preserving the existing evidence and zero-question rules. "]}
+{"type":"row","cells":[" 2a "," The next gate requires at least one additional correct audit answer, zero harm/wrong acceptance/infrastructure failure, preserved fit successes, and the declared latency bounds. It is a development-selection gate, not goal completion. "," Restore original checkpoint/pairs, corresponding development test files and Qwen encoder; qualify isolation; run the matched development comparison. Historical search baselines and a complete seal remain required afterward. "]}
+{"type":"row","cells":[" 2b "," Separately sealed fresh semantic variants with unseen changed answers; first-attempt correctness and complete latency; no post-opening tuning. The existing 66-problem reservation stays separate. No numeric final variant threshold is declared. "," First qualify a composer through 2a development, then agree and seal the separate variant criterion/cohort before a later authorized opening. No variants are opened in this turn. "]}
+{"type":"break"}
+{"type":"text","text":"The smallest common user action is to provision those original permitted assets"}
+{"type":"text","text":"from an accessible backup or local source and provide an approved suby execution"}
+{"type":"text","text":"session supporting the existing isolated judge. That does not require contacting"}
+{"type":"text","text":"128 if a backup exists. No child-side code change can remove inherited platform"}
+{"type":"text","text":"restrictions, and no such bypass or host-security change is authorized."}
+{"type":"break"}
+{"type":"text","text":"If original composition assets cannot be recovered, the receipt proposes—but does"}
+{"type":"text","text":"not initiate—a separately named `typed-student-suby-development-v1`: newly"}
+{"type":"text","text":"identified/qualified development data, existing IR, four CPU threads and one fixed"}
+{"type":"text","text":"400-step training configuration. It requires explicit owner approval, provisioned"}
+{"type":"text","text":"encoder and an approved judge. It cannot be called the original experiment or"}
+{"type":"text","text":"replace its assets. No new numerical qualification, tests, downloads or model"}
+{"type":"text","text":"runs occurred in this audit. No candidate is eligible for confirmation yet."}
+{"type":"text","text":"Further code-only fixture work would not close any of these evidence gaps;"}
+{"type":"text","text":"there is no supported completion percentage to report."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reviewed execution update, 2026-10-19"}
+{"type":"break"}
+{"type":"text","text":"The previous readiness audit describes the ordinary restricted task context."}
+{"type":"text","text":"Command-specific automatic approval review subsequently permitted strict Mac SSH,"}
+{"type":"text","text":"Git fetch/push and the unchanged Linux judge qualification. Under that supported"}
+{"type":"text","text":"path the suby process reports `Seccomp: 0` and `NoNewPrivs: 0`, while the host"}
+{"type":"text","text":"AppArmor user-namespace restriction remains enabled. The probe and all focused"}
+{"type":"text","text":"qualification tests passed. This resolves the tested judge-startup boundary in"}
+{"type":"text","text":"reviewed execution; ordinary task socket restrictions are not an outstanding"}
+{"type":"text","text":"reason to reject that approved path. Historical failures remain preserved."}
+{"type":"break"}
+{"type":"text","text":"Strict SSH returned `mac.lan` / `xyz`. The Mac's existing stored host key was"}
+{"type":"text","text":"retained. Metadata-only workspace/back-up searches found neither the recognition"}
+{"type":"text","text":"source/index bundle nor the original composition checkpoint/corpus. No protected"}
+{"type":"text","text":"contents or private credentials were read; 128 was not contacted. Other local"}
+{"type":"text","text":"embedding models are not approved substitutes and were not loaded."}
+{"type":"break"}
+{"type":"text","text":"Commits `bccbf685e` and `5b83b24f8` were normally pushed to `origin/main`, and the"}
+{"type":"text","text":"clean Mac Gamma checkout fast-forwarded to `5b83b24f8`. Its wrapper lacked Node in"}
+{"type":"text","text":"the noninteractive PATH; existing Git performed the guarded fast-forward without"}
+{"type":"text","text":"installing anything. Only Gamma was synchronized."}
+{"type":"break"}
+{"type":"text","text":"The smallest remaining common unblock is now **the original permitted development"}
+{"type":"text","text":"asset bundle and frozen encoder**, supplied from any authorized accessible backup"}
+{"type":"text","text":"or local source. The focused isolated-judge prerequisite is satisfied in reviewed"}
+{"type":"text","text":"execution. No new download, training run, replacement experiment or protected"}
+{"type":"text","text":"opening is authorized by this result. No model accuracy or learned-solving result"}
+{"type":"text","text":"exists, and no candidate is eligible for confirmation. Continue the declared"}
+{"type":"text","text":"development gates only after the missing inputs pass their original hash checks."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Approved recognition reconstruction completed, 2026-10-19"}
+{"type":"break"}
+{"type":"text","text":"The recognition asset blocker is resolved for a **new bounded LCD-only development"}
+{"type":"text","text":"pilot**, not for reproduction of the historical complete service. The owner"}
+{"type":"field","key":"approved only the pinned encoder and LCD training file","space":" ","value":"1,296,663,981 bytes were"}
+{"type":"text","text":"downloaded and hash-verified. Protected identity/family/recorded-alias exclusions"}
+{"type":"text","text":"were applied before indexing or qualification; historical files and thresholds"}
+{"type":"text","text":"were not changed. The frozen 83-key development shortlist yielded 66 available"}
+{"type":"text","text":"permitted entries, including all 16 requested targets."}
+{"type":"break"}
+{"type":"text","text":"[Reconstruction finding](findings/recognition-rebuild-dev-suby-v1/README.md) and"}
+{"type":"text","text":"[aggregate receipt](findings/recognition-rebuild-dev-suby-v1/summary.json): all"}
+{"type":"text","text":"16 stored target references passed 39 public cases, 1,418 imported independent"}
+{"type":"text","text":"cases and their actual exact-answer paths. The one-shot description pilot"}
+{"type":"text","text":"returned **7/16 specified answers correctly**, zero wrong or unqualified answers,"}
+{"type":"text","text":"and nine abstentions. All 24 requests remain in the denominator; four ambiguous"}
+{"type":"text","text":"and four out-of-domain controls abstained at the missing-public-example gate."}
+{"type":"text","text":"Those eight results are not evidence of semantic ambiguity or absence detection."}
+{"type":"text","text":"No questions were asked. Fixtures add target-source public examples to the old"}
+{"type":"text","text":"authored descriptions; no oracle signature or target identity enters the route."}
+{"type":"text","text":"This is not matched improvement over the old description-only baseline."}
+{"type":"break"}
+{"type":"text","text":"Specified warm route p50/p95 was **0.777/0.937 seconds**. The pilot completed in"}
+{"type":"text","text":"240.05 seconds wall time, with 3.98 GB observed peak aggregate RSS and 1.30 GB"}
+{"type":"text","text":"monitored disk, within the approved four-thread / 8 GiB RAM / 5 GiB disk envelope."}
+{"type":"text","text":"Completed-run resumption preserved 208 artifact contents and mtimes without new"}
+{"type":"text","text":"inference or judging. Raw source data, weights, test payloads and code-bearing"}
+{"type":"text","text":"responses stay local and ignored. Only aggregate evidence and runner code are"}
+{"type":"text","text":"committed; the license discrepancy and source attribution are retained."}
+{"type":"break"}
+{"type":"text","text":"Next meaningful development work is a separately sealed requirement-aware"}
+{"type":"text","text":"candidate comparison against this fixed control, preserving the nine abstentions"}
+{"type":"text","text":"and recording matched costs. Do not tune or overwrite this completed candidate,"}
+{"type":"text","text":"claim fresh confirmation, lower acceptance gates or start composer training."}
+{"type":"text","text":"The historical 3,353-entry reproduction and original matched composition run"}
+{"type":"text","text":"remain unavailable; protected evaluation remains unopened."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Recognition abstention diagnosis, 2026-10-19"}
+{"type":"break"}
+{"type":"text","text":"[Trace diagnosis and exact candidate proposal](findings/recognition-abstentions-dev-suby-v1/README.md)"}
+{"type":"text","text":"separate five unused-explicit-requirement cases, three below-floor representation"}
+{"type":"text","text":"failures and the island ranking/qualification case. The four confidence failures"}
+{"type":"text","text":"are three score-floor failures plus one margin failure. No inference, judge run,"}
+{"type":"text","text":"threshold change or new accuracy result occurred in this diagnosis."}
+{"type":"break"}
+{"type":"text","text":"The proposed contradiction-only filter uses existing text-only query facts and"}
+{"type":"text","text":"exact-hash-bound source metadata; unknowns and unapproved entries stay visible."}
+{"type":"text","text":"It preserves the same 66 entries/24 requests, scores, thresholds and 16-source"}
+{"type":"text","text":"approval manifest. Implement and deterministically check the opt-in policy, then"}
+{"type":"text","text":"seal a new candidate before a matched instrumented run. The linked proposal records"}
+{"type":"text","text":"all input hashes, evidence fields, budgets, remaining gaps and next actions."}
+{"type":"text","text":"No further model run starts in this diagnostic turn; the completed control remains"}
+{"type":"text","text":"immutable, and the eight no-example controls remain pre-retrieval evidence only."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Matched requirement-filter development result, 2026-10-19"}
+{"type":"break"}
+{"type":"text","text":"[Completed comparison and frozen candidate](findings/recognition-requirements-dev-suby-v1/README.md):"}
+{"type":"text","text":"**11/16 correct specified answers versus 7/16 control**, four useful changes, no"}
+{"type":"text","text":"lost control successes, zero wrong/unqualified acceptances and zero infrastructure"}
+{"type":"text","text":"errors. The same 66 entries, 24 inputs, source vectors and 16-source approval"}
+{"type":"text","text":"manifest were used; all eight no-example controls remain pre-retrieval evidence."}
+{"type":"text","text":"The unchanged control reproduced its original dispositions, candidate orders and"}
+{"type":"text","text":"scores. Candidate `11e940fdca16abb0b968bd2459ff60285ed442f77e6c6a1bede9502296f69cfa`"}
+{"type":"text","text":"was sealed after 50 focused tests and 39 subtests, before inference or judging."}
+{"type":"break"}
+{"type":"text","text":"The opt-in contradiction policy passes its frozen development-retention rule;"}
+{"type":"text","text":"it does not promote default lookup or pass a release/fresh-confirmation gate."}
+{"type":"text","text":"Specified charged route p50/p95 was 0.635/0.991 seconds control and 0.638/1.018"}
+{"type":"text","text":"seconds candidate, including shared measured query retrieval charged to both."}
+{"type":"text","text":"The 20.94-second comparison stayed inside four CPU threads, 8 GiB RSS and 5 GiB"}
+{"type":"text","text":"disk. Completed resume preserved 149 new and 208 original file contents/mtimes."}
+{"type":"break"}
+{"type":"field","key":"Five specified abstentions remain","space":" ","value":"conservative parsing drops the one-trade fact"}
+{"type":"text","text":"in an alternative clause; three correct tops remain below the fixed score floor;"}
+{"type":"text","text":"and the island request still has unresolved unknown/unapproved competitors."}
+{"type":"text","text":"Keep those failures. This bounded experiment is complete; any next parser,"}
+{"type":"text","text":"representation or source-contract candidate must be separately declared and"}
+{"type":"text","text":"sealed before more inference. Original composition assets remain unavailable,"}
+{"type":"text","text":"protected evaluation remains unopened, and no training or download occurred."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence and operating boundaries"}
+{"type":"break"}
+{"type":"columns","cells":[" Subgoal "," Evidence and gap "]}
+{"type":"alignment","cells":["---","---"]}
+{"type":"row","cells":[" 1a "," [Source qualification and failed independent release gate](findings/known-lookup-release-v2/README.md). Exact-path success does not establish paraphrase recognition. "]}
+{"type":"row","cells":[" 1b "," [Baseline](findings/natural-description-dev-v1/README.md): correct identity first on 10/16 specified requests, top five on 16/16; no accepted matches. [Assisted dialogue prototype](findings/clarification-dialogues-dev-v1/README.md): 20/20 scripted selections, eight abstentions, 0–3 distinction questions plus confirmation. Curated contracts and scripted confirmations are not automatic recognition or independent qualification; genuine absence and human journey time remain unmeasured. "]}
+{"type":"row","cells":[" 2a "," [Typed student receipt](findings/typed-student-v2/summary.json): all eight audit predictions failed structural validation. [Development corpus](findings/typed-real-dev-v5/summary.json) is the permitted debugging source. "]}
+{"type":"row","cells":[" 2b "," [Frozen reservation](contracts/typed_confirmation_v1.json) and [teacher qualification](findings/typed-confirmation-qualified-v1/summary.json). Protected student scoring has not run. "]}
+{"type":"break"}
+{"type":"field","key":"Current recognition qualification","space":" ","value":"[complete source audit](findings/library-answer-audit-v3/README.md)"}
+{"type":"text","text":"and [failed v2 recognition release](findings/known-lookup-release-v2/README.md)."}
+{"type":"text","text":"Both candidates completed all 3,288 gated exact paths with zero path failures."}
+{"type":"text","text":"V1 returned 7/20 known answers; fresh v2 returned 13/20. Both had zero wrong"}
+{"type":"text","text":"acceptances and 4/4 absent rejections; both failed the unchanged 18/20 gate."}
+{"type":"text","text":"These are different samples, not a matched improvement estimate. Both opened sets"}
+{"type":"text","text":"are now debugging evidence. The original 16 descriptions remain sealed; 1b permits"}
+{"type":"text","text":"zero questions. Query embeddings currently use CPU PyTorch/Transformers; the"}
+{"type":"text","text":"Doppler reranker remains rejected and disabled."}
+{"type":"break"}
+{"type":"text","text":"Preserve working lookup. Keep its all-corpus index out of composition training,"}
+{"type":"text","text":"mining and evaluation. Use development evidence to repair graph prediction;"}
+{"type":"text","text":"protected qualification details must not feed library or training changes while"}
+{"type":"text","text":"retaining an unseen claim for the same set. Unsupported cases stay in the fixed"}
+{"type":"text","text":"66-problem denominator. Report recognition, composition, complete latency,"}
+{"type":"text","text":"coverage and wrong acceptance separately; distinguish test agreement from problem"}
+{"type":"text","text":"identity and teacher coverage from student success. The rejected reranker remains"}
+{"type":"text","text":"[a reproducibility configuration](HISTORY.md#reranker-repaired-execution-rejected-configuration)."}
+{"type":"break"}
+{"type":"text","text":"Raw data, checkpoints and per-query receipts remain in ignored `data/` and `runs/`"}
+{"type":"text","text":"on host 128. [Lookup usage](HISTORY.md#use-the-answer-interface) and"}
+{"type":"text","text":"[editor protocol](editor-protocol.md) retain their existing interfaces."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Related project guidance"}
+{"type":"break"}
+{"type":"text","text":"Owner-supplied guidance, 2026-10-18; not newly qualified by this documentation change."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Reploid:** Finish the ordinary conversation journey: visible search activity,"}
+{"type":"text","text":"  follow-ups, reload, cancellation and authorized provider replacement. Local"}
+{"type":"text","text":"  pooled-training integration already exists; its WebRTC demonstration used two"}
+{"type":"text","text":"  workers on one M3, not two physical machines. Next qualify separate physical"}
+{"type":"text","text":"  contributors, failures and useful adapter outcomes. Preserve consent and explicit"}
+{"type":"text","text":"  activation. Whole-model service remains the default when eligible hardware fits."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Doppler:** Measure inference optimization and adapter training separately."}
+{"type":"text","text":"  Scratch reuse remains rejected; attribute actual execution and synchronization"}
+{"type":"text","text":"  bottlenecks before another optimization. Training remains scoped to Qwen3.5"}
+{"type":"text","text":"  0.8B's final down projection. Qualify broader training only when required, and"}
+{"type":"text","text":"  measure complete application latency, memory, correctness and lifecycle together."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**256.one editor:** Keep it an optional Gamma client with explicit answer"}
+{"type":"text","text":"  insertion, visible provenance, public-example results and bounded execution."}
+{"type":"text","text":"  Preserve seven-bit ASCII and eight-bit JavaScript/Python contracts. Measure"}
+{"type":"text","text":"  actual typing, corrections, navigation and insertion effort; verify desktop and"}
+{"type":"text","text":"  mobile workflows. Encoding savings are not solver correctness improvements."}

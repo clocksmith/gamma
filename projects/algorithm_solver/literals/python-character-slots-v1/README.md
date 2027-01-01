@@ -1,6 +1,6 @@
 # Python character slots
 
-[Freeze](FREEZE.md); [design](DESIGN.md); [metadata](evidence/results.json).
+[Freeze](FREEZE.doc.jsonl); [design](DESIGN.doc.jsonl); [metadata](evidence/results.json).
 
 Python only, 27 fit and nine consumed validation problems. Two independent width verdicts; no cross-width selection. Item31 is a mechanism anchor, not a ready candidate.
 
@@ -38,4 +38,4 @@ Costs charge full dictionary, packets, 41-byte headers, padding and one Finish. 
 
 M1 unchanged: 400/500, at most256entries, median at most32/p95 at most96 selections, at most10% single-character bits, zero whole-solution entries. This36-program development panel cannot qualify M1 or independent generalization.
 
-[Coverage diagnostics](COVERAGE.md): incomplete coverage rows above are partial costs, not full-cohort comparisons.
+[Coverage diagnostics](COVERAGE.doc.jsonl): incomplete coverage rows above are partial costs, not full-cohort comparisons.

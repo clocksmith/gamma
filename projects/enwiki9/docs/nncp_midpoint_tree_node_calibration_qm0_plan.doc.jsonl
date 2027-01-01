@@ -1,0 +1,39 @@
+{"type":"document","version":1,"sha256":"2a0202ad2d0c4a8ece3c687b239905794bee7b12427e0bb284095388f181fbd5","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP Midpoint First-Half Tree-Node Calibration QM0"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_midpoint_tree_node_calibration_qm0_v1`."}
+{"type":"break"}
+{"type":"text","text":"This zero-credit same-object attribution asks whether the full midpoint"}
+{"type":"text","text":"teacher's gain can be represented as a compact correction over NNCP's existing"}
+{"type":"text","text":"balanced symbol tree. It consumes the receipt-bound faithful probability trace"}
+{"type":"text","text":"and exact `262,144`-symbol population; it does not rebuild NNCP or make LibNC"}
+{"type":"text","text":"eligible."}
+{"type":"break"}
+{"type":"text","text":"For every 64-state native segment, states 0--31 are coded faithfully. Their"}
+{"type":"text","text":"realized branches are pooled across the 32 native streams by exact tree node."}
+{"type":"text","text":"For node `u`, let `z_u` and `n_u` be the zero count and total count. During"}
+{"type":"text","text":"states 32--63 the sleeping node expert predicts"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Q_u(0) = (z_u + 1/2) / (n_u + 1)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"It is marginalized with the faithful complete-symbol distribution at frozen"}
+{"type":"text","text":"prior mass `16:1`; posterior weights update after each decoded branch and reset"}
+{"type":"text","text":"at the next symbol. First-half statistics reset at every segment. No node ID,"}
+{"type":"text","text":"count, selector, source address, distance, or model parameter is transmitted."}
+{"type":"break"}
+{"type":"text","text":"Matched arms use the same arithmetic coder and population:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`base`: unchanged faithful trace;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`node`: current first-half counts at the exact tree node;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`depth`: current first-half counts pooled only by tree depth;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`prior`: exact-node counts from the preceding segment's first half."}
+{"type":"break"}
+{"type":"text","text":"Promotion requires at least `7,500` actual bytes over `base`, positive"}
+{"type":"text","text":"original-coordinate thirds, at least `1,000` bytes over both controls,"}
+{"type":"text","text":"byte-identical repeat encoding, exact symbol decode, exact branch population,"}
+{"type":"text","text":"and at most `65,536` compressed source bytes. Any miss retires this exact"}
+{"type":"text","text":"pooling, KT law, `16:1` mixture, and reset schedule without concentration,"}
+{"type":"text","text":"node-grouping, or persistence sweeps."}
+{"type":"break"}

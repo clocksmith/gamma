@@ -1,0 +1,54 @@
+{"type":"document","version":1,"sha256":"5c50750df2e7350c3f25936854aad35309b77183d73ff2953d24cde98f1c0828","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 ROCm teacher port"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"authorized source-level observation infrastructure; zero score credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Established antecedent"}
+{"type":"break"}
+{"type":"text","text":"The Radeon 8060S (`gfx1151`) executes AMD PyTorch 2.11/ROCm 7.13. The published"}
+{"type":"text","text":"NNCP v2 PyTorch codec was modernized only by replacing the removed deterministic"}
+{"type":"text","text":"API and changing Adam beta1 from integer `0` to floating `0.0`. Its 39,238,141"}
+{"type":"text","text":"parameter model compressed and independently decompressed a 38,315-symbol"}
+{"type":"text","text":"stream. Both the preprocessed stream and 65,536 raw bytes matched SHA-256."}
+{"type":"break"}
+{"type":"text","text":"ZLUDA is closed for this application. The shipped LibNC CUDA module contains"}
+{"type":"text","text":"NVIDIA SASS ELF images and no PTX; ZLUDA reached `cuModuleLoadData` but could not"}
+{"type":"text","text":"resolve `cu_memcpy2d_u8`. Do not install more CUDA shims or tune ZLUDA."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen v3.3 architecture target"}
+{"type":"break"}
+{"type":"text","text":"Match the profile encoded in official `nncp.c`:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"20 Transformer layers;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"model width 1024, 8 heads, key/value width 128;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"feed-forward width 3072 with GEGLU;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"learned relative-position dimension 320; rotary position embeddings disabled;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"recurrent memory 256 and segment length 64;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"untied input/output embeddings;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"per-layer learned `w_r[128,320,8]` relative-position tables and shared"}
+{"type":"text","text":"  `b_r[320,8]` relative bias; exact padding and `rel_shift` parity required;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"pre-normalization, final normalization, and RMS normalization;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"BF16 parameters/activations with deterministic FP32 reductions where needed;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"dropout and attention dropout 0.19;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Adam beta1 0, beta2 0.9999, epsilon 1e-8, gradient clip 0.05;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"v3.3 block, learning-rate, and retraining schedules."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gates"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Architecture gate:** exact tensor shapes, parameter count, causal mask,"}
+{"type":"text","text":"   state dimensions, schedule points, and serialized configuration match the C"}
+{"type":"text","text":"   profile. No corpus claim."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Execution gate:** deterministic 64-symbol encode twice on ROCm without"}
+{"type":"text","text":"   exceeding decimal 10 GB process-tree RSS for the bounded batch-1 observer."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Distribution gate:** on identical symbols and declared initialization,"}
+{"type":"text","text":"   compare every normalized 336-way distribution with a CPU LibNC observation."}
+{"type":"text","text":"   Separate expected RNG/numeric differences from structural errors."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Headroom gate:** only after structural agreement, trace chronological"}
+{"type":"text","text":"   development and holdout. Teacher advantage must exceed 3,000 B/M before any"}
+{"type":"text","text":"   student is trained."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Student gate:** freeze 64 KiB then 128 KiB integer students. Require exact"}
+{"type":"text","text":"   package-adjusted recovery sufficient for the 108,000,000 target and require a"}
+{"type":"text","text":"   matched hard-label control."}
+{"type":"break"}
+{"type":"text","text":"No WRT transfer, full-corpus run, 256 KiB student, or score credit is authorized"}
+{"type":"text","text":"before these gates pass."}

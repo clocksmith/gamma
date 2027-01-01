@@ -1,0 +1,32 @@
+{"type":"document","version":1,"sha256":"b9567f557c8dd682fe24e82c34dde6233b173a81464fda56d5e1a282942b8e10","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Amendment 1, 2026-10-24: exact checks on the rounded integral point (before launch)"}
+{"type":"break"}
+{"type":"text","text":"Nothing has launched. A fresh-context Claude subagent reviewed the freeze `ba7b48be6`, standing in for codex, who is"}
+{"type":"text","text":"out until 2026-10-30. It found **no blocker**. All 8 tests passed, every contract hash matched, and `capped.py` was"}
+{"type":"text","text":"byte-identical to python-ratiocap-v1's."}
+{"type":"break"}
+{"type":"text","text":"**The fix.** Its main residual risk was numerical. `solve(..., integral_arcs=True)` checked rows on HiGHS's"}
+{"type":"text","text":"unrounded point with an absolute 1e-6 tolerance. The JS ratio row has coefficients of about ±1.2·10⁴ (N_inc ≈ 24,069"}
+{"type":"text","text":"and C_inc ≈ 11,997). An integer-feasible point off by 10⁻¹⁰ on a few arcs would then fail the row check and abort an"}
+{"type":"text","text":"arm on a valid move. Item 51 passed the same absolute checks without a ratio row, so this may not bite, but the check"}
+{"type":"text","text":"was wrong in principle."}
+{"type":"break"}
+{"type":"text","text":"[capped.py](capped.py) now does the following:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"asserts integrality within 1e-6, as before;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"rounds the point;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"checks every row **exactly** on the rounded integral point. The data and the point are integers, so the check is"}
+{"type":"text","text":"  exact in float64;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"compares the objective with HiGHS's under a relative tolerance of 1e-9."}
+{"type":"break"}
+{"type":"text","text":"No arm, seed, budget, rule or prediction changes, and the 8 tests pass. capped.py is no longer byte-identical to"}
+{"type":"text","text":"item 69's. The only difference is this check."}
+{"type":"break"}
+{"type":"text","text":"**The reviewer's other minor notes**, kept as limits of the evidence:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"coverage-failed arms skip move-log reconciliation;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"killed arms are recorded by exit code only;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`lns_seconds` and the incumbent snapshots are not reconciled;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`validation_loaded: false` is guaranteed by code order, not measured;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`/usr/bin/node` is not in the runtime pins;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"ties broken by ID can raise canonical C at equal N, and so cause ratio rejections unrelated to the row itself."}
+{"type":"break"}
+{"type":"text","text":"The README will disclose the smoke run and the stand-in that the FREEZE plans. This file is added to the contract."}

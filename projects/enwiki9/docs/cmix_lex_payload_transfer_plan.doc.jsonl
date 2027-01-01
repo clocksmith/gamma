@@ -1,0 +1,126 @@
+{"type":"document","version":1,"sha256":"47b6b94afadea716a96652bd0021ed1e3a066859f620665c2392400ce67a2251","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"cmix-lex `payload_lex` Transfer Gate"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"zero-credit external-mechanism oracle"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Does the public cmix-lex tail ordering contain enough exact same-model gain to"}
+{"type":"text","text":"justify a state-faithful Gamma integration?"}
+{"type":"break"}
+{"type":"text","text":"The public cmix-lex result combines several mechanisms. The already completed"}
+{"type":"text","text":"Gamma gate for its FXCM-v26 lexical stack saved only 20 bytes on the canonical"}
+{"type":"text","text":"250K prefix, or 80 B/M. That closes an unchanged FXCM-v26 port. The remaining"}
+{"type":"text","text":"plausible large mechanism is the combination of article ordering and"}
+{"type":"text","text":"`payload_lex`."}
+{"type":"break"}
+{"type":"text","text":"This gate isolates `payload_lex`; it does not run a full 1G compression."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen external source"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"repository: https://github.com/blahem/cmix-lex"}
+{"type":"code","text":"commit:     370e698f7ea62168cc64326ff97950c3dc212691"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The observation build may patch only two engineering surfaces:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Seed `.dict` and `.new_article_order` from the pinned source tree instead of"}
+{"type":"text","text":"   extracting them from a packaged executable."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Copy the post-WRT stream immediately before `ReorderEncodedTailFile`."}
+{"type":"break"}
+{"type":"text","text":"Neither patch changes preprocessing, ordering, probabilities, or the"}
+{"type":"text","text":"`payload_lex` transform."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Stage 0: exact construction"}
+{"type":"break"}
+{"type":"text","text":"Run the public `-e` preprocessing route with `FX_PREPARE_ONLY=1`. Preserve:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"original_ready.bin      article-reordered post-WRT stream before payload_lex"}
+{"type":"code","text":"transformed_ready.bin   same stream after payload_lex"}
+{"type":"code","text":"payload side artifact"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The public inverse must reconstruct `original_ready.bin` byte for byte from the"}
+{"type":"text","text":"transformed stream. Record sizes and SHA-256 hashes. Failure invalidates the"}
+{"type":"text","text":"gate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Stage 1: bounded native-model comparison"}
+{"type":"break"}
+{"type":"text","text":"The reordered population is public regime 1:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"encoded tail start:       541,126,651"}
+{"type":"code","text":"regime-1 relative start:   13,599,801"}
+{"type":"code","text":"regime-2 relative start:   30,372,888"}
+{"type":"code","text":"regime-1 absolute start:  554,726,452"}
+{"type":"code","text":"regime-1 length:           16,773,087"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Take three deterministic 250K slices from the start, middle, and end of regime"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Compress every original and transformed slice independently with the same"}
+{"type":"text","text":"pinned cmix-lex binary in no-preprocess mode. This reset comparison receives"}
+{"type":"field","key":"zero score credit","space":" ","value":"it measures whether the ordering creates strong local"}
+{"type":"text","text":"model-compatible concentration without running the full corpus."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Economics"}
+{"type":"break"}
+{"type":"text","text":"The public compressed EOF side region costs 346,948 bytes. Gamma's selected"}
+{"type":"text","text":"forecast is 109,524,268 and the current public 1% threshold recorded by the"}
+{"type":"text","text":"project is 108,574,923. Subject to the important caveat that forecast effects"}
+{"type":"text","text":"are not additive, a payload mechanism must therefore recover at least:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"949,345 + 346,948 = 1,296,293 gross bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"from the 16,773,087-byte reordered regime. That is 77,284 gross bytes per"}
+{"type":"text","text":"million regime bytes. The three-slice 750K gate consequently requires at least"}
+{"type":"text","text":"57,963 gross archive bytes."}
+{"type":"break"}
+{"type":"text","text":"The separate 108,000,000 design target would require 1,871,216 gross bytes, or"}
+{"type":"text","text":"111,559 B/M. It is recorded as a diagnostic threshold, not the first"}
+{"type":"text","text":"authorization gate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision"}
+{"type":"break"}
+{"type":"text","text":"Authorize a state-faithful native integration only when all conditions hold:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"public transform inversion is exact"}
+{"type":"code","text":"all original and transformed comparisons complete"}
+{"type":"code","text":"aggregate transformed archive gain >= 57,963 bytes on 750K"}
+{"type":"code","text":"all three slices are non-negative"}
+{"type":"code","text":"peak process-tree memory remains below decimal 10GB"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Otherwise retire unchanged `payload_lex` transfer, including context-key,"}
+{"type":"text","text":"block-size, and reset-scope sweeps. A pass does not alter the score. It only"}
+{"type":"text","text":"establishes enough mechanism headroom to justify preserving the mature Gamma"}
+{"type":"text","text":"state while replaying the reordered payload."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Outcome"}
+{"type":"break"}
+{"type":"text","text":"The pinned construction completed and inverted exactly:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"original post-WRT stream:     586,459,321 bytes"}
+{"type":"code","text":"payload_lex stream:           587,138,826 bytes"}
+{"type":"code","text":"extracted raw side:               679,489 bytes"}
+{"type":"code","text":"exact inverse:                PASS"}
+{"type":"code","text":"peak comparison RSS:         5,786,932 KiB"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The three original archives totaled 57,033 bytes. Their transformed controls"}
+{"type":"text","text":"totaled 53,030 bytes, a gross gain of 4,003 bytes across 750K, or 5,337 B/M."}
+{"type":"text","text":"The predeclared prize-scale gate was 57,964 bytes, or 77,285 B/M. The observed"}
+{"type":"text","text":"gain was only 6.91% of the required sample gain."}
+{"type":"break"}
+{"type":"field","key":"Decision","space":" ","value":"`retire_transfer`. The result receives zero score credit and forbids"}
+{"type":"text","text":"native integration plus context-key, block-size, and reset-scope sweeps."}
+{"type":"break"}
+{"type":"text","text":"Evidence:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`results/cmix_lex_payload_transfer_v1_retry2/decision.json`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`operations/adaptive/exclusions/cmix_lex_payload_reset_tail_subscale_v1.json`"}

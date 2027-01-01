@@ -1,0 +1,270 @@
+{"type":"document","version":1,"sha256":"c3882ec4f9871a3516e9b43949ac5af8074e5d1590574a7fff05154b2488f9bf","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Personal workflow persistence"}
+{"type":"break"}
+{"type":"text","text":"`src/client/workflow-store.js` stores private, verified workflows on one POSIX host."}
+{"type":"text","text":"It is a local file store, not PostgreSQL or a cross-user recipe registry. The whole"}
+{"type":"field","key":"file is sensitive","space":" ","value":"HMAC is not encryption; topology is visible and key holders can"}
+{"type":"text","text":"test guessed labels and paths. Only trusted code running as the storage owner may"}
+{"type":"text","text":"use this API. Namespaces do not isolate hostile code under the same OS user."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Host integration"}
+{"type":"break"}
+{"type":"text","text":"`openWorkspaceApp` accepts opt-in `workflowPersistence` and `workflowTasks` arguments."}
+{"type":"text","text":"Persistence requires `ownerScope`, explicit graph `limits`, `maxBytes`, `lockWaitMs`"}
+{"type":"text","text":"and `lockRetryMs`. The file lives at"}
+{"type":"text","text":"`<client state directory>/workflows/workflows.private.json`; the default client"}
+{"type":"text","text":"directory is `~/.local/state/fawn-workspace`. Files use `0600`, the store directory"}
+{"type":"text","text":"uses `0700`. Existing non-private permissions or symlinks at the file boundary"}
+{"type":"text","text":"are refused. The suffix ignore rule covers exports outside this location."}
+{"type":"break"}
+{"type":"text","text":"Each entry in the trusted `workflowTasks` Map is keyed by template and supplies:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`accountScope`, `verifyAccount({service, owner, pageId})`: a task-specific check"}
+{"type":"text","text":"  returning the exact account scope or refusing when identity is unknown."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`disclosurePolicy`: an exact `origin`, `fields` containing `{kind, slot, locator}`,"}
+{"type":"text","text":"  and explicitly approved `intermediateClicks`. Locators are ordered"}
+{"type":"text","text":"  `[role, label, tag, inputType]` tuples. Only fill/select fields are permitted."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`verifyReview({service, owner, pageId, inputs})`, `verificationId` and"}
+{"type":"text","text":"  `taskSourceHashes`: an independent review check and frozen task source hashes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`task` and a workflow-tool-compatible `planner`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Optional `fieldGroups`: reviewed ordered groups described below. They are trusted"}
+{"type":"text","text":"  host definitions, never accepted from a model, graph import or HTTP body."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Optional `learnRepairs` (default `true`): publish verified structural repairs."}
+{"type":"text","text":"  Set `false` for frozen evaluation or completion without collecting repairs."}
+{"type":"break"}
+{"type":"text","text":"An explicitly requested call"}
+{"type":"text","text":"`controller.runPersonalWorkflow(projectId, {template, pageId, inputs, mode})`"}
+{"type":"text","text":"(or loopback `/api/command` `operation: \"runWorkflow\"` from `#workflow-panel`)"}
+{"type":"text","text":"returns `{runId, done}` (`{runId}` over HTTP). Await `done` for the result and persistence outcome."}
+{"type":"text","text":"The controller validates declared slot inputs, creates a fresh grant, revokes previous"}
+{"type":"text","text":"agent grants, and returns control to the human after settlement. Takeover cancels future work."}
+{"type":"text","text":"`/api/status` exposes only sanitized template, slot and revision summaries (`WorkflowStore.summary`),"}
+{"type":"text","text":"never `dag.key`, `dag.nodes`, handles or credentials. There is no graph-upload HTTP method or"}
+{"type":"text","text":"automatic workflow run on startup. Trusted host definitions (`--workflow-module` or `openWorkspaceApp`)"}
+{"type":"text","text":"cannot come from model output or HTTP command bodies."}
+{"type":"break"}
+{"type":"text","text":"The lower-level `WorkflowStore.run` composes the existing workflow agent with"}
+{"type":"text","text":"these checks; direct callers must supply fresh service authority. Account checks"}
+{"type":"text","text":"run before observations and actions; slot-to-field rules run before every"}
+{"type":"text","text":"fill/select, including the first cached fill. The service still checks the live"}
+{"type":"text","text":"observation, grant and retained value. These callbacks are task-specific checks,"}
+{"type":"text","text":"not an atomic guarantee against arbitrary website account changes. A matching"}
+{"type":"text","text":"origin or a caller-supplied account name alone is insufficient. General ATS"}
+{"type":"text","text":"account and review verifiers are not supplied."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Verified field groups"}
+{"type":"break"}
+{"type":"text","text":"An opt-in group follows the [group schema](field-group-scope.schema.json):"}
+{"type":"text","text":"`{id, steps}`. Each nonterminal step declares"}
+{"type":"text","text":"`{kind: 'fill' | 'select', slot, locators}`; its aliases are reviewed structural"}
+{"type":"text","text":"locator tuples with compatible meanings. The final step is an approved"}
+{"type":"text","text":"`{kind: 'click', locators}` transition. Each group admits one write per field;"}
+{"type":"text","text":"groups and the learned action prefix remain ordered. This bounded form does not"}
+{"type":"text","text":"support repeated writes, loops or inferred dependency graphs."}
+{"type":"break"}
+{"type":"text","text":"Scoped fingerprints include the entire group policy, account, origin, read scope"}
+{"type":"text","text":"and ordered prefix. They normalize reviewed aliases and DOM reordering within"}
+{"type":"text","text":"the current group. Missing fields miss; duplicate compatible targets, including"}
+{"type":"text","text":"hidden duplicates, stop. Unrelated controls can coexist with known-field reuse,"}
+{"type":"text","text":"but invalidate the transition boundary. The planner must handle that miss; the"}
+{"type":"text","text":"cache cannot silently skip an extra question or a newly revealed dependency."}
+{"type":"break"}
+{"type":"text","text":"Every effect still resolves a unique fresh target, checks account and disclosure,"}
+{"type":"text","text":"and passes the workspace service's admission and value-settling checks. Group"}
+{"type":"field","key":"aliases do not widen disclosure","space":" ","value":"each permitted alias must also be listed in the"}
+{"type":"text","text":"task's slot-to-field disclosure policy. Policy and source hashes bind the new"}
+{"type":"text","text":"scope implementation. Existing fingerprints retain their behavior. Policy hashes"}
+{"type":"text","text":"now also bind the repair-learning flag; historical receipts remain unchanged."}
+{"type":"text","text":"Scoped and exact-page nodes have disjoint fingerprints."}
+{"type":"break"}
+{"type":"text","text":"A safe structural miss switches to ordinary planning. With repair learning enabled,"}
+{"type":"text","text":"the session retains the actions actually completed in this run, their live result"}
+{"type":"text","text":"nodes, ordered prefix and action depth. At a group miss it stages a same-depth"}
+{"type":"text","text":"bridge into an exact-page suffix, never silently reinterpreting a group index."}
+{"type":"text","text":"Further reuse takes that bridge only when a fresh exact outline matches its target."}
+{"type":"text","text":"The unchanged form can continue using the original group path."}
+{"type":"break"}
+{"type":"text","text":"Only an independently verified whole result may publish the prefix, bridge and"}
+{"type":"text","text":"suffix together. Failed review, interruption, unknown effects and authority"}
+{"type":"text","text":"failure publish nothing. Stale actions with explicit non-dispatch evidence may"}
+{"type":"text","text":"replan, but do not teach a stitched path. Conflicting actions at one exact node"}
+{"type":"text","text":"remain ambiguous. Targets must stay unique, and the host still"}
+{"type":"field","key":"supplies an independent review oracle","space":" ","value":"structural matching cannot establish"}
+{"type":"text","text":"real-site semantic correctness. The [frozen comparison](qualification/workflow-generalization/README.md)"}
+{"type":"text","text":"separates that obligation from DOM read-back and comparative product claims."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Collection and publication"}
+{"type":"break"}
+{"type":"text","text":"The namespace is `(ownerScope, accountScope, template)`. Checkout initializes and"}
+{"type":"text","text":"persists one random key per namespace. Clients restore that key rather than"}
+{"type":"text","text":"create independent keys to merge later. Account scope also enters trace node"}
+{"type":"text","text":"identity; ordered prefixes and existing limits remain unchanged. Unscoped legacy"}
+{"type":"text","text":"sessions retain prior fingerprints. Personal persistence requires a nonempty"}
+{"type":"text","text":"scope and does not import legacy exports."}
+{"type":"break"}
+{"type":"text","text":"Actions are staged during learning. Only a complete run accepted by the task"}
+{"type":"text","text":"review oracle can submit staged records to the store's private publication"}
+{"type":"text","text":"method. This includes verified repaired fallbacks when installed policy allows."}
+{"type":"text","text":"Fresh mode deliberately remains non-collecting. The generated"}
+{"type":"text","text":"[version-1 format](workflow-store.schema.json) has three collections:"}
+{"type":"break"}
+{"type":"columns","cells":[" Collection "," Meaning "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" `workflows` "," Namespace hash → revision and current-version pointer "]}
+{"type":"row","cells":[" `workflowVersions` "," Immutable snapshot, workflow ID, revision, parent version and private DAG/key "]}
+{"type":"row","cells":[" `workflowRuns` "," Base/result version IDs, outcome, verification ID, source/policy hashes, declared and observed model identities, calls, elapsed time, intervention requests "]}
+{"type":"break"}
+{"type":"text","text":"The store envelope remains version 1. New DAG snapshots are version 3"}
+{"type":"text","text":"(`src/client/trace-dag.js`, `src/client/trace-graph-dp.js`), keying nodes on"}
+{"type":"text","text":"canonical screen outline plus satisfied slot sets, contracting intra-trace"}
+{"type":"text","text":"loops, compressing dominated click detours, and routing via backward Bellman"}
+{"type":"text","text":"dynamic programming (`repairs: [exactNodeHash]` on nodes, optional positive"}
+{"type":"text","text":"`weight` on edges). Readers admit version-1, version-2 and version-3 DAGs"}
+{"type":"text","text":"without changing legacy version-1/version-2 hashes. Old version bytes remain"}
+{"type":"text","text":"immutable; cooperating shared-sync clients must run code supporting version-3"}
+{"type":"text","text":"snapshots before exchanging version-3 graphs. Repair bridges count toward"}
+{"type":"text","text":"`maxEdges`, cannot chain or cycle, and must not point backward in topological"}
+{"type":"text","text":"rank. All graphs remain strictly acyclic within `maxSteps`."}
+{"type":"break"}
+{"type":"text","text":"Receipts exclude applicant values, observations and review text. Full local"}
+{"type":"text","text":"investigation journals retain their existing private behavior. Observed model"}
+{"type":"text","text":"identities are recorded only when returned by the provider; an empty list is not"}
+{"type":"text","text":"a provider attestation. Hashes cover persistence/execution modules and task"}
+{"type":"text","text":"sources declared by the trusted host. These are development records, not"}
+{"type":"text","text":"benchmark qualification."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Complete attempt accounting"}
+{"type":"break"}
+{"type":"text","text":"`workflow-attempts.private.json` is the independent, owner-only"}
+{"type":"text","text":"[version-1 attempt ledger](workflow-attempts.schema.json). Every `WorkflowStore.run`"}
+{"type":"text","text":"allocates an ID and persists a pending attempt before task validation or the first"}
+{"type":"text","text":"account verifier. Invalid policy and account rejection therefore leave an attempt"}
+{"type":"text","text":"without initializing a reusable graph for an unverified account. Rejections still"}
+{"type":"text","text":"throw, with `{runId, receiptStored, code?}` on `error.attempt`."}
+{"type":"break"}
+{"type":"text","text":"The ledger records preflight, execution start, independently verified execution"}
+{"type":"text","text":"settlement, and final publication status. It persists the execution checkpoint"}
+{"type":"text","text":"before the publication transaction. Graph limits, account changes, lock contention"}
+{"type":"text","text":"or write failure cannot erase that checkpoint. Source/policy hashes and declared"}
+{"type":"text","text":"and observed planner identities bind the attempt; error codes are retained without"}
+{"type":"text","text":"raw exception messages, applicant values, observations or credentials."}
+{"type":"break"}
+{"type":"text","text":"Successful calls return `attempt` separately from `persistence`. The former says"}
+{"type":"text","text":"whether the final attempt receipt was stored; the latter retains its existing"}
+{"type":"text","text":"meaning for the graph transaction and legacy `workflowRuns` projection. Thus a"}
+{"type":"text","text":"publication failure can return `persistence.receiptStored: false` alongside"}
+{"type":"text","text":"`attempt.receiptStored: true`, while a verified browser result stays completed."}
+{"type":"text","text":"This is not a claim that recording can succeed when storage fails. Failure to"}
+{"type":"text","text":"persist a start prevents browser work. A later accounting I/O failure is surfaced"}
+{"type":"text","text":"explicitly and cannot cause browser effects to repeat."}
+{"type":"break"}
+{"type":"text","text":"Read attempts through `WorkflowStore.readAttempts()`. A pending record may belong"}
+{"type":"text","text":"to a live process or an interrupted run; opening the store does not guess which,"}
+{"type":"text","text":"complete the record, or resume its work. The workspace journal remains the"}
+{"type":"text","text":"authority for dispatched effects. The attempt's last checkpoint is evidence for"}
+{"type":"text","text":"reconciliation, not permission to retry. Each private file uses atomic replacement"}
+{"type":"text","text":"and its own cross-process lock; crashed locks require explicit offline recovery."}
+{"type":"break"}
+{"type":"text","text":"`attemptMaxBytes` optionally bounds the attempt file independently; when omitted,"}
+{"type":"text","text":"the caller's `maxBytes` applies separately to each file. At capacity, recording"}
+{"type":"text","text":"refuses rather than evicting unresolved attempts. Existing graph/store version 1"}
+{"type":"text","text":"needs no rewrite; historical attempts are not invented or backfilled."}
+{"type":"break"}
+{"type":"text","text":"During authorized synchronization, terminal attempts for that account/template"}
+{"type":"text","text":"are encrypted as `fawn.workflow-attempt/v1` receipts with stable, distinct receipt"}
+{"type":"text","text":"IDs. The registry's opaque version-1 protocol is unchanged. Pending attempts stay"}
+{"type":"text","text":"local until explicitly settled; a preflight rejection does not initiate account"}
+{"type":"text","text":"synchronization. The client investigation activity includes the attempt ID on"}
+{"type":"text","text":"workflow completion or rejection."}
+{"type":"break"}
+{"type":"text","text":"Publication takes an exclusive `O_CREAT | O_EXCL` lock, reloads the latest state"}
+{"type":"text","text":"inside it, checks namespace/key lineage and merges only verified records."}
+{"type":"text","text":"Concurrent traces retain both sets of edges; conflicting actions remain"}
+{"type":"text","text":"ambiguous at replay. A changed graph creates a new immutable version and advances"}
+{"type":"text","text":"the pointer. An identical graph keeps its revision. Each completed graph transaction"}
+{"type":"text","text":"adds its legacy run receipt atomically. The independent attempt ledger also covers"}
+{"type":"text","text":"early rejection and failed publication."}
+{"type":"break"}
+{"type":"text","text":"The transaction writes a unique private temporary file, fsyncs it, renames it over"}
+{"type":"text","text":"the current file, then fsyncs the directory. Readers see a complete old or new"}
+{"type":"text","text":"state. Read-only checkout does not wait on the writer lock. Existing versions"}
+{"type":"text","text":"are retained; exceeding `maxBytes` refuses the entire write without evicting them."}
+{"type":"text","text":"There is no previous personal-store format to migrate."}
+{"type":"break"}
+{"type":"text","text":"If saving fails, the result distinguishes verified task completion from failed"}
+{"type":"text","text":"persistence (`receiptStored: false`). It never reruns browser actions to save a"}
+{"type":"text","text":"cache. A post-rename durability error can leave the new state visible; reopen and"}
+{"type":"text","text":"inspect rather than assuming the write failed before publication."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Interrupted writers"}
+{"type":"break"}
+{"type":"text","text":"Contention waits within the configured budget, then returns `workflow-store-busy`."}
+{"type":"text","text":"A killed writer may leave `workflows.lock` and a private temporary file. The store"}
+{"type":"field","key":"never steals a lock based on age or a PID probe","space":" ","value":"racing to remove a dead lock can"}
+{"type":"text","text":"otherwise remove a new live lock."}
+{"type":"break"}
+{"type":"text","text":"For explicit offline recovery, stop all store writers, check the committed file,"}
+{"type":"text","text":"then remove the abandoned lock and temporary files in that directory. The"}
+{"type":"text","text":"committed cache remains readable before recovery. This protocol is for a local"}
+{"type":"text","text":"filesystem on one host; network filesystems need separate implementation/tests."}
+{"type":"break"}
+{"type":"text","text":"Optional [shared synchronization](workflow-registry.md) now adds client-side encryption"}
+{"type":"text","text":"and cross-client merging. Public imports remain excluded. Same-key compatibility,"}
+{"type":"text","text":"graph validation and provenance never authorize"}
+{"type":"text","text":"disclosure. If a future database operator is outside the trust boundary, encrypt"}
+{"type":"text","text":"graph and key on the client before upload; row access rules alone do not do that."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Focused checks"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"node browser/workspace/test/unit/workflow-store.test.js"}
+{"type":"code","text":"node browser/workspace/test/unit/workflow-attempts.test.js"}
+{"type":"code","text":"node browser/workspace/test/unit/workflow-sync.test.js"}
+{"type":"code","text":"node browser/workspace/test/unit/workflow-repair.test.js"}
+{"type":"code","text":"node browser/workspace/test/browser/workflow-store.test.js"}
+{"type":"code","text":"node browser/workspace/test/browser/workflow-repair.test.js"}
+{"type":"code","text":"node browser/workspace/test/browser/product-workflow-ui.test.js"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Separate-process tests cover verified learning/reuse, concurrent publication and"}
+{"type":"text","text":"a writer killed after temporary-file fsync but before rename. They also exercise"}
+{"type":"text","text":"failed review, unknown effects, account changes and a poisoned mapping before"}
+{"type":"text","text":"its first fill. The browser check uses separate Node/Chromium processes through"}
+{"type":"text","text":"`WorkspaceController`, new inputs and fresh grants; a different account misses"}
+{"type":"text","text":"and falls back. Its oracle is synthetic only, with no live ATS or performance claim."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Bounded serial review batches (host API)"}
+{"type":"break"}
+{"type":"text","text":"`WorkspaceController.runPersonalWorkflowBatch(projectId, manifest)` can repeat an"}
+{"type":"text","text":"installed, locally pinned recipe for an explicit list of distinct records. Its"}
+{"type":"text","text":"manifest contains `template`, `versionId`, `budgetMs`, and `items` of"}
+{"type":"text","text":"`{recordId, pageId, inputs}`. Batch is not an HTTP/CLI or model capability. A"}
+{"type":"text","text":"trusted installed task must opt in with `reviewBatch`: fixed item and time"}
+{"type":"text","text":"caps, `verifyRecord` that identifies the real record independently of the"}
+{"type":"text","text":"form's appearance, and `authorizeReadOnlyStep` that returns true only for a"}
+{"type":"text","text":"proven review-only action on that record. For example, a local scratch field"}
+{"type":"text","text":"may be allowed; a lookalike control that persists changes must not be. A"}
+{"type":"text","text":"planner instruction is not a substitute for this policy. No current built-in"}
+{"type":"text","text":"task is opted in."}
+{"type":"break"}
+{"type":"text","text":"Batch starts one existing personal workflow at a time and waits for its grant"}
+{"type":"text","text":"cleanup and owner handback. A separate private reservation fences competing"}
+{"type":"text","text":"delegations without holding the controller's queue across a child. Each child"}
+{"type":"text","text":"uses local exact-version checkout, no synchronization, planner, or repair"}
+{"type":"text","text":"publication. A missed replay, inconclusive review or receipt, or expired"}
+{"type":"text","text":"budget stops the batch; no automatic retry. A budget stops subsequent action"}
+{"type":"text","text":"admission but cannot forcibly undo a dispatched action or time out trusted"}
+{"type":"text","text":"cleanup. Takeover fences later starts and aborts the active child. If setup or cleanup"}
+{"type":"text","text":"cannot prove both grant revocation and safe ownership, the reservation remains"}
+{"type":"text","text":"in needs-attention and blocks automation. Explicit takeover must verify a human"}
+{"type":"text","text":"owner and revoke remaining agent grants before releasing that fence. Restart"}
+{"type":"text","text":"also fences ownership, revokes stale grants, and marks interrupted work for"}
+{"type":"text","text":"review; neither path resumes automatically."}
+{"type":"text","text":"`reviewBatchStatus(projectId)` returns the latest owner-private batch record"}
+{"type":"text","text":"with per-item state and linked attempt IDs, but not slot values. Batch"}
+{"type":"text","text":"accounting does not establish a committed business effect and does not add a"}
+{"type":"text","text":"write, idempotency, or business retry path."}
+{"type":"break"}
+{"type":"field","key":"Evidence","space":" ","value":"`node test/unit/review-batch.test.js` exercises the real controller"}
+{"type":"text","text":"and store against a controlled, no-business-write fixture. It does not qualify"}
+{"type":"text","text":"any third-party tenant or production browser write. See clocksmith/deco#205."}

@@ -1,6 +1,6 @@
 # Multi-Lineage Self-Referential Neural Proposer Study v3 (`self_transform_neural_proposer_v3`)
 
-Charter: [CATSCAN.md](CATSCAN.md) | Core Protocol Lock (`Commit 1`: `72ac6685b`): [protocol_v3.json](protocol_v3.json) | Additive Asset/Driver Lock (`Commit 2`: `9eb26c204`): [protocol_addendum_v3.json](protocol_addendum_v3.json)
+Charter: [CATSCAN.md](CATSCAN.doc.jsonl) | Core Protocol Lock (`Commit 1`: `72ac6685b`): [protocol_v3.json](protocol_v3.json) | Additive Asset/Driver Lock (`Commit 2`: `9eb26c204`): [protocol_addendum_v3.json](protocol_addendum_v3.json)
 
 > **Track B2 Verdict (`S = 12` Disjoint-Target Lineages, `576` Unique Confirmation Tasks, `36,864` Retained Rows): Meta-Training Improves a Rule (`12/12` seeds, `p = 2.62e-6`); Recursive Self-Application Shows No Detectable Benefit (`p = 0.6566`, a null result); General Optimizer Superiority Is Not Supported (`kfac_no_proposer` wins `12/12` seeds).**
 >

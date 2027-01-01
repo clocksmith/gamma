@@ -1,0 +1,1189 @@
+{"type":"document","version":1,"sha256":"f271d52c9e91f1a10136bcd5e9a0c9b1ae266777db310d4c160ffbd2dd4ffe86","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"SAME-R"}
+{"type":"break"}
+{"type":"text","text":"**SAME-R** (identifier `samer`) means **Swappable Approaches under Matched"}
+{"type":"text","text":"Evaluation and Replication**. Its recursive reading is **SAMER Applies Methods,"}
+{"type":"text","text":"Evaluates, Repeats**."}
+{"type":"break"}
+{"type":"text","text":"> Different inners. Same rims."}
+{"type":"break"}
+{"type":"text","text":"SAME-R is Gamma's implementation-neutral outer method for testing changes to"}
+{"type":"text","text":"data, prompts, teachers, training algorithms, models, rules, routers, kernels,"}
+{"type":"text","text":"and execution plans. The inner approach may change; the comparison, evaluation,"}
+{"type":"text","text":"replication, receipt, and promotion boundaries remain matched."}
+{"type":"break"}
+{"type":"text","text":"`Hybrid distillation` is one SAME-R inner approach: teacher-assisted"}
+{"type":"text","text":"controlled-lane training. It is not the umbrella term because SAME-R can also"}
+{"type":"text","text":"run construction-gold generation, verifier-filtered SFT, active data selection,"}
+{"type":"text","text":"prompt search, preference or policy optimization, compact rule distillation,"}
+{"type":"text","text":"checkpoint selection, routing, and serving experiments."}
+{"type":"break"}
+{"type":"text","text":"This specification owns the outer method and capability-transfer profile."}
+{"type":"text","text":"Domain projects own their data, executors, evaluators, artifacts, and promotion"}
+{"type":"text","text":"decisions. The documents below divide the detailed contracts by subject."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Specification Ownership"}
+{"type":"break"}
+{"type":"columns","cells":[" Subject "," Authoritative document "]}
+{"type":"alignment","cells":["---","---"]}
+{"type":"row","cells":[" Outer algorithm, trial stages, capability-transfer profile, and operating guidance "," This specification "]}
+{"type":"row","cells":[" Causality, exact lineage, attempts, label authority, contamination, metric evidence, invalidation, and promotion completeness "," [Causal and evidence contracts](CAUSAL_AND_EVIDENCE_CONTRACTS.md) "]}
+{"type":"row","cells":[" Registries, participant roles, selection policy, budgets, saturation, recursion, and selector evaluation "," [Selector and saturation contract](SELECTOR_AND_SATURATION.md) "]}
+{"type":"row","cells":[" Serialized field names, enums, object shapes, hash rule, and schema evolution "," [Machine-readable contracts](contracts/README.md) "]}
+{"type":"row","cells":[" Experiment-register fields and coarse statuses "," [Experiment register](experiments/README.md) "]}
+{"type":"row","cells":[" Current implementation status and validation commands "," [README](README.md#what-is-implemented) "]}
+{"type":"row","cells":[" Optimizer, reward, and RLVR terminology "," [Verifier-guided learning](../../docs/VERIFIER_GUIDED_LEARNING.md) "]}
+{"type":"break"}
+{"type":"text","text":"Change a rule in its authoritative document; other documents link to it rather"}
+{"type":"text","text":"than maintaining another field list or schema. Conceptual pseudocode, row"}
+{"type":"text","text":"examples, and domain artifact layouts are not serialized contract definitions."}
+{"type":"text","text":"Use the versioned schema and canonical synthetic fixture for wire-format examples."}
+{"type":"break"}
+{"type":"text","text":"A domain profile may narrow the general contract but cannot silently relax it."}
+{"type":"text","text":"Historical examples retain their original evidence boundaries and do not define"}
+{"type":"text","text":"current policy or authorize execution of archived lanes. Resolve contradictions"}
+{"type":"text","text":"between prose, schema, and validator before claiming conformance; do not choose"}
+{"type":"text","text":"whichever version admits a candidate. Contract changes require the corresponding"}
+{"type":"text","text":"schema/example/validator/test updates where applicable, following the existing"}
+{"type":"text","text":"[evolution rule](contracts/README.md#evolution)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Algorithm Contract"}
+{"type":"break"}
+{"type":"text","text":"A SAME-R implementation maintains:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a typed registry of eligible inner approaches;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a frozen objective, evaluator, guardrails, and comparison budget;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"typed trial history under the [history contract](SELECTOR_AND_SATURATION.md#typed-trial-history);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"immutable run contracts and receipt pointers; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a selection policy for the next approach and intervention."}
+{"type":"break"}
+{"type":"text","text":"Each inner approach must satisfy this conceptual interface:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"propose(history, frozen_contract, proposal_budget) -> intervention"}
+{"type":"code","text":"materialize(intervention) -> candidate"}
+{"type":"code","text":"execute(candidate, frozen_contract) -> run_artifacts"}
+{"type":"code","text":"summarize(run_artifacts) -> receipt"}
+{"type":"code","text":"select_approach(history, frozen_contract, selector_budget) -> selection_receipt"}
+{"type":"code","text":"is_saturated(history, declared_budget) -> saturation_decision"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The outer method owns matched evaluation, replication, retention, and promotion."}
+{"type":"text","text":"An inner approach does not select its own promotion metric or silently change"}
+{"type":"text","text":"the frozen contract. A SAME-R instance may itself be registered as an inner"}
+{"type":"text","text":"approach when it returns one candidate and one receipt under the enclosing"}
+{"type":"text","text":"contract; that is the recursion boundary."}
+{"type":"break"}
+{"type":"text","text":"Current implementation and qualification status lives in the"}
+{"type":"text","text":"[README](README.md#what-is-implemented). The interface above specifies the"}
+{"type":"text","text":"method; it does not assert that every operation is implemented or qualified."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Automatic Cross-Domain Multi-Model Selector"}
+{"type":"break"}
+{"type":"text","text":"The [selector contract](SELECTOR_AND_SATURATION.md) owns these requirements."}
+{"type":"text","text":"They specify the intended automatic service, not evidence that selection works."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Typed approach registry and history"}
+{"type":"break"}
+{"type":"text","text":"See [typed approach registry](SELECTOR_AND_SATURATION.md#typed-approach-registry)"}
+{"type":"text","text":"and [typed trial history](SELECTOR_AND_SATURATION.md#typed-trial-history)."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Registered participants and roles"}
+{"type":"break"}
+{"type":"text","text":"See [participant registry](SELECTOR_AND_SATURATION.md#participant-registry) and"}
+{"type":"text","text":"[multi-model proposal modes](SELECTOR_AND_SATURATION.md#multi-model-proposal-modes)."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Selector inputs and output"}
+{"type":"break"}
+{"type":"text","text":"See [normalization](SELECTOR_AND_SATURATION.md#cross-domain-normalization),"}
+{"type":"text","text":"[selection policy](SELECTOR_AND_SATURATION.md#selection-policy), and"}
+{"type":"text","text":"[selection receipts](SELECTOR_AND_SATURATION.md#selection-receipt)."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Recursive selection boundary"}
+{"type":"break"}
+{"type":"text","text":"See [recursive SAME-R](SELECTOR_AND_SATURATION.md#recursive-same-r) and"}
+{"type":"text","text":"[selector evaluation](SELECTOR_AND_SATURATION.md#recursive-selector-evaluation)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Capability-Transfer Profile"}
+{"type":"break"}
+{"type":"field","key":"Capability transfer is the primary SAME-R profile","space":" ","value":"an intervention attempts to"}
+{"type":"text","text":"move a named externally measured behavior into a model, router, rule system, or"}
+{"type":"text","text":"other learned component. A transfer claim is an outcome of the trial, not an"}
+{"type":"text","text":"assumption built into the method name."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"One-Sentence Contract"}
+{"type":"break"}
+{"type":"text","text":"A SAME-R capability-transfer claim has this form:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Under a frozen student, training recipe, dataset budget, evaluator, and split,"}
+{"type":"code","text":"intervention X improves external capability Y over both anchor and matched"}
+{"type":"code","text":"random control, satisfies guardrails G, reproduces across required seeds, and"}
+{"type":"code","text":"is bound to complete receipts R."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"If any clause is missing, the result is evidence for a narrower statement, not"}
+{"type":"text","text":"a capability-transfer claim."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The Questions SAME-R Separates"}
+{"type":"break"}
+{"type":"text","text":"SAME-R exists to keep these questions from collapsing into one aggregate score:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Did the teacher, generator, selector, or curator produce a different data"}
+{"type":"text","text":"   distribution?"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Did the student fit that distribution?"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Did external behavior improve on untouched evaluation items?"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Did the named intervention cause the improvement, rather than row count,"}
+{"type":"text","text":"   order, schedule, model capacity, evaluator drift, or seed variance?"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Did important guardrails remain valid?"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Is the selected artifact reproducible and eligible for promotion?"}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Is a serving improvement changing capability, or only latency and cost?"}
+{"type":"break"}
+{"type":"text","text":"Training loss directly addresses only question 2."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scope"}
+{"type":"break"}
+{"type":"text","text":"SAME-R applies to:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"supervised fine-tuning;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"logit or representation distillation;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"verifier-filtered synthetic data;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"construction-gold data generation;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"controlled pruning and replacement;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"compact rule, tree, router, and table distillation;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"active-learning acquisition comparisons;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"checkpoint and adapter selection;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"retrieval and reranking students;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"compression predictors and expert routers;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"serving changes that might alter outputs."}
+{"type":"break"}
+{"type":"text","text":"SAME-R does not imply:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"policy-gradient reinforcement learning;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"grouped rollouts or advantages;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"hidden teacher reasoning;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"that synthetic data is suitable as the promotion holdout;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"that teacher agreement is a capability metric;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"that lower loss proves useful behavior;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"that a runtime optimization is a model-quality improvement."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Method Taxonomy"}
+{"type":"break"}
+{"type":"columns","cells":[" Term "," Meaning "," Required comparison "]}
+{"type":"alignment","cells":["---","---","---"]}
+{"type":"row","cells":[" Controlled-lane training "," One frozen recipe is trained on matched data variants. "," Anchor, targeted intervention, matched random control. "]}
+{"type":"row","cells":[" Teacher-assisted distillation "," Teacher outputs, scores, logits, or representations supervise a smaller system. "," Teacher-qualified intervention versus teacher-free or prior-teacher anchor. "]}
+{"type":"row","cells":[" Construction-gold training "," A generator emits both an input and exact labels because it created the labeled objects. "," Constructed targeted rows versus count-matched constructed random rows. "]}
+{"type":"row","cells":[" Verifier-filtered training "," A deterministic or adjudicated verifier accepts candidate rows before training. "," Filtered rows versus matched unfiltered or random-filter rows. "]}
+{"type":"row","cells":[" Compact mechanism distillation "," A large teacher guides a small rule, tree, table, sketch, or router. "," Tiny mechanism versus same-budget random or hand-designed mechanism. "]}
+{"type":"row","cells":[" External-behavior selection "," Saved checkpoints are ranked by an untouched capability metric. "," All eligible checkpoints under one frozen evaluator. "]}
+{"type":"row","cells":[" Receipt-bound promotion "," A result cannot advance without complete lineage and evidence artifacts. "," Candidate receipt versus the promotion-state contract. "]}
+{"type":"row","cells":[" State-reuse serving "," Shared prefixes, KV state, or cached features reduce repeated compute. "," Output parity first; latency and memory second. "]}
+{"type":"break"}
+{"type":"text","text":"These mechanisms may be combined only after each new axis is independently"}
+{"type":"text","text":"measured."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Trial Stages"}
+{"type":"break"}
+{"type":"text","text":"A SAME-R project ledger may record one current detailed trial stage. These"}
+{"type":"text","text":"stages describe progress inside SAME-R; they are not the coarse `status` enum"}
+{"type":"text","text":"enforced by the cross-repository experiment register."}
+{"type":"break"}
+{"type":"columns","cells":[" State "," Minimum evidence "," Permitted claim "]}
+{"type":"alignment","cells":["---","---","---"]}
+{"type":"row","cells":[" `proposed` "," Written hypothesis and named metric. "," The experiment is specified. "]}
+{"type":"row","cells":[" `harness_ready` "," Frozen splits, evaluator, contracts, and dry-run receipts. "," The experiment can be executed comparably. "]}
+{"type":"row","cells":[" `mechanics_proven` "," Training/evaluation completes and artifacts validate. "," The pipeline works mechanically. "]}
+{"type":"row","cells":[" `teacher_qualified` "," Teacher clears task and category thresholds on a disjoint qualification set. "," The teacher may label only qualified scopes. "]}
+{"type":"row","cells":[" `transfer_observed` "," Targeted lane beats anchor on the primary external metric. "," One run observed a capability delta. "]}
+{"type":"row","cells":[" `control_confirmed` "," Targeted lane also beats matched random control. "," The selection or construction heuristic has evidence. "]}
+{"type":"row","cells":[" `seed_confirmed` "," Required additional seeds preserve the declared conclusion. "," The result is not a single-seed observation. "]}
+{"type":"row","cells":[" `capability_proven` "," External win, guardrails, controls, seeds, and receipts all pass. "," The named intervention moved the named capability. "]}
+{"type":"row","cells":[" `promotion_ready` "," Deployment/package constraints and final lineage checks pass. "," The selected artifact may enter promotion review. "]}
+{"type":"row","cells":[" `deployed` "," Deployment receipt identifies the exact promoted artifact. "," The capability artifact is active in the named environment. "]}
+{"type":"break"}
+{"type":"text","text":"Stages advance only while their evidence remains valid. A changed dataset,"}
+{"type":"text","text":"evaluator, prompt, model, or package may invalidate an earlier stage. A"}
+{"type":"text","text":"teacher-free approach skips `teacher_qualified`."}
+{"type":"break"}
+{"type":"text","text":"The pointer-only cross-repository register intentionally uses fewer statuses:"}
+{"type":"break"}
+{"type":"columns","cells":[" SAME-R trial stage "," Experiment-register `status` "]}
+{"type":"alignment","cells":["---","---"]}
+{"type":"row","cells":[" `proposed` "," `proposed` "]}
+{"type":"row","cells":[" `harness_ready` "," `harness_ready` "]}
+{"type":"row","cells":[" `mechanics_proven` through `seed_confirmed` "," `mechanics_proven` "]}
+{"type":"row","cells":[" `capability_proven` or `promotion_ready` "," `capability_proven` "]}
+{"type":"row","cells":[" `deployed` "," `promoted` "]}
+{"type":"break"}
+{"type":"text","text":"Terminal dispositions map directly to `rejected` or `blocked`. The register"}
+{"type":"text","text":"must not claim `capability_proven` from `transfer_observed`,"}
+{"type":"text","text":"`control_confirmed`, or `seed_confirmed` alone."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Ownership Contract"}
+{"type":"break"}
+{"type":"text","text":"A SAME-R program assigns these roles explicitly:"}
+{"type":"break"}
+{"type":"columns","cells":[" Role "," Responsibility "]}
+{"type":"alignment","cells":["---","---"]}
+{"type":"row","cells":[" Domain owner "," Defines legal data, target behavior, category semantics, and human authority. "]}
+{"type":"row","cells":[" Method owner "," Defines lanes, controls, trial stages, and causal claim boundary. "]}
+{"type":"row","cells":[" Executor "," Runs training and evaluation under the frozen contract. "]}
+{"type":"row","cells":[" Teacher owner "," Freezes teacher identity, wrapper, instruction, decoding, and qualification evidence. "]}
+{"type":"row","cells":[" Evaluator owner "," Versions the scorer, thresholds, category rules, and malformed-output policy. "]}
+{"type":"row","cells":[" Artifact owner "," Maintains manifests, hashes, scoreboards, and promotion receipts. "]}
+{"type":"row","cells":[" Serving owner "," Proves output parity and records latency, memory, and cache behavior. "]}
+{"type":"break"}
+{"type":"text","text":"One repository may own several roles, but the receipt must still name them."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scientific Claim Template"}
+{"type":"break"}
+{"type":"text","text":"Write the capability, population, intervention, expected mechanism, metric,"}
+{"type":"text","text":"guardrails, controls, and failure interpretations before result-bearing calls."}
+{"type":"text","text":"The [causal contract](CAUSAL_AND_EVIDENCE_CONTRACTS.md#per-intervention-causal-contract)"}
+{"type":"text","text":"owns the complete requirements. This example is a claim sketch, not a wire format:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"capability: exact grounded legal-span extraction"}
+{"type":"code","text":"intervention: construction-gold rows targeting weak categories"}
+{"type":"code","text":"causal_hypothesis: exact typed manifestations improve weak-category recall"}
+{"type":"code","text":"primary_external_metric: sealed real-document macro span F1"}
+{"type":"code","text":"guardrails: zero malformed JSON; no category precision below threshold"}
+{"type":"code","text":"control: equal-count deterministic random construction templates"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Per-Intervention Causal Contract"}
+{"type":"break"}
+{"type":"text","text":"Use the [causal contract](CAUSAL_AND_EVIDENCE_CONTRACTS.md#per-intervention-causal-contract)"}
+{"type":"text","text":"and [matched operation contract](CAUSAL_AND_EVIDENCE_CONTRACTS.md#matched-operation-contract)."}
+{"type":"text","text":"They define the intervention's immutable identity, population, baseline,"}
+{"type":"text","text":"independent variable, controls, metric, guardrails, and failure interpretation."}
+{"type":"text","text":"The [canonical schema and fixture](contracts/README.md) own serialized fields;"}
+{"type":"text","text":"this specification does not define an alternative payload."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen Run Contract"}
+{"type":"break"}
+{"type":"text","text":"Use [run contract and exact lineage](CAUSAL_AND_EVIDENCE_CONTRACTS.md#run-contract-and-exact-lineage)"}
+{"type":"text","text":"and [retry and attempt contract](CAUSAL_AND_EVIDENCE_CONTRACTS.md#retry-and-attempt-contract)."}
+{"type":"text","text":"Freeze identities and policies before execution; retain actual consumption,"}
+{"type":"text","text":"checkpoint outcomes, and completion evidence afterward. The canonical completed"}
+{"type":"text","text":"bundle is distinct from the frozen pre-execution plan."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What Must Stay Frozen"}
+{"type":"break"}
+{"type":"text","text":"When the independent variable is a data intervention, freeze:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"student model and exact initialization;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"tokenizer and prompt/chat template;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"adapter targets, rank, alpha, dropout, and initialization;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"optimizer, learning rate, scheduler, warmup, weight decay, and clipping;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"batch size, accumulation, row budget, update budget, and stopping policy;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"checkpoint cadence and selection rule;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"dtype, device class, runtime mode, and deterministic settings;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"evaluator version, thresholds, category mapping, and malformed-output policy;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"decoding strategy, temperature, token budget, and retries;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"split membership and item order policy;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"seed for the primary matched comparison."}
+{"type":"break"}
+{"type":"text","text":"If one of these must change, open a separate experiment axis. Do not compare it"}
+{"type":"text","text":"as if only the data changed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Controlled Data Lanes"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Required matched trio"}
+{"type":"break"}
+{"type":"text","text":"Every data-selection claim begins with:"}
+{"type":"break"}
+{"type":"columns","cells":[" Lane "," Data policy "," Purpose "]}
+{"type":"alignment","cells":["---","---","---"]}
+{"type":"row","cells":[" `anchor` "," Current accepted rows under the frozen budget. "," Measures the known baseline. "]}
+{"type":"row","cells":[" `targeted` "," Anchor plus or replacing rows chosen by the named heuristic. "," Tests the intervention. "]}
+{"type":"row","cells":[" `random_control` "," Same operation and count, chosen by seeded deterministic random selection. "," Tests whether the heuristic matters beyond row count or regularization. "]}
+{"type":"break"}
+{"type":"text","text":"The lanes must match in total row count unless row count is itself the declared"}
+{"type":"text","text":"independent variable. Replacement positions and ordering rules must also match."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Optional diagnostic lanes"}
+{"type":"break"}
+{"type":"columns","cells":[" Lane "," Question answered "]}
+{"type":"alignment","cells":["---","---"]}
+{"type":"row","cells":[" `prune` "," Does removing suspect data help without replacement? "]}
+{"type":"row","cells":[" `replace` "," Does targeted replacement add capability beyond pruning? "]}
+{"type":"row","cells":[" `random_prune` "," Does any equal-size reduction behave similarly? "]}
+{"type":"row","cells":[" `random_replace` "," Does any equal-size replacement behave similarly? "]}
+{"type":"row","cells":[" `teacher_control` "," Does the teacher policy matter relative to another frozen teacher policy? "]}
+{"type":"row","cells":[" `construction_control` "," Does the typed construction heuristic matter relative to random templates? "]}
+{"type":"row","cells":[" `dense_checkpoint` "," Did the capability peak before the final checkpoint? "]}
+{"type":"row","cells":[" `seed_confirmation` "," Does the selected conclusion survive another initialization/order seed? "]}
+{"type":"row","cells":[" `blend` "," Do two independently proven capability lanes compose? "]}
+{"type":"row","cells":[" `polish` "," Does narrow continuation improve an already selected artifact? "]}
+{"type":"break"}
+{"type":"text","text":"Do not launch a blend until each contributor independently beats anchor and its"}
+{"type":"text","text":"matched control."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Row Manifest"}
+{"type":"break"}
+{"type":"text","text":"Every row has stable, inspectable provenance:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"json"}
+{"type":"code","text":"{"}
+{"type":"code","text":"  \"row_id\": \"\","}
+{"type":"code","text":"  \"source_id\": \"\","}
+{"type":"code","text":"  \"source_revision\": \"\","}
+{"type":"code","text":"  \"source_split\": \"train\","}
+{"type":"code","text":"  \"capability_buckets\": [],"}
+{"type":"code","text":"  \"teacher_id\": null,"}
+{"type":"code","text":"  \"teacher_qualified_buckets\": [],"}
+{"type":"code","text":"  \"generator_id\": null,"}
+{"type":"code","text":"  \"template_hash\": null,"}
+{"type":"code","text":"  \"manifest_hash\": null,"}
+{"type":"code","text":"  \"exact_duplicate_key\": \"\","}
+{"type":"code","text":"  \"loose_duplicate_key\": \"\","}
+{"type":"code","text":"  \"quality_components\": {},"}
+{"type":"code","text":"  \"lane_action\": \"keep\","}
+{"type":"code","text":"  \"lane_reason\": \"\","}
+{"type":"code","text":"  \"target_hash\": \"\""}
+{"type":"code","text":"}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Static quality components may propose rows. They never promote a lane."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Deterministic Row Order"}
+{"type":"break"}
+{"type":"text","text":"The default row-order key is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"sha256(seed + \"\\0\" + row_id)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Record:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the seed;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"ordered row IDs;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the SHA-256 of the ordered row-ID stream;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"duplicate-removal order;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"replacement positions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"shard boundaries;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"resume cursor and consumed-row count."}
+{"type":"break"}
+{"type":"text","text":"Two runs claiming the same lane and seed must have the same order hash."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Teacher Qualification"}
+{"type":"break"}
+{"type":"text","text":"Qualification, row generation, student diagnostics, and promotion evaluation"}
+{"type":"text","text":"are separate tasks. [Scoped label authority](CAUSAL_AND_EVIDENCE_CONTRACTS.md#scoped-label-authority)"}
+{"type":"text","text":"owns receipt identities, scope, allowed actions, denied cells, and invalidation."}
+{"type":"text","text":"Qualification reports overall and per-category counts, precision, recall,"}
+{"type":"text","text":"contract thresholds, and malformed-output behavior. A failed category cannot"}
+{"type":"text","text":"be authorized by a passing aggregate. Labels outside scope are blocked from"}
+{"type":"text","text":"training manifests."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Fail-closed outputs"}
+{"type":"break"}
+{"type":"text","text":"Teacher output is invalid when it contains an unaccepted envelope, prose where"}
+{"type":"text","text":"structured output is required, missing item rows, duplicate item IDs, malformed"}
+{"type":"text","text":"spans, or a command/runtime failure."}
+{"type":"break"}
+{"type":"text","text":"Invalid output:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"produces zero accepted predictions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"counts corresponding gold items as missed during qualification;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"does not become a negative training example;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"remains visible in the receipt."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Construction-Gold Data"}
+{"type":"break"}
+{"type":"text","text":"Construction-gold generation is preferred when exact labels can be known by"}
+{"type":"text","text":"construction."}
+{"type":"break"}
+{"type":"text","text":"The generator should:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"select a versioned template;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"select a typed manifest;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"render entities, spans, fields, or faults into the template;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"record exact offsets, types, and normalized values during insertion;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"add hard-negative twins and near-boundary cases;"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"validate the rendered example deterministically;"}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"emit row, template, manifest, generator, and validator hashes."}
+{"type":"break"}
+{"type":"text","text":"Constructed rows are training inputs, not the real-world promotion holdout."}
+{"type":"text","text":"The external holdout remains untouched and representative of deployment."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Split And Contamination Contract"}
+{"type":"break"}
+{"type":"text","text":"[Comprehensive contamination audit](CAUSAL_AND_EVIDENCE_CONTRACTS.md#comprehensive-contamination-audit)"}
+{"type":"text","text":"owns the population separation, overlap checks, access audit, approved exceptions,"}
+{"type":"text","text":"and blocking result. Domain profiles apply those requirements to their actual"}
+{"type":"text","text":"sources and grouping units. Corpus-specific tuning in archived compression"}
+{"type":"text","text":"profiles does not waive held-out controls or authorize new research."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Comprehensive contamination audit"}
+{"type":"break"}
+{"type":"text","text":"Use the [audit requirements](CAUSAL_AND_EVIDENCE_CONTRACTS.md#comprehensive-contamination-audit);"}
+{"type":"text","text":"this section does not maintain a second check list."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Contract invalidation"}
+{"type":"break"}
+{"type":"text","text":"Use [contract invalidation](CAUSAL_AND_EVIDENCE_CONTRACTS.md#contract-invalidation)"}
+{"type":"text","text":"for triggers, immutable receipts, affected claims, budget disposition, and"}
+{"type":"text","text":"replacement lineage."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Training Execution"}
+{"type":"break"}
+{"type":"text","text":"Before launch, the executor must verify:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the declared runtime and dependencies are active;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the intended accelerator is doing real compute;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"all input manifests and split files exist and hash correctly;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"model/tokenizer/checkpoint identities match the run contract;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"resume state belongs to the same lane and stage;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"artifact and log paths are durable."}
+{"type":"break"}
+{"type":"text","text":"After launch, verify that the intended accelerator executed work and that"}
+{"type":"text","text":"metrics advance. Training logs must record stage, update, examples consumed,"}
+{"type":"text","text":"loss components,"}
+{"type":"text","text":"learning rate, overflow/skip state, checkpoint writes, evaluator launches, and"}
+{"type":"text","text":"terminal status."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Checkpoint Selection"}
+{"type":"break"}
+{"type":"text","text":"Use [checkpoint and denominator completeness](CAUSAL_AND_EVIDENCE_CONTRACTS.md#checkpoint-and-denominator-completeness)"}
+{"type":"text","text":"for checkpoint coverage, failed attempts, missing items, selection eligibility,"}
+{"type":"text","text":"and the capability-transfer ranking rule. Use [typed metric evidence](CAUSAL_AND_EVIDENCE_CONTRACTS.md#typed-metric-evidence-and-adjudication)"}
+{"type":"text","text":"for each checkpoint's scores, guardrails, strata, outputs, and immutable identities."}
+{"type":"text","text":"The final checkpoint has no privileged status."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Metric And Reward Contract"}
+{"type":"break"}
+{"type":"text","text":"Keep the metric vector before reducing it. This is a conceptual result view,"}
+{"type":"text","text":"not a serialized contract:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"result = {"}
+{"type":"code","text":"  contract_pass,"}
+{"type":"code","text":"  task_score,"}
+{"type":"code","text":"  category_scores,"}
+{"type":"code","text":"  regression_scores,"}
+{"type":"code","text":"  safety_pass,"}
+{"type":"code","text":"  policy_pass,"}
+{"type":"code","text":"  malformed_count,"}
+{"type":"code","text":"  payload_cost,"}
+{"type":"code","text":"  runtime_cost,"}
+{"type":"code","text":"  human_status"}
+{"type":"code","text":"}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"[Typed metric evidence and adjudication](CAUSAL_AND_EVIDENCE_CONTRACTS.md#typed-metric-evidence-and-adjudication)"}
+{"type":"text","text":"owns measurement types, adjudication types, decision roles, scorer identities,"}
+{"type":"text","text":"denominators, uncertainty, dissent, and evidence pointers. A scalar cannot"}
+{"type":"text","text":"compensate for a blocking failure."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Statistical And Seed Confirmation"}
+{"type":"break"}
+{"type":"text","text":"Prefer item-paired comparisons because lanes share the same evaluation items."}
+{"type":"text","text":"Report:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"per-item baseline and candidate scores;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"paired deltas and confidence intervals;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"category/family deltas;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"regression counts and largest regression;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"effect versus random control;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"seed-level results and dispersion;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"whether the conclusion changes under any declared label protocol."}
+{"type":"break"}
+{"type":"text","text":"Run additional seeds only after a targeted lane beats the primary anchor and"}
+{"type":"text","text":"random control. Seeds confirm a hypothesis; they should not be used to search"}
+{"type":"text","text":"for one favorable run."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Search Budget And Formal Saturation"}
+{"type":"break"}
+{"type":"text","text":"Use [search budget](SELECTOR_AND_SATURATION.md#search-budget),"}
+{"type":"text","text":"[adaptive adjustment](SELECTOR_AND_SATURATION.md#adaptive-search-adjustment), and"}
+{"type":"text","text":"[formal saturation](SELECTOR_AND_SATURATION.md#formal-saturation)."}
+{"type":"text","text":"They own counters, rejected-attempt accounting, descendant costs, stopping"}
+{"type":"text","text":"predicates, pending-work checks, and scope. Use the canonical schema for the"}
+{"type":"text","text":"serialized `saturationDecision`; no alternative JSON shape is defined here."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Promotion Receipt"}
+{"type":"break"}
+{"type":"text","text":"[Promotion completeness](CAUSAL_AND_EVIDENCE_CONTRACTS.md#promotion-completeness)"}
+{"type":"text","text":"owns the required evidence chain. A domain promotion receipt binds that chain,"}
+{"type":"text","text":"the selected immutable artifact, the exact claim and exclusions, deployment"}
+{"type":"text","text":"constraints, and the named review decision."}
+{"type":"break"}
+{"type":"text","text":"The canonical suite defines `trialReceipt`, `selectionReceipt`, and"}
+{"type":"text","text":"`saturationDecision`. It does not define a universal `promotionReceipt` wire"}
+{"type":"text","text":"format. Domain owners define that artifact without adding fields to a known"}
+{"type":"text","text":"canonical schema version."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Failure Taxonomy"}
+{"type":"break"}
+{"type":"columns","cells":[" Failure "," Evidence pattern "," Correct conclusion "]}
+{"type":"alignment","cells":["---","---","---"]}
+{"type":"row","cells":[" No learning "," Loss and external metric remain flat. "," Recipe or signal did not move the student. "]}
+{"type":"row","cells":[" Fit without transfer "," Loss improves; external metric does not. "," Student learned rows but not the target capability. "]}
+{"type":"row","cells":[" Random-control equivalence "," Targeted and random lanes move together. "," The targeted heuristic is not established; generic effects remain a hypothesis. "]}
+{"type":"row","cells":[" Format collapse "," Task score may rise but malformed outputs increase. "," Contract failure blocks promotion. "]}
+{"type":"row","cells":[" Category tradeoff "," Aggregate rises while required category falls. "," Candidate fails the category guardrail. "]}
+{"type":"row","cells":[" Seed instability "," Primary run wins; confirmation seeds do not. "," Single-seed observation only. "]}
+{"type":"row","cells":[" Evaluator overfit "," Public diagnostic rises; sealed evaluation does not. "," Selection adapted to the diagnostic set. "]}
+{"type":"row","cells":[" Contamination "," Split, source, or template leakage is found. "," Affected evidence is invalid. "]}
+{"type":"row","cells":[" Checkpoint overtraining "," Earlier checkpoint wins; later checkpoints regress. "," Promote earlier checkpoint if all other gates pass. "]}
+{"type":"row","cells":[" Serving-only win "," Outputs match; latency or memory improves. "," Deployment efficiency improved, not capability. "]}
+{"type":"row","cells":[" Teacher imitation only "," Student agrees with teacher but external metric is flat. "," Imitation improved without proven capability. "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Serving-Side State Reuse"}
+{"type":"break"}
+{"type":"text","text":"Serving optimizations are evaluated in two stages:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"prove output parity under the same model, prompts, decoding, and inputs;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"measure latency, throughput, memory, and cache behavior."}
+{"type":"break"}
+{"type":"text","text":"Prefix and KV reuse receipts should identify:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"shared prefix hash and token count;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"branch/tail inputs;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"reset sequence lengths;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"cache ownership and invalidation;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"output hashes before and after reuse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"prefill, decode, memory, and batch metrics."}
+{"type":"break"}
+{"type":"text","text":"If outputs change, the work is a capability experiment and needs controlled"}
+{"type":"text","text":"lanes. If outputs match, it is a serving experiment and should not be credited"}
+{"type":"text","text":"as training improvement."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Relationship To SRSTC"}
+{"type":"break"}
+{"type":"text","text":"The enwiki9 lane is archived by user decision. This section retains a historical"}
+{"type":"text","text":"profile, not execution authority; [project status](../enwiki9/operations/runtime/project_status.json)"}
+{"type":"text","text":"controls reopening."}
+{"type":"break"}
+{"type":"text","text":"`SRSTC` is the registered enwiki9 name for the Streaming Self-Referential"}
+{"type":"text","text":"Semantic Table Coder. `SRSTM` is not currently a registered Gamma mechanism;"}
+{"type":"text","text":"when it appears without a separate definition, treat it as a likely reference"}
+{"type":"text","text":"to SRSTC rather than silently creating a second algorithm."}
+{"type":"break"}
+{"type":"text","text":"SAME-R and SRSTC occupy different layers:"}
+{"type":"break"}
+{"type":"columns","cells":[" Layer "," SAME-R "," SRSTC "]}
+{"type":"alignment","cells":["---","---","---"]}
+{"type":"row","cells":[" Purpose "," Establish whether an intervention transfers capability. "," Predict future bits from decoder-rebuilt semantic and structural recurrence. "]}
+{"type":"row","cells":[" Runtime role "," None required; it is an experiment and promotion method. "," Archived compressor expert, retrieval table, probability mixer, and router. "]}
+{"type":"row","cells":[" State "," Run contracts, lane manifests, checkpoints, metrics, receipts. "," Decoded prefix, bounded span tables, sketches, candidates, probabilities, online weights. "]}
+{"type":"row","cells":[" Primary metric "," Domain external behavior plus guardrails. "," Exact held-out and constructive codelength after counted costs. "]}
+{"type":"row","cells":[" Teacher use "," Qualify, compare, and distill teachers under controlled lanes. "," May consume only a final prefix-rebuildable distilled mechanism. "]}
+{"type":"row","cells":[" Final artifact "," Selected model, adapter, rule, table, router, or no-promotion result. "," Deterministic decoder component and arithmetic-coded archive. "]}
+{"type":"break"}
+{"type":"text","text":"SRSTC can be a SAME-R target. SAME-R can test interventions to improve:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"span segmentation;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"sketch or key construction;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"candidate retrieval;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"candidate usefulness scoring;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"expert selection and abstention;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"fixed-point posterior updates;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"table capacity and eviction;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"integration with FX2 residual probabilities."}
+{"type":"break"}
+{"type":"text","text":"SAME-R does not replace SRSTC, and SRSTC does not by itself establish a SAME-R"}
+{"type":"text","text":"causal claim. A positive SRSTC shadow receipt proves measured codelength for one"}
+{"type":"text","text":"mechanism. It does not prove why a teacher-selected data or feature intervention"}
+{"type":"text","text":"worked unless the matched lanes and controls isolate that intervention."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"SAME-R experiment for Qwen-guided SRSTC"}
+{"type":"break"}
+{"type":"text","text":"The strongest proposed bridge is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"FX2 base probabilities"}
+{"type":"code","text":"+ true bits"}
+{"type":"code","text":"+ WRT/Wiki causal state"}
+{"type":"code","text":"+ SRSTC decoder-rebuilt candidate spans"}
+{"type":"code","text":"        |"}
+{"type":"code","text":"Qwen3 embedding retrieves or characterizes candidates offline"}
+{"type":"code","text":"        |"}
+{"type":"code","text":"Qwen3 reranker scores continuation usefulness offline"}
+{"type":"code","text":"        |"}
+{"type":"code","text":"exact counterfactual coder computes the gold codelength delta"}
+{"type":"code","text":"        |"}
+{"type":"code","text":"small causal student/router is trained under matched SAME-R lanes"}
+{"type":"code","text":"        |"}
+{"type":"code","text":"student is replayed against untouched FX2 blocks"}
+{"type":"code","text":"        |"}
+{"type":"code","text":"only the smallest paying deterministic component enters native replay"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The exact counterfactual label is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"gain_bits(candidate, state) ="}
+{"type":"code","text":"    fx2_codelength_bits - candidate_mixed_codelength_bits"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Qwen does not define truth. The exact coder does. Qwen proposes candidates,"}
+{"type":"text","text":"representations, or rankings that may help the small student learn the useful"}
+{"type":"text","text":"regions."}
+{"type":"break"}
+{"type":"text","text":"Use these matched lanes:"}
+{"type":"break"}
+{"type":"columns","cells":[" Lane "," Policy "]}
+{"type":"alignment","cells":["---","---"]}
+{"type":"row","cells":[" `srstc_anchor` "," Existing deterministic SRSTC features and exact counterfactual labels. "]}
+{"type":"row","cells":[" `srstc_qwen_curated` "," Same budget plus rows/features selected by the frozen Qwen hybrid teacher. "]}
+{"type":"row","cells":[" `srstc_random_control` "," Same count and placement selected by deterministic random policy. "]}
+{"type":"break"}
+{"type":"text","text":"Freeze:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"FX2 trace and exact coder;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"candidate generation and candidate count;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"student architecture and payload budget;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"training recipe, updates, checkpoints, and seed;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"train/validation/test block membership;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"code/table-cost accounting;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"promotion threshold and regression cap."}
+{"type":"break"}
+{"type":"text","text":"Select the checkpoint by:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"heldout_saved_bytes"}
+{"type":"code","text":"- compressed_student_or_rule_bytes"}
+{"type":"code","text":"- static_table_bytes"}
+{"type":"code","text":"- integration_code_bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Blocking failures include:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"future text, block IDs, or future-derived page labels in student inputs;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"hidden Qwen vectors, weights, or indexes at decode;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"floating-point nondeterminism in the final coder path;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"curated lane failing to beat random control;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"positive teacher similarity without positive codelength;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"gains that disappear against the FX2 substrate;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"payload cost larger than held-out savings;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"unbounded block regression or online state."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Evidence ladder for the bridge"}
+{"type":"break"}
+{"type":"columns","cells":[" Level "," Evidence "," Claim "]}
+{"type":"alignment","cells":["---:","---","---"]}
+{"type":"row","cells":[" 1 "," Qwen teacher ranking or representation result. "," Chooses a candidate intervention. "]}
+{"type":"row","cells":[" 2 "," Matched SAME-R shadow lanes on exact FX2 residual rows. "," Tests whether Qwen selection transfers to codelength. "]}
+{"type":"row","cells":[" 3 "," Tiny student or rule with counted payload on held-out blocks. "," Establishes positive net shadow capability. "]}
+{"type":"row","cells":[" 4 "," Multiple disjoint block and seed confirmations. "," Establishes transfer stability. "]}
+{"type":"row","cells":[" 5 "," Native archive, roundtrip, determinism, resource, and official accounting receipts. "," Establishes a constructive compression result. "]}
+{"type":"break"}
+{"type":"text","text":"The retained SRSTC raw-shadow win and negative unchanged FX2 transfer framed"}
+{"type":"text","text":"level 2 as the historical question. They do not authorize a new experiment. A"}
+{"type":"text","text":"generic embedding adjacency or page-order proxy would not answer that question."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Domain Profiles"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Translation"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Primary metric: external BLEU/chrF or declared domain metric."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Guardrails: language, protected tokens, numbers, entities, placeholders, and"}
+{"type":"text","text":"  in-domain retention."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Controls: anchor, targeted replacement, random replacement."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Selection: external metric first; final checkpoint has no privilege."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"WGSL and code"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Primary metric: family-disjoint pass@1 under execution."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Guardrails: response contract, compile, dispatch, CPU oracle, numerical and"}
+{"type":"text","text":"  historical regressions."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Controls: accepted anchor, targeted verifier-qualified rows, equal-count"}
+{"type":"text","text":"  random in-domain rows."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Selection: sealed execution behavior, not token loss or textual similarity."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Legal and grounded extraction"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Primary metric: sealed real-document exact grounded-span precision, recall,"}
+{"type":"text","text":"  and F1 by category."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Guardrails: schema validity, exact source anchoring, citations, policy, and"}
+{"type":"text","text":"  human-authority boundaries."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Controls: accepted anchor, targeted construction-gold rows, deterministic"}
+{"type":"text","text":"  random construction rows."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Selection: external category metrics with zero malformed outputs."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Embedding and reranking"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Primary metric: task-specific retrieval/ranking behavior, not teacher cosine"}
+{"type":"text","text":"  alone."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Guardrails: instruction contract, finite outputs, normalization, category or"}
+{"type":"text","text":"  language retention, and payload/runtime limits."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Controls: baseline pairs, teacher-selected hard examples, matched random hard"}
+{"type":"text","text":"  examples."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Selection: untouched retrieval/ranking tasks and downstream task impact."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"enwiki9 compression and SRSTC"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Primary metric: exact held-out and native arithmetic-coded bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Guardrails: causality, decoder rebuildability, roundtrip, determinism, block"}
+{"type":"text","text":"  regression, memory, runtime, and counted artifact bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Controls: current SRSTC mechanism, Qwen-curated compact student, matched random"}
+{"type":"text","text":"  student/data selection."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Selection: net bytes after compressed payload and integration cost."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Simulatte visual construction"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Primary metric: hash-bound gold prompt obligation pass rate in final pixels."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Guardrails: exact counts, relations, poses, no generic-only geometry, Phase 7"}
+{"type":"text","text":"  pixel proof, Scene Proof, and human screenshot adjudication."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Controls: category-level anchor, prompt-obligation construction, and seeded"}
+{"type":"text","text":"  choice from the same candidate set."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Selection: sealed screenshot behavior, not grammar IDs or self-reported"}
+{"type":"text","text":"  intermediate receipts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Profile: [Simulatte construction](./domains/simulatte/README.md)."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Tinker-trained browser adapters"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Primary metric: sealed task gain over the byte-identical base checkpoint."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Guardrails: sealed retention, Doppler import and inference parity, exact"}
+{"type":"text","text":"  adapter lineage, and explicit determinism levels."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Controls: base checkpoint, Tinker PEFT candidate, and any declared training"}
+{"type":"text","text":"  or adapter-capacity control under matched populations."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Selection: exact Doppler browser artifact behavior, not trainer loss or an"}
+{"type":"text","text":"  upstream PEFT score."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Profile: [Tinker browser adapter evaluation](./domains/tinker_browser/README.md)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence For The Outer Contract"}
+{"type":"break"}
+{"type":"text","text":"The results below are evidence for SAME-R's evaluation, control, selection, and"}
+{"type":"text","text":"promotion rules. They are not evidence that SAME-R automatically chose the"}
+{"type":"text","text":"interventions. Every approach selection represented here was made explicitly by"}
+{"type":"text","text":"an operator or a domain-specific script. The machine-readable subset is pinned"}
+{"type":"text","text":"by repository revision and SHA-256 in the [cross-repository experiment"}
+{"type":"text","text":"register](./experiments/experiment-register.jsonl)."}
+{"type":"break"}
+{"type":"columns","cells":[" Program "," Artifact-backed observation "," SAME-R rule supported "," Claim boundary "]}
+{"type":"alignment","cells":["---","---","---","---"]}
+{"type":"row","cells":[" TranslateGemma partial replacement "," Targeted `replace05` reached external WMT13 BLEU `33.7353`, above the `32.9055` prior leader. Extending the same data to 6k steps fell to `33.2481`; low-learning-rate polish reached `33.6283` without making a new leader. See the [translation results](../distillation/translation/README.md) and [normalized bundle](../distillation/translation/runs/results_bundle/summary.md). "," Select checkpoints by the frozen external metric; neither lower loss, more updates, continuation, nor final-step status has promotion privilege. "," This supports external checkpoint selection for this EN/ES experiment. It does not by itself complete random-control or seed-confirmed attribution for `replace05`. "]}
+{"type":"row","cells":[" WGSL SFT capability transfer "," The verified Qwen 3.5 9B seed-11 SFT path moved family-disjoint public compiler-repair pass@1 from `8.36%` to `88.29%` over `299` tasks. See the [WGSL project receipt](../distillation/wgsl/README.md) and immutable [Doppler V10 receipt](https://github.com/clocksmith/doppler/blob/b141d4394adabd4840524d0260ce25d8edbcf7ec/docs/status/wgsl-repair-v10-2026-07-12.md). "," Measure capability on an external execution-based evaluator rather than inferring it from training loss. "," This establishes one-seed compiler repair, not semantic kernel correctness, seed stability, or promotion readiness. "]}
+{"type":"row","cells":[" WGSL optimizer comparison "," From the selected SFT checkpoint, one clipped GRPO-with-KL update reached `94.98%` public pass@1 with 20 paired wins and zero losses, while the retained DPO lane regressed to `36.79%`. See the [WGSL project receipt](../distillation/wgsl/README.md) and immutable [Doppler V11 receipt](https://github.com/clocksmith/doppler/blob/7625aa7e44ae359d1ec0c4f4a486281274256697/docs/status/wgsl-repair-v11-2026-07-12.md). "," Inner methods are swappable under a fixed sampler and verifier, and losing methods remain in history rather than being hidden. "," This is a one-seed public compiler-repair optimizer result. It is not a general GRPO-over-DPO claim or semantic-kernel proof. "]}
+{"type":"row","cells":[" WGSL V12 controlled data curation "," After correcting an earlier byte-identical-prefix ablation, V12 consumed every 1,200-row lane once across three seeds. Targeted `external20` reached `99.443%` mean public compiler-repair pass@1 versus `98.439%` for anchor and `98.885%` for matched random replacement, and beat anchor at every seed. See the immutable [Doppler V12 result](https://github.com/clocksmith/doppler/blob/015c628aba6988428e06657a8e81ebd095815aec/docs/status/wgsl-repair-v12-2026-07-13.md). "," A targeted intervention must beat both anchor and matched random control under complete lane exposure, frozen external evaluation, and seed replication; names and training loss are insufficient. "," The frozen rule reproduced, but none of six per-seed comparisons was significant after Holm correction, the long stratum has nine tasks, and no semantic-kernel or promotion claim follows. "]}
+{"type":"row","cells":[" Columbo teacher qualification "," On a disjoint 6-document, 52-span, 17-category qualification corpus, Claude qualified `14/17` categories and Codex `15/17`, with zero format failures. Both failed `employer` recall (`0.5`) and `person_name` precision (`0.5556`); Claude also missed the `witness_identity` precision threshold. See the immutable [Columbo qualification log](https://github.com/clocksmith/columbo/blob/ab4a87c4ddc5ec0ef72fc71895a1055235ce55e4/docs/hybrid-distillation-plan.md) and the [Claude](https://github.com/clocksmith/columbo/blob/f95167ab207bbdc27b20916650220de637466e57/corpus/training/columbo/teacher-distillation/qualification/claude-p-sonnet.qualification.2026-07-13T00-45-29-853Z.qualification.json) and [Codex](https://github.com/clocksmith/columbo/blob/f95167ab207bbdc27b20916650220de637466e57/corpus/training/columbo/teacher-distillation/qualification/codex-exec.qualification.2026-07-13T00-46-58-234Z.qualification.json) receipts. "," Teacher authority is category-scoped and fail-closed; an overall score cannot authorize labels for a failed category. "," These receipts qualify teacher/category cells only. They do not prove student transfer or authorize the failed cells. "]}
+{"type":"row","cells":[" Doppler serving and state reuse "," Doppler compare receipts keep output or semantic correctness beside, but separate from, efficiency accounting: the generation receipt records an exact `128/128` token match and a resolved KV-cache plan, while the reranker receipt records semantic correctness and separately times the shared 73-token prefix phase. See the immutable [generation parity receipt](https://github.com/clocksmith/doppler/blob/d089c9d7fd8d67d8ebaf47f869cb81cee163143d/benchmarks/vendors/results/compare_20260709T154633.json) and [reranker prefix receipt](https://github.com/clocksmith/doppler/blob/d089c9d7fd8d67d8ebaf47f869cb81cee163143d/benchmarks/vendors/results/rerank_compare_qwen-3-reranker-0-6b-q4k-ehf16-af32_20260709T192830.json). "," KV/prefix reuse is serving evidence only after output parity or the declared semantic contract passes; latency and memory gains do not become capability gains. "," These receipts support serving correctness and phase accounting for their exact models and workloads. Without a matched no-reuse ablation, they do not prove that reuse caused a speedup; they also do not show that model capability improved. "]}
+{"type":"row","cells":[" Null and rejected trials "," The V8 WGSL student changed all 72 adapter tensors but scored `0/6` constructive passes, matching the base, and produced 30 policy violations; its mixed lane regressed completion loss and was rejected before replay. Other retained failures include neutral-to-worse kernel geometries, historical translation random-control rows and overtrained checkpoints, the failed DPO policy, and continuations that did not beat their selected anchor. See the immutable [V8 terminal receipt](https://github.com/clocksmith/doppler/blob/90ca8e7d88e945f29a8f0c658a8c4f36d9cc6b26/docs/status/wgsl-student-replay-v8-2026-07-11.json), Doppler's [ruled-out kernel table](https://github.com/clocksmith/doppler/blob/91e45a6bdb427b56c19f2e5c7e3862a7b374034c/docs/developer-guides/16-kernel-performance-optimization.md), Gamma's [translation comparison ledger](../distillation/translation/runs/RUN_COMPARE.md), and the V11 receipt above. "," Null, equivalent, regressing, and rejected lanes remain first-class history and constrain the next intervention. "," Negative evidence is scoped to the tested shape, seed, artifact, and evaluator; it is not a universal ban on the method family. Historical random controls are retained evidence, not a matched causal control for `replace05`. "]}
+{"type":"break"}
+{"type":"text","text":"The next EN/ES campaign is governed by the separate"}
+{"type":"text","text":"[single-student promotion contract](../distillation/translation/promotion/README.md)."}
+{"type":"text","text":"That contract treats all current NativeKD2 and WMT13 results as feasibility and"}
+{"type":"text","text":"diagnostic evidence. It does not upgrade the historical translation register"}
+{"type":"text","text":"row or reuse WMT13 for future checkpoint selection or promotion."}
+{"type":"break"}
+{"type":"text","text":"Together, these results validate SAME-R's outer evaluation discipline: matched"}
+{"type":"text","text":"contracts expose invalid comparisons, external metrics select artifacts,"}
+{"type":"text","text":"category and regression guardrails limit authority, parity separates serving"}
+{"type":"text","text":"from capability, and receipts retain both winners and failures."}
+{"type":"break"}
+{"type":"text","text":"They do **not** validate automatic cross-domain approach selection, recursive"}
+{"type":"text","text":"self-selection, or autonomous promotion. The [selector claim boundary](SELECTOR_AND_SATURATION.md#selector-claim-boundary)"}
+{"type":"text","text":"owns that acceptance requirement; the [README](README.md#what-is-implemented)"}
+{"type":"text","text":"owns current implementation status."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Worked Applications And Claim Boundaries"}
+{"type":"break"}
+{"type":"text","text":"These examples illustrate how to apply SAME-R. A historical result remains bound"}
+{"type":"text","text":"to its original receipts. A planned profile does not become evidence merely by"}
+{"type":"text","text":"appearing here."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"TranslateGemma partial replacement"}
+{"type":"break"}
+{"type":"text","text":"The TranslateGemma EN/ES program demonstrates why the targeted intervention,"}
+{"type":"text","text":"random controls, and checkpoint selection must remain separate."}
+{"type":"break"}
+{"type":"text","text":"Starting evidence:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"prior leader `pack06/prune10`: 1,568 rows, external BLEU `32.9055`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"full replacement `pack06/replace10`: statically plausible but below the"}
+{"type":"text","text":"  leader after training;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a seed-only rerun was weaker;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"low-learning-rate continuation of the old leader was weaker."}
+{"type":"break"}
+{"type":"text","text":"The next experiment reconstructed the frozen best-five data mix and narrowed"}
+{"type":"text","text":"the suspected edit:"}
+{"type":"break"}
+{"type":"columns","cells":[" Lane "," Intervention "," Rows "," Best external BLEU "," Interpretation "]}
+{"type":"alignment","cells":["---","---","---:","---:","---"]}
+{"type":"row","cells":[" `prune10` "," Previous broad prune leader. "," 1,568 "," 32.9055 "," Anchor leader. "]}
+{"type":"row","cells":[" `prune05` "," Remove only the highest-risk half. "," 1,584 "," 32.8755 "," Near miss; smaller pruning alone did not explain a win. "]}
+{"type":"row","cells":[" `replace05` "," Replace those 16 rows with top frozen candidates. "," 1,600 "," 33.7353 "," New externally selected leader. "]}
+{"type":"row","cells":[" `replace05_6k` "," Same data, longer schedule. "," 1,600 "," 33.2481 "," More updates reduced external quality. "]}
+{"type":"row","cells":[" `replace05_polish` "," Continue from the leader at lower LR. "," 1,600 "," 33.6283 "," Close, but no new leader. "]}
+{"type":"break"}
+{"type":"text","text":"The reusable conclusions are limited and concrete:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Narrow partial replacement beat the prior student under the external metric."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Pruning alone did not produce the same improvement."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Longer training and polishing did not improve the selected capability."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"The best checkpoint, not the terminal checkpoint, defined the candidate."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Static row quality proposed the lane but did not establish the result."}
+{"type":"break"}
+{"type":"text","text":"This does not prove that partial replacement is universally superior. It proves"}
+{"type":"text","text":"that one frozen partial-replacement intervention won in that experiment."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Doppler WGSL V10 and V12"}
+{"type":"break"}
+{"type":"text","text":"The WGSL repair program demonstrates both a strong observed capability movement"}
+{"type":"text","text":"and the need to restrict the claim."}
+{"type":"break"}
+{"type":"text","text":"The V10 recipe used:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Qwen 3.5 9B student;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"rank-32 LoRA across attention and MLP projections;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"completion-only replacement targets;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"hundreds of compiler-reproducing rows;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"family-disjoint evaluation;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a frozen sampler and Radeon compiler verifier."}
+{"type":"break"}
+{"type":"text","text":"The seed-11 adapter moved public family-disjoint compiler-repair pass@1 from"}
+{"type":"text","text":"`8.36%` to `88.29%` on `299` tasks. The external Zero-TVM subgroup moved from"}
+{"type":"text","text":"`9.73%` to `71.68%`."}
+{"type":"break"}
+{"type":"text","text":"The exact claim boundary remains narrower than those large deltas:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"compilation repair is demonstrated;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"semantic ML-kernel correctness is not demonstrated;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a single seed does not establish stability;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"missing anchor/curated/random data controls prevent attribution to one data"}
+{"type":"text","text":"  source;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"no RLVR claim follows from SFT;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"promotion still requires sealed dispatch, CPU-oracle, numerical,"}
+{"type":"text","text":"  metamorphic, and historical-regression checks."}
+{"type":"break"}
+{"type":"text","text":"V11 then isolated optimizer behavior from the selected SFT checkpoint. Both"}
+{"type":"text","text":"optimizer lanes used only the separate `285`-task diagnostic split. Twelve"}
+{"type":"text","text":"groups supplied `96` nonzero-advantage samples; `11` groups had constructive"}
+{"type":"text","text":"verifier variance and one varied only on exact-reference match."}
+{"type":"break"}
+{"type":"text","text":"One clipped GRPO-with-KL update moved public pass@1 from `88.29%` to `94.98%`,"}
+{"type":"text","text":"with `20` paired wins and zero losses. Zero-TVM pass@1 moved from `71.68%` to"}
+{"type":"text","text":"`86.73%`. The matched `400`-step DPO lane overfit `11` pairs and regressed to"}
+{"type":"text","text":"`36.79%`, so it is rejected."}
+{"type":"break"}
+{"type":"text","text":"This supports a one-seed public compiler-repair RLVR result. It does not prove"}
+{"type":"text","text":"semantic kernel correctness or promotion readiness, and it does not resolve"}
+{"type":"text","text":"the missing SFT data-lane controls or seed confirmations."}
+{"type":"break"}
+{"type":"field","key":"V12 corrects a data-ablation flaw","space":" ","value":"an earlier update budget consumed the same"}
+{"type":"text","text":"prefix across nominal lanes, so the experiment did not actually expose the"}
+{"type":"text","text":"replacement difference. V12 hash-orders and consumes the complete matched lane"}
+{"type":"field","key":"budgets. This is a core SAME-R lesson","space":" ","value":"different manifest names do not prove that"}
+{"type":"text","text":"the learner consumed different interventions."}
+{"type":"break"}
+{"type":"text","text":"The corrected matrix is now complete. All nine base-initialized Qwen 3.5 9B"}
+{"type":"text","text":"LoRA SFT runs consumed their 1,200 rows once, and every exported adapter matched"}
+{"type":"text","text":"its recorded byte digest. The targeted `external20` lane reached `99.443%` mean"}
+{"type":"text","text":"public compiler-repair pass@1, compared with `98.439%` for anchor and `98.885%`"}
+{"type":"text","text":"for the count-matched random replacement. It beat anchor at all three seeds and"}
+{"type":"text","text":"also passed the already-frozen diagnostic selection rule when replayed"}
+{"type":"text","text":"descriptively on public outcomes. Mean long-stratum pass@1 was `92.593%` versus"}
+{"type":"text","text":"`59.259%` for anchor."}
+{"type":"break"}
+{"type":"text","text":"This is `seed_confirmed` evidence inside the detailed SAME-R trial model, but"}
+{"type":"text","text":"the cross-repository register remains at coarse `mechanics_proven`: none of the"}
+{"type":"text","text":"six per-seed paired control tests is significant after Holm correction, the"}
+{"type":"text","text":"long stratum contains only nine tasks, and the experiment has no sealed"}
+{"type":"text","text":"semantic-kernel suite. It supports a narrow controlled-data SFT conclusion,"}
+{"type":"text","text":"not teacher distillation, RLVR, semantic correctness, adapter inference parity,"}
+{"type":"text","text":"runtime performance, or promotion."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Gamma, Doppler, and Columbo grounded extraction profile"}
+{"type":"break"}
+{"type":"text","text":"This is a cross-repository application profile, not a completed capability"}
+{"type":"text","text":"claim. Columbo owns the domain truth and promotion policy; Gamma owns the"}
+{"type":"text","text":"controlled training execution; Doppler contributes teacher qualification,"}
+{"type":"text","text":"runtime evidence patterns, and serving primitives."}
+{"type":"break"}
+{"type":"heading","level":4,"space":" ","title":"Target behavior"}
+{"type":"break"}
+{"type":"text","text":"The external target is sealed-holdout extraction quality:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact grounded spans;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"per-category recall and precision;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"output-contract validity;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"real-document evaluation isolated from synthetic construction."}
+{"type":"break"}
+{"type":"text","text":"Training loss remains diagnostic. A checkpoint that emits no usable findings"}
+{"type":"text","text":"cannot win because its loss is lower."}
+{"type":"break"}
+{"type":"heading","level":4,"space":" ","title":"Frozen training recipe"}
+{"type":"break"}
+{"type":"text","text":"The planned primary comparison freezes:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"student checkpoint and tokenizer;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"rank `32`, alpha `64`, dropout `0.05`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"all seven declared attention/MLP projection targets;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"completion-masked causal-LM loss;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"optimizer, schedule, update budget, dtype, device, and seed;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"row count, deterministic row order, evaluator, and decode contract."}
+{"type":"break"}
+{"type":"text","text":"Only the data-lane intervention changes."}
+{"type":"break"}
+{"type":"heading","level":4,"space":" ","title":"Matched lanes"}
+{"type":"break"}
+{"type":"columns","cells":[" Lane "," Columbo extraction policy "]}
+{"type":"alignment","cells":["---","---"]}
+{"type":"row","cells":[" `anchor` "," Current accepted training rows under the frozen row budget. "]}
+{"type":"row","cells":[" `curated` "," Same row budget, with targeted constructed or adjudicated replacements. "]}
+{"type":"row","cells":[" `random_control` "," Same replacement count and positions, selected deterministically without the quality heuristic. "]}
+{"type":"break"}
+{"type":"text","text":"If curated and random control move together, the construction heuristic has not"}
+{"type":"text","text":"demonstrated value."}
+{"type":"break"}
+{"type":"heading","level":4,"space":" ","title":"Deterministic ordering"}
+{"type":"break"}
+{"type":"text","text":"Rows follow the [deterministic row-order rule](#deterministic-row-order)."}
+{"type":"text","text":"The order hash enters lineage. Resume receipts record the consumed prefix so a"}
+{"type":"text","text":"lane cannot silently skip the rows that distinguish it from its control."}
+{"type":"break"}
+{"type":"heading","level":4,"space":" ","title":"Teacher qualification"}
+{"type":"break"}
+{"type":"text","text":"Qualification, row labeling, and student holdout remain disjoint. The supplied"}
+{"type":"text","text":"qualification snapshot contains:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"six synthetic/public documents;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"52 exact gold spans;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"all 17 categories;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"category thresholds recall `>= 0.8` and precision `>= 0.7`."}
+{"type":"break"}
+{"type":"text","text":"Receipts bind teacher, CLI, command, corpus, instruction, thresholds,"}
+{"type":"text","text":"per-category counts, and format failures. In the supplied snapshot, Claude"}
+{"type":"text","text":"qualifies 14 categories and Codex 15; neither qualifies `employer` or"}
+{"type":"text","text":"`person_name`. Those categories cannot use their outputs as qualified teacher"}
+{"type":"text","text":"evidence unless a later versioned qualification receipt changes the result."}
+{"type":"break"}
+{"type":"heading","level":4,"space":" ","title":"Fail-closed extraction output"}
+{"type":"break"}
+{"type":"text","text":"Accepted output envelopes are explicitly enumerated. Prose, malformed"}
+{"type":"text","text":"envelopes, missing document rows, and command failures produce zero accepted"}
+{"type":"text","text":"predictions and count the corresponding qualification gold as missed. Invalid"}
+{"type":"text","text":"teacher output is never converted into a negative student label."}
+{"type":"break"}
+{"type":"heading","level":4,"space":" ","title":"Construction-gold lane"}
+{"type":"break"}
+{"type":"text","text":"The targeted constructed lane does not ask a teacher to rediscover spans in"}
+{"type":"text","text":"finished prose. It uses:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"a teacher- or curator-authored document template;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"a typed entity manifest;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"deterministic insertion of every entity;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"exact character offsets emitted during rendering;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"hard-negative twins such as public names, partial identifiers, and"}
+{"type":"text","text":"   citation-shaped strings;"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"generator, template, manifest, and rendered-row hashes."}
+{"type":"break"}
+{"type":"text","text":"These rows are training-only. They cannot enter the real-document sealed KPI"}
+{"type":"text","text":"holdout."}
+{"type":"break"}
+{"type":"heading","level":4,"space":" ","title":"Checkpoint and seed policy"}
+{"type":"break"}
+{"type":"text","text":"Every saved checkpoint is evaluated on the same declared checkpoint-selection"}
+{"type":"text","text":"population and per-category metrics. Columbo selects by external span behavior"}
+{"type":"text","text":"with zero malformed TSV/JSON outputs as a blocking guardrail. A selected lane"}
+{"type":"text","text":"must reproduce on the required seeds; sealed promotion evaluation is reserved"}
+{"type":"text","text":"for the predeclared final comparison and is not reused to rank checkpoints."}
+{"type":"text","text":"Data sources remain isolated until each proposed edit independently beats anchor"}
+{"type":"text","text":"and random control."}
+{"type":"break"}
+{"type":"heading","level":4,"space":" ","title":"Receipt-visible promotion"}
+{"type":"break"}
+{"type":"text","text":"Promotion rejects:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"evaluation-source contamination;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"split reuse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"empty predictions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"blocking F1 or category regressions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"duplicate adapter hashes presented as different candidates;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"malformed output;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"missing comparison lanes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"missing generator, template, manifest, or qualification hashes."}
+{"type":"break"}
+{"type":"heading","level":4,"space":" ","title":"Serving-side prefix reuse"}
+{"type":"break"}
+{"type":"text","text":"The JSON serving path may reuse a shared prefix containing matter, policy,"}
+{"type":"text","text":"source/release context, categories, and excerpts, then branch into contextual"}
+{"type":"text","text":"redaction and clause/responsiveness tails."}
+{"type":"break"}
+{"type":"text","text":"The scan-loop extension may use prefix KV retention, reset to a recorded"}
+{"type":"text","text":"sequence length, token-to-character anchoring, and category-specific candidate"}
+{"type":"text","text":"scores. It remains a serving experiment until output parity is proven. If the"}
+{"type":"text","text":"changed scan loop alters findings, it becomes a separate SAME-R capability axis."}
+{"type":"break"}
+{"type":"heading","level":4,"space":" ","title":"Explicit exclusions"}
+{"type":"break"}
+{"type":"text","text":"This profile does not use policy gradients, advantages, grouped rollouts,"}
+{"type":"text","text":"hidden teacher reasoning, synthetic KPI holdouts, teacher similarity as the"}
+{"type":"text","text":"promotion metric, or customer documents in remote teacher calls. It is"}
+{"type":"text","text":"qualification-gated controlled-lane SFT with deterministic verification and"}
+{"type":"text","text":"external capability selection."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Interpreting null and negative results"}
+{"type":"break"}
+{"type":"text","text":"A SAME-R program records null and negative lanes as first-class evidence:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"targeted equals random: the heuristic is not established;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"lower loss with unchanged external score: fit without transfer;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"one seed wins and confirmations fail: unstable observation;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"final checkpoint loses to an earlier checkpoint: overtraining after the"}
+{"type":"text","text":"  capability peak;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"teacher agrees with student but exact verifier is flat: imitation without"}
+{"type":"text","text":"  capability;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Qwen improves SRSTC semantic ranking but not FX2 codelength: semantic proxy"}
+{"type":"text","text":"  failed substrate transfer;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"shadow compression win disappears after payload accounting: non-paying"}
+{"type":"text","text":"  mechanism;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"native replay loses despite shadow evidence: integration shape failed."}
+{"type":"break"}
+{"type":"text","text":"These outcomes narrow the search. They are not rewritten as successes and are"}
+{"type":"text","text":"not hidden from the experiment register."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Canonical Artifact Layout"}
+{"type":"break"}
+{"type":"text","text":"This is a capability-transfer layout convention. File locations do not define"}
+{"type":"text","text":"serialized fields or replace immutable artifact pointers."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"runs/<experiment_id>/<lane_id>/<seed>/"}
+{"type":"code","text":"  run_contract.json"}
+{"type":"code","text":"  run_contract.txt"}
+{"type":"code","text":"  inputs/"}
+{"type":"code","text":"    rows.jsonl"}
+{"type":"code","text":"    rows.manifest.jsonl"}
+{"type":"code","text":"    rows.order.txt"}
+{"type":"code","text":"    split_manifest.json"}
+{"type":"code","text":"  qualification/"}
+{"type":"code","text":"    teacher_receipt.json"}
+{"type":"code","text":"    failures.jsonl"}
+{"type":"code","text":"  training/"}
+{"type":"code","text":"    metrics.jsonl"}
+{"type":"code","text":"    checkpoint-*/"}
+{"type":"code","text":"  evaluation/"}
+{"type":"code","text":"    manifest.jsonl"}
+{"type":"code","text":"    scoreboard.md"}
+{"type":"code","text":"    scoreboard_rows.csv"}
+{"type":"code","text":"    checkpoint-*/"}
+{"type":"code","text":"      summary.json"}
+{"type":"code","text":"      predictions.jsonl"}
+{"type":"code","text":"      failures.jsonl"}
+{"type":"code","text":"  receipts/"}
+{"type":"code","text":"    contamination_audit.json"}
+{"type":"code","text":"    runtime_receipt.json"}
+{"type":"code","text":"    promotion_receipt.json"}
+{"type":"code","text":"  logs/"}
+{"type":"code","text":"    train.log"}
+{"type":"code","text":"    evaluate.log"}
+{"type":"code","text":"    rebuild.log"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Domain-specific deterministic artifacts, such as compiler logs, span ledgers,"}
+{"type":"text","text":"coder traces, or archive hashes, live beside the relevant checkpoint receipt."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision Table"}
+{"type":"break"}
+{"type":"text","text":"These actions propose a next intervention. Changes to frozen fields open a new"}
+{"type":"text","text":"contract; they do not amend the comparison that produced the observation."}
+{"type":"break"}
+{"type":"columns","cells":[" Observation "," Next action "]}
+{"type":"alignment","cells":["---","---"]}
+{"type":"row","cells":[" Targeted equals random control "," Reject heuristic attribution; inspect generic row-count effect. "]}
+{"type":"row","cells":[" Targeted beats anchor and random "," Run seed confirmation with the frozen contract. "]}
+{"type":"row","cells":[" External rises then falls "," Increase checkpoint density around the observed peak. "]}
+{"type":"row","cells":[" In-domain rises but external falls "," Record specialization; do not promote for the external capability. "]}
+{"type":"row","cells":[" External rises but a blocking category falls "," Narrow the intervention or add an independently proven anchor lane. "]}
+{"type":"row","cells":[" Prune beats replace "," Test smaller prune and partial replacement around the suspect rows. "]}
+{"type":"row","cells":[" Replace beats prune "," Audit paying replacement rows and build a narrower targeted pool. "]}
+{"type":"row","cells":[" Polish worsens "," Preserve the earlier selected checkpoint and stop that continuation axis. "]}
+{"type":"row","cells":[" Seed confirmation fails "," Reject stable-transfer claim; change the intervention rather than searching seeds. "]}
+{"type":"row","cells":[" Teacher fails a category "," Do not use its labels as qualified evidence for that category. "]}
+{"type":"row","cells":[" Student matches teacher but verifier is flat "," Reject capability-transfer claim. "]}
+{"type":"row","cells":[" Serving parity passes and latency improves "," Promote as serving evidence only. "]}
+{"type":"row","cells":[" Compression shadow wins but native replay loses "," Retire unchanged integration shape; inspect substrate transfer. "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Anti-Patterns"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Calling every mixture of data or models `hybrid` without naming the isolated"}
+{"type":"text","text":"  intervention."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Changing models, recipes, and datasets without declaring a bundle intervention"}
+{"type":"text","text":"  and restricting the causal claim to that bundle."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Selecting the final checkpoint because it is final."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Promoting lower training loss without external behavior."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Omitting random controls for data-selection claims."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Seed roulette before a primary controlled-lane win."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Using the same items for teacher qualification and student promotion."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Treating invalid teacher output as negative supervision."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Hiding malformed outputs or failed commands from denominators."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Blending unproven lanes so one win can mask one loss."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Treating learned similarity as a deterministic verifier."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Calling output-changing serving work a latency-only optimization."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Shipping hidden teacher weights, indexes, labels, or future information in a"}
+{"type":"text","text":"  compression decoder."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Minimal Operating Loop"}
+{"type":"break"}
+{"type":"text","text":"This loop applies to controlled-lane capability transfer. Non-training"}
+{"type":"text","text":"approaches execute their declared operation under the causal contract instead"}
+{"type":"text","text":"of adding a training stage."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Freeze the capability, population, intervention, metric, controls, guardrails,"}
+{"type":"text","text":"   and failure interpretation under the [causal contract](#per-intervention-causal-contract)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Freeze participant authority, search budget, and stopping policy under the"}
+{"type":"text","text":"   [selector contract](SELECTOR_AND_SATURATION.md). When selection is automatic,"}
+{"type":"text","text":"   retain its selection receipt before executing the selected intervention."}
+{"type":"text","text":"   Operator selection is recorded as operator selection."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Freeze the lane/seed plans under [run lineage](#frozen-run-contract)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Materialize matched lanes and validate planned manifests, row order,"}
+{"type":"text","text":"   positions, splits, authority, and the [contamination audit](#split-and-contamination-contract)."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Execute each lane, retain all attempts, and record actual consumption and"}
+{"type":"text","text":"   completion evidence. Check that the learner encountered the intervention."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Evaluate every required checkpoint, retain full denominators and"}
+{"type":"text","text":"   [typed metric evidence](#metric-and-reward-contract), and select under the"}
+{"type":"text","text":"   [checkpoint rule](#checkpoint-selection)."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Compare with both controls and complete the required"}
+{"type":"text","text":"   [seed confirmation](#statistical-and-seed-confirmation)."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"Emit the [promotion evidence](#promotion-receipt) or retain a terminal"}
+{"type":"text","text":"   negative, blocked, or invalidated result."}
+{"type":"item","indent":"","marker":"9.","space":" ","text":"For managed search, retain the [saturation decision](#search-budget-and-formal-saturation)"}
+{"type":"text","text":"   before selecting another isolated intervention or recording the stop."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Adoption Checklist"}
+{"type":"break"}
+{"type":"text","text":"Use the authoritative checks rather than copying their field lists:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Causality and matched operations](CAUSAL_AND_EVIDENCE_CONTRACTS.md#per-intervention-causal-contract)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Run lineage](CAUSAL_AND_EVIDENCE_CONTRACTS.md#run-contract-and-exact-lineage)"}
+{"type":"text","text":"  and [attempt retention](CAUSAL_AND_EVIDENCE_CONTRACTS.md#retry-and-attempt-contract)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Label authority](CAUSAL_AND_EVIDENCE_CONTRACTS.md#scoped-label-authority)"}
+{"type":"text","text":"  and [contamination audit](CAUSAL_AND_EVIDENCE_CONTRACTS.md#comprehensive-contamination-audit)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Checkpoint completeness](CAUSAL_AND_EVIDENCE_CONTRACTS.md#checkpoint-and-denominator-completeness)"}
+{"type":"text","text":"  and [typed metrics](CAUSAL_AND_EVIDENCE_CONTRACTS.md#typed-metric-evidence-and-adjudication)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Selection policy](SELECTOR_AND_SATURATION.md#selection-policy),"}
+{"type":"text","text":"  [budget](SELECTOR_AND_SATURATION.md#search-budget),"}
+{"type":"text","text":"  [saturation](SELECTOR_AND_SATURATION.md#formal-saturation), and"}
+{"type":"text","text":"  [recursive accounting](SELECTOR_AND_SATURATION.md#recursive-same-r), where used."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Invalidation](CAUSAL_AND_EVIDENCE_CONTRACTS.md#contract-invalidation)"}
+{"type":"text","text":"  and [promotion completeness](CAUSAL_AND_EVIDENCE_CONTRACTS.md#promotion-completeness)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Canonical contract validation](contracts/README.md#validation)"}
+{"type":"text","text":"  and [experiment registration](experiments/README.md)."}
+{"type":"break"}
+{"type":"text","text":"The [minimal operating loop](#minimal-operating-loop) applies these contracts"}
+{"type":"text","text":"to capability-transfer trials. Historical examples do not replace acceptance."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Naming Guidance"}
+{"type":"break"}
+{"type":"text","text":"Use `SAME-R` only for an experiment that has a frozen contract, controlled lane or"}
+{"type":"text","text":"otherwise justified causal comparison, external behavior metric, guardrails,"}
+{"type":"text","text":"and a receipt-visible trial stage."}
+{"type":"break"}
+{"type":"text","text":"Use narrower mechanism names when appropriate:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`teacher-assisted distillation`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`construction-gold SFT`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`verifier-filtered SFT`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`targeted replacement lane`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`compact router distillation`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`external-behavior checkpoint selection`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`state-reuse serving optimization`."}
+{"type":"break"}
+{"type":"text","text":"Do not rename SRSTC to SAME-R. SRSTC is an inner compression mechanism; SAME-R"}
+{"type":"text","text":"is the outer method used to test and improve it."}

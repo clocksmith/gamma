@@ -1,16 +1,16 @@
 # Verify a private review with a single resident model
 
-[All 64 drafts matched](RESULT.md). Verifying guesses while reading saved 2.72% over the faster rival.
+[All 64 drafts matched](RESULT.doc.jsonl). Verifying guesses while reading saved 2.72% over the faster rival.
 
-The original trial stopped on a numerical mismatch. See the [precision test and recount correction](PRECISION.md) before using this initial build. Use role_count.py for scoring.
+The original trial stopped on a numerical mismatch. See the [precision test and recount correction](PRECISION.doc.jsonl) before using this initial build. Use role_count.py for scoring.
 
-[Decision rule](PLAN.md) · [Program file](receipts/task/review.json) · [Frozen development inputs](FREEZE.sha256)
+[Decision rule](PLAN.doc.jsonl) · [Program file](receipts/task/review.json) · [Frozen development inputs](FREEZE.sha256)
 
 The worker runs the same eight-example prompt and four restricted choices under three schedules. It uses the Reploid scheduler on a single private session. It has no external tool privileges. Do not install the worker in a live service.
 
 ## Rebuild
 
-Start with the [branches worker](../branches/README.md) and apply its [width repair](../branches/WIDTH.md). Set FIX to that study directory. Use a new absolute path for TRIAL. Use Python 3.11 or later, Node 22 and the original Doppler dependencies and model assets. No second copy of the checkpoint is required.
+Start with the [branches worker](../branches/README.md) and apply its [width repair](../branches/WIDTH.doc.jsonl). Set FIX to that study directory. Use a new absolute path for TRIAL. Use Python 3.11 or later, Node 22 and the original Doppler dependencies and model assets. No second copy of the checkpoint is required.
 
 ~~~sh
 shasum -a 256 -c -s FREEZE.sha256

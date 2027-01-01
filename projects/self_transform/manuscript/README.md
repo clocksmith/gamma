@@ -1,6 +1,6 @@
 # Self-Transform working revision
 
-[Read the paper and appendices](working.pdf) · [Claim and scope](CLAIM.md) · [Number trace](claims.md) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
+[Read the paper and appendices](working.pdf) · [Claim and scope](CLAIM.doc.jsonl) · [Number trace](claims.doc.jsonl) · [Original release](../../../docs/papers/self-transform-matched-state/README.md)
 
 **Draft, for independent review.** One argument connects the optimizer
 forks and weight programs. Give the control access to progress already
@@ -110,21 +110,21 @@ Page 53 [recovers a whole published adapter as well as the starting words](../in
 
 Page 54 [retains three public adapters in the deployed weights](../inkling_warp_v11/native_library/README.md), including the inactive ones. [Coding factor fields](../inkling_warp_v11/factor_entropy/README.md) removes the apparent capacity barrier for a parity competitor.
 
-Page 55 [compares one-byte block codes](../inkling_warp_v11/phase_rate/README.md) under the same movement restriction, then lets the binary alternative [move both coordinates](../inkling_warp_v11/phase_bank/RELAX_RESULT.md). That single change reverses the ranking.
+Page 55 [compares one-byte block codes](../inkling_warp_v11/phase_rate/README.md) under the same movement restriction, then lets the binary alternative [move both coordinates](../inkling_warp_v11/phase_bank/RELAX_RESULT.doc.jsonl). That single change reverses the ranking.
 
-Page 56 gives a [lower bound for every parity decoder](../inkling_warp_v11/phase_nonlinear/PROOF.md), including nonlinear ones. On one common distribution the phase construction strictly beats that bound. It can use more moves at an individual starting position.
+Page 56 gives a [lower bound for every parity decoder](../inkling_warp_v11/phase_nonlinear/PROOF.doc.jsonl), including nonlinear ones. On one common distribution the phase construction strictly beats that bound. It can use more moves at an individual starting position.
 
 Page 57 gives the [seven-code comparison](../inkling_warp_v11/phase_bank/README.md) on the actual three-adapter library. The best binary alternative changes fewer words if both axes may move.
 
 Page 58 [solves the four-word problem](../inkling_warp_v11/phase_four/README.md) at the largest possible fixed rate. It also gives the opponent a [different decoder at each starting point](../inkling_warp_v11/phase_prices/README.md).
 
-Page 59 proves a [response optimum for reversible quarter turns](../inkling_warp_v11/phase_shell/PROOF.md). Implementations on 64 Inkling rows miss both hundredfold targets.
+Page 59 proves a [response optimum for reversible quarter turns](../inkling_warp_v11/phase_shell/PROOF.doc.jsonl). Implementations on 64 Inkling rows miss both hundredfold targets.
 
 Page 60 [tests all 14 groups](../inkling_warp_v11/phase_groups/README.md) and [all 15 nonempty adapter combinations](../inkling_warp_v11/phase_many/README.md). The library fits but one state misses the predeclared movement target.
 
 ### G. A local advantage over a trained adapter
 
-Pages 61–62 give the [comparison with five trained adapters](../inkling_warp_v11/head_to_head/primary/TABLES.md) and the [audit of every cutoff](../inkling_warp_v11/phase_margin/README.md). The 448-byte rotation improves order on one-person amendments. Its only win over a fitted adapter at the same site comes on two-person amendments, where a single shift can explain every edited choice.
+Pages 61–62 give the [comparison with five trained adapters](../inkling_warp_v11/head_to_head/primary/TABLES.doc.jsonl) and the [audit of every cutoff](../inkling_warp_v11/phase_margin/README.md). The 448-byte rotation improves order on one-person amendments. Its only win over a fitted adapter at the same site comes on two-person amendments, where a single shift can explain every edited choice.
 
 ### H. What does an exact recovery preserve?
 
@@ -140,7 +140,7 @@ Page 69 separates [choosing coordinates before rounding](../inkling_warp_v11/pha
 
 Pages 70–71 compare [three complete attention adapters](../inkling_warp_v12/teachers/README.md) and [the next turn with AntiLoop](../inkling_warp_v12/turns/README.md). The latter fixed the progress timeout and introduced a new timeout on a stalled case.
 
-Pages 72–73 derive [a reversible map on the original FP32 buffers](../inkling_warp_v12/lifts/README.md) and separate [the real weight coverage](../inkling_warp_v12/response/COVERAGE.md) from [generated CPU timing](../inkling_warp_v12/packed_cpu/README.md) and [software Vulkan replay](../inkling_warp_v12/doppler/README.md).
+Pages 72–73 derive [a reversible map on the original FP32 buffers](../inkling_warp_v12/lifts/README.md) and separate [the real weight coverage](../inkling_warp_v12/response/COVERAGE.doc.jsonl) from [generated CPU timing](../inkling_warp_v12/packed_cpu/README.md) and [software Vulkan replay](../inkling_warp_v12/doppler/README.md).
 
 ### J. Generating programs with a reversible edit
 
@@ -150,7 +150,7 @@ Page 76 distinguishes the [optimized array clock](../inkling_warp_v12/gqa_cpu/RE
 
 Pages 77–78 follow a [single punctuation decision](../inkling_warp_v12/punctuation/README.md) back to the fitted operations. The [interactive pair](../inkling_warp_v12/example/README.md) shows one instruction in both directions. The [coverage result](../inkling_warp_v12/residues/README.md) measures how a change of representation reduces the error when applying either a fitted turn or a LoRA.
 
-Pages 79–81 give the [collision](../inkling_warp_v12/stress/README.md), [three-change bound](../inkling_warp_v12/range/BOUND.md) and [alternative representations](../inkling_warp_v12/carry/README.md), followed by the [492-byte experiment](../inkling_warp_v12/micro/README.md). Decreasing the error in the weights and recovering a sequence of decisions are different tests.
+Pages 79–81 give the [collision](../inkling_warp_v12/stress/README.md), [three-change bound](../inkling_warp_v12/range/BOUND.doc.jsonl) and [alternative representations](../inkling_warp_v12/carry/README.md), followed by the [492-byte experiment](../inkling_warp_v12/micro/README.md). Decreasing the error in the weights and recovering a sequence of decisions are different tests.
 
 Page 82 checks [what reaches the logits](../inkling_warp_v12/precision/README.md). Recovering small weights improved numerical fidelity but left every generated ID unchanged. A separate [100-switch test on real CPU matrices](../inkling_warp_v12/residue_cpu/README.md) measured the price of checking both ends of the transition.
 
@@ -158,9 +158,9 @@ Page 82 checks [what reaches the logits](../inkling_warp_v12/precision/README.md
 
 Page 83 compares [two policy fits](../inkling_warp_v12/workflows/README.md) with a predictor that can see only the preceding answer tokens. A [changed objective](../inkling_warp_v12/decisions/README.md) improved training pair order while losing whole programs. Page 84 gives an outside classifier its own generator on [two-code jobs](../inkling_warp_v12/dispatch/README.md) and [typed calls](../inkling_warp_v12/slot_calls/README.md).
 
-Page 85 compares [six LoRA ranks](../inkling_warp_v12/slot_calls/RANKS.md) and [paired errors](../inkling_warp_v12/call_parts/TABLES.md). Rank 32 gained nine complete calls over rank four against a required twenty. Both lost the same factual answer. No compact fit followed.
+Page 85 compares [six LoRA ranks](../inkling_warp_v12/slot_calls/RANKS.doc.jsonl) and [paired errors](../inkling_warp_v12/call_parts/TABLES.doc.jsonl). Rank 32 gained nine complete calls over rank four against a required twenty. Both lost the same factual answer. No compact fit followed.
 
-Page 86 checks whether [punctuation and stopping](../inkling_warp_v12/call_gradients/TABLES.md) explain the gradient concentration. They contributed 11.6% of the leading signed projection at the base. The [24-layer measurement](../inkling_warp_v12/call_sites/TABLES.md) distinguishes the local gradient from the rank needed for correct generation.
+Page 86 checks whether [punctuation and stopping](../inkling_warp_v12/call_gradients/TABLES.doc.jsonl) explain the gradient concentration. They contributed 11.6% of the leading signed projection at the base. The [24-layer measurement](../inkling_warp_v12/call_sites/TABLES.doc.jsonl) distinguishes the local gradient from the rank needed for correct generation.
 
 ### L. What does exact restoration cost?
 
@@ -172,19 +172,19 @@ Page 90 asks when [a two-byte integer grid](../inkling_warp_v12/integer_bridge/R
 
 Page 91 tests [turns and periodic shears](../inkling_warp_v12/integer_complex/README.md) at two bytes per word. Using a spare bit in the [untouched heads](../inkling_warp_v12/inactive_heads/README.md) preserves the same effective weights as a separate 131,396-byte index. Both readers agree on 96 products. The three packets address the same task.
 
-Page 92 places [the same two-byte edit inside one resident model](../inkling_warp_v12/phase_service/TABLES.md). All 100 verified changes finished in under 20 ms after registration. The eight development functions, factual probes and exact BF16 return all passed. The tie with unmerged LoRA remained. The [isolated matrix tests](../inkling_warp_v12/inactive_heads/CPU.md) report separate costs for storing recovery data.
+Page 92 places [the same two-byte edit inside one resident model](../inkling_warp_v12/phase_service/TABLES.doc.jsonl). All 100 verified changes finished in under 20 ms after registration. The eight development functions, factual probes and exact BF16 return all passed. The tie with unmerged LoRA remained. The [isolated matrix tests](../inkling_warp_v12/inactive_heads/CPU.doc.jsonl) report separate costs for storing recovery data.
 
-Page 93 times [32 batches in varying order](../inkling_warp_v12/head_service/TABLES.md). The embedded method missed the 5% target against the index and both LoRA implementations. The three projection readers and every operation outside generation together occupied [less than 0.74% of either decision window](../inkling_warp_v12/head_service/SCOPE.md). The [first auditor failed](../inkling_warp_v12/head_service/CORRECTION.md) because it used the score digest of the earlier rank reader. The recount checks the admitted two-byte reference without a tolerance.
+Page 93 times [32 batches in varying order](../inkling_warp_v12/head_service/TABLES.doc.jsonl). The embedded method missed the 5% target against the index and both LoRA implementations. The three projection readers and every operation outside generation together occupied [less than 0.74% of either decision window](../inkling_warp_v12/head_service/SCOPE.doc.jsonl). The [first auditor failed](../inkling_warp_v12/head_service/CORRECTION.doc.jsonl) because it used the score digest of the earlier rank reader. The recount checks the admitted two-byte reference without a tolerance.
 
 ### M. Which changes carry the specialist's behavior?
 
-On 16 Hemlock development requests a 15,944-byte shared rank-one edit solved 15 after [fitting complete answers](../inkling_warp_v14/DIRECT.md). Sine and linear lifts each solved one. Four examples solved all 16. The reserve stayed closed.
+On 16 Hemlock development requests a 15,944-byte shared rank-one edit solved 15 after [fitting complete answers](../inkling_warp_v14/DIRECT.doc.jsonl). Sine and linear lifts each solved one. Four examples solved all 16. The reserve stayed closed.
 
-Page 94 removes all 72 query, key and value updates from a [public Hemlock specialist](../inkling_warp_v14/README.md). It kept the same 15 successes. Those updates alone solved none. Pages 95–96 measure the fitted responses and [change the partner weights](../inkling_warp_v14/STABILITY.md). Page 97 compares direct fits and separates the stored instruction from the additional 580,386,816 resident bytes on 96 matrices.
+Page 94 removes all 72 query, key and value updates from a [public Hemlock specialist](../inkling_warp_v14/README.md). It kept the same 15 successes. Those updates alone solved none. Pages 95–96 measure the fitted responses and [change the partner weights](../inkling_warp_v14/STABILITY.doc.jsonl). Page 97 compares direct fits and separates the stored instruction from the additional 580,386,816 resident bytes on 96 matrices.
 
-Page 98 checks [32 earlier calls](../inkling_warp_v14/VOCABULARY.md) under four versions of the prompt. With a vocabulary of intent and argument names the unedited model solved nine, ahead of the saved rank-four and rank-32 fits at six and five. Removing the layer-23 value update recovered only one of the rank-32 adapter's two factual losses and introduced a different error.
+Page 98 checks [32 earlier calls](../inkling_warp_v14/VOCABULARY.doc.jsonl) under four versions of the prompt. With a vocabulary of intent and argument names the unedited model solved nine, ahead of the saved rank-four and rank-32 fits at six and five. Removing the layer-23 value update recovered only one of the rank-32 adapter's two factual losses and introduced a different error.
 
-[Research assignment for the next experiment](RESEARCH_PROMPT.md)
+[Research assignment for the next experiment](RESEARCH_PROMPT.doc.jsonl)
 
 ## Build and verify
 
@@ -219,11 +219,11 @@ archive and preview in the release slot remain the v1 snapshot.
 | --- | --- |
 | Pinned release and checked endpoint medians | Verified by source.py |
 | Reproducible comparisons and limits | [New code and receipts](../inkling_warp_v4/README.md) |
-| Independent blind range author and scorer | [Frozen inputs and rule](../inkling_warp_v4/SEAL.md) |
-| Internal projection | [Independent development recount](../inkling_warp_v7/independent.json) and [context replay](../inkling_warp_v7/CACHE.md) |
+| Independent blind range author and scorer | [Frozen inputs and rule](../inkling_warp_v4/SEAL.doc.jsonl) |
+| Internal projection | [Independent development recount](../inkling_warp_v7/independent.json) and [context replay](../inkling_warp_v7/CACHE.doc.jsonl) |
 | Independent manuscript review | Open |
 | Matched end-to-end economics | Open. The adapter had different preparation and supervision. |
-| Written policy to edit | [Compiler and constrained controller](../inkling_warp_v5/DISPATCH.md) |
+| Written policy to edit | [Compiler and constrained controller](../inkling_warp_v5/DISPATCH.doc.jsonl) |
 | Matched strategy evolution | [Inkling decision fork](../inkling_warp_v6/README.md) with both arms refitting and a frozen comparison policy |
-| Transfer from a specialist | [Teacher removal and prompt comparisons](../inkling_warp_v14/DECISION.md). Development only. |
+| Transfer from a specialist | [Teacher removal and prompt comparisons](../inkling_warp_v14/DECISION.doc.jsonl). Development only. |
 | Author sign-off and submission | Open |

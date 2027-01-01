@@ -1,0 +1,71 @@
+{"type":"document","version":1,"sha256":"24ed088051c085138ddd15434f16e833cba5042ebfd9c61af1f6fed12f970063","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Savant Student Beats TranslateGemma"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"**PASS**"}
+{"type":"break"}
+{"type":"field","key":"Scope","space":" ","value":"in-domain clean merged EN<->ES translation holdout, 128 rows."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Claim"}
+{"type":"break"}
+{"type":"text","text":"The Gemma 3 1B Savant student beats `google/translategemma-4b-it` on both BLEU"}
+{"type":"text","text":"and chrF in one paired greedy evaluation. It also wins both metrics separately"}
+{"type":"text","text":"for EN->ES and ES->EN."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Models"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Student:"}
+{"type":"text","text":"  `projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1600_bf16_codexreplace05_pack06_defer_studentonly_v1/stage_a/checkpoint-004000`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Teacher: `google/translategemma-4b-it`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Student size class: 1B"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Teacher size class: 4B"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Result"}
+{"type":"break"}
+{"type":"columns","cells":[" scope "," student BLEU "," teacher BLEU "," delta BLEU "," student chrF "," teacher chrF "," delta chrF "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" overall "," 54.4500 "," 45.4563 "," +8.9937 "," 72.3516 "," 70.8387 "," +1.5129 "]}
+{"type":"row","cells":[" EN->ES "," 57.7884 "," 51.3369 "," +6.4515 "," 73.0159 "," 72.9659 "," +0.0499 "]}
+{"type":"row","cells":[" ES->EN "," 50.3034 "," 37.7406 "," +12.5628 "," 71.5408 "," 68.2184 "," +3.3224 "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Contract"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Pair file:"}
+{"type":"text","text":"  `projects/distillation/translation/training_data/translate_distill_pairs.eval3_indomain_clean_merged_128.jsonl`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Pair-file SHA-256:"}
+{"type":"text","text":"  `0bef72ecdc09eb0d65564312f76c0333d756d5a4978608b4f69a6b5ad4857e39`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Student training input:"}
+{"type":"text","text":"  `projects/distillation/translation/runs/translategemma4b_es_en_gemma3_1b_stagea_goldgrid_rows1600_bf16_codexreplace05_pack06_defer_studentonly_v1/inputs/train_pairs.rows1600.normalized.jsonl`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Student training-input SHA-256:"}
+{"type":"text","text":"  `2cfea3f81a44cb469d9229862a98763c7e31a78d1ae78a3b90fc54fd8c543e92`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Decode: greedy, `num_beams=1`, `temperature=0.0`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Runtime: `.venv_rocm`, `torch=2.12.1+rocm7.2`, `transformers=4.57.6`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Device: Radeon 8060S Graphics through `device=cuda`, bfloat16"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Student tokenizer: student checkpoint tokenizer"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Teacher tokenizer: TranslateGemma tokenizer"}
+{"type":"break"}
+{"type":"text","text":"Validation found 128 student rows, 128 teacher rows, identical row order, no"}
+{"type":"text","text":"empty predictions, and no prompt fragments in either prediction file."}
+{"type":"text","text":"Normalized comparison against the student's 1,600-row training input found"}
+{"type":"text","text":"zero exact source matches and zero exact source-target pair matches."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Artifacts"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Verifier:"}
+{"type":"text","text":"  `.venv_rocm/bin/python projects/distillation/translation/runs/savant_student_teacher_paired_20260710/verify_claim.py`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Sweep scoreboard:"}
+{"type":"text","text":"  `projects/distillation/translation/runs/savant_student_teacher_paired_20260710/paired_checkpoint_sweep_greedy/scoreboard.md`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Paired summary:"}
+{"type":"text","text":"  `projects/distillation/translation/runs/savant_student_teacher_paired_20260710/indomain_clean_128/compare_eval_summary.json`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Paired-summary SHA-256:"}
+{"type":"text","text":"  `c7dbdfb6b780a4a35bde28a048ca49abbcd8d90d8a4be81e6d356ecd82b4676a`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Student predictions SHA-256:"}
+{"type":"text","text":"  `5ccff143480f3a23e5ad6ad5036c914b5de57c070a1a65039d079ea8da859cf9`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Teacher predictions SHA-256:"}
+{"type":"text","text":"  `dc0e61a09cb41564aa0ff05b0daafa531e95025707d5ae109ee0c7c50ce405b7`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Boundary"}
+{"type":"break"}
+{"type":"text","text":"This is an in-domain holdout claim, not an external WMT13 claim. The paired"}
+{"type":"text","text":"external receipt in the same run scores the student at `33.7353 BLEU / 59.6065"}
+{"type":"text","text":"chrF` and the teacher at `33.6973 BLEU / 60.8011 chrF`; the student wins BLEU"}
+{"type":"text","text":"but not chrF there."}

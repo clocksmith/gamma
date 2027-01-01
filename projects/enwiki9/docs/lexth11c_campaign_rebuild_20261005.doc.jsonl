@@ -1,0 +1,116 @@
+{"type":"document","version":1,"sha256":"c331bed85fb91ea798b5e67de4413506e4d156787d7e126289a7c4b4cc299215","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Lexth11c rebuild, measured adaptations and isolated GPU control"}
+{"type":"break"}
+{"type":"text","text":"The pinned donor builds offline with LLVM/Clang 17.0.6, GCC 12.2 headers and"}
+{"type":"text","text":"shared runtime, and UPX 5.1.1. The original tagged source, model, preprocessing,"}
+{"type":"text","text":"PPMD heap and kernels remain unchanged. The finite donor control passes;"}
+{"type":"text","text":"complete full-corpus reproduction is still running. No qualified package or"}
+{"type":"text","text":"verified full-1G score is claimed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Produced files and controlled deltas"}
+{"type":"break"}
+{"type":"columns","cells":[" Measurement "," Result "," Evidence "]}
+{"type":"alignment","cells":[" --- "," ---: "," --- "]}
+{"type":"row","cells":[" Released downloaded compressor plus archive plus 12 option bytes "," 99,313,762 bytes "," [Original accounting](../operations/provenance/lexth11c_accounting_20261004.json) "]}
+{"type":"row","cells":[" Corrected offline rebuilt compressor "," 3,477,188 bytes; 51 more than release "," [Rebuild control](../results/lexth11c_rebuild_control_q0_v3/result.json) "]}
+{"type":"row","cells":[" Corrected rebuilt executable stub "," 198,288 bytes; 52 more than release "," [Full replay plan](../operations/planning/lexth11c_full_recompression_v4_20261005.json) "]}
+{"type":"row","cells":[" Lossless repacking against the preserved first-toolchain parent "," 509 more bytes per weight copy; 3,696 added implementation bytes; net saving **−4,714 bytes** "," [Retired comparison](../results/lexth11c_lossless_repack_q0_v1/result.json) "]}
+{"type":"row","cells":[" Separate diagnostic CLI specialization "," 197,348-byte stub; 940 saved per copy; **1,880 counted component bytes saved** "," [Specialization comparison](../results/lexth11c_executable_specialize_q0_v1/result.json) "]}
+{"type":"break"}
+{"type":"text","text":"The corrected donor, released binary and deterministic repeat produce identical"}
+{"type":"text","text":"6,287-byte raw control archives and identical 20,522,960-byte native prediction"}
+{"type":"text","text":"streams on the complete causal 50,051-byte tagged fixture. Independent inverse"}
+{"type":"text","text":"matches the original fixture. These controls do not reproduce the billion-byte"}
+{"type":"text","text":"score. The corrected order file is one byte smaller than release; the complete"}
+{"type":"text","text":"native replay must resolve that difference using actual output files."}
+{"type":"break"}
+{"type":"text","text":"The first toolchain generation silently selected static libstdc++ because its"}
+{"type":"text","text":"shared-library symlink target was absent. Its source and failed/finite control"}
+{"type":"text","text":"receipts remain preserved. A separate immutable toolchain generation adds the"}
+{"type":"text","text":"exact GCC 12 shared runtime. This build correction earns no saving against the"}
+{"type":"text","text":"released donor by itself."}
+{"type":"break"}
+{"type":"text","text":"The repacking comparison preserves all 435 raw typed and native-promoted tensors"}
+{"type":"text","text":"bit for bit, including floating-point tensors. It excludes Zmix's lossy"}
+{"type":"text","text":"`ENC_BF16_F32` conversion. Parent, treatment and repeat prediction streams and"}
+{"type":"text","text":"archives match, and inverse is exact. Its one declared continuous-count"}
+{"type":"text","text":"configuration, measured against its matched first-toolchain parent, is retired"}
+{"type":"text","text":"after the negative paid result. This does not reject"}
+{"type":"text","text":"all class-conditioned representations or compressed-size training objectives."}
+{"type":"break"}
+{"type":"text","text":"Specialization changes only `runner.cpp` diagnostic long-option dispatch and"}
+{"type":"text","text":"Help. Its packed model, dictionary and order remain byte-identical to the"}
+{"type":"text","text":"corrected donor; native streams, archive, repeat and inverse controls pass."}
+{"type":"text","text":"Both actual executable copies are counted. Full payload preservation is still"}
+{"type":"text","text":"unverified, so the 1,880-byte gain receives no full-corpus objective credit."}
+{"type":"text","text":"The conditional arithmetic, if full payload remains unchanged, is 99,311,985"}
+{"type":"text","text":"complete bytes, leaving 1,311,985 bytes to 98M. It is a forecast, not a score."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Training runtime and new schedule"}
+{"type":"break"}
+{"type":"text","text":"The separate Python 3.12 environment imports PyTorch 2.9.1 with ROCm 7.2.1 and"}
+{"type":"text","text":"Transformers, and executes on native `gfx1151` without the architecture override."}
+{"type":"text","text":"Dependency versions, wheel/deb hashes and loaded userspace libraries are retained"}
+{"type":"text","text":"in the [environment receipt](../operations/provenance/lexth11c_gpu_environment_20261005.json)"}
+{"type":"text","text":"and [operation receipt](../results/lexth11c_gpu_export_control_q0_v1/operations.json)."}
+{"type":"text","text":"Existing host dependencies and drivers are unchanged."}
+{"type":"break"}
+{"type":"text","text":"The dequantized FP16 reference executed but differed from native logits by"}
+{"type":"text","text":"1.562758207321167. A separate integer-domain control preserves W4/W8/A8 dot"}
+{"type":"text","text":"products and original FP32 row-then-token scaling. On eight synthetic tokens,"}
+{"type":"text","text":"its maximum native logit difference is 2.86102294921875e-6 and probability"}
+{"type":"text","text":"difference is 4.172325134277344e-7. All 119 linear sites execute; 208 gradient"}
+{"type":"text","text":"tensors are finite and a fresh AdamW step changes parameters. The backward is"}
+{"type":"text","text":"an explicitly approximate reference Jacobian; native forward values enter loss."}
+{"type":"text","text":"The probe discards its updated model."}
+{"type":"break"}
+{"type":"text","text":"Before any update, all 435 original typed tensors survive actual import/export"}
+{"type":"text","text":"bit for bit. An independent native pass over the exported raw file is"}
+{"type":"text","text":"bit-identical to the released packed-model native pass."}
+{"type":"text","text":"[Export result](../results/lexth11c_gpu_export_control_q0_v1/result.json)."}
+{"type":"text","text":"These are runtime and unchanged-model controls, not full-training readiness."}
+{"type":"text","text":"Ubuntu 26.04 is outside [AMD's published native Linux OS matrix](https://rocm.docs.amd.com/projects/radeon-ryzen/en/latest/docs/compatibility/compatibilityryz/native_linux/native_linux_compatibility.html),"}
+{"type":"text","text":"whose framework validation is FP16. Successful local execution remains diagnostic evidence."}
+{"type":"break"}
+{"type":"text","text":"The [separate resumed-training proposal](../operations/planning/lexth11c_resumed_training_contract_20261005.json)"}
+{"type":"text","text":"initializes released weights with fresh optimizer state, defines a new schedule,"}
+{"type":"text","text":"matches data and updates across ordinary QAT and size-penalized QAT, and specifies"}
+{"type":"text","text":"the penalty formula. It does not reproduce run11 or Zmix. Their unresolved"}
+{"type":"text","text":"historical recipes and Gamma's closed 512-target contracts remain unchanged."}
+{"type":"text","text":"Actual causal full-data prior capture/alignment, measured compressed storage,"}
+{"type":"text","text":"updated-checkpoint native validation and an admitted frozen trainer remain"}
+{"type":"text","text":"prerequisites. Dense priors still project to 241–301 GB; no storage reduction"}
+{"type":"text","text":"has been measured and sharding alone receives no capacity credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Live reproduction and remaining certificates"}
+{"type":"break"}
+{"type":"text","text":"The original released full decode remains on CPU 2 under its existing owner and"}
+{"type":"text","text":"guard. The corrected rebuilt full replay has a separate owner, CPU 12, 12 GiB"}
+{"type":"text","text":"aggregate memory cap, 32 GB scratch cap and 360,600-second aggregate stop. It"}
+{"type":"text","text":"first checks the restricted pinned runtime against retained control artifacts,"}
+{"type":"text","text":"then runs full encode, fresh-directory repeat and no-argument inverse without"}
+{"type":"text","text":"canonical input or source access. Its"}
+{"type":"text","text":"[frozen experiment](../operations/adaptive/experiments/lexth11c_recompress_full1g_q0_v4.json)"}
+{"type":"text","text":"counts produced files with `S=A+2W+C`, including 12 option bytes."}
+{"type":"break"}
+{"type":"field","key":"Three pre-payload failures remain recorded","space":" ","value":"the original corpus symlink was rejected"}
+{"type":"text","text":"before codec execution, then an initial guard sample observed `taskset` before"}
+{"type":"text","text":"its affinity narrowed. The restricted-runtime canary then passed, but full phda9 preprocessing required"}
+{"type":"text","text":"`tmpfile()` in a missing `/tmp` and exited 139 before producing payload. The"}
+{"type":"text","text":"repaired replay uses a hash-verified regular corpus asset, pins the admission"}
+{"type":"text","text":"controller before any child is spawned, and mounts private `/tmp` charged to"}
+{"type":"text","text":"the aggregate memory cgroup. These failures are execution-boundary defects;"}
+{"type":"text","text":"the donor predictor and existing released decode remain preserved."}
+{"type":"break"}
+{"type":"text","text":"Retain the 96,000,000-byte objective and 98,000,000-byte intermediate target."}
+{"type":"text","text":"The diagnostic encode has an observed aggregate cgroup peak above 10 billion"}
+{"type":"text","text":"bytes; its native process RSS and aggregate usage are different measurements."}
+{"type":"text","text":"Qualification must replay under its own decimal limit and complete certificate."}
+{"type":"text","text":"Full score, specialized full replay, Intel/AMD agreement, independent repeated"}
+{"type":"text","text":"reconstruction, isolated single-core calibration, and measured memory within"}
+{"type":"text","text":"10,000,000,000 bytes remain open. A 12 GiB diagnostic envelope is not that memory"}
+{"type":"text","text":"certificate. Recheck prize submission order and predecessor before filing."}
+{"type":"break"}
+{"type":"text","text":"Continue through `python3 tools/enwiki9_lab.py start` and the identity-bound job"}
+{"type":"text","text":"records. After each terminal replay, validate its reflection before selecting a"}
+{"type":"text","text":"descendant. Preserve exact produced archives, hashes, accounting and failures."}

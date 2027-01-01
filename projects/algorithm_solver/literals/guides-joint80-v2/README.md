@@ -1,7 +1,7 @@
 # Joint80 7-bit v2 guide package
 
 Promotion package for BITS slot "JavaScript 80, literal, 7-bit" under
-[BITS_PROMOTION.md](../BITS_PROMOTION.md). It packages the `polish-128` result of
+[BITS_PROMOTION.md](../BITS_PROMOTION.doc.jsonl). It packages the `polish-128` result of
 [matched80-v2](../matched80-v2/README.md) (frozen `e1152485e`, results `4d29bfb4a`) as
 `bits-literal-joint80-7-v2`, superseding `bits-literal-joint80-7-v1`.
 

@@ -1,0 +1,53 @@
+{"type":"document","version":1,"sha256":"4a25967f216fcb6b35ae8fe0da1bf2bcc4d16c3c6432276357b44127b1aafc11","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Pre-Registration: Witness-Rule `K x L` Capacity Sweep (`witness-length-sweep-v1`)"}
+{"type":"break"}
+{"type":"text","text":"**Status:** Frozen before execution. Do not modify this file, `run_length_sweep.py`, or `check_length_sweep.py` after recording `SHA256SUMS-FROZEN`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Research Question"}
+{"type":"break"}
+{"type":"text","text":"How does exact program-spelling capacity on the frozen `matched80` compact cohort (`N = 80` JavaScript programs, alphabet `|Sigma| = 92` with original trailing newlines, pinned at Gamma commit `59ff04415ff2afd04ff2ed451340f4f02852bf18`) trade off across **vocabulary budget `K in 0..92`** and **maximum entry length `L in {1, 2, 4, 8, 16, 32, 160}`** under the length-capped witness rule `W(L)`?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Rule `W(L)` and Evaluated Arms"}
+{"type":"break"}
+{"type":"text","text":"An entry `w` (non-empty byte string) is `W(L)`-legal iff:"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`1 <= len(w) <= L`;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"`w` is not a whole program in the cohort;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"either `len(w) == 1` (single character) or `w` occurs as a substring in at least `2` of the 80 programs."}
+{"type":"break"}
+{"type":"text","text":"Because `W(1) <= W(2) <= W(4) <= W(8) <= W(16) <= W(32) <= W(160) <= U`, true capacity `C_{W(L)}(K)` is monotonically non-decreasing in both `K` and `L`."}
+{"type":"break"}
+{"type":"text","text":"For every `(K, L)` across `7 x 93 = 651` grid cells, `run_length_sweep.py` computes and stores:"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Deterministic frequency-picked baselines** (every dictionary checked for `W(L)`-legality and replayed byte-for-byte):"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"`freqOcc`: top-`K` `W(L)`-legal entries ranked by `(corpus_occurrences DESC, doc_freq DESC, len ASC, bytes ASC)`."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"`freqDoc`: top-`K` `W(L)`-legal entries ranked by `(doc_freq DESC, corpus_occurrences DESC, len DESC, bytes ASC)` (boilerplate-first tie-break)."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"`charFreqDoc`: top-`K` single characters ranked by `(doc_freq DESC, corpus_occurrences DESC, bytes ASC)` (independent of `L`)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Exact single-character optimum** (`singleCharOpt`, `L = 1` exact optimum from HiGHS MILP, replayed byte-for-byte; solver optimality is recorded separately from solver-free proofs)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Best verified `W(L)` lower end** (`lower`): best replayed `W(L)`-legal dictionary across:"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"exact single-character optimal sets;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"multi-start greedy shortest-path DP capped at `L` (8 deterministic configurations: single-char preference, multi-char preference, length-bonus multi-char preference, and 5 seeded tie-breakers);"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"rare-character cluster compression capped at `L` applied to single-character optimal subsets and `+1`/`+2` augmented subsets across all `K`;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"nested inheritance from smaller `L' < L` (re-verified for `W(L)`-legality and replayed)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**100% solver-free proven upper end** (`upper`): minimum of independently checkable ceilings verified without any solver in two prime fields (`(1000000007, 2)` and `(998244353, 3)`):"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"trivial `K in {0, 1} -> 0`;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"exact unrestricted ceiling `C_U(K)` (proved solver-free in `witness-coverage-v1/check_unrestricted.py`: `0` at `K=0`, `K-1` for `1..60`, `K` for `61..67`, `K+1` for `68..79`, `80` for `>= 80`);"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"per-program forced-block rank filter (`prank_L[p] <= K`) and per-program `L`-capped character capacity filter (`|U_1,L(p)| + ceil(|chars(p) \\ U_1,L(p)| / L) <= K`), where `U_1,L(p)` is the set of characters appearing as length-1 forced blocks under `W(L)` (all characters of `p` when `L = 1`; forced-cut isolated singletons when `L >= 2`);"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"exact integer-certified LP dual of the `F_span` forced-unit-vector relaxation under `W(L)`;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"exact integer-certified LP dual of the `L`-capped character-capacity relaxation (`z_p <= x_c` for `c in U_1,L(p)`, `z_p <= x_c + y_c` for `c in chars(p) \\ U_1,L(p)`, `L * sum x_c + sum y_c <= L * K`);"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"exact tail subset forced-block ranks `r_80(L)`, `r_79(L)`, and `r_78(L)` (minimum block rank over all `1`, `80`, and `3,160` subsets of sizes `80`, `79`, and `78`), plus backward monotonicity in `K` and cross-`L` monotonicity (`upper(K, L) <= upper(K, L')` for `L < L'`)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Falsifiable Predictions (L1 to L5)"}
+{"type":"break"}
+{"type":"columns","cells":[" Id "," Prediction "," Pass Criterion "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" **L1** "," **Length threshold for first-program compression.** Let `K_first(L)` be the smallest `K` with `lower(K, L) >= 1` (`K_first(1) = 24`). "," `K_first(L)` is non-increasing in `L`, `K_first(8) <= 14`, `K_first(32) > 6`, and `K_first(160) <= 6`. "]}
+{"type":"row","cells":[" **L2** "," **Length threshold for upper-tail `79/80` compression at `K = 82`.** Single characters need 85 slots for 79 programs; `X_SAFE_INTEG` (12 bytes) saves 3 slots once `L >= 12`. "," `lower(82, L) == 79` for `L in {16, 32, 160}` AND `lower(82, L) <= 78` for `L in {1, 2, 4, 8}`. "]}
+{"type":"row","cells":[" **L3** "," **Diminishing returns past `L = 16`.** Define `mean_lower(L) = mean_{K=0..92} lower(K, L)`. "," `(mean_lower(16) - mean_lower(1)) / (mean_lower(160) - mean_lower(1)) >= 0.75` AND `(mean_lower(2) - mean_lower(1)) / (mean_lower(160) - mean_lower(1)) < 0.30`. "]}
+{"type":"row","cells":[" **L4** "," **Frequency-picked baselines lose sharply at `K = 64`.** At `K = 64` (exact optimum `64` for all `L`), frequency-ranked multi-character entries waste slots needed for rare required characters. "," For every `L >= 2`, `freqOcc(64, L) <= 31` AND `freqDoc(64, L) <= 31`; and `charFreqDoc(64) <= 59`. "]}
+{"type":"row","cells":[" **L5** "," **Solver-free `L`-capped LP dual tightens low-`K` ceilings for small `L`.** "," For each `L in {1, 2, 4}`, `upper(K, L) < C_U(K)` on `>= 15` budgets in `2..57`, median interval width at `L = 2` drops by `>= 30%` vs `C_U(K)` alone, and `check_length_sweep.py` verifies all `651` cells solver-free with `primesAgree == True`. "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Verification Protocol"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Freeze `PREREGISTRATION.md`, `run_length_sweep.py`, and `check_length_sweep.py` and record SHA-256 hashes in `SHA256SUMS-FROZEN`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Execute `python3 -B run_length_sweep.py /path/to/gamma`."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Independently verify every dictionary, baseline, algebraic rank (two prime fields), and integer LP dual certificate with `python3 -B check_length_sweep.py /path/to/gamma` (zero solver imports)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Record outcomes of L1–L5 verbatim (passes and failures alike) in `RESULTS.md`, export `length-sweep.csv`, and record result checksums in `SHA256SUMS-RESULTS`."}

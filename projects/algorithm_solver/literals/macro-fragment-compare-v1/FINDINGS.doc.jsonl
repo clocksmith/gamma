@@ -1,0 +1,50 @@
+{"type":"document","version":1,"sha256":"b1a57d74e85eb2a96d6ddb03e91f5e080dd73e89d87771740b9056ffdb41e57f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Measured outcome"}
+{"type":"break"}
+{"type":"text","text":"This bounded source-macro search produces small gains over its matched literal"}
+{"type":"text","text":"control. It does not demonstrate the earlier proposed 15–25-word solutions or"}
+{"type":"text","text":"an optimal 64/128/256-entry language. The complete tables and exact denominators"}
+{"type":"text","text":"are in [RESULTS.md](RESULTS.md)."}
+{"type":"break"}
+{"type":"text","text":"On the 100 exposed development-validation problems per language, complete packet"}
+{"type":"text","text":"costs (including every operand, spelling bit, count, header and padding) are:"}
+{"type":"break"}
+{"type":"columns","cells":[" Language "," Width "," Fragment mean "," Mixed mean "," Mixed p50 "," Mixed p95 "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:","---:"]}
+{"type":"row","cells":[" JavaScript "," 6 "," 247.96 "," 249.07 "," 189.33 "," 537.33 "]}
+{"type":"row","cells":[" JavaScript "," 7 "," 199.94 "," 196.40 "," 153.14 "," 396.57 "]}
+{"type":"row","cells":[" JavaScript "," 8 "," 166.23 "," 162.53 "," 126.00 "," 323.00 "]}
+{"type":"row","cells":[" Python "," 6 "," 552.95 "," 552.95 "," 444.00 "," 1152.00 "]}
+{"type":"row","cells":[" Python "," 7 "," 438.94 "," 438.72 "," 372.00 "," 876.57 "]}
+{"type":"row","cells":[" Python "," 8 "," 346.42 "," 345.93 "," 283.00 "," 718.00 "]}
+{"type":"break"}
+{"type":"text","text":"Units are total packet bits divided by width, not just opcode selections."}
+{"type":"text","text":"All 100 validation sources per language reconstruct exactly. All require some"}
+{"type":"text","text":"spelling; 100% representation coverage therefore does not establish that the"}
+{"type":"text","text":"learned macro vocabulary alone covers those problems. A fit improvement can"}
+{"type":"text","text":"regress on validation, as JavaScript at width 6 does."}
+{"type":"break"}
+{"type":"text","text":"At width 8 the mixed JavaScript codec averages 66.13 opcode selections, but"}
+{"type":"text","text":"spelling alone adds 663.30 bits per source. Raw Python averages 75.69 opcode"}
+{"type":"text","text":"selections and 2,052.36 spelling bits. Counting just opcodes would conceal the"}
+{"type":"text","text":"dominant cost. The experiment does not establish that every macro design has"}
+{"type":"field","key":"this limitation","space":" ","value":"it screens 24 candidates per width and uses exact segmentation"}
+{"type":"text","text":"over admitted AST positions, with heuristic dictionary selection."}
+{"type":"break"}
+{"type":"text","text":"The compact-Python static diagnostic reduces the mixed width-8 mean to 158.93"}
+{"type":"text","text":"packet word-equivalents (p50 124.50, p95 323.00). It retains 298 transformed fit"}
+{"type":"text","text":"sources plus two original fallbacks. All 100 validation sources transform, so"}
+{"type":"text","text":"the full and transformed-only validation subsets coincide. These successor"}
+{"type":"text","text":"programs have zero fresh native qualifications. This is evidence about a source"}
+{"type":"text","text":"rewrite plus refitted dictionaries, not an isolated variable-renaming effect."}
+{"type":"break"}
+{"type":"text","text":"The final class-unit exclusion removes one unused JavaScript macro candidate"}
+{"type":"text","text":"(1,498 to 1,497); all selected tables, packet measurements and summaries match"}
+{"type":"text","text":"the retained second attempt. No validation score selected a dictionary or"}
+{"type":"text","text":"triggered additional search. Earlier attempts and their implementations remain"}
+{"type":"text","text":"private and hash-linked from the final report."}
+{"type":"break"}
+{"type":"text","text":"The implemented artifact is a lossless source-macro codec and comparison"}
+{"type":"text","text":"harness. A typed semantic compiler, description-to-program synthesis, human BITS"}
+{"type":"text","text":"interaction and fresh native qualification are outside this experiment's proof."}
+{"type":"text","text":"See [development checks](CHECKS.md) and [packet verification](verification.json)."}

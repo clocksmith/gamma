@@ -1,0 +1,23 @@
+{"type":"document","version":1,"sha256":"23607d750edc006d1616327d99bee5df1a6b69ede37a92616a994f947e23a5cd","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"A stronger reader closes the old gap and opens another"}
+{"type":"break"}
+{"type":"text","text":"**Subtracting a training mean after two visits recovered 157 additional development word tags, enough to pass the original third-visit score.** Applying the same search budget at the third visit still wins by 47 words and two complete sentences. No pass can be removed on this evidence."}
+{"type":"break"}
+{"type":"columns","cells":[" Coding of the word state "," Validation words /959 "," Development words /1,182 "," Exact development sentences /80 "]}
+{"type":"alignment","cells":["---","---:","---:","---:"]}
+{"type":"row","cells":[" Two visits, original reader "," 624 "," 803 "," 0 "]}
+{"type":"row","cells":[" Two visits, centered "," 751 "," 960 "," 3 "]}
+{"type":"row","cells":[" Three visits, original reader "," 748 "," 952 "," 2 "]}
+{"type":"row","cells":[" Three visits, projection removed "," 786 "," 1,007 "," 5 "]}
+{"type":"break"}
+{"type":"text","text":"The second-visit centered choice gained two complete sentences over the new third-visit choice and lost four others. The projection variant scored 958 after two visits. The first-visit winner recovered 893 words but zero complete sentences. All comparisons use the same forward states. [Full table](CARRIER-TABLE.md) · [Design](CARRIER.md)"}
+{"type":"break"}
+{"type":"text","text":"The normalized second-pass states put 84.7% of training energy in their mean vector. The corresponding third-pass fraction was 43.5%. This motivated both the subtraction and projection controls. Learning a linear readout on the new normalized coordinates changes the classifier. The [644-word bound](CELLS-RESULT.md) concerns the **original frozen head** in its two-state plane. Both results can hold together. No evidence here attributes a language-generation advantage to centering."}
+{"type":"break"}
+{"type":"text","text":"These are classifier results on previously studied English EWT documents. The largest packet is 14,613 bytes, including a 4,608-byte vector of half-precision statistics. Every prediction came from serialized bytes. The 10.78 seconds for all 22 fits and predictions exclude the earlier 304.95 seconds for the full CPU feature extraction. No direct early-exit execution or fresh generalization is established."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Recount"}
+{"type":"break"}
+{"type":"text","text":"The first report reader required the older completion record to have exactly two fields. The worker also recorded seconds and peak memory. [The reader for this run](carrier_replay.py) checks those two fields before using the original selection and scoring logic. The [event and prediction hashes](receipts/carrier01.jsonl) and reader fix were committed together before grading. The original full-depth validation decisions and scorecard reproduced exactly. Only the six fixed or validation-selected arms received grades. No reserve access."}
+{"type":"break"}
+{"type":"text","text":"Check CARRIER-RESULT.sha256 and dependencies, then run `python3 -B carrier_replay.py carrier01`. For selection alone add `select`."}

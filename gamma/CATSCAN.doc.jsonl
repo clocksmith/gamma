@@ -1,0 +1,49 @@
+{"type":"document","version":1,"sha256":"59d088ef390a12e8516e5e77abf4b72bb0e0a92895d1a1fe3b23481760425ec6","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CATSCAN: Gamma Python runtime"}
+{"type":"break"}
+{"type":"field","key":"Parent","space":" ","value":"[Gamma](../CATSCAN.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target"}
+{"type":"break"}
+{"type":"text","text":"Execute Gamma's supported interactive, comparison, benchmark, and coordination commands through explicit Python interfaces."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authority"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Owns runtime orchestration and shared Python behavior under `gamma/`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Does not own research-lane policy or standalone package contracts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scope"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The [command router](core/cli_router.py) selects a workflow. The"}
+{"type":"text","text":"  [engine interface](core/engine_interface.py) defines common operations and"}
+{"type":"text","text":"  the [registry](engines/capability_registry.py) records backend capabilities."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The [core adapter](core/gamma_core_adapter.py) connects the toolkit to the"}
+{"type":"text","text":"  independently packaged [gamma-core](../gamma-core/CATSCAN.md)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Contracts"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The installed [`gamma` command](../pyproject.toml) and"}
+{"type":"text","text":"  [`python -m gamma`](__main__.py) call [`gamma.cli.main`](cli.py)."}
+{"type":"text","text":"  [`gamma.py`](../gamma.py) is a compatibility launcher."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Workspace and source settings](../docs/REPOSITORY_LAYOUT.md#workspaces-and-packages)"}
+{"type":"text","text":"  control resource lookup and development imports."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Output: Typed runtime behavior, errors, events, and command results."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Invariants"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Unsupported behavior remains explicit; no hidden engine or command fallback."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Component outputs preserve the caller's named model, workload, and settings."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Engine, game, benchmark, comparison, and Mind Meld responsibilities remain separable."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Acceptance"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Commands route to the declared surface and runtime configuration remains valid."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Evidence: [router test](../tests/test_command_router.py) and [core configuration test](../tests/test_core_config.py)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Non-goals"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Owning domain experiment conclusions or generated research evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Freedom"}
+{"type":"break"}
+{"type":"text","text":"Any mechanism is permitted if it preserves these boundaries and passes the acceptance evidence."}

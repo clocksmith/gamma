@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readFile } from "./document-files.mjs";
 import { resolve } from "node:path";
 import { readWorldDocument } from "./world-parser.mjs";
 

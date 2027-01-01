@@ -1,0 +1,127 @@
+{"type":"document","version":1,"sha256":"dc6d2aa58532d2f8c7bf8b46b64d74eb3e5760b6e2a92d4302e6e71e683b23af","eol":"\n"}
+{"type":"text","text":"Historical design draft, superseded by [FREEZE.md](FREEZE.md) after item11 recorded."}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Draft: exact dictionary repairs stacked with per-binding naming"}
+{"type":"break"}
+{"type":"text","text":"Board15. Not frozen and not launch authority. Item13 is recorded; item11 is still"}
+{"type":"text","text":"running. Implementation preparation can proceed on its reviewed repair method;"}
+{"type":"text","text":"final freeze/launch waits for the item11 record. No unsealed validation is consumed"}
+{"type":"text","text":"in this draft. No corpus search, smoke or tuning is authorized by this document."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question and fixed development inputs"}
+{"type":"break"}
+{"type":"text","text":"Item13's scope_joint256 is the selected ready development candidate. Item11 tests"}
+{"type":"text","text":"exact dictionary repairs on original R. Stack those mechanisms on the fixed item13"}
+{"type":"text","text":"seed and isolate source adaptation from dictionary fitting. Keep its fit300/"}
+{"type":"text","text":"validation100 allowance, source/qualification identities and M1 gates. Consumed"}
+{"type":"text","text":"validation and seed selection are adaptive development, not confirmation."}
+{"type":"break"}
+{"type":"text","text":"Tentative256-entry arms:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"seed: item13 fixed dictionary and selected fit sources, no fitting."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"ordinary: two rounds of scope-local naming plus the shared local dictionary"}
+{"type":"text","text":"  search, retaining original R, seed and prior variants."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"lns_fixed: two exact-repair/local-polish rounds with item13 fit sources fixed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"lns_joint: two rounds of scope-local naming, exact repairs and local polish,"}
+{"type":"text","text":"  retaining original R, seed and prior variants."}
+{"type":"break"}
+{"type":"text","text":"Naming uses two sweeps/6000exact trials per call, single-letter substitutions and"}
+{"type":"text","text":"pair swaps, item13 capture constraints. Use item14's pre-score whole-body legality"}
+{"type":"text","text":"guard but no coupled proposals. No weighted objective, compiler compression or"}
+{"type":"text","text":"new name family. This intentionally starts from the selected item13 mechanism."}
+{"type":"break"}
+{"type":"text","text":"Each dictionary gets two validation views, identical policies across arms:"}
+{"type":"text","text":"fixed_seed uses item13's exact validation source bytes; adaptive chooses original"}
+{"type":"text","text":"R/seed by cost then runs two naming calls under the sealed dictionary. No refit."}
+{"type":"text","text":"Thus common fixed-source and common adaptive-encoder contrasts separate dictionary"}
+{"type":"text","text":"and encoding effects. Final fit sources are common to the two views of an arm."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact repair boundary"}
+{"type":"break"}
+{"type":"text","text":"A repair is exact only for its current selected-source snapshot and candidate"}
+{"type":"text","text":"set, with the kept entries fixed. It is not an exact joint source-variant solve."}
+{"type":"text","text":"After a dictionary change, reselect among retained fit variants and record that"}
+{"type":"text","text":"additional effect separately. A new dictionary can never discard a better source"}
+{"type":"text","text":"variant silently. lns_fixed has only seed fit variants; its source is truly fixed."}
+{"type":"break"}
+{"type":"text","text":"At each round, build the shared2–64byte candidate pool from selected fit texts;"}
+{"type":"text","text":"exclude all complete source/solve-body strings from every retained variant. Keep"}
+{"type":"text","text":"that pool/ranking for the round. Every repair frees up to40learned entries, keeps"}
+{"type":"text","text":"all96fallback characters, and offers freed entries plus top3000and1000seeded-random"}
+{"type":"text","text":"eligible pool strings. Budget =256-len(fixed), preserving sparse free capacity."}
+{"type":"text","text":"Candidate references require two fit owners; seeded legacy entries retain their"}
+{"type":"text","text":"pinned provenance. Source reselection within the round can change the selected"}
+{"type":"text","text":"texts while the proposal pool remains fixed, a disclosed bounded heuristic."}
+{"type":"break"}
+{"type":"field","key":"Tentative budget refinement","space":" ","value":"at most6repair calls per round, each at most120solver"}
+{"type":"text","text":"seconds, plus a900-second phase guard checked before each call. Model construction"}
+{"type":"text","text":"and exact rescoring are charged in wall time and may extend a final call beyond"}
+{"type":"text","text":"that phase guard; an independent hard overall cap bounds the run. These counts,"}
+{"type":"text","text":"solver limits, seeds and hard cap must be finalized in FREEZE/code/contract before"}
+{"type":"text","text":"launch. They replace the earlier informal LOG sketch of purely900-second loops."}
+{"type":"break"}
+{"type":"field","key":"Check every feasible solver result","space":" ","value":"independently rescore the selected snapshot,"}
+{"type":"text","text":"exact<=solver objective+1e-6; status0 requires equality within1e-6. Accept only a"}
+{"type":"text","text":"strict whole-fit canonical selection improvement after source reselection, clean"}
+{"type":"text","text":"body audit and legal capacity. Record solver status/gap/bound/objective, selected-"}
+{"type":"text","text":"source hash, exact before/after costs and retained variant choices. A timeout's"}
+{"type":"text","text":"feasible point is a candidate, not a certificate. Never call status0 an independently"}
+{"type":"text","text":"certified optimum. Persist each move and every accepted dictionary/source selection"}
+{"type":"text","text":"as it finishes, with validation_loaded=false."}
+{"type":"break"}
+{"type":"text","text":"Use the same local refill/swap/pair polish after each round for all non-seed arms,"}
+{"type":"text","text":"with30000trials/600seconds and exact cap-retaining pruning. Every accepted source"}
+{"type":"text","text":"and dictionary choice remains available. Full-source minimumN is the objective;"}
+{"type":"text","text":"no changed M1/fraction scoring or retrospective preference for an observed winner."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Qualification and decisions to finalize"}
+{"type":"break"}
+{"type":"text","text":"Seal all final dictionaries, fit variants and validation choices before source"}
+{"type":"text","text":"execution. Independently decode all packets; final changed source/ID pairs pass"}
+{"type":"text","text":"all pinned cases with strict observation parity, no retries, repairs or test-driven"}
+{"type":"text","text":"fallback. Unchanged original R reuses its receipt. Preserve failures in denominators."}
+{"type":"text","text":"Report all8arm/view pairs, source choices, search status/budgets, raw/decoder-inclusive"}
+{"type":"text","text":"costs, characters, quantiles, paired effects and each failed predicate."}
+{"type":"break"}
+{"type":"text","text":"Keep existing input readiness versus R/L-R256. Separately evaluate an incremental"}
+{"type":"field","key":"successor versus item13","space":" ","value":"fewer actions, median/p90/fraction no worse, package<=105%,"}
+{"type":"text","text":"<=25worse, qualification/audits clean and original-control readiness. Compare the"}
+{"type":"text","text":"adaptive views to the seed adaptive view as well as historical item13, so extra"}
+{"type":"text","text":"naming work cannot masquerade as dictionary improvement. Rank/predictions remain"}
+{"type":"text","text":"to be frozen after item11 records; do not run first and decide later."}
+{"type":"break"}
+{"type":"field","key":"Suggested resources","space":" ","value":"two search processes on disjoint four-core sets, at most two"}
+{"type":"text","text":"BLAS/solver threads each, then four sandbox workers. Pin the existing SciPy runtime"}
+{"type":"text","text":"from item11, code dependencies and numerical libraries; no GPU/model downloads."}
+{"type":"text","text":"Source rewriting remains offline, not autonomous assembly. All owner gates remain."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Draft decisions set before item11 validation is recorded (20:27Z)"}
+{"type":"break"}
+{"type":"text","text":"Predictions, to be carried unchanged into the final freeze unless a dated reason"}
+{"type":"text","text":"is recorded before any item15 measurement:"}
+{"type":"text","text":"J1 seed/fixed reproduces item13 fit and validation counts;"}
+{"type":"text","text":"J2 both LNS arms improve final fit selections by at least1% over the seed;"}
+{"type":"text","text":"J3 lns_joint fits below lns_fixed;"}
+{"type":"text","text":"J4 at least one LNS adaptive view saves at least1% validation actions versus the"}
+{"type":"text","text":"ordinary adaptive continuation;"}
+{"type":"text","text":"J5 all3200choices decode, qualify and have clean whole-solution audits;"}
+{"type":"text","text":"J6 at least one LNS view passes the incremental successor rule below."}
+{"type":"break"}
+{"type":"text","text":"Only LNS arms can be selected as the new repair candidate. For either view require"}
+{"type":"text","text":"full existing readiness vs originalR, plus the item13 incremental rule, plus that"}
+{"type":"text","text":"same incremental rule vs BOTH seed and ordinary under the SAME validation view."}
+{"type":"text","text":"The incremental rule is strictly fewer total actions, no higher median/p90 or"}
+{"type":"text","text":"character fraction, at most25worse, package<=105%, all100qualified and audits clean."}
+{"type":"text","text":"Rank qualifying views by validationactions, packagebytes, armname, viewname."}
+{"type":"text","text":"Report all comparisons, including weaker readiness without successor status."}
+{"type":"text","text":"This intentionally prevents extra naming calls or ordinary continuation being"}
+{"type":"text","text":"credited to the MILP mechanism. M1 numeric gates remain unchanged."}
+{"type":"break"}
+{"type":"field","key":"Final proposed resources","space":" ","value":"two search processes; cores0–3 handle ordinary then"}
+{"type":"text","text":"lns_joint sequentially, cores4–7 handle lns_fixed. Two solver/BLAS threads per"}
+{"type":"text","text":"process;8GiBaddress-space each;7200-second overall hard cap. Four common-view"}
+{"type":"text","text":"encoding workers then four sandbox workers, allcores0–7. Exactly two rounds,"}
+{"type":"text","text":"at most6repair calls/900phase seconds with120solver seconds per call, seed1500"}
+{"type":"text","text":"plus roundindex shared across LNS arms. Localpolish30000trials/600seconds. No"}
+{"type":"text","text":"extra run if a cap is reached. A final solver call/model construction can cross"}
+{"type":"text","text":"the phase guard; report measured time, retain each accepted live receipt."}

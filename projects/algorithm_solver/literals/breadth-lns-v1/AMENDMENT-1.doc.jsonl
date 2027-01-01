@@ -1,0 +1,29 @@
+{"type":"document","version":1,"sha256":"cbeafa01ba4311734ca187dc638b97b3029d46abc2ae523be970ead814a1c72c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Amendment 1, 2026-10-23: full decode, binding-cap test, absolute tolerance (before launch)"}
+{"type":"break"}
+{"type":"text","text":"Codex's review (gamma-team LOG, 20:46Z) asked for these changes. Nothing has run."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Full decode.** The final measurement now encodes and decodes all 400 programs, fit and validation, through"}
+{"type":"text","text":"   the canonical codec for both the pinned and the arm dictionary. Validation aggregates are taken from that run,"}
+{"type":"text","text":"   and the decoded count and fit selections are recorded. Previously only the 100 validation packets were decoded."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Binding-cap test.** `test_breadth.py` adds a restrictive-cap case where the caps change the choice: texts"}
+{"type":"text","text":"   `aaaa` and `bbbb`, alphabet only, candidates `aa` and `bb`, one slot, weights 5 and 1. Uncapped, the repair picks"}
+{"type":"text","text":"   `aa`; with caps of 4 and 2 it must pick `bb`; with caps of 2 and 2 it must be infeasible."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Tolerance.** The objective identity checks use an absolute tolerance of 0.25 (`objective_tolerance` in"}
+{"type":"text","text":"   `contract.json`) instead of a relative 1e-6. At the weighted arm's scale (about 3e8) the relative tolerance would"}
+{"type":"text","text":"   have hidden a discrepancy of several hundred, while the objectives are integers, so any real discrepancy is at"}
+{"type":"text","text":"   least 1. Positive integer weights are asserted."}
+{"type":"break"}
+{"type":"text","text":"**Interpretation note.** The inverse-cost weights, round(10^6 / start_p), approximate equal relative weighting up to"}
+{"type":"text","text":"rounding."}
+{"type":"break"}
+{"type":"text","text":"No arm, objective, budget, seed or prediction changes."}
+{"type":"break"}
+{"type":"text","text":"Hash changes in `contract.json`:"}
+{"type":"break"}
+{"type":"columns","cells":[" File "," Before "," After "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" breadth.py "," `e12ef03b1cc0af7d426432f754186a8859f875b1479a710dae0ad5ac72d961c2` "," `310b37eea345646eb924a0c57ff1e7cdfa177f46df2b50a9e7405b023a94222b` "]}
+{"type":"row","cells":[" test_breadth.py "," `6cb7e59baae96766d33da573ee4abe1d85a2d781251349d6a1049a245616adcd` "," `04b191c45afd59b10ed72a81805687c10bcce8d3a89531e05b3c1cf98df93288` "]}
+{"type":"break"}
+{"type":"text","text":"This file is added to the contract."}

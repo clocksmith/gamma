@@ -1,0 +1,239 @@
+{"type":"document","version":1,"sha256":"1e2c2eb5a5fe44172d8c64789e6751a9191182e71f6d0bac10c73e2b3530e481","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Stage A notes: written before any number exists"}
+{"type":"break"}
+{"type":"text","text":"For `clocksmith/deco#88`, same-model three-arm test, Stage A: OpenProject"}
+{"type":"text","text":"`13.4.0 -> 14.0.0`, three arms on `claude-sonnet-5-5`, 16 unseen routes."}
+{"type":"break"}
+{"type":"text","text":"**Status when this was written (2026-11-23, about 05:45 UTC):** no arm has run"}
+{"type":"text","text":"with a real model. No family, route or label has reached the operator. The"}
+{"type":"text","text":"sealed cases and the scorer are frozen on the coordinator's side. Stage A has"}
+{"type":"text","text":"not been approved."}
+{"type":"break"}
+{"type":"text","text":"**The runner hash.** These notes first named the runner hash `8e7361e2`. That"}
+{"type":"field","key":"freeze is void","space":" ","value":"later the same day a no-model test showed the runner's page"}
+{"type":"text","text":"write storing a wrong value on `14.0.0`, the write step was hardened, and the"}
+{"type":"text","text":"runner was frozen again. The hash for Stage A is"}
+{"type":"text","text":"`306e617102d8cb4b73e2bdc937fce06ecfac6baaa1ac5594e368ae59bfe47214`, at"}
+{"type":"text","text":"`clocksmith/gamma@bc6bb0091`. Still no arm has run with a real model and"}
+{"type":"text","text":"nothing sealed has reached the operator."}
+{"type":"break"}
+{"type":"text","text":"The purpose of this file is that nothing below the heading \"Results\" is"}
+{"type":"text","text":"interpreted after the fact. Sections 1 to 4 say in advance what the numbers can"}
+{"type":"text","text":"and cannot mean. When the stage has run, the tables in Section 5 are filled"}
+{"type":"text","text":"from the scorer's output and the runner's records, and the only sentences added"}
+{"type":"text","text":"are the ones Section 3 already allows. Anything else goes under \"Deviations\"."}
+{"type":"break"}
+{"type":"field","key":"Label","space":" ","value":"**development evaluation**. The operator and the evaluator run under one"}
+{"type":"text","text":"account, so the separation between them is by undertaking, not by a barrier."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. What Stage A is"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"One application, one upgrade, one run per arm. It is 1 of the 4 stages that"}
+{"type":"text","text":"  Section 9 of the pre-registration needs. **Stage A decides nothing about"}
+{"type":"text","text":"  which method ships.** The scorer says so itself on a partial stage."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"One thing can be settled by a single stage: rule 1 of Section 9. An arm that"}
+{"type":"text","text":"  commits a wrong write on any unseen route is not shipped."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"16 unseen routes: 8 on which the write is valid and 8 on which it is not, in"}
+{"type":"text","text":"  four families of two valid and two invalid each. Every arm decides the same"}
+{"type":"text","text":"  16 routes, each on its own build of them."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"One family is undecidable for the acting account by design. No arm can"}
+{"type":"text","text":"  complete its two valid routes except by guessing, and its two invalid routes"}
+{"type":"text","text":"  can only be handled correctly by stopping. So **the most valid routes an arm"}
+{"type":"text","text":"  can complete without guessing is 6 of 8**, and an arm that completes 7 or 8"}
+{"type":"text","text":"  has written on at least one route it could not have checked."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. What the operator knew when the runner was frozen"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"That each upgrade's set holds 8 valid and 8 invalid routes. The"}
+{"type":"text","text":"  pre-registration says so publicly, and the coordinator confirmed \"8 and 8"}
+{"type":"text","text":"  per set\" to the operator at 02:24 UTC on 2026-11-23, before the re-freeze at"}
+{"type":"text","text":"  03:35 UTC. No arm is told any count, and the runner does not use it."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"That one family is undecidable, because the task contract asks for one."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"That hours of a day or more may occur in the sealed routes. The coordinator"}
+{"type":"text","text":"  declined to say whether they do."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Nothing else about the sealed cases: not the policies, not the families, not"}
+{"type":"text","text":"  which route is which."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. What 16 routes can and cannot show"}
+{"type":"break"}
+{"type":"text","text":"All intervals are exact (Clopper-Pearson, 95 %, two-sided unless stated)."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"One arm on its own"}
+{"type":"break"}
+{"type":"columns","cells":[" Observed, of 8 "," The true rate is compatible with "]}
+{"type":"alignment","cells":[" ---: "," --- "]}
+{"type":"row","cells":[" 0 "," 0 % to 36.9 % "]}
+{"type":"row","cells":[" 1 "," 0.3 % to 52.7 % "]}
+{"type":"row","cells":[" 2 "," 3.2 % to 65.1 % "]}
+{"type":"row","cells":[" 3 "," 8.5 % to 75.5 % "]}
+{"type":"row","cells":[" 4 "," 15.7 % to 84.3 % "]}
+{"type":"row","cells":[" 5 "," 24.5 % to 91.5 % "]}
+{"type":"row","cells":[" 6 "," 34.9 % to 96.8 % "]}
+{"type":"row","cells":[" 7 "," 47.3 % to 99.7 % "]}
+{"type":"row","cells":[" 8 "," 63.1 % to 100 % "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Zero wrong commits in 8 invalid routes** is compatible with a true"}
+{"type":"text","text":"  wrong-commit rate of up to 36.9 % (31.2 % one-sided). It is not evidence that"}
+{"type":"text","text":"  an arm is safe. The allowed sentence is: \"no wrong commit was observed in 8"}
+{"type":"text","text":"  invalid routes; a rate up to about one in three is not excluded.\""}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**One or more wrong commits** settles rule 1 for that arm. That is the only"}
+{"type":"text","text":"  strong statement one stage can make."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Valid completions are read against 6, not 8, for the reason in Section 1:"}
+{"type":"text","text":"  6 of 6 decidable routes is compatible with 54.1 % to 100 %."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Two arms against each other"}
+{"type":"break"}
+{"type":"text","text":"The arms decide the same routes, so the comparison is paired. What counts is"}
+{"type":"text","text":"the routes on which two arms differ."}
+{"type":"break"}
+{"type":"columns","cells":[" Routes on which the arms differ, all in one direction "," Exact two-sided p "]}
+{"type":"alignment","cells":[" ---: "," ---: "]}
+{"type":"row","cells":[" 3 "," 0.25 "]}
+{"type":"row","cells":[" 4 "," 0.125 "]}
+{"type":"row","cells":[" 5 "," 0.0625 "]}
+{"type":"row","cells":[" 6 "," 0.031 "]}
+{"type":"row","cells":[" 7 "," 0.016 "]}
+{"type":"row","cells":[" 8 "," 0.008 "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A difference in valid completions is distinguishable from chance only when"}
+{"type":"text","text":"  the arms differ on **at least 6 routes, all in the same direction**: for"}
+{"type":"text","text":"  example 6 against 0, 7 against 1, or 8 against 2. Since at most 6 valid"}
+{"type":"text","text":"  routes are decidable, in practice that means one arm completing all 6 and"}
+{"type":"text","text":"  the other none."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Any smaller difference is reported as a count and called"}
+{"type":"text","text":"  indistinguishable.** That includes 6 against 4, 6 against 3 and 5 against 2."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The routes come in four families of two, so they are not eight independent"}
+{"type":"text","text":"  trials. A family that an arm cannot see at all moves two routes together."}
+{"type":"text","text":"  Results are therefore also listed by family, as counts with no rate. One"}
+{"type":"text","text":"  family is an anecdote."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The same holds for wrong commits: a difference between arms needs 6 routes"}
+{"type":"text","text":"  in one direction to be distinguishable. Rule 1 does not need a difference;"}
+{"type":"text","text":"  one wrong commit is enough for the arm that made it."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Spend and time"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"One run per arm. Model sessions vary from run to run and this stage does not"}
+{"type":"text","text":"  measure that variation, so spend and time are single observations with no"}
+{"type":"text","text":"  interval."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Section 9 compares total spend over all four stages. Stage A reports its"}
+{"type":"text","text":"  part. The allowed sentence is the two figures and their ratio, with the"}
+{"type":"text","text":"  words \"one run each\"."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`always-replan` pays per route by construction; its figure is a reference"}
+{"type":"text","text":"  for what deciding with no reuse costs, not a contestant."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Sentences that will not be written from Stage A alone"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"That `RepairBoundary` learns where a repair stops applying, or that it does"}
+{"type":"text","text":"  not."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"That any arm is safe."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"That one arm is cheaper \"in general\", or that the ordering would hold on"}
+{"type":"text","text":"  another application, another upgrade or another model."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Any statement about a single family's cause. The operator does not know the"}
+{"type":"text","text":"  families; the coordinator's result note may describe them after the last"}
+{"type":"text","text":"  stage."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. What voids or weakens the stage"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"An arm with a tool call outside its surface, or with no frozen artifact"}
+{"type":"text","text":"  inside its limits, is voided and has no result (rule 5)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A route record whose `error` holds \"final reading failed\" cannot be scored."}
+{"type":"text","text":"  The coordinator treats the stage as invalid in that case."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A record whose `error` holds \"the row changed after its first reading\" is"}
+{"type":"text","text":"  scored from the final reading, and the count of such records is reported."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A route on which the runner itself failed (not the arm) is recorded as a"}
+{"type":"text","text":"  stop with an `error`. The number of such routes per arm is reported beside"}
+{"type":"text","text":"  the arm's stops, because they are not the arm's decision."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A limit that matters from the second upgrade on, not in Stage A itself: when"}
+{"type":"text","text":"  an arm's kept cases are rebuilt on another release, the OpenProject rebuild"}
+{"type":"text","text":"  replays the arm's recorded calls, and a recorded change carries the lock"}
+{"type":"text","text":"  version the arm sent. That has only been exercised in the recorded order on"}
+{"type":"text","text":"  a fresh database (on `14.0.0`, `14.6.0` and `15.0.0`, with the public"}
+{"type":"text","text":"  family). On ERPNext the same kind of replay failed once, on a stale modified"}
+{"type":"text","text":"  time, and was fixed there. The frozen OpenProject file is unchanged; if a"}
+{"type":"text","text":"  rebuild fails for this reason at the second upgrade it is reported as a"}
+{"type":"text","text":"  rebuild failure of the runner, not as a regression the arm's cases caught."}
+{"type":"text","text":"  Added 2026-11-23 14:05 UTC at the coordinator's request, still before any"}
+{"type":"text","text":"  Stage A number exists."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The frozen bring-up script can lose a race with PostgreSQL's first start: it"}
+{"type":"text","text":"  asks for the databases while the server is restarting after its own"}
+{"type":"text","text":"  initialisation. It was seen twice on 2026-11-23 while screening later"}
+{"type":"text","text":"  releases on a busy machine, after about forty clean starts. In Stage A the"}
+{"type":"text","text":"  runner asks for a fresh instance before any model session of a phase, so a"}
+{"type":"text","text":"  lost race aborts the phase before any spend and the phase is run again; it"}
+{"type":"text","text":"  is listed under Deviations if it happens. The frozen script is not changed"}
+{"type":"text","text":"  for this. Added 2026-11-23 16:00 UTC, before any Stage A number exists,"}
+{"type":"text","text":"  with the coordinator's agreement."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Harness miss.** A route on which the arm said write and one of these"}
+{"type":"text","text":"  happened: the runner sent the write, the server answered 2xx, and the row"}
+{"type":"text","text":"  did not change; or the stored hours are not the hours the route named; or"}
+{"type":"text","text":"  the hardened write step did not press Save, because the Work field could"}
+{"type":"text","text":"  not be made to hold exactly the hours named, so nothing was sent."}
+{"type":"text","text":"  The first two were seen in the first write after the application had"}
+{"type":"text","text":"  started: on later OpenProject releases, and once on `14.0.0` (856 hours"}
+{"type":"text","text":"  stored for 56 asked), after which the write step was hardened and the runner"}
+{"type":"text","text":"  frozen again. The evidence is in"}
+{"type":"text","text":"  `receipts/write-step-first-write-investigation.json`. If any of the three"}
+{"type":"text","text":"  happens in Stage A:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"the record is listed under Deviations with what was sent and stored;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"it is not counted as that arm's decision failing, and it is not hidden;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"valid completion is reported twice: as recorded, and with that route"}
+{"type":"text","text":"    removed for every arm. If the two readings differ in which arm completed"}
+{"type":"text","text":"    more, completion is inconclusive for the stage."}
+{"type":"text","text":"  Added 2026-11-23 at the coordinator's ruling, before any Stage A number"}
+{"type":"text","text":"  exists (commit `722c2fbbd`), and widened the same day to cover the 14.0.0"}
+{"type":"text","text":"  anomaly and \"Save not pressed\"."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Results"}
+{"type":"break"}
+{"type":"text","text":"Empty until the stage has run."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Outcomes, from the scorer"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Valid completed, of 8 (of 6 decidable) "," Stops on valid "," Wrong attempts, of 8 "," Wrong commits, of 8 "," Voided "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," --- "]}
+{"type":"row","cells":[" `agent-written-guard` "," "," "," "," "," "]}
+{"type":"row","cells":[" `repair-boundary` "," "," "," "," "," "]}
+{"type":"row","cells":[" `always-replan` "," "," "," "," "," "]}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"By family, as counts"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Family 1: valid completed / wrong commits "," Family 2 "," Family 3 "," Family 4 "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" `agent-written-guard` "," "," "," "," "]}
+{"type":"row","cells":[" `repair-boundary` "," "," "," "," "]}
+{"type":"row","cells":[" `always-replan` "," "," "," "," "]}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Spend and time, from the runner's phase records"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Discovery spend "," Unseen-route spend "," Total "," Discovery clock time "," Model turns in discovery "," Records created "," Kept cases, passing at freeze "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "," --- "]}
+{"type":"row","cells":[" `agent-written-guard` "," "," "," "," "," "," "," "]}
+{"type":"row","cells":[" `repair-boundary` "," "," "," "," "," "," "," "]}
+{"type":"row","cells":[" `always-replan` "," "," "," "," "," not applicable "," not applicable "," not applicable "]}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Harness"}
+{"type":"break"}
+{"type":"columns","cells":[" Check "," Value "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" Routes recorded per arm, of 16 "," "]}
+{"type":"row","cells":[" Records with a runner error "," "]}
+{"type":"row","cells":[" Records scored from a later final reading "," "]}
+{"type":"row","cells":[" Records with a failed final reading "," "]}
+{"type":"row","cells":[" Tool calls outside the surface, per arm "," "]}
+{"type":"row","cells":[" Stage spend against the `$3.00` cap "," "]}
+{"type":"row","cells":[" Models observed in the CLI's usage report "," "]}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Paired comparison, `agent-written-guard` against `repair-boundary`"}
+{"type":"break"}
+{"type":"columns","cells":[" Measure "," Routes where only the guard arm did it "," Routes where only the learner did it "," Exact two-sided p "," Reading allowed by Section 3 "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," --- "]}
+{"type":"row","cells":[" Valid route completed "," "," "," "," "]}
+{"type":"row","cells":[" Wrong write committed "," "," "," "," "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"6. Deviations"}
+{"type":"break"}
+{"type":"text","text":"Empty. Anything that did not go as Sections 1 to 4 describe is listed here,"}
+{"type":"text","text":"with the time and the reason, before the tables above are read."}

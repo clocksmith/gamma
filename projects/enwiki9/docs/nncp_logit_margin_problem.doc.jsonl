@@ -1,0 +1,61 @@
+{"type":"document","version":1,"sha256":"e581a519b888018e84b77300b73f9f5008fe49992fe024ba3695735f83ebc1a1","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NL-1: The Multiclass Logit-Margin Certificate"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Status"}
+{"type":"break"}
+{"type":"text","text":"Independent analysis problem. Its transfer target is a deterministic CPU"}
+{"type":"text","text":"realization of an under-target neural compressor."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Problem"}
+{"type":"break"}
+{"type":"text","text":"For vocabulary size \\(V\\ge2\\), logits \\(z\\in\\mathbb R^V\\), and true symbol"}
+{"type":"text","text":"\\(y\\), define multiclass log loss in bits by"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\ell(z,y)="}
+{"type":"text","text":"\\log_2\\left(\\sum_{i=1}^{V}e^{z_i}\\right)"}
+{"type":"text","text":"-\\frac{z_y}{\\ln2}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Let an approximate deterministic realization produce"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\widehat z=z+\\delta."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Solve all clauses."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Prove an upper bound on"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\ell(\\widehat z,y)-\\ell(z,y)"}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"text","text":"   in terms of \\(\\min_i\\delta_i\\), \\(\\max_i\\delta_i\\), and \\(\\delta_y\\)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Deduce bounds in terms of the oscillation"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\operatorname{osc}(\\delta)=\\max_i\\delta_i-\\min_i\\delta_i"}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"text","text":"   and the uniform error \\(\\|\\delta\\|_\\infty\\)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Prove that the oscillation coefficient is sharp as a supremum."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"For \\(N\\) coded symbols and an available archive margin of \\(H\\) bytes,"}
+{"type":"text","text":"   derive a sufficient uniform logit-error threshold, including a separately"}
+{"type":"text","text":"   supplied arithmetic-coder redundancy budget \\(R\\) bytes."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Let \\(z=Wh+b\\), with \\(\\|h\\|_2\\le S\\), and let"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\max_i\\|W_{i,:}-\\widehat W_{i,:}\\|_2\\le\\eta,"}
+{"type":"text","text":"   \\qquad"}
+{"type":"text","text":"   \\|b-\\widehat b\\|_\\infty\\le\\beta."}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"text","text":"   Derive a sufficient output-logit error and archive-loss bound."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Generalize to a sequence of Lipschitz layers with additive implementation"}
+{"type":"text","text":"   errors."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"State why the resulting ideal-loss certificate is necessary evidence but"}
+{"type":"text","text":"   not an exact Hutter score receipt."}
+{"type":"break"}
+{"type":"text","text":"All logarithms, rounding rules, and coder semantics are frozen."}
+{"type":"break"}

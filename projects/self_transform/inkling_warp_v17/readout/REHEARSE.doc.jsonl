@@ -1,0 +1,13 @@
+{"type":"document","version":1,"sha256":"67b761894ff1f8fc0d6d460391794dfc02c1cd14fa96f2dfaccdd263e832b993","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Recover each recorded choice"}
+{"type":"break"}
+{"type":"text","text":"**All 64 choice positions from the five device rehearsals matched the reconstructed decision, including repeats and checks after removal.** Worst absolute score difference was 0.00001717. These are toy jobs and no new labels."}
+{"type":"break"}
+{"type":"text","text":"Extract the six vocabulary rows and shared final scale locally from the exact checkpoint. Do not release the model rows. For each arm use the raw device folder that passed [the original audit](../device/NOTE.md) and its original input. Keep outputs separate. From the parent directory run"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 -B readout/rows.py \"$MODEL\" > \"$PRIVATE/allowed.raw\""}
+{"type":"code","text":"python3 -B readout/extract.py \"$RUN\" \"$INPUT\" \"$PRIVATE/allowed.raw\" \"$NEW\""}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The [extractor](extract.py) checks the order of the six token IDs, SHA-256 of the 32,256 model bytes, per-view measurements, transcript order and every score. It separates the practice period of the stream from later requests, which have no labels in the worker. Repeat and removal choices contribute to the numerical check only. The public recordings omit the private raw model observations."}

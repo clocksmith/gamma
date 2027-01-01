@@ -1,0 +1,81 @@
+{"type":"document","version":1,"sha256":"544828ae9aa2e1e8e77a066442f1aa6fa0eebcc14e0f9661cf552a798c8416e2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 ROCm incremental-KV runtime Q0"}
+{"type":"break"}
+{"type":"field","key":"Candidate and proposal","space":" ","value":"`nncp_v33_rocm_incremental_kv_runtime_q0_v1`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Mechanism"}
+{"type":"break"}
+{"type":"text","text":"The constructive ROCm decoder currently performs 64 complete 64-position"}
+{"type":"text","text":"Transformer forwards per update segment. Before state `t`, positions after `t`"}
+{"type":"text","text":"are zero-filled and causally masked, so those repeated prefix computations are"}
+{"type":"text","text":"mathematically redundant."}
+{"type":"break"}
+{"type":"text","text":"The candidate evaluates one decoded position at a time. Every layer caches the"}
+{"type":"text","text":"projected keys and values of the fixed 256-position memory and appends one"}
+{"type":"text","text":"current-position key/value pair after that symbol becomes decoder-visible. The"}
+{"type":"text","text":"relative-position slice is chosen to match the existing 64-query relative"}
+{"type":"text","text":"shift. Predictions remain strictly causal."}
+{"type":"break"}
+{"type":"text","text":"After all 64 positions are reconstructed, discard the inference caches and run"}
+{"type":"text","text":"the unchanged full differentiable segment forward. Cross entropy, per-parameter"}
+{"type":"text","text":"clipping, Adam, persistent-memory selection, configuration, initialization,"}
+{"type":"text","text":"and update frequency remain identical to the constructive parent."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen population and controls"}
+{"type":"break"}
+{"type":"text","text":"Use the exact first 2,048 NNCP-preprocessed symbols arranged as 32 streams by"}
+{"type":"text","text":"64 positions. Run two independent encoders and one independent model-driven"}
+{"type":"text","text":"decoder reconstructed from the serialized arithmetic payload."}
+{"type":"break"}
+{"type":"text","text":"The reference is the existing causal-replay Q0 receipt:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"archive bytes              3,613"}
+{"type":"code","text":"branch frequencies         28,673"}
+{"type":"code","text":"final model SHA-256        2ae4efe57f08736c3e7d3f67104b74a496f4c54af6ee24b142904ab0be5014f5"}
+{"type":"code","text":"loss nats                  9.782143592834473"}
+{"type":"code","text":"median measured runtime    18.220641091 seconds"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Required evidence"}
+{"type":"break"}
+{"type":"text","text":"Require exact identity across both candidate encoders and the decoder for:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"arithmetic archive"}
+{"type":"code","text":"branch-frequency trace"}
+{"type":"code","text":"decoded symbols"}
+{"type":"code","text":"loss"}
+{"type":"code","text":"model parameters after update"}
+{"type":"code","text":"Adam state after update"}
+{"type":"code","text":"persistent memory"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The unchanged differentiable replay must reproduce the parent's exact final"}
+{"type":"text","text":"model hash and loss. Report whether predictions and archive also equal the"}
+{"type":"text","text":"parent. If arithmetic changes because the smaller GEMM shape rounds"}
+{"type":"text","text":"differently, it receives no inherited score; it may proceed only as a changed-"}
+{"type":"text","text":"stream child."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Promotion"}
+{"type":"break"}
+{"type":"text","text":"Require:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"ROCm matrix compute                              pass"}
+{"type":"code","text":"candidate self-consistency                       exact"}
+{"type":"code","text":"decoded symbols                                  exact"}
+{"type":"code","text":"parent final model state and loss                exact"}
+{"type":"code","text":"decimal-10GB allocated and reserved memory       pass"}
+{"type":"code","text":"candidate median runtime reduction               >= 50 percent"}
+{"type":"code","text":"archive delta versus parent                      <= 16 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Exact parent branch/archive identity authorizes one 65,536-symbol runtime"}
+{"type":"text","text":"identity replay. A self-consistent changed stream satisfying the same limits"}
+{"type":"text","text":"authorizes one 65,536-symbol changed-stream headroom replay instead. Neither"}
+{"type":"text","text":"outcome inherits the published NNCP score or changes the Gamma forecast."}
+{"type":"break"}
+{"type":"text","text":"A miss retires this exact eager PyTorch incremental cache without cache-layout,"}
+{"type":"text","text":"precision, compiler, graph-capture, model, stream, or segment sweeps. It does"}
+{"type":"text","text":"not retire an ABI-compatible native HIP LibNC implementation."}

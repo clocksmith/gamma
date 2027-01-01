@@ -1,0 +1,39 @@
+{"type":"document","version":1,"sha256":"07705c0d88dfdd31c3cb53f21598ef68a4cbe22a39e6dbab3b426a0579754b7c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"WIKISECTION exact-heading prefix-guard QM1 v2 addendum"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`wikisection_exact_heading_body_lexicon_prefix_guard_qm1_v2`"}
+{"type":"break"}
+{"type":"field","key":"Parent realization","space":" ","value":"`wikisection_exact_heading_body_lexicon_qm1_v1`"}
+{"type":"break"}
+{"type":"text","text":"The first v1 execution terminated as malformed evidence before scoring. The"}
+{"type":"text","text":"accepted heading `====Troilus====` exposed a dictionary token as `PROSE_WORD`:"}
+{"type":"text","text":"after the four opening equals, the generic role classifier interpreted the"}
+{"type":"text","text":"completed `====` prefix as a possible empty closing delimiter. This violated"}
+{"type":"text","text":"the frozen requirement that an accepted heading contain zero scheduled token"}
+{"type":"text","text":"opportunities. It was not a compression result."}
+{"type":"break"}
+{"type":"text","text":"V2 changes only the causal opportunity guard. At a pre-event boundary, suppress"}
+{"type":"text","text":"an opportunity while the completed current-line prefix can still begin an"}
+{"type":"text","text":"accepted exact heading:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"empty line                         not suppressed"}
+{"type":"code","text":"one through six leading '=' bytes suppressed"}
+{"type":"code","text":"one leading '=' then non-'='       no longer suppressed"}
+{"type":"code","text":"two through six leading '=' bytes suppressed for the rest of the line"}
+{"type":"code","text":"seven or more leading '=' bytes    no longer suppressed"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The first unknown event on an empty line remains scheduled. If it is an equals"}
+{"type":"text","text":"literal, it is not a dictionary-token hit; after that literal is decoded the"}
+{"type":"text","text":"prefix guard is active. The rule is therefore causal and does not inspect the"}
+{"type":"text","text":"current event kind or truth. It conservatively suppresses some non-heading"}
+{"type":"text","text":"prefix opportunities but can never schedule a dictionary token on a line that"}
+{"type":"text","text":"later satisfies the frozen heading grammar."}
+{"type":"break"}
+{"type":"field","key":"Everything else is inherited unchanged","space":" ","value":"inputs, exact heading grammar,"}
+{"type":"text","text":"normalization, section boundaries, page-close publication, complete-page"}
+{"type":"text","text":"population, four candidate lanes, injective capacity matching, Q256 tables,"}
+{"type":"text","text":"60/20/20 splits, integer thresholds, replay requirements, and three-way"}
+{"type":"text","text":"decision. V2 is the one infrastructure correction for v1, not a parameter or"}
+{"type":"text","text":"information-source sweep."}

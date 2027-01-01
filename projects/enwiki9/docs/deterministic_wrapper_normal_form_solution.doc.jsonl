@@ -1,0 +1,114 @@
+{"type":"document","version":1,"sha256":"2b3a7b407ed5190cdaed11d7901068ee72e7ea3dd2dc0646da4212008af39303","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"DWNF-1: Complete Solution"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Alpha-equivalence"}
+{"type":"break"}
+{"type":"text","text":"For private roots `R` and `R'`, define `R/u` and `R'/u` to correspond for every"}
+{"type":"text","text":"relative path `u`. Extend this relation to wrapper states by requiring equal"}
+{"type":"text","text":"source-member bytes, equal cached executable bytes, equal model bytes, equal"}
+{"type":"text","text":"input and output bytes, and corresponding private paths. Host paths outside"}
+{"type":"text","text":"the private roots must agree literally."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Transition semantics"}
+{"type":"break"}
+{"type":"text","text":"Wrapper states contain:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"source closure"}
+{"type":"code","text":"optional build root"}
+{"type":"code","text":"optional executable and model"}
+{"type":"code","text":"effective environment"}
+{"type":"code","text":"runtime argument vector"}
+{"type":"code","text":"input bytes"}
+{"type":"code","text":"output bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Extraction maps every closure member `(u, x)` to `R/u = x`. Build maps the"}
+{"type":"text","text":"extracted closure and effective flags to executable and model bytes. A cache"}
+{"type":"text","text":"hit returns those same bytes. Run consumes executable bytes, model bytes,"}
+{"type":"text","text":"arguments, environment, and input bytes and produces output bytes. Read"}
+{"type":"text","text":"returns those bytes as the sole observation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Bisimulation"}
+{"type":"break"}
+{"type":"text","text":"Relate the initial states of `W` and `W'`. Identical closures make extraction"}
+{"type":"text","text":"steps correspond under the root alpha-map. Identical effective build flags and"}
+{"type":"text","text":"deterministic build semantics produce equal executable and model bytes; the"}
+{"type":"text","text":"frozen hashes check this obligation. Cache hits preserve the relation."}
+{"type":"break"}
+{"type":"text","text":"Both wrappers prepend their corresponding private root to the same prior"}
+{"type":"text","text":"`LD_LIBRARY_PATH`, so their environments agree after root alpha-renaming."}
+{"type":"text","text":"Their runtime arguments and input bytes agree literally. Path-alpha invariance"}
+{"type":"text","text":"and deterministic process semantics therefore produce equal output bytes."}
+{"type":"text","text":"Reading those bytes preserves the relation and yields equal observations."}
+{"type":"break"}
+{"type":"text","text":"Induction over the finite transition trace proves:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"compress_W(x) = compress_W'(x)"}
+{"type":"code","text":"decompress_W(y) = decompress_W'(y)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"for every input on which the hypotheses hold."}
+{"type":"break"}
+{"type":"text","text":"Fresh prefix spelling is unobservable because every occurrence is transformed"}
+{"type":"text","text":"by the same root alpha-map. Comments and type annotations do not participate"}
+{"type":"text","text":"in Python runtime transitions here. Eliminating a local name is valid when its"}
+{"type":"text","text":"defining expression is evaluated at the same transition and every use receives"}
+{"type":"text","text":"the same value. Combining deterministic statements on one physical line does"}
+{"type":"text","text":"not change their execution order."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Certificate"}
+{"type":"break"}
+{"type":"text","text":"The frozen certificate contains:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"source-package hash"}
+{"type":"code","text":"effective build flags"}
+{"type":"code","text":"parent and child executable hashes"}
+{"type":"code","text":"parent and child model hashes"}
+{"type":"code","text":"effective compression arguments"}
+{"type":"code","text":"effective decompression arguments"}
+{"type":"code","text":"environment-construction rule"}
+{"type":"code","text":"wrapper byte lengths and hashes"}
+{"type":"code","text":"native archive and roundtrip receipts"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A verifier rebuilds both closures, checks the hashes and effective labels, and"}
+{"type":"text","text":"then performs native archive equality and roundtrip tests. Static equivalence"}
+{"type":"text","text":"without the native test is a source-transfer certificate, not score evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Score transfer"}
+{"type":"break"}
+{"type":"text","text":"If both wrappers emit the same archive and all other package members agree,"}
+{"type":"text","text":"then"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Score(W) - Score(W') = |source(W)| - |source(W')|."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For the frozen instance:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"2294 - 1099 = 1195 bytes."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The normal form therefore saves exactly 1,195 counted package bytes"}
+{"type":"text","text":"conditional on native archive identity."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Second frozen instance: migrated B2 FCF wrapper"}
+{"type":"break"}
+{"type":"text","text":"The ordinary LMC-1 wrapper is `3774` bytes. Its DWNF-1 normal form is `1885`"}
+{"type":"text","text":"bytes. Both consume the identical `269455`-byte migrated FCF payload, preserve"}
+{"type":"text","text":"the same extraction order, build labels, mmap environment defaults, and cmix"}
+{"type":"text","text":"runtime arguments, and restore the same executable and dictionary hashes."}
+{"type":"break"}
+{"type":"text","text":"The wrapper-normal-form contribution is therefore"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"3774 - 1885 = 1889 bytes."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Together with the `380`-byte LMC-1 gain, the composed package saves `2269`"}
+{"type":"text","text":"bytes against the prior FCF candidate. The replacement native gate is required"}
+{"type":"text","text":"before score credit."}

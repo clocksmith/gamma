@@ -2,7 +2,7 @@
 
 **The cost of the bit mattered more than freedom to choose its partner.** On 42 actual Inkling 2 Mini projections the cost-ranked exchange restored every binary16 starting array. It reduced squared disturbance from ordinary rounding by 63–88% against the earlier minimum-word exchange. Against fixed pairs using the same cost function the reduction was 2–9%. This missed the 10% target in all three groups.
 
-[Question and thresholds](PLAN.md) · [Derivation](PROOF.md) · [All matrices](TABLES.md) · [Independent count](count_again.py) · [Instructions](REPLAY.md)
+[Question and thresholds](PLAN.doc.jsonl) · [Derivation](PROOF.doc.jsonl) · [All matrices](TABLES.doc.jsonl) · [Independent count](count_again.py) · [Instructions](REPLAY.doc.jsonl)
 
 ## A different quantity
 
@@ -26,4 +26,4 @@ At 5,822 of 33,850 ambiguous rows, free assignment of partners has a worst-case 
 
 The constraint is costly. Without preserving histograms, independently choosing the least expensive bits reduced squared disturbance by factors of 518 to 936 relative to the optimized exchange. External indexes needed only 1,986 bytes over the 16 query projections and preserved **every** ordinary word. Their median verified undo took 747 ms per query projection versus 815 ms with exchanges. A quarter turn inside a bin is a swap. Nothing in this result establishes a unique advantage of trigonometry or over retaining the index externally.
 
-The new ranking procedure adds 7,113 source bytes in energy.py to the earlier scanner, arithmetic and combinatorial decoders. The 3,565 bytes in observations.py include method selection and the audit. These sizes exclude compilation, standard libraries, Python, NumPy and the model. [Resource accounting](TABLES.md) includes preparation, elapsed times, workspace and measured peak process memory. No inference is executed and no decision gate changes.
+The new ranking procedure adds 7,113 source bytes in energy.py to the earlier scanner, arithmetic and combinatorial decoders. The 3,565 bytes in observations.py include method selection and the audit. These sizes exclude compilation, standard libraries, Python, NumPy and the model. [Resource accounting](TABLES.doc.jsonl) includes preparation, elapsed times, workspace and measured peak process memory. No inference is executed and no decision gate changes.

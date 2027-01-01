@@ -1,0 +1,62 @@
+{"type":"document","version":1,"sha256":"a7629961ffdf6e5bba55d221a7c184d4dfbea24ce45ba46e0f0752543466cfeb","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"What can I run or change?"}
+{"type":"break"}
+{"type":"columns","cells":[" I want to… "," Start here "," Status "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" Compare predictions "," [Python toolkit](#compare-predictions) "," Supported CLI feature with compatible models "]}
+{"type":"row","cells":[" Change the token game "," [Browser app](#change-the-browser-game) "," Static web application "]}
+{"type":"row","cells":[" Check an Inkling claim "," [Self-Transform](#check-an-inkling-claim) "," Research with measured results and open goals "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Compare predictions"}
+{"type":"break"}
+{"type":"text","text":"Use [`gamma comparison`](../gamma/comparison/README.md) or"}
+{"type":"text","text":"`python -m gamma comparison`. The [setup guide](REPOSITORY_LAYOUT.md)"}
+{"type":"text","text":"covers installation and model paths. For a model-free check, use"}
+{"type":"text","text":"`gamma help comparison`. For inference, supply two provisioned models with"}
+{"type":"text","text":"distinct names and backends that expose next-token scores."}
+{"type":"break"}
+{"type":"text","text":"[CLI](../gamma/cli.py) → [router](../gamma/core/cli_router.py) →"}
+{"type":"text","text":"[model selection](../gamma/game/cli/main.py) →"}
+{"type":"text","text":"[comparison loop](../gamma/comparison/comparison_mode.py) →"}
+{"type":"text","text":"[engine interface](../gamma/core/engine_interface.py)."}
+{"type":"break"}
+{"type":"text","text":"Edit the comparison loop to change how predictions are presented."}
+{"type":"text","text":"Check the [backend registry](../gamma/engines/capability_registry.py)"}
+{"type":"text","text":"before promising an operation. Token streaming alone cannot support the"}
+{"type":"text","text":"probability comparison. Keep [`gamma.py`](../gamma.py) a compatibility launcher."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Change the browser game"}
+{"type":"break"}
+{"type":"text","text":"Serve [`apps/web/`](../apps/web/README.md#development-static-only) as the web"}
+{"type":"text","text":"root. [`index.html`](../apps/web/index.html) imports [`GammaApp`](../apps/web/app.js)"}
+{"type":"text","text":"and calls `init()`. Edit those modules or the"}
+{"type":"text","text":"[theme](../apps/web/styles/gamma-theme.css) directly."}
+{"type":"text","text":"[Firebase Hosting](../apps/web/firebase.json) serves that directory and"}
+{"type":"text","text":"rewrites unmatched paths to `/index.html`. The game has no build step."}
+{"type":"text","text":"Keep `apps/web/dist/` out of version control. Previewing locally and"}
+{"type":"text","text":"publishing are separate actions."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Check an Inkling claim"}
+{"type":"break"}
+{"type":"text","text":"The [research goal](../projects/self_transform/README.md#g4-specialization)"}
+{"type":"text","text":"is to reproduce a useful capability with a compact, reversible change to"}
+{"type":"text","text":"Inkling's weights. Read each result against the question it actually tested."}
+{"type":"break"}
+{"type":"columns","cells":[" Question "," Observed result "," Limit "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" Can a LoRA help? "," On the [16 Hemlock requests](../projects/self_transform/lora_function/RESULT.md), stock solved zero. [Two adapters](../projects/self_transform/inkling_warp_v15/HEMLOCK.md) each solved 15. "," Four examples solved all 16. This establishes a gain over stock on that task. "]}
+{"type":"row","cells":[" Can a weight edit retain the repairs? "," With the LoRA removed, [two 612-byte edits](../projects/self_transform/lora_function/RESULT.md#with-the-lora-removed-a-3524-byte-file-keeps-12-of-15-repairs-and-a-612-byte-one-keeps-7) kept 7/15 repairs for translation and 5/15 for arctangent after rescaling. Both undid exactly. "," This exploratory rerun reused the same requests. It gives no evidence of a nonlinear advantage. "]}
+{"type":"row","cells":[" Did training change the outcome? "," [Task-trained translations](../projects/self_transform/lora_function/RESULT.md#trained-on-the-task-612-bytes-of-translation-keeps-11-and-15-of-15-a-fold-does-not-beat-it) kept 11/15 and 15/15 repairs with different training orders. "," The [runner](../projects/self_transform/lora_function/fold.py) altered the attention value projections at runtime. Recovering from that hook does not prove that edited weights were restored. "]}
+{"type":"row","cells":[" Is the edit cheaper? "," On [one GPU panel](../projects/self_transform/inkling_warp_v15/PARTITION-RESULT.md), the scheduled edit averaged 127.82 s for 16 requests versus 129.77 s for cached examples. "," The [1.50% difference](../projects/self_transform/inkling_warp_v15/PARTITION-PAIRS.md) missed that run's 5% target. A general cost advantage remains open. "]}
+{"type":"row","cells":[" Do skills compose? "," In the [two-skill trial](../projects/self_transform/inkling_warp_v15/switch/RESULT.md), removal recovered the other skill's output and logit hash. Together they solved 2/8 pairs versus 7/8 with cached examples. "," The requests branched independently from one checkpoint. Retaining both skills through live switches and using both in one answer remain open. "]}
+{"type":"break"}
+{"type":"text","text":"[`inkling_warp_v15/verify.sh`](../projects/self_transform/inkling_warp_v15/verify.sh)"}
+{"type":"text","text":"checks stored receipts and recounts results offline. It runs no inference."}
+{"type":"text","text":"That check alone cannot establish in-place weight changes or skill retention"}
+{"type":"text","text":"through switches in one conversation."}
+{"type":"break"}
+{"type":"text","text":"For navigation edits, change this guide. Keep frozen study sources, protocols,"}
+{"type":"text","text":"keys and receipts intact. An [active study](../projects/self_transform/README.md)"}
+{"type":"text","text":"does not grant permission to run it."}
+{"type":"break"}
+{"type":"text","text":"[Glossary](GLOSSARY.md) · [Ownership](ARCHITECTURE.md) · [Restore retained evidence](REPOSITORY_LAYOUT.md#restore-retained-evidence)"}

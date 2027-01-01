@@ -1,0 +1,311 @@
+{"type":"document","version":1,"sha256":"c36dd8864e910000c10df3c6376d7dedfbeab41e76badd6891f992722526c51f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Optimization Guide"}
+{"type":"break"}
+{"type":"text","text":"Performance tuning and memory optimization for GAMMA."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Profiling"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Basic Profiling"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"from gamma.utils.profiling import profile, measure, print_results"}
+{"type":"code","text":""}
+{"type":"code","text":"# Using decorator"}
+{"type":"code","text":"@profile(\"generation\")"}
+{"type":"code","text":"def generate_text(engine, prompt):"}
+{"type":"code","text":"    return engine.generate(prompt, max_tokens=50)"}
+{"type":"code","text":""}
+{"type":"code","text":"# Using context manager"}
+{"type":"code","text":"with measure(\"encoding\"):"}
+{"type":"code","text":"    input_ids, mask = engine.encode(prompt)"}
+{"type":"code","text":""}
+{"type":"code","text":"# Print all results"}
+{"type":"code","text":"print_results()"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Detailed Engine Profiling"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"from gamma.utils.profiling import profile_engine_generation"}
+{"type":"code","text":""}
+{"type":"code","text":"metrics = profile_engine_generation("}
+{"type":"code","text":"    engine=engine,"}
+{"type":"code","text":"    prompt=\"Hello, world!\","}
+{"type":"code","text":"    max_tokens=100,"}
+{"type":"code","text":"    num_runs=3"}
+{"type":"code","text":")"}
+{"type":"code","text":""}
+{"type":"code","text":"print(f\"Avg tokens/sec: {metrics['avg_tokens_per_second']}\")"}
+{"type":"code","text":"print(f\"Avg time: {metrics['avg_time_seconds']}s\")"}
+{"type":"code","text":"print(f\"Peak memory: {metrics['peak_memory_mb']} MB\")"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Memory Tracking"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"from gamma.utils.profiling import track_memory"}
+{"type":"code","text":""}
+{"type":"code","text":"with track_memory(\"model_load\") as tracker:"}
+{"type":"code","text":"    engine.load()"}
+{"type":"code","text":""}
+{"type":"code","text":"print(f\"Memory used: {tracker.memory_used_mb} MB\")"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Caching"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Function Memoization"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"from gamma.utils.caching import memoize, disk_cache"}
+{"type":"code","text":""}
+{"type":"code","text":"# In-memory cache"}
+{"type":"code","text":"@memoize(maxsize=256)"}
+{"type":"code","text":"def expensive_function(x, y):"}
+{"type":"code","text":"    return x ** y"}
+{"type":"code","text":""}
+{"type":"code","text":"# Persistent disk cache"}
+{"type":"code","text":"@disk_cache(ttl_seconds=3600)"}
+{"type":"code","text":"def expensive_computation(data):"}
+{"type":"code","text":"    # ... expensive work"}
+{"type":"code","text":"    return result"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Manual Cache Management"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"from gamma.utils.caching import LRUCache, DiskCache"}
+{"type":"code","text":""}
+{"type":"code","text":"# LRU cache"}
+{"type":"code","text":"cache = LRUCache(maxsize=1000)"}
+{"type":"code","text":"cache.put(\"key\", \"value\")"}
+{"type":"code","text":"value = cache.get(\"key\")"}
+{"type":"code","text":""}
+{"type":"code","text":"# Disk cache"}
+{"type":"code","text":"disk = DiskCache(cache_dir=\".cache\", ttl_seconds=3600)"}
+{"type":"code","text":"disk.set(\"key\", large_object)"}
+{"type":"code","text":"obj = disk.get(\"key\")"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Token Decoding Cache"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"from gamma.utils.caching import get_token_cache, print_cache_stats"}
+{"type":"code","text":""}
+{"type":"code","text":"# Use global token cache"}
+{"type":"code","text":"token_cache = get_token_cache()"}
+{"type":"code","text":"token_cache.put(token_id, decoded_text)"}
+{"type":"code","text":""}
+{"type":"code","text":"# View statistics"}
+{"type":"code","text":"print_cache_stats()"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Memory Optimization"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Monitoring"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"from gamma.utils.memory import ("}
+{"type":"code","text":"    print_memory_usage,"}
+{"type":"code","text":"    print_vram_usage,"}
+{"type":"code","text":"    get_memory_snapshot"}
+{"type":"code","text":")"}
+{"type":"code","text":""}
+{"type":"code","text":"# RAM usage"}
+{"type":"code","text":"print_memory_usage()"}
+{"type":"code","text":""}
+{"type":"code","text":"# GPU memory"}
+{"type":"code","text":"print_vram_usage()"}
+{"type":"code","text":""}
+{"type":"code","text":"# Detailed snapshot"}
+{"type":"code","text":"snapshot = get_memory_snapshot()"}
+{"type":"code","text":"print(f\"RSS: {snapshot.rss_mb} MB\")"}
+{"type":"code","text":"print(f\"Available: {snapshot.available_mb} MB\")"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Optimization Strategies"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"from gamma.utils.memory import optimize_model_memory"}
+{"type":"code","text":""}
+{"type":"code","text":"# Automatic optimization"}
+{"type":"code","text":"results = optimize_model_memory(engine, strategy=\"auto\")"}
+{"type":"code","text":"print(f\"Saved {results['memory_saved_mb']:.1f} MB\")"}
+{"type":"code","text":""}
+{"type":"code","text":"# Aggressive optimization"}
+{"type":"code","text":"results = optimize_model_memory(engine, strategy=\"aggressive\")"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Manual Cleanup"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"from gamma.utils.memory import ("}
+{"type":"code","text":"    force_garbage_collection,"}
+{"type":"code","text":"    clear_vram_cache,"}
+{"type":"code","text":"    get_top_memory_objects"}
+{"type":"code","text":")"}
+{"type":"code","text":""}
+{"type":"code","text":"# Force GC"}
+{"type":"code","text":"force_garbage_collection()"}
+{"type":"code","text":""}
+{"type":"code","text":"# Clear GPU cache"}
+{"type":"code","text":"clear_vram_cache()"}
+{"type":"code","text":""}
+{"type":"code","text":"# Find memory leaks"}
+{"type":"code","text":"top_objects = get_top_memory_objects(limit=10)"}
+{"type":"code","text":"for obj in top_objects:"}
+{"type":"code","text":"    print(f\"{obj.type}: {obj.size_mb} MB\")"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Engine-Specific Optimization"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"PyTorch"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"engine = PyTorchEngine("}
+{"type":"code","text":"    \"google/gemma-2-2b-it\","}
+{"type":"code","text":"    # Memory optimization"}
+{"type":"code","text":"    load_in_4bit=True,"}
+{"type":"code","text":"    device_map=\"auto\","}
+{"type":"code","text":"    # Performance optimization"}
+{"type":"code","text":"    use_flash_attention=True,"}
+{"type":"code","text":"    torch_compile=True"}
+{"type":"code","text":")"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"LlamaCpp"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"engine = LlamaCppEngine("}
+{"type":"code","text":"    \"models/model.gguf\","}
+{"type":"code","text":"    # GPU offloading"}
+{"type":"code","text":"    n_gpu_layers=35,  # -1 for all layers"}
+{"type":"code","text":"    # Context optimization"}
+{"type":"code","text":"    n_ctx=4096,"}
+{"type":"code","text":"    # Threading"}
+{"type":"code","text":"    n_threads=8"}
+{"type":"code","text":")"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"MLX"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"engine = MLXEngine("}
+{"type":"code","text":"    \"mlx-community/gemma-2-2b-it-4bit\","}
+{"type":"code","text":"    # 4-bit quantization is default"}
+{"type":"code","text":"    # Memory efficient on unified memory"}
+{"type":"code","text":")"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"vLLM"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"engine = VLLMEngine("}
+{"type":"code","text":"    \"google/gemma-2-2b-it\","}
+{"type":"code","text":"    # Memory optimization"}
+{"type":"code","text":"    gpu_memory_utilization=0.9,"}
+{"type":"code","text":"    max_model_len=4096,"}
+{"type":"code","text":"    # Batching"}
+{"type":"code","text":"    max_num_seqs=256"}
+{"type":"code","text":")"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Batch Processing"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"# Process multiple prompts efficiently"}
+{"type":"code","text":"prompts = [\"Hello\", \"World\", \"Test\"]"}
+{"type":"code","text":""}
+{"type":"code","text":"# With vLLM (built-in batching)"}
+{"type":"code","text":"results = engine.batch_generate(prompts, max_tokens=50)"}
+{"type":"code","text":""}
+{"type":"code","text":"# Manual batching for other engines"}
+{"type":"code","text":"from gamma.utils.batching import BatchProcessor"}
+{"type":"code","text":""}
+{"type":"code","text":"processor = BatchProcessor(engine, batch_size=8)"}
+{"type":"code","text":"results = processor.process(prompts, max_tokens=50)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"KV Cache Optimization"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"# Reuse KV cache for multiple completions"}
+{"type":"code","text":"engine.reset_kv_cache()"}
+{"type":"code","text":""}
+{"type":"code","text":"# First generation"}
+{"type":"code","text":"result1 = engine.generate(\"Once upon a time\", max_tokens=20)"}
+{"type":"code","text":""}
+{"type":"code","text":"# Continue with same context (cache preserved)"}
+{"type":"code","text":"result2 = engine.generate(\"\", max_tokens=20, continue_from_cache=True)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Sampling Strategies"}
+{"type":"break"}
+{"type":"text","text":"Pre-configured strategies for different use cases:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"from gamma.core.sampling_strategies import ("}
+{"type":"code","text":"    CREATIVE_WRITING,"}
+{"type":"code","text":"    PRECISE_FACTUAL,"}
+{"type":"code","text":"    CODE_GENERATION,"}
+{"type":"code","text":"    REASONING"}
+{"type":"code","text":")"}
+{"type":"code","text":""}
+{"type":"code","text":"# Apply strategy"}
+{"type":"code","text":"result = engine.generate("}
+{"type":"code","text":"    prompt,"}
+{"type":"code","text":"    temperature=CODE_GENERATION.temperature,"}
+{"type":"code","text":"    top_k=CODE_GENERATION.top_k,"}
+{"type":"code","text":"    top_p=CODE_GENERATION.top_p"}
+{"type":"code","text":")"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"columns","cells":[" Strategy "," Temperature "," Top-K "," Top-P "," Use Case "]}
+{"type":"alignment","cells":["----------","-------------","-------","-------","----------"]}
+{"type":"row","cells":[" CREATIVE_WRITING "," 0.9 "," 50 "," 0.95 "," Stories, poetry "]}
+{"type":"row","cells":[" PRECISE_FACTUAL "," 0.3 "," 10 "," 0.9 "," Facts, Q&A "]}
+{"type":"row","cells":[" CODE_GENERATION "," 0.4 "," 40 "," 0.95 "," Programming "]}
+{"type":"row","cells":[" REASONING "," 0.5 "," 30 "," 0.9 "," Logic, math "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Hardware-Specific Tips"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Apple Silicon"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Use MLX engine for best performance"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"4-bit quantization works well with unified memory"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Close other Metal apps during benchmarks"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"NVIDIA GPU"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Use vLLM for throughput, PyTorchCUDA for flexibility"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Enable Flash Attention 2"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Use tensor cores with TF32 precision"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Consider multi-GPU for large models"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"CPU"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Use LlamaCpp with optimized BLAS"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Set appropriate thread count"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Use quantized models (Q4_K_M or Q5_K_M)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Monitoring Dashboard"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"from gamma.utils.memory import MemoryMonitor"}
+{"type":"code","text":""}
+{"type":"code","text":"monitor = MemoryMonitor()"}
+{"type":"code","text":""}
+{"type":"code","text":"with monitor.track(\"load\"):"}
+{"type":"code","text":"    engine.load()"}
+{"type":"code","text":""}
+{"type":"code","text":"with monitor.track(\"generation\"):"}
+{"type":"code","text":"    result = engine.generate(prompt, max_tokens=50)"}
+{"type":"code","text":""}
+{"type":"code","text":"# Print summary"}
+{"type":"code","text":"monitor.print_report()"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"See Also"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Engine Architecture](ENGINE_ARCHITECTURE.md)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Benchmarking Guide](BENCHMARKING.md)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Utils Documentation](../gamma/utils/README.md)"}

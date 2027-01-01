@@ -1,0 +1,54 @@
+{"type":"document","version":1,"sha256":"23f49fb488a901ffdb704993b735969cc415239f17ecf6aaa16a5b4d542181df","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Reproduce the bounded cluster experiment"}
+{"type":"break"}
+{"type":"text","text":"Run from Gamma's root with existing Node, Acorn, eslint-scope and escodegen, and"}
+{"type":"text","text":"Python capable of running the existing Gamma Linux sandbox. No model or package"}
+{"type":"text","text":"download is part of this experiment. On 128 the already installed interpreter"}
+{"type":"text","text":"below avoids the system Python 3.14 / existing 3.13 venv mismatch. Use a fresh"}
+{"type":"text","text":"`RUN` path; scripts intentionally refuse to overwrite results."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"L=\"$PWD/projects/algorithm_solver/literals\""}
+{"type":"code","text":"ARCHIVE=\"$L/clusters-v1\""}
+{"type":"code","text":"RUN=/tmp/gamma-clusters-replay-v1"}
+{"type":"code","text":"P=/home/x/.local/share/uv/python/cpython-3.13.15-linux-x86_64-gnu/bin/python3.13"}
+{"type":"code","text":""}
+{"type":"code","text":"# Required existing acceptance before native qualification."}
+{"type":"code","text":"PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=\"$PWD/.venv/lib/python3.13/site-packages\" taskset -c 14-17 \"$P\" -m pytest -q -p no:cacheprovider tests/test_algorithm_solver_judge.py tests/test_algorithm_solver_lane.py"}
+{"type":"code","text":""}
+{"type":"code","text":"# Only fit originals are staged or read here."}
+{"type":"code","text":"\"$P\" \"$ARCHIVE/prepare-replay.py\" --run \"$RUN\" --phase fit"}
+{"type":"code","text":"node \"$RUN/test-generate.cjs\""}
+{"type":"code","text":"PYTHONDONTWRITEBYTECODE=1 \"$P\" \"$RUN/test-search.py\" \"$L\""}
+{"type":"code","text":"node \"$RUN/generate.cjs\" \"$RUN\" \"$RUN/inputs\" \"$RUN/fit-generated-v1\" fit"}
+{"type":"code","text":"PYTHONDONTWRITEBYTECODE=1 taskset -c 14 \"$P\" \"$RUN/verify.py\" --pilot \"$L\" --generated \"$RUN/fit-generated-v1\" --output \"$RUN/fit-qualification-v1\""}
+{"type":"code","text":"PYTHONDONTWRITEBYTECODE=1 taskset -c 14 \"$P\" \"$RUN/verify.py\" --pilot \"$L\" --generated \"$RUN/fit-generated-v1\" --output \"$RUN/fit-input-policy-recheck\" --ids 832 922 976"}
+{"type":"code","text":"PYTHONDONTWRITEBYTECODE=1 timeout 320s taskset -c 14 prlimit --as=8589934592 --cpu=310 \"$P\" \"$RUN/search.py\" --pilot \"$L\" --output \"$RUN/search-v1\""}
+{"type":"code","text":""}
+{"type":"code","text":"# The preceding command freezes dictionaries and implementations. Only now stage"}
+{"type":"code","text":"# the twelve heldback originals; preparation verifies the implementation hashes."}
+{"type":"code","text":"\"$P\" \"$ARCHIVE/prepare-replay.py\" --run \"$RUN\" --phase heldback"}
+{"type":"code","text":"node \"$RUN/generate.cjs\" \"$RUN\" \"$RUN/inputs\" \"$RUN/heldback-generated\" heldback"}
+{"type":"code","text":"PYTHONDONTWRITEBYTECODE=1 taskset -c 14 \"$P\" \"$RUN/verify.py\" --pilot \"$L\" --generated \"$RUN/heldback-generated\" --output \"$RUN/heldback-qualification\""}
+{"type":"code","text":"PYTHONDONTWRITEBYTECODE=1 \"$P\" \"$RUN/evaluate-heldback.py\" --pilot \"$L\" --output \"$RUN/heldback-expression\""}
+{"type":"code","text":""}
+{"type":"code","text":"# Independently audit the published artifacts; output goes outside the archive."}
+{"type":"code","text":"PYTHONDONTWRITEBYTECODE=1 \"$P\" \"$ARCHIVE/audit.py\" --pilot \"$L\" --output \"$RUN/published-artifact-audit.json\""}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The CPU IDs are host-specific; select permitted CPUs on another host while keeping"}
+{"type":"text","text":"one search/qualification worker. The internal search contract stops at 160 trials"}
+{"type":"text","text":"or 300 seconds. The outer 320-second timeout permits artifact finalization. Each"}
+{"type":"text","text":"native call has its own 3 CPU-second / 8 wall-second / 1 GiB / 4 MiB output limits."}
+{"type":"text","text":"The observed complete run used substantially less than these limits."}
+{"type":"break"}
+{"type":"text","text":"The corrected reproduction does not intentionally recreate the preflight bug or"}
+{"type":"text","text":"incorrect #976 nonmutation policy. Those historical artifacts remain in"}
+{"type":"text","text":"`preflight-failure/`, `fit-generated/` and `fit-qualification-v1/` of the published"}
+{"type":"text","text":"archive. Consequently historical failed-check counts differ on a clean replay;"}
+{"type":"text","text":"qualified source bytes, dictionary IDs, sequences, costs and heldback coverage"}
+{"type":"text","text":"are the deterministic targets. Elapsed times and sandbox-output receipt hashes"}
+{"type":"text","text":"that depend on runtime details are not promised to match."}
+{"type":"break"}
+{"type":"text","text":"Do not add `@` or alter a source to make heldback #929 pass. That would be a new"}
+{"type":"text","text":"fit experiment with changed exposure, not reproduction of this frozen result."}

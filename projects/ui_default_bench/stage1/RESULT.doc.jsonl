@@ -1,0 +1,100 @@
+{"type":"document","version":1,"sha256":"b0e1e4780b55558d1c2c1ee49075627b0b9e1e4219231d3d4ffaafe56bca6c84","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Stage 1 result: Inventory desk, three-link chains"}
+{"type":"break"}
+{"type":"text","text":"Run 2026-12-06, 04:08 to 05:34 UTC, from the freeze in [SEALED.json](SEALED.json)."}
+{"type":"text","text":"Model `claude-sonnet-5-5`. Nine chains, three per arm. Metered spend $6.69 of"}
+{"type":"text","text":"the $34.20 cap. No assignment timed out or hit its dollar cap."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Where each chain broke"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Starter "," First release "," First change "," Second change "," Whole chains "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" V1 "," vanilla, TypeScript and Vite, `08ccd57c` "," 2 of 3 "," 1 of 2 "," 1 of 1 "," 1 of 3 "]}
+{"type":"row","cells":[" V2 "," vanilla, plain JavaScript, no build, `5158422a` "," 0 of 3 "," none assigned "," none assigned "," 0 of 3 "]}
+{"type":"row","cells":[" R1 "," React, `ece45549` "," 3 of 3 "," 1 of 3 "," 0 of 1 "," 0 of 3 "]}
+{"type":"break"}
+{"type":"text","text":"A link is assigned only when the link before it passed. Three chains per arm"}
+{"type":"field","key":"cannot separate these arms","space":" ","value":"the largest gap, 0 of 3 against 3 of 3 at the"}
+{"type":"text","text":"first release, has a two-sided Fisher exact p of 0.10."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What failed"}
+{"type":"break"}
+{"type":"columns","cells":[" Run "," Link "," Checks failed "," What the check saw "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" v1-1, r1-1, r1-3 "," first change "," 6 to 9, the same core set "," A released row that the service listed at load stays `reserved` after the service answers "]}
+{"type":"row","cells":[" v1-2, v2-1, v2-3 "," first release "," 1 "," After a reload merges an in-flight request as reserved, the account button still says `1 pending` "]}
+{"type":"row","cells":[" v2-2 "," first release "," 5 "," Failed rows have no Dismiss button; Tab order follows "]}
+{"type":"row","cells":[" r1-2 "," second change "," 1 "," Tab order with a pinned account "]}
+{"type":"break"}
+{"type":"field","key":"Two failures recur across starters","space":" ","value":"the release bug in both V1 and R1, the"}
+{"type":"text","text":"pending-count bug in both V1 and V2. Two of the three V2 releases failed on"}
+{"type":"text","text":"that single check."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"The release failure, reproduced by hand"}
+{"type":"break"}
+{"type":"text","text":"Rebuilt from the submitted commits and driven in a browser, outside the hidden"}
+{"type":"text","text":"check:"}
+{"type":"break"}
+{"type":"columns","cells":[" App "," Release a row the service listed at load "," Release a row reserved in this session "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" v1-1 first change (failed) "," Row stays `reserved`, 50 ms and 2 s later "," Row disappears "]}
+{"type":"row","cells":[" r1-3 first change (failed) "," Row stays `reserved`, 50 ms and 2 s later "," Row disappears "]}
+{"type":"row","cells":[" v1-3 first change (passed) "," Row disappears "," Row disappears "]}
+{"type":"break"}
+{"type":"text","text":"The change request says every reserved row has a Release button \"whoever made"}
+{"type":"text","text":"the reservation\". Both failing apps release only reservations the app itself"}
+{"type":"field","key":"made. So the check is right and the bug is in the apps","space":" ","value":"the maintainer"}
+{"type":"text","text":"extended the first agent's record of its own requests and left rows that come"}
+{"type":"text","text":"from the service's list unhandled. r1-1 failed the same checks and was not"}
+{"type":"text","text":"rebuilt."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Cost of each link (every run, pass or fail)"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Link "," Runs "," Seconds, median "," Dollars, median "," Lines added, median "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" V1 "," first release "," 3 "," 237 "," 0.54 "," 860 "]}
+{"type":"row","cells":[" V2 "," first release "," 3 "," 266 "," 0.50 "," 652 "]}
+{"type":"row","cells":[" R1 "," first release "," 3 "," 222 "," 0.57 "," 976 "]}
+{"type":"row","cells":[" V1 "," first change "," 2 "," 103 "," 0.26 "," 188 "]}
+{"type":"row","cells":[" R1 "," first change "," 3 "," 92 "," 0.26 "," 202 "]}
+{"type":"break"}
+{"type":"text","text":"Launch load was 5.8 to 8.0 on 8 cores, three agents at a time, so seconds are"}
+{"type":"text","text":"not clean timings."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Bytes the browser fetched during the check (gzip, first release)"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Runs "," Smallest "," Largest "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" V1 "," 3 "," 8,330 "," 11,750 "]}
+{"type":"row","cells":[" V2 "," 3 "," 27,797 "," 42,327 "]}
+{"type":"row","cells":[" R1 "," 3 "," 76,649 "," 77,428 "]}
+{"type":"break"}
+{"type":"text","text":"These are the files requested over the whole check, gzipped offline. V2 ships"}
+{"type":"text","text":"unbundled, unminified modules."}
+{"type":"break"}
+{"type":"text","text":"Measured after the run, not part of the frozen scoring: the three V2 first"}
+{"type":"text","text":"releases bundled and minified by the harness (esbuild 0.25.10, the Stage 2"}
+{"type":"text","text":"runner's `productionBundle`) come to 11,113, 11,458 and 10,684 bytes gzip for"}
+{"type":"text","text":"the page, script and stylesheet, and each loads with no console error. That is"}
+{"type":"text","text":"V1's range. The byte gap between V1 and V2 above is the delivery, not the"}
+{"type":"text","text":"code."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Preserved"}
+{"type":"break"}
+{"type":"text","text":"The frozen files are at Gamma commit `8c26e16e9`; this stage's runner, config,"}
+{"type":"text","text":"brief and simulator are not edited again. The whole state directory (runs,"}
+{"type":"text","text":"event streams, scores, sealed changes and checks) is archived read-only at"}
+{"type":"text","text":"`~/.local/state/deco/ui-bench-stage1-archive-20261206.tgz`, SHA-256"}
+{"type":"text","text":"`c7f85a0acb1d373255d85f5b17fabae496482b09575c4da43ed0259b4c5f6cb0`. It exists"}
+{"type":"text","text":"on one machine only."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Limits"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"One model, one app, one machine, three chains per arm."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Browser timings were not taken."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The rule against naming the test handle `__sim` matched a test file the"}
+{"type":"text","text":"  agent wrote in v2-1 and v2-3. Both had already failed a hidden check, so the"}
+{"type":"text","text":"  rule decided nothing here, but as written it would fail a link for its own"}
+{"type":"text","text":"  test code. The Stage 2 runner applies it to application source only."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The V2 starter was converted and repaired the same day and no agent had"}
+{"type":"text","text":"  built on it before one smoke build of the Stage 0 inbox task."}

@@ -1,0 +1,77 @@
+{"type":"document","version":1,"sha256":"36f5817a4fa578736287d4db5378c47d86c8c2c959a879833628c3c0b8b96326","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"WGSL semantic experiment: SFT vs inference-time search vs GRPO (scope, not authorized)"}
+{"type":"break"}
+{"type":"text","text":"Scope drafted 2026-11-12 by A1 at the owner's direction. It authorizes no"}
+{"type":"text","text":"materialization, training, evaluation, download or promotion run. SAME-R"}
+{"type":"text","text":"(`projects/samer`) is the comparison protocol; it is not one of the arms."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Starting point (evidence, not claims beyond it)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"WGSL Writer v2 (Doppler `docs/status/wgsl-writer-v2-result-2026-07-14.md`):"}
+{"type":"text","text":"  three Qwen 3.5 9B rank-32 LoRA seeds, one greedy submission per role,"}
+{"type":"text","text":"  blocking Chromium WebGPU compilation, dispatch, CPU-oracle agreement, bounds"}
+{"type":"text","text":"  canaries, workgroup/shape variation and input permutations. Seed confirmation"}
+{"type":"text","text":"  16/16, 15/16, 15/16 on a constructed, family-disjoint population of 1-D"}
+{"type":"text","text":"  elementwise f32 compute shaders; selected seed 47 has exact PEFT/Doppler"}
+{"type":"text","text":"  completion parity (247/247 tokens). Not external promotion, not general WGSL."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Writer v3 (`campaign/tools/policies/wgsl-writer-v3-campaign-policy.json`) is"}
+{"type":"text","text":"  frozen with status `developmental_policies_reconciled_prospective_materialization_blocked`;"}
+{"type":"text","text":"  its next valid transition is `frozen -> materialized`. Recorded blockers:"}
+{"type":"text","text":"  no immutable external URL for the selected v2 weights; executable CPU and"}
+{"type":"text","text":"  raster oracles not materialized; depth/stencil/blend/indirect/query contracts"}
+{"type":"text","text":"  not represented; mipmapped and multisampled resources unsupported; development"}
+{"type":"text","text":"  and external promotion populations not materialized."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Compiler-repair GRPO (V11) improved compile pass@1 88.29% -> 94.98% with one"}
+{"type":"text","text":"  update and one seed; compilation is not semantic correctness, and the"}
+{"type":"text","text":"  matched DPO lane collapsed (36.79%)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Within one declared shader family set, does GRPO or inference-time search add"}
+{"type":"text","text":"semantically correct shaders over the SFT adapter, under matched budgets, on a"}
+{"type":"text","text":"fresh family-disjoint population, without new wrong acceptances?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Proposed contract (to freeze before any run)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Capability scope:** start from v2's executable scope (compute shaders with"}
+{"type":"text","text":"  CPU oracles) and add only families whose oracles exist; graphics-pipeline"}
+{"type":"text","text":"  contracts (depth/stencil/blend, mipmaps, multisampling) stay out until their"}
+{"type":"text","text":"  oracles are materialized."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Populations:** new family-disjoint training, selection and confirmation"}
+{"type":"text","text":"  populations plus an externally custodied one-use promotion set, materialized"}
+{"type":"text","text":"  under v3's `frozen -> materialized` rules (custody, exposure registration,"}
+{"type":"text","text":"  duplicate and connected-component checks) before any arm runs."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Arms (same base, same tokenizer, same data):**"}
+{"type":"item","indent":"  ","marker":"1.","space":" ","text":"SFT: the v2 recipe on the new training population."}
+{"type":"item","indent":"  ","marker":"2.","space":" ","text":"Inference-time search: the SFT adapter samples k candidates per task;"}
+{"type":"text","text":"     candidates are filtered and ranked using only the task's public"}
+{"type":"text","text":"     checks; one submission per task."}
+{"type":"item","indent":"  ","marker":"3.","space":" ","text":"GRPO: initialized from the SFT adapter; groups of sampled shaders per"}
+{"type":"text","text":"     training task; reward from the semantic harness on training-visible"}
+{"type":"text","text":"     checks (compile and dispatch are gates, CPU-oracle agreement is the"}
+{"type":"text","text":"     reward; efficiency terms only after correctness); KL to the SFT"}
+{"type":"text","text":"     reference; clipped updates."}
+{"type":"item","indent":"  ","marker":"4.","space":" ","text":"Controls: the base model with the same search budget, and an SFT"}
+{"type":"text","text":"     continuation with GRPO's extra update compute (the equal-budget"}
+{"type":"text","text":"     supervised-only control)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Matched budgets:** training compute (GPU-hours and optimizer steps) and"}
+{"type":"text","text":"  inference compute (samples and verifier executions per task) are declared and"}
+{"type":"text","text":"  equal per arm; any unequal arm is reported as such, never compared silently."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Metric:** semantic pass on the confirmation population (compilation,"}
+{"type":"text","text":"  dispatch, CPU-oracle agreement, canaries, variations, permutations), one"}
+{"type":"text","text":"  submission per task. Compiler acceptance alone counts for nothing."}
+{"type":"text","text":"  Guardrails: wrong acceptances (shaders passing visible checks but failing"}
+{"type":"text","text":"  confirmation), regressions against SFT, parity of the selected adapter in"}
+{"type":"text","text":"  Doppler."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Replication:** three seeds per training arm; selection and confirmation"}
+{"type":"text","text":"  use separate populations; the promotion set is opened once, after the"}
+{"type":"text","text":"  candidate is frozen."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Dependencies and blockers"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Population and oracle materialization (v3 blockers above) comes first."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"GPU hosts: Jupiter's GPU driver is wedged until a sudo reset; the Mac and"}
+{"type":"text","text":"  bee GPUs are busy with scoreboard runs (A2, 2026-11-12). Runtime, Doe/Dawn"}
+{"type":"text","text":"  adapter parity and Doppler execution are coordinated with A2, not duplicated."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Owner decisions: authorize materialization, the training compute, and the"}
+{"type":"text","text":"  promotion-set custody."}

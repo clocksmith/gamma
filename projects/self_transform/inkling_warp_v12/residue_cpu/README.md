@@ -2,7 +2,7 @@
 
 All **100 of 100** registered transitions on the three real Inkling projections took under 20 ms including the destination check. Median time was **7.985 ms** and the slowest was **17.719 ms**. Removing the first of three programs while keeping the other two took 13.066 ms at the median. With a separate source check on every request, 99 of 100 met the goal and the maximum was 20.968 ms. Each stream returned to the original flat SHA-256. No saved source matrix supplied any inverse.
 
-[Protocol](PLAN.md) · [Time, workspace and setup](TABLES.md) · [Raw clock](amd.json) · [Second check](judge_race.py)
+[Protocol](PLAN.doc.jsonl) · [Time, workspace and setup](TABLES.doc.jsonl) · [Raw clock](amd.json) · [Second check](judge_race.py)
 
 The 84,934,656 bytes are the original FP32 words of three Inkling attention output projections. The [earlier comparison](../gqa_cpu/README.md) passed over off-grid pairs. This implementation carries the small remainders through the full program on the [bounded domain](../stress/README.md). It uses six CPU threads and 512-bit vector lanes. No generation or full-model inference was timed. The moves are between registered states of the arithmetic experiment. They do not establish a four-skill product result.
 

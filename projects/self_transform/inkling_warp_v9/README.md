@@ -2,7 +2,7 @@
 
 On the archived square-image question, the omitted columns alone corrected the answer. A full-width linear map acting on activations also corrected it. The adapter contained no changes to any gates, earlier layers or recurrent sites. A separate paired development test found no decisions gained by adding a second nonlinear shear. An isolated switch test met the 20 ms limit. None of these findings demonstrates an improvement in editing strategy.
 
-[Archived item](audit.json) · [Paired screen](screen.json) · [Calibration](calibration.json) · [Switch test](switch/README.md) · [Reproduction](REPLAY.md) · [Working paper](../manuscript/working.pdf)
+[Archived item](audit.json) · [Paired screen](screen.json) · [Calibration](calibration.json) · [Switch test](switch/README.md) · [Reproduction](REPLAY.doc.jsonl) · [Working paper](../manuscript/working.pdf)
 
 ## Where the eighth answer came from
 
@@ -30,7 +30,7 @@ The 88 entries carry 57.42% of squared input-factor energy. At the last position
 
 ## New CPU screen
 
-The [protocol](PROTOCOL.md) uses four support pairs and twelve developer validation pairs. Binary forced choice removes output formatting. It does not exclude lexical shortcuts. We screened whether approval **or rejection** was logically settled, which reverses the meaning of YES relative to v8. The projection and final tail are on CPU with a cached prefix. An optimized CPU prefix changes summation order. On the two archived prompts the largest observed shift against the original CPU prefix was below 0.001 logit units. CPU and native GPU scores differ.
+The [protocol](PROTOCOL.doc.jsonl) uses four support pairs and twelve developer validation pairs. Binary forced choice removes output formatting. It does not exclude lexical shortcuts. We screened whether approval **or rejection** was logically settled, which reverses the meaning of YES relative to v8. The projection and final tail are on CPU with a cached prefix. An optimized CPU prefix changes summation order. On the two archived prompts the largest observed shift against the original CPU prefix was below 0.001 logit units. CPU and native GPU scores differ.
 
 | Method | Correct / 24 | Complete pairs / 12 | After exploratory support offset |
 |---|---:|---:|---:|
@@ -45,7 +45,7 @@ Every unadjusted reversible program repeated every baseline prediction. An oracl
 
 Retrieval repaired four decisions and broke two. It recognized that an explicit child payment overrides an inherited value. It lost the correct conclusion on a denied registration with unknown age. See [all labels](dev.json) and [individual fixes and losses](screen.json). The developer key for pairs 4–9 was corrected before scoring after noticing an alternating-index shortcut in its authoring script. The input text and fitting examples stayed unchanged.
 
-[Exploratory follow-up](FOLLOWUP.md) used only the eight fitting examples to estimate one logistic intercept per method. All edits and the unedited model already ordered the same nine pairs correctly, despite producing few complete pairs. The intercept moved more decisions than the second sine. This use of CL02 denotes only a sparse two-shear ablation. It does not implement a dense-plane rotation. The perturbation depends nonlinearly on the weights. Each resulting projection remains linear in its input. The 500-byte packet and shared v8 scales, row and table are unchanged in size. CPU diagnostics materialize dense matrices and cache 408,576 bytes per prompt. Only the isolated device study tests switching without a weight backup.
+[Exploratory follow-up](FOLLOWUP.doc.jsonl) used only the eight fitting examples to estimate one logistic intercept per method. All edits and the unedited model already ordered the same nine pairs correctly, despite producing few complete pairs. The intercept moved more decisions than the second sine. This use of CL02 denotes only a sparse two-shear ablation. It does not implement a dense-plane rotation. The perturbation depends nonlinearly on the weights. Each resulting projection remains linear in its input. The 500-byte packet and shared v8 scales, row and table are unchanged in size. CPU diagnostics materialize dense matrices and cache 408,576 bytes per prompt. Only the isolated device study tests switching without a weight backup.
 
 ## Can a compact generator recover the direction?
 

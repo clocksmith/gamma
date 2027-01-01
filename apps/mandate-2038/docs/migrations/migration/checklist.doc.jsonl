@@ -1,0 +1,49 @@
+{"type":"document","version":1,"sha256":"463307e103bd65946db28637f6a2319fdae7158e4e32b9f438273f01f2b1f21c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Migration Checklist"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Before Any Rename"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Confirm every active simulation, playtest, render, release, and local server"}
+{"type":"text","text":"  process has exited or is intentionally stopped."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Verify each active run has written its report, receipt, and source identity."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Record the current commit plus every intentionally preserved dirty path. Do"}
+{"type":"text","text":"  not combine unrelated worktree edits with the migration."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Approve every proposed and unresolved entry in `path-map.json`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Replace every combined or prose intent with a one-source-to-one-destination"}
+{"type":"text","text":"  entry, set `status` to `ready_to_apply`, and set `rules.applyAllowed` to true."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Prepare the content compiler and graph source roots before moving any"}
+{"type":"text","text":"  canonical content outside `content/`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Run `npm run migration:preflight -- --scope=all`; it must return success with"}
+{"type":"text","text":"  an executable one-source-to-one-destination map."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Run `npm run migration:audit -- --scope=all --include-archive"}
+{"type":"text","text":"  --include-preserved-references` and preserve its output as the pre-migration"}
+{"type":"text","text":"  reference inventory."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Record generated-output policy: rebuild `data/` and build artifacts after the"}
+{"type":"text","text":"  source move; do not hand-move them."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Migration Sequence"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Save the approved map, successful preflight, audit inventory, active-run"}
+{"type":"text","text":"   attestation, and worktree record under `migration/receipts/<migration-id>/`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Add destination-folder READMEs and a root repository map before moving code."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Update the content compiler and `content/graph.json` source-root policy,"}
+{"type":"text","text":"   then move canonical source ownership and update graph paths."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Move implementation directories and update imports, package commands, and"}
+{"type":"text","text":"   developer tasks."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Move evidence and build-output directories only after their producer and"}
+{"type":"text","text":"   consumer paths are updated."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Leave `versions/` unchanged unless a separately approved archive migration"}
+{"type":"text","text":"   creates a new release snapshot without rewriting historical bundles."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Regenerate projections and rendered outputs."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Required Proof"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The default auditor reports zero live references to each approved old path."}
+{"type":"text","text":"  The archive-inclusive audit is an inventory only; immutable history is not"}
+{"type":"text","text":"  rewritten merely to remove legacy path strings."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Content build, validation, provenance lint, project check, and full tests pass."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Browser routes load from the migrated local server."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Markdown links and npm commands resolve."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A new release snapshot verifies the migrated live tree."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Independent reviews compare the migration manifest, changed paths, and"}
+{"type":"text","text":"  auditor output for missing ownership or documentation changes."}

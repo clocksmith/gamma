@@ -1,0 +1,156 @@
+{"type":"document","version":1,"sha256":"11db97adf701d0c77d8e20dd13249c3de0abcc4d113d5f7bca1f035733dbc6b4","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"enwiki9 Organization Audit"}
+{"type":"break"}
+{"type":"text","text":"This living guide defines organization invariants and cleanup ownership. The"}
+{"type":"text","text":"dated scorecard below records an audit, not live candidate or host status."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Canonical Inventory"}
+{"type":"break"}
+{"type":"text","text":"`candidate_inventory.json` and `CANDIDATE_INVENTORY.md` are the generated"}
+{"type":"text","text":"filesystem and lifecycle inventory. Refresh both after structural or candidate"}
+{"type":"text","text":"metadata changes:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/candidate_audit.py --write"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Read current counts directly from the generated JSON:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"jq '.summary' candidate_inventory.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Do not paste those counts into this document. That was the source of the"}
+{"type":"text","text":"previous stale `docs/` and `tools/` totals."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Organization Invariants"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The root contains policy, canonical routing documents, certificates,"}
+{"type":"text","text":"  generated canonical inventories, and supported entry points only."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Historical research notes belong in"}
+{"type":"text","text":"  `docs/research/historical_candidate_notes/`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Durable handoffs belong in `docs/handoffs/`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Diagnostic outputs that are not candidate results belong in"}
+{"type":"text","text":"  `results/probes/`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Durable operator queue inputs belong in `operations/queues/`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Transient logs and status snapshots belong in `run_logs/`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Runnable utilities belong in `tools/`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Tool defaults write to those owning directories, not the project root."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`index.json` is curated; `candidate_inventory.json` covers the full program"}
+{"type":"text","text":"  population. Their program counts are not expected to match."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every program directory must have an inventory lifecycle classification even"}
+{"type":"text","text":"  when it is intentionally absent from `index.json`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Tooling Layout"}
+{"type":"break"}
+{"type":"text","text":"Existing files under `tools/` retain stable flat paths because tests, receipts,"}
+{"type":"text","text":"and operator commands invoke them directly. `tools/README.md` is the short"}
+{"type":"text","text":"purpose-based router, and `docs/tooling_inventory.md` is the detailed catalog."}
+{"type":"break"}
+{"type":"text","text":"This is an explicit compatibility boundary, not an invitation to add unrelated"}
+{"type":"text","text":"scripts without documentation. New tools must be added to the routing catalog"}
+{"type":"text","text":"and must declare whether they can launch a heavy codec."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Candidate Registry"}
+{"type":"break"}
+{"type":"text","text":"The previous audit described every program missing from `index.json` as cleanup"}
+{"type":"text","text":"debt. That was too broad. Historical negative, retired, blocked, and exploratory"}
+{"type":"text","text":"programs may remain outside the curated public registry."}
+{"type":"break"}
+{"type":"text","text":"The actionable defect is one of:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a program directory has no lifecycle status;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a measured public program should be in `index.json` but is absent;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"an `index.json` entry has no corresponding program directory;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"generated inventory facts do not match candidate metadata."}
+{"type":"break"}
+{"type":"text","text":"Use `tools/candidate_audit.py` and `tools/candidate_triage.py` to resolve those"}
+{"type":"text","text":"states. Do not bulk-register historical candidates merely to equalize counts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Claim And Runtime Boundaries"}
+{"type":"break"}
+{"type":"text","text":"Organization cleanup must preserve sealed candidate source, result receipts,"}
+{"type":"text","text":"and active gate artifacts. The [active objective](../contracts/research/v2/objective-contract.json)"}
+{"type":"text","text":"defines the target and required evidence; historical objective bindings remain"}
+{"type":"text","text":"unchanged. [Competitive provenance](../operations/provenance/competitive_frontier_v1.json)"}
+{"type":"text","text":"separates that engineering objective from accepted prize thresholds. Use the"}
+{"type":"text","text":"[package procedure](../ADAPTIVE_WORKFLOW.md#compose-prize-facing-evidence) for"}
+{"type":"text","text":"counting, exact reconstruction, deterministic replay, and resource qualification."}
+{"type":"break"}
+{"type":"text","text":"Runtime status belongs in `docs/status_receipt.md`,"}
+{"type":"text","text":"`docs/status_receipt.json`, and `run_logs/`; it does not belong in this stable"}
+{"type":"text","text":"audit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Search What Experiments Taught Us"}
+{"type":"break"}
+{"type":"text","text":"Use the existing entry point and canonical record projections:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py start"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py records --view runs --search 'MECHANISM' --limit 10"}
+{"type":"code","text":"python3 tools/enwiki9_lab.py records --candidate CANDIDATE --limit 10"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Run searches include recorded lessons, localized causes, retired dimensions,"}
+{"type":"text","text":"uncertainties, and next actions. Candidate detail includes linked reflection"}
+{"type":"text","text":"history with the original scope and classifications. Default algorithm search"}
+{"type":"text","text":"also matches that history. Search does not validate a reflection: invalid,"}
+{"type":"text","text":"unknown, and unreviewed evidence remains labeled, and source links remain the"}
+{"type":"text","text":"authority. Use `--offset` to page run records."}
+{"type":"break"}
+{"type":"text","text":"The working loop is ownership and history -> bounded experiment -> execution ->"}
+{"type":"text","text":"validated reflection -> recorded decision -> next experiment. The"}
+{"type":"text","text":"[command manual](../ADAPTIVE_WORKFLOW.md) owns the commands; the"}
+{"type":"text","text":"[record map](../ledger/README.md#record-map) owns storage guidance."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Organization Scorecard: 2026-09-06"}
+{"type":"break"}
+{"type":"text","text":"These subjective baseline scores describe the read-only audit at"}
+{"type":"text","text":"`6b161145db8d18c29114259c07387767e40297ba`, before the reflection-search fix."}
+{"type":"text","text":"Zero means unusable; ten means clear and maintainable. Read current counts from"}
+{"type":"text","text":"the generated inventory instead of treating this assessment as live status."}
+{"type":"break"}
+{"type":"columns","cells":[" Metric "," Score / 10 "," Evidence and implication "]}
+{"type":"alignment","cells":[" --- "," ---: "," --- "]}
+{"type":"row","cells":[" Onboarding simplicity "," 6 "," [README](../README.md) is compact; the [manual](../ADAPTIVE_WORKFLOW.md) still presents many separate lifecycle operations. "]}
+{"type":"row","cells":[" Canonical-record clarity "," 7 "," The [record map](../ledger/README.md#record-map) distinguishes authority and projections; this guide previously copied a stale success condition. "]}
+{"type":"row","cells":[" Duplication management "," 4 "," The [tool catalogue](tooling_inventory.md) exposes many historical versions; identical wrappers and retained controls require provenance before consolidation. "]}
+{"type":"row","cells":[" Ability to evolve "," 5 "," [Immutable revisions](../operations/adaptive/candidate-revisions/) preserve replay; broad source closures encourage new adapters for operational changes. "]}
+{"type":"row","cells":[" Experiment-loop simplicity "," 3 "," The [workflow](../ADAPTIVE_WORKFLOW.md) still separates setup, terminal normalization, reflection, conclusions, and report refresh. "]}
+{"type":"row","cells":[" Historical discoverability "," 6 "," [Register archives](research_register/README.md) and the [ledger](../ledger/README.md) expose history; reflection lessons were absent from search. "]}
+{"type":"row","cells":[" Evidence integrity "," 8 "," [Frozen comparisons](../operations/adaptive/experiments/) retain source and control bindings; selected ancestry still requires validated reflections. "]}
+{"type":"break"}
+{"type":"text","text":"The baseline average is 5.6/10. Git object identities showed that much apparent"}
+{"type":"text","text":"duplication consists of immutable snapshots, controls, and independent repeats."}
+{"type":"text","text":"Identical files do not imply interchangeable candidates or disposable evidence."}
+{"type":"text","text":"Keep their paths stable; reuse maintained helpers when creating successors."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Action Summary"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Make recorded learning searchable through the existing ledger. The reflection"}
+{"type":"text","text":"   projection now includes lessons, causes, retired dimensions, uncertainties,"}
+{"type":"text","text":"   and next actions. [Navigation fixtures](../tests/test_enwiki9_ledger_navigation.py)"}
+{"type":"text","text":"   cover searches, candidate history, pagination, and invalid or missing evidence."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"The existing [driver-result recorder](../tools/record_driver_result.py) now"}
+{"type":"text","text":"   accepts an explicit terminal arm index. It validates the closed job, resource"}
+{"type":"text","text":"   guard, artifacts, and existing reflection; distinct job-and-arm identities"}
+{"type":"text","text":"   make recording idempotent. Appending rows and replacing derived metadata is"}
+{"type":"text","text":"   recoverable across interruption, rather than one atomic transaction across"}
+{"type":"text","text":"   files. [Protocol fixtures](../tests/test_record_driver_result.py) cover live"}
+{"type":"text","text":"   jobs, missing and replaced evidence, conflicts, concurrent recorder calls,"}
+{"type":"text","text":"   interrupted publication, and preservation of torn ledger lines. Other ledger"}
+{"type":"text","text":"   or metadata writers require coordination because they do not honor its lock."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"The existing [normalizer](../tools/enwiki9_normalize_receipts.py) defaults to"}
+{"type":"text","text":"   routine views; `--profile full` explicitly runs historical reports and audits."}
+{"type":"text","text":"   Status consumes a hash-verified inventory snapshot, avoiding a second scan."}
+{"type":"text","text":"   It labels snapshot freshness separately from identity, and routine receipts"}
+{"type":"text","text":"   disclose omitted historical reports. [Refresh fixtures](../tests/test_enwiki9_refresh_profiles.py)"}
+{"type":"text","text":"   cover selection, replacement, missing evidence, and failure propagation."}
+{"type":"text","text":"   Both profiles have been exercised on repository records."}
+{"type":"break"}
+{"type":"text","text":"These cleanup items are implemented in the existing tools and documented in the"}
+{"type":"text","text":"[command manual](../ADAPTIVE_WORKFLOW.md). The [validation receipt](../operations/evidence/20260906_environment_cleanup_validation.json)"}
+{"type":"text","text":"records 49 passing checks, both refresh profiles, and independent review."}
+{"type":"text","text":"The historical scorecard remains a"}
+{"type":"text","text":"baseline, not a new assessment. Immutable source, failures, and evidence paths"}
+{"type":"text","text":"remain intact; no registry, queue, or mandatory planning document was added."}

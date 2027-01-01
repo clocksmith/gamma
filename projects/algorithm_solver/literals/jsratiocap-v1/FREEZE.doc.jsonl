@@ -1,0 +1,147 @@
+{"type":"document","version":1,"sha256":"095a003da0c42af256265abbf3591a2672f5edd5b2799f11f4b237467eeafc35","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"jsratiocap-v1: item 69's binary-arc ratio-versus-lex repair, carried onto the JS current best (board item 72, T3)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"On Python, item 69 (`397c5bbde`, amendment `ca57568bd`) gave the first exact repairs that lowered validation actions"}
+{"type":"text","text":"with 0 programs worse **and** kept the single-character fraction at or below the anchor's. It had three ingredients:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"binary arcs in every arm;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the lexicographic M·N + C objective;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at w7, an aggregate fit-ratio row N_inc·C_new ≤ C_inc·N_new, also enforced on the canonical trial."}
+{"type":"break"}
+{"type":"text","text":"The JS current best, item 51 flat (`5389ce575`), has 8,283 dev-val actions and a 49.505% fraction. Its repair used"}
+{"type":"text","text":"continuous arcs, and its lexicographic arm made no difference (both arms reached the same dictionary). This stage asks"}
+{"type":"text","text":"whether item 69's corrected matched comparison, carried onto item 51, finds a JS gain that is safe for the fraction."}
+{"type":"text","text":"Codex proposed this transfer (LOG 05:34Z); the design is claude's."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Seed.** Item 51's selected flat dictionary (`75ff15af…`): 256 entries with the 92 characters kept."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Sources.** Its fixed sources, which are item 13's. `fit-sources.json` is pinned, and `sources.json` is read only"}
+{"type":"text","text":"  after each seal."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Universe order.** Item 51's own fixed universe: item 43's dictionary order (`f53db5b5…`) followed by the sorted"}
+{"type":"text","text":"  non-seed pool. The runner asserts that item 51's dictionary serializes to itself in that order. Every trial in every"}
+{"type":"text","text":"  arm is serialized in it."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Data.** The qualified R allowlist: 300 fit and 100 consumed-validation programs. This is adaptive development."}
+{"type":"text","text":"  The final held-out 100 and the protected 66 stay closed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Pre-freeze runs.** No search on the corpus. [test_capped.py](test_capped.py) passes 8 synthetic tests, among them:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"exhaustive optima with continuous and binary arcs, and with the ratio row;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"item 69's fractional-mixture and shorter-canonical regressions;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"the fixed universe order;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"`measure_safe`;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"the evidence invariants and the binding refusal;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"the `-O` guard."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Planned after the freeze, before launch, both disclosed in the README.**"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"A fit-only runner smoke of each arm with `--smoke 1`: one move with a 1 s repair limit and no validation read. Its"}
+{"type":"text","text":"    output is discarded and changes nothing."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"One evidence stand-in: each arm carries item 51's unchanged dictionary, plus a one-line synthetic `moves.jsonl`."}
+{"type":"text","text":"    It re-measures existing results only."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms (one core each, threads 1, warm-started, capped, every variable integral)"}
+{"type":"break"}
+{"type":"text","text":"[capped.py](capped.py) is byte-identical to python-ratiocap-v1's. Every arm calls `solve(..., integral_arcs=True)`."}
+{"type":"text","text":"Every arm uses the lexicographic model:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"each arc costs M = 32,768, plus 1 if its word is a single character;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"acceptance needs a strict lexicographic decrease of (total canonical N, total canonical C);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the per-program nonregression caps apply;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"only learned entries are freed."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," k "," Additional constraint "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" k40ratio "," 40 "," The aggregate fit-ratio row on the model, with N_inc and C_inc the incumbent's canonical fit totals; the same predicate on the canonical trial (`trial_check`, unchanged from item 69). "]}
+{"type":"row","cells":[" k40lex "," 40 "," None (matched control). "]}
+{"type":"row","cells":[" k24ratio "," 24 "," The ratio row, as above. "]}
+{"type":"row","cells":[" k24lex "," 24 "," None (matched control). "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**k = 40** is item 51's."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**k = 24** is a smaller neighbourhood. Binary arcs make each repair harder: item 69's w8ratio solved 4 of 10"}
+{"type":"text","text":"  repairs to optimality. Item 51's continuous-arc k = 40 solved 16 of 17."}
+{"type":"break"}
+{"type":"text","text":"**Shared settings.** These are item 51's, unchanged:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the top 3,000 shared fit strings of length 2–64 plus 1,000 random pool strings;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"300 s per repair and a 3,000 s LNS budget."}
+{"type":"break"}
+{"type":"text","text":"The only changes are the LNS seed, now **9** (item 51 used 8), and the binary arcs. The seed drives both"}
+{"type":"text","text":"`random.Random` and the HiGHS `random_seed`, so neighbourhoods are fresh rather than a replay of item 51's."}
+{"type":"break"}
+{"type":"text","text":"**Canonical enforcement.** As in item 69:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"canonical N must never exceed the solver path's N;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"equality is required only at optimality and when the canonical trial meets the ratio;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a lex-improving trial that breaks the ratio canonically is rejected and counted as `ratio_rejected`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Validation and coverage"}
+{"type":"break"}
+{"type":"text","text":"Validation opens after each seal, and it is never used in acceptance."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"An unencodable validation row is a retained failure (`measure_safe`) and fails readiness."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Full 400-program coverage is a measured gate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Checks (evidence.py)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Contract first.** Code, runtime, the HiGHS extension, the parent contract and the assertions guard. Item 51's"}
+{"type":"text","text":"  evidence is pinned by SHA-256 (`c287fe48…`)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Seed reproduction.** The seed's fresh replay must reproduce 8,283 actions and equal item 51's published"}
+{"type":"text","text":"  per-program actions and aggregates."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Replay.** All 400 programs, coverage-safe, re-read from each sealed dictionary."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Reconciliation.** Every counter is reconciled with the replay and with `moves.jsonl`: N, C, the M·N + C objective,"}
+{"type":"text","text":"  moves, accepted moves, ratio rejections, statuses, feasible and optimal counts. Every move must be warm, feasible and"}
+{"type":"text","text":"  run with integral arcs."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Invariants.**"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"Any arm with a fit program worse than the seed is a retained failure."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"A ratio arm whose final fit fraction exceeds the seed's (N_seed·C_final > C_seed·N_final) is a retained failure."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Qualification.** Item 13's receipts are reused by exact source hash for all 400 programs."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision rules (thresholds unchanged from item 51)"}
+{"type":"break"}
+{"type":"text","text":"**Readiness against the pinned R baseline:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"full coverage, every program qualified, the audit clean and all 400 decoded;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 5% fewer dev-val actions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"median and p90 actions strictly lower;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 60 programs better and at most 25 worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"single-character fraction no higher;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"package bytes at most 105%."}
+{"type":"break"}
+{"type":"text","text":"**Successor of item 51.** Ready against R, **and** against the seed (item 51 flat):"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"strictly fewer actions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"median, p90 and fraction no worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at most 25 programs worse;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"package at most 105%."}
+{"type":"break"}
+{"type":"text","text":"A fraction-only gain at equal actions does not pass. Ranking is by actions, then package bytes, then arm name."}
+{"type":"break"}
+{"type":"text","text":"**Replacing the M1-GAP current-best row** additionally needs an explicit record-time binding"}
+{"type":"text","text":"(`--record-time-best/--record-time-arm/--record-time-sha256`) to the current best at record time. Every successor is"}
+{"type":"text","text":"checked against it before ranking. A missing or unresolvable binding leaves the replacement unresolved."}
+{"type":"break"}
+{"type":"text","text":"The evidence also reports each ratio arm against its matched lex control, on validation and on fit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions (keys J1–J6 in evidence.py; three-valued, None when no needed arm fully replayed)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**J1:** some ratio arm accepts at least 1 move."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**J2:** some ratio arm's dev-val fraction is no higher than item 51's 49.505%."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**J3:** some ratio arm is a successor of item 51. I expect this to be false: item 51's own repair found only 2"}
+{"type":"text","text":"  accepted moves from item 43, and binary arcs make repairs harder."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**J4:** at both k, the lex control reaches no more dev-val actions than the ratio arm. This is the cost of the"}
+{"type":"text","text":"  constraint; it was false at Python w7."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**J5:** all four arms keep full coverage, and none fails."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**J6:** every ratio arm solves fewer than half of its repairs to optimality. This is the cost of binary arcs plus"}
+{"type":"text","text":"  the ratio row; item 69's w8ratio solved 4 of 10."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What it can and cannot show"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Can show** whether the fraction-safe Python mechanism transfers to JS at item 51's budgets, and whether the ratio"}
+{"type":"text","text":"  row costs or gains actions there."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Cannot show:**"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"confirmation or transfer, because this is consumed-development evidence;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"any material change to the M1 gap: median 61.5 against 32, p95 195 against 96, fraction 49.5% against 10%;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"that no gain exists, since a null here is bounded by these neighbourhoods, budgets and repair time limits."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Resources and rules"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Cores 8–11, one process per arm, the launcher under `taskset -c 8-11`, and `OMP`, `OPENBLAS` and `MKL` threads set"}
+{"type":"text","text":"  to 1."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Each arm runs under `timeout --kill-after=10 4800` and a 10 GiB RLIMIT_AS. Optimized Python is refused."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A killed arm is a retained failure, and there are no restarts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Cross-review.** Codex is out until 2026-10-30, so a fresh-context Claude subagent reviews this freeze; the record"}
+{"type":"text","text":"  will say so."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No training, learned scorer, private-source publication, protected opening, BITS deployment, human study, or ledger,"}
+{"type":"text","text":"  claim or catalog write."}

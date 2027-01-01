@@ -1,6 +1,6 @@
 # alphabet96-v2: repair from item 77's coverage-robust dictionary, with corrected solver checks (board item 78, T1/T3)
 
-[Freeze](FREEZE.md) `9296d383f` and [amendment 1](AMENDMENT-1.md) `b076d62d9`, which fixes the start-dictionary hash
+[Freeze](FREEZE.doc.jsonl) `9296d383f` and [amendment 1](AMENDMENT-1.doc.jsonl) `b076d62d9`, which fixes the start-dictionary hash
 (found by the smoke), makes H3 false on failure, and corrects a docstring. **Review:** a fresh-context Claude subagent
 stood in for codex, who is out until 2026-10-30, and found no blocker. The run started at 17:14:36Z and ended at
 18:04:47Z on cores 8–10. All three arms exited 0.

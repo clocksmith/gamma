@@ -1,0 +1,158 @@
+{"type":"document","version":1,"sha256":"49f1b4b19f9b0bd8817e6d051cbaf3b0e6832e763505fee39ed4647a65c3ffe5","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Benchmarking Guide"}
+{"type":"break"}
+{"type":"text","text":"GAMMA benchmarking has four primary lanes:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Runtime speed/latency benchmarking (`gamma.py benchmark`)"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Mind Meld strategy benchmarking (`gamma/benchmarks/mind_meld_benchmark.py`)"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Codegen benchmarking (`gamma.py codegen`, `tools/codegen-bench/`)"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Quality metric analysis (coherence/diversity/perplexity via benchmark tools)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1) Runtime Speed Benchmarks"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Quick Start"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python gamma.py benchmark --models pytorch:google/gemma-2-2b-it --tokens 100"}
+{"type":"code","text":"python gamma.py help benchmark"}
+{"type":"code","text":"python gamma.py benchmark --list-models"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Compare Multiple Models"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python gamma.py benchmark \\"}
+{"type":"code","text":"  --models pytorch:google/gemma-2-2b-it llamacpp:models/gemma-2b-q4.gguf \\"}
+{"type":"code","text":"  --tokens 100 \\"}
+{"type":"code","text":"  --iterations 5 --save"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Smoke each intended lane with one iteration before comparing it. Use identical"}
+{"type":"text","text":"inputs, token budgets, device policy, warmup, and iteration count. Report the"}
+{"type":"text","text":"exact command, model revisions, engines, device, precision, run count, metric,"}
+{"type":"text","text":"variance, and saved results. An undeclared fallback invalidates that row."}
+{"type":"text","text":"Get authorization before paid runs or model downloads. For a runtime audit,"}
+{"type":"text","text":"use the shared [Deco performance-audit workflow](https://github.com/clocksmith/ouroboros/blob/main/deco/skills/deco-perf-audit/SKILL.md)."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Engine compatibility preflight"}
+{"type":"break"}
+{"type":"text","text":"From the Gamma root, use the same interpreter as the intended run:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python tools/test_gpu_setup.py"}
+{"type":"code","text":"python gamma.py benchmark --list-models"}
+{"type":"code","text":"python tools/check_specs.py --require-logits pytorch:google/gemma-2-2b-it"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Check only the intended `engine:model` candidates, and require raw logits when"}
+{"type":"text","text":"the workload consumes them. Confirm other required capabilities such as attention"}
+{"type":"text","text":"or KV access in a minimal smoke on the declared device and model revision. Record"}
+{"type":"text","text":"actual device and fallback state. If asked to select a lane, use the supplied"}
+{"type":"text","text":"criteria."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Core Metrics"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Tokens/sec"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Time to first token"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Latency percentiles (p50/p95/p99)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Total wall-clock time"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Memory usage (RAM/VRAM)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2) Mind Meld Strategy Benchmarks"}
+{"type":"break"}
+{"type":"text","text":"Run direct strategy comparisons using the dedicated benchmark runner:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"PYTHONPATH=. python3 gamma/benchmarks/mind_meld_benchmark.py \\"}
+{"type":"code","text":"  --strategies confidence perplexity fixed_interval \\"}
+{"type":"code","text":"  --prompt \"Once upon a time\" \\"}
+{"type":"code","text":"  --models gpt2 gpt2-medium \\"}
+{"type":"code","text":"  --output results/mind_meld_comparison.html \\"}
+{"type":"code","text":"  --json results/mind_meld_comparison.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Typical Strategies"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`fixed_interval`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`pattern`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`confidence`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`perplexity`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`round_robin`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`random`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`semantic`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3) Codegen Benchmarks"}
+{"type":"break"}
+{"type":"text","text":"Codegen benchmarks are split between CLI entrypoints and the Node workspace."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"CLI-Driven"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python gamma.py help codegen"}
+{"type":"code","text":"python gamma.py codegen language --category foundations --language js,ts"}
+{"type":"code","text":"python gamma.py codegen language --category foundations --all-prompt-levels --runs 5"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Workspace-Driven"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"node tools/codegen-bench/index.js --help"}
+{"type":"code","text":"node tools/codegen-bench/index.js --basic"}
+{"type":"code","text":"node tools/codegen-bench/index.js --extended"}
+{"type":"code","text":"node tools/codegen-bench/index.js --ui --include-browser"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Canonical codegen reference","space":" ","value":"[../tools/codegen-bench/README.md](../tools/codegen-bench/README.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4) Quality Metrics and Reports"}
+{"type":"break"}
+{"type":"text","text":"Benchmark tooling can report:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Perplexity"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Coherence"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Diversity"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Repetition"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Success rate"}
+{"type":"break"}
+{"type":"text","text":"Save machine-readable results:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python gamma.py benchmark \\"}
+{"type":"code","text":"  --models pytorch:gpt2 \\"}
+{"type":"code","text":"  --save \\"}
+{"type":"code","text":"  --output results/benchmark_$(date +%Y%m%d).json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Hardware Notes"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Apple Silicon"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`mlx`"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"`llamacpp`"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"`pytorch` (MPS)"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"NVIDIA CUDA"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`vllm`"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"`pytorch_cuda`"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"`llamacpp`"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"CPU-only"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`llamacpp`"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"`onnx`"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"`pytorch`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Best Practices"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Warm up before recording metrics."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Use consistent prompts and token budgets."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Run enough iterations for stable distributions."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Keep thermal and background-load conditions stable."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Save JSON outputs so results can be compared later."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Related Docs"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[ENGINE_ARCHITECTURE.md](ENGINE_ARCHITECTURE.md)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[MODEL_FORMATS.md](MODEL_FORMATS.md)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[optimization-guide.md](optimization-guide.md)"}

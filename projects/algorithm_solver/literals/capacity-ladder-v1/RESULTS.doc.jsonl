@@ -1,0 +1,72 @@
+{"type":"document","version":1,"sha256":"1ae6b6d7059d56a191c2c4065a81843e1404011326b41839b1d62936aa716327","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Results: the deficit ladder"}
+{"type":"break"}
+{"type":"text","text":"Run on 2026-11-22 (UTC) by `claude-bits-1`. **Not pre-registered.** The ladder was written after the unseen"}
+{"type":"text","text":"race of `capacity-deficit-race-v1` had been scored, so all 59 corpora below had been seen by then. Everything"}
+{"type":"text","text":"here is checked against exhaustive search, replayed dictionaries or independently verified certificates, but"}
+{"type":"text","text":"none of it is a prediction that could have failed on fresh data."}
+{"type":"break"}
+{"type":"text","text":"**The ladder proves bounds past rank + 1 as trees that a separate checker of about 120 lines accepts. On the 59 real"}
+{"type":"text","text":"corpora it settles the same 56 as the level-1 method, and it tightens all three that stay open.**"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Against exhaustive search (`audit_ladder.py`, seeds 1 and 2, levels up to 3)"}
+{"type":"break"}
+{"type":"columns","cells":[" Minimum "," Checks "," Exact "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "]}
+{"type":"row","cells":[" rank "," 8,912 "," 8,912 "]}
+{"type":"row","cells":[" rank + 1 "," 3,361 "," 3,359 "]}
+{"type":"row","cells":[" rank + 2 "," 1,149 "," 849 "]}
+{"type":"row","cells":[" rank + 3 "," 373 "," 72 "]}
+{"type":"row","cells":[" rank + 4 "," 1 "," 0 "]}
+{"type":"row","cells":[" **All** "," **13,796** "," **13,192** "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No lower bound above the true minimum and no illegal dictionary, in 13,796 checks under both rules."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"367 certificates were emitted under the witness rule; the independent checker accepted all of them and each"}
+{"type":"text","text":"  certified bound was at most the true minimum."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The inexact cases stop at a fixed-space search that finds fragments covering every free occurrence but"}
+{"type":"text","text":"  cannot show whether the single characters around them can be thinned. Unions of independent hard pieces are"}
+{"type":"text","text":"  the typical example."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"On the 59 real corpora (`real_corpora.py`, 300 seconds each, three at a time)"}
+{"type":"break"}
+{"type":"text","text":"Witness rule, threshold 2, 160-byte cap. Every dictionary is replayed with the capped checker of"}
+{"type":"text","text":"`capacity-boundary-v1`."}
+{"type":"break"}
+{"type":"columns","cells":[" What settles the minimum "," Corpora "]}
+{"type":"alignment","cells":[" --- "," ---: "]}
+{"type":"row","cells":[" Rank equals the alphabet "," 38 "]}
+{"type":"row","cells":[" A dictionary of rank entries is built "," 15 "]}
+{"type":"row","cells":[" Rank is ruled out by a certificate, and rank + 1 is built "," 3 "]}
+{"type":"row","cells":[" Open "," 3 "]}
+{"type":"break"}
+{"type":"text","text":"The three settled above the rank each come with a one-node certificate: JS-2 (65), the Cairo headers (73) and"}
+{"type":"text","text":"A15 (79), in 0.7, 1.7 and 0.2 seconds."}
+{"type":"break"}
+{"type":"text","text":"The three open ones:"}
+{"type":"break"}
+{"type":"columns","cells":[" Corpus "," Rank "," Level-1 method "," Ladder "," Certificate "," Other evidence "]}
+{"type":"alignment","cells":[" --- "," ---: "," --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" A08 (three.js, 6 files) "," 67 "," 69 to 73 "," **71 to 72** "," 12 nodes, 12 KB, checked in 2 s "," The Lagrangian baseline also stops at 69 "]}
+{"type":"row","cells":[" PY-3 "," 51 "," 53 to 68 "," **55** to 68 "," 4,141 nodes, checked; stored compressed, verify with `verify_stored.py --deep` "," A 62-entry dictionary from another method replays, so 55 to 62 "]}
+{"type":"row","cells":[" B04 "," 22 "," 23 to 65 "," **25** to 65 "," 86 nodes, 121 KB, checked "," The baseline's bound is 30 and a 60-entry dictionary is known "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**A08** is the clearest gain. Levels 0 to 3 are refuted by a tree of 12 nodes with no search at all, and a"}
+{"type":"text","text":"  72-entry dictionary is built. Both earlier methods left 69 to 73."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B04** shows the limit. Its minimum is far above its rank, the tree needs one level per entry, and at one"}
+{"type":"text","text":"  position 1,512 spaces arise. The linear-program bound of the baseline is better there."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No new corpus became exact: the level-1 method already settled the same 56."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What the certificates buy"}
+{"type":"break"}
+{"type":"text","text":"Before this, a refutation above the rank rested on a search that had to be trusted or rerun. A defect tree is"}
+{"type":"field","key":"data","space":" ","value":"`check_certificate.py` recomputes blocks, rank and eligible entries with the code of"}
+{"type":"text","text":"`capacity-boundary-v1`, redoes the arithmetic, and accepts or rejects. It rejects a changed kernel entry, a"}
+{"type":"text","text":"dropped kernel row, a dropped child and a tree that claims one level more than it proves."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Limits"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Times are single runs with three corpora at a time, not benchmarks."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A bound marked \"defect tree and search\" in `real-corpora.json` is not a certificate."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Whether a small tree exists is not predicted by anything here."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The exhaustive audit covers levels up to 3 on corpora of a few short words. Deeper trees on real corpora"}
+{"type":"text","text":"  rest on the theorem and on the checker, not on comparison with a known minimum."}

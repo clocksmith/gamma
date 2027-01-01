@@ -1,0 +1,164 @@
+{"type":"document","version":1,"sha256":"6a30164795f116c3dd7badf62a94af7e0ec5bcd73a857ae9785f26a0e9f8fe6e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Approved encoder provisioning: completed native diagnostic"}
+{"type":"break"}
+{"type":"text","text":"The exact approved [encoder](ENCODER-PROVISIONING-PROPOSAL-v1.json) and"}
+{"type":"text","text":"[CPU environment](CPU-ENVIRONMENT-PROPOSAL-v1.json) were provisioned into a private"}
+{"type":"text","text":"workspace directory. [Receipt](ENCODER-PROVISIONING-RECEIPT-v1.json) records:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"40 artifacts, all exact sizes/SHA256 checked: **1,446,670,804bytes**."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"34 wheels, **889,566,301bytes** of ZIP-declared uncompressed members and68"}
+{"type":"text","text":"  license/NOTICE members, inspected before installation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Offline, hash-required, wheel-only installation into a fresh Python3.13 venv;"}
+{"type":"text","text":"  no system installation, dependency resolution/network fallback or bytecode"}
+{"type":"text","text":"  compilation. Existing pip26.2.2 was invoked with native Python and its"}
+{"type":"text","text":"  `__main__.py` identity recorded; no installer package was added."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Native `/usr/bin/python3`3.13.5, x86_64, glibc2.41; `pip check` reported no broken"}
+{"type":"text","text":"  requirements. All34 installed versions exactly matched the manifest."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Workspace after smoke: **2,383,089,664bytes**, below the **4GiB** ceiling."}
+{"type":"text","text":"  This includes retained wheels and model files; nothing was silently cached in"}
+{"type":"text","text":"  another model directory or published with the repository."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Code and operation"}
+{"type":"break"}
+{"type":"text","text":"`provision_encoder.py` has explicit `download`, `inspect` and `install` stages."}
+{"type":"text","text":"Both input manifests require independent SHA256 arguments. It accepts only the"}
+{"type":"text","text":"listed official origins, verifies each exact artifact, checks free space and the"}
+{"type":"text","text":"workspace ceiling throughout, retains partial failures, and supports only bounded"}
+{"type":"text","text":"HTTP Range resumption. Existing exact artifacts are reused without network access."}
+{"type":"text","text":"Before native installation, it rechecks all hashes and reserves twice the measured"}
+{"type":"text","text":"ZIP uncompressed bytes plus128MiB in addition to existing workspace use. It also"}
+{"type":"text","text":"monitors disk usage during installation and stops on budget failure. Lifecycle,"}
+{"type":"text","text":"checksums, wheel-notice inventory, installation output and native exit status are"}
+{"type":"text","text":"retained privately. Cleanup, if needed, is limited to this owned staging directory."}
+{"type":"break"}
+{"type":"text","text":"Example invocation (operator supplies exact approved paths/digests):"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 -m projects.algorithm_solver.catalogue.provision_encoder \\"}
+{"type":"code","text":"  --encoder /approved/encoder.json --encoder-sha256 \"$ENCODER_MANIFEST_SHA256\" \\"}
+{"type":"code","text":"  --cpu /approved/cpu.json --cpu-sha256 \"$CPU_MANIFEST_SHA256\" \\"}
+{"type":"code","text":"  --root /workspace/shared/approved-encoder-runtime --stage download"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Repeat with `--stage install` **only in the approved native dot Python namespace**."}
+{"type":"text","text":"Installation refuses the wrong Python version, architecture or executable. It uses"}
+{"type":"text","text":"an existing trusted pip tool, never an ELF-loader/noexec workaround or an unpinned"}
+{"type":"text","text":"bootstrap download. The private venv is not a new production service."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Diagnostic result and limits"}
+{"type":"break"}
+{"type":"text","text":"`encoder_smoke.py` checks the exact model and installed package identities, forces"}
+{"type":"text","text":"local/offline loading with `trust_remote_code=False`, runs CPU float32, and embeds"}
+{"type":"text","text":"six independently authored short texts. No source, cases, protected problem"}
+{"type":"text","text":"metadata, legacy corpus loader or existing index is consumed. It records finite"}
+{"type":"text","text":"1024-dimensional normalized vectors and diagnostic nearest-document indices, not"}
+{"type":"text","text":"an accepted algorithm/problem answer."}
+{"type":"break"}
+{"type":"text","text":"The first completed native diagnostic used **4 threads**, matching the inspected"}
+{"type":"text","text":"historical encoder setting. It completed in12.855seconds after initial artifact"}
+{"type":"text","text":"checks, including11.252seconds for imports/model loading. All six authored texts"}
+{"type":"text","text":"had their corresponding document as the nearest vector; repeat-vs-batch maximum"}
+{"type":"text","text":"absolute difference was approximately1.60e-7. These timings are one diagnostic,"}
+{"type":"text","text":"not cold/warm p50/p95 or full-path serving performance. Memory peak was not"}
+{"type":"text","text":"measured. No old threshold/calibration was used or changed."}
+{"type":"break"}
+{"type":"text","text":"A resource-coordination request arrived after the native job launched. That"}
+{"type":"text","text":"already-completed4-thread receipt is preserved honestly, with the exact original"}
+{"type":"text","text":"smoke source archived and hash-bound. **Future smoke defaults to2 threads and only"}
+{"type":"text","text":"accepts1 or2**; do not retrospectively label the initial result a2-thread run."}
+{"type":"text","text":"Do not launch further model work during another owner's reserved CPU operation."}
+{"type":"break"}
+{"type":"text","text":"The model-loading/CPU-runtime blocker is now resolved for this exact private"}
+{"type":"text","text":"installation. Historical CPU-runtime equivalence, safe source-free index"}
+{"type":"text","text":"construction and exclusion closure, existing precision/coverage gates, query"}
+{"type":"text","text":"public verification, separately qualified language implementation selection and"}
+{"type":"text","text":"end-to-end serving latency remain separate. This is **not goal1b qualification**,"}
+{"type":"text","text":"full catalogue coverage, protected scoring, training, deployment or automatic"}
+{"type":"text","text":"reuse of prior calibration. Original compact-library M1 remains unmet."}
+{"type":"break"}
+{"type":"field","key":"Focused development checks","space":" ","value":"four synthetic provisioning tests plus compilation"}
+{"type":"text","text":"of the provisioner, diagnostic and tests. Synthetic tests cover immutable artifact"}
+{"type":"text","text":"reuse without network, manifest/disk failure, wheel size/license inspection without"}
+{"type":"text","text":"execution and unsafe archive paths. The actual native install, `pip check` and"}
+{"type":"text","text":"encoder diagnostic are separately recorded evidence, not substituted for these"}
+{"type":"text","text":"unit tests or for recognition acceptance."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reusable encoder-only adapter"}
+{"type":"break"}
+{"type":"text","text":"`cpu_encoder.PinnedCPUEncoder` provides the bounded offline encoder independently"}
+{"type":"text","text":"of all corpus/index/answer modules. Its constructor requires the approved encoder"}
+{"type":"text","text":"and CPU manifests **and their external SHA256 anchors**, the model root and the"}
+{"type":"field","key":"native Python executable hash. It is lazy","space":" ","value":"construction/identity inspection does"}
+{"type":"text","text":"not import torch/Transformers or read model weights. On first nonempty encode it"}
+{"type":"text","text":"checks all six model-file hashes, native Python identity and all34 installed"}
+{"type":"text","text":"package versions against the verified-wheel manifest before importing the runtime."}
+{"type":"text","text":"This version check is **not** a fresh installed-file byte audit; the installation"}
+{"type":"text","text":"receipt retains the exact wheel hashes and installation provenance separately."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"encoder = PinnedCPUEncoder("}
+{"type":"code","text":"    approved_model_root,"}
+{"type":"code","text":"    encoder_manifest=approved_encoder_manifest,"}
+{"type":"code","text":"    encoder_manifest_sha256=approved_encoder_manifest_sha256,"}
+{"type":"code","text":"    cpu_manifest=approved_cpu_manifest,"}
+{"type":"code","text":"    cpu_manifest_sha256=approved_cpu_manifest_sha256,"}
+{"type":"code","text":"    native_python_sha256=approved_native_python_sha256,"}
+{"type":"code","text":"    threads=2, batch_size=2,"}
+{"type":"code","text":")"}
+{"type":"code","text":"# Only when the public text population and compute run are authorized:"}
+{"type":"code","text":"# vectors = encoder.encode(public_texts, query=True)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"It enforces CPU float32;1–2threads; batch size1–4; at most64texts per call and"}
+{"type":"text","text":"16,384characters per text; left padding;1024-token truncation; the pinned query"}
+{"type":"text","text":"instruction only for queries; last-token pooling and L2 normalization. Empty"}
+{"type":"text","text":"batches return an empty1024-wide array without loading the model. Both AutoTokenizer"}
+{"type":"text","text":"and AutoModel require `local_files_only=True` and `trust_remote_code=False`, with"}
+{"type":"text","text":"offline hub settings and cache paths inside the private runtime directory."}
+{"type":"text","text":"Unexpected dimensions/nonfinite results fail closed. It neither chooses problem"}
+{"type":"text","text":"identity nor owns confidence, thresholds, approval, protected-boundary decisions"}
+{"type":"text","text":"or source selection. It does not create/load an index."}
+{"type":"break"}
+{"type":"text","text":"Six additional source-only unit tests check resource/input limits before loading,"}
+{"type":"text","text":"query/document preparation, laziness, actual running-interpreter identity, explicit"}
+{"type":"text","text":"truncation metadata and non-recognition identity. No additional encoder run was"}
+{"type":"text","text":"made while native UI/resources were reserved. After explicit clearance, the"}
+{"type":"text","text":"separate2-thread adapter diagnostic below was run; the earlier4-thread receipt"}
+{"type":"text","text":"remains historical and unchanged."}
+{"type":"break"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Two-thread adapter: separate native verification"}
+{"type":"break"}
+{"type":"text","text":"The [successor native receipt](CPU-ENCODER-NATIVE-RECEIPT-v1.json) binds the exact"}
+{"type":"text","text":"adapter and smoke source hashes, approved manifest hashes and actual resolved"}
+{"type":"text","text":"running-interpreter hash. It records CPUfloat32, **2torch threads /1interop thread**,"}
+{"type":"text","text":"private-venv identity and six authored-text diagnostics. Initializing a conflicting"}
+{"type":"text","text":"interop pool fails rather than silently ignoring the mismatch. The adapter records"}
+{"type":"text","text":"pretruncation token counts, modeled counts and truncation flags for each call;"}
+{"type":"text","text":"these are semantic-loss warnings, not proof that a full specification is preserved."}
+{"type":"break"}
+{"type":"text","text":"The native process completed with exit0, visually confirmed at the owned terminal,"}
+{"type":"text","text":"under180seconds wall limit,120/125CPU-second soft/hard limits and8GiB virtual-memory"}
+{"type":"text","text":"limit. Actual total was12.055seconds; Linux peak RSS was3,946,328KiB. After-run"}
+{"type":"text","text":"workspace use was2,383,130,624bytes under the separate4GiB disk ceiling. All six"}
+{"type":"text","text":"queries yielded1024-dimensional finite unit vectors, no input was truncated, and"}
+{"type":"text","text":"the corresponding authored document was nearest for each query. No score/margin"}
+{"type":"text","text":"threshold or prior calibration was reused. These are diagnostic outcomes only,"}
+{"type":"text","text":"not informal-recognition precision/coverage or full-path performance evidence."}
+{"type":"break"}
+{"type":"text","text":"Both original4-thread and successor2-thread source snapshots are hash-bound and"}
+{"type":"text","text":"read-only in the private evidence directory. No raw embedding vectors, model"}
+{"type":"text","text":"weights, signed download URLs or user home paths are included in public receipts."}
+{"type":"text","text":"The separate original receipt retains all40 verified artifact hashes and all34"}
+{"type":"text","text":"installed package versions. No additional downloads, candidate/case/protected"}
+{"type":"text","text":"reads, training, full-corpus index loads or deployment occurred during the adapter"}
+{"type":"text","text":"verification. Provisioning and this adapter checkpoint are complete; safe-context"}
+{"type":"text","text":"and recognition release gates remain open."}
+{"type":"break"}
+{"type":"field","key":"Timing caveat","space":" ","value":"the two-thread receipt's first-document batch includes lazy"}
+{"type":"text","text":"initialization; the total also includes subsequent query/repeat work. OS file"}
+{"type":"text","text":"cache state was not controlled, so neither number is a cold-OS-cache benchmark."}
+{"type":"text","text":"The approximately3.76GiB measured peak resident memory is a RAM observation,"}
+{"type":"text","text":"not the approved4GiB disk cap. Future full-path1c measurements must include"}
+{"type":"text","text":"initialization versus warm requests, recognition, query verification and serving,"}
+{"type":"text","text":"with explicit process memory/time budgets and no overlapping heavy judge/build."}

@@ -2,7 +2,7 @@
 
 ## Accepted invented measurement, 2026-10-24
 
-The single [frozen measurement](SYNTHETIC-SPEC.md) passed. All20 registered
+The single [frozen measurement](SYNTHETIC-SPEC.doc.jsonl) passed. All20 registered
 oracles and both original invented fixtures completed within the600-second
 whole-process envelope. Final supervisor169.305032seconds, worker168.874491seconds,
 oracles0.940598seconds and cleanup0.000175seconds. Peak worker893056KiB and
@@ -46,7 +46,7 @@ from each occurrence penalty, clipping at zero. Each selected entry removes
 at most one price globally, so a dictionary with at most B entries has
 penalty at most `lambda*B + sum(residual path caps)`.
 
-The [proof and scope](DRAFT.md), [tiny oracle](proof.py) and
+The [proof and scope](DRAFT.doc.jsonl), [tiny oracle](proof.py) and
 [exhaustive checks](test_proof.py) keep source geometry, bans and paid entries
 fixed. An explicit minimum with the same-q item57 charge preserves its bounds.
 Zero price alone does not recover or universally dominate item57 or item63.
@@ -58,7 +58,7 @@ Neither establishes original-fit improvement or a full256 certificate.
 
 Seven focused tests passed in 0.126 seconds; compile/import passed. Root and
 an independent reviewer found no mathematical implementation blocker; see
-[review](REVIEW.md). This is a theorem and tiny implementation record only.
+[review](REVIEW.doc.jsonl). This is a theorem and tiny implementation record only.
 No private inputs, scalable implementation, price tuning or measurement.
 A separate reviewed scalable design and frozen protocol must precede either
 an invented performance measurement or original-input execution. Component
@@ -66,7 +66,7 @@ intent and admission, qualification and publication boundaries are unchanged.
 
 ## Supplied scalable kernels
 
-The [approved design](DRAFT-NEXT.md) now has supplied-input
+The [approved design](DRAFT-NEXT.doc.jsonl) now has supplied-input
 [production](caps.py) and [independent checking](independent.py), with
 [production tests](test_caps.py) and [checker tests](test_independent.py).
 Counts cover every allowed shared and owner occurrence. The fixed15 prices
@@ -81,14 +81,14 @@ original-input measurement yet, and no61 combination is silently included.
 
 ## Original-input continuation prepared
 
-The [new design](DRAFT-CORPUS.md) and [execution freeze](FREEZE.md) explicitly
+The [new design](DRAFT-CORPUS.doc.jsonl) and [execution freeze](FREEZE.doc.jsonl) explicitly
 combine the measured global cap with freshly reconstructed56 coverage and61
 required-owner allocation. The original nine files remain the only input set.
 All measured code is unchanged; every baseline/global/coverage recurrence and
 all257 combined rows must reconcile in fresh independent reporting.
 
 Twenty binding/lifecycle checks and nine invented integration checks pass;
-see [review](REVIEW.md). This is prelaunch preparation, with no original66
+see [review](REVIEW.doc.jsonl). This is prelaunch preparation, with no original66
 input opened and no corpus result. A pushed exact pending inventory, Claude
 cross-review and exact activation precede execution. The29 focused checks do
 not establish original-fit acceptance, performance or M1 qualification.
@@ -96,7 +96,7 @@ not establish original-fit acceptance, performance or M1 qualification.
 
 ## 2026-10-24 original-fit result: no gain over required-owner bound
 
-The [frozen original-nine run](FREEZE.md) and independent replay both accepted.
+The [frozen original-nine run](FREEZE.doc.jsonl) and independent replay both accepted.
 The combined min(T61,G) exactly equals61 at every defined budget in both
 cohorts. The global bound never wins or ties: required-owner is active at all
 254 defined budgets per cohort. Budgets0–2 remain empty/null.
@@ -129,7 +129,7 @@ peak RSS values were577248/561612KiB and1138168/1117772KiB respectively,
 separate process peaks. Cleanup took0.000115/0.000129seconds. All134 code,
 23 runtime and33 public pins remained unchanged.
 
-See byte-exact [results](evidence/results.json), [report](evidence/REPORT.md),
+See byte-exact [results](evidence/results.json), [report](evidence/REPORT.doc.jsonl),
 [production supervisor](evidence/production-supervisor.json) and
 [report supervisor](evidence/report-supervisor.json). Result SHA256:
 `e48231b33ee34aa90111c08254eed30a18ba64e5336cfe015c73dd660f637625`.

@@ -11,7 +11,7 @@ We fixed the context through the first argument and compared all 200,058 next-to
 * Performing this addition instead on the weight images and running a fresh forward pass gave **+0.07597**. The difference of −0.02331 measures the downstream response beyond adding scores. The actual composed edit gave **+0.07631**. The remaining difference of +0.00035 measures the contribution of composing the transforms inside the weight update. Values are rounded independently.
 * A separate shift fitted to the training data also chose the comma. Merely enlarging S to match the combined movement at each layer gave **+4.34362**. Its whole-function performance and retention were not measured here.
 
-All three alternative constructions predicted the same unrestricted winner as the full transform on **8/8** forced contexts. They need not agree elsewhere. On pencil the difference between composing and adding weight changes was −0.04225 while the full gap remained +0.49769. The [full table](TABLES.md) includes every measured gap and every winner. The [original plan](PLAN.md) makes this a post hoc diagnostic. No new function, statistical win, or advantage over LoRA follows.
+All three alternative constructions predicted the same unrestricted winner as the full transform on **8/8** forced contexts. They need not agree elsewhere. On pencil the difference between composing and adding weight changes was −0.04225 while the full gap remained +0.49769. The [full table](TABLES.doc.jsonl) includes every measured gap and every winner. The [original plan](PLAN.doc.jsonl) makes this a post hoc diagnostic. No new function, statistical win, or advantage over LoRA follows.
 
 ## What was installed
 
@@ -21,7 +21,7 @@ This six-thread CPU session took 406.42 s and reached 28,552,296 KiB maximum RSS
 
 ## Replay
 
-Run `bash verify.sh` here to recompute the comparison from the retained winners, scores, per-site images and hashes. With the original model, `WITH_MODEL=1 MODEL=/path/to/model bash verify.sh` independently recomputes every weight image using the C path and a 96-row working tile. The public summaries cannot reconstruct the unpublished logits from their hashes. To reproduce full-vocabulary comparison and precedence, complete the [generation replay](../generation/REPLAY.md) first. Keep the unmodified private traces in the same directory. Set STUDY and MODEL as before and run
+Run `bash verify.sh` here to recompute the comparison from the retained winners, scores, per-site images and hashes. With the original model, `WITH_MODEL=1 MODEL=/path/to/model bash verify.sh` independently recomputes every weight image using the C path and a 96-row working tile. The public summaries cannot reconstruct the unpublished logits from their hashes. To reproduce full-vocabulary comparison and precedence, complete the [generation replay](../generation/REPLAY.doc.jsonl) first. Keep the unmodified private traces in the same directory. Set STUDY and MODEL as before and run
 
 ~~~sh
 d="$STUDY/inkling_warp_v12"

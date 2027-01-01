@@ -1,0 +1,64 @@
+{"type":"document","version":1,"sha256":"2f5169e06bea416e6347ff94a3acd0b624cca11358dce5fe9ae5da95526fafdf","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC CPU encode-only causal-speed Q0"}
+{"type":"break"}
+{"type":"text","text":"Proposal and candidate:"}
+{"type":"text","text":"`nncp_v33_libnc_cpu_encode_only_causal_speed_q0_v1`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Purpose"}
+{"type":"break"}
+{"type":"text","text":"The shipped NNCP v3.3 CPU executable exposes an `--encode_only` path that has"}
+{"type":"text","text":"not been measured in this repository. Ordinary encoding invokes"}
+{"type":"text","text":"`model_eval` once for each of 64 sequential states in an update segment. The"}
+{"type":"text","text":"encode-only path supplies the completed truth-shifted input segment to one"}
+{"type":"text","text":"causally masked full-segment evaluation. Upstream explicitly states that its"}
+{"type":"text","text":"archive cannot be decoded."}
+{"type":"break"}
+{"type":"text","text":"This is therefore zero-credit teacher infrastructure. It cannot become a"}
+{"type":"text","text":"submission codec, inherit the published NNCP score, or change the Gamma"}
+{"type":"text","text":"forecast. Its only possible value is making a continuous mature NNCP"}
+{"type":"text","text":"probability trace executable on the local CPU."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen antecedent"}
+{"type":"break"}
+{"type":"text","text":"The immutable T4 CPU reference over 10,000 preprocessed symbols took a mean"}
+{"type":"text","text":"`279.797` seconds and emitted a `9,246`-byte archive with SHA-256"}
+{"type":"text","text":"`097102977cbaa563e460ef87bf88af99ae6409a5fa3902198316f0308300ffc5`."}
+{"type":"text","text":"The binary and CPU LibNC hashes are respectively"}
+{"type":"text","text":"`c3f6ee27f5ac69b58b3fc3d487d18fb2ef949f6eb197d6e709a972d80a65f34c`"}
+{"type":"text","text":"and"}
+{"type":"text","text":"`1836cdfde987885e542cb88847cc58c9abefb0ef59a511ea9540dcbe46ac6d3e`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gate"}
+{"type":"break"}
+{"type":"text","text":"Run the exact T4 command with only `--encode_only` added. Require:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"elapsed seconds                       <= 139.8985"}
+{"type":"code","text":"process-tree RSS                      <= 9,765,625 KiB"}
+{"type":"code","text":"return code and RSS guard             clean"}
+{"type":"code","text":"candidate archive repeat              byte-identical"}
+{"type":"code","text":"observation trace archive             byte-identical to trace-off"}
+{"type":"code","text":"all traced distributions              finite, nonnegative, normalized"}
+{"type":"code","text":"future-symbol perturbation             no preceding-distribution change"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The causality control uses one 2,048-symbol, 32-stream, 64-state prepared"}
+{"type":"text","text":"block. Two inputs differ only at local state 32 of stream zero. With identical"}
+{"type":"text","text":"initialization, every distribution at an earlier local state and the state-32"}
+{"type":"text","text":"distribution itself must remain bit-identical. The changed truth may first"}
+{"type":"text","text":"affect the distribution for state 33."}
+{"type":"break"}
+{"type":"text","text":"A valid scientific rejection exits zero. A nonzero exit is reserved for a"}
+{"type":"text","text":"missing or hash-mismatched input, failed guard, malformed trace, invalid"}
+{"type":"text","text":"probability, or another broken experiment."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision"}
+{"type":"break"}
+{"type":"text","text":"A miss retires this exact encode-only execution path without thread, batch,"}
+{"type":"text","text":"compiler, model, segment-length, precision, or tolerance sweeps."}
+{"type":"break"}
+{"type":"text","text":"A pass authorizes one continuous full-dictionary encode-only teacher run to"}
+{"type":"text","text":"the already frozen `9M-10M` raw window. That successor must compare exact"}
+{"type":"text","text":"teacher arithmetic against the identical Gamma population and clear"}
+{"type":"text","text":"`3,000 B/M`; otherwise the local mature-teacher lane retires. Neither result"}
+{"type":"text","text":"earns forecast credit without a separately counted constructive student."}

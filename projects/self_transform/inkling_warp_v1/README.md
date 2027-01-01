@@ -38,7 +38,7 @@ change. It cannot isolate the effect of any single prompt feature. With
 zero discordant exact wins the adjusted sign-test p was 1 for both tasks.
 This is a floor, not evidence of equivalence.
 
-[Pre-run rule](confirm_gate.md) · [Artifact freeze](https://github.com/clocksmith/gamma/commit/c96ad900348e79b23f43fe3fa40290be7392ba26)
+[Pre-run rule](confirm_gate.doc.jsonl) · [Artifact freeze](https://github.com/clocksmith/gamma/commit/c96ad900348e79b23f43fe3fa40290be7392ba26)
 · [192 responses](fresh/responses.jsonl) · [Independent score](fresh/score.json)
 · [Case generator](fresh/generate.py) · [Scorer](fresh/score.py)
 
@@ -83,9 +83,9 @@ the fitted change before rounding. The oriented planes removed 15.64%
 and 16.03%. The orientation depends on the adapter directions and
 therefore gets extra information unavailable to arbitrary adjacent pairs.
 An expert-only scale change is orthogonal to every nonzero adapter entry.
-Its least-squares solution is the identity. The [expert protocol](EXPERT.md)
+Its least-squares solution is the identity. The [expert protocol](EXPERT.doc.jsonl)
 was deferred without running. None of these fits is an accuracy ceiling.
-See the [derivation and packet accounting](GEOMETRY.md) and
+See the [derivation and packet accounting](GEOMETRY.doc.jsonl) and
 [measured projections](first/projection.json).
 
 A new process rebuilt all 720 projected BF16 matrices from the original
@@ -104,7 +104,7 @@ larger, at 474 and 448 bytes. They include recoverable support text.
 
 ### Which positions and directions?
 
-[Protocol](TRAJECTORY.md) · [Implementation](walk.inc.js) · [Freeze](https://github.com/clocksmith/gamma/commit/8b865b92c5dc847fa2cbacbf30fbb69d7d0c4a8d)
+[Protocol](TRAJECTORY.doc.jsonl) · [Implementation](walk.inc.js) · [Freeze](https://github.com/clocksmith/gamma/commit/8b865b92c5dc847fa2cbacbf30fbb69d7d0c4a8d)
 
 Four native teacher-forced support sequences yield twelve contrasts per
 layer at entry, worst internal position and closing token. Here the key
@@ -126,7 +126,7 @@ No self-updating proposer was involved.
 
 ## Testing a layer-23 directional derivative
 
-[CPU plan](TAIL.md) · [Raw measurements](first/tail.jsonl) · [Recomputed summary](first/tail-summary.json)
+[CPU plan](TAIL.doc.jsonl) · [Raw measurements](first/tail.jsonl) · [Recomputed summary](first/tail-summary.json)
 
 On the same four strict training prompts, the six-thread CPU prefix took
 138.24 seconds once. Over 44 target positions a cached evaluation took
@@ -148,4 +148,4 @@ was accurate, but the finite intervention still needed scoring.
 This was one support set, one seed and one site. It neither selects the
 two-layer GPU program nor proves a general advantage over seeded search.
 
-[Reproduction and restart history](REPLAY.md)
+[Reproduction and restart history](REPLAY.doc.jsonl)

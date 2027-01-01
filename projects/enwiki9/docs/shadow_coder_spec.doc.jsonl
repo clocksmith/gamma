@@ -1,0 +1,261 @@
+{"type":"document","version":1,"sha256":"ddfe195ad62b12d7ade92251c32e3fd5b89c48fe747277c803baf219ac330364","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Shadow Coder And Residual/SSE Specification"}
+{"type":"break"}
+{"type":"text","text":"This document defines the non-heavy residual/SSE work that can proceed while a"}
+{"type":"text","text":"cmix21 gate owns `/tmp/enwiki9-heavy.lock`. It must not launch another"}
+{"type":"text","text":"compressor benchmark or mutate the active candidate source."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Goal"}
+{"type":"break"}
+{"type":"text","text":"Measure whether causal structural state can improve a mature compressor's final"}
+{"type":"text","text":"probability estimate enough to pay for its implementation bytes."}
+{"type":"break"}
+{"type":"text","text":"The pass condition is MDL, not intuition:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"held_out_shadow_saved_bytes > added_code_bytes + added_table_bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Required Log Fields"}
+{"type":"break"}
+{"type":"text","text":"The passive probability logger should emit one record per predicted bit:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"byte_offset"}
+{"type":"code","text":"bit_position"}
+{"type":"code","text":"base_probability_integer"}
+{"type":"code","text":"true_bit"}
+{"type":"code","text":"parser_state_id"}
+{"type":"code","text":"block_id"}
+{"type":"code","text":"page_id_or_page_counter"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Optional fields:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"xml_mode"}
+{"type":"code","text":"wiki_mode"}
+{"type":"code","text":"template_depth_bucket"}
+{"type":"code","text":"url_state"}
+{"type":"code","text":"table_state"}
+{"type":"code","text":"list_state"}
+{"type":"code","text":"numeric_state"}
+{"type":"code","text":"title_prose_ref_phase"}
+{"type":"code","text":"line_class"}
+{"type":"code","text":"recent_token_class"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The logger must not change the compressed archive when disabled or when running"}
+{"type":"text","text":"in observation mode."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Trace Format V1"}
+{"type":"break"}
+{"type":"text","text":"Use JSONL so a shadow scorer can stream without loading the whole trace:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"json"}
+{"type":"code","text":"{\"trace_version\":\"fx2_shadow_trace_v1\",\"record_type\":\"header\",\"compressor_id\":\"\",\"candidate_id\":\"\",\"scope_bytes\":0,\"data_sha256\":\"\",\"probability_scale\":\"uint16_0_4095\",\"state_schema_hash\":\"\",\"split_policy\":\"block_modulo_v1\"}"}
+{"type":"code","text":"{\"record_type\":\"bit\",\"seq\":0,\"byte_offset\":0,\"bit_position\":0,\"base_probability_integer\":2048,\"true_bit\":0,\"parser_state_id\":0,\"block_id\":0,\"page_id_or_page_counter\":0,\"split\":\"train\"}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Required header fields:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"trace_version"}
+{"type":"code","text":"compressor_id"}
+{"type":"code","text":"candidate_id"}
+{"type":"code","text":"scope_bytes"}
+{"type":"code","text":"data_sha256"}
+{"type":"code","text":"probability_scale"}
+{"type":"code","text":"state_schema_hash"}
+{"type":"code","text":"split_policy"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Required bit-record fields:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"seq"}
+{"type":"code","text":"byte_offset"}
+{"type":"code","text":"bit_position"}
+{"type":"code","text":"base_probability_integer"}
+{"type":"code","text":"true_bit"}
+{"type":"code","text":"parser_state_id"}
+{"type":"code","text":"block_id"}
+{"type":"code","text":"page_id_or_page_counter"}
+{"type":"code","text":"split"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Rules:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`seq` increases by exactly one for each predicted bit."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`byte_offset` must equal `seq // 8` when the trace covers every bit."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`bit_position` uses the compressor's actual bit order and must be documented"}
+{"type":"text","text":"  in the header if it is not high-bit-first."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`base_probability_integer` must be the exact probability consumed by the"}
+{"type":"text","text":"  arithmetic coder or an explicitly named pre-SSE probability."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"probability clamp behavior must be named in the header and reproduced by the"}
+{"type":"text","text":"  shadow coder."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`true_bit` must match the input corpus byte at `byte_offset` and"}
+{"type":"text","text":"  `bit_position`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`split` must be assigned from byte/block coordinates, not from outcome bits."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`state_schema_hash` must change whenever parser-state definitions change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Observation mode must produce byte-identical archive output versus the same"}
+{"type":"text","text":"  compressor with logging disabled."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Trace Sanity Checks"}
+{"type":"break"}
+{"type":"text","text":"Before training any residual table from a trace, run these checks:"}
+{"type":"break"}
+{"type":"columns","cells":[" Check "," Failure meaning "]}
+{"type":"alignment","cells":["---","---"]}
+{"type":"row","cells":[" `seq` is contiguous from zero "," Missing or duplicated probability event. "]}
+{"type":"row","cells":[" `byte_offset, bit_position` reconstruct the same `true_bit` as the corpus "," Trace is not aligned to the coded stream. "]}
+{"type":"row","cells":[" all probabilities are inside the coder's legal clamp range "," Shadow coder cannot reproduce archive-safe probabilities. "]}
+{"type":"row","cells":[" observed bit order matches the declared bit order "," Residual keys are learned against the wrong target. "]}
+{"type":"row","cells":[" observation-mode archive hash matches logging-disabled archive hash "," Logger changed the compressor state or output. "]}
+{"type":"row","cells":[" train/held-out split is independent of `true_bit` and residual sign "," Evaluation leaks outcome information. "]}
+{"type":"break"}
+{"type":"text","text":"If any sanity check fails, the trace is a debugging artifact only. Do not"}
+{"type":"text","text":"create residual score rows from it."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Safe Causal States"}
+{"type":"break"}
+{"type":"text","text":"A state is safe only if it is a deterministic function of already decoded bytes:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"state_t = f(bytes_0_to_t_minus_1)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Allowed examples:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"current XML mode;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"current Wiki/text mode;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"template depth bucket;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"URL mode;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"table/list mode;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"numeric/date mode;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"title/prose/reference phase after the boundary has been decoded;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"page-local counters accumulated so far;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"move-to-front rank of reference names already seen;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"recent title tokens already decoded."}
+{"type":"break"}
+{"type":"text","text":"Forbidden examples:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"final current-page length before the page is complete;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"final link count for the current page before it is complete;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"future section headings;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"future template schema summaries;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"offline embedding cluster IDs unless the cluster rule is shipped and counted"}
+{"type":"text","text":"  or recomputable without future bytes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Block Validation"}
+{"type":"break"}
+{"type":"text","text":"Do not accept a correction because one prefix improves. Split evaluation into"}
+{"type":"text","text":"blocks and record:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"base_bits_block"}
+{"type":"code","text":"candidate_bits_block"}
+{"type":"code","text":"delta_bits_block = base_bits_block - candidate_bits_block"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Promotion requires:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"positive total held-out delta after code/table cost;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"no large block regressions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"similar behavior across page regimes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact arithmetic-coder byte count, not only log-loss projection."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Constructive Residual Promotion Gate"}
+{"type":"break"}
+{"type":"text","text":"A residual/SSE row is promotable only when all of these are true:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The base trace passed every trace sanity check."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"The corrected probability stream is encoded by the same finite-precision"}
+{"type":"text","text":"   arithmetic-coder model that the candidate would ship."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"The receipt reports exact `base_shadow_bytes`,"}
+{"type":"text","text":"   `candidate_shadow_bytes`, `added_code_bytes_estimate`, and"}
+{"type":"text","text":"   `added_table_bytes`."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"`net_saved_bytes = base_shadow_bytes - candidate_shadow_bytes -"}
+{"type":"text","text":"   added_code_bytes_estimate - added_table_bytes` is positive on held-out"}
+{"type":"text","text":"   blocks."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"The largest losing block is bounded and explained by content class."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"The correction is causal and deterministic from already-decoded bytes."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"The implementation plan names the exact C++/Python files and tables that"}
+{"type":"text","text":"   would be counted in the decompressor ledger."}
+{"type":"break"}
+{"type":"text","text":"Rows that save shadow bytes but fail any item above stay labeled"}
+{"type":"text","text":"`positive_shadow_only`. They can guide research, but they cannot be promoted"}
+{"type":"text","text":"to the active Hutter proof lane."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Candidate Corrections"}
+{"type":"break"}
+{"type":"text","text":"First corrections should be tiny:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"outer SSE bucket from `base_probability_integer` plus one causal mode;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"APM-style correction table with bounded entries;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"deterministic expert router using causal past loss only;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"streaming retrieval mixer using deterministic sketches and history-derived"}
+{"type":"text","text":"  continuation tables;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"small I-SSA bucket as an additional coordinate, not a replacement model."}
+{"type":"break"}
+{"type":"text","text":"Avoid:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"hard probability masks;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"broad primary context hash mutation;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"stream rewriting;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"future-derived page features;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"large static side tables."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"First State-Family Queue"}
+{"type":"break"}
+{"type":"text","text":"Evaluate state families in this order so regressions are attributable:"}
+{"type":"break"}
+{"type":"columns","cells":[" Family "," Coordinates "," Why first "," Promotion threshold "]}
+{"type":"alignment","cells":["---","---","---","---"]}
+{"type":"row","cells":[" probability calibration control "," `p_bucket, bit_position` "," Establishes shadow-coder parity and table overhead. "," Positive held-out bytes after counted table bytes. "]}
+{"type":"row","cells":[" character-class mode "," `p_bucket, bit_position, recent_token_class` "," Cached rows show small positive signal. "," Positive held-out bytes across several blocks. "]}
+{"type":"row","cells":[" XML/wiki mode "," `p_bucket, bit_position, xml_mode, wiki_mode` "," Directly targets structural boundaries without primary hash changes. "," Beats the control and avoids block regressions. "]}
+{"type":"row","cells":[" template-depth bucket "," `p_bucket, bit_position, template_depth_bucket` "," Tests nested template structure with bounded cardinality. "," Positive held-out bytes and bounded table size. "]}
+{"type":"row","cells":[" streaming retrieval mixer "," `base_probability, current_sketch, retrieved_continuation_distribution` "," Tests cosine-style similarity as a deterministic history-derived probability source. "," Positive held-out net bytes after counted code/table cost and bounded block regressions. "]}
+{"type":"row","cells":[" I-SSA bucket "," `p_bucket, bit_position, issa_bucket` "," Robust parser alternative for malformed markup. "," Beats explicit parser buckets or proves lower code/table cost. "]}
+{"type":"row","cells":[" MWCC router "," `p_bucket, bit_position, causal_best_expert` "," Tests expert routing without transmitted tokens. "," Net held-out bytes after expert code cost. "]}
+{"type":"break"}
+{"type":"text","text":"Do not combine families until each single-family row has a receipt. Combination"}
+{"type":"text","text":"search without attribution recreates the earlier parameter-churn problem."}
+{"type":"break"}
+{"type":"text","text":"Current compact XML/Wiki screen result:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"receipt: results/fx2_residual_probe/fx2_xml_residual_screen_v1/receipt.json"}
+{"type":"code","text":"best key: mode_char"}
+{"type":"code","text":"held-out saved bytes: 5"}
+{"type":"code","text":"net held-out bytes after code estimate: -6,139"}
+{"type":"code","text":"promotion: no native gate; design a stronger target-substrate mechanism first"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Receipt Template"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"json"}
+{"type":"code","text":"{"}
+{"type":"code","text":"  \"candidate\": \"\","}
+{"type":"code","text":"  \"base_trace\": \"\","}
+{"type":"code","text":"  \"scope_bytes\": null,"}
+{"type":"code","text":"  \"train_blocks\": [],"}
+{"type":"code","text":"  \"heldout_blocks\": [],"}
+{"type":"code","text":"  \"base_shadow_bytes\": null,"}
+{"type":"code","text":"  \"candidate_shadow_bytes\": null,"}
+{"type":"code","text":"  \"shadow_saved_bytes\": null,"}
+{"type":"code","text":"  \"added_code_bytes_estimate\": null,"}
+{"type":"code","text":"  \"added_table_bytes\": null,"}
+{"type":"code","text":"  \"trace_version\": \"fx2_shadow_trace_v1\","}
+{"type":"code","text":"  \"state_schema_hash\": \"\","}
+{"type":"code","text":"  \"split_policy\": \"\","}
+{"type":"code","text":"  \"block_delta_bytes\": [],"}
+{"type":"code","text":"  \"largest_block_regression_bytes\": null,"}
+{"type":"code","text":"  \"net_saved_bytes\": null,"}
+{"type":"code","text":"  \"causal_states\": [],"}
+{"type":"code","text":"  \"forbidden_state_audit_passed\": false,"}
+{"type":"code","text":"  \"archive_byte_parity_with_logging_disabled\": false,"}
+{"type":"code","text":"  \"verdict\": \"incomplete\""}
+{"type":"code","text":"}"}
+{"type":"endCode","marker":"```"}

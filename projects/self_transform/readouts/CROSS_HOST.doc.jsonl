@@ -1,0 +1,19 @@
+{"type":"document","version":1,"sha256":"3b102127e8497f1192d409932f40721f7e78975be75a8ffd6b4979782cb5d13e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Replaying the readout matrix on a different CPU"}
+{"type":"break"}
+{"type":"text","text":"**The Mac and Linux replays gave identical ranks for all 2,400 priorities, the same 600 selections across ten policies, and identical adoption decisions and final answers.** Recomputing derived values on Linux changed the last few digits of some scores. Both original worker observations and policy locks remain unchanged."}
+{"type":"break"}
+{"type":"text","text":"Run `python3 -B check_other_host.py` from this directory. The [family check](../check_inkling.py) includes it. For the original bit-for-bit comparison use [the frozen verifier](REPLAY.md) on the original scoring platform."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What can differ"}
+{"type":"break"}
+{"type":"columns","cells":[" Comparison "," Mac with Python 3.13.2 "," Linux with Python 3.14.4 "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "]}
+{"type":"row","cells":[" Derived feature coordinates different from the Mac record /7,440 "," 0 "," 1,544 "]}
+{"type":"row","cells":[" Computed priorities different from that record /2,400 "," 0 "," 666 "]}
+{"type":"row","cells":[" Largest absolute difference "," 0 "," 5.83e-16 "]}
+{"type":"row","cells":[" Changes in ranks, decisions or scores of complete answers "," 0 "," 0 "]}
+{"type":"break"}
+{"type":"text","text":"The [additional comparison](check_other_host.py) permits at most `1e-12` absolute difference when recomputing derived coordinates and priorities across hosts. Every raw margin, priority sign, rank and decision must still match exactly. A change in ordering fails even when both requests would still receive calls. The [tests](test_other_host.py) exercise that case and reject altered observations, selections and adoptions."}
+{"type":"break"}
+{"type":"text","text":"The portable check reuses the original teaching code and requires exactly the same fitted parameters. It recomputes all actions on the evaluation data before consulting either recorded list, then regrades the newly computed actions. It checks the full score report and both cost ledgers exactly. Descriptive summaries of recorded forecasts use the original forecasts. The independent Python scorer and Node reconstruction still run. Both the offline inspector and the two-model replay must match their committed records. No model is loaded and no original data file is rewritten."}

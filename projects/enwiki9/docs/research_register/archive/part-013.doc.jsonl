@@ -1,0 +1,623 @@
+{"type":"document","version":1,"sha256":"dfc4ae40a655f45777a80beb55692e3b3fa750a374a6a7cec5d741f9f3285d6e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Research Register Archive 013"}
+{"type":"break"}
+{"type":"text","text":"[Register index](../README.md) | [Current register](../../research_register.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-08 - Exact native 65,536-symbol raw-proof guard corrected"}
+{"type":"break"}
+{"type":"text","text":"The running `nncp_libnc_exact_midsegment32_65536_qm3_v1` driver leaves its"}
+{"type":"text","text":"candidate source unchanged, but its post-decode Boolean is insufficient for"}
+{"type":"text","text":"promotion. It currently accepts any nonempty decoded byte string for which"}
+{"type":"text","text":"the one-million-byte raw input `startswith(restored_bytes)`. A truncated raw"}
+{"type":"text","text":"prefix could therefore satisfy the recorded field"}
+{"type":"text","text":"`raw_prefix_decode_exact=true`."}
+{"type":"break"}
+{"type":"text","text":"An initial audit incorrectly selected the `322,978`-byte raw inverse from the"}
+{"type":"text","text":"receipt-bound full-corpus dictionary population. Direct comparison disproves"}
+{"type":"field","key":"that population identity","space":" ","value":"q3's locally built first-1M `16384,512` dictionary"}
+{"type":"text","text":"changes preprocessed byte zero. The first `131,072` bytes have hashes"}
+{"type":"text","text":"`6c5e26cbd314c8e6980387049790986b2827642d437d80aee71cb5e51309146d`"}
+{"type":"text","text":"for q3 and"}
+{"type":"text","text":"`6e4e2e7d17de3e37de6d81699a132113b4c7bdd330173cad614cdc8a9247e4cb`"}
+{"type":"text","text":"for the full-corpus-dictionary stream. The earlier `322,978`-byte comparator"}
+{"type":"text","text":"and `symbol_raw_map.bin` row therefore apply only to the distinct full-corpus"}
+{"type":"text","text":"population and are quarantined from q3 adjudication."}
+{"type":"break"}
+{"type":"text","text":"Before the active encoder removed its staging files, the exact q3 population"}
+{"type":"text","text":"was bound as follows:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"candidate.nncp.pp bytes       1,506,396"}
+{"type":"code","text":"candidate.nncp.pp SHA-256     bd1c6153bad848e739acb3dba139d411f527d6372e3707b5ca31de063a9ad0b5"}
+{"type":"code","text":"candidate.nncp.voc bytes      804"}
+{"type":"code","text":"candidate.nncp.voc SHA-256    814ebc4be8ebf998f77c0bc62fc29df834a34be086ceb6355123070a3be515dd"}
+{"type":"code","text":"modeled prefix bytes          131,072"}
+{"type":"code","text":"modeled symbols               65,536"}
+{"type":"code","text":"expected raw bytes            88,279"}
+{"type":"code","text":"expected raw SHA-256          02693fbe724e91de753a65fe7f036c552dc18ea183eba0605799e885badacf95"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The expected raw reference was constructed by taking exactly the first"}
+{"type":"text","text":"`131,072` bytes of q3's staging stream and invoking the same receipt-bound"}
+{"type":"text","text":"NNCP `pd` inverse with q3's staging vocabulary. It is byte-identical to the"}
+{"type":"text","text":"first `88,279` bytes of the raw 1M input. The `.pp` and `.voc` files are"}
+{"type":"text","text":"encoder staging artifacts, not external decoder dependencies: NNCP embeds the"}
+{"type":"text","text":"compressed vocabulary in the main archive, recreates temporary inverse files"}
+{"type":"text","text":"during decode, and removes them afterward."}
+{"type":"break"}
+{"type":"field","key":"The method independently reproduces the completed q2 result","space":" ","value":"taking the first"}
+{"type":"text","text":"`20,000` staging bytes (`10,000` symbols) yields exactly `13,310` raw bytes,"}
+{"type":"text","text":"SHA-256"}
+{"type":"text","text":"`a6ea11e7cb1674925943c9f8f3ecfd81f88a44bf59568c2564664602d02feebe`,"}
+{"type":"text","text":"byte-identical to q2's native `restored.raw`. This validates the local-prefix"}
+{"type":"text","text":"inverse construction without trusting q3's weak Boolean."}
+{"type":"break"}
+{"type":"text","text":"After q3 terminalizes, promotion requires its restored output to have exactly"}
+{"type":"text","text":"`88,279` bytes and the expected SHA-256 above, in addition to direct raw-prefix"}
+{"type":"text","text":"identity, serialized mode header, archive gain, source package, and process-"}
+{"type":"text","text":"tree memory compliance. A mismatch quarantines the native result and forbids"}
+{"type":"text","text":"descendant authorization. This correction changes no active process and"}
+{"type":"text","text":"grants zero score or forecast credit."}
+{"type":"break"}
+{"type":"field","key":"Conditional head-only graph implementation audit","space":" ","value":"the current full-midpoint"}
+{"type":"text","text":"patch completes 32 dummy future states because ordinary"}
+{"type":"text","text":"`trf_eval_gradient()` factorizes and consumes all key/value graph nodes up to"}
+{"type":"text","text":"`graph_len=64`; it then rebuilds states `0..31` after the deep update. A"}
+{"type":"text","text":"compact output-head arm should not inherit that path unchanged."}
+{"type":"break"}
+{"type":"text","text":"The exact attributable route is a dedicated first-half head-gradient helper."}
+{"type":"text","text":"During states `0..31`, detach only the final normalized hidden tensor with"}
+{"type":"text","text":"`nc_stop_grad()` immediately before `embed_out`, while retaining every"}
+{"type":"text","text":"decoder key/value node. Concatenate and backpropagate only those 32 detached"}
+{"type":"text","text":"head outputs, release only their output tensors, and leave the deep key/value"}
+{"type":"text","text":"references alive. Then apply the shared Adam update and continue coding states"}
+{"type":"text","text":"`32..63` directly; the ordinary second-half deep gradient can consume the"}
+{"type":"text","text":"complete 64-state key/value graph. This removes both dummy future evaluation"}
+{"type":"text","text":"and first-half replay from the proposed `O` realization without changing its"}
+{"type":"text","text":"coded probabilities."}
+{"type":"break"}
+{"type":"text","text":"Receipt-bound disassembly confirms that `nc_stop_grad()` consumes its tensor:"}
+{"type":"text","text":"for a multiply referenced tensor it allocates and copies a detached value,"}
+{"type":"text","text":"then frees the supplied reference; for a single reference it frees the graph"}
+{"type":"text","text":"node in place. The implementation must therefore pass it an intentionally"}
+{"type":"text","text":"owned reference at the head boundary. `O=OK` remains an exact probability and"}
+{"type":"field","key":"state control","space":" ","value":"an optional unchanged-deep first-half replay may recreate graph"}
+{"type":"text","text":"references, but it must not alter the second-half probabilities. Any missing"}
+{"type":"text","text":"key/value reference, output mismatch, or optimizer-state reset kills the arm."}
+{"type":"text","text":"This is still conditional source design with zero credit; no child is"}
+{"type":"text","text":"authorized before both active midpoint antecedents pass."}
+{"type":"break"}
+{"type":"field","key":"Conditional optimizer-preserving attribution audit","space":" ","value":"an exact output-head-only"}
+{"type":"text","text":"midpoint update does not require detaching parameters from the shared LibNC"}
+{"type":"text","text":"optimizer.  Each `NCParam` retains its private `sgd_opt` variable pointer, and"}
+{"type":"text","text":"that pointer is the opaque value delivered to `sgd_opt_update_var()` during"}
+{"type":"text","text":"backward.  A midpoint-only callback can therefore forward gradients only when"}
+{"type":"text","text":"the opaque pointer equals the existing `embed_out` or `out_bias` optimizer"}
+{"type":"text","text":"variable and discard every other parameter callback.  LibNC applies each"}
+{"type":"text","text":"forwarded variable update inside that callback; the subsequent shared"}
+{"type":"text","text":"`nc_sgd_opt_update()` advances the optimizer clock.  Deep parameter values and"}
+{"type":"text","text":"their private Adam surfaces remain unchanged at the midpoint, while the shared"}
+{"type":"text","text":"clock advancement is intentionally retained and controlled by shifted truth."}
+{"type":"text","text":"No parameter object or second-moment surface is destroyed or recreated."}
+{"type":"text","text":"Receipt-bound disassembly confirms that `sgd_opt_update_var()` dispatches the"}
+{"type":"text","text":"per-variable Adam operation immediately, whereas the Adam target reached by"}
+{"type":"text","text":"`nc_sgd_opt_update()` increments the shared step and recomputes its bias"}
+{"type":"text","text":"correction scalars without walking the parameter list."}
+{"type":"break"}
+{"type":"text","text":"This supplies the safest exact but deliberately expensive `OK` attribution"}
+{"type":"field","key":"arm","space":" ","value":"retain the full 64-state backward geometry, filter optimizer writes to"}
+{"type":"text","text":"the untied output head, update, and rebuild the unchanged deep first-half"}
+{"type":"text","text":"keys/values before coding the second half.  It is not the compact realization,"}
+{"type":"text","text":"because full deep backward and replay remain.  The efficient `O` arm still"}
+{"type":"text","text":"requires the dedicated detached-head gradient helper described above so it"}
+{"type":"text","text":"can preserve the original key/value graph without replay.  Since the output"}
+{"type":"text","text":"head is downstream of every key/value and hidden tensor, `O` and `OK` must"}
+{"type":"text","text":"produce identical probabilities, archives, parameters, optimizer state, and"}
+{"type":"text","text":"persistent memories.  A mismatch kills the implementation.  This refinement"}
+{"type":"text","text":"changes no active source, authorizes no job before both antecedents pass, and"}
+{"type":"text","text":"receives zero score and forecast credit."}
+{"type":"break"}
+{"type":"text","text":"The conditional shifted-truth control is frozen before either antecedent"}
+{"type":"text","text":"terminalizes.  At each midpoint and independently within each of the 32"}
+{"type":"text","text":"streams, `S` pairs hidden state `i` with the already decoded first-half target"}
+{"type":"text","text":"at `(i + 1) mod 32`.  This one-position cyclic permutation preserves the exact"}
+{"type":"text","text":"target multiset, update count, graph size, optimizer calls, learning-rate"}
+{"type":"text","text":"coordinate, and timing shape while destroying correct hidden/target"}
+{"type":"text","text":"alignment.  Its second-half truths and update are unchanged.  `S` therefore"}
+{"type":"text","text":"controls generic extra optimization capacity without importing future data."}
+{"type":"text","text":"No shift distance or permutation sweep is allowed."}
+{"type":"break"}
+{"type":"text","text":"The `K` integrity arm performs no midpoint optimizer step: it discards the"}
+{"type":"text","text":"first-half graph, rebuilds the same first-half states under unchanged"}
+{"type":"text","text":"parameters, then retains the parent's ordinary full-segment truth and update."}
+{"type":"text","text":"It must be byte-, parameter-, optimizer-, and memory-identical to `P`.  The"}
+{"type":"text","text":"`O` and `OK` arms instead use true first-half targets for the head-only"}
+{"type":"text","text":"midpoint step and the true second-half-only deep update at segment end, exactly"}
+{"type":"text","text":"matching `F`'s two loss populations.  `OK` consumes and rebuilds the first-half"}
+{"type":"text","text":"deep graph; `O` preserves it through the detached-head helper.  These frozen"}
+{"type":"text","text":"definitions prevent a favorable terminal result from selecting the control"}
+{"type":"text","text":"or update semantics post hoc."}
+{"type":"break"}
+{"type":"field","key":"Active q3 payload checkpoint","space":" ","value":"the exact clean-source 65,536-symbol candidate"}
+{"type":"text","text":"encode terminalized at `41,564` bytes, SHA-256"}
+{"type":"text","text":"`c879411c5bfe4c8afb3998fd46fe367963da33fcd96130af559ddb7577991ce7`."}
+{"type":"text","text":"Its adjacent faithful archive is `44,786` bytes, so the finite native gain is"}
+{"type":"text","text":"`3,222` bytes against the frozen `3,000`-byte threshold.  Independent header"}
+{"type":"text","text":"inspection shows file version `2`, batch `32`, segment `64`, and serialized"}
+{"type":"text","text":"`midsegment32=1`.  This passes the payload condition only.  The patched native"}
+{"type":"text","text":"decoder is still active, and q3 remains unauthorized until the exact"}
+{"type":"text","text":"`88,279`-byte raw reference hash, direct prefix comparison, complete source"}
+{"type":"text","text":"accounting, and terminal decimal-memory guard all pass."}
+{"type":"break"}
+{"type":"text","text":"Package-aware maturity interpretation is frozen separately from qm2's"}
+{"type":"text","text":"unchanged `30,000`-byte scientific screen.  The published NNCP total is"}
+{"type":"text","text":"`107,261,318` bytes with `628,955` program bytes.  Q3's currently measured"}
+{"type":"text","text":"source package is `1,184,561` bytes, a `555,606`-byte increase.  Closing the"}
+{"type":"text","text":"published total's `2,261,318`-byte debt while charging that increase and a"}
+{"type":"text","text":"precommitted `500,000`-byte reserve requires `3,316,924` full-symbol archive"}
+{"type":"text","text":"bytes.  Normalized only as a promotion gate to qm2's exact"}
+{"type":"text","text":"`1,998,848 / 200,608,961` symbol fraction, that is `33,049.505219` bytes, so"}
+{"type":"text","text":"the whole-byte floor is `33,050`.  A qm2 result from `30,000` through `33,049`"}
+{"type":"text","text":"passes its frozen mechanism screen but is not target-bearing under this"}
+{"type":"text","text":"package and reserve; `33,050` or more clears this normalization but remains"}
+{"type":"text","text":"zero-credit until a decodable same-schedule archive and full-corpus package"}
+{"type":"text","text":"exist.  No linear score forecast is claimed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-08 - SYMBIONT-16 P64 crosses its monotone rate ceiling"}
+{"type":"break"}
+{"type":"text","text":"The active `nncp_symbiont16_p64_cmix21_qm0_v1` job has produced a decisive"}
+{"type":"text","text":"rate impossibility result before terminalization. On the frozen"}
+{"type":"text","text":"`1,048,576`-symbol population, `4.30` bits/symbol permits at most `563,609`"}
+{"type":"text","text":"whole archive bytes. While the P64 encode was still incomplete, its actual"}
+{"type":"text","text":"monotone archive descriptor reached `565,248` bytes, or exactly `4.3125`"}
+{"type":"text","text":"bits/symbol. The final P64 archive cannot shrink, so the frozen rate condition"}
+{"type":"text","text":"is permanently false regardless of P64R, repeat-encode, or decode outcomes."}
+{"type":"break"}
+{"type":"text","text":"The preceding I16 arm completed at `1,000,845` bytes, or"}
+{"type":"text","text":"`7.63584136962890625` bits/symbol. The driver remains untouched so it can"}
+{"type":"text","text":"produce its full exact controls, determinism, inverse, and external memory"}
+{"type":"text","text":"receipt, but those fields can no longer authorize a native CMIX16 child."}
+{"type":"text","text":"The P64 arm subsequently terminalized at `1,458,972` bytes, or"}
+{"type":"text","text":"`11.131072998046875` bits/symbol: `895,363` bytes above the largest whole"}
+{"type":"text","text":"archive allowed by the frozen rate gate and `458,127` bytes worse than I16."}
+{"type":"text","text":"Its matched P64R, repeat, and decode stages continue unchanged so the driver"}
+{"type":"text","text":"can emit the complete control receipt; they cannot reverse the rate failure."}
+{"type":"field","key":"Decision boundary","space":" ","value":"retire NNCP-symbol byte-plane crossing, 64-symbol"}
+{"type":"text","text":"transposition, and this unchanged byte-native CMIX backend. Do not sweep"}
+{"type":"text","text":"endian order, block length, plane width, dictionary size, or backend. The"}
+{"type":"text","text":"planned `TID/TEXP` CMIX16 descendant is unauthorized. This is a zero-credit"}
+{"type":"text","text":"prefix-screen rejection and does not change the `109,389,323` forecast or the"}
+{"type":"text","text":"`4,389,323`-byte debt to the active `105,000,000` target."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-08 - Mature train-length-32 first-block diagnostic"}
+{"type":"break"}
+{"type":"text","text":"The active `nncp_libnc_trainlen32_mature_1998848_qm2_v1` encode completed its"}
+{"type":"text","text":"first exact `499,712`-symbol native block and loaded the second block. A"}
+{"type":"text","text":"read-only `/proc` observer recorded input position `1,998,848` bytes"}
+{"type":"text","text":"(`999,424` symbols loaded) while the candidate archive descriptor remained at"}
+{"type":"text","text":"`573,440` bytes. The next observed write was `638,976` bytes after second-block"}
+{"type":"text","text":"processing had begun. These live sizes are buffered cumulative output and are"}
+{"type":"text","text":"not an exact terminated first-block payload."}
+{"type":"break"}
+{"type":"text","text":"The receipt-bound faithful-parent native trace prices the identical first"}
+{"type":"text","text":"block at `618,776` actual range-coder bytes. Its four independently terminated"}
+{"type":"text","text":"Q16 shadow blocks are `618,778`, `504,341`, `453,176`, and `414,513` bytes."}
+{"type":"text","text":"The full shadow payload is `1,990,806` bytes, while the native parent archive"}
+{"type":"text","text":"is `2,042,820`; the final native trace counter is `1,990,804` coder bytes, so"}
+{"type":"text","text":"the native archive carries `52,016` non-coder bytes. This establishes strong"}
+{"type":"text","text":"early diagnostic benefit for train length 32, but stdio buffering and the"}
+{"type":"text","text":"unterminated candidate stream forbid subtracting the live descriptor from the"}
+{"type":"text","text":"parent block as an exact gain."}
+{"type":"break"}
+{"type":"field","key":"The frozen decision remains unchanged","space":" ","value":"only the final candidate archive can"}
+{"type":"text","text":"pass the `30,000`-byte mature gate, and a pass authorizes a repeated decodable"}
+{"type":"text","text":"confirmation with marginal chronological evidence. No score, forecast, or"}
+{"type":"text","text":"compact-midpoint descendant credit is granted by this block observation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - Agent A native cmix-obias 250M baseline completed"}
+{"type":"break"}
+{"type":"text","text":"The frozen baseline arm of"}
+{"type":"text","text":"`cmix_obias_helical_xmlsafe_prefix_qm4_v1` completed with return code zero."}
+{"type":"text","text":"The exact 250,000,000-byte input has SHA-256 `ba261e95...9de8`. Native"}
+{"type":"text","text":"`cmix-obias` produced a 33,262,388-byte payload (`40bdd7f0...020e`) and the"}
+{"type":"text","text":"fixed package wrapper produced a 33,554,085-byte archive"}
+{"type":"text","text":"(`ed5a5b6c...8f09`). Peak sampled single-process and tree RSS were both"}
+{"type":"text","text":"9,216,780 KiB, below the 9,765,625 KiB decimal limit."}
+{"type":"break"}
+{"type":"text","text":"The observed 20,348.5528-second wall time is diagnostic because independent"}
+{"type":"text","text":"dense jobs shared the host. No roundtrip or residual comparison is claimed by"}
+{"type":"text","text":"this arm alone. The executable, head asset, working-directory shape, model"}
+{"type":"text","text":"settings, wrapper, and resource policy remain frozen for the residual arm."}
+{"type":"text","text":"Receipt:"}
+{"type":"text","text":"`results/cmix_obias_helical_xmlsafe_prefix_qm4_v1/baseline_backend_receipt.json`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - QM4 same-residual literal-ledger control proves source value"}
+{"type":"break"}
+{"type":"text","text":"Candidate"}
+{"type":"text","text":"`cmix_obias_helical_xmlsafe_literal_ledger_control_qm4_v1` retained the exact"}
+{"type":"text","text":"249,407,080-byte QM4 residual and replaced only the source-distance column"}
+{"type":"text","text":"with the 592,920 removed literal bytes. The finite copy ledger is 36,640"}
+{"type":"text","text":"compressed bytes; the matched literal ledger is 156,696 bytes. Exact"}
+{"type":"text","text":"far-history source reuse therefore contributes 120,056 bytes relative to"}
+{"type":"text","text":"literal reinsertion on this identical residual."}
+{"type":"break"}
+{"type":"text","text":"The literal ledger decompressed, reconstructed a materialized 250,000,000-byte"}
+{"type":"text","text":"prefix, and reproduced SHA-256 `ba261e95...9de8`. All frozen residual and"}
+{"type":"text","text":"ledger hashes passed, as did the guarded adaptive job. This is exact"}
+{"type":"text","text":"attribution evidence, not a backend gain or target forecast. Receipt:"}
+{"type":"text","text":"`results/cmix_obias_helical_xmlsafe_literal_ledger_control_qm4_v1/decision.json`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - QM5 full-corpus XML-safe census passes direct physical ceiling"}
+{"type":"break"}
+{"type":"text","text":"Candidate `cmix_obias_helical_xmlsafe_full_census_qm5_v1` applied the unchanged"}
+{"type":"text","text":"QM4 selector to the full canonical 1G corpus and frozen raw far-history"}
+{"type":"text","text":"ledger. It selected 253,428 matches covering 24,413,010 exact bytes. Coverage"}
+{"type":"text","text":"by chronological third is 1,016,167, 19,803,452, and 3,593,391 bytes, so the"}
+{"type":"text","text":"later corpus is materially denser than the opening 250M population. Every"}
+{"type":"text","text":"source is exact, fully prior, and closed; every target stays inside one text"}
+{"type":"text","text":"payload and excludes CR, LF, `<`, and `>`."}
+{"type":"break"}
+{"type":"text","text":"The complete full-corpus copy ledger compresses to 1,425,836 bytes. A"}
+{"type":"text","text":"conservative LZMA charge for the existing complete transform/inverse source is"}
+{"type":"text","text":"3,664 bytes. The direct eight-bit ceiling is therefore 22,983,510 bytes. It"}
+{"type":"text","text":"exceeds the `cmix-obias` research-parent debt plus frozen 500,000-byte reserve"}
+{"type":"text","text":"by 18,990,685 bytes. This authorizes the already planned matched residual"}
+{"type":"text","text":"backend adjudication, but supplies no actual parent surprisal, retained-stream"}
+{"type":"text","text":"trajectory, archive delta, compliant full-1G package, or score credit. Receipt:"}
+{"type":"text","text":"`results/cmix_obias_helical_xmlsafe_full_census_qm5_v1/decision.json`."}
+{"type":"break"}
+{"type":"field","key":"Live-position unit audit","space":" ","value":"NNCP's `--max_size=1,998,848` is a symbol count, but"}
+{"type":"text","text":"`/proc/<pid>/fdinfo` reports the underlying byte offset.  The receipt-bound"}
+{"type":"text","text":"preprocessed alphabet is serialized as big-endian U16, so complete input"}
+{"type":"text","text":"consumption requires descriptor position `3,997,696`, not `1,998,848`."}
+{"type":"text","text":"The observed `1,998,848`-byte position is exactly `999,424` symbols: two"}
+{"type":"text","text":"`499,712`-symbol native blocks and one half of the frozen population.  Source"}
+{"type":"text","text":"inspection confirms that `encode_file()` right-shifts the physical file size"}
+{"type":"text","text":"by `symb_shift=1`, compares `max_size` in symbols, and `read_block()` consumes"}
+{"type":"text","text":"two bytes per symbol.  Any live report treating the current descriptor offset"}
+{"type":"text","text":"as full-population completion is invalid.  The terminal archive and its"}
+{"type":"text","text":"serialized symbol count remain the only promotion evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - SYMBIONT-16 rotated control confirms negligible alignment value"}
+{"type":"break"}
+{"type":"text","text":"The first matched `P64R` arm of the still-running"}
+{"type":"text","text":"`nncp_symbiont16_p64_cmix21_qm0_v1` driver terminalized at `1,459,780`"}
+{"type":"text","text":"archive bytes on the frozen `1,048,576`-symbol population, or"}
+{"type":"text","text":"`11.137237548828125` bits/symbol. The correctly aligned `P64` arm is"}
+{"type":"text","text":"`1,458,972` bytes (`11.131072998046875` bits/symbol), so alignment improves"}
+{"type":"text","text":"this byte-plane realization by only `808` bytes, or `0.00616455078125`"}
+{"type":"text","text":"bits/symbol, relative to the one-segment-rotated low-plane control."}
+{"type":"break"}
+{"type":"text","text":"This establishes a real but target-negligible alignment effect. Both arms are"}
+{"type":"text","text":"catastrophically above the frozen `563,609`-byte `4.30`-bits/symbol ceiling,"}
+{"type":"text","text":"and `P64` is already `458,127` bytes worse than interleaved `I16`. The driver"}
+{"type":"text","text":"has advanced unchanged to its second `P64` encode for determinism and later"}
+{"type":"text","text":"decode checks, but no remaining field can authorize `TID`, `TEXP`, or another"}
+{"type":"text","text":"CMIX16 descendant. The byte-plane crossing, block layout, and unchanged"}
+{"type":"text","text":"byte-native backend remain retired with zero score and forecast credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - Exact native 65,536-symbol midpoint antecedent passes strict audit"}
+{"type":"break"}
+{"type":"text","text":"Candidate `nncp_libnc_exact_midsegment32_65536_qm3_v1` completed its patched"}
+{"type":"text","text":"native decode and terminal guard. The matched parent archive is `44,786`"}
+{"type":"text","text":"bytes and the exact midpoint candidate is `41,564` bytes, an actual `3,222`-"}
+{"type":"text","text":"byte gain against the frozen `3,000`-byte gate. The archive hashes are"}
+{"type":"text","text":"`a5bf29c6...d7324dc` and `c879411c...99ce7`, respectively. The serialized"}
+{"type":"text","text":"header is valid and binds version 2, batch 32, segment 64, midpoint mode 1,"}
+{"type":"text","text":"vocabulary 336, seed 123, CPU bf16 execution, and no CUDA flag."}
+{"type":"break"}
+{"type":"text","text":"An independent audit supersedes the driver's permissive nonempty-prefix"}
+{"type":"text","text":"Boolean. The restored output is exactly `88,279` bytes, has SHA-256"}
+{"type":"text","text":"`02693fbe...acf95`, and is byte-identical under direct `cmp` to the first"}
+{"type":"text","text":"`88,279` bytes of the canonical one-million-byte raw input. The complete"}
+{"type":"text","text":"counted source package is `1,184,561` bytes, below the frozen `1,300,000`-"}
+{"type":"text","text":"byte ceiling. The guard returned zero without exceeding its decimal limit;"}
+{"type":"text","text":"peak sampled single-process and process-tree RSS were `5,778,764` and"}
+{"type":"text","text":"`5,799,804` KiB against `9,765,625` KiB."}
+{"type":"break"}
+{"type":"text","text":"This passes the exact-native 65,536-symbol antecedent only. It does not prove"}
+{"type":"text","text":"deterministic repeat encoding, isolated runtime, a compact realization, an"}
+{"type":"text","text":"eligible NNCP package, full-corpus transfer, or any Hutter score. The compact"}
+{"type":"text","text":"`P/K/O/OK/F/S` attribution child remains unauthorized until the separately"}
+{"type":"text","text":"running `1,998,848`-symbol mature cadence gate also passes. Strict receipt:"}
+{"type":"text","text":"`results/nncp_libnc_exact_midsegment32_65536_qm3_v1/strict_audit.json`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - Mature cadence crosses the first-half processing boundary"}
+{"type":"break"}
+{"type":"text","text":"The live `nncp_libnc_trainlen32_mature_1998848_qm2_v1` encoder loaded its"}
+{"type":"text","text":"third native block at `2026-08-09T04:04:45-04:00`. The read-only process"}
+{"type":"text","text":"descriptor moved from `1,998,848` to `2,998,272` physical input bytes, binding"}
+{"type":"text","text":"`1,499,136` of the frozen `1,998,848` big-endian U16 symbols as loaded. At"}
+{"type":"text","text":"that transition, the monotone on-disk candidate archive remained `1,097,728`"}
+{"type":"text","text":"bytes."}
+{"type":"break"}
+{"type":"text","text":"This is the first observation after the encoder finished processing the first"}
+{"type":"text","text":"two `499,712`-symbol blocks. It is still not an exact first-half payload:"}
+{"type":"text","text":"stdio may retain an unwritten tail, and the arithmetic stream is not"}
+{"type":"text","text":"terminated. The receipt-bound parent shadow totals `1,123,119` coder bytes"}
+{"type":"text","text":"over its first two blocks, but subtracting the live descriptor would produce"}
+{"type":"text","text":"an invalid `25,391`-byte gain claim because the counted objects and buffering"}
+{"type":"text","text":"boundaries differ. Only the terminal candidate archive may be compared with"}
+{"type":"text","text":"the `2,042,820`-byte native parent and the frozen `30,000` scientific or"}
+{"type":"text","text":"`33,050` package-aware gain thresholds. This boundary receives zero score and"}
+{"type":"text","text":"does not yet authorize `P/K/O/OK/F/S`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - SYMBIONT-16 terminal receipt retires layout crossing"}
+{"type":"break"}
+{"type":"text","text":"Candidate `nncp_symbiont16_p64_cmix21_qm0_v1` completed every frozen encode,"}
+{"type":"text","text":"repeat, and decode control on the exact `1,048,576`-symbol population. `I16`"}
+{"type":"text","text":"is `1,000,845` bytes (`7.635841369628906` bits/symbol), `P64` is `1,458,972`"}
+{"type":"text","text":"bytes (`11.131072998046875` bits/symbol), and `P64R` is `1,459,780` bytes"}
+{"type":"text","text":"(`11.137237548828125` bits/symbol). Every decoded layout exactly reproduced"}
+{"type":"text","text":"its `2,097,152`-byte serialized input. The second `P64` encode reproduced the"}
+{"type":"text","text":"same `1,458,972` bytes and SHA-256"}
+{"type":"text","text":"`d71caa89c87468efbb96e277344b2af48c11b06060c413dc6d28f9c0ebdb2d37`."}
+{"type":"break"}
+{"type":"text","text":"Thus the small `808`-byte alignment value is deterministic, but `P64` is"}
+{"type":"text","text":"`458,127` bytes worse than `I16` and `895,363` bytes above the largest whole"}
+{"type":"text","text":"archive allowed by the `4.30`-bits/symbol gate. Peak sampled single-process"}
+{"type":"text","text":"and process-tree RSS were `9,639,156` and `9,669,788` KiB, leaving only"}
+{"type":"text","text":"`126,469` and `95,837` KiB beneath the `9,765,625` KiB decimal limit. The"}
+{"type":"text","text":"guard returned zero without exceeding the limit; timing is diagnostic because"}
+{"type":"text","text":"the host was shared."}
+{"type":"break"}
+{"type":"field","key":"Terminal decision","space":" ","value":"retire NNCP-symbol byte-plane crossing, 64-symbol plane"}
+{"type":"text","text":"transposition, and this unchanged byte-native CMIX backend. Do not sweep"}
+{"type":"text","text":"endian order, block size, plane width, dictionary size, or backend. `TID`,"}
+{"type":"text","text":"`TEXP`, and all CMIX16 descendants are unauthorized. This exact negative"}
+{"type":"text","text":"receipt receives zero score and does not change the `109,389,323` forecast or"}
+{"type":"text","text":"the `4,389,323`-byte debt to `105,000,000`. Receipt:"}
+{"type":"text","text":"`results/nncp_symbiont16_p64_cmix21_qm0_v1/decision.json`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - Concurrent mature-midpoint and QM4 gates invalidated by ENOSPC"}
+{"type":"break"}
+{"type":"text","text":"Jobs `20260809T002749Z_e3dd8c43dc` and"}
+{"type":"text","text":"`20260809T055112Z_b3d4d1e586` both terminated with `OSError: [Errno 28] No"}
+{"type":"text","text":"space left on device`. Their guard writers could not emit terminal JSON, so"}
+{"type":"text","text":"the stale running receipts were reconciled to `cancelled` with reason"}
+{"type":"text","text":"`infrastructure_failure_enospc_no_terminal_receipt`. This is an infrastructure"}
+{"type":"text","text":"failure, not compression evidence for or against either mechanism."}
+{"type":"break"}
+{"type":"text","text":"The mature train-length-32 attempt left a monotone but unterminated"}
+{"type":"text","text":"`1,490,944`-byte archive with SHA-256"}
+{"type":"text","text":"`bca5a07758e08ff52bc7ac94e6466f97ce5146074bb4b974a9479442c2185792`."}
+{"type":"text","text":"It is below both frozen terminal ceilings, but arithmetic termination, final"}
+{"type":"text","text":"model updates, and framing are absent; it receives zero gain, score, forecast,"}
+{"type":"text","text":"or promotion credit. The exact-native `65,536`-symbol antecedent remains"}
+{"type":"text","text":"passed, while the `1,998,848`-symbol maturity antecedent remains unknown."}
+{"type":"break"}
+{"type":"field","key":"Disk recovery removed only closed regenerable scratch","space":" ","value":"completed"}
+{"type":"text","text":"`cmix-richhead` temporary toolchain/QM0 directories, plus the failed July 27"}
+{"type":"text","text":"article-order transfer work directories `cmix_lex_article_order_transfer_v1`"}
+{"type":"text","text":"and `_retry1`. Canonical receipts and the successful `_retry2` artifact remain"}
+{"type":"text","text":"intact. Available filesystem capacity rose to `13,214,461,952` bytes. Agent B"}
+{"type":"text","text":"may retry the unchanged mature gate after removing its partial output"}
+{"type":"text","text":"directory; Agent A retains ownership of any QM4 residual retry."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - Factor replay superseded by conditional MIDAS-G1024"}
+{"type":"break"}
+{"type":"text","text":"The unmaterialized `MIDAS-1024-1` factor-cache idea is superseded with zero"}
+{"type":"text","text":"evidence credit. Its `35,667,968`-byte factors can be multiplied once at the"}
+{"type":"text","text":"midpoint to form the ordinary output-head gradient, then accumulated directly"}
+{"type":"text","text":"into the existing output matrix. Retaining and replaying the factors would add"}
+{"type":"text","text":"an avoidable second projection on every later forward pass and introduce an"}
+{"type":"text","text":"arbitrary cache horizon."}
+{"type":"break"}
+{"type":"field","key":"Conditional descendant","space":" ","value":"`MIDAS-G1024`. It remains unauthorized until the"}
+{"type":"text","text":"exact native and mature cadence antecedents both pass and exact `O` establishes"}
+{"type":"text","text":"that output-projection-plus-bias adaptation retains enough of full `F`."}
+{"type":"text","text":"At each midpoint, form the exact causal gradient from all `32 x 32 = 1,024`"}
+{"type":"text","text":"decoded examples:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"G_W = mean_i((p_i - onehot(y_i)) outer h_i)"}
+{"type":"code","text":"G_b = mean_i(p_i - onehot(y_i))"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Update the existing output matrix and bias in place. LibNC disassembly shows"}
+{"type":"text","text":"that `gradient_clip=0.05` caps the L2 norm of each complete parameter gradient,"}
+{"type":"text","text":"not individual elements. Let `clip(g)=g*min(1,0.05/||g||_2)`. Replace Adam's"}
+{"type":"text","text":"dense elementwise midpoint state with one persistent second-moment scalar per"}
+{"type":"text","text":"tensor and one shared midpoint counter:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"t   <- t + 1"}
+{"type":"code","text":"g_W <- clip(G_W)"}
+{"type":"code","text":"g_b <- clip(G_b)"}
+{"type":"code","text":"v_W <- beta2 * v_W + (1 - beta2) * mean(g_W ** 2)"}
+{"type":"code","text":"v_b <- beta2 * v_b + (1 - beta2) * mean(g_b ** 2)"}
+{"type":"code","text":"W   <- W - lr * g_W / (sqrt(v_W / (1 - beta2 ** t)) + epsilon)"}
+{"type":"code","text":"b   <- b - lr * g_b / (sqrt(v_b / (1 - beta2 ** t)) + epsilon)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Use the parent's fixed `beta2=0.9999`, epsilon `1e-8`, learning-rate"}
+{"type":"text","text":"coordinate, and L2 cap. `beta1=0` requires no scalar first moment. The ordinary"}
+{"type":"text","text":"full parent Adam update still occurs after state 63; its persistent surfaces"}
+{"type":"text","text":"and step counter are not advanced by the compact midpoint update. The midpoint"}
+{"type":"text","text":"mechanism therefore adds two scalar moments and one integer counter, no archive"}
+{"type":"text","text":"data, and no forward-time expert. A full float32 `G_W` temporary is"}
+{"type":"text","text":"`67,141,632` bytes;"}
+{"type":"text","text":"the first-half hidden population is `4,194,304` bytes, keeping the intended"}
+{"type":"text","text":"increment below `128 MiB` before allocator overhead. Actual process-tree RSS"}
+{"type":"text","text":"controls eligibility."}
+{"type":"break"}
+{"type":"text","text":"If authorized, compare parent `P`, exact head-Adam `O`, full teacher `F`,"}
+{"type":"text","text":"scalar-RMS `MIDAS-G1024`, and an identical-capacity control whose first-half"}
+{"type":"text","text":"truths are cyclically shifted by one position within each stream. Require"}
+{"type":"text","text":"exact arithmetic decode, deterministic repeat, every chronological third"}
+{"type":"text","text":"positive, the shifted control materially worse, at least `80%` of `F`'s"}
+{"type":"text","text":"actual gain, at most `128 MiB` added resident memory, and at most `15%` added"}
+{"type":"text","text":"parent runtime. Do not sweep normalization, optimizer constants, split,"}
+{"type":"text","text":"parameter group, or shifted control around a miss."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - MIDAS-G1024 LibNC ownership contract audited"}
+{"type":"break"}
+{"type":"text","text":"Read-only audit of the receipt-bound `libnc.so` and `libnc.h` establishes a"}
+{"type":"text","text":"safe native implementation path if the antecedent gates authorize it."}
+{"type":"text","text":"`nc_dup_tensor()` is not a copy: disassembly shows it increments the reference"}
+{"type":"text","text":"count and returns the identical tensor pointer. Calling `nc_set_param()` on"}
+{"type":"text","text":"such a duplicate would mutate the parent parameter graph and is forbidden."}
+{"type":"break"}
+{"type":"text","text":"The midpoint head-gradient helper must instead:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"retain the first-half final hidden tensors before `embed_out`;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"detach copied hidden values without releasing the deep key/value graph;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"allocate distinct tensors with `nc_new_tensor_from_tensor()`, populate them"}
+{"type":"text","text":"   with `nc_tensor_copy()`, and attach custom gradient tags only to those"}
+{"type":"text","text":"   temporary `embed_out` and `out_bias` copies;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"recompute the head softmax/loss on the exact `1,024` first-half examples;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"capture the two gradients through a custom `nc_backward()` callback;"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"apply scalar-RMS updates to the original head using tensor operations and"}
+{"type":"text","text":"   `nc_tensor_convert()` while leaving its parent Adam objects attached; and"}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"free only the temporary head graph, preserving the original first-half"}
+{"type":"text","text":"   hidden/key/value graph for the exact second-half loss and segment-end full"}
+{"type":"text","text":"   update."}
+{"type":"break"}
+{"type":"text","text":"`nc_new_tensor_from_tensor()` allocates a distinct same-shaped tensor with no"}
+{"type":"text","text":"graph node; `nc_set_param()` asserts that no node already exists."}
+{"type":"text","text":"`nc_stop_grad()` consumes its input and may remove a graph in place when the"}
+{"type":"text","text":"reference count is one, so it may be used only on a deliberately retained"}
+{"type":"text","text":"copy, never directly on a parent parameter or sole deep-state reference."}
+{"type":"break"}
+{"type":"text","text":"The shifted control changes only the temporary head-loss targets by a"}
+{"type":"text","text":"one-position cyclic shift within each stream. Coded truths, parent forward"}
+{"type":"text","text":"probabilities, persistent deep memory, update capacity, and execution order"}
+{"type":"field","key":"remain matched. Mandatory integrity assertions are unchanged","space":" ","value":"`K=P`,"}
+{"type":"text","text":"`O=OK`, parent Adam state survives bit-identically outside intended updates,"}
+{"type":"text","text":"and arithmetic encode/decode reproduce the same exact symbol stream."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - Archive-neutral NNCP block observer specified"}
+{"type":"break"}
+{"type":"text","text":"The mature qm2 driver decides only the terminal total; live file sizes cannot"}
+{"type":"text","text":"establish chronological marginal gains. The receipt-bound arithmetic coder"}
+{"type":"text","text":"already exposes every required state field in `PutBitState`: `range`, `low`,"}
+{"type":"text","text":"pending `current_byte`/`n_bytes`, buffered `idx`, flushed `byte_count`, and the"}
+{"type":"text","text":"arithmetic buffer itself. Its existing `put_bit_get_bit_count()` is explicitly"}
+{"type":"text","text":"approximate and should not be promoted as exact block evidence."}
+{"type":"break"}
+{"type":"text","text":"For a positive maturity result, the repeated decodable confirmation may add an"}
+{"type":"text","text":"archive-neutral observer after each native `process_block()`:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"copy the `PutBitState` structure;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"allocate a separate same-sized arithmetic buffer and copy the live buffered"}
+{"type":"text","text":"   bytes through `idx`;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"replace the copied state's write callback with a count-only sink;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"invoke `put_bit_flush()` on only the copied state; and"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"record original symbol boundary, exact hypothetical terminated arithmetic"}
+{"type":"text","text":"   bits, model step, and learning-rate coordinate."}
+{"type":"break"}
+{"type":"text","text":"The live coder, live buffer, output file, model state, and probability"}
+{"type":"text","text":"trajectory remain untouched. Add the fixed header byte count separately."}
+{"type":"text","text":"Run the same observer on the faithful and candidate schedules over the exact"}
+{"type":"text","text":"same continuous symbol population. Cumulative candidate-minus-parent gains at"}
+{"type":"text","text":"matched boundaries provide chronological evidence; differences of cumulative"}
+{"type":"text","text":"gains provide marginal block evidence. Each intermediate boundary includes"}
+{"type":"text","text":"its own finite termination cost and is therefore a terminated-prefix measure,"}
+{"type":"text","text":"not an additive independently reset block stream. The final boundary must"}
+{"type":"text","text":"equal the actual terminated archive arithmetic count, and an observer-enabled"}
+{"type":"text","text":"repeat must reproduce the observer-disabled archive byte-for-byte."}
+{"type":"break"}
+{"type":"text","text":"Physical-byte correction from direct `arith.c` inspection: `put_bit_flush()`"}
+{"type":"text","text":"returns the minimum number of bits sufficient for decoding, while the counted"}
+{"type":"text","text":"archive stores every final byte delivered to the write callback. These values"}
+{"type":"text","text":"can differ by the unused tail bits of the last byte. The cloned observer must"}
+{"type":"text","text":"therefore record both (a) the return value from `put_bit_flush()` and (b) the"}
+{"type":"text","text":"cloned state's `byte_count` after flushing. Chronological promotion and archive"}
+{"type":"text","text":"equality use physical arithmetic bytes from (b), plus the fixed header bytes;"}
+{"type":"text","text":"(a) is diagnostic only. At the final boundary, cloned physical bytes must"}
+{"type":"text","text":"equal the live archive's arithmetic-byte extent exactly. Comparing rounded or"}
+{"type":"text","text":"fractional minimum-bit counts to file size would be an accounting error."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - Native midpoint attribution byte gates frozen"}
+{"type":"break"}
+{"type":"text","text":"The strict exact-native population binds parent `P=44,786` bytes and full"}
+{"type":"text","text":"midpoint teacher `F=41,564` bytes, hence `G_F=3,222` actual bytes. If the"}
+{"type":"text","text":"mature cadence antecedent passes, the single `P/K/O/OK/F/S` attribution gate"}
+{"type":"text","text":"uses these fixed whole-archive thresholds:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"required O retention        ceil(0.80 * 3,222) = 2,578 bytes"}
+{"type":"code","text":"largest passing O archive   44,786 - 2,578      = 42,208 bytes"}
+{"type":"code","text":"minimum aligned-vs-S margin ceil(0.10 * 3,222) =   323 bytes"}
+{"type":"code","text":"incremental source package                           <= 65,536 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"`K` must be byte-identical to `P`; `OK` must be byte-identical to `O`."}
+{"type":"text","text":"The archive-neutral block observer must show positive `O` gain at every"}
+{"type":"text","text":"chronological boundary and at least `80%` of `F`'s gain on every matched"}
+{"type":"text","text":"chronological split. The shifted-truth `S` control uses identical update"}
+{"type":"text","text":"capacity and must trail aligned `O` by at least `323` terminal bytes. All arms"}
+{"type":"text","text":"must independently decode the exact symbol population, reproduce the expected"}
+{"type":"text","text":"raw prefix through the official inverse, and repeat byte-identically."}
+{"type":"break"}
+{"type":"text","text":"These are attribution thresholds, not Hutter score credit. `O` passing only"}
+{"type":"text","text":"authorizes the predeclared scalar-state `MIDAS-G1024` approximation. That"}
+{"type":"text","text":"compact descendant separately retains the existing `80%` gain, `128 MiB`"}
+{"type":"text","text":"incremental RSS, `15%` runtime, shifted-control, exact decode, and deterministic"}
+{"type":"text","text":"repeat conditions."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - Native source audit limits mature train-length inheritance"}
+{"type":"break"}
+{"type":"text","text":"Read-only inspection of the receipt-bound NNCP source establishes that the"}
+{"type":"text","text":"active `train_len=32` surrogate is not merely the exact 64-symbol model with"}
+{"type":"text","text":"one extra optimizer call. `process_block()` sets `n_states` from `seg_len`,"}
+{"type":"text","text":"evaluates and differentiates one complete `n_states` population, calls the"}
+{"type":"text","text":"optimizer, then advances the transformer memory by `train_len`. Consequently,"}
+{"type":"text","text":"changing the native option from 64 to 32 jointly changes graph length,"}
+{"type":"text","text":"attention/memory advancement, and update cadence. The arithmetic predictions"}
+{"type":"text","text":"and learned trajectory all change together."}
+{"type":"break"}
+{"type":"text","text":"The mature run also exercises a mechanism absent from the finite 65,536-symbol"}
+{"type":"text","text":"exact gate. The `enwik9` profile sets `retrain_period=1`; after `process_block()`"}
+{"type":"text","text":"codes a nonterminal native block, `encode_file()` calls `retrain_block()` over"}
+{"type":"text","text":"the decoder-visible retrain buffer before reading the next block. That pass"}
+{"type":"text","text":"uses the same configured `seg_len`, performs full evaluate/gradient/update"}
+{"type":"text","text":"cycles, and maintains a separate retrain learning-rate step. The live retry's"}
+{"type":"text","text":"stable `573,440`-byte descriptor, unchanged `999,424`-physical-byte input"}
+{"type":"text","text":"position, and RSS rise from about `4.70` to `5.69` GB identify this post-block"}
+{"type":"text","text":"retraining phase; they do not establish a terminated block payload. The"}
+{"type":"text","text":"65,536-symbol q3 population reaches end-of-file after its sole block and skips"}
+{"type":"text","text":"this path entirely."}
+{"type":"break"}
+{"type":"text","text":"This gives the terminal mature result a strict interpretation. A pass at"}
+{"type":"text","text":"`30,000` actual bytes proves only that the native 32-symbol realization remains"}
+{"type":"text","text":"useful at the frozen population. A pass at the separately frozen `33,050`"}
+{"type":"text","text":"package-aware gate establishes target-scale authorization under its stated"}
+{"type":"text","text":"normalization. Neither result transfers archive bytes to the exact"}
+{"type":"text","text":"segment-64 midpoint candidate. Only the already frozen `P/K/O/OK/F/S`"}
+{"type":"text","text":"same-object attribution can identify which portion belongs to midpoint state"}
+{"type":"text","text":"refresh, output-head adaptation, deep adaptation, or generic extra optimizer"}
+{"type":"text","text":"capacity. This audit receives zero score credit and does not alter the active"}
+{"type":"text","text":"job or either threshold."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - Exact output-head attribution maps to LibNC optimizer semantics"}
+{"type":"break"}
+{"type":"text","text":"Read-only source and binary inspection resolves the native implementation"}
+{"type":"text","text":"contract for conditional arm `O`. The transformer computes its symbol logits"}
+{"type":"text","text":"only after the final hidden state, through `embed_out` and `out_bias`; neither"}
+{"type":"text","text":"parameter feeds attention keys, values, persistent memory, or later hidden"}
+{"type":"text","text":"states. LibNC invokes `sgd_opt_update_var()` from the backward callback only"}
+{"type":"text","text":"for parameter variables reached by the current graph. The subsequent"}
+{"type":"text","text":"`nc_sgd_opt_update()` advances the optimizer's shared step and bias-correction"}
+{"type":"text","text":"coordinate. Thus a detached-hidden helper graph containing only the real"}
+{"type":"text","text":"`embed_out`, `out_bias`, softmax, and first-half truth loss performs an exact"}
+{"type":"text","text":"head-only midpoint Adam update while retaining the same extra global optimizer"}
+{"type":"text","text":"step as full arm `F`; it does not silently update deep parameters."}
+{"type":"break"}
+{"type":"text","text":"Arm `O` must preserve the original first-half transformer graph while the"}
+{"type":"text","text":"detached head helper backpropagates, then code states 32--63 using the updated"}
+{"type":"text","text":"head and the unchanged first-half keys/values. Arm `OK` discards and rebuilds"}
+{"type":"text","text":"states 0--31 after the same head update. Because the head is downstream of all"}
+{"type":"text","text":"hidden and key/value state, the rebuilt transformer state is identical to the"}
+{"type":"text","text":"preserved state; `O` and `OK` must therefore produce byte-identical archives"}
+{"type":"text","text":"and model trajectories. Any divergence is an implementation failure, not a"}
+{"type":"text","text":"new compression effect. Similarly, `K` must be identical to `P` when it"}
+{"type":"text","text":"performs the same discard/rebuild without an optimizer update."}
+{"type":"break"}
+{"type":"text","text":"The helper must copy final hidden values into distinct no-graph tensors; a"}
+{"type":"text","text":"LibNC tensor duplication only increments a reference and does not detach."}
+{"type":"text","text":"Backward must still use the real head parameters so their existing Adam"}
+{"type":"text","text":"moments advance, followed by exactly one global optimizer-step advance. This"}
+{"type":"text","text":"is a frozen implementation invariant for `P/K/O/OK/F/S`, receives zero score"}
+{"type":"text","text":"credit, and remains unauthorized until the mature antecedent passes."}
+{"type":"break"}

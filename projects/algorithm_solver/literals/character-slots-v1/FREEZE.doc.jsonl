@@ -1,0 +1,142 @@
+{"type":"document","version":1,"sha256":"0baea6a45542103539e3215112f3138c8721f27807c481a247015467deac85b4","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Coverage-constrained character-slot selection"}
+{"type":"break"}
+{"type":"text","text":"Board24, goal2a. Existing256-entry searches fix96single-character entries. Item3"}
+{"type":"text","text":"removed seven characters absent from fit and lost three validation programs."}
+{"type":"field","key":"Test a different constraint relaxation","space":" ","value":"let selected shared literals replace"}
+{"type":"text","text":"some fit-OBSERVED character entries, while exact flow constraints retain complete"}
+{"type":"text","text":"fit coverage. Reserve ALL fit-unseen fallback characters. This avoids repeating"}
+{"type":"text","text":"that particular unseen-character omission, but unseen validation contexts can"}
+{"type":"text","text":"still become unencodable. Failures remain failures, without repair or escape."}
+{"type":"break"}
+{"type":"text","text":"M1 limits total literal entries, not mandatory alphabet size. This remains the"}
+{"type":"field","key":"canonical flat exact-string codec","space":" ","value":"all source bytes are literal concatenations,"}
+{"type":"text","text":"all selections charged, no substitutions or new decoder. It changes a search"}
+{"type":"text","text":"constraint, not M1 thresholds or protected-data authority."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed inputs and matched arms"}
+{"type":"break"}
+{"type":"text","text":"Use item13 scope_joint256's exact selected300fit/100consumed-validation sources"}
+{"type":"text","text":"and dictionary. Only fit sources enter pools, character policy or search. The"}
+{"type":"text","text":"seed was selected using development validation; this is adaptive development,"}
+{"type":"text","text":"not independent confirmation. Final held-out100/protected66 stay closed. No"}
+{"type":"text","text":"corpus cost/character probe preceded this freeze; four synthetic tests and"}
+{"type":"text","text":"40exhaustive tiny mixed-character/string cases exercised the new model."}
+{"type":"break"}
+{"type":"text","text":"Three arms, all256entries/eight-bit payload:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"seed: pinned dictionary, no fitting;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"fixed96: all96characters fixed, free up to48learned entries per repair;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"optional: free up to8currently selected fit-observed characters, plus enough"}
+{"type":"text","text":"  learned entries to free48total (limited by available entries)."}
+{"type":"break"}
+{"type":"text","text":"Optional chooses up to4characters by lowest current canonical character-use count,"}
+{"type":"text","text":"then codepoint; the remainder are sampled from other eligible current characters."}
+{"type":"text","text":"A character absent from ALL fit text is never removed. Previously removed observed"}
+{"type":"text","text":"characters remain candidates for reintroduction. This is a fit-only policy."}
+{"type":"text","text":"Report both total character entries and reserved/unreserved counts, without"}
+{"type":"text","text":"publishing the actual private codebooks. No source or naming adaptation."}
+{"type":"break"}
+{"type":"text","text":"Both searched arms use seed24, the same fixed fit pool/ranking and the same12repair"}
+{"type":"text","text":"calls, at most120solver seconds per call and1800-second phase guard. Pool/model"}
+{"type":"text","text":"construction and exact rescoring count toward measured phase time; a final call"}
+{"type":"text","text":"can cross the phase guard. Offer freed entries plus top3000and up to1000seeded-"}
+{"type":"text","text":"random pool words (sample up to3000then filter). Optional additionally offers all"}
+{"type":"text","text":"nonfixed fit-observed single characters. Every learned pool word is2–64bytes,"}
+{"type":"text","text":"witnessed by at least two distinct fit owners, excluding all complete sources/"}
+{"type":"text","text":"solve definitions/bodies. Rank overlapping occurrences×(length−1), then string."}
+{"type":"text","text":"Seeded legacy entries retain pinned provenance. Full capacity is256−len(fixed),"}
+{"type":"text","text":"including unused slots. Candidate trajectories may diverge after accepted moves."}
+{"type":"break"}
+{"type":"field","key":"No ordinary polish","space":" ","value":"its mandatory-fallback assumptions would undo the tested"}
+{"type":"text","text":"constraint change. Neither arm receives extra search after its cap. This compares"}
+{"type":"text","text":"matched bounded procedures, not global dictionary optima or identical wall time."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact coverage model and acceptance"}
+{"type":"break"}
+{"type":"text","text":"One source-to-sink occurrence-flow DAG per fit program. Include an edge ONLY when"}
+{"type":"text","text":"its exact substring is in fixed entries or optional candidates, INCLUDING length1."}
+{"type":"text","text":"There is NO unconditional character arc. Fixed entries need no activation variable;"}
+{"type":"text","text":"each candidate has one binary activation shared across all occurrences, with flow"}
+{"type":"text","text":"on its edges bounded by that activation. Sum activations<=remaining capacity."}
+{"type":"text","text":"Every edge costs one selection; minimize total flow cost over all300programs."}
+{"type":"field","key":"Continuous path flows plus binary dictionary choices suffice","space":" ","value":"once the dictionary"}
+{"type":"text","text":"is fixed, an integral shortest path exists and is no worse than a feasible flow."}
+{"type":"text","text":"Missing coverage makes the model infeasible, not an implicit fallback channel."}
+{"type":"break"}
+{"type":"text","text":"Independently re-encode every feasible dictionary using canonical literals.py DP;"}
+{"type":"text","text":"missing coverage fails the run. Require exact total<=solver objective+1e-6, with"}
+{"type":"text","text":"absolute equality within1e-6 at status0. Accept only strictly fewer total fit"}
+{"type":"text","text":"selections, legal capacity, reserved-character retention and clean body audits."}
+{"type":"text","text":"Order dictionary IDs by retained original alphabet order, then sorted learned"}
+{"type":"text","text":"strings. No acceptance by a partial-covered total, byte-only gain or character"}
+{"type":"text","text":"fraction. Time-limited feasible results are candidates, not certificates."}
+{"type":"break"}
+{"type":"text","text":"Write each accepted dictionary before its live move receipt. Record solver status,"}
+{"type":"text","text":"objective/gap/bound, exact cost, capacity, freed character/learned counts, current"}
+{"type":"text","text":"character/learned entry counts, pool/source/dictionary hashes and measured time."}
+{"type":"text","text":"Raw strings stay private. A zero or negative solver bound does not create an"}
+{"type":"text","text":"independent optimality claim. Retain nonimproving and time-limited attempts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Seals, qualification and costs"}
+{"type":"break"}
+{"type":"text","text":"Both fitted dictionaries seal BEFORE loading validation values. No validation"}
+{"type":"text","text":"repair, refit or conditional fallback. Decode every encodable packet and retain"}
+{"type":"text","text":"all400IDs. An unencodable program is a regression and blocks readiness; cost"}
+{"type":"text","text":"summaries over encodable rows are explicitly partial, and no full-cohort gain is"}
+{"type":"text","text":"claimed from them. Final whole-source/body audit includes both splits."}
+{"type":"break"}
+{"type":"text","text":"Source qualification is reused by exact hash from item15's independently frozen"}
+{"type":"text","text":"seed_fixed_seed receipt, which passes all400sources. Those sources are identical"}
+{"type":"text","text":"to item13's selected source files. No new case execution is claimed. Item23's"}
+{"type":"text","text":"retained exit137 failure on one unchanged seed source remains historical evidence"}
+{"type":"text","text":"of execution sensitivity; item15 started before that outcome and was not its retry."}
+{"type":"text","text":"This stage tests exact reconstruction, not new runtime qualification."}
+{"type":"break"}
+{"type":"field","key":"Report both splits","space":" ","value":"coverage/failure IDs, total/median/p90/p95/worst selections and"}
+{"type":"text","text":"actions,<=32/96, character counts/fraction, source bytes, entry counts, paired"}
+{"type":"text","text":"better/same/worse, raw and decoder-source-inclusive packages, payload/framing/"}
+{"type":"text","text":"padding and per-program costs. One Finish per encoded program, all dictionary"}
+{"type":"text","text":"entries and41-byte packet headers charged. Report one-program and amortized costs."}
+{"type":"text","text":"Offline code/parser inventory is separate; complete installed runtime footprint is"}
+{"type":"text","text":"unmeasured. Qualification reuse, fit/validation seals and packet hashes are explicit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions and decisions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A1: seed reproduces pinned fit/validation counts, both searched arms retain300fit"}
+{"type":"text","text":"  coverage and do not worsen the total fit cost."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A2: optional's final accepted dictionary has fewer than96character entries."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A3: optional has fewer fit selections than fixed96."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A4: optional preserves100/100validation coverage despite changed context coverage."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A5: optional has fewer validation actions than fixed96, with full coverage in both."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A6: optional does not pass every incremental successor condition below."}
+{"type":"break"}
+{"type":"text","text":"Readiness versus originalR/L-R256 is unchanged:100validation decoded with reused"}
+{"type":"text","text":"source qualification, clean audits,>=5%fewer actions, strictly lower action median/"}
+{"type":"text","text":"p90,>=60better/<=25worse, nonincreasing character fraction, rawpackage<=105%."}
+{"type":"text","text":"Also require all300fit sources decoded. Candidate promotion is restricted to"}
+{"type":"text","text":"optional, and additionally requires incremental success against BOTH seed and"}
+{"type":"field","key":"fixed96","space":" ","value":"strictly fewer validation actions, no higher median/p90/character fraction,"}
+{"type":"text","text":"<=25worse, package<=105%, full coverage/qualification and clean audits. Report every"}
+{"type":"text","text":"failed predicate, all paired effects and weak readiness separately. No complete-"}
+{"type":"text","text":"cohort total comparison is valid with missing coverage. No M1 qualification,"}
+{"type":"text","text":"confirmation, human fluency or autonomous-solving claim follows from this run."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Runtime, checks and boundaries"}
+{"type":"break"}
+{"type":"text","text":"Two search processes on cores0–3/4–7, after item15 releases those cores. Pinned"}
+{"type":"text","text":"Python3.14.4/NumPy2.4.4/SciPy1.18.1 and HiGHS binary; exact interpreter/version"}
+{"type":"text","text":"checks. OMP/OPENBLAS2, four-core affinity per solver,8GiBaddress-space per process,"}
+{"type":"text","text":"2400-second overall cap,PYTHONHASHSEED0. No GPU/model or sandbox campaign."}
+{"type":"break"}
+{"type":"field","key":"Four tests pass","space":" ","value":"missing characters are not free; a multi-character literal can"}
+{"type":"text","text":"cover an omitted character;40tiny mixed-entry problems match exhaustive optima/"}
+{"type":"text","text":"infeasibility; reserved-unseen retention and matched48slot freeing. Compile/import/"}
+{"type":"text","text":"help and code/runtime hash checks precede launch. Freeze/code/contract pushed,"}
+{"type":"text","text":"then Claude review or PLAN30-minute timeout before measurement. Reporting is"}
+{"type":"text","text":"separate and rerunnable without fitting again."}
+{"type":"break"}
+{"type":"text","text":"Component intent and canonical/production boundaries preserved. No source or"}
+{"type":"text","text":"private codebook publication, ledger/catalog/claim writes, training, protected"}
+{"type":"text","text":"opening, BITS deployment, human study or M1 change. Any selected candidate still"}
+{"type":"text","text":"needs separately frozen owner-approved confirmation."}

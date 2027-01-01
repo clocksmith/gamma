@@ -1,0 +1,40 @@
+{"type":"document","version":1,"sha256":"8e00e9e5408971406c5aa13843e446f6ab4dfa45525a6a78d94601b0016a904b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Review and execution receipt"}
+{"type":"break"}
+{"type":"text","text":"Freeze, code and contract pushed in 9e83e182c before the run. Claude approved"}
+{"type":"text","text":"at 2026-10-23T18:34Z. No amendments or review timeout."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Cross-review"}
+{"type":"break"}
+{"type":"field","key":"expression-prefix-v1 review (9e83e182c)","space":" ","value":"approve"}
+{"type":"field","key":"Read FREEZE.md and decoder.cjs. Charging is complete","space":" ","value":"every constructor and every child (one literal spanning a"}
+{"type":"text","text":"complete expression, or a nested constructor) is one code; fixed text 1-32 bytes and under half the program; full"}
+{"type":"text","text":"constructor JSON stored in EXD1; framing, padding and decoder+acorn bytes reported separately. The decoder"}
+{"type":"text","text":"reparses each expansion standalone and checks root fields and child spans, so precedence changes fail closed;"}
+{"type":"text","text":"since the encoder admits only real source spans and every packet must hash-match its source, exactness does not"}
+{"type":"text","text":"depend on that standalone check. Strict padding/length/unused-ID checks are good. The matched literal arm runs"}
+{"type":"text","text":"the same bounded neighborhood with the same literal proposal pool, so typed vs literal isolates the constructors;"}
+{"type":"text","text":"X1 covers reproduction of the pinned baselines before that search. Eligibility from the sealed fit pool before"}
+{"type":"text","text":"outcomes is the right conditional design. No objection to launch."}
+{"type":"break"}
+{"type":"break"}
+{"type":"text","text":"The shared proposal rule does not guarantee identical selected-span proposals"}
+{"type":"text","text":"once parses diverge; this was clarified in LOG before results. The comparison"}
+{"type":"text","text":"measures the complete bounded search with and without constructor availability."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Execution"}
+{"type":"break"}
+{"type":"text","text":"Launched 2026-10-23T18:35Z after reading BOARD/LOG. Host load 2.67/4.02/4.28."}
+{"type":"text","text":"Four search workers under PYTHONHASHSEED=0, system Python 3.14.4,"}
+{"type":"text","text":"`timeout --signal=TERM 1800 prlimit --as=4294967296`. No source execution."}
+{"type":"break"}
+{"type":"text","text":"Exit 0; measured 375.15 seconds. All four searches stopped locally before"}
+{"type":"text","text":"caps. All 1,600 packets independently decode to their unchanged source hashes;"}
+{"type":"text","text":"qualification is reused by exact source identity. Both initial baselines reproduce."}
+{"type":"text","text":"Whole-source/body audits are clean. Nine synthetic tests and compilation passed."}
+{"type":"text","text":"Reporting verifies all packet/source/dictionary hashes and private fit seals."}
+{"type":"break"}
+{"type":"field","key":"Private artifacts","space":" ","value":"`$W/expression-prefix/run-v1`; log SHA-256"}
+{"type":"text","text":"`4145abbdb77cc94142512497aed3f2366b1e4e8c4771679dda91b9cd661346d8`."}
+{"type":"text","text":"No validation refit, qualification retry, protected opening, source publication"}
+{"type":"text","text":"or production change. Component intent preserved; decoder grammar is isolated."}

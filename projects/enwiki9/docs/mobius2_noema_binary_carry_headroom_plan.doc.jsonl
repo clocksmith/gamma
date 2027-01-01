@@ -1,0 +1,171 @@
+{"type":"document","version":1,"sha256":"fd1cf41c7f7c8178c101afc9166b97c151508eaffe78b9797e0f292c7b83ed2c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"MOBIUS-2 NOEMA binary-carry hierarchy headroom QH0"}
+{"type":"break"}
+{"type":"field","key":"Date","space":" ","value":"2026-08-01"}
+{"type":"break"}
+{"type":"field","key":"Proposal","space":" ","value":"`mobius2_noema_binary_carry_headroom_v1`"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`mobius2_noema_binary_carry_headroom_qh0_v1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Claim boundary"}
+{"type":"break"}
+{"type":"text","text":"This is the prerequisite hierarchy-headroom certificate required by"}
+{"type":"text","text":"`docs/mobius2_architecture.md`. It is not the complete NOEMA Q0, a deterministic"}
+{"type":"text","text":"integer decoder, a native Gamma integration, a distant-population result, a"}
+{"type":"text","text":"forecast update, or a score claim. Its only question is whether recursively"}
+{"type":"text","text":"summarized causal state contains target-scale endpoint428 residual information"}
+{"type":"text","text":"that is absent from a matched flat recurrent state."}
+{"type":"break"}
+{"type":"text","text":"The terminal explicit-lag model used bytes at lags `1/2/4/8/16/32/64` directly."}
+{"type":"text","text":"This candidate never queries those coordinates. The terminal CHIRON/JANUS model"}
+{"type":"text","text":"used a two-layer GRU over each 256-byte patch. This candidate instead represents"}
+{"type":"text","text":"the decoded prefix as a binary carry tree and reuses one merge cell at every"}
+{"type":"text","text":"tree level."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Bound population"}
+{"type":"break"}
+{"type":"text","text":"Use the receipt-bound opening-1M artifacts:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exact endpoint428 P1 trace and parent archive."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exact WRT store and raw inverse."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exact page map."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Official dictionary and inverse backend."}
+{"type":"break"}
+{"type":"text","text":"Split the 171 complete pages chronologically by page count:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"development          first 3/5"}
+{"type":"code","text":"selection            next 1/5"}
+{"type":"code","text":"sealed_confirmation  final 1/5"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Each page is divided from its WRT start into complete 128-byte patches. The"}
+{"type":"text","text":"model resets at every patch. Incomplete page tails and bytes outside complete"}
+{"type":"text","text":"pages retain the parent P1 exactly. Model weights are fit only on development"}
+{"type":"text","text":"patches. Selection chooses one of eight frozen epoch checkpoints. Sealed"}
+{"type":"text","text":"confirmation is read only after that checkpoint has been selected."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen model package"}
+{"type":"break"}
+{"type":"text","text":"Both learned controls have exactly the same tensor shapes:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"byte embedding       257 x 32"}
+{"type":"code","text":"leaf projection       32 -> 48"}
+{"type":"code","text":"level embedding        7 x 8"}
+{"type":"code","text":"shared GRUCell         input 56, hidden 48"}
+{"type":"code","text":"node readout            48 -> 255"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The optimizer is AdamW with learning rate `0.002`, weight decay `0.000001`,"}
+{"type":"text","text":"gradient norm clipping at `1.0`, batch size `16`, eight epochs, and seed `428`."}
+{"type":"text","text":"The training objective is truth-bit binary cross entropy after adding the"}
+{"type":"text","text":"candidate residual to the exact parent logit. Equal selection payloads choose"}
+{"type":"text","text":"the earlier epoch."}
+{"type":"break"}
+{"type":"text","text":"Each selected model is symmetrically quantized to signed int8 per tensor, with"}
+{"type":"text","text":"one little-endian float32 scale per tensor. The oracle reloads the dequantized"}
+{"type":"text","text":"float32 tensors before producing probabilities. Canonical tensor serialization"}
+{"type":"text","text":"uses sorted ASCII tensor names and fixed little-endian dimensions and scales."}
+{"type":"text","text":"Two complete fits must produce identical model bytes, adjusted P1 rows, payload"}
+{"type":"text","text":"bytes, selection histories, and selected epochs."}
+{"type":"break"}
+{"type":"text","text":"The matched package charge is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"max(zlib9(N1 model), zlib9(N2 model))"}
+{"type":"code","text":"+ 65,536-byte decoder allowance"}
+{"type":"code","text":"+ 32-byte framing allowance"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The complete charge must not exceed 131,072 bytes. Charging the maximum to both"}
+{"type":"text","text":"models prevents compressed-parameter noise from deciding the architectural"}
+{"type":"text","text":"control."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Controls"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"N0: exact parent replay"}
+{"type":"break"}
+{"type":"text","text":"Range-encode the complete WRT truth stream from the exact P1 trace. The result"}
+{"type":"text","text":"must be byte-identical to the arithmetic payload in the receipt-bound archive."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"N1: matched flat recurrent state"}
+{"type":"break"}
+{"type":"text","text":"Before each byte, predict from one 48-wide state. After decoding the byte,"}
+{"type":"text","text":"project its embedding and update the state with the shared GRUCell using level"}
+{"type":"text","text":"embedding zero. Reset the state at each 128-byte patch. The unused level"}
+{"type":"text","text":"embeddings remain in the transmitted package so N1 and N2 have identical"}
+{"type":"text","text":"tensor shapes."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"N2/NM: recursive binary-carry hierarchy, memory disabled"}
+{"type":"break"}
+{"type":"text","text":"Before each byte, sum the occupied tree states and divide by the square root of"}
+{"type":"text","text":"the occupied-state count. The node readout maps that aggregate to 255 binary"}
+{"type":"text","text":"prefix residuals."}
+{"type":"break"}
+{"type":"text","text":"After decoding a byte:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Project its embedding to a 48-wide leaf summary."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"If level zero is vacant, store the summary there."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Otherwise merge its older left summary and the newer right summary with the"}
+{"type":"text","text":"   one shared cell:"}
+{"type":"break"}
+{"type":"startCode","indent":"   ","marker":"```","language":"text"}
+{"type":"code","text":"   merged = GRUCell(concat(right, level_embedding[level]), left)"}
+{"type":"endCode","marker":"   ```"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Clear that level and carry the merged state upward until a vacant level is"}
+{"type":"text","text":"   found."}
+{"type":"break"}
+{"type":"text","text":"Seven merge-level embeddings cover the complete 128-byte patch. Surprise"}
+{"type":"text","text":"memory is disabled, so this control is both N2 and the required NM ablation."}
+{"type":"text","text":"A headroom miss cannot be rescued by adding surprise memory."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"NS: page-rotated summary-state control"}
+{"type":"break"}
+{"type":"text","text":"Run the frozen N2 model normally and retain its pre-readout aggregate state for"}
+{"type":"text","text":"every modeled byte. Within each chronological split, cyclically rotate source"}
+{"type":"text","text":"page identity by one. Preserve byte offset inside a patch and map patch index"}
+{"type":"text","text":"modulo the source page's patch count. Apply N2's unchanged readout to those"}
+{"type":"text","text":"rotated states. NS is a specificity null only and is not a decoder candidate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact accounting and proof"}
+{"type":"break"}
+{"type":"text","text":"Construct and terminate actual range-coded payloads for N0, N1, N2, and NS."}
+{"type":"text","text":"Also construct terminated development, selection, and sealed substreams from"}
+{"type":"text","text":"their modeled patches. Normalize each split by the exact raw bytes occupied by"}
+{"type":"text","text":"its page-map records, conservatively including the raw equivalents of ignored"}
+{"type":"text","text":"patch tails."}
+{"type":"break"}
+{"type":"text","text":"The full N2 payload must decode to the exact WRT truth. Rebuild the five-byte"}
+{"type":"text","text":"WRT store, run the official inverse backend with the bound dictionary, and"}
+{"type":"text","text":"require the exact raw byte length and SHA-256. A second range encoding must be"}
+{"type":"text","text":"byte-identical."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Promotion and kill gates"}
+{"type":"break"}
+{"type":"text","text":"QH0 passes only if all conditions hold:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"parent payload identity                         exact"}
+{"type":"code","text":"development N2 gain                             positive"}
+{"type":"code","text":"selection N2 gain                               positive"}
+{"type":"code","text":"sealed N2 gross gain                            >= 3,000 B/M"}
+{"type":"code","text":"sealed N2 gain after matched package allowance  >= 2,100 B/M"}
+{"type":"code","text":"sealed N2 payload                               < N1 payload"}
+{"type":"code","text":"sealed N2 payload                               < NS payload"}
+{"type":"code","text":"matched package                                 <= 131,072 bytes"}
+{"type":"code","text":"model/P1/payload/history repeated hashes         identical"}
+{"type":"code","text":"full arithmetic decode                           exact"}
+{"type":"code","text":"WRT reconstruction and official raw inverse      exact"}
+{"type":"code","text":"second archive payload                           byte-identical"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A pass authorizes one frozen distant reset-population replay and implementation"}
+{"type":"text","text":"of the exact dyadic integer runtime. It does not authorize 10M, native Gamma,"}
+{"type":"text","text":"100M, or score credit."}
+{"type":"break"}
+{"type":"text","text":"A miss retires this exact binary-carry construction without patch-size, level,"}
+{"type":"text","text":"state-width, embedding-width, optimizer, epoch, aggregation, quantization, or"}
+{"type":"text","text":"rotation sweeps. It does not retire a semantic-boundary hierarchy, a transmitted"}
+{"type":"text","text":"LOGOS grammar, or a materially different sparse context DAG."}

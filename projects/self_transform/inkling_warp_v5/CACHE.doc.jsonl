@@ -1,0 +1,12 @@
+{"type":"document","version":1,"sha256":"62bc851dd92c76b940d11754bb187ce24c1776ff39c114ba7a592378160f37af","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Separate timing replay on the already locked demonstration prompts"}
+{"type":"break"}
+{"type":"text","text":"The scoped Doppler session from dr.open exposes supports('generationContext')."}
+{"type":"text","text":"The combined runner and dispatch probe checked a raw-handle property instead,"}
+{"type":"text","text":"so both skipped caching. Preserve those logs. Replay only the original 12"}
+{"type":"text","text":"prompted requests on the same unedited Q16 state, with the scoped API, in"}
+{"type":"text","text":"original order. No answer key on the device. Require every response to"}
+{"type":"text","text":"match the original generation exactly, identical input lengths and positive"}
+{"type":"text","text":"reported reuse on every request after the first. Report preparation, the"}
+{"type":"text","text":"first call and all remaining times separately. On failure publish diagnostics"}
+{"type":"text","text":"only. Do not change quality scores, prompts, weights, guard or token cap."}

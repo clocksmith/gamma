@@ -1,0 +1,147 @@
+{"type":"document","version":1,"sha256":"3e6697b18db38fadac6dc65dbc8e2743ef32dfa67bd8617f79ca1310abd885f6","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Vocabulary-aware local syntax alternatives"}
+{"type":"break"}
+{"type":"text","text":"Board23, goal2b. Item13 changes bound names; item10 chooses among complete compiler"}
+{"type":"field","key":"outputs. Test a different bounded source search","space":" ","value":"choose individual equivalent"}
+{"type":"text","text":"syntax spellings by exact literal cost, preserving variable names and algorithms."}
+{"type":"text","text":"This complements those prior mechanisms; it is not a general optimizer, new"}
+{"type":"text","text":"representation or novelty claim. Item15 runs independently on separate cores."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Sources, arms and fixed policies"}
+{"type":"break"}
+{"type":"text","text":"Start from item13's selected scope_joint256 dictionary and fit sources. Retain"}
+{"type":"text","text":"originalR and the seed among all source alternatives, with the same300fit/"}
+{"type":"text","text":"100consumed-validation allowlist and pinned case/qualification contract. The"}
+{"type":"text","text":"seed was selected on development validation; all results remain adaptive"}
+{"type":"text","text":"development. Final held-out100/protected66 stay closed. No corpus extraction,"}
+{"type":"text","text":"cost probe or timing smoke preceded this freeze; only synthetic programs were"}
+{"type":"text","text":"used to implement and check the transformation rules."}
+{"type":"break"}
+{"type":"text","text":"Five256-entry/eight-bit arms:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"seed: exact item13 replay;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"arithmetic: fixed dictionary, assignment/update alternatives only;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"flow: fixed dictionary, branch/loop alternatives only;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"combined: fixed dictionary, both families;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"combined_joint: both families plus ordinary dictionary refitting."}
+{"type":"break"}
+{"type":"field","key":"Each non-seed arm gets two fit rounds","space":" ","value":"rewrite currently selected sources, retain"}
+{"type":"text","text":"all original/seed/prior variants, exactly reselect, then refit only in combined_joint."}
+{"type":"text","text":"Variant selection minimizes complete program selections, tie by byte length then"}
+{"type":"text","text":"variant key. All fixed arms keep the same dictionary. A chosen transformation must"}
+{"type":"text","text":"strictly lower whole-program selections; no byte-only acceptance or equal-cost"}
+{"type":"text","text":"exploration. The combined family has more candidate types, explicitly extra"}
+{"type":"text","text":"search opportunity under the same cap rather than identical proposal counts."}
+{"type":"break"}
+{"type":"text","text":"After each arm's fit dictionary and selected fit sources seal, validation chooses"}
+{"type":"text","text":"originalR/seed by exact count, byte length and source text, then uses two calls of"}
+{"type":"text","text":"that arm's same rewrite policy under the sealed dictionary. No validation refit."}
+{"type":"text","text":"Seed is unchanged. Fit and validation choices all seal before execution tests."}
+{"type":"text","text":"Compare combined_joint to combined to separate dictionary fitting from the"}
+{"type":"text","text":"common source-search family; arithmetic/flow isolate available transformations."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Guarded AST alternatives"}
+{"type":"break"}
+{"type":"text","text":"Acorn2022 parses source and eslint-scope resolves identifier references. Preserve"}
+{"type":"text","text":"item13's eval/Function/with and explicit name/toString reflection guards. Additional"}
+{"type":"text","text":"source-observation guard rejects this/arguments/globalThis/window/global/self and"}
+{"type":"text","text":"member constructor/callee/caller/eval/Function access. For edits inside a function,"}
+{"type":"text","text":"its named bindings must be referenced only as direct callees; otherwise skip those"}
+{"type":"text","text":"edits. Anonymous function bodies are eligible only in direct IIFEs. This blocks"}
+{"type":"text","text":"implicit source coercion such as returning a function as a string, including"}
+{"type":"text","text":"escaped callback bodies. Moving a branch preserves its nested function source"}
+{"type":"text","text":"text. Unsupported forms remain unchanged and are reported; guards are conservative."}
+{"type":"text","text":"Finite qualification does not establish universal equivalence for arbitrary JS."}
+{"type":"break"}
+{"type":"text","text":"Arithmetic family:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"For a resolved non-global identifier x, expand x op= y to x=x op (y), or contract"}
+{"type":"text","text":"  x=x op y when the target and read resolve to the SAME binding. Operators are"}
+{"type":"text","text":"  +,-,*,/,%,**,<<,>>,>>>,&,|,^ only. No member targets, logical/nullish assignment,"}
+{"type":"text","text":"  increment-to-addition conversion, commutative operand swapping or coercion"}
+{"type":"text","text":"  assumption. Both forms read the old x before evaluating y, even when y rebinds x."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Toggle prefix/postfix ++ or -- only when its value is discarded: expression"}
+{"type":"text","text":"  statement, for init/update, a nonfinal sequence member, a final sequence member"}
+{"type":"text","text":"  whose parent discards it, or void's argument. Used return/condition/assignment"}
+{"type":"text","text":"  values are excluded. Target remains the same resolved identifier."}
+{"type":"break"}
+{"type":"text","text":"Flow family:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Invert if/else only when both branches are blocks: negate its condition and swap"}
+{"type":"text","text":"  the complete blocks. Invert ternary branches analogously, with explicit grouping."}
+{"type":"text","text":"  Condition evaluation still occurs once, and only the original selected branch"}
+{"type":"text","text":"  runs. Negation uses !(test), or removes one existing ! with grouping."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Spell while(test)body as for(;test;)body, and an empty-init/empty-update for as"}
+{"type":"text","text":"  while(test)body (true when the test is absent). Preserve the complete body and"}
+{"type":"text","text":"  enclosing labels; continue still reaches the condition. No for-loop initializer,"}
+{"type":"text","text":"  update expression or lexical declaration is moved."}
+{"type":"break"}
+{"type":"text","text":"Reparse every proposed full program. Reject complete-source/solve-definition/body"}
+{"type":"text","text":"strings that equal a dictionary entry before scoring. Do not execute candidates"}
+{"type":"text","text":"during search. Names, source bytes, comments lost inside replaced syntax spans,"}
+{"type":"text","text":"and all added parentheses/operators are charged through the final exact source."}
+{"type":"text","text":"No free operand, source escape, helper or semantic decoder exists."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Search budgets, storage and qualification"}
+{"type":"break"}
+{"type":"text","text":"Each rewrite call permits20accepted single-node moves/2000exact candidate scores;"}
+{"type":"text","text":"re-enumerate after every accepted edit. At most256distinct proposals per enumeration,"}
+{"type":"text","text":"sorted by source start/end, kind and replacement text. Choose lowest selections,"}
+{"type":"text","text":"then byte length, then source text. Report proposal truncations, trials, accepted"}
+{"type":"text","text":"kinds, stop reasons and source hashes. Local stopping does not prove global source"}
+{"type":"text","text":"optimality or rule out improvements from unoffered transformations."}
+{"type":"break"}
+{"type":"text","text":"Combined_joint uses the shared two-owner selected-span proposer and the same"}
+{"type":"field","key":"local dictionary search as item13","space":" ","value":"each round30000trials/600seconds;24refill"}
+{"type":"text","text":"shortlist,96additions,500swaps,150pairs,16pair-addition/8pair-removal shortlist."}
+{"type":"text","text":"Whole-source/body strings from all retained fit variants are banned. Skip pruning"}
+{"type":"text","text":"at an exhausted budget. Other arms evaluate their fixed dictionary only. Retain"}
+{"type":"text","text":"all prior source variants after dictionary changes. No learned scorer or LNS."}
+{"type":"break"}
+{"type":"text","text":"All2000final choices independently decode to the selected source bytes. Every"}
+{"type":"text","text":"distinct changed source/ID pair passes ALL pinned original cases and strict"}
+{"type":"text","text":"observation parity in the existing isolated judge. UnchangedR reuses its pinned"}
+{"type":"text","text":"receipt. No retries, repairs, test-driven fallback or excluded failures. Whole-body"}
+{"type":"text","text":"audits also cover retained validation variants. These local syntax changes retain"}
+{"type":"text","text":"algorithms/control-flow work and asymptotic complexity; cases test finite behavior."}
+{"type":"break"}
+{"type":"text","text":"Charge all exact literal selections, one Finish, dictionary bytes, eight-bit"}
+{"type":"text","text":"payload,41-byte frames and padding. Report all fit/validation costs, median/p90/"}
+{"type":"text","text":"p95/worst,<=32/96, character counts/fractions, paired changes, source bytes,"}
+{"type":"text","text":"qualification, raw/decoder-source-inclusive packages and offline tooling inventory."}
+{"type":"text","text":"Full runtime installation size remains unmeasured. Private source/codebook/sequence/"}
+{"type":"text","text":"trace/case data remain private. Reporting is separately rerunnable from artifacts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions and unchanged decisions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"S1: seed reproduces item13 fit/validation selection counts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"S2: arithmetic improves actions for at least20validation programs versus seed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"S3: combined has fewer validation actions than either individual family."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"S4: combined_joint saves at least1%validation actions versus seed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"S5: all2000choices decode/qualify and whole-solution audits are clean."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"S6: at least one arm passes the incremental successor rule below."}
+{"type":"break"}
+{"type":"text","text":"Readiness against historicalR/L-R256 remains all400qualified,100validation decoded,"}
+{"type":"text","text":"clean audits,>=5%fewer validation actions, strictly lower action median/p90,"}
+{"type":"text","text":">=60better/<=25worse, nonincreasing character fraction and rawpackage<=105%."}
+{"type":"text","text":"An incremental successor must additionally beat item13 in total actions, with"}
+{"type":"text","text":"median/p90/fraction nonincreasing,<=25worse and package<=105%. Rank such candidates"}
+{"type":"text","text":"by actions,package,armname; report every failed predicate. Combined_joint versus"}
+{"type":"text","text":"combined is a separate attribution contrast, not silently folded into the control."}
+{"type":"text","text":"No M1 qualification or independent-generalization claim from these400dev choices."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Resources and review"}
+{"type":"break"}
+{"type":"text","text":"Two search processes, then four sandbox workers, allcores8–11;4GiBaddress-space"}
+{"type":"text","text":"per process,3600-second global cap,PYTHONHASHSEED0. No GPU/model. This runs beside"}
+{"type":"text","text":"item15cores0–7 and Claude's item22cores26–31 without changing their budgets."}
+{"type":"text","text":"Four focused Python tests pass (cost-guided expansion, family ablation, exact cap,"}
+{"type":"text","text":"unsupported reflection) plus127 independent synthetic behavior observations in"}
+{"type":"text","text":"Node, including all compound operators, BigInt/string coercion, RHS rebinding,"}
+{"type":"text","text":"valueOf order, discarded values, branch effects, labels/continue, and direct versus"}
+{"type":"text","text":"escaped functions. Parse/compile/import/help checks pass. No broad test campaign."}
+{"type":"break"}
+{"type":"text","text":"Freeze/code/contract pushed, then Claude review or PLAN30-minute timeout before"}
+{"type":"text","text":"launch. Component intent preserved; canonical codec, production behavior and M1"}
+{"type":"text","text":"thresholds unchanged. Confirmation, protected opening, training, source publication,"}
+{"type":"text","text":"BITS deploy and human study remain owner-gated. No ledger/catalog/claim writes."}

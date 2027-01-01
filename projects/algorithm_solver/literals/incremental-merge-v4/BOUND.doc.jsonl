@@ -1,0 +1,32 @@
+{"type":"document","version":1,"sha256":"5451e2ed27808ad8311fe9402835954f27e8ae82e4ce94f67f263e6f0e26ff18","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Exact worklist pruning proof (optimizer only)"}
+{"type":"break"}
+{"type":"text","text":"Fix a source variant x, its old vocabulary V containing all96 character entries,"}
+{"type":"text","text":"and a move adding complete literal P of length L while optionally retiring old"}
+{"type":"text","text":"learned parents. Any new parse with k occurrences of P becomes a valid OLD parse"}
+{"type":"text","text":"by replacing each P edge with L character edges. Retired parents do not matter:"}
+{"type":"text","text":"all other new edges remain in V. Therefore old_min <= new_min+k*(L-1), and"}
+{"type":"text","text":"new_min >= old_min-min(occurrence_count(x,P),floor(len(x)/L))*(L-1)."}
+{"type":"text","text":"Clamp at zero. If P already belongs to V, the new vocabulary is a subset of V,"}
+{"type":"text","text":"so use zero addition gain instead. Overlapping occurrence counts intentionally"}
+{"type":"text","text":"overestimate feasible k and thus remain optimistic."}
+{"type":"break"}
+{"type":"text","text":"Compute the minimum lower bound over EVERY qualified variant of each problem."}
+{"type":"text","text":"The fixed source-choice policy minimizes selection count before tie breaks, so"}
+{"type":"text","text":"this bounds the selected count too. Count problems whose lower bounds exceed96"}
+{"type":"text","text":"and32; these are componentwise lower bounds on the first two gate-objective"}
+{"type":"text","text":"components. Only skip a move when its bound pair is lexicographically STRICTLY"}
+{"type":"text","text":"worse than the best measured pair (initially the current state). Equality is never"}
+{"type":"text","text":"skipped because character excess or other later terms could still improve."}
+{"type":"break"}
+{"type":"text","text":"Reordering the entire worklist by this pair changes no candidate, budget policy,"}
+{"type":"text","text":"source choice or tie-break. The existing full candidate ranking remains unchanged."}
+{"type":"text","text":"No top-k pruning, approximate scoring, or guessed gain is used. A CPU pause before"}
+{"type":"text","text":"a full surviving worklist scan still accepts no partial winner."}
+{"type":"break"}
+{"type":"text","text":"Draft tests exhaustively check every move's bounds on100 synthetic states,"}
+{"type":"text","text":"compare bounded and full-worklist exact winners, dictionaries and source choices,"}
+{"type":"text","text":"exercise full128-entry vocabularies and parent retirement, and ensure an initially"}
+{"type":"text","text":"unselected variant can become best across the32-selection threshold. These finite"}
+{"type":"text","text":"tests support, but do not replace, the inequality above. Submitted code is never"}
+{"type":"text","text":"executed by these tests or by the optimizer."}

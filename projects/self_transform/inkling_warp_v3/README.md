@@ -3,7 +3,7 @@
 **The same GPU implementation improved exact byte-range answers from
 9/48 to 30/48 and restored its quantized starting weights without a saved
 matrix. Packet-only undo took 25.52 and 25.33 seconds.** Both missed the
-[frozen three-second limit](GATE.md). Stop here. This is a development
+[frozen three-second limit](GATE.doc.jsonl). Stop here. This is a development
 replay on known inputs, with no new confirmation or Rung 3 claim.
 
 | Original instruction | Q16 base | IQ03 | Archived FP16 edit | Archived LoRA | Fixes / losses vs Q16 base |
@@ -23,7 +23,7 @@ On strict item 04 the edited answer still gave 17069615 instead of
 17079615. Correct endpoint pairs rose from 28/48 to 30/48. The main gain
 was serialization. All conditions passed the same eight arithmetic controls.
 Both edits returned 36 followed by a newline on the separate division case,
-without the [earlier trailing quote](../inkling_warp_v2/PROTECT.md).
+without the [earlier trailing quote](../inkling_warp_v2/PROTECT.doc.jsonl).
 
 ## Where the time went
 
@@ -68,12 +68,12 @@ interruptions, was 19 min 57 s. Cloud spend was $0.
 The compiler used external position choices and archived supports.
 There was no model-led selection, synthesized demonstration, new task,
 stacked skill, layer-17 generation, or optimizer adaptation. The
-[six tests for future work](PROTOCOL.md) remain separate from the frozen
+[six tests for future work](PROTOCOL.doc.jsonl) remain separate from the frozen
 Self-Transform paper. The [schedule test](schedule.json) only checks the
 first-pass rule. The installed session profile sets 8,192 tokens. We chose
 512 for this replay and did not measure long-prompt behavior.
 
 [Recomputed scores and paired IDs](summary.json) · [All responses and hashes](result.jsonl) ·
-[Memory and operator details](IMPLEMENTATION.md) · [Replay instructions](REPLAY.md)
+[Memory and operator details](IMPLEMENTATION.doc.jsonl) · [Replay instructions](REPLAY.doc.jsonl)
 
 Run `bash verify.sh` here for offline verification.

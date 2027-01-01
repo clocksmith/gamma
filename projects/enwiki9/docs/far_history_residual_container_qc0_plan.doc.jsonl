@@ -1,0 +1,41 @@
+{"type":"document","version":1,"sha256":"ac450e8583f31a74958f6d64d1617888149c0ecefd6626744858c4048d6a304d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Far-History Residual Container QC0"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Purpose"}
+{"type":"break"}
+{"type":"text","text":"QM1 proved the exact collective ledger cost but did not materialize the"}
+{"type":"text","text":"residual stream or inverse. QC0 freezes QM1's 584,693 commands unchanged and"}
+{"type":"text","text":"seals the substrate-independent transform required before any backend test."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Format and inverse"}
+{"type":"break"}
+{"type":"text","text":"The compressed QM1 ledger contains three canonical ULEB128 columns: literal"}
+{"type":"text","text":"gap, backward source distance, and copy length. The residual is the canonical"}
+{"type":"text","text":"1G input with each selected copy target removed. Decoding consumes each literal"}
+{"type":"text","text":"gap from the residual, copies the declared span from already reconstructed"}
+{"type":"text","text":"output, then consumes the final residual tail."}
+{"type":"break"}
+{"type":"text","text":"Every command must be exact, strictly prior, fully closed, and within the"}
+{"type":"text","text":"canonical input. The residual must contain exactly `1,000,000,000 - 64,526,086`"}
+{"type":"text","text":"bytes. A second derivation hashes the same literal ranges independently. The"}
+{"type":"text","text":"inverse must consume the residual exactly and reproduce canonical enwik9's"}
+{"type":"text","text":"SHA-256."}
+{"type":"break"}
+{"type":"text","text":"Large residual and reconstruction artifacts live under"}
+{"type":"text","text":"`/home/x/enwiki9-nonproof/results/`; the tracked decision binds their paths,"}
+{"type":"text","text":"sizes, and hashes. The decoder source is packaged deterministically and must"}
+{"type":"text","text":"not exceed 32,768 compressed bytes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Cross-substrate boundary"}
+{"type":"break"}
+{"type":"text","text":"At the published NNCP v3.3 archive rate, QM1's copied population has an"}
+{"type":"text","text":"optimistic net proxy of about 3.58M bytes after its ledger and implementation."}
+{"type":"text","text":"That arithmetic would place NNCP's externally reported total below 105M, but"}
+{"type":"field","key":"it is not credit","space":" ","value":"the CUDA stream is not reproduced locally, CPU/GPU streams"}
+{"type":"text","text":"differ, runtime eligibility is unresolved, and residual compression may differ"}
+{"type":"text","text":"from average rate."}
+{"type":"break"}
+{"type":"text","text":"A QC0 pass authorizes only a separately frozen backend integration with an"}
+{"type":"text","text":"actual residual archive, counted ledger and source, exact inverse, deterministic"}
+{"type":"text","text":"replay, memory receipt, and runtime receipt. QC0 itself earns zero score and"}
+{"type":"text","text":"does not change any forecast."}

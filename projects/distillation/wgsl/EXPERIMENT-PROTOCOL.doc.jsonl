@@ -1,0 +1,132 @@
+{"type":"document","version":1,"sha256":"6cf38f00d47382d0c6739459589cb3a299ec50993829977466ced9a4ab94886f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Reconfiguration experiment standard, v2"}
+{"type":"break"}
+{"type":"text","text":"This standard is for prospective reconfiguration studies. Each study pins the"}
+{"type":"text","text":"content hash and version it uses. It does not rewrite an existing study's frozen"}
+{"type":"field","key":"rules","space":" ","value":"the first channel-gain experiment remains governed by its own"}
+{"type":"text","text":"[scope](PREFILL-RECONFIGURATION-SCOPE.md), [protocol](channel_gain/protocol.json)"}
+{"type":"text","text":"and explicitly recorded amendments. [SAME-R](../../samer/README.md) is the"}
+{"type":"text","text":"comparison protocol, not an experimental arm."}
+{"type":"break"}
+{"type":"text","text":"Use the [template](EXPERIMENT-TEMPLATE.md) to register a study in"}
+{"type":"text","text":"[EXPERIMENTS.md](EXPERIMENTS.md). A roadmap rung identifies the claim being tested;"}
+{"type":"text","text":"it is neither a frozen experiment nor evidence that the claim is true."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Identity and hypothesis"}
+{"type":"break"}
+{"type":"text","text":"Name one concrete intervention, the mechanism it changes, the scope of the claim,"}
+{"type":"text","text":"and an observable outcome that would contradict it. Separate the owner's purpose,"}
+{"type":"text","text":"the implementation's demonstrated capability, and the research hypothesis. State"}
+{"type":"text","text":"which weights, activations, cache state, controller, optimizer or external tools"}
+{"type":"text","text":"may change. Give the reset and isolation contract for every mutable state."}
+{"type":"break"}
+{"type":"text","text":"Pin model/source revision, tokenizer and template, adapters/controllers, artifact"}
+{"type":"text","text":"and shard hashes, conversion configuration, runtime code, device/backend, precision,"}
+{"type":"text","text":"compiler/verifier identity, and all task and oracle manifests. A changed executable"}
+{"type":"text","text":"or artifact gets a new attempt identity. Never silently substitute a smaller model,"}
+{"type":"text","text":"precision, cache policy or fallback backend."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Freeze before selection and confirmation"}
+{"type":"break"}
+{"type":"text","text":"Before candidate selection, record the search space, candidate order, selection"}
+{"type":"text","text":"population, sampling settings and seeds, selection algorithm, tie breaks, resource"}
+{"type":"text","text":"budget, stopping rule and failure handling. Declare whether timing-only smoke work"}
+{"type":"text","text":"can affect any of these decisions; charge all work used for selection to its budget."}
+{"type":"text","text":"A smoke outcome cannot become a confirmation observation through relabeling."}
+{"type":"break"}
+{"type":"text","text":"Before confirmation, seal the selected candidate, every submitted output when"}
+{"type":"text","text":"submission selection is permitted, the independent evaluator, exact confirmation"}
+{"type":"text","text":"population, checks, primary comparisons, numeric decision thresholds, statistical"}
+{"type":"text","text":"method, multiplicity treatment, minimum information requirements and cost limits."}
+{"type":"text","text":"Record hashes and timestamps. Unknown, underpowered and inapplicable outcomes are"}
+{"type":"text","text":"separate from pass and fail. Values left undecided mean a study is still a draft;"}
+{"type":"text","text":"this shared standard supplies no universal success numbers."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Populations and evaluator independence"}
+{"type":"break"}
+{"type":"text","text":"Use separate mechanics/smoke, selection and confirmation populations, with the"}
+{"type":"field","key":"independence unit declared explicitly","space":" ","value":"task family, problem, episode, environment,"}
+{"type":"text","text":"organization, time window or another justified unit. Variants of one problem do not"}
+{"type":"text","text":"become independent samples by changing a seed or input shape. Audit prior training,"}
+{"type":"text","text":"selection, demonstrations and earlier test exposure; state the audit's limits."}
+{"type":"break"}
+{"type":"text","text":"The evaluator must derive success independently of the candidate's assertions."}
+{"type":"text","text":"Freeze oracle construction and scoring code, independently check reference cases,"}
+{"type":"text","text":"and test rejection of plausible incorrect outputs. Keep evaluator authorship,"}
+{"type":"text","text":"validation and access history in the record. The generator or optimizing controller"}
+{"type":"text","text":"cannot revise its own evaluator or inspect reserved outcomes while selecting a"}
+{"type":"text","text":"candidate. Public sample selection may read only the checks named in its frozen"}
+{"type":"text","text":"policy. Model-generated tests are proposals until independently validated."}
+{"type":"break"}
+{"type":"text","text":"A failed public check and a held-out semantic failure are different observations."}
+{"type":"text","text":"For WGSL, compilation alone is insufficient: preserve dispatch outputs, CPU-oracle"}
+{"type":"text","text":"agreement, buffer canaries, shape/workgroup variations and input permutations under"}
+{"type":"text","text":"the study's declared coverage. Other domains must define their corresponding"}
+{"type":"text","text":"executable or independently assessed correctness boundary."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Controls, regressions and costs"}
+{"type":"break"}
+{"type":"text","text":"Choose controls that isolate the intervention, then freeze them. Relevant controls"}
+{"type":"text","text":"include an unchanged base, compute-matched base sampling, shuffled or unrelated"}
+{"type":"text","text":"context, random state matched in size and magnitude, permuted channel assignment,"}
+{"type":"text","text":"and a trained adapter/controller comparator. Explain omissions and inapplicable"}
+{"type":"text","text":"arms without treating them as successes. Reuse identical frozen transforms when a"}
+{"type":"text","text":"cache comparison is meant to isolate base-cache versus re-prefill behavior."}
+{"type":"break"}
+{"type":"text","text":"Include a declared general-regression population where a specialization could harm"}
+{"type":"text","text":"other behavior. Freeze its tolerances and decision role. Count wrong acceptances:"}
+{"type":"text","text":"outputs accepted by public/visible checks but rejected by the independent checks."}
+{"type":"text","text":"Measure errors, abstentions, retries, discarded attempts and environment failures"}
+{"type":"text","text":"separately. A new capability claim cannot be supported by quietly dropping them."}
+{"type":"break"}
+{"type":"text","text":"Record complete cost, with units and measurement boundaries:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Source/artifact preparation, conversion, adapter extraction/loading and validation;"}
+{"type":"text","text":"  any adapter/controller training, search, data generation and evaluator preparation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Per-request tokenization, reference/base prefill, statistics collection, transform"}
+{"type":"text","text":"  derivation, transfer/readback, re-prefill, decode, tools and verification."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Cold loads separately from serving time; host/device memory, peak allocation,"}
+{"type":"text","text":"  persistent and per-request state, GPU allocation time, CPU time and storage."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"All candidate selection work, including rejected candidates and controls used to"}
+{"type":"text","text":"  rank them; all amortization assumptions and compute mismatches between arms."}
+{"type":"break"}
+{"type":"text","text":"A reused trained adapter has historical training cost and current preparation cost;"}
+{"type":"text","text":"neither is zero merely because it existed before the run. Report unavailable costs"}
+{"type":"text","text":"as unavailable. Identify derived bounds, filesystem timing and hardware counters"}
+{"type":"text","text":"by their actual evidence class. Do not label a wall interval as GPU active time."}
+{"type":"break"}
+{"type":"text","text":"Declare the role of every resource number. An execution limit protects an actual"}
+{"type":"text","text":"service, memory constraint, authorized compute allocation or fixed search workload;"}
+{"type":"text","text":"give its reason and stopping behavior. An efficiency target scores whether the"}
+{"type":"text","text":"method is economical. Missing an efficiency target does not by itself stop an"}
+{"type":"text","text":"otherwise authorized quality measurement. Complete the frozen workload and report"}
+{"type":"text","text":"quality and cost separately, including an unsuccessful joint criterion where"}
+{"type":"text","text":"applicable. Do not extend candidate search or tune settings after seeing reserved"}
+{"type":"text","text":"outcomes. If a real execution limit prevents completion, report incomplete evidence"}
+{"type":"text","text":"and the concrete resource needed, without interpreting it as a quality result."}
+{"type":"break"}
+{"type":"text","text":"This distinction is prospective. Existing frozen studies retain their original"}
+{"type":"text","text":"rules and explicit continuation records; v2 does not retroactively change them."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Execution, deviations and decisions"}
+{"type":"break"}
+{"type":"text","text":"Run the smallest frozen smoke batch first. Measure it before reporting a throughput"}
+{"type":"text","text":"ETA; state the remaining work, measured basis and uncertainty. Preserve live-service"}
+{"type":"text","text":"constraints, enforce memory/resource limits, and stop only the experiment's own"}
+{"type":"text","text":"processes when its guards trigger. Keep cold, warm and contended measurements"}
+{"type":"text","text":"separate. Progress claims require current logs or receipts."}
+{"type":"break"}
+{"type":"field","key":"Use append-only attempt records","space":" ","value":"requested command, input/output hashes, start/end,"}
+{"type":"text","text":"exit status, observations, costs, deviations and the exact artifacts produced."}
+{"type":"text","text":"Never overwrite a failed attempt with a repaired run. Record implementation repairs"}
+{"type":"text","text":"and their validation; distinguish them from changes to the intervention or study"}
+{"type":"text","text":"rules. A rule change after outcomes are visible requires a new study/confirmation"}
+{"type":"text","text":"population when it would make the old confirmation selectable. Preserve the original"}
+{"type":"text","text":"protocol and explain the disposition of affected evidence."}
+{"type":"break"}
+{"type":"text","text":"Confirmation executes once under its sealed contract. Report paired task outcomes,"}
+{"type":"text","text":"uncertainty, cost and every predefined criterion, not just aggregate accuracy. A"}
+{"type":"text","text":"compound claim passes only when its required criteria pass. A failed rule rejects"}
+{"type":"text","text":"that tested rule under that contract; it does not disprove every possible"}
+{"type":"text","text":"reconfiguration mechanism. Update the registry with the receipt and explicit claim"}
+{"type":"text","text":"boundary. Subsequent rungs require their own evidence and do not inherit success."}

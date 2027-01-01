@@ -1,0 +1,156 @@
+{"type":"document","version":1,"sha256":"60f0bcf5fb642e94f97359c7f8e066879cf6c5e49513cb9c0ec7e9d8550d94d0","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Fixed-source vocabulary retest v2: frozen design"}
+{"type":"break"}
+{"type":"field","key":"Run ID","space":" ","value":"`fixed-source-v2-r1`. Written before any v2 dictionary was mined. Only"}
+{"type":"text","text":"synthetic fixtures and the census below have run. It implements the"}
+{"type":"text","text":"[v2 protocol](../FIXED_SOURCE_PROTOCOL_V2.md). The owner approved the retest on"}
+{"type":"text","text":"2026-11-23."}
+{"type":"break"}
+{"type":"text","text":"**Question.** On the same source bytes and budgets, what changes when a multibyte"}
+{"type":"text","text":"entry may come from only one file? This is in-sample representation. It says"}
+{"type":"text","text":"nothing about unseen code, model output, solving or end-to-end compression."}
+{"type":"text","text":"[v1](../fixed-source-v1/FREEZE.md) stays unchanged and answers its own rules."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs"}
+{"type":"break"}
+{"type":"text","text":"The [v1 manifest](../fixed-source-v1/manifest.json), SHA-256"}
+{"type":"text","text":"`fc014128dbc9505867c181d242ac0bd52b048dc8b3f483098adcd943bc66556a`: 400 problems,"}
+{"type":"text","text":"one Python and one JavaScript file each, 800 distinct files, 264,908 bytes. Every"}
+{"type":"text","text":"file is checked against its hash before mining and at replay. Sources,"}
+{"type":"text","text":"dictionaries, parses and certificates stay private and outside Git."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Census, recorded before search"}
+{"type":"break"}
+{"type":"text","text":"Multibyte whole-file strings that fit within each maximum length `L`:"}
+{"type":"break"}
+{"type":"columns","cells":[" Corpus "," Files "," Bytes "," Shortest file "," L at most 16 "," L = 32 "," L = 64 "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" Python "," 400 "," 148,488 "," 44 "," 0 "," 0 "," 3 "]}
+{"type":"row","cells":[" JavaScript "," 400 "," 116,420 "," 32 "," 0 "," 1 "," 6 "]}
+{"type":"row","cells":[" Both "," 800 "," 264,908 "," 32 "," 0 "," 1 "," 9 "]}
+{"type":"break"}
+{"type":"text","text":"Where the count is 0, the primary and isolation candidate sets are identical, so"}
+{"type":"text","text":"that isolation cell collapses into the primary. The isolation policy runs only in"}
+{"type":"text","text":"the five cells with a nonzero count. Each run must confirm the difference in"}
+{"type":"text","text":"candidate counts equals this table."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Policies"}
+{"type":"break"}
+{"type":"columns","cells":[" Name "," Role "," File support "," Multibyte whole file "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" `s1-whole` "," Primary "," at least 1 "," allowed "]}
+{"type":"row","cells":[" `s1-nowhole` "," Isolation control "," at least 1 "," excluded "]}
+{"type":"row","cells":[" `s2-nowhole` "," Historical matched control "," at least 2 "," excluded "]}
+{"type":"break"}
+{"type":"text","text":"Support counts distinct files in the dictionary's own pool: 800 for shared, the"}
+{"type":"text","text":"400 of one language for a separate dictionary. An entry is a nonempty byte"}
+{"type":"text","text":"substring of one file and cannot cross a file boundary. The policy applies to"}
+{"type":"text","text":"every retained entry, including BPE merges and local refinement."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Modes, budgets and score"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Mixed:** one-byte and multibyte entries. **Characters only:** `L` = 1."}
+{"type":"text","text":"  **No-singleton:** entry lengths 2 through `L`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Grid:** `K` in 64, 96, 128, 192, 256, 384, 512, 768, 1024, 2048, 4096; `L` in"}
+{"type":"text","text":"  1, 2, 4, 8, 16, 32, 64; `B` in 1, 2, 4, 8, 16, 32, 64 KiB or uncapped."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Serialization:** one length byte plus the entry bytes. Two separate"}
+{"type":"text","text":"  dictionaries also pay 4 routing bytes against the same combined caps."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Score:** total emissions under the shortest-path parse, compared only between"}
+{"type":"text","text":"  dictionaries that spell every file. Partial coverage is reported as files"}
+{"type":"text","text":"  spelled, with tokens on those files and their denominator."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms and work limits"}
+{"type":"break"}
+{"type":"text","text":"`greedy-entry`, `greedy-byte`, `freq-occ`, `freq-doc`, `bpe` (ordinary segmentation"}
+{"type":"text","text":"and shortest parse of the same codebook), `cover-mixed`, `cover-nosingle`, and"}
+{"type":"text","text":"`polish`, which refines greedy for 60 seconds at each `K` from 128 up, for `L` of"}
+{"type":"text","text":"8 or more. The same code, objective, ties and limits apply to every policy. The"}
+{"type":"text","text":"polish limit is wall time, so its round count can differ by policy and is reported."}
+{"type":"break"}
+{"type":"text","text":"BPE merges a repeated pair of adjacent tokens, as in v1's unrestricted arm, and"}
+{"type":"text","text":"keeps it only if the merged string is eligible. That differs from v1's restricted"}
+{"type":"text","text":"BPE, which counted files on the token stream, so a v1 BPE row is context only."}
+{"type":"break"}
+{"type":"text","text":"At most 12 workers at the lowest CPU priority, 45 minutes per chain, 12 GiB of"}
+{"type":"text","text":"address space per process. A stopped chain is reported as stopped and is never a"}
+{"type":"text","text":"negative result."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Bounds"}
+{"type":"break"}
+{"type":"text","text":"Dual certificates for `s1-whole` and `s2-nowhole` at `L` = 16, `K` in 256, 1024,"}
+{"type":"text","text":"4096, on each corpus: 18 certificates. A bound is reported only after"}
+{"type":"text","text":"`check_bound.py` recomputes it in exact integers under that policy. No v1"}
+{"type":"text","text":"certificate counts as v2 evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Pilot and sizing rule"}
+{"type":"break"}
+{"type":"text","text":"Before the full matrix, a pilot runs `greedy-entry` and `cover-nosingle` on both"}
+{"type":"text","text":"languages at `L` = 16 under `s1-whole` and `s2-nowhole`, verifies them, and times 100"}
+{"type":"text","text":"bound iterations for each policy at `K` = 256. It records search, verification and"}
+{"type":"text","text":"bound time and peak memory."}
+{"type":"break"}
+{"type":"text","text":"The full matrix starts if every pilot process finishes within the limits above."}
+{"type":"text","text":"Bound iterations are then the smaller of 12,000 and 6,600 seconds divided by the"}
+{"type":"text","text":"slowest measured seconds per iteration, the same count for all 18 certificates."}
+{"type":"text","text":"The pilot may not change a policy, endpoint, prediction or arm. If a pilot process"}
+{"type":"text","text":"breaks a limit, the run stops and any change gets a new freeze and run ID."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gates"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`test_small.py` passes: one-file repeats, a whole file inside another file,"}
+{"type":"text","text":"   limits at and below each budget, routing bytes, singleton violations, absent"}
+{"type":"text","text":"   entries, wrong bindings, a corrupted prefix, reachability against a budgeted"}
+{"type":"text","text":"   dictionary, and brute force on tiny corpora for each policy."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"`verify.py` rejects any chain with a missing or conflicting receipt, recounts"}
+{"type":"text","text":"   support, and reconstructs every file at every scored prefix."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"`check_regression.py`: the `s2-nowhole` greedy, frequency and cover chains must"}
+{"type":"text","text":"   rebuild v1's chains entry for entry."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"`check_limits.py reach` must match the closed form for `s1-whole`: at `L` = 2 a"}
+{"type":"text","text":"   file is reachable when its length is even, and at larger `L` every file of at"}
+{"type":"text","text":"   least 2 bytes is reachable."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Primary endpoints"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**E1.** Both languages, `K` = 256, `L` = 16: lowest verified complete-coverage"}
+{"type":"text","text":"  emissions, uncapped and at `B` = 2 and 4 KiB."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**E2.** Both languages, `K` = 4096, `L` = 16, no-singleton: files spelled by one"}
+{"type":"text","text":"  dictionary, uncapped and at `B` = 16, 32 and 64 KiB."}
+{"type":"break"}
+{"type":"text","text":"Each compares `s1-whole` with `s2-nowhole`. \"Best\" means the lowest emissions among"}
+{"type":"text","text":"`greedy-entry`, `greedy-byte` and `polish` that fit the cell."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions, written first"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**R1.** At E1 uncapped, `s1-whole` is at or below `s2-nowhole`, by less than 2%."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**R2.** At E2 uncapped, `s1-whole` spells more files than `s2-nowhole` and at least"}
+{"type":"text","text":"  500 of 800."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**R3.** At `K` = 4096, `L` = 64, both languages, uncapped, `s1-whole` uses at least"}
+{"type":"text","text":"  5% fewer emissions than `s2-nowhole`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**R4.** Under `s1-whole`, one shared dictionary beats two separate ones at every"}
+{"type":"text","text":"  `K` up to 1024 with `L` = 16 and no byte cap."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**R5.** At `K` = 4096, `L` = 64, both languages, the best `s1-whole` dictionary"}
+{"type":"text","text":"  contains at least one whole-file entry."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Labels"}
+{"type":"break"}
+{"type":"text","text":"**Verified construction:** a stored dictionary, every file decoded and compared"}
+{"type":"text","text":"byte for byte by the separate checker. **Bound:** a stored certificate rechecked in"}
+{"type":"text","text":"exact integers. **Proved optimum:** construction equals bound. A file missed at a"}
+{"type":"text","text":"fixed budget is **not found**, unless it has no parse under the policy at any"}
+{"type":"text","text":"budget, which is **proved unreachable**."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Code at freeze (SHA-256)"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"748f8ae84e0495e60cf60cbb44b261911e59b4dbd7d125d0e3cadfa56006e7ab  engine.c"}
+{"type":"code","text":"918a050cb8345f01cdc350203cc8c45c5218f52dc56812084dbd441a13a24e9f  bound.c"}
+{"type":"code","text":"d3c14dbb6b21c015316bd0d5a7cc39cd9e04829ea8ba3afe617c9570ac50abe3  verify.py"}
+{"type":"code","text":"3f3c2136314ad42eadb9a458403afd9f589e4cf43141793103b68bad82df2f45  check_bound.py"}
+{"type":"code","text":"4a6e168ca27d4549fe9ea806d12d76abb8fb3eeb71c17e14d6d5be618c6e3662  check_limits.py"}
+{"type":"code","text":"d8e33433cfb2f1ecb44032e9e271ae03a6438fac28b156dae9e7d53c7904fa63  check_regression.py"}
+{"type":"code","text":"e3cbbbc0b6276dc6eb92984bc3b11fc5826a9d98be9c91ef6754a7388770646d  test_small.py"}
+{"type":"code","text":"64b9187021472d13bb3a4e68292931c621857b0d6dba344879212294bb7b7137  run.sh"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Any change to these files, the corpus, a policy or an endpoint is a new freeze and"}
+{"type":"text","text":"run ID. This run stays on record, including misses."}

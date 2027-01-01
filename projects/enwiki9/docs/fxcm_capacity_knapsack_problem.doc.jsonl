@@ -1,0 +1,44 @@
+{"type":"document","version":1,"sha256":"31e6f5857d86c6cae4cfd859a08b014828b94e4df2fb654c1fa3ee4721d02273","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Problem MV-2: Exact Capacity Allocation"}
+{"type":"break"}
+{"type":"text","text":"Let there be finite tables \\(i=0,\\ldots,n-1\\). Table \\(i\\) has a full"}
+{"type":"text","text":"allocation \\(M_i\\in\\mathbb Z_{>0}\\) and a finite ordered set of legal divisors"}
+{"type":"text","text":"\\(D_i\\). Choosing \\(d_i\\in D_i\\) costs"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"R_i(d_i)=M_i/d_i"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"bytes and incurs an integer penalty \\(L_i(d_i)\\). Assume every listed divisor"}
+{"type":"text","text":"divides \\(M_i\\). Given a memory budget \\(B\\), solve the following independent"}
+{"type":"text","text":"finite problem."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Construct the lexicographically first vector \\(d\\) minimizing"}
+{"type":"text","text":"   \\(\\sum_i L_i(d_i)\\) subject to \\(\\sum_i R_i(d_i)\\le B\\)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Prove the construction is exact and finite."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Give an exact dynamic-programming recurrence and a Pareto-frontier"}
+{"type":"text","text":"   reduction that preserves every possible optimum."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Extend the result to an uncertain measured penalty interval"}
+{"type":"text","text":"   \\([\\underline L_i(d),\\overline L_i(d)]\\), minimizing worst-case total"}
+{"type":"text","text":"   penalty."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"For a fixed reference vector \\(d^0\\), construct the least lexicographic"}
+{"type":"text","text":"   binary-divisor subset whose exact allocation saving is at least \\(S\\)."}
+{"type":"break"}
+{"type":"text","text":"The problem concerns only finite integer objects. It makes no monotonicity"}
+{"type":"text","text":"assumption about measured resident memory or prediction quality."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen FXCM instance"}
+{"type":"break"}
+{"type":"text","text":"For `ContextMap2`, initialization with nominal size \\(m_i\\) allocates"}
+{"type":"text","text":"\\(M_i=2m_i+16,384\\) bytes. The additive alignment term is unchanged by a"}
+{"type":"text","text":"divisor, so changing divisor one to divisor two saves exactly \\(m_i\\) bytes."}
+{"type":"break"}
+{"type":"text","text":"The reference already halves index 13. The required additional mature-scope"}
+{"type":"text","text":"allocation saving is at least 737,487,872 bytes. Determine whether additionally"}
+{"type":"text","text":"halving indices"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\{5,7,8,9,10,11,12,14,15,16,17\\}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"meets that requirement, using the source-declared nominal sizes."}

@@ -1,0 +1,59 @@
+{"type":"document","version":1,"sha256":"417e6d6d1fc25cb14f8560c744cbcec4e4866cf0cfaf6dbe15c7a5fa198ded59","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Causal byte buckets"}
+{"type":"break"}
+{"type":"text","text":"This standalone experiment changes raw byte order before the unchanged Deflate"}
+{"type":"text","text":"backend. It uses no grammar, learned model or parent-probability trace."}
+{"type":"break"}
+{"type":"text","text":"Start a frame with predecessor zero. Place each byte into the FIFO bucket named"}
+{"type":"text","text":"by its predecessor, then concatenate the 256 buckets in ascending byte order."}
+{"type":"text","text":"Store the final raw byte before that concatenation. For every value `v`, the"}
+{"type":"text","text":"number of predecessor occurrences equals the number of emitted occurrences,"}
+{"type":"text","text":"plus the initial predecessor indicator, minus the final byte indicator:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"bucket_size[v] = payload_histogram[v] + (v == 0) - (v == final_byte)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Thus the decoder derives every bucket boundary without a transmitted count"}
+{"type":"text","text":"table. It starts at predecessor zero, consumes the next byte from that bucket,"}
+{"type":"text","text":"and makes the emitted byte the next predecessor. For a correctly encoded input,"}
+{"type":"text","text":"induction reproduces the original path and FIFO consumption order. Require"}
+{"type":"text","text":"exact output length, every bucket exhausted, the stored endpoint and outer"}
+{"type":"text","text":"SHA-256. Empty input has no frames. All original byte values remain unchanged."}
+{"type":"break"}
+{"type":"field","key":"The endpoint is necessary","space":" ","value":"`01 00 01` and `01 01 00` have identical concatenated"}
+{"type":"text","text":"buckets but different final bytes. The endpoint can select another valid raw"}
+{"type":"text","text":"sequence; outer checksums detect such corruption. No information is free."}
+{"type":"break"}
+{"type":"text","text":"This is a bounded-lookahead ordering transform. The encoder and decoder buffer"}
+{"type":"text","text":"one frame. Transform/inverse work is O(N + 256). It does not preserve higher-order"}
+{"type":"text","text":"LZ matches; whether local grouping compensates is an empirical question. Context"}
+{"type":"text","text":"sorting has established precedents; this experiment claims no general novelty."}
+{"type":"text","text":"Historical negative token-BWT and numeric side-channel receipts concern different"}
+{"type":"text","text":"populations and supplied parent probabilities, not this raw-byte comparison."}
+{"type":"break"}
+{"type":"text","text":"P uses the unchanged D2GRAM02 plain codec. K computes the transform and inverse,"}
+{"type":"text","text":"then emits exactly P. D admits a transformed frame only when its complete bytes"}
+{"type":"text","text":"are strictly smaller. All modes retain the existing frame boundaries and level-9"}
+{"type":"text","text":"Deflate. A selected archive uses D2BUKT01 and frame mode 5; all-plain fallback"}
+{"type":"text","text":"retains exact P bytes. The sole compressed section includes the endpoint. All"}
+{"type":"text","text":"lengths, termination and headers count. Decoding performs no grammar discovery"}
+{"type":"text","text":"or re-compression. Reports distinguish transmitted payload hashes from encoder"}
+{"type":"text","text":"comparison diagnostics; repeated encoding starts from reconstructed raw bytes."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/causal_bucket_v2.py encode input.raw candidate.d2g --mode D"}
+{"type":"code","text":"python3 tools/causal_bucket_v2.py decode candidate.d2g restored.raw"}
+{"type":"code","text":"cmp input.raw restored.raw"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Input is bounded to 1,000,000 bytes and frames to 65,536 bytes. Existing output"}
+{"type":"text","text":"paths are refused. The retained v1 synthetic implementation missed the encoder"}
+{"type":"text","text":"archive cap for extreme tiny frames. The v2 repair checks framing before work"}
+{"type":"text","text":"and cumulative stored bytes during encoding; its decoder format is unchanged."}
+{"type":"text","text":"The v1 source and kernel receipt remain historical evidence, not an eligible"}
+{"type":"text","text":"corpus implementation. Corpus tests require frozen source/population/control and"}
+{"type":"text","text":"resource bindings through the existing queue. A paying development comparison"}
+{"type":"text","text":"must survive separately frozen confirmation. Local source inventory is separate"}
+{"type":"text","text":"from complete runtime, licensing and package qualification. The 99M complete"}
+{"type":"text","text":"objective remains unproved."}

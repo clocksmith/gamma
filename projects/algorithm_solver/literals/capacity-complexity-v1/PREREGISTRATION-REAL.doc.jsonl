@@ -1,0 +1,50 @@
+{"type":"document","version":1,"sha256":"26208c107c79ed724a0fb8a8843c73d39f4c580e6bb866b2054f3ff06ecff4c9","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Pre-registration: the potential certificate on two real C corpora"}
+{"type":"break"}
+{"type":"text","text":"Committed on 2026-11-22 (UTC), before any linear program was solved on these corpora. Only their sizes were"}
+{"type":"field","key":"measured","space":" ","value":"programs, bytes, alphabet, and the number of eligible occurrences."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Corpora"}
+{"type":"break"}
+{"type":"text","text":"`C-1` and `C-2` from `capacity-diagnostic-v1/independent-eval/independent-instances.json`"}
+{"type":"text","text":"(sha256 `941688ab7511851178f62b63fd655f971986a4a0a2d9af7f2e9e3458d963c0b2`), frozen there at Gamma `3e15a8dce`. They were chosen by an isolated selector, not by"}
+{"type":"text","text":"this folder's author. Witness rule, threshold 2."}
+{"type":"break"}
+{"type":"columns","cells":[" Corpus "," Programs "," Bytes "," Alphabet "," Eligible occurrences "," Lower bound in `capacity-diagnostic-v1` "," Budgets it leaves unresolved "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," ---: "," --- "]}
+{"type":"row","cells":[" C-1 "," 4 "," 3,714 "," 64 "," 40,181 "," 61 "," 61 to 63 "]}
+{"type":"row","cells":[" C-2 "," 4 "," 7,638 "," 67 "," 70,602 "," 65 "," 65 to 66 "]}
+{"type":"break"}
+{"type":"text","text":"The other seven corpora of that evaluation are already settled at every budget and are not run."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Does the certificate settle the unresolved budgets? There are three possible outcomes per corpus."}
+{"type":"break"}
+{"type":"columns","cells":[" Outcome "," Meaning "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" The certificate, rounded up, equals the alphabet size "," One entry per character is the minimum. Every unresolved budget is `IMPOSSIBLE`. "]}
+{"type":"row","cells":[" A dictionary smaller than the alphabet is found and its size equals the rounded certificate "," The minimum is that size. Every budget is settled. "]}
+{"type":"row","cells":[" Neither "," The unresolved band is narrowed and reported as an interval. "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P1.** On C-1 the rounded certificate is at least 62, above the stored lower bound of 61."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P2.** On C-2 the rounded certificate is at least 66, above the stored lower bound of 65."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P3.** At least one of the two corpora is fully settled by the first or second outcome."}
+{"type":"break"}
+{"type":"text","text":"I do not predict which of the first two outcomes occurs. C headers repeat include and guard lines, so a"}
+{"type":"text","text":"shared multi-character entry could replace two characters that occur nowhere else. That would put the"}
+{"type":"text","text":"minimum below the alphabet size."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Proved claims"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A stored certificate is valid and its value does not exceed the size of any stored dictionary."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A stored dictionary has only eligible entries and spells every program byte for byte."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"How it will be checked"}
+{"type":"break"}
+{"type":"text","text":"`evaluate_real.py` reads `certificates-real.json`, checks each certificate in exact fractions and replays"}
+{"type":"text","text":"each dictionary. It uses no solver. `find_real.py` needs scipy and is not trusted. It finds the certificate"}
+{"type":"text","text":"with a linear program and searches for a dictionary with an integer program under a 300-second limit per"}
+{"type":"text","text":"corpus. Whatever dictionary it returns is replayed; its claim of optimality is recorded and not used."}

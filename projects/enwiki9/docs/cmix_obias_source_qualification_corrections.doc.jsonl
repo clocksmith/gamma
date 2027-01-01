@@ -1,0 +1,74 @@
+{"type":"document","version":1,"sha256":"b0460fdca75dd287c8dcc0606e621bb1a59d1f49972cc2d029f74069e75b0fca","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"cmix-obias Source Qualification Corrections"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Static failure diagnosis"}
+{"type":"break"}
+{"type":"text","text":"`cmix_obias_source_1m_roundtrip_qm0_v1` exported the tracked Git tree, whose PGO"}
+{"type":"text","text":"object was a Git-LFS pointer rather than the materialized profile. Its profile"}
+{"type":"text","text":"hash check therefore failed before a valid archive comparison. q1 repaired the"}
+{"type":"text","text":"LFS materialization, but the header/package command receipt lacked"}
+{"type":"text","text":"`scratch_usage_before_cleanup`; q2 normalized that schema field. These are"}
+{"type":"text","text":"infrastructure/receipt failures, not compression rejections."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arm B resource boundary"}
+{"type":"break"}
+{"type":"text","text":"Arm B's runner measured scratch only; it did not sample process-tree RSS. The"}
+{"type":"text","text":"independent live receipt at"}
+{"type":"text","text":"`operations/evidence/20260822T211458Z_cmix_obias_source_full1g_roundtrip_b_qm0_v1_live.json`"}
+{"type":"text","text":"observed `VmRSS=10,231,140 KiB` and `VmHWM=10,360,428 KiB`, both above the frozen"}
+{"type":"text","text":"9,765,625 KiB limit. The terminal memory observation later preserved"}
+{"type":"text","text":"`VmHWM=10,425,744 KiB`. Arm B's encode reproduced Arm A byte-for-byte, but its"}
+{"type":"text","text":"decode stopped at `39.07%` when the enclosing scope failed with `oom-kill`."}
+{"type":"text","text":"Arm B is now terminal, cannot pass the strict resource or exact-inverse gate,"}
+{"type":"text","text":"and must remain unchanged. Its stale live sidecars were archived into the"}
+{"type":"text","text":"result before removal; its incomplete `/dev/shm` scratch remains retained."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence boundary"}
+{"type":"break"}
+{"type":"text","text":"An exact Arm A/B archive match proves two-run determinism only for the bound"}
+{"type":"text","text":"package and environment. It does not prove universal cross-CPU determinism."}
+{"type":"text","text":"The external candidate remains zero Gamma authorship and score credit. A"}
+{"type":"text","text":"resource-qualified correction-only successor must preserve corpus, package,"}
+{"type":"text","text":"parameters, source identity, and accounting boundary while adding process-tree"}
+{"type":"text","text":"RSS sampling; it must not become a flag sweep."}
+{"type":"break"}
+{"type":"text","text":"Terminal evidence is bound by"}
+{"type":"text","text":"`results/cmix_obias_source_full1g_roundtrip_b_qm0_v1/oom-terminal-receipt.json`"}
+{"type":"text","text":"and its independent `oom-terminal-verification.json`. The terminal A/B audit"}
+{"type":"text","text":"is `results/cmix_obias_source_full1g_ab_terminal_audit_v2/decision.json` and"}
+{"type":"text","text":"correctly fails both its joint correctness and strict-resource verdicts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"q1 correction chain"}
+{"type":"break"}
+{"type":"text","text":"The file-backed q1 implementation is frozen under its 30-file program lock."}
+{"type":"text","text":"Its correction chain preserves infrastructure failures instead of rewriting"}
+{"type":"text","text":"them:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"qm5 completed source closure, independent builds, and controls. Its guarded"}
+{"type":"text","text":"  traced-package build failed before scientific work because the guard sampled"}
+{"type":"text","text":"  the outer process while it still had 32 allowed CPUs; `taskset` was inside"}
+{"type":"text","text":"  the guarded command. The immutable guard reports"}
+{"type":"text","text":"  `logical_cpu_guard_exceeded` and return code `-15`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"qm6 moved CPU affinity outside the guard. Its traced build passed and its"}
+{"type":"text","text":"  opening 250KB parent/q1 scope was exact. The v1 runner then rejected the"}
+{"type":"text","text":"  middle parent because it restored 249,871 bytes, not the raw 250,000-byte"}
+{"type":"text","text":"  fragment. This exposed a contract error: the Wikipedia preprocessor is not"}
+{"type":"text","text":"  independently raw-invertible when reset on an arbitrary interior slice."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"qm7 uses the v2 contract. Raw inverse is mandatory at offset zero; middle"}
+{"type":"text","text":"  and tail require exact parent/q1 restored-stream identity. All three scopes"}
+{"type":"text","text":"  pass exact probability, full trace, payload, decoded identity, resource, and"}
+{"type":"text","text":"  cleanup checks. The opening cumulative 1M successor passes the same checks"}
+{"type":"text","text":"  and exact raw inversion."}
+{"type":"break"}
+{"type":"text","text":"The package-level allocator event stream is not treated as one lifecycle."}
+{"type":"text","text":"The main package process and two helper CMIX processes inherit the same event"}
+{"type":"text","text":"descriptor, producing three concatenated 79-event namespaces. Allocator"}
+{"type":"text","text":"lifecycle authority instead binds the isolated positive fixture and all 15"}
+{"type":"text","text":"negative controls. Codec executions independently require that q1's backing"}
+{"type":"text","text":"directories are empty after encode and decode."}
+{"type":"break"}
+{"type":"text","text":"The qm7 evidence grants no full-stream identity or Hutter score credit. It"}
+{"type":"text","text":"authorizes only the bounded opening/distant 10M identity phase. The distant"}
+{"type":"text","text":"trajectory begins from cold reset at corpus offset 500,000,000 and is a"}
+{"type":"text","text":"transfer diagnostic, not evidence for the byte-zero persistent state at that"}
+{"type":"text","text":"offset."}

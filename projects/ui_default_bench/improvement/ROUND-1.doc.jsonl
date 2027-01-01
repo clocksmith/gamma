@@ -1,0 +1,105 @@
+{"type":"document","version":1,"sha256":"f9c137a5ae16ebf84707c6042311ca883d5cb12e733f1e28bddb145d511035b9","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Improvement round 1: both starters, from the Stage 0 builds"}
+{"type":"break"}
+{"type":"text","text":"**Status: development evaluation, 2026-12-05. Not a scored comparison.** After pausing on"}
+{"type":"text","text":"2026-12-05 to improve both starters (`V1`, `R1`), Stage 1 is now prepared (unfrozen, $0 spent)"}
+{"type":"text","text":"in [stage1/README.md](../stage1/README.md)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence used"}
+{"type":"break"}
+{"type":"text","text":"The six vanilla first releases and six changes from [Stage 0](../stage0/RESULT.md), all of which"}
+{"type":"text","text":"passed. What they showed (n of 6 first releases):"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"6 of 6 rewrote the starter's browser smoke test, edited its boundary policy to import the supplied"}
+{"type":"text","text":"  service, and deleted the whole task example. All six change agents could not get the full gate"}
+{"type":"text","text":"  green because formatting flagged the supplied change request."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"6 of 6 hand-wrote a listener set; 0 of 6 used `createSignal`; 5 of 6 listed every DOM update by"}
+{"type":"text","text":"  hand per change type."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Each put 425 to 581 lines of controls into the reusable UI package, because screens were not"}
+{"type":"text","text":"  allowed to create elements. The three spreadsheets built near-identical grids; the three"}
+{"type":"text","text":"  inboxes built the same composer, message log, filter group, list row and search field."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What changed in vanilla (V0 `e703a3e5` to V1 `08ccd57c`)"}
+{"type":"break"}
+{"type":"columns","cells":[" Change "," Why "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" `scope.bind(store, select, apply)`, typed emitter, `scope.subscribe` that passes the event, `keyedList().get(key)` "," Each view declares the slice it shows; no shared render function "]}
+{"type":"row","cells":[" `createHistory` in core "," 3 of 3 spreadsheets wrote an undo stack "]}
+{"type":"row","cells":[" UI controls: text field, composer, toggle group, status, selectable list, log, grid, split layout "," Rebuilt by every agent that needed them "]}
+{"type":"row","cells":[" `services` layer for supplied modules, not formatted; `controls` layer for app-owned controls "," Stops policy edits and app code landing in the shared package "]}
+{"type":"row","cells":[" Smoke test checks any app, then runs the app's own steps; fails if those steps never operate the app "," Stops the rewrite without losing the forced browser journey "]}
+{"type":"row","cells":[" Formatting limited to starter-owned paths; gate prints a line per step; `check:quick` "," Supplied files no longer break the gate "]}
+{"type":"row","cells":[" Guide: where code goes, how state reaches the DOM, what each control renders "," "]}
+{"type":"break"}
+{"type":"text","text":"The checking advice in the two starters' guides was also made the same (a confound in Stage 0)."}
+{"type":"text","text":"After the development check below, V1 also gained `createStore` and `followAfterLoad` in core,"}
+{"type":"text","text":"shared with React; the vanilla builds below ran on `78c6ff83`, before that addition."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What changed in React (R0 `98dc0863` to R1 `ece45549`)"}
+{"type":"break"}
+{"type":"text","text":"The six React builds showed the same friction (6 of 6 rewrote the smoke test, edited the boundary"}
+{"type":"text","text":"policy and formatting list, deleted the task example, and put 414 to 599 lines of app components"}
+{"type":"field","key":"into the shared package) and their own repeated work","space":" ","value":"6 of 6 hand-wrote an external store, an"}
+{"type":"text","text":"event buffer for the first load and a stale-load guard, and store ownership under StrictMode was"}
+{"type":"text","text":"done three different ways."}
+{"type":"break"}
+{"type":"text","text":"R1 gets the same gate, layer, formatting and guide changes as V1, the same controls as React"}
+{"type":"text","text":"components, and `createStore`, `followAfterLoad`, `createHistory` in core with `useStoreSelector`,"}
+{"type":"text","text":"`useOwned`, `useLatest` and `useFollowBottom` in the UI package."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Development check"}
+{"type":"break"}
+{"type":"text","text":"Fresh agents (same model as Stage 0, run as subagents of the operator session, not through the"}
+{"type":"text","text":"Stage 0 runner) built the two Stage 0 apps on the changed starter. Scored with the Stage 0 hidden"}
+{"type":"text","text":"checks, which are no longer sealed."}
+{"type":"break"}
+{"type":"columns","cells":[" Starter commit "," App "," Hidden checks "," Lines authored "," Lines inside `packages/` "," Tool or policy lines changed "," JS gzip "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" V0, Stage 0 (three each) "," inbox "," 3 of 3 pass "," 1,128 to 1,288 "," 530 to 581 "," every build "," 6.6 to 7.2 KB "]}
+{"type":"row","cells":[" V0, Stage 0 (three each) "," sheet "," 3 of 3 pass "," 886 to 941 "," 425 to 468 "," every build "," 5.9 to 6.1 KB "]}
+{"type":"row","cells":[" `a59fd6e0` (first attempt) "," inbox "," **fails 4 of 29** "," 459 "," 0 "," 0 "," 5.0 KB "]}
+{"type":"row","cells":[" `a59fd6e0` (first attempt) "," sheet "," passes "," 641 "," 0 "," 1 "," 5.7 KB "]}
+{"type":"row","cells":[" V1 `78c6ff83` "," inbox "," passes "," 569 "," 0 "," 0 "," 8.1 KB "]}
+{"type":"row","cells":[" V1 `78c6ff83` "," inbox "," passes "," 616 "," 0 "," 0 "," 7.9 KB "]}
+{"type":"row","cells":[" V1 `78c6ff83` "," sheet "," passes "," 381 "," 0 "," 0 "," 7.6 KB "]}
+{"type":"row","cells":[" V1 `08ccd57c` (the pinned commit) "," inbox "," passes "," 833 "," 0 "," 0 "," 8.3 KB "]}
+{"type":"row","cells":[" R0, Stage 0 (three each) "," inbox "," 3 of 3 pass "," 1,253 to 1,333 "," 570 to 599 "," every build "," 72.6 to 72.8 KB "]}
+{"type":"row","cells":[" R0, Stage 0 (three each) "," sheet "," 3 of 3 pass "," 987 to 1,043 "," 414 to 443 "," every build "," 71.9 to 72.5 KB "]}
+{"type":"row","cells":[" R1 `ece45549` "," inbox "," passes "," 579 "," 0 "," 0 "," 73.8 KB "]}
+{"type":"row","cells":[" R1 `ece45549` "," sheet "," passes "," 429 "," 0 "," 0 "," 73.3 KB "]}
+{"type":"break"}
+{"type":"text","text":"The first attempt made things worse before it made them better:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Its smoke test passed on page load alone. The inbox agent stopped without driving the app and"}
+{"type":"text","text":"  shipped a mislabelled message that a real journey would have caught. In Stage 0 the forced"}
+{"type":"text","text":"  rewrite of the smoke test had been doing that job."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The new app-controls layer may create elements, so that agent wrote the whole app as one"}
+{"type":"text","text":"  297-line control and used none of the new pieces."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The formatting gate covered the supplied service, so the agent reformatted it."}
+{"type":"break"}
+{"type":"text","text":"V1 fixes those three, and R1 was built with the fixes from the start. On V1, the two inbox builds used `bind` (5 and 6 bindings) and six or seven"}
+{"type":"text","text":"of the shipped controls; the spreadsheet used `createGrid`, `createHistory`, `createStatus` and"}
+{"type":"text","text":"`bind`. On R1 both builds used the store, `followAfterLoad`, `useOwned` and the shipped controls."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What this does and does not show"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"It shows V1 and R1 remove the starter work every Stage 0 agent repeated, and that agents use the new"}
+{"type":"text","text":"  pieces when the guide says what each renders."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"It does not show transfer. The controls were mined from these two briefs, so these builds are a"}
+{"type":"text","text":"  regression check, not a test on unseen work. The protocol's transfer test, a different app with"}
+{"type":"text","text":"  no hint of the fix, is still owed; the Stage 1 challenges are the place for it, with the old and"}
+{"type":"text","text":"  new starters as arms."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Shipped JavaScript rose by about 1 to 2 KB gzip in both starters. The gap between them is"}
+{"type":"text","text":"  unchanged: about 8 KB against about 73 KB."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Both starters now write about the same amount of app code for these two apps (381 to 616 lines)."}
+{"type":"text","text":"  The round removed repeated starter work from both; it did not separate them."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The pinned V1 commit has one build. It used `createStore` and `followAfterLoad`, and wrote more"}
+{"type":"text","text":"  than the earlier V1 inbox builds (833 lines against 569 and 616): a 243-line store, and its own"}
+{"type":"text","text":"  88-line thread list because `createSelectableList` joins label and marker without the comma the"}
+{"type":"text","text":"  brief's accessible name needs. It also reset the log's Tab stop and hand-wrote types for the"}
+{"type":"text","text":"  supplied `.js` service. These are recorded for round 2, not fixed: V1 and R1 are unchanged."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The R1 spreadsheet build did not run its browser smoke. The operator prompt said not to use the"}
+{"type":"text","text":"  installed Chrome and the agent read that as no browser; it checked in jsdom only and still"}
+{"type":"text","text":"  passed the hidden checks. The Stage 1 runner must record that the browser smoke ran and fail a"}
+{"type":"text","text":"  release where it did not, instead of relying on prompt wording."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Ten builds, one model, an operator-session harness. Time and cost were not measured."}

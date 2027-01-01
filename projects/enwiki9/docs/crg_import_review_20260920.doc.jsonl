@@ -1,0 +1,120 @@
+{"type":"document","version":1,"sha256":"c7cb78feb070fd78162774548b29a9d76785e852fa1a7aa98228598768f3e313","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Review of the supplied CRG bundles"}
+{"type":"break"}
+{"type":"text","text":"Read all seven supplied files and the import note at `679b0a721`. Verified their"}
+{"type":"text","text":"bytes against that Git commit. The imports remain unchanged. This review adds"}
+{"type":"text","text":"synthetic acceptance checks; it does not admit a corpus experiment or replace"}
+{"type":"text","text":"Gamma's parked FX2 relational realization."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What the files implement"}
+{"type":"break"}
+{"type":"columns","cells":[" File within `external/crg-import-20260920/` "," Responsibility "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" `optimized/README.md` "," Format, claimed external tests, local non-enwik9 measurements and stated limits "]}
+{"type":"row","cells":[" `optimized/crg_reference.py` "," Pure Python binary arithmetic coder, order-2/order-6 context parents, causal parser, donor posterior, framing and standard backends "]}
+{"type":"row","cells":[" `optimized/crg_core.cpp` "," Native implementation of the two context profiles and P/K/I/S/W payload engines "]}
+{"type":"row","cells":[" `optimized/crg_fast.py` "," Snapshot, explicit build, native subprocess control, CRG2 framing, integrity and whole-file selection "]}
+{"type":"row","cells":[" `block/README.md` "," Block format, claimed external tests, synthetic/1KB-prefix measurements and stated limits "]}
+{"type":"row","cells":[" `block/src/crg.cpp` "," Different context parent and optional prefix-matched role-history expert, plus CGR1 framing "]}
+{"type":"row","cells":[" `block/compress.py` "," GCB1 block container, measured per-block codec selection, decode validation and publication "]}
+{"type":"break"}
+{"type":"text","text":"The arithmetic coders emit actual bytes, include underflow renormalization and"}
+{"type":"text","text":"explicit termination/padding, and reconstruct from archives. Both model families"}
+{"type":"text","text":"predict from decoded raw bytes. Neither implementation uses FX2's WRT frontend,"}
+{"type":"text","text":"statistical bank or pretrained neural model. Their standalone parent is therefore"}
+{"type":"text","text":"not a drop-in numerical equivalent or a descendant entitled to FX2's score."}
+{"type":"break"}
+{"type":"text","text":"The optimized high-context parent interpolates byte orders zero through six,"}
+{"type":"text","text":"with five separate 2^18-slot high-order banks, exact context tags, deterministic"}
+{"type":"text","text":"eviction and count halving at 512. The block parent has a shared bounded hash"}
+{"type":"text","text":"table and different interpolation/count semantics. Similar descriptions do not"}
+{"type":"text","text":"make these two parents identical."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Differences relevant to the relational hypothesis"}
+{"type":"break"}
+{"type":"columns","cells":[" Question "," Closed Gamma FX2 realization "," Optimized import "," Block import "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" Coded coordinates "," WRT modeled bytes "," Original raw bytes "," Original raw bytes "]}
+{"type":"row","cells":[" Donor memory "," 64 words per direction "," 32 words per direction; page-local "," 32 words per direction; page-local "]}
+{"type":"row","cells":[" Donor selection "," Up to four paired recent/older words frozen per epoch "," Up to four recent words selected at mention start "," All retained donors matching the decoded current word prefix "]}
+{"type":"row","cells":[" Shared latent donor weights "," Within 4,096-modeled-byte epochs "," Retained only while the exact selected donor tuple is unchanged "," None "]}
+{"type":"row","cells":[" Outer parent/expert weights "," Reset per declared epoch "," Persist across the file "," Persist within each independently coded block "]}
+{"type":"row","cells":[" Wrong-donor control "," Distinct older words with equal modeled length "," ROT13 changes donor spellings "," No matched independent/shared/wrong arm set "]}
+{"type":"row","cells":[" Recursive rules or shared multi-argument programs "," Not implemented "," Not implemented "," Not implemented "]}
+{"type":"break"}
+{"type":"text","text":"The optimized parser delays title publication until the closing title tag and"}
+{"type":"text","text":"clears page memories at page boundaries. Its donor candidates can change between"}
+{"type":"text","text":"mentions; changing the tuple resets that binding posterior. Thus file-persistent"}
+{"type":"text","text":"outer weights do not imply file-persistent argument bindings."}
+{"type":"break"}
+{"type":"text","text":"The block expert uses the decoded word prefix to enumerate matching donor"}
+{"type":"text","text":"continuations, adds mass to their next bytes, and normalizes that distribution"}
+{"type":"text","text":"through the next bit's decoded prefix. This is a concrete alternative to starting"}
+{"type":"text","text":"a small set of exact copies at each word boundary. It does not introduce a"}
+{"type":"text","text":"persistent latent argument shared across mentions. Independent block coding also"}
+{"type":"text","text":"discards context and relational history between blocks (at most 1 MiB each)."}
+{"type":"break"}
+{"type":"text","text":"The optimized `auto` branch explicitly tries stored, Deflate, LZMA and the native"}
+{"type":"text","text":"**parent only**. Its default invocation does not evaluate shared bindings. The"}
+{"type":"text","text":"block `auto` branch compares actual stored/Deflate/Bzip2/LZMA payloads and, when"}
+{"type":"text","text":"provided a native binary, both native modes. It verifies the selected inverse."}
+{"type":"text","text":"Minimum-size selection is scoped to the tested alternatives under the fixed"}
+{"type":"text","text":"container; all delivered decoder implementations still need accounting."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What the supplied measurements support"}
+{"type":"break"}
+{"type":"text","text":"The optimized README reports a reduction from 418,152 to 268,174 archive bytes"}
+{"type":"text","text":"on a 1MB interval of a Gensim Wikipedia XML fixture when replacing its basic"}
+{"type":"text","text":"order-2 parent with its order-6 parent. It reports shared and independent arms"}
+{"type":"text","text":"both at 268,174 bytes there. Shared relations save two development bytes, tie"}
+{"type":"text","text":"independent bindings and add no gain on either separate population. This supports"}
+{"type":"text","text":"the reported baseline improvement, not a demonstrated persistent-binding gain."}
+{"type":"break"}
+{"type":"text","text":"The block README's 250KB and 1MB examples are generated XML. Its only reported"}
+{"type":"text","text":"canonical enwik9 population is 1,000 bytes. Role history ties its native parent"}
+{"type":"text","text":"on the listed examples; generic codecs win the selection. Those populations are"}
+{"type":"text","text":"not Gamma's three retained populations and their sizes cannot be used as a"}
+{"type":"text","text":"head-to-head FX2 comparison or a corpus forecast."}
+{"type":"break"}
+{"type":"text","text":"These are claims attributed to the supplied READMEs. Their referenced benchmark"}
+{"type":"text","text":"scripts, original tests, proofs and evidence bundles were not imported, so this"}
+{"type":"text","text":"review does not reproduce those reported runs. Source license annotations alone"}
+{"type":"text","text":"do not supply the missing authorship/package provenance records."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Independent checks performed here"}
+{"type":"break"}
+{"type":"text","text":"[The retained test harness](../tests/test_crg_import_20260920.py) passes 76 checks"}
+{"type":"text","text":"using only empty, binary, repeated XML and malformed synthetic inputs:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Both native sources compile with GCC, C++17, warnings as errors and undefined-"}
+{"type":"text","text":"  behavior sanitization."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Forty optimized cases cover both profiles, all five arms and four inputs."}
+{"type":"text","text":"  Python/native archives match exactly; each decoder reads the other's archive;"}
+{"type":"text","text":"  decoded bytes and fresh native archive repeats match exactly."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Twenty-eight block cases cover four inputs and all six explicit codecs plus"}
+{"type":"text","text":"  auto. A 257-byte block policy exercises partial and multiple blocks. Inverse,"}
+{"type":"text","text":"  repeat and actual minimum-payload selection checks pass."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Eight rejection cases cover corruption, truncation, trailing bytes and output"}
+{"type":"text","text":"  caps for both bundles; failures publish no final output."}
+{"type":"break"}
+{"type":"text","text":"Original input paths are removed before decode in the roundtrip checks. This is"}
+{"type":"text","text":"not a restricted-filesystem proof or an independent full-state witness. The"}
+{"type":"text","text":"provided READMEs' separate 33-test and 23-test suites were not available; the 76"}
+{"type":"text","text":"checks above are new, explicitly scoped tests of the imported bytes. No canonical"}
+{"type":"text","text":"corpus, training, installation, full-package accounting or prize qualification"}
+{"type":"text","text":"was performed. Fixture identities, source identities, command and test output"}
+{"type":"text","text":"are in the [review receipt](../operations/evidence/crg_import_review_20260920.json)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Assessment and disposition"}
+{"type":"break"}
+{"type":"text","text":"The concrete contributions are inspectable standalone context codecs, a Python/"}
+{"type":"text","text":"C++ reference pair, two explicit causal history policies and measured codec"}
+{"type":"text","text":"selection. They are useful research components. Their strongest reported result"}
+{"type":"text","text":"comes from a conventional stronger parent; their own measurements do not show a"}
+{"type":"text","text":"shared-binding advantage that survives the controls and separate populations."}
+{"type":"break"}
+{"type":"text","text":"Keep the imports as separately identified reference implementations. Preserve"}
+{"type":"text","text":"the closed FX2 result and its parked decision. This read-through identifies no"}
+{"type":"text","text":"measured cause overturning that result and selects no successor mechanism or"}
+{"type":"text","text":"corpus launch. The 96M objective and 95M stretch remain; full-corpus score is"}
+{"type":"text","text":"unknown. Component intent and evidence authority are preserved."}

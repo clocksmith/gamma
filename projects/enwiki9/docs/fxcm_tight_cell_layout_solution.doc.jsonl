@@ -1,0 +1,204 @@
+{"type":"document","version":1,"sha256":"cea7a195167be0e329b318af470bd5f2faffe1198a5ee8e80b538c773f9a846e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution to SLC-1: Tight State-Cell Layout"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"A. Exact layout"}
+{"type":"break"}
+{"type":"text","text":"The `chk` array starts at offset \\(0\\), occupies \\(2A\\) bytes, and has"}
+{"type":"text","text":"alignment two. The next available offset is already valid for `last`, so"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\operatorname{off}(\\operatorname{last})=2A."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The byte array `bh` requires only alignment one and therefore starts"}
+{"type":"text","text":"immediately afterward:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\operatorname{off}(\\operatorname{chk})=0,\\quad"}
+{"type":"text","text":"\\operatorname{off}(\\operatorname{last})=2A,\\quad"}
+{"type":"text","text":"\\operatorname{off}(\\operatorname{bh})=2A+1."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The logical fields end at"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"2A+1+7A=9A+1."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The record alignment is two, hence"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"|\\mathcal R_A|"}
+{"type":"text","text":"=2\\left\\lceil\\frac{9A+1}{2}\\right\\rceil."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The union also has alignment two, and its largest member has unrounded size"}
+{"type":"text","text":"\\(\\max(|\\mathcal R_A|,B)\\). Therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"|\\mathcal E_{A,B}|"}
+{"type":"text","text":"=2\\left\\lceil"}
+{"type":"text","text":"\\frac{\\max(|\\mathcal R_A|,B)}{2}"}
+{"type":"text","text":"\\right\\rceil."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For \\(A=10\\), the fields end at \\(91\\) and the record rounds to \\(92\\)."}
+{"type":"text","text":"Consequently"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"|\\mathcal E_{10,96}|=96,"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"|\\mathcal E_{10,92}|=92."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For \\(A=14\\), the fields end at \\(127\\) and the record rounds to \\(128\\), so"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"|\\mathcal E_{14,128}|=128."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Any valid A10 union must contain the 92-byte logical record. Thus no width"}
+{"type":"text","text":"below 92 is possible, and \\(B=92\\) attains the minimum."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"B. Array alignment and addressability"}
+{"type":"break"}
+{"type":"text","text":"The array base is divisible by 128 and therefore by two. Every cell begins at"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\text{base}+92i."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Since 92 is even, every cell base is divisible by two. Each checksum begins at"}
+{"type":"text","text":"an even offset \\(2j\\), so all checksum addresses are 2-byte aligned."}
+{"type":"break"}
+{"type":"text","text":"The member offsets depend only on \\(A\\), not on the padding member. In both"}
+{"type":"text","text":"layouts, `last` is at offset 20 and `bh` starts at offset 21. Every `bh[i][j]`"}
+{"type":"text","text":"therefore has the same within-cell offset"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"21+7i+j."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Replacing \\(N\\) cells saves exactly"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{(96-92)N=4N\\text{ bytes}.}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"C. State equivalence"}
+{"type":"break"}
+{"type":"text","text":"At time zero, corresponding logical fields and coder states are equal."}
+{"type":"text","text":"Assume equality before step \\(t\\). The common decoded history and state produce"}
+{"type":"text","text":"the same table index. Corresponding logical fields at that index are equal, so"}
+{"type":"text","text":"the common lookup and replacement rules choose the same slot and produce the"}
+{"type":"text","text":"same integer probability."}
+{"type":"break"}
+{"type":"text","text":"Both arithmetic coders receive the same probability and symbol, hence make the"}
+{"type":"text","text":"same transition. The common update rule writes equal values to corresponding"}
+{"type":"text","text":"logical fields. Padding is never observed, so changing its extent cannot enter"}
+{"type":"text","text":"the transition. The invariant holds before step \\(t+1\\)."}
+{"type":"break"}
+{"type":"text","text":"By induction, all logical fields, probabilities, coder states, archives, and"}
+{"type":"text","text":"decoded symbols are identical."}
+{"type":"break"}
+{"type":"text","text":"The proof fails if padding is read, raw records are serialized or compared,"}
+{"type":"text","text":"addresses influence hashes or state, or the implementation ABI does not"}
+{"type":"text","text":"satisfy the frozen size, alignment, and offset rules. Those behaviors add"}
+{"type":"text","text":"observable state not represented by the logical fields."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"D. Dense reinvestment"}
+{"type":"break"}
+{"type":"text","text":"With \\(M=128N_0\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"N_{96}"}
+{"type":"text","text":"=\\left\\lfloor\\frac{128N_0}{96}\\right\\rfloor"}
+{"type":"text","text":"=\\left\\lfloor\\frac{4N_0}{3}\\right\\rfloor,"}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"N_{92}"}
+{"type":"text","text":"=\\left\\lfloor\\frac{128N_0}{92}\\right\\rfloor"}
+{"type":"text","text":"=\\left\\lfloor\\frac{32N_0}{23}\\right\\rfloor."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Before flooring, the respective capacity ratios are \\(4/3\\) and \\(32/23\\)."}
+{"type":"text","text":"Their difference is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\frac{32}{23}-\\frac43"}
+{"type":"text","text":"=\\frac{96-92}{69}"}
+{"type":"text","text":"=\\frac4{69}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Thus"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"N_{92}-N_{96}"}
+{"type":"text","text":"="}
+{"type":"text","text":"\\left\\lfloor\\frac{32N_0}{23}\\right\\rfloor"}
+{"type":"text","text":"-"}
+{"type":"text","text":"\\left\\lfloor\\frac{4N_0}{3}\\right\\rfloor."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For arbitrary reals \\(x,y\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"x-y-1<\\lfloor x\\rfloor-\\lfloor y\\rfloor<x-y+1."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Therefore the sharp uniform floor-error statement is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"\\frac{4N_0}{69}-1"}
+{"type":"text","text":"<"}
+{"type":"text","text":"N_{92}-N_{96}"}
+{"type":"text","text":"<"}
+{"type":"text","text":"\\frac{4N_0}{69}+1."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The exact integer is given by the preceding difference of floors."}
+{"type":"break"}
+{"type":"text","text":"For width \\(B\\in\\{92,96\\}\\), \\(g\\) guard cells, and \\(a\\) external alignment"}
+{"type":"text","text":"bytes, total allocation is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"B\\left(\\left\\lfloor\\frac{M}{B}\\right\\rfloor+g\\right)+a."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Only the first \\(\\lfloor M/B\\rfloor\\) cells are indexable."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"E. Finite certificate"}
+{"type":"break"}
+{"type":"text","text":"A source certificate defines both record unions and emits:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`sizeof` and `alignof` for `U8` and `U16`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`offsetof(chk)`, `offsetof(last)`, and `offsetof(bh)`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`sizeof` and `alignof` for both unions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"each checksum address modulo two in a finite test array;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"hashes of logical fields after an identical deterministic write sequence."}
+{"type":"break"}
+{"type":"text","text":"A verifier requires scalar sizes and alignments \\(1,1,2,2\\), offsets"}
+{"type":"text","text":"\\(0,20,21\\), union sizes \\(96,92\\), even checksum addresses, and equal logical"}
+{"type":"text","text":"hashes. The work is linear in the finite array length and write count."}
+{"type":"break"}
+{"type":"text","text":"This establishes the ABI antecedent and archive-identity theorem. It supplies"}
+{"type":"text","text":"zero compression credit until an exact native candidate confirms identity and"}
+{"type":"text","text":"a separately changed dense cell count improves total counted codelength."}
+{"type":"break"}

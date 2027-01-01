@@ -1,0 +1,29 @@
+{"type":"document","version":1,"sha256":"a4be89c302efba5231d6504f62f9881ab370f85edc554a3ebcddc4e7df2a5378","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"QH-1 Solution: Observable Heading-State Prediction"}
+{"type":"break"}
+{"type":"text","text":"Maintain the invariant that, before each encoded bit, encoder and decoder have:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"decoded the same encoded prefix;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"released the same complete raw expansions;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"accumulated the same unfinished raw line;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"entered the same heading state;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"stored identical predictor counts."}
+{"type":"break"}
+{"type":"text","text":"It holds initially. Given the invariant, both sides compute the same context,"}
+{"type":"text","text":"auxiliary probability, and integer blend before truth. Arithmetic decoding"}
+{"type":"text","text":"recovers the encoder's bit, after which both update the same count."}
+{"type":"break"}
+{"type":"text","text":"If the bit does not complete an emission group, raw line and heading state do"}
+{"type":"text","text":"not change. When a group completes, both sides release the same raw bytes and"}
+{"type":"text","text":"feed them to the same line automaton. A heading transition is applied only"}
+{"type":"text","text":"after its terminating newline is present, so the classification is a function"}
+{"type":"text","text":"of completed history. Page boundaries are handled identically. The invariant"}
+{"type":"text","text":"therefore propagates."}
+{"type":"break"}
+{"type":"text","text":"Induction yields identical encoded bits and raw output. Using characters from"}
+{"type":"text","text":"an unfinished heading would expose raw bytes not yet determined by the encoded"}
+{"type":"text","text":"prefix and would break the premise that encoder and decoder share the context."}
+{"type":"break"}
+{"type":"text","text":"The proof establishes losslessness and causality, not compression. The"}
+{"type":"text","text":"classifier and predictor must still improve exact arithmetic bytes after every"}
+{"type":"text","text":"counted cost and must transfer to disjoint corpus regions."}

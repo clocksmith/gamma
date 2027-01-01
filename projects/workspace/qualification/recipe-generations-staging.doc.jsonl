@@ -1,0 +1,48 @@
+{"type":"document","version":1,"sha256":"cd74eaeaac748c9e8a14285c4bc93ff665c1662185912da673692efba4ea33e7","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Managed recipe generation: isolated hosted D1 gate"}
+{"type":"break"}
+{"type":"text","text":"On 2026-11-21 UTC, Wrangler 4.141.0 deployed the synthetic qualification"}
+{"type":"text","text":"entrypoint to an isolated staging Worker with a newly created D1 database."}
+{"type":"text","text":"Deployment reported exactly one D1 binding, `STAGING_DB`, pointing at the"}
+{"type":"text","text":"dedicated staging database. The production Worker, database and configuration"}
+{"type":"text","text":"were not used for any qualification request or mutation. The staged endpoint"}
+{"type":"text","text":"returned 404 to the anonymous seed request before secrets were provisioned."}
+{"type":"break"}
+{"type":"text","text":"Verified against the real HTTPS staging endpoint:"}
+{"type":"break"}
+{"type":"columns","cells":[" Check "," Result "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" Synthetic corpus versus independent, fresh local SQLite oracle "," 7 cases; all 16 probe classifications and checkpoint diagnostics agree "]}
+{"type":"row","cells":[" Legacy parity "," 15 expected matches; one intentionally lagged legacy resolver correctly reported mismatch "]}
+{"type":"row","cells":[" Signed generation read "," Exact generation 1 accepted using independently pinned Ed25519 public key, namespace, policy and replay floor "]}
+{"type":"row","cells":[" Independent content oracle "," Snapshot and generation digests match the local SQLite result "]}
+{"type":"row","cells":[" Bearer scope "," Anonymous and foreign-workspace seed attempts rejected; foreign workspace denied the signed generation "]}
+{"type":"row","cells":[" Cache transport policy "," Signed response private/no-store; verified client admitted the bounded packet "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reproduce in a new, empty staged database"}
+{"type":"break"}
+{"type":"text","text":"Use the staging-only entrypoint `qualification/recipe-generations-staging-worker.js`"}
+{"type":"text","text":"with Node compatibility, a new D1 binding named `STAGING_DB`, and"}
+{"type":"text","text":"`GAMMA_STAGING_ONLY=synthetic-recipe-qualification-v1`. Deploy only under a"}
+{"type":"text","text":"`gamma-ws-qualification-stage-*` Worker name. Keep previews disabled and"}
+{"type":"text","text":"verify the bound database identity before deployment. Anonymous requests fail"}
+{"type":"text","text":"closed, including when there are no secrets."}
+{"type":"break"}
+{"type":"text","text":"Generate new random 32-byte bearer, foreign bearer and namespace values in"}
+{"type":"text","text":"hex, plus an Ed25519 keypair. Set SHA-256 of each bearer as"}
+{"type":"text","text":"`GAMMA_STAGE_BEARER_HASH` and `GAMMA_STAGE_FOREIGN_HASH`, namespace hex as"}
+{"type":"text","text":"`GAMMA_STAGE_SCOPE_SECRET`, and the private PKCS#8 PEM as"}
+{"type":"text","text":"`GAMMA_STAGE_SIGNER_PEM` using the supported Worker secret channel."}
+{"type":"text","text":"Never put these values in config or commit them. The verifier reads a"}
+{"type":"text","text":"private local JSON file with `token`, `foreignToken`, `namespaceSecret`"}
+{"type":"text","text":"and independently generated public SPKI PEM `publicKey`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"node qualification/recipe-generations-staging-check.js \\"}
+{"type":"code","text":"  https://gamma-ws-qualification-stage-<id>.<subdomain>.workers.dev /private/operator.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This seeds a fixed synthetic corpus once and checks its dedicated namespace;"}
+{"type":"text","text":"it is not a production deployment recipe or a live-workflow migration."}
+{"type":"text","text":"No hosted multi-region failover, production authorization, or route cutover"}
+{"type":"text","text":"was attempted. The usual production Worker does not import the stage handler."}

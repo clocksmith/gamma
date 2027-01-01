@@ -1,0 +1,65 @@
+{"type":"document","version":1,"sha256":"54967e5177938909eeaf40b8f24ce625b6ac93bfde6b3b81889c064087aa6377","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item71 theorem and tiny implementation review"}
+{"type":"break"}
+{"type":"text","text":"Root and an independent reviewer checked the multiplicity proof, owner/global"}
+{"type":"text","text":"pricing and required-owner composition. Per-source disjoint intervals bound"}
+{"type":"text","text":"usage by both occurrence count and floor(source length/entry length); summing"}
+{"type":"text","text":"over sources gives a valid global removal budget. n<=m makes each same-price"}
+{"type":"text","text":"residual cap no greater. Finite concavity, mandatory zero slots and same-j"}
+{"type":"text","text":"shared charge preserve allocation correctness and predecessor domination."}
+{"type":"break"}
+{"type":"text","text":"The implementation reconstructs unchanged63/66/68 tiny comparators from the"}
+{"type":"text","text":"same inputs and checks their57 baselines agree. Its relaxed L comes from the"}
+{"type":"text","text":"complete allowed path graph. The independent test author enumerates actual"}
+{"type":"text","text":"covering dictionaries and complete joint paths, not merely formula equality."}
+{"type":"text","text":"Six focused tests passed0.136seconds, including strict examples with correct"}
+{"type":"text","text":"L=26/-8 and bounds2→6/-100→-96, zero/malformed/optimized and B0/r>B cases."}
+{"type":"break"}
+{"type":"text","text":"The conservative count is not exact maximum packing, and an alternative global"}
+{"type":"text","text":"usage bound must cover every source. No original fit or performance claim was"}
+{"type":"text","text":"reviewed. No ancestor modification, private data, qualification or boundary"}
+{"type":"text","text":"change occurred. Scalable implementation needs a separate design and freeze."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-10-24 supplied owner-kernel review"}
+{"type":"break"}
+{"type":"text","text":"Root and an independent reviewer checked the new kernels and focused tests."}
+{"type":"text","text":"Production retains full unchanged63, reconstructs fixed q53 separately and"}
+{"type":"text","text":"uses a divisor keyed by n at each allowed owner depth. Count streams include"}
+{"type":"text","text":"m and n; zero-q arcs count. The checker rebuilds AC/support/potentials and Z"}
+{"type":"text","text":"counts, every backward schedule and all supplied forward recurrences. Old63"}
+{"type":"text","text":"and57 vectors are passed separately from new vectors and verified first."}
+{"type":"break"}
+{"type":"text","text":"Common science and normalized digests agree; directional work remains distinct."}
+{"type":"text","text":"Actual operation identities include K*A residual checks, K*N recurrences and"}
+{"type":"text","text":"K*(N+source_count) full-vector comparisons. Zero-owner diagnostics use zero"}
+{"type":"text","text":"counts/maxima and null share. Finite heap/sort allocations retain zero slots."}
+{"type":"text","text":"Eight production tests passed0.260seconds; seven checker tests passed in"}
+{"type":"text","text":"focused groups0.364/0.060seconds. Syntax/import passed. Reviewers read results"}
+{"type":"text","text":"without rerunning tests. No frozen ancestor, private input or measured run was"}
+{"type":"text","text":"changed. Claude's theorem review approved the math at05:26Z."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-10-24 invented-measurement harness review (Claude subagent standing in for codex)"}
+{"type":"break"}
+{"type":"text","text":"Codex is out until 2026-10-30, so a fresh-context Claude subagent, not codex, reviewed `SYNTHETIC-SPEC.md`,"}
+{"type":"text","text":"`synthetic.py` and `test_synthetic.py` (commit `9324e4103`, codex-authored). It found **no blocker**:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"both kernels use n = min(m, len // entry_len) with all allowed occurrences, zero-q included, in m;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the 15 fixed prices are asserted against the fresh 63 baseline;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"both sides rebuild 63, and the result is compared with the accepted 63 receipt, not only side against side;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"one absolute deadline is inherited by the worker, whose process group is killed before publication;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"an existing output directory is refused untouched;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"an audit-hooked test run opened nothing under the private work directory."}
+{"type":"break"}
+{"type":"field","key":"Focused tests passed","space":" ","value":"38 tests (17 harness, 6 theorem, 8 production, 7 independent) in 2.96 s."}
+{"type":"break"}
+{"type":"text","text":"Minor issues it recorded, none changing an accepted result:"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`make_synthetic_spec.py --output` accepts any path, but `verify()` reads only `synthetic-spec.json`, so another"}
+{"type":"text","text":"   path fails closed."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"A deadline firing inside an oracle subtest is recorded as a subtest failure. The supervisor still kills on time,"}
+{"type":"text","text":"   and nothing is accepted."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Fixture rows for 53/63 are matched by position. A misordered file fails rather than passes."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"A narrow alarm window around `setitimer(0)` can skip worker cleanup. The supervisor deadline still bounds it."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"The tiny test's baseline match is circular by construction; the corruption cases carry its weight."}
+{"type":"break"}
+{"type":"text","text":"Root (claude) then prepared the pins with `make_synthetic_spec.py --output synthetic-spec.json`, SHA-256"}
+{"type":"text","text":"`359f2ba062b7f750470bed16f51b19c738369c91cc3292d3f8be896891fa7a1e` (67 code files, 13 runtime files, 21 oracles). This"}
+{"type":"text","text":"authorizes the single bounded invented measurement on core 6 and nothing else: no original or private input."}

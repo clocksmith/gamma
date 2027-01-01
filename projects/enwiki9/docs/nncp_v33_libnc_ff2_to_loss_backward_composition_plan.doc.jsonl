@@ -1,0 +1,51 @@
+{"type":"document","version":1,"sha256":"1313d9798640d9d285401beb342fe49de883bf961c3ab129e4410d0242130664","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC FF2-to-loss backward composition"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_v33_libnc_ff2_to_loss_backward_composition_v1`"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen zero-credit source-bound localization diagnostic."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Purpose"}
+{"type":"break"}
+{"type":"text","text":"Source-authoritative names place the first LibNC-versus-PyTorch gradient"}
+{"type":"text","text":"divergence at `ff2_0`, immediately after an exact `embed_out` gradient. The"}
+{"type":"text","text":"standalone decoder tail does not reproduce the bound `ff_bias2_0` gradient,"}
+{"type":"text","text":"which implies that the missing numerical contract appears only when more of the"}
+{"type":"text","text":"optimized graph is present."}
+{"type":"break"}
+{"type":"text","text":"This gate adds exactly the shared feed-forward output projection to that tail."}
+{"type":"text","text":"For each of four states it consumes exact source-captured tensors:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"captured ff2_in -> shared ff2_0 matmul -> shared ff_bias2_0"}
+{"type":"code","text":"captured attn_out residual -> final exact decoder tail -> common loss"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The four outputs pass through the same `nc_concat_optimization` call used by"}
+{"type":"text","text":"the source before the indexed-log negative-mean loss."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Identity contract"}
+{"type":"break"}
+{"type":"text","text":"Two instrumented source executions must reproduce the bound archive and"}
+{"type":"text","text":"teacher trace and repeat all 28 source tensors byte-for-byte. Two direct block"}
+{"type":"text","text":"executions must repeat complete probabilities, `ff2_0` gradients, and"}
+{"type":"text","text":"`ff_bias2_0` gradients byte-for-byte. Direct probabilities must match the"}
+{"type":"text","text":"teacher within `2e-6`."}
+{"type":"break"}
+{"type":"text","text":"The authoritative named-gradient receipt binds positional files 1 and 6 to"}
+{"type":"text","text":"`ff2_0` and `ff_bias2_0`; the gate refuses any other mapping."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen comparison"}
+{"type":"break"}
+{"type":"text","text":"Run an identical PyTorch block from the same captured inputs and initial"}
+{"type":"text","text":"weights. Compare direct LibNC and PyTorch against both bound gradients using"}
+{"type":"text","text":"maximum and mean absolute error, relative L2 error, and sign mismatches."}
+{"type":"break"}
+{"type":"text","text":"`FF2_BLOCK_LOCALIZED` requires direct LibNC to match both bound tensors within"}
+{"type":"text","text":"`2e-6` with no sign mismatch while PyTorch misses. This authorizes one bound"}
+{"type":"text","text":"update replay using only the proved block contract."}
+{"type":"break"}
+{"type":"text","text":"If direct LibNC misses either gradient, retire this FF2-to-loss block as"}
+{"type":"text","text":"sufficient and move the direct boundary earlier in the graph. Do not mutate a"}
+{"type":"text","text":"proved forward primitive or infer a full-codec gain. The planning forecast"}
+{"type":"text","text":"remains `109,389,323` bytes and the verified full-1G score remains unknown."}

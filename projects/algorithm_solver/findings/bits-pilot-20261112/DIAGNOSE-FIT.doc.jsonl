@@ -1,0 +1,51 @@
+{"type":"document","version":1,"sha256":"523383689b91a478cc420650c328bb2e922e164a4e1d5eed9f12b69fd0b8e93f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Fit-only diagnostics on the pilot checkpoint (no training)"}
+{"type":"break"}
+{"type":"text","text":"[diagnose_fit.py](diagnose_fit.py) on Jupiter, pilot tree `2acbb6f57`, the"}
+{"type":"text","text":"pilot's `model.pt` and its 61 qualified training targets only (held-out rows"}
+{"type":"field","key":"not read). Full output","space":" ","value":"[diagnose-fit.json](diagnose-fit.json)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Codec, execution and queries"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The prediction codec fitted on the 61 targets equals the pilot contract's"}
+{"type":"text","text":"  descriptor (320 slots). All 61 targets round-trip encode → decode → re-encode"}
+{"type":"text","text":"  to the same expanded hash. Active slots per target: 22 min, 70 median, 300 max."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"60 of 61 reproduce every public example in the IR interpreter; lcd:1175"}
+{"type":"text","text":"  (`sieve_factorials`) exhausts the interpreter's default operation budget"}
+{"type":"text","text":"  (it qualified in the sandbox judge, which has its own limits). Not a codec"}
+{"type":"text","text":"  fault."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Training and inference build identical query text for all 61 problems."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. What the checkpoint learned (its own training queries)"}
+{"type":"break"}
+{"type":"text","text":"Per-head decision accuracy on the nearest qualified alternative:"}
+{"type":"break"}
+{"type":"columns","cells":[" Head "," Active cells "," Padding cells "]}
+{"type":"alignment","cells":["---","---","---"]}
+{"type":"row","cells":[" op "," **47.4%** "," 99.8% "]}
+{"type":"row","cells":[" first "," 94.5% "," masked "]}
+{"type":"row","cells":[" next "," 84.2% "," masked "]}
+{"type":"row","cells":[" binding "," 98.9% "," masked "]}
+{"type":"row","cells":[" literal bits "," 99.3% "," masked "]}
+{"type":"row","cells":[" types "," 100% "," — "]}
+{"type":"break"}
+{"type":"field","key":"Program shape","space":" ","value":"root valid 61/61; an EMPTY inside the predicted program 42/61;"}
+{"type":"text","text":"predicted shorter than true 38/61; whole-program valid 0/61 (rejections:"}
+{"type":"text","text":"`invalid_root_or_trailing` 42, `invalid_edge` 8, `root_shape` 6,"}
+{"type":"text","text":"`invalid_statement_shape` 3, `expected_expression` 2). Counterexamples (first"}
+{"type":"field","key":"wrong operation slot)","space":" ","value":"lcd:1006 slot 4 `for` predicted `var`; lcd:1009 slot 4"}
+{"type":"text","text":"`for` predicted `sequence`; lcd:1020 slot 2 `let` predicted `call:map.new`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What the loss rewards"}
+{"type":"break"}
+{"type":"text","text":"`per_example_loss` averages each head over its labelled cells. The op head's"}
+{"type":"text","text":"padding slots are labelled EMPTY rather than masked, so its mean runs over all"}
+{"type":"field","key":"320 slots while a median program occupies 70","space":" ","value":"padding is about 78% of the op"}
+{"type":"text","text":"head's cells and is predicted EMPTY at 99.8%, diluting active-slot op errors"}
+{"type":"text","text":"by roughly 4.6x. The other structural heads (first, next, binding) mask"}
+{"type":"text","text":"padding and are already 84–99% on active cells. The loss therefore fell mostly"}
+{"type":"text","text":"on easy cells, while the one head every program depends on stays at 47% on"}
+{"type":"text","text":"active slots; a 70-slot program needs every operation right, so whole-program"}
+{"type":"text","text":"validity stays at zero."}
+{"type":"break"}
+{"type":"text","text":"Memorization diagnostics on fit targets; not evidence about generalization."}

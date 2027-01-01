@@ -3,7 +3,7 @@
 Separates the two differences between byte pair encoding and greedy token-gain vocabulary selection: the
 objective (pair count against exact token gain) and the structure (every entry a concatenation of two earlier
 entries, or any substring). One new arm, `closed`, keeps token gain's objective and BPE's structure.
-See [PREREGISTRATION.md](PREREGISTRATION.md) for the question, rules and order of work.
+See [PREREGISTRATION.md](PREREGISTRATION.doc.jsonl) for the question, rules and order of work.
 
 | File | Purpose |
 | --- | --- |

@@ -1,0 +1,50 @@
+{"type":"document","version":1,"sha256":"cbfc8da89a25fbb8b012123de1ee7603eff7bbf0bda796797e125fc7f8d5ba39","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Matched 32-problem representation/initialization pilot"}
+{"type":"break"}
+{"type":"text","text":"This specification precedes fitting and does not contain a result. The fixed 32"}
+{"type":"text","text":"IDs and exact reference hashes are frozen by FREEZE.md and the input manifest."}
+{"type":"text","text":"Only independently replayed complete transformation reports may enter this fit."}
+{"type":"text","text":"All 32 IDs remain in every arm, including explicit unsafe-source reference"}
+{"type":"text","text":"fallbacks. All source eligibility derives from retained isolated execution"}
+{"type":"text","text":"observations, not AST success flags. Reference qualification is independently"}
+{"type":"text","text":"replayed from the original400 plus mandatory successor evidence."}
+{"type":"break"}
+{"type":"field","key":"Exactly 12 arms","space":" ","value":"reference/format/role × inherited/fresh × 128/256. The objective"}
+{"type":"text","text":"is lexicographic (total selections, total character selections); character-bit"}
+{"type":"text","text":"fraction and all M1 thresholds are reported, not optimized post hoc. No dev-val"}
+{"type":"text","text":"or protected sources inform proposals, initialization, source choice or fitting."}
+{"type":"text","text":"This fit measures only the 32 fixed fit problems, not the full M1 population."}
+{"type":"break"}
+{"type":"text","text":"Each representation gets its own balanced 2–4, 5–8, 9–16, 17–32 and 33–64 byte"}
+{"type":"text","text":"proposal buckets (up to 300 entries each), requiring two distinct problem owners."}
+{"type":"text","text":"The same pool is used by both initialization arms. Whole-source/function-body/"}
+{"type":"text","text":"Solution-method literals from all three pilot representations are forbidden."}
+{"type":"break"}
+{"type":"text","text":"Inherited initialization uses the unchanged pinned 128/256 L-R dictionaries,"}
+{"type":"text","text":"canonicalizing only the order of learned entries. Fresh initialization starts"}
+{"type":"text","text":"with the exact same 96-character alphabet. Repeatedly select the adjacent pair"}
+{"type":"text","text":"with greatest occurrence count, then shorter merged byte length, then lexical"}
+{"type":"text","text":"pair order; require two distinct problem owners, merged length <=64, not already"}
+{"type":"text","text":"in the dictionary and not a forbidden whole solution/body. Merge non-overlapping"}
+{"type":"text","text":"occurrences left-to-right. Store each learned entry as its complete literal text,"}
+{"type":"text","text":"not references to earlier tokens. Keep every learned entry, including unused"}
+{"type":"text","text":"ones, fully charged. Stop at capacity or no eligible pair. At most32/160 accepted"}
+{"type":"text","text":"merges; 10 CPU seconds per seed, failure rather than partial acceptance on expiry."}
+{"type":"break"}
+{"type":"text","text":"Both initializations then receive the identical joint-composable single/pair"}
+{"type":"field","key":"exchange algorithm","space":" ","value":"4 rounds, at most512 exact candidate evaluations, 60 CPU"}
+{"type":"text","text":"seconds per arm, 4 additions per length bucket, 8 single-removal candidates,"}
+{"type":"text","text":"4 pair-removal candidates and12 complementary-pair proposals. Every problem has"}
+{"type":"text","text":"one fixed source, so source selection cannot favor an arm after measurements."}
+{"type":"text","text":"CPU limits are resource ceilings chosen before any pilot fitting, not tuning"}
+{"type":"text","text":"based on results. Failure retains its evidence; no smaller machine-dependent"}
+{"type":"text","text":"partial dictionary is accepted as a completed arm."}
+{"type":"break"}
+{"type":"text","text":"Seal all 12 dictionaries before publishing any per-arm measurement. Report seed"}
+{"type":"text","text":"and optimized measurements separately, with exact source bytes, learned literals,"}
+{"type":"text","text":"framing, padding, packets and the existing complete independent decoder cost."}
+{"type":"text","text":"All helpers and existing solve adapters remain fully present in source bytes;"}
+{"type":"text","text":"there are no hidden macros or uncharged helpers. Two independent segmenters and"}
+{"type":"text","text":"an independent packet decoder must exactly reconstruct every source. Recheck code"}
+{"type":"text","text":"and qualified source hashes at the end. Retain private strings/traces/packets"}
+{"type":"text","text":"outside the repository; only aggregate results and hashes may be public."}

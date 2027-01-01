@@ -1,0 +1,52 @@
+{"type":"document","version":1,"sha256":"ba2910c370b5c8b285f9594ba927f68667f4d1ac907bfa6aa1fef9767f764fed","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"DTA-1: Deterministic Teacher-Automaton Closure"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Independent problem"}
+{"type":"break"}
+{"type":"text","text":"Let \\(A=\\{0,\\ldots,V-1\\}\\), let \\(x_0,\\ldots,x_{N-1}\\in A\\), and"}
+{"type":"text","text":"let \\(r_t\\) be a strictly positive teacher distribution on \\(A\\)."}
+{"type":"text","text":"Suppose a fixed canonical clustering rule assigns each training row a"}
+{"type":"text","text":"teacher label \\(z_t\\in\\{0,\\ldots,K-1\\}\\)."}
+{"type":"break"}
+{"type":"text","text":"Construct a finite student with:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"q_{t+1}=\\delta(q_t,x_t),"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"p_t=Q_{q_t},"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"where the decoder receives only the initial state, transition table,"}
+{"type":"text","text":"output tables, and previously decoded symbols."}
+{"type":"break"}
+{"type":"text","text":"Solve the following."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Among all deterministic transition tables, find one minimizing the"}
+{"type":"text","text":"   number of training disagreements"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   \\#\\{t:\\delta(z_t,x_t)\\ne z_{t+1}\\}."}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Run the selected transition table in closed loop over the training"}
+{"type":"text","text":"   symbols. For each reachable student state, find the real-valued"}
+{"type":"text","text":"   output distribution minimizing teacher cross entropy."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"For an integer total \\(M\\ge V\\), find the exact positive integer"}
+{"type":"text","text":"   output table minimizing the same objective under"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   k_a\\ge1,\\qquad \\sum_a k_a=M."}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Construct an equal-capacity hard-label control using the same"}
+{"type":"text","text":"   clustering, transition table, closed-loop states, denominator,"}
+{"type":"text","text":"   serialization, and arithmetic coder."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Prove that encoder and decoder states agree before every coded"}
+{"type":"text","text":"   symbol and that exact arithmetic decoding reconstructs the sequence."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Give a canonical serialization and count transition, output,"}
+{"type":"text","text":"   framing, and arithmetic payload bytes. State why teacher loss and"}
+{"type":"text","text":"   teacher labels are oracle evidence rather than score credit."}
+{"type":"break"}

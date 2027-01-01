@@ -1,0 +1,23 @@
+{"type":"document","version":1,"sha256":"a6e273c214c6dcfcedbd9c5a74b079581d7507d03676ed78d8a6e9ee05a49ef9","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Dated reporting correction — 2026-10-23"}
+{"type":"break"}
+{"type":"text","text":"The completed run exited zero under freeze 3ec1f7392 and prelaunch cap amendment"}
+{"type":"text","text":"c2925194b. Initial independent reporting stopped at the assertion in"}
+{"type":"text","text":"`verify_run_artifacts` requiring the measured reference `sources.json` file hash"}
+{"type":"text","text":"to equal the pinned original JSON file hash. `run.measure` parses and reserializes"}
+{"type":"text","text":"that file, so JSON key ordering can differ while every source string is identical."}
+{"type":"text","text":"All three reference source maps were confirmed equal; no source was changed."}
+{"type":"break"}
+{"type":"text","text":"The separate reporter now verifies the **original input file's pinned hash**,"}
+{"type":"text","text":"then requires exact parsed source-map equality and exact ordered vocabulary-list"}
+{"type":"text","text":"equality against the measured artifacts. Per-source byte hashes, qualification,"}
+{"type":"text","text":"packet reconstruction, costs and all selection rules remain unchanged. A new"}
+{"type":"text","text":"optional `--work` argument identifies the original input root; its default is"}
+{"type":"text","text":"the run directory's grandparent. No frozen execution hash, private artifact,"}
+{"type":"text","text":"search, qualification receipt or threshold changed. There was no rerun."}
+{"type":"break"}
+{"type":"text","text":"Four new unpinned regression tests accept different JSON layout/order, reject"}
+{"type":"text","text":"changed source content and reordered vocabulary entries, and reject incorrect"}
+{"type":"text","text":"pins or tampered original bytes. Together with the unchanged reporter tests,"}
+{"type":"text","text":"13 focused checks pass. Claude reviewed the correction at 22:30Z and approved"}
+{"type":"text","text":"this identity-preserving reporting fix."}

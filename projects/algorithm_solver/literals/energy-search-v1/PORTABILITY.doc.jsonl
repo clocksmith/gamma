@@ -1,0 +1,26 @@
+{"type":"document","version":1,"sha256":"6b4fb45cd459284659a3e2e66c95edd3a9b1cef4f0a0e336231ad830b27f5150","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Portable adapter boundary"}
+{"type":"break"}
+{"type":"text","text":"The proposed checkout destination is `projects/algorithm_solver/literals/energy-search-v1/`. This is staging for a reviewed **local commit only**, not publication approval. Canonical repository files are not edited by this lane."}
+{"type":"break"}
+{"type":"text","text":"The original private run, source modules and frozen results remain byte-for-byte unchanged. The portable copy makes only these implementation changes:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`harness.py` resolves sibling `../joint-v1/reachable_core.py` and `../readable-v1/literal_codec.py`, retaining their exact existing hashes. There is no task-path, environment-variable or arbitrary dependency fallback."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"`fixtures.py` replaces private source-path reads with the pinned `human-seed-fixture.json`: nine general snippets, their hashes, witness IDs/full-source hashes, original receipt identity and explicit receipt-needed flags. No full private program or original test body is included. Synthetic program text and split construction are unchanged."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"The corresponding provenance test checks immutable fixture/snippet/witness-hash integrity instead of reopening private source files. This is a deliberately narrower provenance check, not new semantic qualification."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"`run_checks.py` records dependency paths relative to the literals directory rather than absolute task paths. Its budgets, test suite, candidate policies, exact accounting and search procedures are unchanged."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Documentation links and commands use checkout-relative paths. Raw synthetic run artifacts are locally reproducible; the reviewed staging allowlist includes aggregate receipts only."}
+{"type":"break"}
+{"type":"text","text":"Pinned dependencies:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`joint-v1/reachable_core.py`: SHA256 `74b69275995f068ab227cdbc895984c2aa14ed98a971ff3d86bda14264ca7899`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`readable-v1/literal_codec.py`: SHA256 `64585df01200488e834540986f8ef99703dd99cecc76808a2b9654e1ea318afe`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`human-seed-fixture.json`: SHA256 `7c733e95ea3fd4464156076d02c343015eb0ef555c5caaba1a506e30f24d9b2d`."}
+{"type":"break"}
+{"type":"text","text":"The root coordinator owns shared-core integration. This package does not duplicate that core or the codec inside the energy-search directory. Tests import those pinned siblings, so a checkout missing them fails visibly."}
+{"type":"break"}
+{"type":"field","key":"All qualification claims remain unchanged","space":" ","value":"zero real problems qualified here, zero candidate-source execution, zero training and no trained-model quality result. Readable lines may be partial blocks. Synthetic split labels do not imply unseen evaluation. Real-data use still requires coordinator-approved source/contract/receipt envelopes and protected-boundary clearance."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Independent-review repairs"}
+{"type":"break"}
+{"type":"text","text":"The final portable revision additionally closes same-contract, direct-scoring and canonical-ID/alias eligibility gaps, restricts alternatives to the same language, and completes qualification schema requirements. Thirty mechanism tests and the unchanged 18 synthetic arms pass; no trained scorer is added. The runner now measures its stated new-file budget per invocation while retaining historical output. Original private artifacts and the initial portable receipt remain unchanged. See [review repair evidence](receipts/review-repairs-v2.json)."}

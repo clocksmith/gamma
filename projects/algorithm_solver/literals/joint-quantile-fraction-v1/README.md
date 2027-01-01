@@ -1,8 +1,8 @@
 # Joint fit quantiles strengthen the bound, but do not exclude 10%
 
-[Freeze](FREEZE.md), [design](DRAFT.md), [review](REVIEW.md),
+[Freeze](FREEZE.doc.jsonl), [design](DRAFT.doc.jsonl), [review](REVIEW.doc.jsonl),
 [metadata](evidence/results.json), [constraint diagnostics](evidence/quantile-diagnostics.json),
-[reporting note](REPORTING-NOTE.md).
+[reporting note](REPORTING-NOTE.doc.jsonl).
 
 All twelve fixed points completed and independently replayed. The strongest
 conditional bounds are **−23,660 for R and −23,655 for naming**, both at q=0.

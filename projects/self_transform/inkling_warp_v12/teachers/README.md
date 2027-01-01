@@ -8,6 +8,6 @@
 
 All five alternatives ran through one CPU Inkling model with the published attention factors applied on every eligible recurrent call. The test includes all the weights in each of the three public adapters. Each retained all 15 of the originally correct factual choices. Starting and ending weights and factual distributions were checked separately. There was no in-place transformation in this screen.
 
-Use [a bounded free-generation test of repeated actions](../turns/PLAN.md) for the AntiLoop use case and [separate training on a service-routing task](../service/PLAN.md) for a chance to find informative LoRA controls. These are separate tests. The reserved source programs remain unavailable for tuning.
+Use [a bounded free-generation test of repeated actions](../turns/PLAN.doc.jsonl) for the AntiLoop use case and [separate training on a service-routing task](../service/PLAN.doc.jsonl) for a chance to find informative LoRA controls. These are separate tests. The reserved source programs remain unavailable for tuning.
 
-[Predeclared tests](PLAN.md) · [Source constraints](INPUT.md) · [Scores](TABLES.md) · [Raw observations](observed) · [Independent scorer](judge12.py) · [First launch correction](STARTUP.md) · [How to reproduce](REPLAY.md)
+[Predeclared tests](PLAN.doc.jsonl) · [Source constraints](INPUT.doc.jsonl) · [Scores](TABLES.doc.jsonl) · [Raw observations](observed) · [Independent scorer](judge12.py) · [First launch correction](STARTUP.doc.jsonl) · [How to reproduce](REPLAY.doc.jsonl)

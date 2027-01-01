@@ -1,0 +1,67 @@
+{"type":"document","version":1,"sha256":"c1602df7ead0e0756b1c29f3330b23923278533805588a4e589d07a9b3328e10","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"A paid sparse correction to the final coder"}
+{"type":"break"}
+{"type":"text","text":"The dense512-byte correction remains retired on the exposed opening250KB:"}
+{"type":"text","text":"its exact upper,including Q16 rounding, is less than173.304ideal byte-equivalents."}
+{"type":"text","text":"That bound does not rule out a different,explicitly paid parameter format."}
+{"type":"text","text":"This is one final sparse-pricing test of the same fixed hidden-feature map,"}
+{"type":"text","text":"before considering different information sources. No native codec is rerun."}
+{"type":"break"}
+{"type":"text","text":"`fx2_sparse_residual_cost250k_v1` permits at most one nonzero coefficient per"}
+{"type":"text","text":"bit-position row. Each row chooses one of32 retained causal ternary features and"}
+{"type":"text","text":"an integer coefficient of magnitude1..16384 at scale32768. Parent state,features,"}
+{"type":"text","text":"count denominator and rounding stay unchanged. Missing hidden features are zero."}
+{"type":"break"}
+{"type":"text","text":"The complete parameter table has versionbyte1,eight presence bits,and20bits per"}
+{"type":"field","key":"active row","space":" ","value":"five feature-index bits,one sign bit,and14bits for magnitude-minus-one."}
+{"type":"text","text":"Finally pad with zero bits to a byte. Its total is"}
+{"type":"break"}
+{"type":"text","text":"    K(k) = 8 ceil((16 + 20k)/8) bits, 0 <= k <= 8."}
+{"type":"break"}
+{"type":"text","text":"The table occupies2..22bytes. The earlier unrun sketch used a signed16-bit"}
+{"type":"text","text":"coefficient,2..23bytes; before freezing,we removed its redundant zero code because"}
+{"type":"text","text":"the mask already represents absent rows. All32768 nonzero coefficients now have"}
+{"type":"text","text":"an exact15-bit code. Tests check every row mask,domain endpoints,padding and inverse."}
+{"type":"text","text":"Implementation,runtime and packaging multiplicities remain additional costs."}
+{"type":"break"}
+{"type":"text","text":"For one feature let x=phi*(y-p),G=sum(x),H=sum(x*x),and |a|<=1/2. The ideal gain"}
+{"type":"text","text":"is F(a)=sum ln(1+a*x). Because |x|<=1,"}
+{"type":"break"}
+{"type":"text","text":"    F''(a) = -sum x*x/(1+a*x)^2 <= -4H/9,"}
+{"type":"text","text":"    F(a) <= aG - 2a*a*H/9."}
+{"type":"break"}
+{"type":"text","text":"The exact quadratic maximum occurs with the sign of G and magnitude"}
+{"type":"text","text":"min(1/2,9|G|/(4H)); use zero when H=0. Its value is computed using integer first"}
+{"type":"text","text":"and second moments and rational arithmetic. This upper covers every permitted"}
+{"type":"text","text":"quantized coefficient; it does not assume the maximizing coefficient attains it."}
+{"type":"break"}
+{"type":"text","text":"Add the previously proved conservative Q16 rounding allowance per row. The row"}
+{"type":"text","text":"allowance includes every event with any nonzero feature,so it also bounds events"}
+{"type":"text","text":"for any particular selected feature. Convert to bits using a lower rational"}
+{"type":"text","text":"bound for ln2. For each k, sum the k largest row upper bounds and subtract K(k)."}
+{"type":"text","text":"Maximizing over all nine k values bounds every complete table,including padding."}
+{"type":"text","text":"This handles the cost interaction introduced by padding instead of pricing rows"}
+{"type":"text","text":"independently and forgetting the final bytes."}
+{"type":"break"}
+{"type":"text","text":"Two independent bounded subprocesses must reproduce the exact certificate. They"}
+{"type":"text","text":"rehash the native evidence,check encoder/decoder/repeat feature and coder identities,"}
+{"type":"text","text":"verify raw and WRT inverses,check every truth coordinate,and independently match"}
+{"type":"text","text":"the preceding gate's integer first moments. The native model is not executed;"}
+{"type":"text","text":"the supplied features are research evidence,not free final decoder assets."}
+{"type":"break"}
+{"type":"text","text":"Seven tests cover5160 scalar objective comparisons,256 table masks,12800 joint"}
+{"type":"text","text":"row-subset comparisons,malformed inputs,zero information and coefficient endpoints."}
+{"type":"text","text":"The discovery gate uses one CPU,1GiB memory,16MiB scratch and a360-second stop."}
+{"type":"text","text":"Resource or implementation failure is not a negative compression result."}
+{"type":"break"}
+{"type":"text","text":"A nonpositive exact paid upper rejects this entire sparse family under the"}
+{"type":"text","text":"declared ideal-data-plus-table pricing on this population. A positive upper"}
+{"type":"text","text":"permits a separate bounded fit and finite replay only. Neither result is a new"}
+{"type":"text","text":"native archive,complete package,full-corpus projection or winning score. No table"}
+{"type":"text","text":"encoding sweep follows a rejection under this gate. A later changed feature map"}
+{"type":"text","text":"must identify the information it adds and carry its own evidence and cost."}
+{"type":"break"}
+{"type":"text","text":"The full objective remains90000000 complete bytes with exact canonical enwik9"}
+{"type":"text","text":"reconstruction and independent eligibility evidence. Full-corpus score is unknown."}
+{"type":"break"}
+{"type":"field","key":"Terminal","space":" ","value":"both exact evaluations and retained inverse/observation checks passed. The best optimistic paid upper is -13.3076034171 bits (two active rows, seven table bytes). All permitted sparse tables fail this ideal-plus-table economic test, including the conservative Q16 rounding allowance. No fitting or native integration is authorized. This is not a finite-archive bound. See [terminal](../operations/provenance/fx2_sparse_residual_terminal_20260915.json)."}

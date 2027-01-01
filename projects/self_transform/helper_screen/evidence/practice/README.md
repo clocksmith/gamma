@@ -11,7 +11,7 @@ With one and two passes Inkling answered 1 and 7 of the easy items and 7 and 6 o
 
 ## Inkling thinking worker
 
-The [added](../../ADDED.md) worker ran the 24 harder items twice before any registered thinking arm started.
+The [added](../../ADDED.doc.jsonl) worker ran the 24 harder items twice before any registered thinking arm started.
 
 | Run | Right of 24 | Thoughts started | Thoughts closed unaided | Thinking tokens | Seconds |
 | --- | ---: | ---: | ---: | ---: | ---: |

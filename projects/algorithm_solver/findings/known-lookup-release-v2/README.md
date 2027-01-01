@@ -66,7 +66,7 @@ claim that successful public tests alone establish problem identity.
 Query embeddings use Qwen3-Embedding-0.6B through CPU PyTorch/Transformers with four
 threads. Weights are the provisioned, hash-verified copy stored under Doppler's
 data directory; Doppler does not execute this candidate. There is no neural
-reranker or generation. The [earlier Doppler reranker configuration](../../HISTORY.md#reranker-repaired-execution-rejected-configuration)
+reranker or generation. The [earlier Doppler reranker configuration](../../HISTORY.doc.jsonl#reranker-repaired-execution-rejected-configuration)
 remains rejected; it is not silently enabled.
 
 Across all 24 warm requests, p50 was 341 ms, p95 488 ms, maximum 551 ms, including
@@ -92,7 +92,7 @@ browser regressions passed. No full-repository CI claim is made.
 
 ## Reproduce and preserve boundaries
 
-[Usage](../../qualified-lookup.md) documents the approved-reference service.
+[Usage](../../qualified-lookup.doc.jsonl) documents the approved-reference service.
 The immutable provisioned-host snapshot is `/tmp/gamma-release-v2`, backed up under
 `/home/x/deco/gamma/projects/algorithm_solver/runs/known-lookup-qualification-checkpoints/release-v2/`.
 Its raw runs retain complete responses, independent scoring and executed examples;

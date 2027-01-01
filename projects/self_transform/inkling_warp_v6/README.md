@@ -8,8 +8,8 @@ blocks. They disagreed on only one message. This is one ceiling-limited
 stream. It cannot determine whether changing an editing strategy helps
 when the model has substantial room to improve.
 
-[Protocol](PROTOCOL.md) · [Decision and timing tables](TABLES.md) ·
-[Order of evidence](sealing.md) · [Offline and GPU instructions](REPLAY.md)
+[Protocol](PROTOCOL.doc.jsonl) · [Decision and timing tables](TABLES.doc.jsonl) ·
+[Order of evidence](sealing.doc.jsonl) · [Offline and GPU instructions](REPLAY.doc.jsonl)
 
 ## What changed
 
@@ -52,7 +52,7 @@ when the model has substantial room to improve.
 
 The strongest result is a way to rule out a selector advantage on a
 particular menu before reading the labels. The bound is elementary. It
-does not certify a superior method. [Derivation and byte accounting](MECHANISM.md).
+does not certify a superior method. [Derivation and byte accounting](MECHANISM.doc.jsonl).
 
 ## Decision
 

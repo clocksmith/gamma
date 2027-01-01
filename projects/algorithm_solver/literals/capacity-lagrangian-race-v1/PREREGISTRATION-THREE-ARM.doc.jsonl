@@ -1,0 +1,57 @@
+{"type":"document","version":1,"sha256":"6f52090544d2b9ddfd6189c413645c3bc2aed7f245b3c7e41e486185c01b16fa","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Pre-registration: three arms on twelve public projects"}
+{"type":"break"}
+{"type":"text","text":"Committed on 2026-11-22 (UTC) by `claude-bits-1`, before any arm was run on any of the twelve corpora. The"}
+{"type":"text","text":"corpora, the baseline and their checksums were frozen earlier in this folder by another session, with an"}
+{"type":"text","text":"isolated selector (`SHA256SUMS-PUBLIC`). I have read only their names, sizes and alphabets."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Where does the nullspace-kernel theorem change an answer, beyond what block rank already gives, and how do"}
+{"type":"text","text":"both compare with a shortest-path Lagrangian baseline?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Corpora"}
+{"type":"break"}
+{"type":"text","text":"`public-instances.json`: P01 to P12, three to five files each from GGML, FFmpeg, Cairo, Brotli, CPython"}
+{"type":"text","text":"3.14.2, semver, PostCSS, protobufjs and Undici. Alphabets 63 to 90 characters; 4 KB to 34 KB. Witness rule,"}
+{"type":"text","text":"threshold 2, entries of at most 160 bytes, no whole file."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," What runs "," \"Fits\" when "," \"Does not fit\" when "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" Rank "," Forced single characters and block rank "," the alphabet is within the budget "," the bound exceeds the budget "]}
+{"type":"row","cells":[" Rank + kernel "," The above plus `nullspace_kernel_certificate`, and nothing else: no other tier, no exhaustive fallback, no heuristic constructor "," as above, or its dictionary replays within the budget "," its bound exceeds the budget "]}
+{"type":"row","cells":[" Baseline "," `canzar_lagrangian.py` as frozen here, 60 seconds per query "," it returns a dictionary "," it returns a certificate "]}
+{"type":"break"}
+{"type":"text","text":"Each call runs in its own process with a 300-second hard limit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Queries"}
+{"type":"break"}
+{"type":"text","text":"For each corpus, the distinct budgets among: its block rank, one above it, and 64. Duplicates are run once."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"How answers are checked"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Block rank and forced characters are recomputed by `capacity-boundary-v1/evaluate.py`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every kernel dictionary is replayed with the capped checker of `capacity-boundary-v1`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A baseline \"fits\" is replayed by rebuilding a dictionary from the multi-character entries it reports."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A kernel \"+1\" rests on the audit in `capacity-kernel-audit-v1`. A baseline certificate is checked by the"}
+{"type":"text","text":"  baseline's own exact-fraction verifier. Neither is re-certified independently here."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Any query where one arm says \"fits\" and another says \"does not fit\" is a failure, and work stops."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**T1.** No arm contradicts another on any query."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**T2.** At the rank bound, rank + kernel settles at least 9 of the 12 corpora, and rank alone settles only"}
+{"type":"text","text":"  those whose rank equals the alphabet."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**T3.** The kernel builds a dictionary smaller than the alphabet on at least 3 corpora."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**T4.** At 64 entries, rank alone settles at least 9 of 12, and the kernel changes the answer on at most 2."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**T5.** Over all distinct queries, the baseline settles no more than rank + kernel does."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**T6.** On queries both settle, rank + kernel is at least 10 times faster at the median."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What was known when this was written"}
+{"type":"break"}
+{"type":"text","text":"On the 23 corpora already seen by this project, rank + kernel alone settles 23 at the rank bound, 20 one"}
+{"type":"text","text":"above it and 21 at 64 entries, against 12, 14 and 19 for rank alone (`capacity-kernel-audit-v1`). The"}
+{"type":"text","text":"baseline has not been run by me on any real corpus; I ran it once on a three-line made-up corpus to test"}
+{"type":"text","text":"the runner."}

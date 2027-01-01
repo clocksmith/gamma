@@ -7,9 +7,9 @@ identical token sequences on all 16. Four demonstrations in context got
 seven right. Neither sign of the arithmetic edit improved support loss, so
 the frozen selector chose no edit. No evolving proposer, GPU or paid run.
 
-[Pre-run protocol](PROTOCOL.md) · [Independent decision rule](criteria.md) ·
+[Pre-run protocol](PROTOCOL.doc.jsonl) · [Independent decision rule](criteria.doc.jsonl) ·
 [Scores and changed answers](first/score.json) · [Raw generations](first/screen/predictions.json) ·
-[Mechanism](MECHANISM.md) · [Replay](REPLAY.md)
+[Mechanism](MECHANISM.doc.jsonl) · [Replay](REPLAY.doc.jsonl)
 
 ## What the model actually generated
 

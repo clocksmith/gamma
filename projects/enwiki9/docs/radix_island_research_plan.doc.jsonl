@@ -1,0 +1,125 @@
+{"type":"document","version":1,"sha256":"0952457ab38ad230a824621d55be2217e824cfabf2b1997f484cc28cb0ef3862","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"RADIX-ISLAND: Run-Lifted Numeric Event Coding"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"TERMINAL NEGATIVE / ZERO SCORE CREDIT"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Distinction from terminal RADIX-STC"}
+{"type":"break"}
+{"type":"text","text":"`radix_stc_context_ordered_numeric_v1` is terminal negative. Its opening-1M"}
+{"type":"text","text":"N4 representation regressed by 1,013 native archive bytes because the framed"}
+{"type":"text","text":"main and numeric material still traveled through the selected parent."}
+{"type":"break"}
+{"type":"text","text":"RADIX-ISLAND is a distinct successor:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"it begins from completed exact WRT emission groups;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"one typed event replaces an eligible digit run;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"numeric values bypass endpoint428;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the normalized main stream derives island skeletons and stable keys;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a small integer mixed-radix/delta coder handles the numeric side."}
+{"type":"break"}
+{"type":"text","text":"The retired wrapper-level neighborhood remains closed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gate 0: zero-credit regret oracle"}
+{"type":"break"}
+{"type":"text","text":"The first tool is:"}
+{"type":"break"}
+{"type":"text","text":"`tools/radix_island_oracle.py`"}
+{"type":"break"}
+{"type":"text","text":"It binds:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the selected final pre-truth P1 trace;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the exact WRT store and dictionary;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact WRT-to-raw emission groups;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"maximal eligible ASCII digit runs;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"decoder-derived run and island keys."}
+{"type":"break"}
+{"type":"text","text":"Parent digit-event cost is measured in deterministic integer qbits. This is"}
+{"type":"text","text":"not an additive archive measurement."}
+{"type":"break"}
+{"type":"text","text":"Replacement costs are explicitly charged:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"per-digit or per-run markers;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"long-run length codes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"truncated-binary mixed-radix values;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"direct/delta mode bits;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"unchanged-field bitmaps;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"adaptive zigzag Rice residuals;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"fixed side framing."}
+{"type":"break"}
+{"type":"text","text":"The conservative control charges a two-byte marker for every short run. No"}
+{"type":"text","text":"reserved WRT byte is assumed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Controls"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`R1_per_digit_direct`: eight marker bits per digit plus direct values."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`R2_run_direct_optimistic_marker`: four marker bits per run."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`R2_run_direct_conservative_marker`: sixteen marker bits per run."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`R3_occurrence_delta_conservative_marker`: length-keyed occurrence control."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`R3_context_delta_conservative_marker`: exact decoder-derived run keys."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`R4_island_delta_conservative_marker`: multi-field island keys and deltas."}
+{"type":"break"}
+{"type":"text","text":"The oracle passes only if:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"conservative `R4` saves at least 3,000 B/M;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"context-keyed coding beats the occurrence control;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"island composition beats independent context-keyed runs."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Native authorization"}
+{"type":"break"}
+{"type":"text","text":"A positive opening oracle authorizes only frozen disjoint oracle replay. Native"}
+{"type":"text","text":"work begins only after aggregate distant traces also clear 3,000 B/M."}
+{"type":"break"}
+{"type":"text","text":"Native candidates must replay their own changed probability trajectory:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`R0`: adjacent parent control;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`R2`: post-WRT run lifting plus direct numeric side coder;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`R4`: frozen island and delta composition."}
+{"type":"break"}
+{"type":"text","text":"Old-trajectory probabilities receive zero score credit."}
+{"type":"break"}
+{"type":"text","text":"Canonical 10M promotion requires:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 25,000 gross archive bytes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 23,000 net bytes after source and framing;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"no more than 64,000 incremental package bytes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 1.5 percent fewer main predictions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least one percent decode wall reduction;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact roundtrip and deterministic second archive."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Claim boundary"}
+{"type":"break"}
+{"type":"text","text":"External STC evidence and every oracle result receive zero score credit."}
+{"type":"text","text":"RADIX-ISLAND changes no forecast until a counted native executable produces an"}
+{"type":"text","text":"exact archive, source receipt, roundtrip, deterministic replay, memory receipt,"}
+{"type":"text","text":"runtime receipt, and disjoint transfer evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Opening-1M terminal oracle result"}
+{"type":"break"}
+{"type":"text","text":"Receipt:"}
+{"type":"break"}
+{"type":"text","text":"`results/radix_island_oracle_opening_1m_v1/decision.json`"}
+{"type":"break"}
+{"type":"text","text":"The exact WRT/P1 population contains 21,082 eligible digit bytes in 7,448"}
+{"type":"text","text":"runs. The parent spends 14,049,529 qbits on those events, or 2.603215 bits per"}
+{"type":"text","text":"digit."}
+{"type":"break"}
+{"type":"text","text":"The crucial lower bound fails before native integration:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"direct mixed-radix values cost 68,664 bits, or 3.257186 bits per digit;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"direct values alone therefore exceed the parent's digit cost before any NUM"}
+{"type":"text","text":"  marker, framing, source, or changed-trajectory penalty;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"optimistic four-bit run markers produce minus 5,463.253 B/M;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"conservative direct run lifting produces minus 16,635.253 B/M;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"conservative context-keyed deltas produce minus 15,748.753 B/M;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"full conservative islands produce minus 15,826.628 B/M."}
+{"type":"break"}
+{"type":"field","key":"Context ordering is a small positive primitive","space":" ","value":"it saves 1,063 side bits versus"}
+{"type":"field","key":"the occurrence control. Island composition is negative","space":" ","value":"it adds 623 bits"}
+{"type":"text","text":"versus independently context-keyed runs."}
+{"type":"break"}
+{"type":"field","key":"Verdict","space":" ","value":"`retire_radix_island_insufficient_or_noncompositional_oracle`."}
+{"type":"break"}
+{"type":"text","text":"Do not implement native R2/R4, run distant scopes, tune island separators, or"}
+{"type":"text","text":"weaken marker accounting. The parent already codes digits below the standalone"}
+{"type":"text","text":"mixed-radix entropy paid by this construction. The external BWT-family effect"}
+{"type":"text","text":"does not transfer to the selected endpoint's digit-regret economics."}

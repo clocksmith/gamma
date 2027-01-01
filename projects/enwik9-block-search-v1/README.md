@@ -3,11 +3,11 @@
 On a held-out 5,000,000-byte slice, reusing identical encodes reproduced
 all 35 reference archives byte for byte and reduced wall time from 492.02
 to 369.54 seconds. This result covers raw, token and field-demultiplexing
-transforms in the [revised protocol](E1b.md).
+transforms in the [revised protocol](E1b.doc.jsonl).
 
 ## Evidence
 
-The [first protocol](PLAN.md) failed during the reference decode. In
+The [first protocol](PLAN.doc.jsonl) failed during the reference decode. In
 [trial 6](C0-legacy-failure.json) all three blocks chose the archived
 word-map transform. This format lets an escaped high byte double as a
 dictionary reference. A one-byte input reproduces the failure. The second
@@ -73,7 +73,7 @@ for independent confirmation of future changes.
 
 ## E2 stopped on development data
 
-The [internal pilot](PLAN-E2.md) at `5886b5a1f` retained all 32 exact
+The [internal pilot](PLAN-E2.doc.jsonl) at `5886b5a1f` retained all 32 exact
 winners and produced the same 734,616-byte archive but missed the 3x
 compute threshold. The [receipt](development.json) records 11.17 to
 7.08 wall seconds and 11.14 to 7.05 CPU seconds. Of 256 choices it

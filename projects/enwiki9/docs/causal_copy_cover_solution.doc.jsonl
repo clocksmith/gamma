@@ -1,0 +1,61 @@
+{"type":"document","version":1,"sha256":"864b9eb8921fa096cf4eaf6f6d36ee6e83c0e1b458b1b4ce5792102129a2b032","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution to Independent Problem CC-1"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"`COMPLETE INTERNAL SOLUTION`"}
+{"type":"break"}
+{"type":"text","text":"Index the end-sorted candidates from \\(1\\) through \\(m\\). Every optimal cover"}
+{"type":"text","text":"using candidates at most \\(i\\) either excludes \\(i\\), with value \\(F(i-1)\\), or"}
+{"type":"text","text":"includes \\(i\\). In the latter case all other selected targets must end by"}
+{"type":"text","text":"\\(s(i)\\), so their optimal value is \\(F(\\pi(i))\\). Hence"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"F(i)=\\max\\{F(i-1),w(i)+F(\\pi(i))\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Set \\(F(0)=0\\). Binary search over sorted target ends computes every"}
+{"type":"text","text":"\\(\\pi(i)\\). Sorting costs \\(O(m\\log m)\\), all searches cost"}
+{"type":"text","text":"\\(O(m\\log m)\\), and the recurrence and backtracking are linear."}
+{"type":"break"}
+{"type":"text","text":"On a recurrence tie, exclusion omits the greatest current candidate index."}
+{"type":"text","text":"Induction shows that the resulting selected-index indicator is"}
+{"type":"text","text":"lexicographically least when read from greatest index downward. This makes the"}
+{"type":"text","text":"maximum-weight cover canonical and, in particular, avoids a latest-order"}
+{"type":"text","text":"inclusion whenever an equal optimum does not need it."}
+{"type":"break"}
+{"type":"text","text":"A certificate lists selected candidates and the claimed DP values. A verifier"}
+{"type":"text","text":"checks candidate equality against the source word, target disjointness, every"}
+{"type":"text","text":"predecessor, every recurrence, and the tie rule. After candidates and"}
+{"type":"text","text":"predecessors are sorted, this is linear."}
+{"type":"break"}
+{"type":"text","text":"For decoding, scan target positions from left to right. At an unselected"}
+{"type":"text","text":"position, consume the next literal. At a command start, append"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"x_{u},x_{u+1},\\ldots,x_{u+\\ell-1}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"sequentially from the already reconstructed output. If source and target"}
+{"type":"text","text":"overlap, every source symbol needed at copy step \\(j\\) either predates the"}
+{"type":"text","text":"target or was reconstructed at an earlier copy step. Induction on output"}
+{"type":"text","text":"position proves exact reconstruction."}
+{"type":"break"}
+{"type":"text","text":"Let \\(B(c)\\) be the ideal cost of the target and \\(K(c)\\) the command cost."}
+{"type":"text","text":"For disjoint targets, omitted ideal costs and command costs add, so total"}
+{"type":"text","text":"saving is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\sum_{c\\in P}[B(c)-K(c)]=\\sum_{c\\in P}w(c)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The interval recurrence therefore gives the exact ideal optimum over the"}
+{"type":"text","text":"supplied family."}
+{"type":"break"}
+{"type":"text","text":"Finally, for any fixed cover \\(P\\), its value changes by at most"}
+{"type":"text","text":"\\(\\sum_{c\\in P}\\eta(c)\\). Comparing an old optimum under new weights and a new"}
+{"type":"text","text":"optimum under old weights gives"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"|\\operatorname{OPT}(w)-\\operatorname{OPT}(w')|"}
+{"type":"text","text":"\\le"}
+{"type":"text","text":"\\max_P\\sum_{c\\in P}\\eta(c)."}
+{"type":"text","text":"\\]"}

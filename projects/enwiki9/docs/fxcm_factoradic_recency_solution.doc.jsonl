@@ -1,0 +1,147 @@
+{"type":"document","version":1,"sha256":"303391c3d677e02dba8024c310598af3820f673dcb4533844bb5f85a14f34681","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution to FRT-1: Factoradic Recency Tie-Breaking"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Canonical ranking"}
+{"type":"break"}
+{"type":"text","text":"Write \\(f_i=(A-1-i)!\\). At position \\(i\\), let \\(d_i\\) be the index of"}
+{"type":"text","text":"\\(\\pi_i\\) in the increasing list of ways not used at earlier positions. Then"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"0\\le d_i\\le A-1-i"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{\\operatorname{rank}(\\pi)=\\sum_{i=0}^{A-1}d_i(A-1-i)!}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Conversely, for \\(0\\le r<A!\\), repeatedly set"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"d_i=\\left\\lfloor\\frac r{(A-1-i)!}\\right\\rfloor,"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"r\\leftarrow r\\bmod (A-1-i)!,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and remove the element at index \\(d_i\\) from the increasing available list."}
+{"type":"text","text":"The mixed-radix bounds make every removal legal. Euclidean division recovers"}
+{"type":"text","text":"exactly the original digits, so rank and unrank are mutual inverses. This is"}
+{"type":"text","text":"the lexicographic enumeration of \\(S_A\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Minimum fixed width"}
+{"type":"break"}
+{"type":"text","text":"There are exactly \\(A!\\) states. An injective \\(b\\)-bit representation"}
+{"type":"text","text":"requires \\(2^b\\ge A!\\), hence"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"b\\ge\\lceil\\log_2(A!)\\rceil."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Binary encoding of the rank attains this bound. Therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{b_{\\min}=\\lceil\\log_2(A!)\\rceil}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Move-to-front state machine"}
+{"type":"break"}
+{"type":"text","text":"For access to way \\(j\\), remove \\(j\\) from its unique position in \\(\\pi\\),"}
+{"type":"text","text":"shift the preceding prefix right by one position, and insert \\(j\\) at position"}
+{"type":"text","text":"zero. Call the resulting permutation \\(F_j(\\pi)\\). The integer transition is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{T(r,j)=\\operatorname{rank}(F_j(\\operatorname{unrank}(r)))}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Every operation is a function on a finite domain, and rank/unrank are"}
+{"type":"text","text":"bijections, so \\(T\\) is deterministic and closed on \\(\\{0,\\ldots,A!-1\\}\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Priority-compatible LRU replacement"}
+{"type":"break"}
+{"type":"text","text":"Let \\(m=\\min_i p_i\\) and \\(M=\\{i:p_i=m\\}\\). The set is nonempty. Scan"}
+{"type":"text","text":"\\(\\pi\\) from position \\(A-1\\) toward zero and select the first member of"}
+{"type":"text","text":"\\(M\\). This is the unique member of \\(M\\) with greatest recency position and"}
+{"type":"text","text":"therefore its least-recently used member. Since selection is restricted to"}
+{"type":"text","text":"\\(M\\), the rule never replaces a way whose priority exceeds the minimum."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Stack-distance invariant"}
+{"type":"break"}
+{"type":"text","text":"Initially the fixed permutation defines the order among never-accessed ways."}
+{"type":"text","text":"Assume the order is recency-correct before an access to \\(j\\). Move-to-front"}
+{"type":"text","text":"places \\(j\\) ahead of every other way. It preserves the relative order of all"}
+{"type":"text","text":"other ways, whose last-access times did not change. Thus the order remains"}
+{"type":"text","text":"recency-correct by induction. A way at position \\(r\\) has exactly the \\(r\\)"}
+{"type":"text","text":"ways preceding it accessed more recently, proving the claim."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"6. Direct costs"}
+{"type":"break"}
+{"type":"text","text":"Using an array-backed available list:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"rank performs at most \\(A(A+1)/2\\) equality inspections and \\(A\\)"}
+{"type":"text","text":"  multiply-adds;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"unrank performs \\(A\\) divisions/remainders and at most"}
+{"type":"text","text":"  \\(A(A-1)/2\\) element shifts;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"move-to-front performs at most \\(A\\) comparisons and \\(A-1\\) shifts;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"minimum-priority/LRU selection performs \\(A-1\\) priority comparisons and at"}
+{"type":"text","text":"  most \\(A\\) membership checks."}
+{"type":"break"}
+{"type":"text","text":"For fixed \\(A=10\\), all costs are fixed constants. Faster tables or specialized"}
+{"type":"text","text":"code do not alter the theorem."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"7. Ten-way FXCM layout"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"10!=3,628,800,"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"2^{21}=2,097,152<10!<4,194,304=2^{22}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Hence exactly 22 bits are necessary and sufficient, and a 32-bit field is"}
+{"type":"text","text":"ample."}
+{"type":"break"}
+{"type":"text","text":"The existing logical fields occupy:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"20\\text{ checksum bytes}+1\\text{ shared byte}+70\\text{ state bytes}=91"}
+{"type":"text","text":"\\text{ bytes}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Their two-byte-aligned record size is 92. A four-byte field begins at the next"}
+{"type":"text","text":"four-byte-aligned offset, 92, and ends at 96. The resulting record has size and"}
+{"type":"text","text":"alignment"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{\\operatorname{offset}(\\text{rank})=92,\\quad"}
+{"type":"text","text":"|\\text{record}|=96,\\quad \\operatorname{align}=4}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"It therefore fits exactly in the already allocated 96-byte B2 cell and changes"}
+{"type":"text","text":"neither bucket count nor dominant allocation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"8. Certificate and transfer"}
+{"type":"break"}
+{"type":"text","text":"A finite certificate binds \\(A\\), factorials, rank byte order, initial rank,"}
+{"type":"text","text":"cell offsets, transition code, and the priority/LRU rule. A verifier checks:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"\\(\\operatorname{rank}(\\operatorname{unrank}(r))=r\\) for every"}
+{"type":"text","text":"  \\(0\\le r<A!\\);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"representative or exhaustive move-to-front transitions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"selected ways belong to the minimum-priority set and are latest in the"}
+{"type":"text","text":"  reverse recency scan;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"scalar sizes, member offsets, record size, and alignment."}
+{"type":"break"}
+{"type":"text","text":"For encoder/decoder synchronization, induct on coded events. Equal prior state"}
+{"type":"text","text":"and decoded history yield equal bucket, priorities, rank, hit/replacement way,"}
+{"type":"text","text":"probability, update, and next rank. Thus both sides remain synchronized and"}
+{"type":"text","text":"lossless. The archive may differ from B2 because tie eviction changes future"}
+{"type":"text","text":"predictor state."}
+{"type":"break"}
+{"type":"text","text":"The native candidate is fail-closed:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"compressed package growth must be at most 8,192 bytes over B2;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"exact 250K roundtrip, deterministic replay, and decimal-memory guard pass;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"the frozen 1M archive must beat B2 by at least 8 bytes;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"exact 10M counted total must improve by at least 128 bytes before transfer;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"all mandatory distant scopes must remain source-counted positive;"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"only complete full-corpus replay can receive Hutter score credit."}

@@ -1,0 +1,92 @@
+{"type":"document","version":1,"sha256":"051dd8af49b49e280a982bd623098e515e0f916653facff17c4ec990a948c4c0","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Matched 80, iteration 3: frozen design"}
+{"type":"break"}
+{"type":"text","text":"Goal v2:2a, with compression-first and human-readable policies kept as separate"}
+{"type":"text","text":"scorecards. [contract.json](contract.json) pins every input by SHA-256 and states every"}
+{"type":"text","text":"budget, seed and rule; this page summarizes it. It was committed before any arm ran."}
+{"type":"text","text":"Results will be added in a separate commit (README.md, RESULTS.md, results.json, run-v1/)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Why"}
+{"type":"break"}
+{"type":"text","text":"[matched80-v2](../matched80-v2/README.md) reached 9,910 selections at 7 bits (promoted)"}
+{"type":"text","text":"and 6,360 at 8 bits (-0.83%, not promoted). Its polish tested a small neighborhood"}
+{"type":"text","text":"(12 additions, 4 removals, about 500 trials) and stopped at the first round without"}
+{"type":"text","text":"improvement. [matched80-v1](../matched80-v1/README.md) found that a designed-only"}
+{"type":"text","text":"readable menu spells out names (`result`, `items`, `values`) and statement tails"}
+{"type":"text","text":"(`) {`, `];`) one character at a time."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Literal scorecard (compression policy, 80 compact sources)"}
+{"type":"break"}
+{"type":"text","text":"The 80 compact sources are the published BITS joint80 cohort. Only compact sources are"}
+{"type":"field","key":"searched","space":" ","value":"every v1/v2 joint arm chose compact for all 80 problems, and a compact-only"}
+{"type":"text","text":"trial is about 4.6x cheaper. Codec, fallback, scoring and verification are matched80-v1's."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Start "," Search "," Trial cap per run "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," ---: "]}
+{"type":"row","cells":[" wide-v2polish-128/256 "," v2 polish result (9,910 / 6,360) "," deterministic local search "," 600,000 "]}
+{"type":"row","cells":[" wide-scalev2-128/256 "," scale-v2 compact marginal (10,155 / 6,413, the live 8-bit) "," same "," 600,000 "]}
+{"type":"row","cells":[" ils-128/256-s1..s5 "," better wide arm of that size "," seeded iterated local search, seeds 1-5 "," 400,000 per seed "]}
+{"type":"break"}
+{"type":"field","key":"Local search round","space":" ","value":"exact deletion harm of every learned entry, exact gain of 96"}
+{"type":"text","text":"hybrid additions (3/4 joint-v1 span order, 1/4 designed pieces ranked by the v1"}
+{"type":"text","text":"estimator), then exact tests of the 500 best-estimated swaps and the 150 best-estimated"}
+{"type":"text","text":"double swaps (16 additions, 8 lowest-harm removals). The best exact (selections, package"}
+{"type":"text","text":"bytes) improvement is accepted; a round without one ends the search. ILS kicks remove 4"}
+{"type":"text","text":"(128) or 8 (256) learned entries chosen by `random.Random(seed)`, refill greedily from a"}
+{"type":"text","text":"24-entry shortlist, search again and keep only improvements."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Readable scorecard (readable-units-v1)"}
+{"type":"break"}
+{"type":"text","text":"Every non-fallback entry must be a unit from [units.py](units.py) (name, member name,"}
+{"type":"text","text":"keyword head, statement tail, operator run or indentation run; witnessed in at least two"}
+{"type":"text","text":"problems of that style; at most 32 bytes) or, in pool `units-designed`, an approved"}
+{"type":"text","text":"matched80-v1 designed piece. No mined fragment is admitted; the runner asserts this on"}
+{"type":"field","key":"every final dictionary. Arms","space":" ","value":"pools `units` and `units-designed` x canonical and compact"}
+{"type":"text","text":"x 128 and 256. Each style/pool runs the matched80-v1 learner (shortlist 48, 8,800"}
+{"type":"text","text":"trials), then each size is polished with readable candidates only (100,000 trials)."}
+{"type":"field","key":"Reference","space":" ","value":"the matched80-v1 designed-only arm of the same style and size. Also reported:"}
+{"type":"text","text":"the token-aligned selection fraction (selections that do not split a name, number,"}
+{"type":"text","text":"string or multi-character operator)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Accounting and reporting"}
+{"type":"break"}
+{"type":"text","text":"Package bytes = LTD1 dictionary + every LTV1 packet with its 41-byte header, reported as"}
+{"type":"text","text":"dictionary, packets and total; the shared decoder is unchanged and listed separately."}
+{"type":"text","text":"Every arm reports per-problem min / median / p90 / max and per-problem deltas against its"}
+{"type":"text","text":"reference (better / same / worse, largest increase). All seeds are reported with"}
+{"type":"text","text":"min / median / max. Trial caps bind; time limits (5,400 s) are safety limits and are"}
+{"type":"text","text":"flagged if reached. Children run with `PYTHONHASHSEED=0`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"L1: wide-v2polish beats its start at both sizes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"L2: the best 8-bit literal arm meets the unchanged 8-bit bar."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"L3: at each size, at least 4 of 5 seeds improve on their start, with spread at most 1% of the median."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"L4: at each size, wide-scalev2 ends within 1% of wide-v2polish."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"R1: units-designed uses fewer selections than designed-only at each style and size."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"R2: units-designed uses no more selections than units at each style and size."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"R3: units-designed is more token-aligned than designed-only at each style and size."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Promotion (unchanged [BITS_PROMOTION.md](../BITS_PROMOTION.md))"}
+{"type":"break"}
+{"type":"text","text":"Per size the candidate is the literal arm (wide or any seed) with the fewest selections,"}
+{"type":"text","text":"then package bytes, then name; every seed is reported. 8-bit: at most 6,284 selections and"}
+{"type":"text","text":"12,370 package bytes. 7-bit: at most 9,711 selections and 13,437 package bytes. A"}
+{"type":"text","text":"qualifying result still needs an independently verified guide package and passing BITS"}
+{"type":"text","text":"checks. No joint80 readable slot is live; the empty-slot rule (fewer total presses than"}
+{"type":"text","text":"6,413 x 9 = 57,717) is reported, not relaxed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Disclosure"}
+{"type":"break"}
+{"type":"text","text":"Before freezing, the runner was smoke-tested end to end with 800-trial caps (and 200/300"}
+{"type":"text","text":"for readable arms) in a scratch directory to check plumbing and timing (about 3 ms per"}
+{"type":"text","text":"exact trial on Mars, 1.5 ms on Jupiter). Those outputs are not results and were"}
+{"type":"text","text":"discarded; no budget or rule was changed after that smoke run."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reproduce"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 -B -m unittest test_run -v"}
+{"type":"code","text":"python3 -B run.py --output run-v1 --parallel 18"}
+{"type":"code","text":"python3 -B report.py"}
+{"type":"endCode","marker":"```"}

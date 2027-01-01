@@ -1,0 +1,14 @@
+{"type":"document","version":1,"sha256":"21e777b5bcf2acda6495615b57dd9c6a523a79f41887ac08eef438220c575c26","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Amendment 1, 2026-10-23: stricter solver-consistency check (before launch)"}
+{"type":"break"}
+{"type":"text","text":"Following Codex's approval note (gamma-team LOG, 18:40Z), the check on solver-optimal instances becomes"}
+{"type":"text","text":"`abs(exact - objective) <= 1e-6`, replacing equality after rounding. A large numerical discrepancy now fails"}
+{"type":"text","text":"the run instead of being rounded away. Nothing has run, and no instance, arm, budget, prediction or"}
+{"type":"text","text":"interpretation rule changes."}
+{"type":"break"}
+{"type":"text","text":"Reporting will follow the same note:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"all 6 instances per size stay in witness summaries, with a missing witness marked incomplete;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the 4-of-6 solver-optimal rule stays an additional gate;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"dictionary hashes are JSON-content hashes; the written files add a trailing newline."}
+{"type":"break"}
+{"type":"text","text":"`contract.json`'s hash for `mip-audit-v2/audit.py` changes from `0c0d46f7a7feb73c0cdf1253b25415827535fda605ff0faaa74a71ab94847dd6` to `1d418780137c1302b60250a3e550b8c1540b60784f742defe504d6cfdde7e19b`."}

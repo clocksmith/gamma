@@ -1,0 +1,61 @@
+{"type":"document","version":1,"sha256":"72ba81d9974f512a275c03498d83e80ed24cd128392221ef5c31db2cdd5dfeeb","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"WGSL Repair V13 Semantic Contract"}
+{"type":"break"}
+{"type":"text","text":"V13 freezes the semantic evaluation requirements that follow V12. It does not"}
+{"type":"text","text":"modify V12, select one external20 seed, or claim semantic WGSL correctness. The"}
+{"type":"text","text":"machine-readable policy is"}
+{"type":"text","text":"`tools/policies/wgsl-repair-v13-semantic-policy.json`; the current readiness"}
+{"type":"text","text":"receipt is `wgsl-repair-v13-semantic-readiness-2026-07-13.json`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen pass definition"}
+{"type":"break"}
+{"type":"text","text":"Compilation in Chromium WebGPU is a blocking prerequisite. A semantic task"}
+{"type":"text","text":"passes only when every declared shape and workgroup variant dispatches, matches"}
+{"type":"text","text":"its hash-bound CPU oracle, preserves buffer canaries and read-only bytes,"}
+{"type":"text","text":"satisfies two qualified metamorphic relations, and clears historical"}
+{"type":"text","text":"regressions."}
+{"type":"break"}
+{"type":"text","text":"Numerical agreement uses:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"abs(actual - reference) <= absTolerance + relTolerance * abs(reference)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The frozen ceilings are exact comparison for integer and Boolean outputs,"}
+{"type":"text","text":"`1e-5` absolute plus `1e-4` relative tolerance for float32, and `0.002`"}
+{"type":"text","text":"absolute plus `0.02` relative tolerance for float16. Tasks may use narrower"}
+{"type":"text","text":"tolerances. Wider tolerances require a new policy revision frozen before"}
+{"type":"text","text":"candidate evaluation. Unexpected NaN or infinity fails."}
+{"type":"break"}
+{"type":"text","text":"Every task requires three shape classes—nominal, non-workgroup-multiple, and"}
+{"type":"text","text":"boundary or tail—and two semantically valid workgroup variants. Prefix and"}
+{"type":"text","text":"suffix canaries each contain 16 elements; read-only buffers and output padding"}
+{"type":"text","text":"must remain byte-identical."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Current decision"}
+{"type":"break"}
+{"type":"text","text":"The readiness gate returns `blocked`. All three V12 external20 adapters now"}
+{"type":"text","text":"have revision-pinned Git LFS URLs and streamed SHA-256 verification. Semantic"}
+{"type":"text","text":"populations, task and oracle manifests, and historical regressions are absent."}
+{"type":"text","text":"Seed-level checkpoint selection is absent, and the frozen V12 portability gate"}
+{"type":"text","text":"failed for all three adapters; a passing trainer-to-Doppler parity receipt is"}
+{"type":"text","text":"therefore absent. No semantic dispatch receipt exists."}
+{"type":"break"}
+{"type":"text","text":"Accordingly, `semanticEvaluationAllowed`, `semanticClaimAllowed`,"}
+{"type":"text","text":"`wgslDoctorAllowed`, and `autonomousShaderAuthorAllowed` are all false. The"}
+{"type":"text","text":"first product may be a verified replacement-only repair assistant only after"}
+{"type":"text","text":"this contract passes; complete shader authorship remains a separate SAME-R"}
+{"type":"text","text":"experiment."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Required continuation"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Freeze disjoint semantic calibration, checkpoint-selection,"}
+{"type":"text","text":"   seed-confirmation, and one-use promotion populations."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Implement and seal CPU oracles, task inputs, tolerance tiers, metamorphic"}
+{"type":"text","text":"   relations, buffer layouts, shape/workgroup variants, and historical cases."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Use calibration and checkpoint-selection evidence to select one external20"}
+{"type":"text","text":"   seed; do not infer a deployable checkpoint from V12's lane selection."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Prove Transformers-to-Doppler adapter activation parity, then run semantic"}
+{"type":"text","text":"   confirmation and promotion."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Productize WGSL Doctor only after the exact hosted adapter clears the"}
+{"type":"text","text":"   semantic contract. Never auto-apply a candidate that fails compilation."}

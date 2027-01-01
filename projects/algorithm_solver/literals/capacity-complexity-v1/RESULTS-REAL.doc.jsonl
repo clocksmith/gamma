@@ -1,0 +1,50 @@
+{"type":"document","version":1,"sha256":"86e6fe6c770d13ea2c4248339237a010ae86519941ff59dd01e63117de511c65","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Results: the potential certificate on two real C corpora"}
+{"type":"break"}
+{"type":"text","text":"Run on 2026-11-22 (UTC) with `evaluate_real.py` and the pre-registration as committed at Gamma `312757b3`."}
+{"type":"text","text":"The check uses no solver."}
+{"type":"break"}
+{"type":"text","text":"**Both corpora are now settled at every budget. Two of my three predictions were wrong.**"}
+{"type":"break"}
+{"type":"columns","cells":[" Corpus "," Alphabet "," Lower bound before "," Certificate "," Dictionary found and replayed "," Minimum "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" C-1 "," 64 "," 61 "," 61 "," 61 entries "," **61** "]}
+{"type":"row","cells":[" C-2 "," 67 "," 65 "," 65 "," 65 entries "," **65** "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P1 wrong.** I predicted the certificate would reach at least 62 on C-1. It is 61."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P2 wrong.** I predicted at least 66 on C-2. It is 65."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**P3 held.** Both corpora are fully settled, by a dictionary whose size equals the lower bound."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The block-rank bound in `capacity-diagnostic-v1` was already exact on both. The certificate added nothing"}
+{"type":"text","text":"  to it."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What changed"}
+{"type":"break"}
+{"type":"text","text":"The budgets that were `UNRESOLVED` are `FEASIBLE`: 61 to 63 on C-1 and 65 to 66 on C-2. What was missing"}
+{"type":"text","text":"was a dictionary smaller than the alphabet, not a stronger lower bound."}
+{"type":"break"}
+{"type":"columns","cells":[" Corpus "," Single characters kept "," Multi-character entries "," Characters with no entry of their own "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," --- "]}
+{"type":"row","cells":[" C-1 "," 53 of 64 "," 8 "," 11: `)` `-` `:` `H` `L` `V` `X` `x` `z` `{` `}` "]}
+{"type":"row","cells":[" C-2 "," 56 of 67 "," 9 "," 11: `#` `-` `2` `3` `J` `M` `P` `j` `z` `{` `}` "]}
+{"type":"break"}
+{"type":"text","text":"The saving comes from shared boilerplate. One entry holds the licence line and the start of the include"}
+{"type":"text","text":"guard; in these files several characters occur only inside such shared lines."}
+{"type":"break"}
+{"type":"field","key":"For a 64-entry code","space":" ","value":"C-1 fits with three entries to spare, where it was recorded as fitting exactly. C-2"}
+{"type":"text","text":"still does not fit; it needs 65."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Search effort, kept apart from the result"}
+{"type":"break"}
+{"type":"columns","cells":[" Corpus "," Linear program "," Dictionary search "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "]}
+{"type":"row","cells":[" C-1 "," 28 s "," 7 s "]}
+{"type":"row","cells":[" C-2 "," 396 s "," 22 s "]}
+{"type":"break"}
+{"type":"text","text":"Both dictionary searches ended with the solver reporting an optimum. That claim is not used: each minimum"}
+{"type":"text","text":"rests on a certificate checked in exact fractions and a dictionary replayed against the frozen bytes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Limits"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Two corpora of four files each, 3.7 KB and 7.6 KB."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The linear program is slow at this size. Nothing here is a sub-second check."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The other seven corpora of that evaluation needed neither step and were not run."}

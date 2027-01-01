@@ -1,0 +1,71 @@
+{"type":"document","version":1,"sha256":"8c4a5682f5c8b04b58351e3acba2815a9efe5363d8681bab5d648f294494c2e7","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"From functions to a reversible weight change"}
+{"type":"break"}
+{"type":"text","text":"The model writes [Hemlock](https://hemlang.dev). The editor fits parameters in Python with PyTorch and applies them with an integer [C kernel](../lifts/pair.c). [The corresponding WGSL](../hybrid/gqa12.wgsl) targets WebGPU. The result here comes from CPU."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What did the three-site program make Inkling say?"}
+{"type":"break"}
+{"type":"text","text":"One request asks for a function called `beacon` that returns b minus one when a is no smaller than b, otherwise a plus five. A second asks for `feather` to return b minus a on unequal inputs and their product when equal. Here are the two generated answers from the learned sibling program. The public adapter and the four-example prompt also produced these functions."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"fn beacon(a, b) {"}
+{"type":"code","text":"    if (a >= b) { return b - 1; }"}
+{"type":"code","text":"    return a + 5;"}
+{"type":"code","text":"}"}
+{"type":"code","text":""}
+{"type":"code","text":"fn feather(a, b) {"}
+{"type":"code","text":"    if (a != b) { return b - a; }"}
+{"type":"code","text":"    return a * b;"}
+{"type":"code","text":"}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For example, `beacon(3,3)` returns 2 while `beacon(2,3)` returns 7. Equality also matters for `feather(3,3)`, which returns 9. We check every integer pair between −5 and 12 by parsing the arithmetic tree and evaluating it with a restricted interpreter. These outputs are data only."}
+{"type":"break"}
+{"type":"text","text":"Unedited Inkling wrote this expression for the first request."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"scheme"}
+{"type":"code","text":"(define (beacon a b)"}
+{"type":"code","text":"  (if (>= a b)"}
+{"type":"code","text":"      (- b 1)"}
+{"type":"code","text":"      (+ a 5)))"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The independently trained weight translation missed one grammar check. It emitted this Rust-style definition for `clockwise`."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"rust"}
+{"type":"code","text":"fn clockwise(a: i32, b: i32) -> i32 {"}
+{"type":"code","text":"    if a == b { b + 7 } else { a - b }"}
+{"type":"code","text":"}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Its branches represent the requested arithmetic. Keep it as a failure under the frozen specification. Correcting a language choice is not evidence that the rule was newly learned."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What changed inside the network?"}
+{"type":"break"}
+{"type":"text","text":"Read [pair_trace.py](pair_trace.py) to reproduce a single pair. Layer 17, output row 0, input columns 0 and 128 correspond to the same coordinate in two query heads that share a value head. The packet gives this row the multiplier 180. The first band's five signed bytes are −4, 14, 1, −15 and −16. Thus the two shifts are −2700 and −2880 in units of 2⁻²³. The first coefficient is a half-angle tangent in units of 1/1024. Scaling to a denominator of 16,384 gives −64. Applying the Cayley formula and rounding gives −128 as the middle shear coefficient."}
+{"type":"break"}
+{"type":"text","text":"Below, nearest rounds the product divided by 16,384 to the nearest integer with ties away from zero. The wave uses a pinned 1,024-entry sine table, multiplies by the fitted signed strength, divides by 64 and rounds the same way. Here is the combined case for an eligible pair, with integers wide enough for all intermediate products."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"c"}
+{"type":"code","text":"// Apply"}
+{"type":"code","text":"x -= nearest((int64_t)a*y);"}
+{"type":"code","text":"y += nearest((int64_t)b*x);"}
+{"type":"code","text":"x -= nearest((int64_t)a*y);"}
+{"type":"code","text":"x += wave(y,p);"}
+{"type":"code","text":"y += wave(x,q);"}
+{"type":"code","text":"x += dx;"}
+{"type":"code","text":"y += dy;"}
+{"type":"code","text":""}
+{"type":"code","text":"// Invert"}
+{"type":"code","text":"y -= dy;"}
+{"type":"code","text":"x -= dx;"}
+{"type":"code","text":"y -= wave(x,q);"}
+{"type":"code","text":"x -= wave(y,p);"}
+{"type":"code","text":"x += nearest((int64_t)a*y);"}
+{"type":"code","text":"y -= nearest((int64_t)b*x);"}
+{"type":"code","text":"x += nearest((int64_t)a*y);"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Each inverse sees the same conditioning coordinate and recomputes the same rounded integer. This proof needs identical coefficients and lookup table, unambiguous eligibility and a check for overflow at every program boundary. See the [domain checks](../lifts/README.md). The expression describes an invertible map of two integer coordinates. The nonlinear step need not be a holomorphic complex function. At inference the modified matrix still computes a linear projection of its input."}
+{"type":"break"}
+{"type":"text","text":"Run `python3 pair_trace.py` in this folder to decode the fitted program and print [each forward and inverse step](trace.json) for a demonstration pair. Run the live check in [REPLAY.md](REPLAY.md) to use local model words and match the C kernel. The latter also checks the return digest across all three edited matrices."}

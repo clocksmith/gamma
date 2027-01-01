@@ -1,0 +1,60 @@
+{"type":"document","version":1,"sha256":"306642aadf4a5decfcdf55112ec3daa60d6e7a2a8672314b4b0750d36985dbbf","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution: Exact Component-Budget Exchange"}
+{"type":"break"}
+{"type":"text","text":"Subtracting the original component-B allocation from the budget inequality"}
+{"type":"text","text":"gives"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"u(q'-q) <= (a-b)N."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Because `q'-q` is integral,"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"q'-q <= floor((a-b)N/u)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Equality is feasible by the defining property of the floor, so the unique"}
+{"type":"text","text":"largest allocation is"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"q' = q + floor((a-b)N/u)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Euclidean division gives"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"(a-b)N = u floor((a-b)N/u) + r"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"for a unique residue `0<=r<u`. Hence `r=(a-b)N mod u` is exactly the unused"}
+{"type":"text","text":"budget. Adding one more unit would cost `u-r>0` bytes beyond the budget, which"}
+{"type":"text","text":"proves maximality."}
+{"type":"break"}
+{"type":"text","text":"A canonical construction performs one Euclidean division and emits the"}
+{"type":"text","text":"quotient, residue, and `q'`. A verifier recomputes those integers and checks"}
+{"type":"text","text":"the original inequality and failure of the inequality at `q'+1`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen result"}
+{"type":"break"}
+{"type":"text","text":"The tight-cell representation releases:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"(96-92) * 27,955,200 = 111,820,800 bytes."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This is exactly:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"111,820,800 / 1,024 = 109,200 KiB."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Therefore:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"q' = 20,352 + 109,200 = 129,552 KiB"}
+{"type":"code","text":"residual budget = 0 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The resulting static payload exchange is exact. It earns zero score and"}
+{"type":"text","text":"resource credit before SLC archive identity and native codec gates."}

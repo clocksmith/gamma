@@ -1,0 +1,37 @@
+{"type":"document","version":1,"sha256":"13b87d9aaa0e199c99a10ff82c51d2c8169e9bf923c8e978def6b6bffcd68c20","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"E1b — reversible subset of MCS1"}
+{"type":"break"}
+{"type":"text","text":"The archived decoder failed on C0, so **the original E1 protocol failed**"}
+{"type":"text","text":"before memoization or a holdout read. [Diagnostic replay](C0-legacy-failure.json)"}
+{"type":"text","text":"at commit `7bcf81ed3` reproduces trial 6. The three winning blocks use"}
+{"type":"text","text":"`word24m5:bz29`. A literal `ff` becomes `00 ff`, which the decoder interprets"}
+{"type":"text","text":"as dictionary index 127. A lower index can silently replace a literal."}
+{"type":"text","text":"Exclude this entire transform. Preserve the archived source as it is."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen before the second calibration"}
+{"type":"break"}
+{"type":"text","text":"Apply [the original protocol](PLAN.md), including all ranges, pass criteria,"}
+{"type":"text","text":"limits, and stretch metrics, with the following specific changes."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Keep the same three baselines. Remove every wordmap candidate from each"}
+{"type":"text","text":"   draw **before** deduplication by recipe key. Keep drawing from the same"}
+{"type":"text","text":"   seeded generator until 35 distinct recipes remain. Accept only raw,"}
+{"type":"text","text":"   tokens and field_demux. Run unchanged pack and unpack on those recipes."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Counting by geometry gives 288 calls and 123 keys for C0, 406 and 178"}
+{"type":"text","text":"   for H1. Report one encoding per key, including a count for each digest."}
+{"type":"text","text":"   A second miss stops the regime for review. Keep H1 sealed until"}
+{"type":"text","text":"   acceptance of C0 and independent approval of the frozen implementation."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Measure one sequential cold pair per slice. Use Node performance.now"}
+{"type":"text","text":"   for elapsed time and process.cpuUsage for driver user plus system time,"}
+{"type":"text","text":"   adding Python process_time_ns for each worker up to response emission."}
+{"type":"text","text":"   Worker shutdown is included in wall time. The CPU counter excludes"}
+{"type":"text","text":"   the final response write and interpreter shutdown. For memory add"}
+{"type":"text","text":"   process.resourceUsage().maxRSS in bytes after conversion to the largest"}
+{"type":"text","text":"   worker ru_maxrss, a conservative upper bound for sequential children."}
+{"type":"text","text":"   This is a single-pair screen, with no inference about variance."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Run `node --test search.test.mjs` and `node run.mjs C0` here."}
+{"type":"text","text":"   Keep the accepted JSON as C0.json. The independent H1 operator must"}
+{"type":"text","text":"   supply the recorded source digest as ENWIK9_H1_FREEZE after review."}
+{"type":"text","text":"   Do not overwrite a receipt. The tool reads only the requested slice."}
+{"type":"text","text":"   Hash raw bytes and each complete archive. Discard raw data, timing"}
+{"type":"text","text":"   labels and payloads with the private temporary directory."}

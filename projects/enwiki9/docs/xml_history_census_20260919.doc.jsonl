@@ -1,0 +1,121 @@
+{"type":"document","version":1,"sha256":"8249c852b0368e6744b1002e525a1c1aac54b071dab6aa11440ed7cbec47f2fb","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"XML/content census and causal history comparison"}
+{"type":"break"}
+{"type":"text","text":"The bounded gate is complete. This fixed split/history configuration loses to"}
+{"type":"text","text":"unsplit Deflate despite a smaller archive than its shifted-history control."}
+{"type":"text","text":"The target remains **96,000,000 fully counted bytes**, with a **95,000,000-byte"}
+{"type":"text","text":"stretch target**. This prefix earns zero objective credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Population and byte ownership"}
+{"type":"break"}
+{"type":"text","text":"The population is the previously exposed opening 250,000 raw bytes, SHA-256"}
+{"type":"text","text":"`665fc689441b68462d88f82dc33212abe9c4824be095d03a556c9b55a2829fd3`."}
+{"type":"text","text":"No confirmation sample or full corpus was read. The retained"}
+{"type":"text","text":"[census](../results/xml_history250k_q0_v2/census.json) assigns every byte exactly"}
+{"type":"text","text":"once and includes raw offsets for all lexical spans."}
+{"type":"break"}
+{"type":"columns","cells":[" Category "," Raw bytes "," Percent "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "]}
+{"type":"row","cells":[" Outer XML syntax "," 20,205 "," 8.0820% "]}
+{"type":"row","cells":[" Metadata and bytes outside article text "," 17,203 "," 6.8812% "]}
+{"type":"row","cells":[" ASCII letter runs inside article text "," 149,358 "," 59.7432% "]}
+{"type":"row","cells":[" Wiki markup punctuation "," 12,986 "," 5.1944% "]}
+{"type":"row","cells":[" Entity spellings "," 4,306 "," 1.7224% "]}
+{"type":"row","cells":[" URLs "," 6,951 "," 2.7804% "]}
+{"type":"row","cells":[" Numbers "," 2,918 "," 1.1672% "]}
+{"type":"row","cells":[" Non-ASCII bytes inside article text "," 1,381 "," 0.5524% "]}
+{"type":"row","cells":[" Remaining article text, including whitespace "," 34,692 "," 13.8768% "]}
+{"type":"row","cells":[" Total "," 250,000 "," 100.0000% "]}
+{"type":"break"}
+{"type":"text","text":"Outer XML/metadata is **14.9632%** and article-body bytes are **85.0368%**."}
+{"type":"text","text":"Including Wiki punctuation and entity spellings with structural material gives"}
+{"type":"text","text":"21.88%, a different grouping. The working 25%/75% hypothesis needs a precise"}
+{"type":"text","text":"definition and representative population. Article membership and ASCII letters"}
+{"type":"text","text":"do not prove English prose; this classifier does not parse Wiki semantics or"}
+{"type":"text","text":"identify language."}
+{"type":"break"}
+{"type":"text","text":"A page-local FIFO of 128 completed, exact ASCII words of length at least three"}
+{"type":"text","text":"finds **753 metadata-to-text matches**, covering 4,983 destination bytes, among"}
+{"type":"text","text":"23,199 eligible content words. It finds **zero reverse matches** among 577"}
+{"type":"text","text":"eligible metadata words. Every donor precedes its destination. Common words"}
+{"type":"text","text":"are included; these counts measure availability, not unique information or saved"}
+{"type":"text","text":"bytes. Zero reverse matches applies only to this population and memory policy."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Actual finite archives"}
+{"type":"break"}
+{"type":"text","text":"All arms use Deflate6. P has one unsplit frame; other arms transmit XML/content"}
+{"type":"text","text":"events capped at 4,096 raw bytes. Each event pays its label, raw length,"}
+{"type":"text","text":"compressed length and termination. Dictionaries use only previously emitted"}
+{"type":"text","text":"bytes. The [prospective plan](../operations/provenance/xml_history250k_q0_v2_plan.json)"}
+{"type":"text","text":"fixes capacities, donor availability and the shifted control before execution."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Meaning "," Archive bytes "," Savings versus B "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "," ---: "]}
+{"type":"row","cells":[" P "," Unsplit raw bytes "," 86,703 "," 55,746 "]}
+{"type":"row","cells":[" B "," Separate histories within streams "," 142,449 "," 0 "]}
+{"type":"row","cells":[" K "," Bookkeeping control, identical to B "," 142,449 "," 0 "]}
+{"type":"row","cells":[" X "," XML history conditions text "," 144,289 "," -1,840 "]}
+{"type":"row","cells":[" E "," Text history conditions XML "," 146,174 "," -3,725 "]}
+{"type":"row","cells":[" J "," Both directions "," 148,014 "," -5,565 "]}
+{"type":"row","cells":[" S "," Both directions with older opposite-stream donors "," 148,487 "," -6,038 "]}
+{"type":"break"}
+{"type":"text","text":"J saves **473 bytes against S**: 386 text-payload bytes and 87 XML-payload bytes."}
+{"type":"text","text":"It loses **61,311 bytes against P**. The split pays 39,649 framing bytes for"}
+{"type":"text","text":"4,404 events, versus 22 bytes for P; payloads also grow. The shifted donors have"}
+{"type":"text","text":"equal capacity and opportunities but can remain topically related. This local"}
+{"type":"text","text":"recency effect does not establish an improvement over unsplit coding."}
+{"type":"break"}
+{"type":"text","text":"This is not a replay of the stronger native parent. The 9,550-byte local codec"}
+{"type":"text","text":"source gives J a source-plus-archive total of 157,564 bytes, excluding Python/zlib"}
+{"type":"text","text":"delivery costs. That is not a qualified package score. No billion-byte forecast"}
+{"type":"text","text":"is made. All seven ledger rows leave `program_size` and `hutter_score` unknown."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence and disposition"}
+{"type":"break"}
+{"type":"text","text":"The [comparison](../results/xml_history250k_q0_v2/comparison.json) retains 21"}
+{"type":"field","key":"process commands","space":" ","value":"independent encoding, decoding and raw re-encoding per arm."}
+{"type":"text","text":"All inverses, repeats, archive costs and common dictionary/event/output witnesses"}
+{"type":"text","text":"agree. The witness does not claim zlib internal-state coverage. Independent"}
+{"type":"text","text":"review rechecked every retained artifact identity."}
+{"type":"break"}
+{"type":"text","text":"The [guard](../run_logs/adaptive/20260919T210234Z_a3b1662116.resources/guard.json)"}
+{"type":"text","text":"reports successful CPU 3 execution, cgroup peak 30,044,160 bytes, no violations"}
+{"type":"text","text":"and completed owned cleanup. Admission bounded memory to 512 MiB, scratch to"}
+{"type":"text","text":"64 MiB and wall time to 180 seconds. Timing is diagnostic. Taskset and sampled"}
+{"type":"text","text":"affinity enforced CPU assignment; kernel cpuset delegation was unavailable."}
+{"type":"break"}
+{"type":"text","text":"The [canonical terminal](../operations/provenance/xml_history250k_q0_v2_terminal.json)"}
+{"type":"text","text":"and [validated reflection](../operations/adaptive/reflections/20260919T210234Z_a3b1662116.json)"}
+{"type":"text","text":"retire only this fixed segmentation/dictionary configuration. Seven arm rows"}
+{"type":"text","text":"were appended through the terminal recorder, bound to the"}
+{"type":"text","text":"[terminal index](../operations/provenance/xml_history250k_q0_v2_terminal_index.json)."}
+{"type":"break"}
+{"type":"text","text":"Attempt v1 completed its codec phases but failed report publication by assuming"}
+{"type":"text","text":"a file-backed zlib extension; this Python embeds zlib. Its"}
+{"type":"text","text":"[failure reflection](../operations/adaptive/reflections/20260919T205853Z_08cac39226.json)"}
+{"type":"text","text":"and bytes remain intact. V2 corrects runtime identity without changing codec"}
+{"type":"text","text":"bytes or parameters. The codec group passed 60 tests; the additional runtime"}
+{"type":"text","text":"identity regression and four architecture boundary checks passed after the fix."}
+{"type":"break"}
+{"type":"text","text":"The terminal reflection also"}
+{"type":"text","text":"[validates under its original closure](../results/xml_history250k_q0_v2_verification_v2/verification.json)"}
+{"type":"text","text":"in a read-only sandbox with the checkout unmounted. The first verification"}
+{"type":"text","text":"attempt and its missing-schema failure are retained. The corrected verification"}
+{"type":"text","text":"closure explicitly includes every schema the frozen validator's eager registry"}
+{"type":"text","text":"loads, plus candidate revision payloads. It changes no experiment evidence and"}
+{"type":"text","text":"grants no new execution authority."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Next scientific question"}
+{"type":"break"}
+{"type":"text","text":"Test a decoder-visible title/metadata-word specialist inside an unchanged native"}
+{"type":"text","text":"parent event schedule, with explicit context and common-word controls. Select"}
+{"type":"text","text":"opportunities by reference eligibility and parent bit cost, not raw byte fraction."}
+{"type":"text","text":"Verify the selected native parent's original closure before using its traces."}
+{"type":"text","text":"Freeze a new contract and any disjoint confirmation separately; this result"}
+{"type":"text","text":"authorizes no automatic larger run."}
+{"type":"break"}
+{"type":"text","text":"The maintained adapter is"}
+{"type":"text","text":"[xml_history_comparison_v2.py](../src/gamma_enwiki9/adapters/xml_history_comparison_v2.py)."}
+{"type":"text","text":"The v1 adapter and entrypoint are frozen failed-attempt sources. Pure semantics"}
+{"type":"text","text":"live in [xml_history_deflate_v1.py](../lib/coders/xml_history_deflate_v1.py)."}
+{"type":"text","text":"The existing lab remains the operational entrance; component authority is preserved."}

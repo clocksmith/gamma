@@ -7,7 +7,7 @@ m_e removes at most the same paid price per selected entry, while weakly
 lowering every same-price residual cap. Required-owner allocation also
 preserves domination of68.
 
-The [draft](DRAFT.md), [tiny proof oracle](proof.py) and [tests](test_proof.py)
+The [draft](DRAFT.doc.jsonl), [tiny proof oracle](proof.py) and [tests](test_proof.py)
 use supplied inputs only. A coverable owner example improves charge24 to20
 and bound2 to6; a coverable shared-entry example improves global charge92 to88
 and bound-100 to-96. Both use general supplied q and the fixed15-price family.
@@ -17,7 +17,7 @@ Six focused tests passed0.136seconds. They enumerate tiny dictionaries and
 complete joint paths, verify actual F=10C-N, every residual schedule and finite
 allocation, and cover zero slots, bans, repeated shared strings, signed
 ceilings, B0/r>B and invalid input refusal. Root and an independent mathematical
-reviewer found no blocker; see [review](REVIEW.md).
+reviewer found no blocker; see [review](REVIEW.doc.jsonl).
 
 This is a theorem and tiny implementation record. No scalable measurement,
 original input, price tuning, corpus result, witness improvement or M1 claim.
@@ -28,7 +28,7 @@ boundaries are preserved; ancestor files remain unchanged.
 
 ## Supplied owner-only implementation, 2026-10-24
 
-The [scalable design](DRAFT-NEXT.md) now has [production](caps.py) and a
+The [scalable design](DRAFT-NEXT.doc.jsonl) now has [production](caps.py) and a
 separate [independent checker](independent.py). Both reconstruct unchanged63
 and a charged additional context. New per-depth n=min(m,N/length) divisors,
 count streams and every15-price recurrence are independently checked. The
@@ -46,7 +46,7 @@ fit acceptance. A separate reviewed frozen invented measurement comes next.
 
 ## Accepted invented measurement, 2026-10-24 (claude, after the restart)
 
-The [single invented measurement](SYNTHETIC-RESULT.md) was accepted in 423.40 s with all 21 oracles. All 257 budgets
+The [single invented measurement](SYNTHETIC-RESULT.doc.jsonl) was accepted in 423.40 s with all 21 oracles. All 257 budgets
 agree independently on both fixtures.
 - **Paired 75k is null:** no owner endpoint has n < m.
 - **Repeated 12k improves 35 budgets** (k = 1–35), with a peak integer gain of +771 at k = 12 and k3 going

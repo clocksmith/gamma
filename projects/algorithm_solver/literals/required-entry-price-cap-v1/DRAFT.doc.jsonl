@@ -1,0 +1,198 @@
+{"type":"document","version":1,"sha256":"4a098dec3ec68641454ce4247a195521de3e3a43cbd58298dedf2d19edd139f5","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item68: require owner slots inside priced-prefix caps"}
+{"type":"break"}
+{"type":"text","text":"Mathematical-only draft, 2026-10-24. This combines the two constraints inside"}
+{"type":"text","text":"the allocation, while preserving exact fixed sources, global bans, q, paid"}
+{"type":"text","text":"entry capacity and the existing character-fraction objective. It does not"}
+{"type":"text","text":"change either ancestor, authorize private data or define a scalable corpus"}
+{"type":"text","text":"implementation, price search, run, freeze or promotion."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed quantities and the coverage requirement"}
+{"type":"break"}
+{"type":"text","text":"Use the complete allowed exact-substring occurrence graph and nonnegative"}
+{"type":"text","text":"integer q from the unchanged tiny item57/61/63 proofs. Every global banned"}
+{"type":"text","text":"string is excluded at every occurrence. Sources have distinct IDs, even if"}
+{"type":"text","text":"strings coincide. Capacity B and the one-owner budget k count distinct paid"}
+{"type":"text","text":"entries. Shared entries occur in at least two distinct sources; a one-owner"}
+{"type":"text","text":"entry occurs in exactly one source. Occurrence counts include overlaps and"}
+{"type":"text","text":"zero q, while actual paths are nonoverlapping complete source paths."}
+{"type":"break"}
+{"type":"text","text":"Let `A_p(t)` be the sum of the t greatest full-occurrence weights of entries"}
+{"type":"text","text":"owned by p, for finite ranks `0..min(B,m_p)`, with `A_p(0)=0`. Let H(s) be the"}
+{"type":"text","text":"sum of the greatest `min(s,m_shared)` shared-entry weights. H always uses the"}
+{"type":"text","text":"**same actual owner count j** through H(B-j); it cannot be optimized with a"}
+{"type":"text","text":"different split from the owner allocation."}
+{"type":"break"}
+{"type":"text","text":"Compute shared-only reachability for each entire source, using all allowed"}
+{"type":"text","text":"shared strings. Let F be the sorted set of sources not coverable this way and"}
+{"type":"text","text":"r=|F|. Every dictionary covering all sources needs at least one one-owner entry"}
+{"type":"field","key":"owned by each p in F","space":" ","value":"otherwise that source's path would use shared entries"}
+{"type":"text","text":"only. Different forced sources require distinct entries, since a one-owner"}
+{"type":"text","text":"entry cannot serve two sources."}
+{"type":"break"}
+{"type":"text","text":"Thus k<r is an empty covering class. Those rows carry an explicit empty flag"}
+{"type":"text","text":"and null charge, numerator, bound and deltas. For k>=r there is a defined"}
+{"type":"text","text":"numerical bound, but coverage need not exist: the floor is necessary, not"}
+{"type":"text","text":"sufficient. In particular, one paid entry per forced source does not always"}
+{"type":"text","text":"cover all its private characters. This proof uses general shared reachability,"}
+{"type":"text","text":"not the special private-character equivalence established for another fixed"}
+{"type":"text","text":"population. When r>B, every retained row is empty."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Priced prefixes and mandatory slots"}
+{"type":"break"}
+{"type":"text","text":"Fix a supplied finite sorted family of nonnegative integer prices including"}
+{"type":"text","text":"zero, without fitting it to an experiment. Item63 establishes for every source"}
+{"type":"text","text":"and finite entry count t the bound"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"f_p(t) = min(A_p(t), min_lambda [lambda*t + R_p(lambda)]),"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"where R is the maximum nonoverlapping owner-only residual schedule after"}
+{"type":"text","text":"subtracting `floor(lambda/m_e)` from each occurrence and clipping at zero."}
+{"type":"text","text":"Its m_e counts every allowed occurrence of that one-owner entry. These are"}
+{"type":"text","text":"not item66's global shared-entry prices. No new residual or occurrence rule is"}
+{"type":"text","text":"introduced here."}
+{"type":"break"}
+{"type":"text","text":"Each finite f_p has f_p(0)=0 and nonnegative nonincreasing marginal increments."}
+{"type":"text","text":"This follows from item63's concave top-weight prefix and finite affine minimum;"}
+{"type":"text","text":"its continuous piecewise-linear extension is nondecreasing and concave. Because"}
+{"type":"text","text":"zero price is included, `f_p(t) <= f57_p(t)=min(A_p(t),R_p(0))` pointwise."}
+{"type":"text","text":"All values are exact integers."}
+{"type":"break"}
+{"type":"text","text":"For exact total owner count j, define"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"U_required_priced(j) = max sum_p f_p(t_p)"}
+{"type":"code","text":"subject to sum_p t_p=j,"}
+{"type":"code","text":"           1<=t_p<=min(B,m_p) for p in F,"}
+{"type":"code","text":"           0<=t_p<=min(B,m_p) otherwise."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Reserve one slot for every forced owner and initialize its value to f_p(1)."}
+{"type":"text","text":"A mandatory value of zero still consumes its slot. For a forced owner the"}
+{"type":"text","text":"remaining marginals start at rank2; for another owner they start at rank1."}
+{"type":"text","text":"Take the greatest remaining marginal increments, respecting within-source"}
+{"type":"text","text":"prefixes, until exact j is reached. Since increments are nonincreasing, stable"}
+{"type":"text","text":"sorting by decreasing increment, source ID, then rank is an exact optimizer."}
+{"type":"text","text":"Equal-valued earlier ranks precede later ranks from that same source, including"}
+{"type":"text","text":"zero increments. The finite lists are never padded with fake entries."}
+{"type":"break"}
+{"type":"text","text":"This gives exact values for all j from r through"}
+{"type":"text","text":"`min(B,sum_p min(B,m_p))`. The chosen tiny implementation reuses item61's"}
+{"type":"text","text":"unchanged constrained-allocation helper with the newly supplied f_p arrays;"}
+{"type":"text","text":"the tests separately enumerate all finite allocation tuples."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Certificate and domination of both predecessors"}
+{"type":"break"}
+{"type":"text","text":"For a dictionary with exactly j owner entries, actual owner penalties in p"}
+{"type":"text","text":"are at most f_p(t_p), and its at-most B-j shared entries contribute at most"}
+{"type":"text","text":"H(B-j). Every covering dictionary satisfies the mandatory constraints above."}
+{"type":"text","text":"Therefore, for k>=r,"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"T68(k) = max_{r<=j<=k, j<=B, finite available ranks}"}
+{"type":"code","text":"           [H(B-j) + U_required_priced(j)]"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"bounds its total q penalty. Ties choose the smaller j. With the unchanged"}
+{"type":"text","text":"relaxed path value L, positive integer denominator D, and F_objective=10C-N,"}
+{"type":"text","text":"weak duality gives"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"L <= D*F_objective + actual_q_penalty"}
+{"type":"code","text":"F_objective >= ceil((L-T68(k))/D)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The code uses exact `-(-(L-T)//D)` for negative as well as positive numerators."}
+{"type":"text","text":"The symbol F for the forced set above is unrelated to this integer objective."}
+{"type":"text","text":"Finish actions are not added to the inherited objective."}
+{"type":"break"}
+{"type":"text","text":"Two separate comparisons hold for the same q, geometry and budgets:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Versus61:** at every feasible mandatory allocation, f_p<=f57_p. With the"}
+{"type":"text","text":"   same j and H(B-j), its charge cannot exceed item61's constrained optimum."}
+{"type":"text","text":"   Maximizing over the same j range proves T68(k)<=T61(k)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Versus63:** every mandatory allocation is an allowed unconstrained63"}
+{"type":"text","text":"   allocation. Item63 also maximizes over all j<=k, including the required"}
+{"type":"text","text":"   range. Consequently T68(k)<=T63(k)."}
+{"type":"break"}
+{"type":"text","text":"Thus T68(k)<=min(T61(k),T63(k)) on the defined domain. With shared L and D its"}
+{"type":"text","text":"integer lower bound is at least the maximum of those two lower bounds. Merely"}
+{"type":"text","text":"taking the public bound maximum is already valid, but need not be as strong"}
+{"type":"text","text":"as enforcing both constraints in one allocation. The comparison is not made"}
+{"type":"text","text":"numerically below r; those classes are empty. As k increases through the"}
+{"type":"text","text":"defined range k>=r, the charge is nondecreasing and the bound nonincreasing."}
+{"type":"break"}
+{"type":"text","text":"Unused/nonoccurring dictionary entries can be dropped without changing paths"}
+{"type":"text","text":"or increasing either budget, so exhaustive tests over occurring allowed words"}
+{"type":"text","text":"cover useful dictionaries. Mandatory slots cannot be dropped in this way:"}
+{"type":"text","text":"each is justified by the source's actual shared-only coverage failure."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Strict covering examples"}
+{"type":"break"}
+{"type":"text","text":"Both examples use general supplied q, not reconstructed q53. Their strictness"}
+{"type":"text","text":"does not predict a fixed-original-input result or price-family adequacy."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Strict against both at the minimum feasible owner budget"}
+{"type":"break"}
+{"type":"text","text":"Sources are p=`aaabXY`, s=`aXb`, z=`zz`. Ban each whole source globally. Let B=5,"}
+{"type":"text","text":"D=1 and prices `[0,6]`. Give q=10 only to p's occurrences of `aa`, `ab`, and"}
+{"type":"text","text":"`bX`; all other allowed occurrence penalties are zero."}
+{"type":"break"}
+{"type":"text","text":"All occurrences of a, b and X are shared. Private Y forces owner p and private"}
+{"type":"text","text":"z forces owner z, so r=2. Dictionary `{a,b,X,Y,z}` covers all three sources with"}
+{"type":"text","text":"exactly two owner entries, proving that k=r is feasible for this example."}
+{"type":"break"}
+{"type":"text","text":"For p, the unpriced cap is20, f57_p(1)=20, f63_p(1)=17, and f63_p(2)=20."}
+{"type":"text","text":"For z, its mandatory first-entry value is zero. At k=2:"}
+{"type":"break"}
+{"type":"columns","cells":[" Calculation "," Allowed use of the two owner slots "," Charge "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "]}
+{"type":"row","cells":[" 61 "," One for p, one for z; unpriced cap "," 20 "]}
+{"type":"row","cells":[" 63 "," Both may be assigned to p "," 20 "]}
+{"type":"row","cells":[" 68 "," One for p, one for z; priced cap "," 17 "]}
+{"type":"break"}
+{"type":"text","text":"The same split leaves three shared slots, all with zero q weight. L=24, so the"}
+{"type":"text","text":"integer lower bounds are4,4,7 respectively. This is a strict positive tiny"}
+{"type":"text","text":"certificate beyond the maximum of the predecessor bounds. It is not an"}
+{"type":"text","text":"attainment claim, a q53 result, an M1 result or evidence on the corpus. A"}
+{"type":"text","text":"zero-valued mandatory slot is essential to the accounting, not a free slot."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Nonzero mandatory baseline"}
+{"type":"break"}
+{"type":"text","text":"Sources p=`aaabX`, s=`aXb`, z=`zz`, with all whole sources banned, B=4 and prices"}
+{"type":"text","text":"`[0,6]`. Use the same positive p penalties, plus q=1 on each z singleton;"}
+{"type":"text","text":"other penalties remain zero. Only z is forced and its mandatory value is2."}
+{"type":"text","text":"Dictionary `{a,b,X,z}` covers all sources with one owner entry. At k=2 the"}
+{"type":"text","text":"charges are22 (61),20 (63),19 (68). Tests use D=3 here to exercise exact ceiling"}
+{"type":"text","text":"and separate raw charge improvement from rounded bound improvement."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Tiny API, verification and scope"}
+{"type":"break"}
+{"type":"text","text":"`proof.certificate(texts,banned,q,lambdas,capacity=256,denominator=1)` returns"}
+{"type":"text","text":"both complete tiny predecessors, the forced set/reachability/counts, mandatory"}
+{"type":"text","text":"value, exact constrained priced prefixes and choices, and all combined rows."}
+{"type":"text","text":"It first computes item63 and item61 from identical normalized inputs and"}
+{"type":"text","text":"requires exact equality of their complete item57 baseline quantities. No"}
+{"type":"text","text":"ancestor receipt with different q, L or allowed strings is substituted."}
+{"type":"break"}
+{"type":"field","key":"Dependencies are explicit","space":" ","value":"unchanged `required-owner-cap-v1/proof.py`, including"}
+{"type":"text","text":"its constrained allocation helper, and `entry-price-path-cap-v1/proof.py`, both"}
+{"type":"text","text":"of which use unchanged item57 tiny quantities. They are mathematical oracles,"}
+{"type":"text","text":"not scalable execution authority. No ancestor file changed."}
+{"type":"break"}
+{"type":"text","text":"Six focused tests passed in0.145 seconds; both new Python files compile/import."}
+{"type":"text","text":"Tests independently enumerate every nonoverlapping owner interval schedule at"}
+{"type":"text","text":"each supplied price, every finite owner allocation, every dictionary up to B,"}
+{"type":"text","text":"and every joint complete path tuple for every covering dictionary. They check"}
+{"type":"text","text":"both strict examples, mandatory zero and nonzero slots, shared-only coverage,"}
+{"type":"text","text":"global banned singletons, overlapping occurrences, exact L, both domination"}
+{"type":"text","text":"claims, raw and integer deltas, null classes and negative nonintegral ceilings."}
+{"type":"text","text":"Sixteen deterministic random tiny populations supplement the fixed examples."}
+{"type":"text","text":"Missing/fake/banned q edges, negative and boolean values, invalid budgets/prices,"}
+{"type":"text","text":"consumed ban iterators and optimized Python are rejected or handled as declared."}
+{"type":"break"}
+{"type":"text","text":"No private data, corpus probe, scalable implementation, pending contract,"}
+{"type":"text","text":"measurement, Git action, source qualification or current-best change is part"}
+{"type":"text","text":"of this task. A later execution design needs its own authority and review."}

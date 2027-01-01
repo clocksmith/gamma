@@ -1,6 +1,6 @@
 # Python vocabulary-aware naming transfer
 
-[Freeze](FREEZE.md) (`b22d9ed76`) and [pre-launch amendment](AMENDMENT-1.md) (`9b982eb5e`); [review/run receipt](REVIEW.md); [metadata evidence](evidence/results.json). Private sources, dictionaries, mappings, sequences and cases are excluded.
+[Freeze](FREEZE.doc.jsonl) (`b22d9ed76`) and [pre-launch amendment](AMENDMENT-1.doc.jsonl) (`9b982eb5e`); [review/run receipt](REVIEW.doc.jsonl); [metadata evidence](evidence/results.json). Private sources, dictionaries, mappings, sequences and cases are excluded.
 
 Development-ready selection: **none**. The panel contains 27 fit and nine validation problems, all previously exposed and qualified in Python and inside the current development allowlist. This cannot qualify M1’s 500-problem target. Validation is source-plus-encoder optimization under fit-sealed dictionaries, followed by independent source qualification.
 

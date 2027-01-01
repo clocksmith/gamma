@@ -1,0 +1,110 @@
+{"type":"document","version":1,"sha256":"850054e7537cb55f5adaae8ff8e12e87b2ba95320c0c3d0839cf4e8b5d54eb3f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"WRT Wiki Shell v1"}
+{"type":"break"}
+{"type":"text","text":"`wrt_wiki_shell_v1` reconstructs decoder-visible Wikipedia state at the FX2"}
+{"type":"text","text":"WRT byte boundary. It is an observation and residual-research shell around the"}
+{"type":"text","text":"existing compressor, not a replacement backend or a constructive score claim."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Causal Path"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"decoded FX2/WRT byte prefix"}
+{"type":"code","text":"  -> WRT token and dictionary expansion observer"}
+{"type":"code","text":"  -> XML entity reconstruction"}
+{"type":"code","text":"  -> page/title/prose/ref/url/template/table/list/section FSM"}
+{"type":"code","text":"  -> page-scoped title/template/ref/section hashes"}
+{"type":"code","text":"  -> shell SSE, retrieval, and router shadow experts"}
+{"type":"code","text":"  -> exact arithmetic comparison with the logged FX2 probability"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The observer loads the same WRT dictionary through a separate read-only table."}
+{"type":"text","text":"Dictionary pretraining is excluded by resetting only observer state after"}
+{"type":"text","text":"`Pretrain`; FX2 model state is not reset or changed. Trace rows describe state"}
+{"type":"text","text":"available before the current true bit, and all shadow counters update after"}
+{"type":"text","text":"that bit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Observation Identity"}
+{"type":"break"}
+{"type":"text","text":"Receipt:"}
+{"type":"text","text":"`results/wrt_wiki_shell_v1/observation_identity_1k_entity_final_rss_guard.json`"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Receipt SHA-256: `7b611b7b12e917601b16c64c3e64e29d587fc7fa4e480e2dd57418a8a33f1c3a`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Observer-off archive SHA-256: `c270e350bd94ff75feb49035396b81379bd75274a5535794f01ad034b64c8f03`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Observer-on archive SHA-256: `c270e350bd94ff75feb49035396b81379bd75274a5535794f01ad034b64c8f03`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Both decoded outputs match the input SHA-256"}
+{"type":"text","text":"  `0f35cdeee80ba4c570885c34ee901aa579441fb8ba97351568a81bacdfc241fd`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Process-tree peak: `4,794,748 KiB`; decimal-limit guard did not fire."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The first corpus trace row has `wrt_reconstructed_bytes=0`; dictionary"}
+{"type":"text","text":"  pretraining no longer contaminates shell history."}
+{"type":"break"}
+{"type":"text","text":"This proves observation-mode byte identity and roundtrip at the measured 1K"}
+{"type":"text","text":"scope. It does not prove a compression improvement."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Rich Trace"}
+{"type":"break"}
+{"type":"text","text":"Receipt:"}
+{"type":"text","text":"`results/wrt_wiki_shell_v1/trace_64k_entity_v2/manifest.json`"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Receipt SHA-256: `f20e7cf50e9b4592acaa81e5a5ed4a210bcb850ef42c6a817befa24cb1fa88d0`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Raw scope: `65,536` bytes"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exact FX2 residual rows: `301,808`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"WRT token IDs observed: `2,282`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Dictionary hit widths: one, two, and three bytes"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Page-boundary rows: `168`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Ref-mode rows: `103,440`; ref-hash states: `8,543`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Title, prose, URL, list, template, number, section, and their memory hashes"}
+{"type":"text","text":"  are nonconstant."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Table state is unobserved because the first `{|` opener is at raw offset"}
+{"type":"text","text":"  `164,724`, outside this trace."}
+{"type":"break"}
+{"type":"field","key":"The entity layer is required","space":" ","value":"refs in this prefix occur as `&lt;ref...&gt;` in"}
+{"type":"text","text":"the XML text and were invisible before entity reconstruction."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Combined Shell SSE"}
+{"type":"break"}
+{"type":"field","key":"Receipt","space":" ","value":"`results/wrt_wiki_shell_v1/shell_ledger_64k_v1.json`"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Receipt SHA-256: `61a2b865671b20b28330d18110f775317ad0780e83265fcaebfa72aaaaa0ffcb`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Models: `33`, spanning token, regime, layout, schema, page memory, and"}
+{"type":"text","text":"  regime-router families."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exact arithmetic models replayed: `3`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Best selection family: `wrt_router_b50000_p32`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exact confirmation saving: `0` bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Schema confirmation saving: `2` qbits, `0` exact bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Verdict: `discovery_trace_only`; promotion is disabled at this scope."}
+{"type":"break"}
+{"type":"text","text":"Plain shell-keyed residual SSE does not justify a larger or native gate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"WRT Retrieval Transfer"}
+{"type":"break"}
+{"type":"text","text":"Receipt:"}
+{"type":"text","text":"`results/wrt_wiki_shell_v1/retrieval_shadow_64k_v3_attribution.json`"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Receipt SHA-256: `060b99e459da605be235ef491c04d8a31c63b86caac3d3fafb4b05b8e9870473`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Prior-WRT-byte alignment: `4,095 / 4,095` exact."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Routed same-coder result: `-8` bytes overall, `-3` held out."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every independently attributed suffix/schema/hash-memory/byte-prior band is"}
+{"type":"text","text":"  negative on confirmation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The least-negative confirmation band is `sim_schema` at"}
+{"type":"text","text":"  `-0.93017578125` qbit-accounted bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The split-band router has `10` regressing blocks and no positive block."}
+{"type":"break"}
+{"type":"text","text":"This retires broad hash buckets and next-byte histograms in their current"}
+{"type":"text","text":"shape. It does not retire decoder-built retrieval or schema memory generally."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Next Eligible Mechanism"}
+{"type":"break"}
+{"type":"text","text":"Do not enlarge either negative 64K expert. The next implementation must retain"}
+{"type":"text","text":"actual page-scoped token sequences rather than only 8-bit hash buckets:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"decoder-rebuilt tries for titles, template keys, ref/URL fragments, and"}
+{"type":"text","text":"   section names;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"explicit copy distance and match length into prior page/template/ref spans;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"WRT token-ID sequences as the retrieval alphabet;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"regime-specific experts with causal cumulative regret and base abstention;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"held-out same-coder gain minus counted code/table bytes before any native"}
+{"type":"text","text":"   compressor gate."}
+{"type":"break"}
+{"type":"text","text":"The calibrated requirement remains `10,351.886200` archive bytes at the 10M"}
+{"type":"text","text":"proxy for a `12,000`-byte component. Only a mechanism with margin over that"}
+{"type":"text","text":"threshold earns native compilation."}

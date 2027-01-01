@@ -1,0 +1,19 @@
+{"type":"document","version":1,"sha256":"61653e28a53a5cbcbb84739fc5fdf3f1ea09b5dccfe22b25d5bd3ac0f65c1ac9","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Bramble & Bit"}
+{"type":"break"}
+{"type":"text","text":"Return exactly one JSON object and nothing else, like `{\"action\":\"refund\",\"fee\":\"packing\",\"sign\":\"clerk\"}`. Follow in order. Replace only the named field. Require means stop with ask if absent or unknown, even if irrelevant to later choices. Explicit negatives count. Never guess. Both ask and decline stop immediately with fee and sign both \"none\"."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Require days since purchase. Above 60 decline."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Require purchase channel and receipt availability. Only for in-store sales without receipt, decline above 14 days. For those sales at 14 days or less require current club status and decline nonmembers."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"With receipt set action refund, otherwise credit."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Above 21 days set exchange unless online without receipt."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Only for online orders, always require delivery versus shop pickup. If delivered and purchased at most 7 days ago set exchange, even without receipt."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Start fee none."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Require use status. If used (including trials) set service."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"Require original product box status. For a confirmed absent box set packing unless used AND above 21 days."}
+{"type":"item","indent":"","marker":"9.","space":" ","text":"Always require current club status. Members with receipt get fee none unless used AND without box."}
+{"type":"item","indent":"","marker":"10.","space":" ","text":"Require kind. Used powered garden machines get service regardless of earlier fee. Manual tools and unused machines keep fee."}
+{"type":"item","indent":"","marker":"11.","space":" ","text":"Start sign clerk."}
+{"type":"item","indent":"","marker":"12.","space":" ","text":"For powered machines set mechanic."}
+{"type":"item","indent":"","marker":"13.","space":" ","text":"Require dollars paid. At least $120 sets manager."}
+{"type":"item","indent":"","marker":"14.","space":" ","text":"Online purchase with shop pickup AND receipt sets clerk even over manager or mechanic. Return final fields."}

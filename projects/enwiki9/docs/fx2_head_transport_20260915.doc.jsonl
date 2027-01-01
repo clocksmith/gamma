@@ -1,0 +1,138 @@
+{"type":"document","version":1,"sha256":"56af61e0260cd7067d2658bf422daa8f7f543a9d67f516187c2731c4b38344d4","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Optional learned-head correction with an unchanged parent"}
+{"type":"break"}
+{"type":"text","text":"The previous native head experiment improved the neural component's printed"}
+{"type":"text","text":"loss by about 97.2 ideal bytes while making the final archive 175 bytes larger."}
+{"type":"text","text":"That is a measured reason to test integration, not evidence of future savings."}
+{"type":"text","text":"This candidate retains exactly that learner, including its learning rate,"}
+{"type":"text","text":"projection radius, features, label alignment and original article resets."}
+{"type":"break"}
+{"type":"text","text":"The original transformer probabilities always go to the original CMIX models."}
+{"type":"text","text":"All their updates remain authoritative. The learned distribution is used only"}
+{"type":"text","text":"to form an optional correction at the arithmetic coder. Encoder and decoder"}
+{"type":"text","text":"rebuild it from decoded truths; they receive no learned trace or adapter file."}
+{"type":"break"}
+{"type":"text","text":"Let p be the final parent count, b the original neural bit count, a the learned"}
+{"type":"text","text":"neural bit count, and Q=65536. All counts are strictly between zero and Q."}
+{"type":"text","text":"Compute the corrected count with exact integer intermediates:"}
+{"type":"break"}
+{"type":"text","text":"    n = p * a * (Q-b)"}
+{"type":"text","text":"    d = n + (Q-p) * (Q-a) * b"}
+{"type":"text","text":"    t = clamp(round(Q*n/d), 1, Q-1)"}
+{"type":"break"}
+{"type":"text","text":"Rounding is nearest with upward ties. When a=b, return p exactly. In real"}
+{"type":"text","text":"probability arithmetic, this adds the learned neural log-odds difference to"}
+{"type":"text","text":"the final parent log-odds; when p=b it recovers a. Neither identity proves gain."}
+{"type":"text","text":"The learned and original distributions use the native FP16 roundtrip, floor,"}
+{"type":"text","text":"vocabulary mapping and float summation. At every bit the reproduced original"}
+{"type":"text","text":"neural count must equal the native ByteModel count, or execution fails."}
+{"type":"break"}
+{"type":"text","text":"Eight bit-position contexts mix p and t with two positive integer weights"}
+{"type":"text","text":"summing to 2^32, initially equal. Update each context on decoded truth using"}
+{"type":"text","text":"Bayesian likelihood weights, minimum one, and largest remainders with low-index"}
+{"type":"text","text":"ties. Weights persist across articles; the unchanged head resets normally."}
+{"type":"text","text":"Forced native overrides bypass the correction and posterior update."}
+{"type":"break"}
+{"type":"text","text":"In ideal unrounded arithmetic, the Bayesian mixture loses at most eight prior"}
+{"type":"text","text":"bits to the parent. For W=2^32, the implemented posterior update assigns each"}
+{"type":"text","text":"component at least (1-2/W) times its exact posterior probability. Thus its"}
+{"type":"text","text":"unrounded probability mixture has regret at most"}
+{"type":"break"}
+{"type":"text","text":"    8 + N * log2(W/(W-2)) bits"}
+{"type":"break"}
+{"type":"text","text":"against the always-parent path over N active events. This bound excludes Q16"}
+{"type":"text","text":"probability rounding, finite-coder overhead and program cost. It therefore"}
+{"type":"text","text":"cannot certify a smaller archive, eligibility or a winning result."}
+{"type":"break"}
+{"type":"text","text":"P emits the parent with learning disabled. K learns the same aligned head and"}
+{"type":"text","text":"posterior as D while coding with the parent. D codes with the optional mixture."}
+{"type":"text","text":"S learns from cyclically wrong labels with the same capacity and update timing."}
+{"type":"text","text":"All original parent float probabilities and decoded truths must match across"}
+{"type":"text","text":"arms. K/D complete introduced states must match. K's head state must also match"}
+{"type":"text","text":"the retained head experiment byte for byte, proving the learner was preserved."}
+{"type":"break"}
+{"type":"text","text":"The gate freezes one exposed opening-250KB configuration, 16 phases and the"}
+{"type":"text","text":"same native resource ceilings. Complete head snapshots cover 74 boundaries;"}
+{"type":"text","text":"transport snapshots cover 591 boundaries, including all weights, CDF arrays,"}
+{"type":"text","text":"prefix coordinates and clocks. Frozen feature/logit SHA blocks, independent"}
+{"type":"text","text":"inverses/repeats, original P/K archive parity and untraced D identity are required."}
+{"type":"break"}
+{"type":"text","text":"Synthetic checks pass 65,535 identity counts, 100,000 independent odds"}
+{"type":"text","text":"comparisons and 8,000 comparisons to the native ByteModel prefix operation."}
+{"type":"text","text":"These are implementation tests, not corpus savings. The original head learner"}
+{"type":"text","text":"and both controls have already undergone their separate native experiment."}
+{"type":"break"}
+{"type":"text","text":"A nonpositive P-D or S-D closes this fixed integration as a scientific negative."}
+{"type":"text","text":"A resource or correctness failure invalidates the affected comparison. No"}
+{"type":"text","text":"further rate, feature, rank or reset rescue is included in this development"}
+{"type":"text","text":"budget. A positive result still needs priced delivery and confirmation. The"}
+{"type":"text","text":"90,000,000-byte target has no verified full-corpus witness."}
+{"type":"break"}
+{"type":"text","text":"[Contract](../operations/adaptive/experiments/fx2_head_transport_opening250k_v1.json)"}
+{"type":"text","text":"[Plan](../operations/provenance/fx2_head_transport_opening250k_v1_plan.json)"}
+{"type":"text","text":"[Core](../lib/fx2_head_transport_v1.hpp)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Startup correction"}
+{"type":"break"}
+{"type":"text","text":"Version 1 aborts before its first coded bit. The original global"}
+{"type":"text","text":"`byte_mixer_output` starts at zero, triggering a forced prediction; the initial"}
+{"type":"text","text":"ByteModel distribution is uniform. The synthetic comparison had tested the"}
+{"type":"text","text":"ByteModel operation without that caller initialization. A separate first-call"}
+{"type":"text","text":"reproducer confirms the original wrapper abort. No complete archive exists."}
+{"type":"break"}
+{"type":"text","text":"Version 2 permits only position zero with an inactive correction and both native"}
+{"type":"text","text":"and parent count one. Every subsequent bit retains the strict native-count"}
+{"type":"text","text":"comparison. The learner, odds calculation, posterior, population and controls"}
+{"type":"text","text":"are unchanged. All four arms pass the corrected startup plus seven following"}
+{"type":"text","text":"native bit updates, alongside the full previous unit comparison. This is an"}
+{"type":"text","text":"implementation repair, not a parameter or hypothesis rescue."}
+{"type":"break"}
+{"type":"text","text":"The v2 unit receipt also corrects an invocation spelling in earlier descriptive"}
+{"type":"field","key":"unit metadata","space":" ","value":"use `taskset -c 3`, not `taskset -c3`. The first erroneous v2"}
+{"type":"text","text":"invocation and successful successor logs are retained separately."}
+{"type":"break"}
+{"type":"text","text":"[Failed execution](../operations/provenance/fx2_head_transport_failure_20260915.json)"}
+{"type":"text","text":"[Corrected contract](../operations/adaptive/experiments/fx2_head_transport_opening250k_v2.json)"}
+{"type":"text","text":"[Corrected core](../lib/fx2_head_transport_v2.hpp)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Closed native comparison"}
+{"type":"break"}
+{"type":"text","text":"[Terminal](../operations/provenance/fx2_head_transport_terminal_20260915.json)"}
+{"type":"text","text":"and [validated reflection](../operations/adaptive/reflections/20260915T025312Z_f55e6caa2e.json)"}
+{"type":"text","text":"close all 16 phases. P/K are 33,429 bytes; D/S are 33,430. Thus P-D=-1 and"}
+{"type":"text","text":"S-D=0. Independent inverses, repeat archives, untraced D, clean build repeats,"}
+{"type":"text","text":"all original pre-coder probabilities/truths, 74 learned-head state boundaries,"}
+{"type":"text","text":"591 optional-mixture state boundaries and frozen feature/logit hashes pass."}
+{"type":"text","text":"The learner matches the prior experiment at every recorded state boundary."}
+{"type":"text","text":"All discovery resource guards and cleanup pass. The configuration is retired."}
+{"type":"break"}
+{"type":"text","text":"Equal D/S archive sizes do not imply equal predictions or equal archive bytes."}
+{"type":"text","text":"Complete original model parameters, optimizer state and update counters were"}
+{"type":"text","text":"not separately serialized. The original pre-coder probability stream and"}
+{"type":"text","text":"frozen-feature digests are the protected observations actually measured."}
+{"type":"text","text":"The newly introduced states have their own complete recorded witnesses."}
+{"type":"break"}
+{"type":"text","text":"The separate production release's 40,994 component-byte improvement is not"}
+{"type":"text","text":"inherited here. This experiment adds 62,957 overlapping source/binary/option"}
+{"type":"text","text":"component bytes and loses one archive byte. Its diagnostic net is -62,958;"}
+{"type":"text","text":"complete official package accounting remains unresolved."}
+{"type":"break"}
+{"type":"text","text":"A read-only comparison of the closed traces finds 42,413 changed Q16 events:"}
+{"type":"text","text":"24,360 improve the truth probability and 18,053 worsen it. Summed ideal saving"}
+{"type":"text","text":"is approximately -8.020055 bits, consistent with the one-byte archive loss."}
+{"type":"text","text":"For any convex mixture of these two fixed final P/D streams, even selecting"}
+{"type":"text","text":"the better truth probability with future knowledge gives at most 404 ideal"}
+{"type":"text","text":"bits (50.5 bytes). That ceiling uses exact integer products and shifts."}
+{"type":"text","text":"It does not cover the underlying unmixed expert, other learned states or"}
+{"type":"text","text":"populations, finite archive bytes, or arbitrary changes to the algorithm."}
+{"type":"text","text":"See the [trace analysis](../results/fx2_head_transport_opening250k_v2/closure/trace_pair_analysis.json)."}
+{"type":"break"}
+{"type":"text","text":"Preserving the protected observations did not produce a paying correction."}
+{"type":"text","text":"The comparison does not isolate the cause of the earlier 175-byte regression:"}
+{"type":"text","text":"optional mixing and integration placement changed together. No rate, feature,"}
+{"type":"text","text":"rank, calibration or reset rescue follows in this development sequence."}
+{"type":"text","text":"Independent confirmation is not authorized for this rejected configuration."}
+{"type":"break"}
+{"type":"text","text":"[Verified unit-command corrections](../operations/provenance/fx2_unit_command_errata_20260915.json)"}
+{"type":"text","text":"preserve the earlier receipts and provide successfully rerun, explicit compiler"}
+{"type":"text","text":"and execution argument lists for their unchanged test sources."}

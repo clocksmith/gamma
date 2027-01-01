@@ -1,0 +1,82 @@
+{"type":"document","version":1,"sha256":"90cd5927b5b4e5b8f618c19264bc00330804d3af16b3d8e12f76f846b48ca81e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Shared style v1 for literal rewrites"}
+{"type":"break"}
+{"type":"text","text":"Every rewrite of a development program follows these rules, so the same exact text"}
+{"type":"text","text":"recurs across problems and a 256-entry literal vocabulary can cover it in large pieces."}
+{"type":"text","text":"A rewrite keeps the original's algorithm and its asymptotic time and memory. It must match"}
+{"type":"text","text":"the original's observed behavior on every corpus case: result, result type, arguments"}
+{"type":"text","text":"after the call, and alias edges."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Shape"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The program is one line (plus a kept constructor line, rule 3) with no comments and no"}
+{"type":"text","text":"   trailing newline. Whitespace appears"}
+{"type":"text","text":"   only where JavaScript needs it: `let x`, `return x`, `of a`, `new M`, `typeof x`,"}
+{"type":"text","text":"   `else if`, `in`, `instanceof`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Entry: `function solve(a,b,c){...}`, parameters `a`, `b`, `c`, `d`, `e` in order."}
+{"type":"text","text":"   Helper functions are declared before `solve` as `function F(...){...}`, then `G`, `H`."}
+{"type":"text","text":"   An arrow function is used only as an argument (sort comparators, `Array.from`"}
+{"type":"text","text":"   initializers, callbacks)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"If the original ends with a charged constructor line (`class ListNode ...` or"}
+{"type":"text","text":"   `class TreeNode ...`), keep that line byte for byte, after `solve` on its own line. Build"}
+{"type":"text","text":"   nodes with `new ListNode(...)` or `new TreeNode(...)`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Declarations and names"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"`let` only, one variable per statement: `let x=...;`. No `const`, no `var`, no"}
+{"type":"text","text":"   destructuring declarations except `let [x,y]=...;` when unpacking a pair."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Names come from roles, never from the original:"}
+{"type":"break"}
+{"type":"text","text":"   | Name | Role |"}
+{"type":"text","text":"   | --- | --- |"}
+{"type":"text","text":"   | `n`, `m` | `let n=a.length;`, then `let m=b.length;` or `let m=a[0].length;` |"}
+{"type":"text","text":"   | `i`, `j`, `k` | loop indices, outer to inner |"}
+{"type":"text","text":"   | `r` | the value `solve` returns |"}
+{"type":"text","text":"   | `x`, `y` | element values in `for...of`, comparator and callback parameters |"}
+{"type":"text","text":"   | `s` | running sum or current string |"}
+{"type":"text","text":"   | `c` | counts array |"}
+{"type":"text","text":"   | `d` | DP or distance table |"}
+{"type":"text","text":"   | `q` | queue or stack array |"}
+{"type":"text","text":"   | `l`, `h`, `t` | low, high, midpoint |"}
+{"type":"text","text":"   | `p` | pointer, previous value or node |"}
+{"type":"text","text":"   | `u`, `v`, `g` | graph nodes and adjacency list |"}
+{"type":"text","text":"   | `M`, `S` | a `Map`, a `Set` |"}
+{"type":"text","text":"   | `e`, `o`, `w`, `z` | further locals, in that order |"}
+{"type":"break"}
+{"type":"text","text":"   Inside a helper, parameters are `a`, `b`, `c` in order, and locals follow the same table."}
+{"type":"text","text":"   Never shadow a name in an enclosing scope."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Statements"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Bodies always have braces: `if(...){...}`, `}else{`, `}else if(...){`. Use a"}
+{"type":"text","text":"   conditional expression only inside an expression."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"`===` and `!==`; `i++`, `i--`, `r++`; compound `r+=x;`. Never `+=1`."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"Loops use exactly these heads:"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"`for(let i=0;i<n;i++){` (another start: `let i=1`; another bound: `i<m`, `i<=n`)"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"`for(let i=n-1;i>=0;i--){`"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"`for(let x of a){`"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"`while(q.length>0){`, `while(l<h){`"}
+{"type":"item","indent":"","marker":"9.","space":" ","text":"Preferred exact forms when the algorithm needs them:"}
+{"type":"break"}
+{"type":"text","text":"   | Need | Text |"}
+{"type":"text","text":"   | --- | --- |"}
+{"type":"text","text":"   | result start | `let r=0;` `let r=[];` `let r=1;` `let r=-1;` `let r=Infinity;` |"}
+{"type":"text","text":"   | collections | `let M=new Map();` `let S=new Set();` `let q=[];` |"}
+{"type":"text","text":"   | 1-D table | `let d=new Array(n+1).fill(0);` |"}
+{"type":"text","text":"   | 2-D table | `let d=Array.from({length:n},()=>new Array(m).fill(0));` |"}
+{"type":"text","text":"   | count in map | `M.set(x,(M.get(x)\\|\\|0)+1);` |"}
+{"type":"text","text":"   | count lowercase | `let c=new Array(26).fill(0);for(let x of a){c[x.charCodeAt(0)-97]++;}` |"}
+{"type":"text","text":"   | sorted copy | `let b=[...a].sort((x,y)=>x-y);` |"}
+{"type":"text","text":"   | best so far | `r=Math.max(r,...);` `r=Math.min(r,...);` |"}
+{"type":"text","text":"   | binary search | `let l=0;let h=n;while(l<h){let t=(l+h)>>1;if(...){l=t+1;}else{h=t;}}` |"}
+{"type":"text","text":"   | finish | `return r;}` |"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"10.","space":" ","text":"Use `n` (or `m`) instead of `a.length` once it is defined. Put declarations at the"}
+{"type":"text","text":"    top of their block in the order they are first used."}
+{"type":"item","indent":"","marker":"11.","space":" ","text":"Remove checks that only reject inputs outside the problem's stated constraints, and"}
+{"type":"text","text":"    code that cannot run. Keep every check that affects a valid input. Keep mutation and"}
+{"type":"text","text":"    aliasing exactly as the original does: if the original returns a new array, so does the"}
+{"type":"text","text":"    rewrite; if it mutates an argument, so does the rewrite."}
+{"type":"break"}
+{"type":"text","text":"When two phrasings are equivalent, choose the one this page lists. When this page does not"}
+{"type":"text","text":"cover a case, choose the shortest phrasing already used elsewhere in your rewrites."}

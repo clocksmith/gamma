@@ -1,0 +1,62 @@
+{"type":"document","version":1,"sha256":"fefeccd8fede688160f01ddee57bf8d677b26f029fa9d36b469c73ed3b5ab3d5","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Translate Distillation Troubleshooting"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"ROCm may partially work, then fail under full training"}
+{"type":"break"}
+{"type":"text","text":"On some AMD systems, ROCm can appear healthy during smoke tests (model load, short"}
+{"type":"text","text":"forward pass), but fail or stall during long translation distillation runs."}
+{"type":"break"}
+{"type":"text","text":"Observed patterns:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Stage A can resume and write checkpoints, but Stage B can fail or stall."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"ROCm errors like `HIP error: invalid device function` can appear on embedding ops."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Mixed-device mode can fail in Stage B (`student=cuda`, `teacher=cpu`) with device"}
+{"type":"text","text":"  mismatch errors if tensors are not moved per-model."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Recommended fallback order"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Try full ROCm with a compatible override (if needed):"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"HSA_OVERRIDE_GFX_VERSION=11.0.0 \\"}
+{"type":"code","text":"bash projects/distillation/translation/training/run_translation_distill.sh A_then_B"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"If ROCm is unstable for long distillation, force full CPU for both student and"}
+{"type":"text","text":"teacher:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"DEVICE=cpu \\"}
+{"type":"code","text":"bash projects/distillation/translation/training/run_translation_distill.sh A_then_B"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For direct trainer usage, set both flags explicitly:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":".venv/bin/python projects/distillation/translation/training/train_translate_distill.py \\"}
+{"type":"code","text":"  ... \\"}
+{"type":"code","text":"  --device cpu \\"}
+{"type":"code","text":"  --teacher-device cpu"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Launch and resume"}
+{"type":"break"}
+{"type":"text","text":"From the Gamma root, follow the [run contract and device checks](../../../../AGENTS.md#distillation-process-rules-critical)."}
+{"type":"text","text":"Use `bash projects/distillation/translation/training/run_translation_distill.sh A_then_B`"}
+{"type":"text","text":"to launch the declared run. To inspect checkpoint completeness before resuming,"}
+{"type":"text","text":"run:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"bash projects/distillation/translation/training/check_translation_checkpoints.sh <run-directory>"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Resume only the declared stage and checkpoint. The shell launcher accepts"}
+{"type":"text","text":"`RESUME=1 RESUME_FROM=<checkpoint-or-run-root>`. Verify that the startup log"}
+{"type":"text","text":"identifies the checkpoint and stage you chose."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Resume from the latest valid checkpoint directory under:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"`.../stage_a/checkpoint-*` for Stage A"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"`.../stage_b/checkpoint-*` for Stage B"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Ignore or quarantine zero-byte/incomplete checkpoints created during abrupt shutdown."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Use `--resume --resume-from <run-root-or-checkpoint>` so the trainer restores"}
+{"type":"text","text":"  optimizer/scheduler/RNG state from `training_state.pt`."}

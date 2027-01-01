@@ -1,0 +1,163 @@
+{"type":"document","version":1,"sha256":"08788a5b92764aeb029d67663db16a3106937c5d229422076e5655ed6f642cb8","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Prefill-derived decode reconfiguration (first MLP rule authorized)"}
+{"type":"break"}
+{"type":"text","text":"Scope drafted 2026-11-12 by A1 from the owner's hypothesis and review. The owner"}
+{"type":"text","text":"authorized implementation and execution of the first channel-gain experiment on"}
+{"type":"text","text":"2026-11-12. Later transform families and new training remain outside this run. SAME-R"}
+{"type":"text","text":"(`projects/samer`) is the comparison protocol, not an arm."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Hypothesis (owner)"}
+{"type":"break"}
+{"type":"text","text":"A fast rule can extract a useful reconfiguration of one frozen model from that model"}
+{"type":"text","text":"and its prefill state, with no additional training: base prefill, then decode through"}
+{"type":"text","text":"a request-specific transform, then discard the transform. The weights stay shared,"}
+{"type":"text","text":"and each request carries only a small transform state `z`."}
+{"type":"break"}
+{"type":"text","text":"The discovery is the mapping from prefill state to a useful transform; any reversible"}
+{"type":"text","text":"transform is easy to build. A failed rule rejects that rule, not the idea of fast"}
+{"type":"text","text":"reconfiguration."}
+{"type":"break"}
+{"type":"text","text":"WGSL shader writing is the first testbed. Specialization across domains, and shifting"}
+{"type":"text","text":"one model between several configurations, are the broader goal and remain unproven."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Starting evidence (scope only)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"WGSL Writer v2: three trained rank-32 LoRA seeds reached 16/16, 15/16 and 15/16"}
+{"type":"text","text":"  semantic passes on 1-D elementwise f32 compute shaders. A compact weight change can"}
+{"type":"text","text":"  specialize behaviour; this does not show the change can come from the prompt without"}
+{"type":"text","text":"  training."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Doppler applies LoRA as an effective change around immutable base weights, and"}
+{"type":"text","text":"  refuses to change the adapter during generation"}
+{"type":"text","text":"  (`doppler/src/inference/pipelines/text/pipeline.js:557`)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Doppler's Qwen gated-delta kernels (`doppler/src/gpu/kernels/gated_delta_*.wgsl`)"}
+{"type":"text","text":"  update a context-written state matrix, a fast-weight mechanism. They change state,"}
+{"type":"text","text":"  not model weights."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Tracks"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Primary, no new training:** an analytical rule maps prefill activations to `z`"}
+{"type":"text","text":"   and applies it around the frozen weights. Candidate families, each tested"}
+{"type":"text","text":"   separately:"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"**first candidate: prompt-conditioned channel reweighting** (owner proposal,"}
+{"type":"text","text":"     2026-11-12). In selected late MLP layers with `y = W_down·a` and SwiGLU"}
+{"type":"text","text":"     `a = silu(W_gate x) ⊙ (W_up x)`, per-channel energy is the mean of `a²` over a"}
+{"type":"text","text":"     fixed token span."}
+{"type":"item","indent":"     ","marker":"-","space":" ","text":"Score `sᵢ = (E_instr,i − E_ref,i) / (E_ref,i + ε)`, gain"}
+{"type":"text","text":"       `gᵢ = exp(β·clip(sᵢ, −c, c))`, normalized so the mean of `log g` is 0."}
+{"type":"item","indent":"     ","marker":"-","space":" ","text":"Decode uses `y = W_down·(g⊙a)`, an effective `W_down·diag(g)`; the base weights"}
+{"type":"text","text":"       never change and reset discards `g`."}
+{"type":"item","indent":"     ","marker":"-","space":" ","text":"`E_instr` is an exact instruction token span, excluding chat-template tokens."}
+{"type":"text","text":"       `E_ref` is variant A, the same prompt without that span, or variant B, the"}
+{"type":"text","text":"       mean over a fixed set of unrelated unlabeled prompts. Variant B controls general"}
+{"type":"text","text":"       activation patterns, but controls position only when the reference prompts use"}
+{"type":"text","text":"       the same template and the span sits at matched token positions."}
+{"type":"item","indent":"     ","marker":"-","space":" ","text":"β (both signs), c, ε, the reference variant and the layer set are chosen on the"}
+{"type":"text","text":"       selection population only."}
+{"type":"item","indent":"     ","marker":"-","space":" ","text":"Extra control: gains permuted across channels."}
+{"type":"item","indent":"     ","marker":"-","space":" ","text":"The multiply fuses into the existing MLP activation kernel; the prefill"}
+{"type":"text","text":"       statistics are one per-channel reduction per chosen layer. Overhead is"}
+{"type":"text","text":"       measured, not assumed."}
+{"type":"item","indent":"     ","marker":"-","space":" ","text":"This is activation scaling equivalent to one diagonal weight change, not a"}
+{"type":"text","text":"       universal weight transform. A failure rejects this rule only."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"additive low-rank, `W + A(z)B(z)ᵀ`, with `A` and `B` taken from prefill"}
+{"type":"text","text":"     activations (for example, top singular directions of a layer's prefill inputs);"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"multiplicative, `U(z) W V(z)ᵀ` with near-identity structured `U` and `V`, applied"}
+{"type":"text","text":"     as `U(W(Vᵀx))` on vectors, never by rewriting the matrix;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"structured rotations such as Householder or Givens products acting on vectors."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Comparator, trained controller:** a small network maps prefill state to"}
+{"type":"text","text":"   `z`. Size it first: start with coefficients over a shared set of fixed bases"}
+{"type":"text","text":"   rather than predicting every LoRA parameter, and report its parameter count and"}
+{"type":"text","text":"   cost per request. It does not test the no-training claim."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Cache interface (explicit arms)"}
+{"type":"break"}
+{"type":"text","text":"Base-prefill keys and values followed by transformed decode is a hybrid computation."}
+{"type":"text","text":"Each track runs three arms:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"transform only the MLP layers. This is still a hybrid: a changed MLP output alters"}
+{"type":"text","text":"  every later layer's inputs, so later layers' keys and values for new tokens differ"}
+{"type":"text","text":"  from the cached base computation. Measure that divergence;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"transform all projections and keep the base KV cache (the hybrid), with the"}
+{"type":"text","text":"  divergence measured directly;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"re-prefill with the transform applied (consistent, at roughly double the prefill"}
+{"type":"text","text":"  cost). `z` is computed once from the first base prefill and frozen before the prompt"}
+{"type":"text","text":"  is processed again; it is not recomputed from the transformed pass."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Controls and comparisons (matched budgets)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the base model, given the transform's extra compute as more samples (best-of-k). The"}
+{"type":"text","text":"  submitted sample is chosen using only the task's public checks (compilation and"}
+{"type":"text","text":"  dispatch on its visible inputs), ties going to the earliest sample; confirmation"}
+{"type":"text","text":"  checks are never used for selection;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the trained WGSL v2 adapter as a reference comparator, not a proven upper bound: seed 47, the selected seed of"}
+{"type":"text","text":"  three (11, 29, 47), PEFT tree SHA-256"}
+{"type":"text","text":"  `aa8ad92a5e57c04d359fa2a7095f40eda6f85728f4e1ef90f4a9e8e5633d200d`; reported 15/16"}
+{"type":"text","text":"  (93.75%) on seed confirmation and 11/16 on checkpoint selection"}
+{"type":"text","text":"  (`doppler/docs/status/wgsl-writer-v2-result-2026-07-14.md`). Those populations are"}
+{"type":"text","text":"  exposed, so its pass rate on the fresh tasks is measured, not assumed;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the same rule fed shuffled or unrelated context, a random `z` of the same size, and"}
+{"type":"text","text":"  (for gain rules) the same gains permuted across channels, to show whether the"}
+{"type":"text","text":"  prompt-specific assignment matters at all;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"end-to-end timing in every arm: prefill, time to compute `z`, decode tokens per"}
+{"type":"text","text":"  second and memory."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Metric"}
+{"type":"break"}
+{"type":"text","text":"Semantic pass on fresh, family-disjoint executable shader tasks: compilation,"}
+{"type":"text","text":"dispatch, CPU-oracle agreement, canaries, workgroup and shape variations,"}
+{"type":"text","text":"permutations, one submission per task. Compiler acceptance alone counts for nothing."}
+{"type":"text","text":"No synthetic training data is needed for the primary track; independent tests are"}
+{"type":"text","text":"still required."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Success criteria (frozen for the first MLP rule, 2026-11-12)"}
+{"type":"break"}
+{"type":"text","text":"The numbers below are retained unchanged and frozen by the owner-authorized"}
+{"type":"text","text":"implementation request before any experiment run. Concrete candidate settings and"}
+{"type":"text","text":"task counts are frozen in [channel_gain/protocol.json](channel_gain/protocol.json). They are this experiment's"}
+{"type":"text","text":"decision rule, not a verdict on the idea. Measured once on the confirmation population"}
+{"type":"text","text":"after the rule and its settings are fixed on the selection population. A no-training"}
+{"type":"text","text":"rule is an interesting result only if all of these hold:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Prompt dependence:** it beats both the shuffled-context and random-`z` controls on"}
+{"type":"text","text":"   the same tasks; exact one-sided paired sign test on discordant tasks, p < 0.05. That"}
+{"type":"text","text":"   needs at least 5 discordant tasks; with fewer, the comparison is reported as"}
+{"type":"text","text":"   underpowered, neither a pass nor a fail."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Gap closure:** it closes at least 50% of the semantic-pass gap from the base model"}
+{"type":"text","text":"   (with matched best-of-k) to the seed-47 adapter, measured on the same tasks. If that"}
+{"type":"text","text":"   gap is under 4 tasks, the comparison is uninformative and the result is reported as"}
+{"type":"text","text":"   such, not as a pass."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Setup cost:** zero offline training. Rule settings are chosen on the selection"}
+{"type":"text","text":"   population only, using at most 1% of the GPU-hours recorded for one seed-47 SFT run."}
+{"type":"text","text":"   A configuration that this budget leaves unexplored is untested, not evidence that"}
+{"type":"text","text":"   the rule or the hypothesis fails."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Serving cost:** computing `z` plus any added decode work adds at most 10% to the"}
+{"type":"text","text":"   base model's end-to-end request latency, and at most the memory of one rank-32"}
+{"type":"text","text":"   adapter per request."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**No new wrong acceptances:** no more shaders that pass visible checks but fail"}
+{"type":"text","text":"   confirmation than the base model."}
+{"type":"break"}
+{"type":"text","text":"The trained controller (track 2) is reported against the same criteria 1, 2, 4 and 5,"}
+{"type":"text","text":"with its training compute stated against one seed-47 SFT run."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Dependencies and blockers"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Fresh tasks: the v2 confirmation tasks are exposed, and the WGSL v3 populations and"}
+{"type":"text","text":"  oracles are not materialized (see `SEMANTIC-EXPERIMENT-SCOPE.md`)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Runtime: a per-sequence decode-transform path in Doppler, separate from the LoRA"}
+{"type":"text","text":"  adapter guard. This is coordinated with A2, who owns the runtime and shader work."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"GPUs: Jupiter's driver needs a reset; the Mac and bee are busy (2026-11-12)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Owner decisions: authorize the runtime path, task materialization and compute."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"First-rule cache clarification (owner, 2026-11-12)"}
+{"type":"break"}
+{"type":"text","text":"Run only MLP/base-cache and MLP/re-prefill. Compute each task/control gain once"}
+{"type":"text","text":"from base prefill and use the identical immutable gain state in both arms. The"}
+{"type":"text","text":"all-projections arm is **not applicable**, neither passed nor failed. Attention"}
+{"type":"text","text":"projection gains would be a separately defined and frozen intervention. No other"}
+{"type":"text","text":"transform family or trained controller is authorized by this first experiment."}
+{"type":"break"}
+{"type":"text","text":"The implementation status and blockers are recorded in"}
+{"type":"text","text":"[channel_gain/README.md](channel_gain/README.md). A protocol freeze is not a"}
+{"type":"text","text":"confirmation result; execution still requires artifact/runtime checks, the numeric"}
+{"type":"text","text":"selection-budget receipt, an available GPU window. The owner waived A2 coordination for this lane on"}
+{"type":"text","text":"2026-11-12; existing live GPU services remain protected."}

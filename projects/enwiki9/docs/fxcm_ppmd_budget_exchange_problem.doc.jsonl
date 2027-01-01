@@ -1,0 +1,45 @@
+{"type":"document","version":1,"sha256":"653cd1fac22af5f9be7d7862196412ba1ace57751f2bf67de5483ecc8fa59fd3","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Exact Component-Budget Exchange Problem"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Problem"}
+{"type":"break"}
+{"type":"text","text":"Component A contains `N` records of `a` bytes. An observationally equivalent"}
+{"type":"text","text":"representation uses `b<a` bytes per record. Component B currently has `q`"}
+{"type":"text","text":"integer allocation units, each costing exactly `u` bytes. All other payload"}
+{"type":"text","text":"terms are fixed."}
+{"type":"break"}
+{"type":"text","text":"Choose the largest integer `q' >= q` such that replacing A and enlarging B"}
+{"type":"text","text":"does not increase their combined payload:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"bN + uq' <= aN + uq."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Prove:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The unique largest feasible allocation is"}
+{"type":"text","text":"   `q'=q+floor((a-b)N/u)`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Its residual unused budget is `(a-b)N mod u`."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"No larger allocation can satisfy the budget."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Give a canonical construction and finite verifier."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen FXCM/PPMD instance"}
+{"type":"break"}
+{"type":"text","text":"Use:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"N = 27,955,200 ContextMap2 cells"}
+{"type":"code","text":"a = 96 bytes"}
+{"type":"code","text":"b = 92 bytes"}
+{"type":"code","text":"q = 20,352 KiB"}
+{"type":"code","text":"u = 1,024 bytes per KiB"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Report the exact new PPMD allocation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Transfer boundary"}
+{"type":"break"}
+{"type":"text","text":"The theorem concerns declared payload bytes only. It does not prove allocator"}
+{"type":"text","text":"overhead, measured RSS, archive improvement, runtime eligibility, or"}
+{"type":"text","text":"observational equivalence of the compact representation. The latter is a"}
+{"type":"text","text":"separate SLC antecedent, and all physical claims require native receipts."}

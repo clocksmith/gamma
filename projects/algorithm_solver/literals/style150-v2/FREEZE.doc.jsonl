@@ -1,0 +1,32 @@
+{"type":"document","version":1,"sha256":"aca99cd3e2545e5039ad9c64ca6f50ed36d0cac7ef2e831c224c7bd1bff6bfd2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"style150-v2: frozen design"}
+{"type":"break"}
+{"type":"text","text":"Successor to [style150-v1](../style150-v1/README.md), fixing the search confound it found."}
+{"type":"text","text":"[contract.json](contract.json) pins the code and the v1 contract. Committed before any v2 arm ran."}
+{"type":"break"}
+{"type":"field","key":"The single change","space":" ","value":"[measure.py](measure.py) scores candidate spans on each problem's chosen"}
+{"type":"text","text":"source only. v1's joint-v1 span proposer counted every variant in the pool, so with several"}
+{"type":"text","text":"verbose variants per problem its shortlist filled with whitespace runs from unchosen sources."}
+{"type":"text","text":"Everything else is v1's: population, existing pool (998), the 150 qualified rewrites, D0"}
+{"type":"text","text":"start dictionaries, held-out split, neighborhood, and the 100,000-trial cap (4-hour safety"}
+{"type":"text","text":"limit) per search arm."}
+{"type":"break"}
+{"type":"text","text":"Arms C, D, E, CH and DH, at 128/7 and 256/8 (definitions in the v1 freeze)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Q1: at 256 entries, D uses no more selections than E (its pool is a superset)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Q2: at 256 entries, D uses at least 10% fewer selections than C."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Q3: on the held-out 30 at 256 entries, DH uses at least 10% fewer selections than CH."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Q4: at 256 entries, CH and DH end with more than 128 entries."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Q5: at 256 entries, D uses fewer selections than v1's E (9,538)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Disclosure"}
+{"type":"break"}
+{"type":"text","text":"Before freezing, the fixed proposer was checked on v1's stalled CH-256 state (an existing v1"}
+{"type":"text","text":"output). Its top candidates (`while(`, `.push(`) each save hundreds of selections there,"}
+{"type":"text","text":"whereas v1's proposer offered only zero-gain whitespace. No v2 arm had run."}
+{"type":"break"}
+{"type":"field","key":"Plumbing amendment","space":" ","value":"the first launch failed before any arm ran (the process pool could not"}
+{"type":"text","text":"pickle v1's dynamically loaded `run_arm`). `measure.py` now submits a module-level wrapper and"}
+{"type":"text","text":"the contract hash was updated; no design, budget or prediction changed."}

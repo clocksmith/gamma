@@ -3,7 +3,7 @@
 2026-10-24. The combined required-owner/joint-path relaxation is valid and
 dominates both item 60 and item 61 for every defined k>=r. Below the required
 owner floor r, it reports explicit emptiness with null numerical fields.
-See [the proof and scope](DRAFT.md) and [review notes](REVIEW.md).
+See [the proof and scope](DRAFT.doc.jsonl) and [review notes](REVIEW.doc.jsonl).
 
 The construction applies mandatory owner slots inside the joint functions,
 preserving their nonzero shared baseline. At each fixed j it takes the minimum
@@ -42,16 +42,16 @@ No source ownership, shared identities or reachability is established by this
 supplied-prefix API; their provenance must come from separate authority.
 
 Separate60/61 records now exist:60 is null against57, while61 strengthens the
-small support budgets. The [continuation design](DRAFT-NEXT.md) inherits accepted
+small support budgets. The [continuation design](DRAFT-NEXT.doc.jsonl) inherits accepted
 60 graph receipts and freshly reconstructs forced owners and the combined
 allocation. It is an implementation proposal, not a private-input or launch
 contract; a separate reviewed FREEZE remains necessary.
 
 ## 2026-10-24: frozen original-fit attempt incomplete
 
-The reviewed [freeze](FREEZE.md) at b2b5fefba and activation422f3db11 ran with contractc51cfb29340a6564f03e7bda0d867eb07d52c3c0a68f346b7dee119590921aef. Production completed in5.022128 supervisor seconds, but the independent report failed its production-receipt guard before ancestral reads. The report supervisor recorded0.349214seconds, exit codes[-9,1], and0.007262seconds cleanup. All167code/23runtime pins remained unchanged.
+The reviewed [freeze](FREEZE.doc.jsonl) at b2b5fefba and activation422f3db11 ran with contractc51cfb29340a6564f03e7bda0d867eb07d52c3c0a68f346b7dee119590921aef. Production completed in5.022128 supervisor seconds, but the independent report failed its production-receipt guard before ancestral reads. The report supervisor recorded0.349214seconds, exit codes[-9,1], and0.007262seconds cleanup. All167code/23runtime pins remained unchanged.
 
-**There is no accepted62 numerical result.** All predictions are null. The [failure record](evidence/results.json), [report](evidence/REPORT.md), [production supervisor](evidence/production-supervisor.json), [report supervisor](evidence/report-supervisor.json) and [failure receipt](evidence/failure.json) preserve the attempt. Result hash7b9bc87f76202c3dcdda8403e0abcc3852e0d3c90b5ff8cbbcd6d6387fb24664.
+**There is no accepted62 numerical result.** All predictions are null. The [failure record](evidence/results.json), [report](evidence/REPORT.doc.jsonl), [production supervisor](evidence/production-supervisor.json), [report supervisor](evidence/report-supervisor.json) and [failure receipt](evidence/failure.json) preserve the attempt. Result hash7b9bc87f76202c3dcdda8403e0abcc3852e0d3c90b5ff8cbbcd6d6387fb24664.
 
 The allocator hashes two budget-prefix dictionaries with integer keys. JSON transport converts those keys to strings, so sorting them for replay changes order once budgets reach two digits. The reader correctly rejects the mismatch. A12-slot invented reproduction confirms that only these two digests change; heap/scan mathematical outputs agree. Earlier tiny wrapper fixtures did not exercise actual multi-digit dictionary hashes. This is a serialization correctness bug, not a numerical verdict or license to ignore the digests.
 

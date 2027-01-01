@@ -9,6 +9,16 @@ This file adds Gamma's build commands, code map and scientific constraints.
 In a standalone clone, work directly from the requested outcome and relevant
 implementation; the workspace link is optional.
 
+<!-- gamma-documents:start -->
+### Document paths
+
+Keep only regular `README.md` and `AGENTS.md` files as tracked Markdown.
+Use `node tools/documents.mjs decode PATH` for historic Markdown citations.
+Read the [record guide](README.md#reading-the-records) before using a frozen
+reader, editing a document, or exporting skills. Never rewrite a pinned digest
+to match storage bytes.
+<!-- gamma-documents:end -->
+
 ## Component Intent
 
 CATSCAN.md files record a component's owner, contracts and invariants. Look up
@@ -21,9 +31,9 @@ failure.
 ### Code and documentation map
 
 - [Projects](projects/README.md), [applications](apps/README.md) and the
-  [repository layout](docs/REPOSITORY_LAYOUT.md) map the runnable surfaces and
-  shared packages. [Component index](docs/COMPONENT_INDEX.md) locates charters.
-- [README](README.md) describes the CLI. [EMOJI.md](EMOJI.md) records the
+  [repository layout](docs/REPOSITORY_LAYOUT.doc.jsonl) map the runnable surfaces and
+  shared packages. [Component index](docs/COMPONENT_INDEX.doc.jsonl) locates charters.
+- [README](README.md) describes the CLI. [EMOJI.md](EMOJI.doc.jsonl) records the
   Unicode convention.
 - For Inkling 2 and Self-Transform, read the [project instructions](projects/self_transform/AGENTS.md)
   before interpreting the goals, summarizing results or designing a study.

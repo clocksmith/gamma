@@ -1,0 +1,24 @@
+{"type":"document","version":1,"sha256":"d33ed28f370e05a220f57583b74a5f7ddaf26f246b3da6d12b4f54b88a49f411","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"FTRL512 Joint Decision v6"}
+{"type":"break"}
+{"type":"text","text":"This is a correction-only decision successor over the frozen v5 C/P/K/O/R/D/S"}
+{"type":"text","text":"arm artifacts. It changes no compressor source, corpus, probability, adapter,"}
+{"type":"text","text":"package, or resource boundary and grants zero compression credit."}
+{"type":"break"}
+{"type":"text","text":"v6 adds the receipt checks missing from v5:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"K shadow gate maximum > 0"}
+{"type":"code","text":"K shadow logit maximum > 0"}
+{"type":"code","text":"finite = true for encode 1, encode 2, and bare decode"}
+{"type":"code","text":"q hash identical across encode 1, encode 2, and bare decode"}
+{"type":"code","text":"recurrent state hash identical across all three executions"}
+{"type":"code","text":"adapter hash identical across all three executions"}
+{"type":"code","text":"gate and logit maxima identical across all three executions"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"All existing gates remain mandatory","space":" ","value":"exact roundtrip and repeat, C=P payload,"}
+{"type":"text","text":"P=K probability/state/payload, D smaller than P/K/O/R/S, live O/R/D/S controls,"}
+{"type":"text","text":"non-memory-backed scratch, allocated scratch from zero through"}
+{"type":"text","text":"100,000,000,000 bytes, process-tree RSS at most 9,765,625 KiB, and incremental"}
+{"type":"text","text":"required program material at most 65,536 bytes."}

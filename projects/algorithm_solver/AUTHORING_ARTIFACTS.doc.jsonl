@@ -1,0 +1,103 @@
+{"type":"document","version":1,"sha256":"7b15c0836ba326d1a6f88e05a570ca40201a265e6de8622a93fbfcf7877fa932","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Authoring artifact utilities"}
+{"type":"break"}
+{"type":"text","text":"These opt-in, standard-library tools organize explicitly supplied, cleared"}
+{"type":"text","text":"authoring artifacts. They do not replace the normalization ledger, approved"}
+{"type":"text","text":"lookup catalog, qualification harness, or composition optimizer. They never"}
+{"type":"text","text":"import or execute candidate programs and do not perform network or GPU work."}
+{"type":"text","text":"Only the requested output file is written; keep it separate from input artifacts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Run and test"}
+{"type":"break"}
+{"type":"text","text":"Use Python 3.10 or newer from `projects/algorithm_solver/`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 literals/seed-inventory-v1/inventory.py /path/to/cleared/batch-a/manifest.json --output /tmp/line-witnesses.json"}
+{"type":"code","text":"python3 -m algsolve.authoring_variants /path/to/cleared/batch-a/manifest.json --output /tmp/authoring-variants.json"}
+{"type":"code","text":"PYTHONPATH=.:tests python3 -m unittest -v test_authoring_variants"}
+{"type":"code","text":"python3 -m unittest discover -s literals/seed-inventory-v1 -p test_inventory.py"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Both commands accept multiple manifest paths. Tests generate synthetic files in"}
+{"type":"text","text":"temporary directories; no corpus sources, assignment packets, qualification"}
+{"type":"text","text":"receipts, generated catalogs, or private tests are included with these tools."}
+{"type":"break"}
+{"type":"text","text":"The existing `literals/seed-inventory-v1/inventory.py` remains the single physical-line"}
+{"type":"text","text":"implementation; it is not copied into `algsolve`. The standalone"}
+{"type":"text","text":"`variant-catalog-pilot-v1/catalog.py` becomes `algsolve.authoring_variants`, preserving"}
+{"type":"text","text":"`build`, `query` and its pilot schema. Generated artifacts remain external inputs."}
+{"type":"break"}
+{"type":"text","text":"The [block inventory](literals/block-inventory-v1/README.md) reuses this catalog for"}
+{"type":"text","text":"source identity, adding complete Python statement/block spans and conditional"}
+{"type":"text","text":"contracts. Structural proposals are not semantic equivalence or qualification."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Physical-line witnesses"}
+{"type":"break"}
+{"type":"text","text":"[`literals/seed-inventory-v1/inventory.py`](literals/seed-inventory-v1/inventory.py) reads each"}
+{"type":"text","text":"manifest's `source_inventory` rows: positive integer `id`, `language`"}
+{"type":"text","text":"(`python` or `javascript`), relative `path`, and source-byte `sha256`."}
+{"type":"text","text":"Numeric source basenames must match the problem ID and language extension."}
+{"type":"text","text":"Manifest-parent directory names must be unique and become relative provenance"}
+{"type":"text","text":"labels. Duplicate language/problem identities or resolved source paths reject."}
+{"type":"text","text":"This pilot intentionally expects one source per problem/language; it does not"}
+{"type":"text","text":"consume the multi-variant catalog or choose between alternatives automatically."}
+{"type":"break"}
+{"type":"text","text":"The tool emits lines witnessed in at least two distinct problem IDs, separately"}
+{"type":"text","text":"by language. Each witness includes exact text, its UTF-8 hash, source and 1-based"}
+{"type":"text","text":"line occurrences, occurrence count, and distinct-problem support. LF, CRLF and CR"}
+{"type":"text","text":"terminators are normalized and excluded; all horizontal whitespace is preserved."}
+{"type":"text","text":"Blank lines are omitted. Input order and absolute workspace location do not affect"}
+{"type":"text","text":"output when manifest bytes and directory labels are unchanged."}
+{"type":"break"}
+{"type":"text","text":"These are complete **physical lines**, not necessarily complete statements or"}
+{"type":"text","text":"reusable components. Comments, braces, headers and multiline fragments can occur."}
+{"type":"text","text":"An existing parser/frontend must identify usable statements, bindings and effects"}
+{"type":"text","text":"before any proposal is admitted. Identical text is not semantic interchangeability;"}
+{"type":"text","text":"renamed or structurally similar code is not exact literal reuse."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"One-to-many authoring variants"}
+{"type":"break"}
+{"type":"text","text":"[`algsolve/authoring_variants.py`](algsolve/authoring_variants.py) additionally"}
+{"type":"text","text":"requires a hash-pinned `assignment.public-safe.json` next to each manifest, a"}
+{"type":"text","text":"manifest `files` list, and hash-pinned semantic-declaration JSON per source."}
+{"type":"text","text":"Explicit `semantics_path`/`semantics_sha256` references take priority; otherwise"}
+{"type":"text","text":"the declaration uses the numeric source basename with `.semantics.json`."}
+{"type":"break"}
+{"type":"text","text":"Packet problems require `external_interface`, `statement_constraints_snapshot`"}
+{"type":"text","text":"and `return_domain`. Available objective, domain, comparison, mutation/aliasing,"}
+{"type":"text","text":"numeric/complexity and fixed-constant declarations also affect contract identity."}
+{"type":"text","text":"A variant ID hashes problem ID, language, source hash, semantic-declaration hash"}
+{"type":"text","text":"and public behavioral-contract hash. Multiple source variants for one"}
+{"type":"text","text":"problem/language coexist; identical identities deduplicate while preserving"}
+{"type":"text","text":"distinct provenance. Conflicting contract versions for one problem reject rather"}
+{"type":"text","text":"than silently merge. Separate contract namespaces are not implemented."}
+{"type":"break"}
+{"type":"text","text":"The output's `index[problem_id][language]` contains lists of variant IDs."}
+{"type":"text","text":"`query(catalog, problem_id, language)` returns every matching record, without"}
+{"type":"text","text":"ranking. `preferred_variant` is null. All qualification statuses remain unknown,"}
+{"type":"text","text":"including when input prose claims acceptance. Qualification receipt ingestion"}
+{"type":"text","text":"and end-to-end joins into serving or composition catalogs are not implemented."}
+{"type":"text","text":"Original source bodies, packet bodies and semantic-declaration bodies are not"}
+{"type":"text","text":"embedded; identities and relative provenance remain hash-linked."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Trust and integration boundaries"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The caller must supply already-authorized snapshots and preserve exposure and"}
+{"type":"text","text":"  reserved-family restrictions. These tools do not discover or authorize inputs."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Hashes establish byte identity and reference consistency, not semantic truth,"}
+{"type":"text","text":"  authentic authority, binding correctness, execution success or admission."}
+{"type":"text","text":"  Semantic-declaration JSON is checked for parseability, not a required schema"}
+{"type":"text","text":"  or agreement with the source program."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Path checks reject parent traversal, escaping paths and source-file symlinks;"}
+{"type":"text","text":"  this is not a hostile concurrent-filesystem security boundary."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Generated witnesses contain source text; generated catalogs contain provenance"}
+{"type":"text","text":"  metadata. Keep outputs private unless separately authorized for publication."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Dictionaries returned by the Python APIs are mutable. Changing a record does"}
+{"type":"text","text":"  not preserve the validity of its stored content identity."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Qualification stays with the existing hash-bound ledger and judge. New rewrites"}
+{"type":"text","text":"  need new hashes and the applicable independent checks, including effects,"}
+{"type":"text","text":"  aliases, types, numeric domains and complexity obligations."}
+{"type":"break"}
+{"type":"text","text":"These utilities preserve the existing component authority and admission gates."}
+{"type":"text","text":"They establish neither semantic alignment, compression improvement, optimality,"}
+{"type":"text","text":"human learnability, autonomous assembly nor unseen-problem performance."}

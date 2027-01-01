@@ -1,6 +1,6 @@
 # Using the reversible projections for full generation
 
-In one resident Inkling 2 Mini process the three learned projections moved to Doppler WeightBuffers. Doppler's normal matrix multiplication consumed the edited values every time layers 11, 17 and 23 ran. All other model operations remained on CPU. We used Mesa llvmpipe software Vulkan. No physical GPU was involved. The [shape comparison](shape.json) and [complete measurement](TABLES.md) answer different questions.
+In one resident Inkling 2 Mini process the three learned projections moved to Doppler WeightBuffers. Doppler's normal matrix multiplication consumed the edited values every time layers 11, 17 and 23 ran. All other model operations remained on CPU. We used Mesa llvmpipe software Vulkan. No physical GPU was involved. The [shape comparison](shape.json) and [complete measurement](TABLES.doc.jsonl) answer different questions.
 
 **The edited model wrote the same functions.** Across the base, two LoRAs and two paired edits, all 1,400 token IDs agreed with the [original CPU process](../generation/README.md). The best edit and both LoRAs got all eight functions right. Cross-group pairing got seven, base zero. Both sets of 16 factual next-token comparisons and every yes/no decision matched their corresponding CPU arms. The largest absolute change to a candidate score was 0.00006104. These are reused development requests, with no new evidence of better accuracy than LoRA.
 
@@ -12,6 +12,6 @@ In one resident Inkling 2 Mini process the three learned projections moved to Do
 
 ## Replay
 
-The first [software trial](attempt-1/error.txt) caught an incorrect shape assertion. Once corrected, all 108 full-shape matrix comparisons were within the frozen tolerance of 0.0001 relative error against FP64 products. The largest was 0.000001065 rounded upward. Preflight rejected the overflow in the third projection without altering any destination. The [replay guide](REPLAY.md) records the correction and the pinned environment.
+The first [software trial](attempt-1/error.txt) caught an incorrect shape assertion. Once corrected, all 108 full-shape matrix comparisons were within the frozen tolerance of 0.0001 relative error against FP64 products. The largest was 0.000001065 rounded upward. Preflight rejected the overflow in the third projection without altering any destination. The [replay guide](REPLAY.doc.jsonl) records the correction and the pinned environment.
 
-[Original plan](PLAN.md) · [Generation protocol](FUNCTIONS.md) · [Worker](worker.mjs) · [Kernel](gqa12.wgsl) · [Handoff](deployed.py) · [Timeline](hybrid-log.jsonl) · [Recount](judge_hybrid.py) · [Verdict](hybrid-outcome.json)
+[Original plan](PLAN.doc.jsonl) · [Generation protocol](FUNCTIONS.doc.jsonl) · [Worker](worker.mjs) · [Kernel](gqa12.wgsl) · [Handoff](deployed.py) · [Timeline](hybrid-log.jsonl) · [Recount](judge_hybrid.py) · [Verdict](hybrid-outcome.json)

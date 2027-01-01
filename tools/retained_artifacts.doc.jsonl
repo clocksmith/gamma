@@ -1,0 +1,48 @@
+{"type":"document","version":1,"sha256":"debe3911731e2e2ea8adf69fea7deea5524219b30d06e26a5455f11ece580f09","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Selected retained artifacts"}
+{"type":"break"}
+{"type":"text","text":"`retained_artifacts.py` uses Python 3.10+ standard library and Git. Publication"}
+{"type":"text","text":"uses POSIX directory descriptors and atomic hard links. No Node, model libraries,"}
+{"type":"text","text":"credentials, uploads or provisioning are required."}
+{"type":"break"}
+{"type":"text","text":"The initial backend is **already-public Gamma Git history**. A catalog binds each"}
+{"type":"text","text":"original path to a full source commit, Git blob, SHA-256, size, executable mode and"}
+{"type":"text","text":"canonical `raw.githubusercontent.com/clocksmith/gamma/<commit>/<path>` URL."}
+{"type":"text","text":"This reduces the current source tree; it does not shrink history/full clones or"}
+{"type":"text","text":"provide WORM storage or a provider-enforced retention lock. Preserve published"}
+{"type":"text","text":"history. Do not use this public backend for unpublished private material."}
+{"type":"break"}
+{"type":"text","text":"From the repository root, build only the explicitly selected committed files:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 tools/retained_artifacts.py build --revision FULL_COMMIT_SHA \\"}
+{"type":"code","text":"  --paths '[\"results/example/P.raw\",\"results/example/P.rbz\"]' --out CATALOG.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Build requires the revision in local `origin/main`, streams only those Git"}
+{"type":"text","text":"objects and disables promisor fetching. That local reference is **not remote"}
+{"type":"text","text":"availability proof**. Before removing any tracked outputs, verify the catalog"}
+{"type":"text","text":"against the published remote from an independent fresh checkout and perform the"}
+{"type":"text","text":"required CPU verification. Canonical fixture inputs and JSON receipts remain"}
+{"type":"text","text":"tracked under the migration's own classification."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 tools/retained_artifacts.py restore --catalog CATALOG.json --root RESTORE_DIR"}
+{"type":"code","text":"python3 tools/retained_artifacts.py restore --catalog CATALOG.json --root RESTORE_DIR --fetch"}
+{"type":"code","text":"python3 tools/retained_artifacts.py check --catalog CATALOG.json --root RESTORE_DIR"}
+{"type":"code","text":"python3 tools/retained_artifacts.py check-boundary --catalog CATALOG.json --root REPO_DIR"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Restore first tries local Git objects (`--repo LOCAL_REPO` overrides the current"}
+{"type":"text","text":"directory). Only explicit `--fetch` permits missing blobs to be read from their"}
+{"type":"text","text":"pinned public URLs. It rejects redirects, excess/truncated bytes, hash or identity"}
+{"type":"text","text":"mismatches, path traversal, Git-internal paths and symlink destinations. Verified"}
+{"type":"text","text":"bytes and modes are published atomically; divergent files and racing writers"}
+{"type":"text","text":"are never overwritten. `--prefix PATH` selects a file or directory subtree."}
+{"type":"text","text":"Restoration does not execute, promote or qualify an artifact."}
+{"type":"break"}
+{"type":"text","text":"`check` requires all selected restored bytes/modes to match. `check-boundary`"}
+{"type":"text","text":"checks the Git index and fails even when a cataloged output was force-added."}
+{"type":"text","text":"None of these commands removes outputs or modifies remote state."}
+{"type":"break"}
+{"type":"field","key":"Focused tests","space":" ","value":"`python3 -m unittest discover -s tests -p test_retained_artifacts.py`."}

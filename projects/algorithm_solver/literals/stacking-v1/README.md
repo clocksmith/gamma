@@ -1,6 +1,6 @@
 # Stacking source and dictionary components
 
-[Freeze](FREEZE.md); [review](REVIEW.md); [metadata evidence](evidence/results.json).
+[Freeze](FREEZE.doc.jsonl); [review](REVIEW.doc.jsonl); [metadata evidence](evidence/results.json).
 
 Selected new flat successor: **none**. The previously selected item24 optional dictionary remains the default.
 

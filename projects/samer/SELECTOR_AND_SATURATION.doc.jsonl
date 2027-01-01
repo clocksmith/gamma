@@ -1,0 +1,535 @@
+{"type":"document","version":1,"sha256":"1c88d729a073d4e7ec9f09b742ce8307b010af7594beb97508b8ecd33c24133b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"SAME-R Selector And Saturation Contract"}
+{"type":"break"}
+{"type":"text","text":"This document specifies automatic, cross-domain, multi-model, and recursive"}
+{"type":"text","text":"SAME-R selection. It is a design contract; implementation and qualification"}
+{"type":"text","text":"status lives in the [README](README.md#what-is-implemented)."}
+{"type":"break"}
+{"type":"text","text":"The [outer-method specification](SPEC.md) owns the outer method. The"}
+{"type":"text","text":"[causal and evidence contract](CAUSAL_AND_EVIDENCE_CONTRACTS.md) owns each"}
+{"type":"text","text":"trial. Machine-readable objects live under [`contracts/`](contracts/README.md)."}
+{"type":"text","text":"Object sketches below are conceptual; the canonical schema owns serialized fields."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Selector Claim Boundary"}
+{"type":"break"}
+{"type":"text","text":"An implemented selector does not become valid because it emits a plausible"}
+{"type":"text","text":"next step. A selector capability claim requires a frozen meta-experiment:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Under a frozen registry, history set, domain set, proposal budget, evaluation"}
+{"type":"code","text":"budget, meta-evaluator, and replication policy, selector S chooses intervention"}
+{"type":"code","text":"sequences that improve declared selector metric M over baseline selector B,"}
+{"type":"code","text":"satisfy invalid-selection and guardrail limits, and bind every decision to"}
+{"type":"code","text":"selection and child-trial receipts."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Without this comparison, automatic selection is mechanics only."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Typed Approach Registry"}
+{"type":"break"}
+{"type":"text","text":"The registry is versioned and content-addressed. Every entry records:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`approachId` and immutable approach revision;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"mechanism type;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"implementation repository, revision, path, and hash;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"eligible domains, capabilities, populations, and trial stages;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"required inputs and produced artifacts;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"allowed participant roles;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"proposal and materialization schemas;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"required causal-control shape;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"proposal, generation, training, evaluation, and human-review budget shape;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"evidence and promotion prerequisites;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"known incompatibilities and blocking conditions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"current status; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"accepted, rejected, blocked, invalidated, and saturated history pointers."}
+{"type":"break"}
+{"type":"text","text":"Registry status is one of:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`eligible`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`disabled`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`blocked`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`saturated_for_scope`; or"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`superseded`."}
+{"type":"break"}
+{"type":"text","text":"Status is scope-specific. An approach rejected for WGSL compiler repair may"}
+{"type":"text","text":"remain eligible for translation. A revision change creates a new entry."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Typed Trial History"}
+{"type":"break"}
+{"type":"text","text":"Each registry-history revision uses disjoint collections. A trial ID occurs"}
+{"type":"text","text":"in only one current disposition collection; prior snapshots and receipts retain"}
+{"type":"text","text":"its earlier dispositions. History uses:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`accepted`: trial passed its declared causal stage;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`rejected`: valid trial produced a terminal negative result;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`blocked`: required authority, artifact, runtime, or evidence was unavailable;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`invalidated`: contract or contamination failure invalidated the evidence;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`saturated`: a registry/contract/budget scope reached a terminal stopping"}
+{"type":"text","text":"  predicate; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`promoted`: candidate passed the complete promotion contract."}
+{"type":"break"}
+{"type":"text","text":"Each history row binds:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"domain, capability, population, and grouping;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"approach and intervention IDs;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"causal and run contract hashes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"selection receipt that opened it;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"trial stage and disposition;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"effect versus anchor and matched control;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"typed primary and guardrail evidence;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"uncertainty and denominator;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"budget debits;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"contamination and invalidation status; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"immutable receipt pointers."}
+{"type":"break"}
+{"type":"text","text":"No result is inferred from collection membership alone. Every disposition has a"}
+{"type":"text","text":"reason code and receipt."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Participant Registry"}
+{"type":"break"}
+{"type":"text","text":"Humans, Claude, Codex, Gemini, local models, remote models, deterministic"}
+{"type":"text","text":"programs, and domain scripts use the same participant contract."}
+{"type":"break"}
+{"type":"text","text":"Required participant fields:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"participant ID, kind, provider/model ID, immutable revision, and owner;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"allowed roles and domains;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"data-access boundary;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"wrapper, system prompt, prompt template, tool schema, output schema, decode,"}
+{"type":"text","text":"  retry, and timeout hashes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"label-authority receipts where labeling is allowed;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"proposal, critic, teacher, evaluator, selector, and adjudication budgets;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"allowed child approaches and recursion depth; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"conflict-of-interest and human-gate policy."}
+{"type":"break"}
+{"type":"text","text":"Provider identity is not authority. Claude, Codex, and Gemini can be independent"}
+{"type":"text","text":"proposers, cross-critics, qualified teachers, or model judges only within their"}
+{"type":"text","text":"registered scope."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Multi-Model Proposal Modes"}
+{"type":"break"}
+{"type":"text","text":"Each orchestration mode is itself an approach registry entry."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Independent proposals"}
+{"type":"break"}
+{"type":"text","text":"Participants receive the same frozen history summary and proposal schema."}
+{"type":"text","text":"Their outputs are retained independently. The selector may choose one, reject"}
+{"type":"text","text":"all, or materialize a matched comparison among proposals."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Blind cross-critique"}
+{"type":"break"}
+{"type":"text","text":"Critics inspect causal contracts without provider branding when practical."}
+{"type":"text","text":"They may identify confounders, missing controls, invalid authority, budget"}
+{"type":"text","text":"drift, prior negative evidence, or contamination risk. Critique cannot change"}
+{"type":"text","text":"the evaluator or promote a candidate."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Structured debate"}
+{"type":"break"}
+{"type":"text","text":"Participants exchange a fixed number of turns under a frozen transcript and"}
+{"type":"text","text":"call budget. The final output is a candidate causal contract plus dissent"}
+{"type":"text","text":"ledger. Persuasiveness and consensus are not evaluation metrics unless a"}
+{"type":"text","text":"separate meta-experiment validates them."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Tournament or routing"}
+{"type":"break"}
+{"type":"text","text":"Candidate approaches may be routed by declared domain features or compared in"}
+{"type":"text","text":"matched shadow trials. The router is an inner approach and requires its own"}
+{"type":"text","text":"random/control baseline and external selector metric."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Human-model adjudication"}
+{"type":"break"}
+{"type":"text","text":"A human may resolve proposal validity or evidence disagreement under a frozen"}
+{"type":"text","text":"rubric. The receipt retains all model outputs, machine evidence, human edits,"}
+{"type":"text","text":"dissent, abstention, and final authority."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Proposal Contract"}
+{"type":"break"}
+{"type":"text","text":"`propose(history, frozen_contract, proposal_budget)` returns:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"proposal = {"}
+{"type":"code","text":"  proposal_id,"}
+{"type":"code","text":"  participant_id,"}
+{"type":"code","text":"  participant_revision,"}
+{"type":"code","text":"  approach_id,"}
+{"type":"code","text":"  history_hash,"}
+{"type":"code","text":"  frozen_contract_hash,"}
+{"type":"code","text":"  proposal_prompt_hash,"}
+{"type":"code","text":"  causal_contract,"}
+{"type":"code","text":"  expected_artifacts,"}
+{"type":"code","text":"  predicted_effect,"}
+{"type":"code","text":"  predicted_failure_modes,"}
+{"type":"code","text":"  required_budget,"}
+{"type":"code","text":"  conflicts,"}
+{"type":"code","text":"  receipt_hash"}
+{"type":"code","text":"}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A proposal is schema-valid only if it identifies one intervention, matched"}
+{"type":"text","text":"operation, primary metric, guardrails, failure interpretation, budgets, and"}
+{"type":"text","text":"saturation rule. Invalid proposals remain in history and debit the proposal"}
+{"type":"text","text":"budget."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Cross-Domain Normalization"}
+{"type":"break"}
+{"type":"text","text":"The selector MUST NOT compare raw domain metrics directly. It consumes a"}
+{"type":"text","text":"normalized decision record:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"normalized_trial = {"}
+{"type":"code","text":"  domain,"}
+{"type":"code","text":"  capability,"}
+{"type":"code","text":"  population_hash,"}
+{"type":"code","text":"  approach_id,"}
+{"type":"code","text":"  trial_stage,"}
+{"type":"code","text":"  disposition,"}
+{"type":"code","text":"  primary_effect_direction,"}
+{"type":"code","text":"  effect_vs_anchor,"}
+{"type":"code","text":"  effect_vs_control,"}
+{"type":"code","text":"  standardized_uncertainty,"}
+{"type":"code","text":"  guardrail_pass,"}
+{"type":"code","text":"  contamination_pass,"}
+{"type":"code","text":"  evidence_quality_vector,"}
+{"type":"code","text":"  denominator_completeness,"}
+{"type":"code","text":"  budget_fraction_spent,"}
+{"type":"code","text":"  claim_boundary,"}
+{"type":"code","text":"  receipt_hashes"}
+{"type":"code","text":"}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Normalization preserves the underlying metric and receipt. It may express"}
+{"type":"text","text":"effect direction, threshold margin, confidence, evidence quality, and budget"}
+{"type":"text","text":"fraction. It may not convert BLEU, pass@1, F1, bytes, and latency into a single"}
+{"type":"text","text":"scientific capability score without a separately validated meta-metric."}
+{"type":"break"}
+{"type":"text","text":"Cross-domain history provides hypotheses about search behavior, for example:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"evaluate dense checkpoints around an observed external peak;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"preserve random controls for data-selection claims;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"reject more-training-is-better assumptions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"require parity before serving promotion; or"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"stop a continuation axis after repeated external regression."}
+{"type":"break"}
+{"type":"text","text":"Every transferred hypothesis is tested again under the target domain contract."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Selection Policy"}
+{"type":"break"}
+{"type":"text","text":"The selector filters before ranking:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"reject schema-invalid proposals;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"reject participant-role or label-authority violations;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"reject population, sealed-holdout, or contamination access violations;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"reject proposals that change undeclared frozen axes;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"reject proposals exceeding remaining budget or recursion limits;"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"reject approaches blocked, disabled, superseded, or saturated for scope;"}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"reject repetitions covered by a terminal negative receipt unless the new"}
+{"type":"text","text":"   causal contract declares the changed axis;"}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"rank remaining proposals under the frozen selector policy; and"}
+{"type":"item","indent":"","marker":"9.","space":" ","text":"emit one selected intervention or a no-selection/saturation receipt."}
+{"type":"break"}
+{"type":"text","text":"Ranking features and weights are frozen and hashed. Learned selector policies"}
+{"type":"text","text":"record training histories, features, labels, calibration, and held-out"}
+{"type":"text","text":"meta-evaluation. A model selector records its prompt, tools, decode, calls, and"}
+{"type":"text","text":"all considered outputs."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Selection Receipt"}
+{"type":"break"}
+{"type":"text","text":"Every decision records:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"selector and participant identities;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"registry, history, causal program, and budget hashes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact candidate list;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"validation status for each candidate;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"rejection and blocking reasons;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"ranking features and scores;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"selected approach and intervention;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"selection policy and tie-break;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"budget before, debit, and remaining;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"saturation decision before and after selection;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"human gate and override;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"recursive parent and child pointers; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"receipt hash."}
+{"type":"break"}
+{"type":"text","text":"A human override creates an adjudication receipt; it does not rewrite the"}
+{"type":"text","text":"selector output."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Search Budget"}
+{"type":"break"}
+{"type":"text","text":"The budget is a typed vector, not one scalar. The following is conceptual"}
+{"type":"text","text":"accounting coverage; serialized counters live in the canonical `budgetVector`"}
+{"type":"text","text":"and causal/search objects. Record the adaptive policy and state hash, blocked"}
+{"type":"text","text":"and invalidated trial costs, and refund/dispute evidence with the search lineage."}
+{"type":"text","text":"Do not add conceptual fields to an existing serialized schema version:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"search_budget = {"}
+{"type":"code","text":"  approach_ids,"}
+{"type":"code","text":"  candidate_family_hash,"}
+{"type":"code","text":"  search_method,"}
+{"type":"code","text":"  adaptive,"}
+{"type":"code","text":"  proposal_calls,"}
+{"type":"code","text":"  critic_calls,"}
+{"type":"code","text":"  teacher_calls,"}
+{"type":"code","text":"  generation_calls,"}
+{"type":"code","text":"  model_tokens_by_participant,"}
+{"type":"code","text":"  materializations,"}
+{"type":"code","text":"  training_runs,"}
+{"type":"code","text":"  lane_runs,"}
+{"type":"code","text":"  seed_runs,"}
+{"type":"code","text":"  checkpoint_evaluations,"}
+{"type":"code","text":"  item_evaluations,"}
+{"type":"code","text":"  evaluator_looks,"}
+{"type":"code","text":"  adjudications,"}
+{"type":"code","text":"  human_decisions,"}
+{"type":"code","text":"  sealed_holdout_looks,"}
+{"type":"code","text":"  recursion_depth,"}
+{"type":"code","text":"  child_count,"}
+{"type":"code","text":"  nominal_candidate_budget,"}
+{"type":"code","text":"  adjusted_decision_budget,"}
+{"type":"code","text":"  multiplicity_policy"}
+{"type":"code","text":"}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Attempted calls count, including malformed proposals and rejected generations."}
+{"type":"text","text":"A predeclared infrastructure failure may refund a budget unit only through a"}
+{"type":"text","text":"machine-readable attempt disposition. Descendant calls debit the parent."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Adaptive search adjustment"}
+{"type":"break"}
+{"type":"text","text":"Adaptive search declares:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"candidate-family size or construction rule;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"maximum adaptation rounds;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"evaluation looks per round;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"public and sealed data access;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"multiplicity, false-discovery, confidence-sequence, or holdout-once policy;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"nominal candidate budget;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"adjusted decision budget after adaptivity; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"stopping rule."}
+{"type":"break"}
+{"type":"text","text":"The selector may not enlarge these values after observing results. A larger"}
+{"type":"text","text":"budget starts a new search contract and cannot reuse the old promotion claim as"}
+{"type":"text","text":"if the search were unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Formal Saturation"}
+{"type":"break"}
+{"type":"text","text":"`is_saturated(history, declared_budget)` is deterministic under the frozen"}
+{"type":"text","text":"saturation policy."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Preconditions"}
+{"type":"break"}
+{"type":"text","text":"The function verifies:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"contract, registry, history, and budget hashes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"history disposition and receipt completeness;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"pending required lane, seed, checkpoint, guardrail, contamination, and"}
+{"type":"text","text":"  promotion evaluations;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"budget accounting reconciliation; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"eligible untried approaches for the exact scope."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Pseudocode"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"function is_saturated(history, budget):"}
+{"type":"code","text":"    require hashes_and_accounting_valid(history, budget)"}
+{"type":"code","text":""}
+{"type":"code","text":"    pending = required_pending_trials(history)"}
+{"type":"code","text":"    if pending is not empty:"}
+{"type":"code","text":"        return decision(false, \"required_evaluations_pending\", pending)"}
+{"type":"code","text":""}
+{"type":"code","text":"    if promotion_rule_passed(history):"}
+{"type":"code","text":"        return decision(true, \"promotion_achieved\")"}
+{"type":"code","text":""}
+{"type":"code","text":"    if domain_owner_stop_receipt_exists(history):"}
+{"type":"code","text":"        return decision(true, \"domain_owner_stop\")"}
+{"type":"code","text":""}
+{"type":"code","text":"    if predeclared_diminishing_returns_rule_passed(history, budget):"}
+{"type":"code","text":"        return decision(true, \"predeclared_diminishing_returns_rule_met\")"}
+{"type":"code","text":""}
+{"type":"code","text":"    eligible = eligible_untried_approaches(history, budget.registry)"}
+{"type":"code","text":"    if eligible is not empty and budget_can_fund_any(eligible, budget):"}
+{"type":"code","text":"        return decision(false, \"eligible_candidates_remain\", eligible)"}
+{"type":"code","text":""}
+{"type":"code","text":"    if declared_budget_exhausted(budget):"}
+{"type":"code","text":"        return decision(true, \"candidate_budget_exhausted\")"}
+{"type":"code","text":""}
+{"type":"code","text":"    if eligible is empty and all_eligible_trials_terminal(history):"}
+{"type":"code","text":"        return decision(true, \"eligible_registry_exhausted\")"}
+{"type":"code","text":""}
+{"type":"code","text":"    return decision(false, \"budget_or_evidence_unresolved\")"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A recorded owner stop or a passed diminishing-returns rule can terminate a"}
+{"type":"text","text":"scope even when untried approaches remain. Both follow the pending-evidence"}
+{"type":"text","text":"check; neither silently abandons required evaluations. An owner stop records"}
+{"type":"text","text":"a terminal no-promotion decision."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Saturation decision"}
+{"type":"break"}
+{"type":"text","text":"Terminal reason codes and serialized fields are defined by the canonical"}
+{"type":"text","text":"`saturationDecision` schema. Conceptual policy examples above do not define an"}
+{"type":"text","text":"alternative wire format. Adding an approach, changing the population, or"}
+{"type":"text","text":"increasing the budget opens a new contract and saturation scope."}
+{"type":"break"}
+{"type":"text","text":"A diminishing-returns predicate freezes effect, uncertainty, and no-improvement"}
+{"type":"text","text":"window requirements before execution. The receipt records:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"saturated boolean and reason code;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"capability, population, contract, registry, history, and budget scope;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"declared, spent, remaining, refunded, and disputed budget counters;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"eligible untried approaches;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"pending, blocked, invalidated, terminal, and promoted trials;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"evidence for the stopping predicate;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"decision policy hash; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"human stop or override receipt."}
+{"type":"break"}
+{"type":"text","text":"Blocked is not saturated. An unprovisioned model, unavailable teacher, missing"}
+{"type":"text","text":"authority, or absent evaluator is a blocker unless the contract says the"}
+{"type":"text","text":"eligible registry is intentionally limited without it."}
+{"type":"break"}
+{"type":"text","text":"Saturation never means universal impossibility. It means this capability,"}
+{"type":"text","text":"population, registry, contract, and budget reached a declared terminal state."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Recursive SAME-R"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Child contract"}
+{"type":"break"}
+{"type":"text","text":"A child SAME-R instance receives:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"parent experiment and intervention IDs;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"parent selection receipt;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"fixed sub-capability and population;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"allowed child approach registry;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"fixed evaluator and guardrails;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"sub-budget;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"maximum depth and child count;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"required return schema; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"parent-visible failure and saturation rules."}
+{"type":"break"}
+{"type":"text","text":"The child may select recursively but cannot change parent fields. It returns"}
+{"type":"text","text":"one candidate, one aggregate child receipt, all descendant receipts, and one"}
+{"type":"text","text":"saturation decision."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Parent accounting"}
+{"type":"break"}
+{"type":"text","text":"The parent records:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"recursion path;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"every descendant registry and policy hash;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"proposal, model, generation, training, evaluation, and human calls at every"}
+{"type":"text","text":"  depth;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"child accepted, rejected, blocked, invalidated, and saturated histories;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"selected child candidate and all rejected siblings; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"total budget debit."}
+{"type":"break"}
+{"type":"text","text":"Hidden child calls invalidate the recursive selection receipt."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Recursive next approach"}
+{"type":"break"}
+{"type":"text","text":"The next approach is selected in this order:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"evaluate the current scope for required pending work;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"compute saturation;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"enumerate registry-eligible approaches not terminal for scope;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"obtain proposals under participant budgets;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"validate causal contracts and authority;"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"reject repetitions that do not declare a changed axis;"}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"rank valid proposals under the frozen selector policy;"}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"allocate a child sub-budget if the selected approach is recursive;"}
+{"type":"item","indent":"","marker":"9.","space":" ","text":"run the child and ingest its receipt as one candidate; and"}
+{"type":"item","indent":"","marker":"10.","space":" ","text":"repeat only while the parent budget and saturation decision permit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Recursive Selector Evaluation"}
+{"type":"break"}
+{"type":"text","text":"Selector evaluation is separate from domain candidate evaluation."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Frozen meta-population"}
+{"type":"break"}
+{"type":"text","text":"Define:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"history snapshots available at each decision event;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"training, development, public diagnostic, and sealed meta-evaluation history"}
+{"type":"text","text":"  splits;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"domain grouping so held-out domains cannot leak through near-duplicate trial"}
+{"type":"text","text":"  histories;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"eligible registry at each event;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"budgets and unavailable approaches;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"accepted next actions or outcome-derived utility labels; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"human authority for ambiguous histories."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Baselines"}
+{"type":"break"}
+{"type":"text","text":"Compare against at least one declared baseline:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"human operator decisions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"deterministic decision table;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"seeded random eligible approach;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"greedy best historical approach; or"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"non-recursive selector with the same participant budget."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Meta-metrics"}
+{"type":"break"}
+{"type":"text","text":"Potential primary and guardrail metrics include:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"promotion-qualified outcome yield under equal budget;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"regret against the best discoverable sequence under the frozen registry;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"external capability gain obtained per declared budget vector;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"invalid proposal and contract-violation rate;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"guardrail and contamination violation rate;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"negative-result retention rate;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"saturation precision and recall;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"calibration of predicted effect and failure risk;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"diversity of independently tested mechanisms; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"human override and adjudication rate."}
+{"type":"break"}
+{"type":"text","text":"The metric and aggregation rule are frozen. A selector cannot be rewarded for"}
+{"type":"text","text":"unsafe exploration, hidden calls, omitted failures, or redefining saturation."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Replication"}
+{"type":"break"}
+{"type":"text","text":"Evaluate across required history seeds, proposal seeds, participant-order"}
+{"type":"text","text":"permutations, and held-out domains. Report item-level decisions, paired deltas,"}
+{"type":"text","text":"uncertainty, failure families, and all recursive call traces."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Promotion boundary"}
+{"type":"break"}
+{"type":"text","text":"A selector is promotion-ready only when it beats its baseline under the frozen"}
+{"type":"text","text":"meta-metric, passes invalid-selection and guardrail limits, reproduces, and can"}
+{"type":"text","text":"replay every selected sequence from receipts. A successful domain candidate"}
+{"type":"text","text":"does not prove the selector; the selector must outperform the selection"}
+{"type":"text","text":"baseline across the meta-population."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Selector Failure Taxonomy"}
+{"type":"break"}
+{"type":"columns","cells":[" Failure "," Correct disposition "]}
+{"type":"alignment","cells":["---","---"]}
+{"type":"row","cells":[" Raw cross-domain metric comparison "," Invalid selector policy. "]}
+{"type":"row","cells":[" Majority model agreement treated as truth "," Evidence-type violation. "]}
+{"type":"row","cells":[" Participant accesses sealed domain or meta holdout "," Contamination failure. "]}
+{"type":"row","cells":[" Selector changes evaluator or budget after results "," Contract invalidation. "]}
+{"type":"row","cells":[" Repeats rejected method without changed axis "," Reject proposal as covered. "]}
+{"type":"row","cells":[" Hidden descendant calls "," Invalidate recursive receipt. "]}
+{"type":"row","cells":[" Child changes parent objective or guardrail "," Reject child contract. "]}
+{"type":"row","cells":[" Blocked approach called saturated "," Saturation error. "]}
+{"type":"row","cells":[" Budget exhausted claimed as universal impossibility "," Claim-boundary failure. "]}
+{"type":"row","cells":[" Selector finds one winner but loses meta-evaluation "," Mechanics proven; selector capability unproven. "]}
+{"type":"row","cells":[" Human override omitted "," Invalidate selection lineage. "]}
+{"type":"row","cells":[" Negative children dropped from aggregate receipt "," Invalidate recursive receipt. "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Implementation Gate"}
+{"type":"break"}
+{"type":"text","text":"Before Gamma may claim automatic SAME-R selection, it needs:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"typed approach and participant registry implementation;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"canonical causal/run/metric/selection/saturation object validation;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"content-addressed history store;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"deterministic budget accounting;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"role, data-access, and label-authority enforcement;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"selection receipt generation;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"recursive child accounting;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"formal saturation implementation;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"selector replay; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a frozen selector meta-evaluation with a baseline and receipts."}
+{"type":"break"}
+{"type":"text","text":"Until all gates exist, operators may manually follow this contract, but status"}
+{"type":"text","text":"must remain `operator_selected` rather than `automatically_selected`."}

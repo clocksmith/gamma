@@ -7,7 +7,7 @@ answers. The linear and nonlinear programs returned identical labels
 on all sixteen development questions. There is no evidence here that
 learning to choose between them would have improved these decisions.
 
-[Results](TABLES.md) · [Exact operator](OPERATOR.md) · [Replay](REPLAY.md) ·
+[Results](TABLES.doc.jsonl) · [Exact operator](OPERATOR.doc.jsonl) · [Replay](REPLAY.doc.jsonl) ·
 [Unified working paper](../manuscript/working.pdf)
 
 ## What we tested
@@ -72,13 +72,13 @@ evidence that the model autonomously learned a rule.
 
 ## Freeze and scope
 
-* [Development filter](DEVELOP.md), [training and movement gate](FIT.md),
-  [supplemental controls](ALTERNATIVES.md), [compact comparison](COMPACT.md).
+* [Development filter](DEVELOP.doc.jsonl), [training and movement gate](FIT.doc.jsonl),
+  [supplemental controls](ALTERNATIVES.doc.jsonl), [compact comparison](COMPACT.doc.jsonl).
 * The initial screen was pinned at 06ba92bc8, the second at 7d3e01b1e
   and the third at c416b4d55. The matched fitting gate was fixed at
   c689bd9bf before the deadline screen. The final native primary
   comparison was pinned at 882fde082 before the eight trials.
-* The [secondary diagnostic](DIAGNOSTIC.md) and additional comparisons
+* The [secondary diagnostic](DIAGNOSTIC.doc.jsonl) and additional comparisons
   were designed while primary development measurements were running.
   No result from them changes the primary verdict. There was no
   independent holdout in this study.
@@ -124,7 +124,7 @@ adapter got four pairs right versus three for the threshold. Both kept
 weight edit preserved the original decisions. Four retrieved examples
 fixed three answers and lost three. The [case-level record](contrasts.json)
 specifies the corrections and regressions. All of these scores use a
-binary forced choice. The [timing table](TABLES.md) separates fitting,
+binary forced choice. The [timing table](TABLES.doc.jsonl) separates fitting,
 inference and reversal where measured. These methods have different
 storage and setup costs. This was no matched-cost superiority test.
 
@@ -134,7 +134,7 @@ scores, and checked recorded installation, inverse and reset evidence
 for eight primary interventions. Its [verdict](independent.json) agrees
 with the main scorer. This was independent analysis of the same
 developer-created data and logs, without a separate device rerun.
-See [the supplemental logging caveat](REPLAY.md#supplemental-runner-logging-limitation).
+See [the supplemental logging caveat](REPLAY.doc.jsonl#supplemental-runner-logging-limitation).
 
 ## Stop decision
 
@@ -169,7 +169,7 @@ hide a real difference in what two edits do.
 
 ## Prefix reuse
 
-A separate [cached generation check](CACHE.md) matched all sixteen
+A separate [cached generation check](CACHE.doc.jsonl) matched all sixteen
 retrieval decisions exactly. Eight requests reused 158 of 185 tokens.
 Generation took 40.44 seconds in total with reuse and 69.08 seconds
 without. The cache reported up to 104.50 MB allocated. These are

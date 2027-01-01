@@ -1,0 +1,53 @@
+{"type":"document","version":1,"sha256":"2970429f0d5d44e79bef1cfbf32bd7752bba118e0a4b4786c7bd6e4319469269","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"PE-1: Padding-Free State Serialization"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Status"}
+{"type":"break"}
+{"type":"text","text":"Independent finite mathematics problem. Its transfer target is exact"}
+{"type":"text","text":"archive-preserving compaction of fixed-width predictor records."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Problem"}
+{"type":"break"}
+{"type":"text","text":"Let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"X=X_1\\times\\cdots\\times X_m"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"be a finite logical record. Field \\(i\\) has a canonical fixed-width binary"}
+{"type":"text","text":"encoding of \\(b_i\\) bits. Assume"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"r=\\sum_{i=1}^{m}b_i"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"is divisible by eight. An aligned array representation uses \\(s\\) bytes per"}
+{"type":"text","text":"record, where"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"s>r/8."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"An algorithm evolves an array of \\(B\\) records by deterministic logical read"}
+{"type":"text","text":"and write operations and emits predictions as a deterministic function of the"}
+{"type":"text","text":"logical state."}
+{"type":"break"}
+{"type":"text","text":"Solve all clauses."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Construct a canonical bijection between \\(X\\) and an \\(r\\)-bit packed"}
+{"type":"text","text":"   record."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Construct mutually inverse logical read and write operations on packed"}
+{"type":"text","text":"   records."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Prove by induction that replacing the aligned representation with the packed"}
+{"type":"text","text":"   representation preserves every logical state and prediction."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Deduce exact archive identity when encoder and decoder use the same"}
+{"type":"text","text":"   deterministic coder."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Compute the exact payload saving for \\(B\\) records."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Specialize to a record with fourteen 16-bit fingerprints, ninety-eight"}
+{"type":"text","text":"   one-byte predictor states, and one shared byte."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Explain why a language-level packed structure with unaligned integer"}
+{"type":"text","text":"   references is not by itself a correctness proof."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"State the complete enwiki9 transfer requirements."}
+{"type":"break"}
+{"type":"text","text":"All field orders, bit orders, endianness, and update rules are frozen."}
+{"type":"break"}

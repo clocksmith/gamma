@@ -22,4 +22,4 @@ All 604 Hack2Hire coding question groups (805 variants) from [bank.json](../../.
 | chunk17.txt | 32 | Committed: `hack2hire-chunk17-a/-b` |
 | chunk18.txt | 20 | Committed: `hack2hire-chunk18-a/-b` |
 
-Assignment status is not qualification. Progress links point to the cohort's actual checks and blockers; consult them for source and execution status. Specs for these groups are inferred from public previews, not official. See the question-bank [CATSCAN](../../../../question_bank/CATSCAN.md).
+Assignment status is not qualification. Progress links point to the cohort's actual checks and blockers; consult them for source and execution status. Specs for these groups are inferred from public previews, not official. See the question-bank [CATSCAN](../../../../question_bank/CATSCAN.doc.jsonl).

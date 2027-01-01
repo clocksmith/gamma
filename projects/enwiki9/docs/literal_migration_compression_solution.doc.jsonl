@@ -1,0 +1,112 @@
+{"type":"document","version":1,"sha256":"56d2a3947e1609965fbacd3b971763fafb6d759bd77149dc6619a1c4d32d99bb","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution: Literal Migration Compression"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Safe extension"}
+{"type":"break"}
+{"type":"text","text":"Require that \\(p_*\\) is a nonempty relative path, has no `..` component, is not"}
+{"type":"text","text":"absolute, and differs from every existing member path. Require extraction to"}
+{"type":"text","text":"reject duplicate paths and to remain below a fresh private root. Then appending"}
+{"type":"text","text":"\\((p_*,L)\\) preserves unique safe extraction."}
+{"type":"break"}
+{"type":"text","text":"Because \\(C\\) is injective on serialized closures, decoding \\(C(A')\\) recovers"}
+{"type":"text","text":"the exact ordered path-payload list \\(A'\\). In particular, the extracted bytes"}
+{"type":"text","text":"at \\(p_*\\) equal \\(L\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Bisimulation"}
+{"type":"break"}
+{"type":"text","text":"Relate wrapper states after extraction by the usual fresh-root alpha map."}
+{"type":"text","text":"Every original member has identical bytes at corresponding relative paths."}
+{"type":"text","text":"The child has one extra private file \\(p_*\\), which is unobservable except at"}
+{"type":"text","text":"the migrated-literal read."}
+{"type":"break"}
+{"type":"text","text":"At that read, \\(W'\\) obtains exactly \\(L\\). Substitute those bytes for the"}
+{"type":"text","text":"source literal in the next labeled transition. Its effective build or runtime"}
+{"type":"text","text":"argument is then identical to \\(W\\)'s. By hypothesis every other transition"}
+{"type":"text","text":"label agrees. Determinism and path-alpha invariance give identical executable,"}
+{"type":"text","text":"model, dictionary, archive, and output bytes. Induction over the finite"}
+{"type":"text","text":"transition trace proves observational equivalence on the fixed closure."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact economics"}
+{"type":"break"}
+{"type":"text","text":"The parent package size is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"P=|W|+|C(A)|"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and the child size is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"P'=|W'|+|C(A')|."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Thus"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"P'-P="}
+{"type":"text","text":"(|W'|-|W|)"}
+{"type":"text","text":"+(|C(A')|-|C(A)|)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Writing"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"S_W=|W|-|W'|,\\qquad"}
+{"type":"text","text":"G_C=|C(A')|-|C(A)|,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"migration is strictly beneficial exactly when"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"S_W>G_C."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"No entropy estimate or isolated-literal length can replace this measured"}
+{"type":"text","text":"global inequality."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Certificate"}
+{"type":"break"}
+{"type":"text","text":"The finite certificate contains:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"parent and child wrapper bytes and hashes;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"parent and child compressed-closure bytes and hashes;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"decoded ordered-member hashes;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"the fresh path and literal hash;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"exact parent and child package sizes;"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"effective build/run labels;"}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"restored executable and auxiliary-data hashes."}
+{"type":"break"}
+{"type":"text","text":"Those facts prove a constructive package reduction. Native archive equality,"}
+{"type":"text","text":"roundtrip, deterministic replay, runtime, and memory remain separate evidence"}
+{"type":"text","text":"before any Hutter score transfer."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen B2 result"}
+{"type":"break"}
+{"type":"text","text":"The fixed build literal is `493` bytes. Appending"}
+{"type":"text","text":"`cmix21/.gamma_lflags` increases the raw FCF frame from `941417` to `941936`"}
+{"type":"text","text":"bytes, but the raw-LZMA2 payload grows only from `269306` to `269455` bytes."}
+{"type":"text","text":"The ordinary migrated wrapper is `3774` bytes, down from `4303`."}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"(3774+269455)-(4303+269306)=-380."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Thus LMC-1 alone saves exactly `380` counted package bytes."}
+{"type":"break"}
+{"type":"text","text":"Applying the already proved DWNF-1 wrapper normal form reduces the wrapper"}
+{"type":"text","text":"further to `1885` bytes. The composed package is therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"1885+269455=271340"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"bytes, saving `2269` bytes against the FCF parent. A clean build used"}
+{"type":"text","text":"`337488` KiB peak RSS and reproduced:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"executable: `837176` bytes,"}
+{"type":"text","text":"  SHA-256 `5913ac6c77b875f5871391db08fb01be3ecb9fff8db9dbc203a5c94bfe624adb`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"dictionary: `411996` bytes,"}
+{"type":"text","text":"  SHA-256 `4c8568cca9343b9a6212477880f56f8efd162f8784224a25edd043097d36215a`."}
+{"type":"break"}
+{"type":"text","text":"This is a constructive package proxy. The final successor remains at zero"}
+{"type":"text","text":"score credit until its queued native codec gate completes."}

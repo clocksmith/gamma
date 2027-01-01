@@ -1,0 +1,140 @@
+{"type":"document","version":1,"sha256":"e7f6ecffd07c444e5d06ab55f66a40d16595d48e89a44ddcf4e9dde0e6290b5d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solver mode boundary"}
+{"type":"break"}
+{"type":"text","text":"The 256.one editor connects explicitly to Gamma’s loopback-only research bridge."}
+{"type":"text","text":"Seven-bit ASCII and eight-bit Python/JavaScript are input encodings. Retrieval is a separate"}
+{"type":"field","key":"problem-solving mode","space":" ","value":"the user supplies a problem and examples, inspects a"}
+{"type":"text","text":"candidate and explicitly chooses whether to insert it. A retrieval score must"}
+{"type":"text","text":"never silently insert or execute code as the user types."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Current interface"}
+{"type":"break"}
+{"type":"text","text":"For the bounded 1a path, use [qualified lookup](qualified-lookup.md). Its"}
+{"type":"text","text":"`--approved-library` option binds approved references to independent evidence,"}
+{"type":"text","text":"serving code, index and thresholds. Exact statement/interface requests skip the"}
+{"type":"text","text":"encoder; unresolved identities and unsupported references abstain. The linked"}
+{"type":"text","text":"report states whether the independent recognition release gate passed. The"}
+{"type":"text","text":"research interfaces and historical GPU figures below are separate evidence."}
+{"type":"break"}
+{"type":"text","text":"From `projects/algorithm_solver`, on the provisioned Linux judge host:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"../../.venv_rocm/bin/python -m algsolve.answer query.json --index research"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The provisioned Radeon 8060S path is explicit:"}
+{"type":"text","text":"`--index corpus --device cuda`. CPU remains the default; there is no automatic"}
+{"type":"text","text":"device fallback. The Python API can retain its embedding model across calls;"}
+{"type":"text","text":"each CLI process pays cold loading. The frozen GPU answer journey returned"}
+{"type":"text","text":"144/150 known answers, all passing independent tests, and abstained on 50/50"}
+{"type":"text","text":"controlled-absence cases. Warm answered medians were 154–179 ms; cold embedding"}
+{"type":"text","text":"load was separately 3.00 seconds. See `findings/corpus-answer-gpu-v2/` for scope."}
+{"type":"break"}
+{"type":"text","text":"The default is retrieval only. `--fallback codex` explicitly enables the existing"}
+{"type":"text","text":"subscription CLI when a stored answer cannot be verified. It uses the retrieved"}
+{"type":"text","text":"candidate as context and the existing generation/repair budget. No Claude,"}
+{"type":"text","text":"installation, download or API provisioning happens here."}
+{"type":"break"}
+{"type":"text","text":"`query.json` is a normalized `Problem`, including `uid`, `source`, `source_id`,"}
+{"type":"text","text":"`title`, `slug`, `statement`, `io_mode`, `entry`, `starter_code`, and parsed"}
+{"type":"text","text":"`public_tests`. Example:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"json"}
+{"type":"code","text":"{"}
+{"type":"code","text":"  \"uid\": \"user:example\", \"source\": \"user\", \"source_id\": \"example\","}
+{"type":"code","text":"  \"title\": \"Sum\", \"slug\": \"\", \"statement\": \"Return the sum of the integers.\","}
+{"type":"code","text":"  \"io_mode\": \"functional\","}
+{"type":"code","text":"  \"entry\": {\"class\": \"Solution\", \"method\": \"solve\"},"}
+{"type":"code","text":"  \"starter_code\": \"class Solution:\\n    def solve(self, nums): pass\\n\","}
+{"type":"code","text":"  \"public_tests\": [{\"args\": [[2, 3]], \"expected\": 5}]"}
+{"type":"code","text":"}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Expected values remain in the trusted host judge. They never enter the candidate"}
+{"type":"text","text":"sandbox. Missing examples, failed examples or a missing sandbox do not produce"}
+{"type":"text","text":"an approved answer. No hidden-test file is loaded by the answer route."}
+{"type":"text","text":"When `public_tests` is empty, the route can parse explicit `Input`/`Output`"}
+{"type":"text","text":"examples from the statement using its restricted literal parser and starter"}
+{"type":"text","text":"signature. It accepts JSON booleans/null without changing quoted strings, and"}
+{"type":"text","text":"refuses partial recovery if another explicit example cannot be parsed."}
+{"type":"break"}
+{"type":"text","text":"The JSON result distinguishes `decision`, `code`, `route`, `example_passed`,"}
+{"type":"text","text":"`independent_tests_passed` (null: not evaluated for this query), attempts, time,"}
+{"type":"text","text":"ranking and source attribution. `stored_reference_validated` describes the"}
+{"type":"text","text":"original reference; it does not establish correctness for an adapted query."}
+{"type":"text","text":"Results retain the label **prior model exposure unknown**."}
+{"type":"break"}
+{"type":"text","text":"An injected reranker must return one finite score per retrieved candidate and"}
+{"type":"text","text":"have separate development-fitted thresholds. Existing embedding thresholds"}
+{"type":"text","text":"cannot be reused for reranker scores. `--rerank-run <directory> --doppler-cli"}
+{"type":"text","text":"<path> --reranker-model <directory>` loads a fully bound development calibration"}
+{"type":"text","text":"with the corpus/CPU path. The tested head128 configuration completed real queries"}
+{"type":"text","text":"but was rejected on development quality and latency (30/50 accepted known queries"}
+{"type":"text","text":"versus 49/50 for retrieval; 13.03 s versus 1.23 s median total). It stays optional"}
+{"type":"text","text":"for reproducibility, not enabled by default. Sibling identity errors remain open."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Index separation"}
+{"type":"break"}
+{"type":"text","text":"`research` uses the frozen exclusion rules. `--index corpus` explicitly opens the"}
+{"type":"text","text":"separate existing all-corpus service index; it is for known-problem lookup, never"}
+{"type":"text","text":"for measuring held-out solving or mining components. Corpus self-retrieval"}
+{"type":"text","text":"results are not generalization evidence. The original frozen experiments and"}
+{"type":"text","text":"vocabulary are unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Paired editor bridge"}
+{"type":"break"}
+{"type":"text","text":"Start `python -m algsolve.editor_bridge` from this lane on the provisioned Linux"}
+{"type":"text","text":"judge host, then forward loopback port 8875 to the browsing machine if needed:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"ssh -N -L 127.0.0.1:8875:127.0.0.1:8875 user@judge-host"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Choose Connect Gamma in the editor and click Connect in the local pairing window."}
+{"type":"text","text":"The token stays in memory, never in URLs or browser storage. Host and origin"}
+{"type":"text","text":"checks, exact CORS, frame denial, a 128 KiB request cap and one active job bound"}
+{"type":"text","text":"this personal research interface. No public listener or unauthenticated runner"}
+{"type":"text","text":"is created. Existing data/model installations are reused without downloads."}
+{"type":"break"}
+{"type":"text","text":"`challenge` returns attributed statements, generated signature-only starters and"}
+{"type":"text","text":"public examples from the known corpus, with original license notices. It returns"}
+{"type":"text","text":"neither stored solutions nor hidden tests. This personal view does not establish"}
+{"type":"text","text":"rights to republish statements. The static website exports catalog metadata only."}
+{"type":"text","text":"`retrieve` uses the existing CPU known-answer route, with no generation/reranking;"}
+{"type":"text","text":"each disposable job pays cold model loading. Do not apply the separate warmed GPU"}
+{"type":"text","text":"latency numbers above to this bridge. Missing/failed examples retain abstentions."}
+{"type":"text","text":"The editor shows source, match, Python language and verdict before explicit insertion."}
+{"type":"break"}
+{"type":"text","text":"`run` accepts Python or JavaScript source (64 KiB maximum) and at most 20 public"}
+{"type":"text","text":"examples. The host reconstructs a restricted functional problem; client checkers,"}
+{"type":"text","text":"hidden paths and resource overrides are ignored. Expected values never enter the"}
+{"type":"text","text":"sandbox. The JS harness supports named synchronous functions, positional inputs,"}
+{"type":"text","text":"arrays/plain JSON, ListNode/TreeNode markers and in-place argument comparison."}
+{"type":"text","text":"Unsupported values, asynchronous functions, absent examples and malformed output"}
+{"type":"text","text":"fail closed. It does not claim all LeetCode signatures/design-class APIs work."}
+{"type":"break"}
+{"type":"text","text":"Node runs with JIT disabled and a 64 MiB V8 heap inside the existing Linux"}
+{"type":"text","text":"namespace. Functional JS jobs get 3 CPU seconds, 8 wall seconds, 1 GiB address"}
+{"type":"text","text":"space and 64 KiB per output stream; Python uses its existing qualified judge."}
+{"type":"text","text":"Scratch jobs get 2 CPU/3 wall seconds. The bridge kills a worker after 90 seconds"}
+{"type":"text","text":"independently of the browser. Cancellation unwinds the namespace and deletes task"}
+{"type":"text","text":"files; a subsequent job can run. Exact request-byte SHA256 binds results to"}
+{"type":"text","text":"language, source, problem and operation. Editing the document/problem invalidates"}
+{"type":"text","text":"stale displayed verdicts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence and limits"}
+{"type":"break"}
+{"type":"text","text":"`findings/editor-workspace-v1/` records automated binary-input → Linux public"}
+{"type":"text","text":"examples → optional explicit insertion for one JavaScript and one Python Two Sum"}
+{"type":"text","text":"solution. It is not human effort evidence or arbitrary-problem qualification."}
+{"type":"text","text":"Focused tests cover wrong answers, output limits, CPU timeout, network/filesystem"}
+{"type":"text","text":"isolation, unsupported results, active sandbox cancellation and later capacity."}
+{"type":"text","text":"The existing judge/lane tests remain applicable. Source attribution is not an"}
+{"type":"text","text":"independent correctness proof. No JS stored-solution adaptation is claimed."}
+{"type":"break"}
+{"type":"text","text":"ASCII stays a seven-bit input alphabet. The owner’s final requirement makes the"}
+{"type":"text","text":"active Python and JavaScript encodings exactly 256 entries of eight bits each:"}
+{"type":"text","text":"128 ASCII, 123 recurring shortcuts and five commands, with no escape payload."}
+{"type":"text","text":"Huffman v1/v2 profiles are retained as historical evidence, not selectable active"}
+{"type":"text","text":"encodings. Input encoding, sandbox execution, known retrieval and unfamiliar"}
+{"type":"text","text":"composition remain separate mechanisms and evidence classes."}

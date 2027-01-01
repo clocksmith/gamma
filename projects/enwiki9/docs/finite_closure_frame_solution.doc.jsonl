@@ -1,0 +1,66 @@
+{"type":"document","version":1,"sha256":"125dc27790ddfdd788cf0d56588f6d0afdb99558f1c16bd33f0e4c15484bcc45","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"FCF-1: Complete Solution"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decoder and inversion"}
+{"type":"break"}
+{"type":"text","text":"The decoder checks the four-byte magic, reads the member count, and repeats"}
+{"type":"text","text":"exactly that many times. At each record it reads the two fixed-width lengths,"}
+{"type":"text","text":"then consumes exactly the declared path and payload bytes. It rejects a"}
+{"type":"text","text":"truncated record, duplicate or unsafe path, invalid UTF-8, and any bytes after"}
+{"type":"text","text":"the final record."}
+{"type":"break"}
+{"type":"text","text":"Induction on the record index proves inversion. Before record `i`, the decoder"}
+{"type":"text","text":"cursor equals the encoder position immediately before that record. Fixed-width"}
+{"type":"text","text":"lengths recover the two lengths uniquely, and consuming those exact byte"}
+{"type":"text","text":"counts recovers `(p_i, x_i)`. The induction reaches the unique frame end."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact length"}
+{"type":"break"}
+{"type":"text","text":"The header has six bytes. Every record contributes six length bytes, its path,"}
+{"type":"text","text":"and its payload. Hence"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"L(C) = 6 + sum_i (6 + |utf8(p_i)| + |x_i|)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Safe extraction"}
+{"type":"break"}
+{"type":"text","text":"For every decoded path, reject absolute paths, `..` components, empty paths,"}
+{"type":"text","text":"and duplicates. Join the remaining relative components beneath a fixed root,"}
+{"type":"text","text":"create only their parent directories, and write exactly the decoded payload."}
+{"type":"text","text":"No accepted component can move to the root's parent, so every output remains"}
+{"type":"text","text":"inside the designated root."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Quotient and codec transfer"}
+{"type":"break"}
+{"type":"text","text":"FCF preserves the ordered names and payloads. It deliberately omits USTAR"}
+{"type":"text","text":"ownership, mode, timestamp, checksums, 512-byte headers, and block padding."}
+{"type":"text","text":"Those fields are outside the stated closure object."}
+{"type":"break"}
+{"type":"text","text":"If frame extraction reconstructs the same path-payload closure as a parent"}
+{"type":"text","text":"source package, both packages present identical build inputs. Exact executable"}
+{"type":"text","text":"and dictionary hashes then prove identical deterministic codec functions."}
+{"type":"text","text":"Archive bytes agree for every input, so complete score difference equals the"}
+{"type":"text","text":"counted package-size difference."}
+{"type":"break"}
+{"type":"text","text":"Without closure or runtime identity, omitted metadata may be build-relevant"}
+{"type":"text","text":"and no score transfer is valid."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen enwiki9 screen"}
+{"type":"break"}
+{"type":"text","text":"On the 73-member BPDQ-1 closure, FCF reduces raw framing from 993,280 to"}
+{"type":"text","text":"941,417 bytes. Raw-LZMA2 payload falls from 270,395 to 269,306 bytes, saving"}
+{"type":"text","text":"1,089 bytes before wrapper accounting. This is not yet a constructive package"}
+{"type":"text","text":"win; the complete decoder wrapper must be smaller by at least one byte."}
+{"type":"break"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Counted frozen transfer"}
+{"type":"break"}
+{"type":"text","text":"The FCF runtime wrapper is 4,303 bytes. Together with the 269,306-byte"}
+{"type":"text","text":"payload, the complete package is 273,609 bytes. This is 300 bytes smaller than"}
+{"type":"text","text":"BPDQ-1 and 290,537 bytes smaller than B2 package accounting."}
+{"type":"break"}
+{"type":"text","text":"The wrapper's own extraction, dictionary restoration, and build path completed"}
+{"type":"text","text":"in 33.87 seconds at 337,264 KiB peak RSS. It reproduced the exact 837,176-byte"}
+{"type":"text","text":"executable and 411,996-byte dictionary. FCF-1 is therefore a constructive"}
+{"type":"text","text":"package proxy, still with zero score credit until its native exact gate passes."}

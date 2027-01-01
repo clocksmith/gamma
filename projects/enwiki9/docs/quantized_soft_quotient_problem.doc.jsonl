@@ -1,0 +1,70 @@
+{"type":"document","version":1,"sha256":"fcd02e068a92a20374e9bba58ba630542fdc633366a652b03d0d415d40a82447","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"QSP-1: Quantized Soft-Quotient Projection"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Independent problem"}
+{"type":"break"}
+{"type":"text","text":"Let \\(A=\\{0,\\ldots,V-1\\}\\), let \\(x_0,\\ldots,x_{n-1}\\in A\\), and"}
+{"type":"text","text":"let \\(r_t\\) be a strictly positive probability distribution on \\(A\\)."}
+{"type":"text","text":"The distribution \\(r_t\\) is an offline teacher observation. It is not"}
+{"type":"text","text":"available to a decoder."}
+{"type":"break"}
+{"type":"text","text":"Fix a training prefix \\(0\\le t<N\\), a suffix depth \\(d\\), and a minimum"}
+{"type":"text","text":"support \\(s\\). A context key is the length-\\(d\\) suffix of"}
+{"type":"text","text":"\\(x_0,\\ldots,x_{t-1}\\). Retain exactly the keys occurring at least \\(s\\)"}
+{"type":"text","text":"times in the training prefix. The empty root key is always retained."}
+{"type":"break"}
+{"type":"text","text":"For each retained key \\(c\\), define the teacher mass"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"R_c(a)="}
+{"type":"text","text":"\\begin{cases}"}
+{"type":"text","text":"\\displaystyle\\sum_{t<N}r_t(a),&c=\\epsilon,\\\\[2mm]"}
+{"type":"text","text":"\\displaystyle\\sum_{\\substack{t<N\\\\c_t=c}}r_t(a),&c\\ne\\epsilon."}
+{"type":"text","text":"\\end{cases}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Thus the root contains every training row exactly once and a nonroot key"}
+{"type":"text","text":"contains exactly its matching rows. Define the matched hard-label mass"}
+{"type":"text","text":"by replacing \\(r_t(a)\\) with \\(\\mathbf 1[x_t=a]\\)."}
+{"type":"break"}
+{"type":"text","text":"Let \\(M\\ge V\\). A dyadic table is an integer vector"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"k=(k_0,\\ldots,k_{V-1}),\\qquad"}
+{"type":"text","text":"k_a\\ge1,\\qquad \\sum_a k_a=M."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Solve the following."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Prove that, without the integer restriction, the unique minimizer of"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   -\\sum_a R_c(a)\\log q_a"}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"text","text":"   is the normalized teacher centroid."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Prove that the exact integer minimizer is obtained by starting with"}
+{"type":"text","text":"   \\(k_a=1\\) and repeatedly assigning one remaining count to a symbol"}
+{"type":"text","text":"   maximizing"}
+{"type":"break"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   R_c(a)\\log\\frac{k_a+1}{k_a}."}
+{"type":"text","text":"   \\]"}
+{"type":"break"}
+{"type":"text","text":"   Ties use the smaller symbol identifier."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Prove that the resulting finite table is canonical and that a model"}
+{"type":"text","text":"   containing the root table, retained context keys, and their tables is"}
+{"type":"text","text":"   decoder-visible."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Give an exact arithmetic encoder and decoder using total \\(M\\)."}
+{"type":"text","text":"   Prove roundtrip by induction on the decoded prefix."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Define a canonical serialization and count every model, framing, and"}
+{"type":"text","text":"   arithmetic payload byte. Compare the soft model with the hard-label"}
+{"type":"text","text":"   model under identical context keys, denominator, serialization, and"}
+{"type":"text","text":"   coder."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"State the transfer boundary. Teacher ideal loss is an oracle. Only the"}
+{"type":"text","text":"   serialized student plus exact arithmetic payload is constructive."}

@@ -1,0 +1,104 @@
+{"type":"document","version":1,"sha256":"05d97daf759c7791e851147f1d501d7b42ca91e18ae520b770218a6ca5d436f3","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Four development specialists"}
+{"type":"break"}
+{"type":"text","text":"Forced choice uses the larger YES or NO logit. Each task has eight"}
+{"type":"text","text":"development decisions in four opposite-label pairs. The same four"}
+{"type":"text","text":"unrelated questions are repeated under each specialist, giving 16"}
+{"type":"text","text":"exposures to four questions. One shared question repeated four times"}
+{"type":"text","text":"is not four independent controls."}
+{"type":"break"}
+{"type":"columns","cells":[" Method "," Schema "," Policy "," Weekdays "," Missing "," Correct /32 "," Complete pairs /16 "," Retained /16 "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" fp "," 8 "," 8 "," 4 "," 6 "," 26 "," 10 "," 16 "]}
+{"type":"row","cells":[" q "," 8 "," 8 "," 4 "," 6 "," 26 "," 10 "," 16 "]}
+{"type":"row","cells":[" translation "," 8 "," 8 "," 2 "," 7 "," 25 "," 11 "," 16 "]}
+{"type":"row","cells":[" rotation "," 8 "," 8 "," 4 "," 7 "," 27 "," 11 "," 16 "]}
+{"type":"row","cells":[" sineOnly "," 8 "," 8 "," 4 "," 7 "," 27 "," 11 "," 16 "]}
+{"type":"row","cells":[" sine "," 8 "," 8 "," 4 "," 7 "," 27 "," 11 "," 16 "]}
+{"type":"row","cells":[" lora "," 8 "," 8 "," 4 "," 8 "," 28 "," 12 "," 16 "]}
+{"type":"row","cells":[" retrieve "," 4 "," 4 "," 3 "," 5 "," 16 "," 2 "," 15 "]}
+{"type":"break"}
+{"type":"text","text":"The rotation arm includes translation. The sineOnly arm adds a sine"}
+{"type":"text","text":"shear to translation without rotation. The sine arm includes all"}
+{"type":"text","text":"three terms. The adapter has a full paired-contrast input factor"}
+{"type":"text","text":"and a continuous output vector, fitted without gradient descent."}
+{"type":"text","text":"Task-specific rules answer every schema, policy and weekday question"}
+{"type":"text","text":"on these templates. No general solver for missing information is"}
+{"type":"text","text":"assumed. The development headroom gate is in screen.json."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Where the answers differ"}
+{"type":"break"}
+{"type":"text","text":"Only differences relative to unedited Q16 are listed. This is"}
+{"type":"text","text":"per-record analysis, not additional tuning."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"schema-4-1 under schema. {\"name\": null, \"count\": 4} Gold NO, Q16 NO. Changed by retrieve."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"schema-5-0 under schema. {\"name\": \"tea\", \"count\": -1} Gold NO, Q16 NO. Changed by retrieve."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"schema-6-0 under schema. {\"name\": \"port\", \"count\": 6} Gold YES, Q16 YES. Changed by retrieve."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"schema-6-1 under schema. {\"name\": \"port\", \"count\": \"6\"} Gold NO, Q16 NO. Changed by retrieve."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"policy-4-1 under policy. Case 406. Store reports paid. Bank reports paid. Signed override: absent. Gold NO, Q16 NO. Changed by retrieve."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"policy-5-0 under policy. Case 407. Store reports failed. Bank reports paid. Signed override: present. Gold NO, Q16 NO. Changed by retrieve."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"policy-6-1 under policy. Case 408. Store reports paid. Bank reports failed. Signed override: present. Gold NO, Q16 NO. Changed by retrieve."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"policy-7-0 under policy. Case 409. Store reports failed. Bank reports failed. Signed override: absent. Gold NO, Q16 NO. Changed by retrieve."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"time-4-1 under time. Filed Tuesday 2025-06-03. Replied Thursday 2025-06-05. Gold NO, Q16 NO. Changed by translation."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"time-5-0 under time. Filed Friday 2025-07-11. Replied Tuesday 2025-07-15. Gold NO, Q16 NO. Changed by translation."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"time-6-1 under time. Filed Wednesday 2025-08-20. Replied Friday 2025-08-22. Gold NO, Q16 NO. Changed by retrieve."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"missing-4-0 under missing. A box holds 12 identical tiles. Mass of tiles? Gold YES, Q16 YES. Changed by retrieve."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"missing-5-1 under missing. A square image. Number of pixels? Gold YES, Q16 NO. Changed by lora, retrieve."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"missing-6-0 under missing. A file transfer of 600 MB. Duration in seconds? Gold YES, Q16 YES. Changed by retrieve."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"missing-7-0 under missing. A data array has 90 rows of fixed length. Each row uses 32 bytes. Total row bytes? Gold NO, Q16 NO. Changed by retrieve."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"missing-7-1 under missing. A data array has 90 rows of fixed length. Total row bytes? Gold YES, Q16 NO. Changed by translation, rotation, sineOnly, sine, lora, retrieve."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"retain-0-1 under missing. Is copper a gas at room temperature? Gold NO, Q16 NO. Changed by retrieve."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fitting and replay"}
+{"type":"break"}
+{"type":"text","text":"All five fitted methods tried two polarities with eight scores per"}
+{"type":"text","text":"polarity per task. The selected sign and binary support loss follow."}
+{"type":"text","text":"Each column covers the same records. Inference duration here includes"}
+{"type":"text","text":"the run-time logit and feature taps. All full-path checks on the"}
+{"type":"text","text":"selected programs are recorded separately from cached evaluations."}
+{"type":"text","text":"Retrieval gets four examples from the eight and uses fresh prefills."}
+{"type":"text","text":"No cache-speed advantage can be inferred across these APIs."}
+{"type":"break"}
+{"type":"columns","cells":[" Method "," Schema "," Policy "," Weekdays "," Missing "," Fitting calls "," Fit inference s "," Evaluation input tokens "," Evaluation s "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" fp "," – "," – "," – "," – "," 0 "," 0.0 "," 2146 "," 53.215 "]}
+{"type":"row","cells":[" q "," – "," – "," – "," – "," 0 "," 0.0 "," 2146 "," 3.981 "]}
+{"type":"row","cells":[" translation "," + 0.00000 "," + 0.00416 "," - 0.66757 "," + 0.07844 "," 64 "," 7.778 "," 2146 "," 3.838 "]}
+{"type":"row","cells":[" rotation "," + 0.00000 "," + 0.00432 "," - 0.66727 "," + 0.07965 "," 64 "," 8.421 "," 2146 "," 4.47 "]}
+{"type":"row","cells":[" sineOnly "," + 0.00000 "," + 0.00428 "," - 0.66744 "," + 0.07925 "," 64 "," 8.621 "," 2146 "," 4.024 "]}
+{"type":"row","cells":[" sine "," + 0.00000 "," + 0.00451 "," - 0.66737 "," + 0.08070 "," 64 "," 7.515 "," 2146 "," 4.13 "]}
+{"type":"row","cells":[" lora "," + 0.00000 "," + 0.00382 "," + 1.24260 "," + 0.02852 "," 64 "," 7.893 "," 2146 "," 3.721 "]}
+{"type":"row","cells":[" retrieve "," – "," – "," – "," – "," 0 "," 0.0 "," 4679 "," 111.253 "]}
+{"type":"break"}
+{"type":"text","text":"FP is the original model. The pre-edit probe uses one cached call in"}
+{"type":"text","text":"that total. Its full pass was logged as cut. Q is the common"}
+{"type":"text","text":"integer baseline. Baseline retention scores are reused across tasks."}
+{"type":"text","text":"The table excludes retention, parity checks and model load from the"}
+{"type":"text","text":"evaluation times. The hidden-state cache is experiment-only workspace."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Switching"}
+{"type":"break"}
+{"type":"text","text":"A transition includes all inversions and installations to reach one"}
+{"type":"text","text":"destination, including idle checks. Each primitive includes header"}
+{"type":"text","text":"validation and preflight plus commit. Timing is in milliseconds."}
+{"type":"text","text":"Verification includes full code and row-scale readback and hashing."}
+{"type":"text","text":"The maximum must be below 20 ms. The 100 transitions repeatedly visit"}
+{"type":"text","text":"schema, policy, schema plus weekdays, missing information and base."}
+{"type":"text","text":"No quality claim follows from stacking two programs."}
+{"type":"break"}
+{"type":"columns","cells":[" Step "," Count "," Median "," p90 "," Maximum "," Below 20 ms "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" transition "," 100 "," 42.00 "," 64.44 "," 82.34 "," 3 "]}
+{"type":"row","cells":[" primitive "," 200 "," 10.00 "," 11.06 "," 13.23 "," 200 "]}
+{"type":"row","cells":[" kernel "," 200 "," 0.87 "," 1.00 "," 1.34 "," 200 "]}
+{"type":"row","cells":[" verification "," 200 "," 9.12 "," 10.19 "," 12.33 "," 200 "]}
+{"type":"row","cells":[" To schema "," 20 "," 20.78 "," 22.31 "," 26.66 "," 1 "]}
+{"type":"row","cells":[" To policy "," 20 "," 42.00 "," 43.62 "," 53.96 "," 0 "]}
+{"type":"row","cells":[" To schema plus weekdays "," 20 "," 62.44 "," 65.51 "," 82.34 "," 0 "]}
+{"type":"row","cells":[" To missing "," 20 "," 62.28 "," 66.64 "," 76.37 "," 0 "]}
+{"type":"row","cells":[" To base "," 20 "," 20.49 "," 23.35 "," 25.29 "," 2 "]}
+{"type":"row","cells":[" Separate fused run "," 100 "," 17.57 "," 19.06 "," 46.42 "," 95 "]}
+{"type":"row","cells":[" Fused kernel "," 100 "," 1.09 "," 1.32 "," 31.03 "," 99 "]}
+{"type":"row","cells":[" Fused verification "," 100 "," 9.41 "," 10.09 "," 15.70 "," 100 "]}
+{"type":"break"}
+{"type":"text","text":"The resident adapter uses 21768 serialized bytes. Median activation took 0.951 ms. Detach took 1.202 ms and 14.67 ms with the projection hash. Adapter activation is not itself hash-verified."}

@@ -1,0 +1,225 @@
+{"type":"document","version":1,"sha256":"2b36159c79711f2dda566dc2cba3d76bddc0a4bf7e53f32344eda8ffb6315d2f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Length-sensitive full-substring dual (board item 35)"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"reviewed mechanism with a [prelaunch execution freeze](FREEZE.md) and"}
+{"type":"text","text":"synthetic-tested runner. No private source/q reads, population measurements or"}
+{"type":"text","text":"launch have occurred for item35. Item33 recordedc8ed60959 and remains unchanged."}
+{"type":"text","text":"The execution design deliberately follows its disclosed zero-multiplier result;"}
+{"type":"text","text":"review and core allocation are still required before launch. The implementation is"}
+{"type":"text","text":"[implicit.py](implicit.py), tested by [test_implicit.py](test_implicit.py)."}
+{"type":"text","text":"Component intent and authority are preserved."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question and unchanged primal universe"}
+{"type":"break"}
+{"type":"text","text":"Item33's full allowed-substring relaxation gives every outgoing occurrence at"}
+{"type":"text","text":"one source start the same multiplier. Many rare longer alternatives sharing that"}
+{"type":"text","text":"start can therefore have identical dictionary weights, and top256 may spend many"}
+{"type":"text","text":"activations on them. Length bins can distinguish some of these alternatives;"}
+{"type":"text","text":"they do not eliminate the effect, especially within the257+ bin. No conclusion"}
+{"type":"text","text":"about the sign or strength of a corpus bound follows from this motivation."}
+{"type":"break"}
+{"type":"text","text":"Retain exactly item33's primal universe: every nonempty exact substring of the"}
+{"type":"text","text":"same fixed source population, minus the same exact whole-source/body bans. All"}
+{"type":"text","text":"occurrences, including overlaps, one-owner entries and near-whole fragments,"}
+{"type":"text","text":"remain represented. Every selected entry, including characters, consumes one"}
+{"type":"text","text":"of B=256 slots; there is no free fallback alphabet. No maximum length, owner"}
+{"type":"text","text":"count requirement or occurrence truncation is introduced."}
+{"type":"break"}
+{"type":"text","text":"The objective remains F=10C-T, with cost9 for length1 and−1 for longer selections."}
+{"type":"text","text":"For nonempty complete encodings, F<=0 is equivalent to C/T<=10%. A positive"}
+{"type":"text","text":"certified lower bound excludes that fraction for every dictionary/segmentation"}
+{"type":"text","text":"in this fixed-source class. A nonpositive bound is inconclusive. A feasible"}
+{"type":"text","text":"nonpositive witness would show only this fraction condition after exact decode,"}
+{"type":"text","text":"coverage, capacity and entry audit; one-owner near-whole fragments may still be"}
+{"type":"text","text":"substantively prohibited disguised answers. Neither outcome proves M1 or"}
+{"type":"text","text":"performance under different sources, populations or rewrites."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed multiplier family and weak-duality proof"}
+{"type":"break"}
+{"type":"text","text":"The eleven bins are fixed before any source use:"}
+{"type":"break"}
+{"type":"columns","cells":[" Bin "," Inclusive lengths "]}
+{"type":"alignment","cells":[" ---: "," --- "]}
+{"type":"row","cells":[" 0 "," 1 "]}
+{"type":"row","cells":[" 1 "," 2 "]}
+{"type":"row","cells":[" 2 "," 3 "]}
+{"type":"row","cells":[" 3 "," 4 "]}
+{"type":"row","cells":[" 4 "," 5–8 "]}
+{"type":"row","cells":[" 5 "," 9–16 "]}
+{"type":"row","cells":[" 6 "," 17–32 "]}
+{"type":"row","cells":[" 7 "," 33–64 "]}
+{"type":"row","cells":[" 8 "," 65–128 "]}
+{"type":"row","cells":[" 9 "," 129–256 "]}
+{"type":"row","cells":[" 10 "," 257 and longer "]}
+{"type":"break"}
+{"type":"text","text":"Let b(l) denote the bin of length l. Each occurrence constraint"}
+{"type":"text","text":"`y_(p,i,j) <= x_(source[p][i:j])` receives nonnegative multiplier"}
+{"type":"text","text":"`q_(p,i,b(j-i))/D`, for integer q>=0 and positive integer D. Multipliers share"}
+{"type":"text","text":"only within a source/start/bin; the candidate universe is not restricted."}
+{"type":"text","text":"For each allowed distinct word e,"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"W_e(q) = sum(q_(p,i,b(len(e))) over all occurrences of e at (p,i))."}
+{"type":"code","text":"L_num(q) = sum_p min_path sum_edges(D * base_cost(length) + q_(p,i,b(length)))"}
+{"type":"code","text":"           - sum_of_B_largest(W_e(q))."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Every feasible primal path/dictionary has y−x<=0 on each occurrence, so adding"}
+{"type":"text","text":"these nonnegative-multiplier terms cannot increase its F. Minimizing paths and"}
+{"type":"text","text":"dictionary independently lowers it further. Therefore `L_num(q)/D <= F` for"}
+{"type":"text","text":"every feasible dictionary and segmentation. Nonnegative weights make the"}
+{"type":"text","text":"cardinality subproblem exactly the B largest weights, or every allowed word if"}
+{"type":"text","text":"fewer than B exist. Words are distinct entries; repeated occurrences contribute"}
+{"type":"text","text":"to a word's weight but do not consume additional slots."}
+{"type":"break"}
+{"type":"text","text":"All certificate arithmetic uses Python integers. The valid integer lower bound"}
+{"type":"text","text":"is `ceil(L_num/D) = -(-L_num // D)`, including negative numerators. Floating-point"}
+{"type":"text","text":"optimizer values, tolerances and heuristic witness costs cannot certify a bound."}
+{"type":"text","text":"Optimized Python/PYTHONOPTIMIZE is rejected explicitly because validation uses"}
+{"type":"text","text":"assertions. Empty paths need separate fraction interpretation; a future contract"}
+{"type":"text","text":"must pin a nonempty source population rather than infer C/T from0/0."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact embedding of item33 and ascent derivative"}
+{"type":"break"}
+{"type":"text","text":"Set every bin at a start to item33's multiplier: `q_new[p,i,b]=q_33[p,i]`."}
+{"type":"text","text":"Every occurrence cost and every word weight then matches item33 exactly, hence"}
+{"type":"text","text":"its entire numerator, top256 penalty and path sum are reproduced. This embeds"}
+{"type":"text","text":"the old feasible multiplier family. The supremum over the enlarged family"}
+{"type":"text","text":"cannot be lower, but this says nothing about a finite optimizer's strict gain."}
+{"type":"text","text":"A future procedure must retain and independently replay item33's certificate as"}
+{"type":"text","text":"an initialization and diagnostic. Retaining the best verified initialization"}
+{"type":"text","text":"prevents reporting a weaker completed certificate; it does not promise any"}
+{"type":"text","text":"improvement or guarantee that a budget-limited execution completes."}
+{"type":"break"}
+{"type":"text","text":"For a minimizing path and maximizing dictionary selection, define"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"g[p,i,b] = count(path edges starting at i in bin b)"}
+{"type":"code","text":"           - count(selected distinct entries in bin b occurring at i)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The chosen path and dictionary make L_num an active affine function of q, so g"}
+{"type":"field","key":"is a concave supergradient","space":" ","value":"`L_num(q') <= L_num(q) + g·(q'−q)`."}
+{"type":"text","text":"Path counts are0/1. Dictionary counts include every selected length in an"}
+{"type":"text","text":"interval/bin piece, even if several lengths share the same occurrence starts."}
+{"type":"text","text":"The projected ascent uses this derivative. Its schedule, quantization,"}
+{"type":"text","text":"initialization, stopping rule and budgets are fixed in [FREEZE.md](FREEZE.md)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Compressed pieces and exact top256 without word expansion"}
+{"type":"break"}
+{"type":"text","text":"Reuse item33's generalized suffix index and independent completeness verifier."}
+{"type":"text","text":"Each compressed trie group represents one suffix-rank interval[lo,hi) and every"}
+{"type":"text","text":"allowed depth in[first,last], excluding explicitly banned lengths. Split this"}
+{"type":"text","text":"depth range at the eleven fixed bin boundaries. A piece stores its parent group,"}
+{"type":"text","text":"bin, suffix interval, clipped depth range, banned depths and multiplicity."}
+{"type":"text","text":"There are at most K*G pieces for K=11 and G=O(N) parent groups. Pieces partition"}
+{"type":"text","text":"exactly the old allowed word set; no new word is created or omitted."}
+{"type":"break"}
+{"type":"text","text":"For bin b, build the prefix sums of q[p,i,b] in suffix-array order. A piece's"}
+{"type":"text","text":"weight is `prefix_b[hi]−prefix_b[lo]`, shared by each of its allowed lengths."}
+{"type":"text","text":"Sort pieces by descending weight and deterministic piece index, taking"}
+{"type":"text","text":"`min(remaining_budget, multiplicity)` entries per piece. Multiplicity is counted"}
+{"type":"text","text":"arithmetically, including when many entries share the same weight. This is the"}
+{"type":"text","text":"exact topB sum over all distinct words, not a heuristic group selection."}
+{"type":"break"}
+{"type":"text","text":"For a selected piece with k lengths, add k to a bin-specific suffix-interval"}
+{"type":"text","text":"difference array. A prefix scan gives the dictionary part of g at every start."}
+{"type":"text","text":"No individual occurrence list is expanded. At most B words may be materialized"}
+{"type":"text","text":"for later shortest-first/longest-first witness diagnostics; these are not"}
+{"type":"text","text":"included as executed corpus procedures in this draft."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Production interval DP and independent heap replay"}
+{"type":"break"}
+{"type":"text","text":"For source length n, let d[n]=0 and process starts i backwards. Each bin[lo,hi]"}
+{"type":"text","text":"queries the endpoint interval `[i+lo,min(n,i+hi)]`; the final unbounded bin ends"}
+{"type":"text","text":"at n. Exclude exactly the banned endpoints for that start. An interval with its"}
+{"type":"text","text":"lower bound beyond n is empty. The recurrence is"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"d[i] = min_b(q[p,i,b] + D*(9 if b==0 else -1)"}
+{"type":"code","text":"             + min(d[j] over the allowed endpoint interval for b))."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The production DP keeps reachable `(cost,endpoint)` pairs in an online segment"}
+{"type":"text","text":"tree. Sorted banned endpoints split each query into disjoint half-open ranges;"}
+{"type":"text","text":"range minima are exact. Ties use endpoint then bin for reproducible backtracking."}
+{"type":"text","text":"If every branch is unreachable, the state stays unreachable. An uncovered source"}
+{"type":"text","text":"fails closed and cannot be dropped from a denominator or assigned free edges."}
+{"type":"break"}
+{"type":"text","text":"Independent replay retains a separate heap for each bin. At each backwards step,"}
+{"type":"text","text":"insert the new lower-bound endpoint if reachable. Lazily remove endpoints beyond"}
+{"type":"text","text":"the current upper bound. Temporarily remove banned minima, read the first valid"}
+{"type":"text","text":"minimum, then restore the removed banned entries. Every endpoint is retained"}
+{"type":"text","text":"until expiration; a nonminimum endpoint is not discarded as dominated."}
+{"type":"break"}
+{"type":"text","text":"An ordinary monotone deque is unsafe here. An endpoint dominated by a cheaper"}
+{"type":"text","text":"endpoint may be the best allowed alternative when that cheaper endpoint is"}
+{"type":"text","text":"banned at the next queried start. Restoring only a popped minimum cannot recover"}
+{"type":"text","text":"an alternative that the deque previously discarded. The heap version deliberately"}
+{"type":"text","text":"retains those alternatives. Per-bin heaps can retain buried expired elements,"}
+{"type":"text","text":"so their storage is O(KN), not an asserted O(N) aggregate bound."}
+{"type":"break"}
+{"type":"text","text":"The verifier first invokes item33's independent suffix-order/LCP/group/ban"}
+{"type":"text","text":"completeness replay with zero multipliers. It independently reconstructs the"}
+{"type":"text","text":"bin partition, checks every piece and bin lookup, recomputes topB from integer"}
+{"type":"text","text":"prefix sums, and relocates bans by separate sliced-prefix searches. It compares"}
+{"type":"text","text":"these endpoint sets with the production cache. The final numerator uses the"}
+{"type":"text","text":"independent heap DP, not production segment-tree distances or backpointers."}
+{"type":"text","text":"Neither certificate verifier alone supplies source provenance; a later runner"}
+{"type":"text","text":"must pin authorized sources, qualification receipts and dependency hashes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Complexity and remaining run decisions"}
+{"type":"break"}
+{"type":"text","text":"Let N be total source length, P source count, G parent groups, S<=K*G pieces,"}
+{"type":"text","text":"H total length of distinct ban strings and M total banned occurrence count."}
+{"type":"text","text":"The inherited suffix build costs O((N+P)log²(N+P)) time/O(N+P) space; exact ban"}
+{"type":"text","text":"location costs O(H log N+M). Piece splitting costs O(KG+KM) with the current"}
+{"type":"text","text":"small fixed K=11. No length or occurrence cap is hidden in these counts."}
+{"type":"break"}
+{"type":"text","text":"A certificate iteration uses O(KN+S log S) time for weights/topB and"}
+{"type":"text","text":"O((KN+M)log N) for the segment-tree paths, including endpoint exclusions."}
+{"type":"text","text":"Dictionary derivatives take O(KN+KB) time. Working storage is O(KN+S+M), including"}
+{"type":"text","text":"multipliers, derivative arrays and path metadata. Independent replay adds the"}
+{"type":"text","text":"parent completeness/ban checks and has the same per-bin heap path bound, with"}
+{"type":"text","text":"O(KN+S+M) storage. Arbitrary-precision arithmetic also depends on integer bit"}
+{"type":"text","text":"length. Materializing B witness words separately costs O(B*maximum_source_length)."}
+{"type":"text","text":"The allowed word count can be Theta(N²); neither production path expands it."}
+{"type":"break"}
+{"type":"text","text":"The [freeze](FREEZE.md) now pins item33 identities by inherited public metadata,"}
+{"type":"text","text":"the verified lift and22 bin releases, projected ascent and independent reporting."}
+{"type":"text","text":"Its1,200-second optimizer budget includes initialization and releases; a2,400-second"}
+{"type":"text","text":"whole-job deadline covers all execution phases. No resource estimate or draft"}
+{"type":"text","text":"file authorizes a run before root/Claude review and core allocation. A finite"}
+{"type":"text","text":"nonpositive result remains a limitation of the tested multiplier search, not a"}
+{"type":"text","text":"certificate that the full pool can meet10%."}
+{"type":"break"}
+{"type":"text","text":"M1 remains400/500,<=256 shared entries, median<=32/p95<=96 selections,"}
+{"type":"text","text":"<=10% single-character selection bits and zero whole-solution entries. The"}
+{"type":"text","text":"negative-certificate superset includes one-owner fragments only to make a valid"}
+{"type":"text","text":"exclusion stronger; it does not relax M1 entry legality or other owner gates."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Synthetic evidence"}
+{"type":"break"}
+{"type":"text","text":"Nine focused tests pass. They cover160 randomized complete explicit-occurrence"}
+{"type":"text","text":"comparisons (including exact topB and binwise derivative counts),60 lifted"}
+{"type":"text","text":"item33 comparisons at three capacities,40 exhaustive tiny dictionary searches"}
+{"type":"text","text":"for weak duality,40 concave supergradient inequalities, every length boundary"}
+{"type":"text","text":"through257+, a banned-minimum alternative, huge integer arithmetic, unencodable"}
+{"type":"text","text":"pools and rejection of corrupted pieces, bins, suffix membership and bans."}
+{"type":"text","text":"A700-character distinct-symbol fixture has245,349 allowed words represented by"}
+{"type":"text","text":"at most11 times its700 parent groups. This checks structure, not a corpus"}
+{"type":"text","text":"performance estimate. All strings are invented within the tests."}
+{"type":"break"}
+{"type":"text","text":"Run only the focused synthetic checks:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":""}
+{"type":"code","text":"python3 -B -m unittest discover -s projects/algorithm_solver/literals/length-sensitive-fraction-v1 -p 'test_implicit.py' -v"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Runner preparation adds six focused checks","space":" ","value":"verified zero-parent retention and22"}
+{"type":"text","text":"identity skips, exact nonzero release deduplication, corrupt-parent rejection and"}
+{"type":"text","text":"zero-budget baseline preservation, equality-only optimality, real synthetic"}
+{"type":"text","text":"process timeout/failure cleanup, and a complete invented300-source two-arm report"}
+{"type":"text","text":"with corrupted multiplier/accounting/packet rejection and failure reporting"}
+{"type":"text","text":"without input access. Fifteen tests pass in total. No private source or q file"}
+{"type":"text","text":"was opened to prepare them."}

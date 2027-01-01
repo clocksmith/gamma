@@ -1,0 +1,173 @@
+{"type":"document","version":1,"sha256":"f5ea71287cdb8f5431d10675b3c15aaa259c27a00e18efee97911060eefeda44","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Catalogue architecture review v1"}
+{"type":"break"}
+{"type":"text","text":"This is a source-as-data review, not runtime qualification. The accompanying"}
+{"type":"text","text":"[metadata audit](METADATA-AUDIT-v1.json) binds public evidence to immutable commit"}
+{"type":"text","text":"`32b0e46bc2909cde11659bc2927737791a4a28a1`. No candidate, private case, or"}
+{"type":"text","text":"protected source was opened or executed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Keep the populations distinct"}
+{"type":"break"}
+{"type":"text","text":"There are 4,081 imported numeric LeetCode metadata identities, 3,353 known entries"}
+{"type":"text","text":"with statements and stored Python references, and 2,358 problems admitted to the"}
+{"type":"text","text":"published bilingual campaign checkpoint. The 500-problem literal experiment is"}
+{"type":"text","text":"a separate sample. The five-problem bilingual pilot is only a precursor."}
+{"type":"text","text":"The published v16 campaign has 546 accepted implementations (274 Python,"}
+{"type":"text","text":"272 JavaScript), 272 pairs, and 4,170 not-complete language slots. These are"}
+{"type":"text","text":"historical checkpoints, not a fresh inspection of the live private ledger."}
+{"type":"break"}
+{"type":"text","text":"The 2,481 exact-query approvals and 2,501 approval keys in the initial campaign"}
+{"type":"text","text":"funnel are different snapshots. Their counts must not be merged or presented as"}
+{"type":"text","text":"current dot approvals. The old exact-refresh catalog was host/runtime-bound."}
+{"type":"break"}
+{"type":"text","text":"The requested complete universe must be frozen independently of current source"}
+{"type":"text","text":"availability. Missing, blocked, stale, incompatible and protected states remain"}
+{"type":"text","text":"visible. The owner selected **all 4,081 numeric identities / 8,162 language slots**."}
+{"type":"text","text":"The difference from the 3,353 source-bearing entries is ingestion/identity work,"}
+{"type":"text","text":"not permission to invent statements or declare absent source pairs qualified."}
+{"type":"text","text":"The [universe receipt](ALL4081-UNIVERSE-RECEIPT-v1.json) binds the exact IDs and"}
+{"type":"text","text":"titles to the global metadata table at the already-pinned Doocs commit. It also"}
+{"type":"text","text":"binds 400 exact numeric aliases from the existing development universe; no slug,"}
+{"type":"text","text":"title or similarity inference is used. Canonical slugs are independently joined"}
+{"type":"text","text":"for 3,357 IDs; 724 remain explicitly unresolved."}
+{"type":"break"}
+{"type":"text","text":"The initial access policy retains only the previously authorized 400 IDs. Every"}
+{"type":"text","text":"other 3,681 is metadata-only: 66 known protected identities and 3,615 with"}
+{"type":"text","text":"unresolved broader-boundary/provenance classification. The 381 historical"}
+{"type":"text","text":"boundary entries inside the known-source exclusions are not necessarily the"}
+{"type":"text","text":"full 4,081 boundary: the original combined closure contains 382 keys. Its exact"}
+{"type":"text","text":"numeric membership and final100 membership still require a safe metadata export."}
+{"type":"text","text":"Do not add overlapping reservations or replace an unresolved list with empty."}
+{"type":"text","text":"Source availability, source publication/license permission and semantic"}
+{"type":"text","text":"qualification remain separate metadata fields. No imported original source is"}
+{"type":"text","text":"authorized for publication merely because its identity appears in this table."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Minimal language-independent known-spec API"}
+{"type":"break"}
+{"type":"text","text":"Use one stable problem identity. Language belongs to an implementation, not the"}
+{"type":"text","text":"recognizer's key. A minimal public boundary is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"python"}
+{"type":"code","text":"def resolve_known_spec("}
+{"type":"code","text":"    request: KnownSpecRequest,"}
+{"type":"code","text":"    catalogue: VerifiedCatalogueSnapshot,"}
+{"type":"code","text":"    serving: VerifiedServingContext,"}
+{"type":"code","text":") -> SolutionValue | Abstention:"}
+{"type":"code","text":"    ..."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`KnownSpecRequest`: statement and typed interface/contract, plus query-owned"}
+{"type":"text","text":"  public examples. A caller-supplied slug is a consistency constraint, never a"}
+{"type":"text","text":"  substitute for identity evidence. Preserve current missing-example abstention."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`VerifiedCatalogueSnapshot`: complete immutable universe and source-qualified"}
+{"type":"text","text":"  implementation metadata, supplied by a separately trusted verifier. It is not"}
+{"type":"text","text":"  a solution-authored `qualified=true` map."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`VerifiedServingContext`: current runtime/profile, admission and protected"}
+{"type":"text","text":"  access policy, source reader and public-checker identities, exact context hashes,"}
+{"type":"text","text":"  and remaining request budget. This is separate from historical qualification."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`SolutionValue`: stable problem ID and one or more separately qualified"}
+{"type":"text","text":"  implementation values, keyed by language, each with canonical variant ID,"}
+{"type":"text","text":"  exact source/interface/contract/effects/runtime hashes and evidence class."}
+{"type":"text","text":"  Fetch source only through an exact-hash allowlisted reader after identity,"}
+{"type":"text","text":"  access and implementation authorization. Verify every returned implementation"}
+{"type":"text","text":"  against the query-owned public contract; the consumer selects its language."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`Abstention`: a typed reason such as ambiguous identity, no public examples,"}
+{"type":"text","text":"  protected access, missing language implementation, unqualified/stale receipt,"}
+{"type":"text","text":"  current runtime mismatch, public-check failure or exhausted request budget."}
+{"type":"break"}
+{"type":"text","text":"A partially bilingual problem may return its available qualified implementation"}
+{"type":"text","text":"for goals 1a/1b while retaining the missing slot in the full R1 denominator."}
+{"type":"text","text":"Do not imply R1 completion from a successful single-language answer. Do not"}
+{"type":"text","text":"redirect a rejected top identity to a qualified sibling."}
+{"type":"break"}
+{"type":"text","text":"An internal `solve` interface is a prospective adapter contract, not proof that"}
+{"type":"text","text":"old class/free-function receipts cover the new wrapper. Keep original source and"}
+{"type":"text","text":"adapter hashes and independently qualify the adapter. Uniform naming must not"}
+{"type":"text","text":"silently alter numeric, Unicode, mutation, aliasing or complexity requirements."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Preserve the existing safe decision gates"}
+{"type":"break"}
+{"type":"text","text":"The current exact route uses exact statement plus interface identity and skips"}
+{"type":"text","text":"embedding inference. The non-exact route uses embedding candidates, fingerprint"}
+{"type":"text","text":"features and score/margin gates, with interface filtering in approved mode."}
+{"type":"text","text":"It answers or abstains without asking clarification questions. Retrieval must"}
+{"type":"text","text":"not receive private expected outputs, target labels or protected source data."}
+{"type":"break"}
+{"type":"text","text":"The historical recognition release remains 13/20 known against an 18/20 gate,"}
+{"type":"text","text":"with 4/4 absent rejected. A larger stored-source catalog or a new typed value"}
+{"type":"text","text":"does not pass that release. Informal descriptions without recoverable public"}
+{"type":"text","text":"examples currently abstain before retrieval. Improving that policy requires a"}
+{"type":"text","text":"separately defined and evaluated one-shot contract, not silent substitution of"}
+{"type":"text","text":"the candidate's original examples for the user's changed requirements."}
+{"type":"break"}
+{"type":"text","text":"For goal 1c, start the complete timer before request setup and include identity,"}
+{"type":"text","text":"source loading, adaptation, verification and response assembly. Distinguish"}
+{"type":"text","text":"fresh process, first embedding, warm exact, warm informal, failure and abstention"}
+{"type":"text","text":"paths. The historical contended correctness audit did not promote latency."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fix source access before executing legacy loaders"}
+{"type":"break"}
+{"type":"text","text":"At the reviewed immutable commit:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`input_catalog.py` parses every source-bearing corpus row before projecting"}
+{"type":"text","text":"  metadata fields. Its output is metadata-only; its input access is not."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`library_audit.inputs` decodes complete corpus/problem files before exclusion."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`ApprovedLibrary.load_context` calls `corpus.read_entries` before filtering"}
+{"type":"text","text":"  protected aliases."}
+{"type":"break"}
+{"type":"text","text":"Do not run those paths against the full corpus under the present nonaccess"}
+{"type":"text","text":"rule. Build a metadata-only identity/provenance index from authorized manifests"}
+{"type":"text","text":"and use a proven predecode allowlist reader for exact admitted sources. A filter"}
+{"type":"text","text":"after JSON decoding is too late. Never remove protected IDs from the advertised"}
+{"type":"text","text":"coverage denominator to conceal the blocker. The immutable universe must bind"}
+{"type":"text","text":"which IDs are protected; row authors cannot decide that status themselves."}
+{"type":"text","text":"Reopening final100/protected66 or another reserved family requires specific"}
+{"type":"text","text":"authority and prospective evidence handling, not a renamed goal."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Independent validator review"}
+{"type":"break"}
+{"type":"text","text":"The initial validator correctly enforced exact declared denominator membership,"}
+{"type":"text","text":"both language slots, exact receipt/hash equality, a normative evidence class and"}
+{"type":"text","text":"an explicit external receipt-verifier boundary. It also correctly refused to"}
+{"type":"text","text":"label catalog validation as recognition or M1 qualification."}
+{"type":"break"}
+{"type":"text","text":"Review identified these contracts to tighten before using the result:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Bind protection to the immutable universe, not solely an implementation row."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Bind canonical variant identity and provenance to the externally verified"}
+{"type":"text","text":"   receipt; nonempty labels alone do not establish either."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Bind the typed interface to the normative problem contract, rather than"}
+{"type":"text","text":"   accepting a truthy opaque field."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Reject unknown schema fields at manifest/row/implementation/interface/universe"}
+{"type":"text","text":"   boundaries. Until strict schemas and metadata-only producers are in place,"}
+{"type":"text","text":"   absence of source/case payloads is a producer precondition, not proven by the"}
+{"type":"text","text":"   validator. Even a strict outer schema cannot establish the trustworthiness of"}
+{"type":"text","text":"   arbitrary nested provenance or upstream metadata."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Explicitly report that current serving runtime/admission checks were not"}
+{"type":"text","text":"   performed. Matching two historical hashes does not prove the running"}
+{"type":"text","text":"   environment has either hash."}
+{"type":"break"}
+{"type":"text","text":"The subsequent validator revision binds immutable protection, canonical identity"}
+{"type":"text","text":"and provenance, the typed problem contract, and strict outer metadata keys; it"}
+{"type":"text","text":"also explicitly reports that live runtime/serving policy was not verified. An"}
+{"type":"text","text":"independent package-qualified run passed 21 focused catalogue, retrieval and"}
+{"type":"text","text":"Python-adapter tests. Malformed container types still require explicit checking"}
+{"type":"text","text":"(the review reported a string-as-ID-list edge case to the implementation owner)."}
+{"type":"text","text":"The external verifier must own receipt authenticity, normative case quality,"}
+{"type":"text","text":"source identity, runtime attestation and admission authority. A self-consistent forged receipt"}
+{"type":"text","text":"dictionary is not independently verified merely because a boolean says so."}
+{"type":"text","text":"Likewise, a caller can supply a smaller self-consistent universe: upstream"}
+{"type":"text","text":"universe authority/provenance must be checked separately before claiming"}
+{"type":"text","text":"all-problem completion."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Next bounded implementation"}
+{"type":"break"}
+{"type":"text","text":"First finish and adversarially test the metadata universe/implementation schema"}
+{"type":"text","text":"and reconciler. Emit counts and explicit gaps only, without opening sources or"}
+{"type":"text","text":"cases. Then introduce the typed `SolutionValue` and a compatibility adapter for"}
+{"type":"text","text":"old catalogs, never upgrading historical receipts by conversion. Integrate the"}
+{"type":"text","text":"known-spec route through the allowlisted reader and current serving verifier."}
+{"type":"text","text":"Only after that, freeze fresh permitted recognition and end-to-end latency"}
+{"type":"text","text":"evaluations. Do not reopen consumed or protected populations implicitly."}
+{"type":"break"}
+{"type":"field","key":"Implementation follow-through","space":" ","value":"the string-as-ID-list defect now rejects explicitly, with a regression test; the full focused suite passes22 tests. Original independent21-test review above is retained as dated evidence."}

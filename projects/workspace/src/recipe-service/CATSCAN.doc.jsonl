@@ -1,0 +1,47 @@
+{"type":"document","version":1,"sha256":"10f32923beaa334acfe297e14bfcaca3e99f99d6533d574d425496e372300f59","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CATSCAN: Managed recipe graph service"}
+{"type":"break"}
+{"type":"field","key":"Parent","space":" ","value":"[Fawn workspace](../../CATSCAN.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target"}
+{"type":"break"}
+{"type":"text","text":"Server-side authoring, cross-template composition, graph reduction and empirical Bellman DP serving of PII-free browser control recipes on Cloudflare Workers + D1 and Google Cloud Run."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authority"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Owns structural recipe ingestion, quorum promotion, sub-recipe indexing, DAG detour compression and empirical edge-weight computation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Never executes browsers, holds website credentials, stores user input values or grants client dispatch permission."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Treated by clients strictly as an untrusted routing advisor; local `WorkspaceService` admission, account checks, slot-disclosure rules and independent review oracles remain authoritative."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scope"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Portable graph engine (`engine.js`), atomic graph revisions and receipts (`graph-store.js`), Web-standard HTTP router (`http-handler.js`), `node:sqlite` store (`store-sqlite.js` for Cloud Run / Node 22), Cloudflare D1 store (`store-d1.js`, `worker.js`), and zero-trust client (`../client/recipe-client.js`)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Contracts"}
+{"type":"break"}
+{"type":"text","text":"Inputs:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Recipe service specification](../../recipe-service.md)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[Recipe DAG and DP specification](../../trace-dag.md)."}
+{"type":"break"}
+{"type":"text","text":"Outputs:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Signed, reduced `version: 3` `TraceDag` snapshots with empirical edge weights and compression statistics."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Invariants"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Rejects raw input values, non-origin URLs (query strings, paths, fragments), browser `Origin` headers and forbidden control types (`submit`, `password`, `file`, `hidden`, `image`)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Workspace-scoped recipes stay isolated by authenticated `workspaceId`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Shared catalog edges become visible to `resolve` only after reaching the configured independent contributor `catalogQuorum` or an explicit `publisher` credential."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Ingested traces run loop contraction (`compressTraceRecords`) and whole-graph reduction (`reduceTraceGraph`) before storage."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Clients validate every served graph with `TraceDag.restore` and enforce local `verifyAccount`, `disclosurePolicy` and `verifyReview`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Acceptance"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Evidence: [Managed recipe service tests](../../test/unit/recipe-service.test.js): sub-recipe composition, detour compression, quorum gating, empirical DP routing, PII rejection and zero-trust client disclosure refusal; [recipe transactions](../../test/unit/recipe-transactions.test.js): atomic retries and receipt isolation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Non-goals"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Storing personal applicant/account data or replacing sealed private `WorkflowSync` when structural labels themselves are confidential."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Freedom"}
+{"type":"break"}
+{"type":"text","text":"Optimize storage indexing, compaction schedules and DP scoring without widening client trust."}

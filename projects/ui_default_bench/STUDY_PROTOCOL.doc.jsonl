@@ -1,0 +1,352 @@
+{"type":"document","version":1,"sha256":"02f3ebca2b9952c27aa782592e633dc1abf4e6485133e6ecccf8ca51112d78e1","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Starter study: protocol"}
+{"type":"break"}
+{"type":"text","text":"**Status:** This is the historical protocol for the starter studies. See the"}
+{"type":"text","text":"[results index](README.md) for completed stages and the status of the next"}
+{"type":"text","text":"study. In scored arms, agents write the application code; the human owner"}
+{"type":"text","text":"approves the task and spending separately."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Stage 3 owner decisions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Approve the exact brief, changes, sealed checks and controls, and the two"}
+{"type":"text","text":"   independent reviewers' reports before the task is frozen. An edit after"}
+{"type":"text","text":"   approval requires a new review and approval."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Approve per-step and per-provider spending ceilings before launching the"}
+{"type":"text","text":"   scored study. A practice-run reservation is not scored-run approval."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Approve the exact sanitized material that will go public. This is separate"}
+{"type":"text","text":"   from approval to run the study."}
+{"type":"break"}
+{"type":"text","text":"Keep the unseen materials in a private workspace. The runner, not an agent's"}
+{"type":"text","text":"prompt, must keep hidden checks, future changes, and other submissions out of"}
+{"type":"text","text":"a builder's view. [Stage 3 factory guide](stage3/FACTORY.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Two experiments, kept apart"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Improve the starters.** Find where agents fail, fix the starter, and keep"}
+{"type":"text","text":"   only the fixes that transfer."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Judge the starters.** Score frozen starters once on sealed work they were"}
+{"type":"text","text":"   never tuned on."}
+{"type":"break"}
+{"type":"text","text":"If the same apps and tests did both jobs, the result would be a starter that"}
+{"type":"text","text":"wins this benchmark and says little about how LLMs write software."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Can a starter that learns from agent failures make fresh agents ship and change"}
+{"type":"text","text":"real browser apps faster, with fewer regressions and a lower runtime cost, than"}
+{"type":"text","text":"strong React alternatives?"}
+{"type":"break"}
+{"type":"text","text":"The ambition is to win everywhere. The experiment has to let React win"}
+{"type":"text","text":"anywhere."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What is and is not the paper"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The streaming workbench runtime pilot was drafted, never run, and removed"}
+{"type":"text","text":"  after Stage 0."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The Reploid port is a separate production case study."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Neither is the paper alone. The paper is about what happens when a new agent"}
+{"type":"text","text":"  inherits the starter, and then another agent inherits its code."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"App families"}
+{"type":"break"}
+{"type":"text","text":"Evaluation versions use different product details and change requests from"}
+{"type":"text","text":"anything used to improve the starter."}
+{"type":"break"}
+{"type":"columns","cells":[" App "," First release "," Sealed follow-up change "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" Support inbox "," Filters, independent drafts, streaming replies, unread state "," Add concurrent replies and cancellation without stealing focus, moving a reader's scroll position, or updating the wrong thread "]}
+{"type":"row","cells":[" Inventory and pickup desk "," Search, reservations, staff handoff, account switching "," Add optimistic inventory edits, conflicts and retries; stale work must never bleed into another account "]}
+{"type":"row","cells":[" Spreadsheet review tool "," Editable cells, formulas or derived totals, keyboard navigation, undo "," Add rectangular paste and grouped undo without breaking IME, selection or totals "]}
+{"type":"row","cells":[" Visual workflow editor "," Graph canvas, inspector, keyboard actions, saved state "," Add multi-select and edge reconnect with undo while preserving viewport and inspector state "]}
+{"type":"break"}
+{"type":"text","text":"**Briefs.** A brief specifies user behavior, not the component tree or state"}
+{"type":"text","text":"store. All arms share fixtures, a deterministic service simulator and"}
+{"type":"text","text":"accessibility requirements."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"For the shipping experiment, the brief does not give away architecture or UI"}
+{"type":"text","text":"  implementation. Supplying those is part of a starter's value."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"For the runtime experiment, arms are matched on behavior, content, visual"}
+{"type":"text","text":"  constraints and browser workloads."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Stage 0: the 12-build screen"}
+{"type":"break"}
+{"type":"text","text":"Stage 0 runs before any starter is changed. **It decides whether to invest in"}
+{"type":"text","text":"the rest of the study. It does not decide what the paper may claim**, and its"}
+{"type":"text","text":"rule below is a spending rule, not statistical evidence."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Design"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Apps:** the support inbox and the spreadsheet review tool. The inbox"}
+{"type":"text","text":"  stresses concurrent updates, focus and scroll. The spreadsheet gives React a"}
+{"type":"text","text":"  credible chance to win on complex UI state."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Starters:** V0 and R0 as shipped. The React starter does not use the React"}
+{"type":"text","text":"  Compiler, and the report says so."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Builds:** two apps × two starters × three independent builds, 12 in all."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Change:** each passing build goes to a fresh agent for one surprise change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**No starter tuning** until all 12 runs are recorded."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Failed and over-budget runs are kept and reported. Lines of code are not"}
+{"type":"text","text":"  used as a measure of quality."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Freeze"}
+{"type":"break"}
+{"type":"text","text":"The starter commits, the runner, the briefs, the simulators, the change"}
+{"type":"text","text":"requests and the hidden checks are frozen together, by hash, before the first"}
+{"type":"text","text":"assignment starts. Nothing is re-pinned to a newer commit after that."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Pairing and timing"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Builds run in pairs: one per starter on the same app at the same time, with"}
+{"type":"text","text":"  the arm that starts first alternating. Retries and timeouts are logged."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Running in pairs does not make contention equal, so agent time is reported"}
+{"type":"text","text":"  with the machine load recorded beside it."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Browser timings are taken afterwards, one finished app at a time, in a"}
+{"type":"text","text":"  seeded random order, on a quiet machine. They are never mixed with agent"}
+{"type":"text","text":"  build time."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Host faults and reruns"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A pair starts only when the machine's one-minute load is at or below one per"}
+{"type":"text","text":"  core. The wait is logged."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A whole pair is rerun only for a documented host fault: a model API outage,"}
+{"type":"text","text":"  authentication failure or rate-limit refusal; an unreachable package"}
+{"type":"text","text":"  registry; the machine sleeping, crashing or logging out; or a runner defect"}
+{"type":"text","text":"  that stops the assignment. Both arms of the pair are rerun, and the faulted"}
+{"type":"text","text":"  runs are kept and reported."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"An assignment that reaches its time or dollar limit is a result, not a"}
+{"type":"text","text":"  fault. It is never rerun."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Hidden checks"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The checks are written from the brief alone and must pass on two reference"}
+{"type":"text","text":"  apps with different structures, one imperative and one that re-renders from"}
+{"type":"text","text":"  state, so they do not prescribe how an app is built."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Seeded defects must fail them."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The retention check grades growth after warm-up and after returning to the"}
+{"type":"text","text":"  same state. It does not grade absolute node counts or say how an app must"}
+{"type":"text","text":"  clean up."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Shared test contract"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Frozen: user-facing roles, labels, keyboard behavior and deterministic event"}
+{"type":"text","text":"  schedules."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Free: layout and architecture."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The check author sees only the brief. The builders do not see the checks."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The checks include repeated switch or mount cycles, a return to the same UI"}
+{"type":"text","text":"  state, and inspection for growing detached trees and live subscriptions."}
+{"type":"break"}
+{"type":"text","text":"The node growth seen in the Reploid case study is the reason to test for"}
+{"type":"text","text":"retention. It is not yet proof of what retained those nodes."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Primary outcome"}
+{"type":"break"}
+{"type":"field","key":"Joint passes","space":" ","value":"the first release and the surprise change both pass, counted out"}
+{"type":"text","text":"of all six assignments per starter. Results are shown paired by app."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Advance rule"}
+{"type":"break"}
+{"type":"text","text":"Go on to the later stages if either holds:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"vanilla has at least two more joint passes than React and does not lose an"}
+{"type":"text","text":"  app outright; or"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"joint passes tie, vanilla has a meaningful advantage on both apps, and there"}
+{"type":"text","text":"  is no material runtime or correctness regression."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Meaningful differences for this screen"}
+{"type":"break"}
+{"type":"text","text":"The thresholds are in [stage0.json](stage0/stage0.json) under `meaningful`, and"}
+{"type":"text","text":"that file is the only place they are set. Time and tokens are scored"}
+{"type":"text","text":"separately. Comparisons are between equivalent behavior and completed work,"}
+{"type":"text","text":"not smooth frames alone."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Budget"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"20 minutes per build and 12 minutes per change, with the same pinned model"}
+{"type":"text","text":"  in both arms. That is up to 6.4 agent-hours before parallelism."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The owner approved a ceiling of $40 on 2026-12-04. A build is capped at"}
+{"type":"text","text":"  $2.00 and a change at $0.90, $34.80 in all, which leaves $5.16 for reruns"}
+{"type":"text","text":"  after host faults ($0.04 went on one command-line probe before the freeze)."}
+{"type":"text","text":"  Reruns stop when the ceiling is reached. The runner caps each assignment;"}
+{"type":"text","text":"  the running total is read from the report, not enforced by the runner."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The check authors ran inside the operator's own session, which is not"}
+{"type":"text","text":"  metered in dollars. Their cost is outside this ceiling and is reported as"}
+{"type":"text","text":"  token counts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Review: the pass gate is automated. Equivalent submissions in both stacks"}
+{"type":"text","text":"  are spot-reviewed."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"After the screen"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"If there is a signal, an independent React advocate gets one matched-budget"}
+{"type":"text","text":"  attempt with idiomatic React before any conclusion is drawn."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"If React wins on the spreadsheet, that is published. If only bytes win, the"}
+{"type":"text","text":"  report says only bytes won."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No Stage 0 brief, change or answer key becomes final evaluation material."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The pickup desk and the workflow editor are kept for the later study."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Stage 1 proposal: harder because requirements collide"}
+{"type":"break"}
+{"type":"text","text":"**Status: scoped and prepared on 2026-12-05 in [stage1/README.md](stage1/README.md);"}
+{"type":"text","text":"not frozen, nothing spent.** Owner direction on 2026-12-05: the challenges need"}
+{"type":"text","text":"to be a lot more challenging and more varied."}
+{"type":"break"}
+{"type":"text","text":"Stage 0 stays frozen and is reported as it lands. Four first releases passing"}
+{"type":"text","text":"does not show the screen is too easy; the surprise changes by fresh agents are"}
+{"type":"text","text":"the part that tests maintenance. If both arms pass those cleanly, the report"}
+{"type":"text","text":"says the screen did not separate the starters on correctness."}
+{"type":"break"}
+{"type":"text","text":"Design:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Difficulty comes from colliding requirements, not size.** Each app has a"}
+{"type":"text","text":"   different failure mode."}
+{"type":"break"}
+{"type":"text","text":"   | Challenge | The collision |"}
+{"type":"text","text":"   | --- | --- |"}
+{"type":"text","text":"   | Inventory desk | A reservation times out after the server committed it, and the user switches accounts before the reply. Recover without a duplicate reservation and without leaking it into the new account. |"}
+{"type":"text","text":"   | Visual editor | Reconnect edges after a multi-select drag, then undo, keeping inspector focus, the viewport and the saved document. |"}
+{"type":"text","text":"   | Live operations console | Events arrive out of order during a reconnect while the user filters and pins a row. Stay responsive, keep the selection, converge to the right state, replay no action. |"}
+{"type":"text","text":"   | Shared notes | Remote edits merge into text being typed. Keep the caret; queue offline and replay once. |"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Three links per chain:** ship, change, change again. Each change goes to"}
+{"type":"text","text":"   a fresh agent that inherits the code. At least one change per chain forces"}
+{"type":"text","text":"   the agent to work with the first agent's state design. A change is judged"}
+{"type":"text","text":"   as hard as the first build, and every earlier check reruns."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Replicate chains with fresh builders** before adding challenges, so a"}
+{"type":"text","text":"   starter effect can be told apart from one agent's architecture choice."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Report where each chain breaks**, counted against the original"}
+{"type":"text","text":"   assignment."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**No calibration on scored tasks.** Difficulty is tuned on sibling briefs."}
+{"type":"text","text":"   The real challenges are frozen before either arm runs. A clean sweep is an"}
+{"type":"text","text":"   honest result."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"**The library-allowed comparison is separate**, with the same dependency"}
+{"type":"text","text":"   freedom in both arms."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"**Same independence rules as Stage 0:** check authors who never see a"}
+{"type":"text","text":"   build, two differently structured reference apps, planted defects, one"}
+{"type":"text","text":"   freeze."}
+{"type":"break"}
+{"type":"text","text":"Failures on these development challenges feed the improvement loop. The"}
+{"type":"text","text":"improved starters are then tested on sealed variants that do not repeat the"}
+{"type":"text","text":"same examples."}
+{"type":"break"}
+{"type":"text","text":"Scoped for the Inventory desk challenge in [stage1/README.md](stage1/README.md)"}
+{"type":"text","text":"(12 chains across `V0`, `V1`, `R0`, `R1`, `$45.60` hard ceiling, awaiting owner"}
+{"type":"text","text":"freeze and launch confirmation). No weaker builder model is added to Stage 0."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," What it is "," Used for "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" V0 "," Current vanilla starter, pinned "," Baseline for the vanilla line "]}
+{"type":"row","cells":[" R0 "," Current React starter, pinned "," Baseline for the React line "]}
+{"type":"row","cells":[" V1, V2, … "," Vanilla starter after each improvement round "," The causal claim, against the matching R revision "]}
+{"type":"row","cells":[" R1, R2, … "," React starter after each improvement round, same tuning budget "," The causal claim, against the matching V revision "]}
+{"type":"row","cells":[" Free React "," Strong idiomatic React with the Compiler "," Tests whether vanilla only beats our own React starter "]}
+{"type":"row","cells":[" Free DOM "," Added only if the claim becomes DOM versus React "," Needed for that claim and no other "]}
+{"type":"break"}
+{"type":"text","text":"The paper's causal claim compares equally tuned V and R. That is a claim about"}
+{"type":"text","text":"starters. A claim about DOM versus React needs the free DOM arm as well."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Improvement loop"}
+{"type":"break"}
+{"type":"text","text":"The loop starts only if Stage 0 says to advance, and it works from the failures"}
+{"type":"text","text":"Stage 0 recorded."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Pin V0 and R0.**"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Start from Stage 0.** Its runs show where agents get stuck, what they"}
+{"type":"text","text":"   duplicate, what reviewers have to explain, and what breaks on the next"}
+{"type":"text","text":"   change. Stage 0 sizes the study; it proves nothing."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**One failure, one upstream change.** An agent proposes the smallest"}
+{"type":"text","text":"   reusable code, test or guide change. A separate verifier owns the regression"}
+{"type":"text","text":"   test, and the proposal cannot lower its bar. The starter gets no"}
+{"type":"text","text":"   benchmark-specific components, task names, fixture answers or hidden tests."}
+{"type":"text","text":"   React gets the same tuning budget and access to its own development"}
+{"type":"text","text":"   failures."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Transfer before keeping.** A fresh agent must handle the same class of"}
+{"type":"text","text":"   failure on a different app without being told about the fix. If that does"}
+{"type":"text","text":"   not improve, or the fix adds more weight and confusion than it removes,"}
+{"type":"text","text":"   revert it."}
+{"type":"break"}
+{"type":"text","text":"   Example: an agent forgets to stop work after an account switch. The starter"}
+{"type":"text","text":"   gets a clearer ownership rule or a smaller cancellation primitive. The test"}
+{"type":"text","text":"   is whether a later agent, on another app, stops the work unprompted."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Bounded rounds.** Keep V0, V1, V2 and the matching React revisions, with"}
+{"type":"text","text":"   what changed and why. Where there is a gain, rerun selected development"}
+{"type":"text","text":"   tasks with only the new guides, or only the new runtime helpers, to see"}
+{"type":"text","text":"   which bought it."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"**Freeze the finalists and score once.** An independent author seals the"}
+{"type":"text","text":"   final briefs, surprise changes and acceptance tests. Fresh builders do not"}
+{"type":"text","text":"   see other arms. Fresh maintainers inherit the submitted repositories."}
+{"type":"text","text":"   Models, tools, time ceilings and token ceilings are matched across arms."}
+{"type":"text","text":"   Nothing is tuned against the scored set. A second final run after tuning"}
+{"type":"text","text":"   needs a new holdout."}
+{"type":"break"}
+{"type":"text","text":"Agents proposing changes does not establish self-improvement. Each useful round"}
+{"type":"text","text":"has to let a later agent do better on work the earlier one never saw."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Measurements"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Shipping speed.** Time, tokens and cost to the first build that passes"}
+{"type":"text","text":"  independent end-to-end tests, starting from install. Failures at the budget"}
+{"type":"text","text":"  cap are reported. Successful runs are not compared alone."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Iteration speed.** Time and tokens to land a surprise change, plus rework,"}
+{"type":"text","text":"  and regressions. A second change lands on"}
+{"type":"text","text":"  top of the first, to see whether complexity compounds."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Understandability by a fresh LLM.** Given the repository and a fixed"}
+{"type":"text","text":"  budget, it must find the owner of a state transition, explain who cancels the"}
+{"type":"text","text":"  work, trace why a bug occurs, and predict which cases a proposed change"}
+{"type":"text","text":"  affects. Answers are scored against a source-backed key. It then fixes one"}
+{"type":"text","text":"  bug. Good explanations without a successful change are not enough."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Maintainability and size.** First-party shipped source, with starter and"}
+{"type":"text","text":"  app code counted separately; dependency count; shipped bytes; modules touched"}
+{"type":"text","text":"  per accepted change; duplicated responsibilities introduced over time. Fewer"}
+{"type":"text","text":"  lines alone is not a win."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Runtime.** Cold time to usable input, transferred and evaluated JavaScript,"}
+{"type":"text","text":"  input latency under actual work, completed work per second, and retained"}
+{"type":"text","text":"  heap after repeated navigation. Measured on a physical Android phone and"}
+{"type":"text","text":"  real Safari as well as a repeatable Chromium profile. A smoother UI that did"}
+{"type":"text","text":"  less work does not count."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Correctness and resilience.** Keyboard, focus, IME, screen-reader"}
+{"type":"text","text":"  semantics, session isolation, races, reload and recovery, and offline"}
+{"type":"text","text":"  behavior where the brief requires it. Serious failures are gates, not"}
+{"type":"text","text":"  penalties a small bundle can offset."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Cost of improving the starter.** Tuning, verification and reviewer effort"}
+{"type":"text","text":"  are counted. The report states how many later apps or changes it takes to"}
+{"type":"text","text":"  earn that cost back."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scoring rules for the preregistration"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Ship and survive.** The headline count, per starter, is how many of all"}
+{"type":"text","text":"  assigned apps both ship and survive the next change. Maintenance is not"}
+{"type":"text","text":"  compared only on the apps that shipped: a starter that ships 4 of 10 and"}
+{"type":"text","text":"  maintains all 4 has not beaten one that ships 9 and maintains 7."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The two stages are also reported separately."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Three edits to one codebase are not three independent builds."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What counts as a win"}
+{"type":"break"}
+{"type":"text","text":"The improved vanilla starter beats its own frozen baseline on unseen work, and"}
+{"type":"text","text":"then beats equally improved React on time to accepted builds or changes,"}
+{"type":"text","text":"without materially worse correctness or runtime on the frozen measures."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every metric React wins is shown."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"If vanilla wins only on bytes, that is the paper."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"If vanilla improves and React improves as much, the win belongs to the"}
+{"type":"text","text":"  improvement loop, not to vanilla."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Claim boundary"}
+{"type":"break"}
+{"type":"text","text":"This study can show which starter works better with agents. It has no human"}
+{"type":"text","text":"arm and makes no claim about human developers."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"First moves"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Keep the current runtime harness."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Write the Stage 0 briefs, shared test contract and hidden checks for the"}
+{"type":"text","text":"   inbox and the spreadsheet."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Get the dollar ceiling approved, then run Stage 0."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"If Stage 0 says to advance, run the React advocate challenge, then the"}
+{"type":"text","text":"   improvement loop."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Have an independent author write and seal different final tasks across all"}
+{"type":"text","text":"   four families."}
+{"type":"break"}
+{"type":"text","text":"The result worth having is not that our best agent can write one impressive"}
+{"type":"text","text":"vanilla app. It is that a stranger's agent can ship the next one, and another"}
+{"type":"text","text":"stranger's agent can change it without paying for the first agent's shortcuts."}

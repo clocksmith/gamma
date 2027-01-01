@@ -1,0 +1,150 @@
+{"type":"document","version":1,"sha256":"b4e206252a00abb60a52ebcc5ee7d9e9282a77fb9347c3f66ab8861a7fc4c1bf","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Bit-Head FTRL512 PPM0 v5 Contract"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Claim boundary"}
+{"type":"break"}
+{"type":"text","text":"`cmix_obias_bithead_ftrl512_ppm0_q0_v5` is a prepared, uncompiled,"}
+{"type":"text","text":"unexecuted Gamma-authored correction successor to sealed FTRL v4."}
+{"type":"text","text":"It has no measured compression gain, score credit, or prize status. It does not"}
+{"type":"text","text":"mutate v1, v2, or v3. The external `cmix-obias` substrate remains fully"}
+{"type":"text","text":"attributed and receives zero Gamma authorship or score credit."}
+{"type":"break"}
+{"type":"text","text":"The candidate retains the v3 probability-neutral PPM policy:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"CMIX_PPMD_RSS_BUDGET_MB=0ULL"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"That policy must independently prove payload identity and strict process-tree"}
+{"type":"text","text":"RSS compliance before any compression result from this child can promote."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Correction relative to v4"}
+{"type":"break"}
+{"type":"text","text":"The D/O/R/S treatment and control probability trajectories are unchanged from"}
+{"type":"text","text":"v4. v5 corrects K so that it executes D's gradient, diagonal curvature, tied"}
+{"type":"text","text":"Walsh reconstruction, scalar-logit refresh, clipping, and receipt hashing while"}
+{"type":"text","text":"injecting neither the reconstructed gate correction nor the logit correction."}
+{"type":"text","text":"This makes P=K a matched bookkeeping test rather than a partial-sidecar test."}
+{"type":"break"}
+{"type":"text","text":"The underlying hypothesis remains strictly causal follow-the-regularized-leader"}
+{"type":"field","key":"adaptation","space":" ","value":"the adapter used for bit `t` depends only on coder probabilities,"}
+{"type":"text","text":"head states, and truths from earlier bits in the same 512-coded-bit segment. A"}
+{"type":"text","text":"diagonal local Gauss-Newton accumulator determines scale. There is no tuned"}
+{"type":"text","text":"learning rate, PRNG, Gaussian generation, or coefficient blob. The candidate can"}
+{"type":"text","text":"still fail because the local tangent omits future recurrent effects and local"}
+{"type":"text","text":"statistics may not transfer even to the next coded bit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Coordinate and ordering"}
+{"type":"break"}
+{"type":"text","text":"The coordinate is the post-preprocessing coded-bit stream. For `u=t mod 512`:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"If `u=0`, clear only the episodic FTRL state before predicting the bit."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Construct the arm's adapter from events strictly earlier than `t`."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Run the ordinary bit-head recurrence and final probability path."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Supply exact integer probability `q_t` in `[1,65535]` to the range coder."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"After truth `y_t` is decoded, update the episodic gradient and curvature."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"After `u=511`, retain no episodic state into the next segment."}
+{"type":"break"}
+{"type":"text","text":"The native bit-head hidden/cell reset every 64 coded bits and every ordinary"}
+{"type":"text","text":"CMIX update call site remain unchanged. Override bits contribute no gradient;"}
+{"type":"text","text":"their normal head-state transition remains part of the synchronized trajectory."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Local tangent"}
+{"type":"break"}
+{"type":"text","text":"For each of the 32 bit-head cells, capture the adapted forward values `i_r`,"}
+{"type":"text","text":"`g_r`, `o_r`, `tanh(c_r)`, and output weight `wout_r`. The terminal-logit"}
+{"type":"text","text":"Jacobians, without the residual factor, are:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"dc_r  = wout_r * o_r * (1 - tanh(c_r)^2)"}
+{"type":"code","text":"J_i,r = dc_r * g_r * i_r * (1 - i_r)"}
+{"type":"code","text":"J_g,r = dc_r * i_r * (1 - g_r^2)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Coordinates 0..31 are `J_i`; coordinates 32..63 are `J_g`. Clamp every"}
+{"type":"text","text":"coordinate to `[-8,8]`, multiply by `2^20`, and convert by C++ truncation toward"}
+{"type":"text","text":"zero. This is explicitly a local straight-through tangent, not an exact"}
+{"type":"text","text":"derivative of discrete code length or full recurrent BPTT."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Rank-8 deterministic basis"}
+{"type":"break"}
+{"type":"text","text":"Define:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"H(row,c) = (-1)^popcount(row & c)"}
+{"type":"code","text":"B[j,c]   = H(j+1,c) / 8,  j=0..7, c=0..63"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For each event and rank coordinate, using signed integer division toward zero:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Jj_q20       = clip(sum_c H(j+1,c) * Jc_q20 / 8, -8*2^20, 8*2^20)"}
+{"type":"code","text":"residual_num = q_t - y_t*65536"}
+{"type":"code","text":"g_j         += residual_num * Jj_q20 / 65536"}
+{"type":"code","text":"pvar_q20     = q_t * (65536-q_t) / 4096"}
+{"type":"code","text":"Jj2_q20      = Jj_q20 * Jj_q20 / 2^20"}
+{"type":"code","text":"h_j         += pvar_q20 * Jj2_q20 / 2^20"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"All products and accumulators use checked signed 64-bit arithmetic. The scalar"}
+{"type":"text","text":"terminal-logit coordinate uses `J_q20=2^20` and the same equations."}
+{"type":"break"}
+{"type":"text","text":"Before the next prediction, with fixed regularizer `lambda_q20=2^20`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"theta_j_q20 = clip(-g_j * 2^20 / (h_j + lambda_q20), -2^18, 2^18)"}
+{"type":"code","text":"delta_c_q20 = clip(sum_j H(j+1,c) * theta_j_q20 / 8, -2^18, 2^18)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The logit correction is the identically normalized scalar `theta_l_q20`."}
+{"type":"text","text":"Corrections are exactly dyadic FP32 values and are injected into input/candidate"}
+{"type":"text","text":"preactivations before sigmoid/tanh and into the terminal logit before sigmoid,"}
+{"type":"text","text":"clipping, and integer probability quantization. Forget/output gates and every"}
+{"type":"text","text":"other model remain unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Matched arms"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"C  clean external source with PPM0 only"}
+{"type":"code","text":"P  instrumented parent, no collection or injection"}
+{"type":"code","text":"K  complete D gradient, curvature, reconstruction, logit, and receipt"}
+{"type":"code","text":"   bookkeeping, with zero gate or logit injection"}
+{"type":"code","text":"O  online FTRL terminal-logit correction only"}
+{"type":"code","text":"R  D analysis rows 1..8, orthogonal reconstruction rows 9..16, plus logit"}
+{"type":"code","text":"D  tied rows 1..8 analysis/reconstruction, plus logit"}
+{"type":"code","text":"S  D update with prior-bit residual paired to the current Jacobian, plus logit"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For S, the first residual in each segment is zero and the previous residual is"}
+{"type":"text","text":"updated only after the current event. This is decoder-visible and causal but"}
+{"type":"text","text":"deliberately breaks residual/Jacobian alignment."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Determinism and qualification"}
+{"type":"break"}
+{"type":"text","text":"The bound diagnostic is one thread with exact source, compiler, linker, flags,"}
+{"type":"text","text":"environment, binary, overlay, head-blob, and corpus hashes. Integer traversal"}
+{"type":"text","text":"order is rank-major then coordinate-major. FP32 Jacobian evaluation preserves"}
+{"type":"text","text":"the parent's bound AVX2/FMA semantics for the host-specific diagnostic. A"}
+{"type":"text","text":"portable scalar successor must freeze rounding, contraction, FTZ/DAZ, and prove"}
+{"type":"text","text":"integer-probability, state, payload, and archive identity."}
+{"type":"break"}
+{"type":"text","text":"Opening qualification requires actual arithmetic archives, exact bare decode,"}
+{"type":"text","text":"repeat byte identity, C=P payload identity, P=K probability/state/payload"}
+{"type":"text","text":"identity, synchronized encode/decode receipts, live controls, finite arithmetic,"}
+{"type":"text","text":"strict 9,765,625 KiB process-tree RSS, cleanup receipts, and incremental required"}
+{"type":"text","text":"program material no greater than 65,536 bytes."}
+{"type":"break"}
+{"type":"text","text":"Promotion remains:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"250KB diagnostic"}
+{"type":"code","text":"1MB calibration"}
+{"type":"code","text":"opening 10MB hard gate: at least 40,793 bytes gross payload gain;"}
+{"type":"code","text":"  package debt tracked separately"}
+{"type":"code","text":"two disjoint distant 10MB transfer gates"}
+{"type":"code","text":"100MB hard gate: at least 407,925 bytes net gain"}
+{"type":"code","text":"1GB only after explicit authorization"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"No savings from v3, v4, NNCP, preprocessing, or another probability trajectory"}
+{"type":"text","text":"may be added arithmetically. Any combination requires a new joint replay."}

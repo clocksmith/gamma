@@ -1,0 +1,51 @@
+{"type":"document","version":1,"sha256":"7d6fae497119134193a375e770205586ce46c499b6b93b57baed7b9e5d70bd58","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Qualified target manifest: BITS step 1 (Track B)"}
+{"type":"break"}
+{"type":"text","text":"Built on Jupiter (host 128) from source `2acbb6f57` through the repository"}
+{"type":"text","text":"sandbox (`verification_authority: repository-sandbox`), using the frozen plan"}
+{"type":"text","text":"([plan.json](plan.json), `plan_sha256` c951e1d5…), the reviewed requirements"}
+{"type":"text","text":"(`contracts/bits_step1_reviewed_requirements_v1.json`) and the frozen teacher"}
+{"type":"text","text":"prompt without recipes (`contracts/bits_step1_teacher_prompt_v1.md`, sha"}
+{"type":"text","text":"564bf6df…)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Teacher"}
+{"type":"break"}
+{"type":"text","text":"Jupiter's Claude CLI login had expired: `claude -p` exits 1 with \"Failed to"}
+{"type":"field","key":"authenticate","space":" ","value":"OAuth session expired and could not be refreshed\" in its stdout"}
+{"type":"text","text":"JSON envelope and an empty stderr (the teacher now reports the envelope's"}
+{"type":"text","text":"error, `6f5cb8712`). As authorized for that case, the frozen Opus 5.5 teacher ran"}
+{"type":"text","text":"on Mars (CLI 2.1.322) over the 143 development_fit public inputs not blocked by"}
+{"type":"text","text":"review, one call per problem, no retries or feedback. Each record is bound to"}
+{"type":"text","text":"the SHA-256 of its exact public input, the plan and the prompt; the Jupiter"}
+{"type":"text","text":"build replays a record only when the dataset adapter reproduces that input."}
+{"type":"field","key":"Teacher outputs","space":" ","value":"sha256 `8da3bea0…` (kept outside the repository with the other"}
+{"type":"text","text":"problem-text artifacts)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Result ([target-build/summary.json](target-build/summary.json), [target-build/contract.json](target-build/contract.json))"}
+{"type":"break"}
+{"type":"columns","cells":[" development_fit rows "," Count "]}
+{"type":"alignment","cells":["---","---"]}
+{"type":"row","cells":[" Qualified (public, independent, reviewed boundary and declared probe all passed; training-eligible) "," **61** "]}
+{"type":"row","cells":[" Teacher abstained (representation) "," 55 "]}
+{"type":"row","cells":[" Rejected after a proposal (construction): independent / public / declared probe "," 21 / 4 / 2 "]}
+{"type":"row","cells":[" Blocked by reviewed requirements (lcd:704, lcd:1042) "," 2 "]}
+{"type":"break"}
+{"type":"field","key":"Held out and never opened by the build","space":" ","value":"76 heldout_family, 11"}
+{"type":"text","text":"heldout_combination; 2 excluded_existing. `pairs.jsonl` (61 pairs, sha256"}
+{"type":"text","text":"`9000b57d…`) stays on Jupiter because it contains problem statements."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Expressibility ([expressibility.json](expressibility.json), from [expressibility.py](expressibility.py))"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Representation failures:** teacher abstentions by stated reason (keyword"}
+{"type":"text","text":"  groups; a reason can fall in several): strings or text 43, trees or linked"}
+{"type":"text","text":"  lists 6, nested or 2-D lists 4, division or modulo 1, floats 1, other 1."}
+{"type":"text","text":"  Base-v2 has no string, tree, float or division support; these stay in the"}
+{"type":"text","text":"  denominator. Alternative-valid-output contracts (lcd:1042) need a separately"}
+{"type":"text","text":"  versioned contract."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Construction failures:** 27 proposals the language could express but that"}
+{"type":"text","text":"  failed qualification, 21 of them after passing every public example"}
+{"type":"text","text":"  (independent tests caught them)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Qualified programs (61):** all use `var`/`set` and `for`; 59 branch; maps"}
+{"type":"text","text":"  in 36, heaps in 11, queues in 2; no recipe appears (none was offered)."}
+{"type":"break"}
+{"type":"text","text":"Qualification is finite tests plus reviewed boundary cases, not a proof."}

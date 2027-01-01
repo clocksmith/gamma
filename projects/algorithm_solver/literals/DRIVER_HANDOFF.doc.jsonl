@@ -1,0 +1,78 @@
+{"type":"document","version":1,"sha256":"56fa0faa8be95c269a0a62734099acc9273ca58f6498f590741132b0bf03589e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Driver handoff, 2026-10-22: Mars session to Jupiter"}
+{"type":"break"}
+{"type":"text","text":"The owner is moving the literal-composition work to a session that runs on Jupiter"}
+{"type":"text","text":"(x@128, `/home/x/deco`), so compute, the private ledger and the experiments are local"}
+{"type":"text","text":"instead of proxied over SSH from Mars. This page is the starting point for that session."}
+{"type":"text","text":"Read it with [MILESTONES.md](MILESTONES.md), [RESEARCH_LOOP.md](RESEARCH_LOOP.md) and"}
+{"type":"text","text":"[BITS_PROMOTION.md](BITS_PROMOTION.md). Repo rules in `AGENTS.md`/`CLAUDE.md` apply."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Owner decisions (2026-10-22)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**M1 admission plan approved.** Prepare and execute the path to the frozen 500-problem"}
+{"type":"text","text":"   population:"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"list the 363 metadata-eligible JavaScript problems (ledger revision 1810, sha256"}
+{"type":"text","text":"     `7a1cdcc6...`; see [admission-inventory.json](scale150-v1/evidence/admission-inventory.json))"}
+{"type":"text","text":"     with what each still needs to qualify;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"admit the up-to-213 candidates beyond the current 150 as they pass the normal"}
+{"type":"text","text":"     source, receipt and contract checks;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"plan the remaining gap to 500 with newly written solutions qualified the same way;"}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"freeze the 500-problem population before any M1 qualification measurement."}
+{"type":"text","text":"   The protected 66-problem reservation stays closed. No threshold changes."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Source-rewriting experiment approved** on the 150 development problems first"}
+{"type":"text","text":"   (M1 allows offline source rewriting): rewrite qualified sources toward one shared"}
+{"type":"text","text":"   style so a 256-entry vocabulary covers most text in large pieces; every rewrite is"}
+{"type":"text","text":"   re-tested, and the experiment is frozen before results."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Then vocabulary search at scale** with the methods that produced joint80 8-bit v2"}
+{"type":"text","text":"   (hybrid shortlist, exact polish, seeded iterated local search), on Jupiter."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Add a held-out measure:** fit on the admitted set and report a held-out slice, so a"}
+{"type":"text","text":"   vocabulary is not only tuned to the programs it is scored on."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Use Jupiter for heavy compute** (32 cores, 122 GB). System python3 lacks scipy: use"}
+{"type":"text","text":"   a pinned venv. Run experiments in a separate clone (for example"}
+{"type":"text","text":"   `/home/x/deco-scratch/`) when the shared checkout has untracked outputs."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Standing BITS directive: publish only results that beat the live profile of the same"}
+{"type":"text","text":"   slot under BITS_PROMOTION.md, as 6/7/8-bit literal or readable profiles; retire"}
+{"type":"text","text":"   superseded ones from the picker (keep them loadable for replay). Report a promotion"}
+{"type":"text","text":"   as an improved representation of the same qualified programs with its per-problem"}
+{"type":"text","text":"   distribution, not broader coverage or autonomous solving. Whole-function entries are"}
+{"type":"text","text":"   the separate macro category. Keep negative results."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Current state"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Live BITS (256one `f31a4ba`, deployed and live-verified):** JavaScript 80 compact"}
+{"type":"text","text":"  7-bit `bits-literal-joint80-7-v2` 9,910 selections; 8-bit `bits-literal-joint80-8-v2`"}
+{"type":"text","text":"  6,161. The picker offers five named vocabularies; hidden and superseded profiles stay"}
+{"type":"text","text":"  replayable. Legacy shared7 sits in a labeled legacy section."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**M1 distance (80 problems, live 8-bit):** median 61 and p95 167 selections against"}
+{"type":"text","text":"  32 and 96; 52% single-character selections against 10%; source median 195 bytes,"}
+{"type":"text","text":"  about 3 bytes per selection. Scale150: 12,337 selections, median 74, p95 198, 58%."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**matched80-v3** finished: 8-bit promoted; 7-bit 9,784 not promoted; readable units"}
+{"type":"text","text":"  recorded on their own scorecard."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**sixbit-v1** verdicts from the frozen Mars run are committed (`c914c5a3a`,"}
+{"type":"text","text":"  [RESULTS.md](sixbit-v1/RESULTS.md)): 64 entries cannot cover the 80 (certified minima"}
+{"type":"text","text":"  92 witnessed, 79 any-substring); at most 64 of 80 fit; the escape codec needs at least"}
+{"type":"text","text":"  75,925 presses for primitive dictionaries. No six-bit slot opens. `6035206e1` was an"}
+{"type":"text","text":"  incomplete third-party snapshot, completed by `5b176bb6b`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Your first pickup:** the six-bit Jupiter compute supplement is still running"}
+{"type":"text","text":"  detached (PID 1985600, started 10:19 EDT, worst case about 6 h for A/C jobs and 10 h"}
+{"type":"text","text":"  for B). Follow [sixbit-v1/JUPITER_HANDOFF.md](sixbit-v1/JUPITER_HANDOFF.md) to check"}
+{"type":"text","text":"  completion, verify with `verify_amended.py`, copy `run-jupiter-v1` into the shared"}
+{"type":"text","text":"  checkout, commit, and update RESULTS.md and BITS_PROMOTION.md."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Open item:** 256one `public/labs/two-button/macro-entries.js` flags only definitions"}
+{"type":"text","text":"  that close inside an entry; near-whole-program entries that stop before the final"}
+{"type":"text","text":"  brace pass as primitive. Tighten it before trusting macro labels on any-substring"}
+{"type":"text","text":"  experiments (live joint80 profiles are unaffected: entries are at most 27 bytes)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Working rules learned here"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Commit directly to `main`, explicit paths only, `git pull --rebase` before push. Do not"}
+{"type":"text","text":"  run a blanket rdpush while another session owns uncommitted work."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"BITS changes: bump the `composition-vN` cache version everywhere"}
+{"type":"text","text":"  (`cache-version.json`), deploy with `firebase deploy --only hosting --project one256`"}
+{"type":"text","text":"  from a clean checkout equal to `origin/main`, then run 256one"}
+{"type":"text","text":"  `scripts/verify-live-deploy.mjs <from> <to>` and keep the receipt in"}
+{"type":"text","text":"  [bits-deploy-receipts](bits-deploy-receipts/)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"256one browser suite: on clean main 2026-10-22, 85 tests failed from a stale UI; the"}
+{"type":"text","text":"  literal, guidance and catalog specs are rewritten, leaving 66 known failures. Use a"}
+{"type":"text","text":"  separate Playwright config on a non-5050 port; compare against that failure list."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Miles SSH is broken until the owner restores its sshd config at the machine."}

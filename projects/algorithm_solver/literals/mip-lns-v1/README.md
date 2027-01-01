@@ -2,7 +2,7 @@
 
 ## Provenance
 
-- **Design:** [FREEZE.md](FREEZE.md) (`825400377`) plus pre-launch [amendment 1](AMENDMENT-1.md)
+- **Design:** [FREEZE.md](FREEZE.doc.jsonl) (`825400377`) plus pre-launch [amendment 1](AMENDMENT-1.doc.jsonl)
   (`2aff1872e`: full-capacity repairs, solver-objective checks, live receipts). Codex reviewed and
   approved both (gamma-team LOG 19:03Z and 19:04Z).
 - **Run:** one launch, two width processes pinned to cores 28–29 and 30–31, both exited 0.

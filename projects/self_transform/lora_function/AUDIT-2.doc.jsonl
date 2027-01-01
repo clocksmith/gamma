@@ -1,0 +1,31 @@
+{"type":"document","version":1,"sha256":"e1a77e4e89d4dd2f653e284507190a152d3cfbf6bc57cf3efbee8006bccb790b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Second regime audit for G4: small LoRAs that do at once what stock already can"}
+{"type":"break"}
+{"type":"text","text":"**Stop training or testing LoRAs that replace a thought or a few solved examples.** SQL, odd-one-out and verse have all missed since the [first audit](AUDIT.md). The next G4 test must teach something the model doesn't know."}
+{"type":"break"}
+{"type":"columns","cells":[" Skill "," The LoRA "," Stock's best rival "," What beat it "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," --- "]}
+{"type":"row","cells":[" [Characters, #4](AUDIT.md) "," 61 of 240 "," 199 "," A thought "]}
+{"type":"row","cells":[" [Ledgers, #7](AUDIT.md) "," 30 of 40 "," 40 "," A thought "]}
+{"type":"row","cells":[" [State tracking, #3](state/examples/RESULT.md) "," its file saves steps "," 89% of that saving "," Three solved examples "]}
+{"type":"row","cells":[" [SQL, for skill](quick/sql/RESULT2.md) "," 109 of 128 "," 104 "," Three looked-up examples, too close to call "]}
+{"type":"row","cells":[" [SQL, for cost](quick/sql/cost/RESULT.md) "," 52 of 64 "," 52 "," Three fixed examples at the same price "]}
+{"type":"row","cells":[" [Odd-one-out](../odd_one_out/lora/RESULT.md), trained here "," 204 of 236 "," 219 "," A thought "]}
+{"type":"row","cells":[" [Rhyming verse](../verse/lora/RESULT.md), trained here "," 2 of 24 "," 14 of 23 "," A thought "]}
+{"type":"row","cells":[" [Shader repair](../wgsl/prompts/RESULT.md), not trained "," "," 59 of 64 "," A thought, and solved repairs came within the rule's 8 "]}
+{"type":"row","cells":[" [A shop's rulebook](../house_rules/RESULT.md), trained here after this audit "," 9 of 32 "," 31 "," A thought. A program got 29 "]}
+{"type":"break"}
+{"type":"text","text":"**The pattern.** In every row but the last, stock already had the knowledge. It needed a thought or a pattern to follow. A prompt gives the pattern almost for free. A small LoRA didn't replace the thought in one step. In the last row the rules were newly invented, and that changed nothing: the prompt carried them, and the work was still in the thought."}
+{"type":"break"}
+{"type":"text","text":"**What the misses don't show.** They say nothing about larger adapters, longer training or training on whole thoughts. Several sets are small, and some rivals won by a few answers."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What a next target needs"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Knowledge that stock lacks**, so a thought alone can't supply it."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Too much of it to fit a few solved cases**, so that the prompt must carry the whole text."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Answers that code can mark**, and training cases without limit."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**All cheap rivals first**, at once and on the same questions: the full text, a short text, both with solved cases, and code that does the work once the model has read the message."}
+{"type":"break"}
+{"type":"text","text":"[A shop's rulebook](../house_rules/PLAN.md) is the first target of this kind. Its own first step can close it: if any prompt gets 30 of 32 at once, no LoRA is trained. [None did](../house_rules/RESULT.md): the best got 13."}
+{"type":"break"}
+{"type":"text","text":"**It missed too, on 2026-12-27.** Its LoRA got 9 of 32 at once, without the rules in its prompt. Stock with the short rules and a thought got 31, and a program that Inkling only feeds the facts got 29. G4 in its present form has no target left that we know of. So the goal itself goes to the owner, not another LoRA."}

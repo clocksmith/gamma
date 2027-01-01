@@ -1,0 +1,203 @@
+{"type":"document","version":1,"sha256":"911b82979b7ba37b98b4e9aa324d91e428bf7f60c156101726439df9812f5eb7","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Endpoint428 CPU and thread eligibility contract"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`endpoint428_gate_dot_fuse_output_update_loop_v1`"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen zero-credit preflight; no timing or eligibility verdict"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Purpose"}
+{"type":"break"}
+{"type":"text","text":"Before any clean runtime replay, mechanically determine whether the exact"}
+{"type":"text","text":"endpoint428 process and thread topology is permitted by the authoritative"}
+{"type":"text","text":"Hutter Prize rules. Existing receipts bind archive, package, roundtrip, and"}
+{"type":"text","text":"memory facts, but they do not bind runnable threads, affinity, OpenMP state,"}
+{"type":"text","text":"host calibration, or the rule interpretation needed for an eligibility claim."}
+{"type":"break"}
+{"type":"text","text":"This contract can emit one scientific decision:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"REJECT"}
+{"type":"code","text":"AUTHORIZE_CLEAN_10M_RUNTIME_SCREEN"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Missing or malformed evidence emits `MALFORMED_EVIDENCE` with nonzero process"}
+{"type":"text","text":"status and no scientific verdict. No disposition changes archive score,"}
+{"type":"text","text":"forecast credit, or full-1G status."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen source identity"}
+{"type":"break"}
+{"type":"text","text":"The preflight must reconstruct the counted minified source package and verify"}
+{"type":"text","text":"these exact identities before inspecting topology:"}
+{"type":"break"}
+{"type":"columns","cells":[" Artifact "," SHA-256 "]}
+{"type":"alignment","cells":["---","---"]}
+{"type":"row","cells":[" Minified source package "," `b6fe6b09d6adbd8a287a08d284ca1f439ba72ff007b4d40c66bf7647a54a5d43` "]}
+{"type":"row","cells":[" Backend "," `d1066630f0d58894e69bd84519ec7d0f608b9e2fce67ab9ebedde65c58eca194` "]}
+{"type":"row","cells":[" Wrapper "," `37ee8cd73ade9845b1afcb39f3bbd9358956c3ff9aea3b69328da7441ee32361` "]}
+{"type":"row","cells":[" Makefile "," `9ab300f6b369e5ca1f067fb07a0abe08d95bc2a3332b3fefb791b201a2520d8b` "]}
+{"type":"row","cells":[" `src/mixer/lstm-layer.cpp` "," `7b9d4fed31a1a6108046e158c27fbb7e9ea18f377b1e7534c98081d1881da489` "]}
+{"type":"row","cells":[" `src/mixer/lstm.cpp` "," `0a5739a001fd651ec5a26a7f0e61e79e1e401e84bcc00c4e0b8fa4e69e87f10e` "]}
+{"type":"row","cells":[" `src/fx2lite/endpoint428.cpp` "," `e9c7f7c3ac7c2ec2c220167b679a6752c3f43c632d7d0c523196cc46eed5f40b` "]}
+{"type":"row","cells":[" `src/predictor.cpp` "," `016611062493552e90f4fa22c7b6d037ef3dbdf9ac76ad882f9c2f2b193e8e4d` "]}
+{"type":"row","cells":[" `wrapper.c` source "," `ce2722c05032991b0102a03b8bcb60b4af2d8b8c81ac18c59260b31c76c89b81` "]}
+{"type":"break"}
+{"type":"text","text":"The original and minified source trees must be code-identical after the frozen"}
+{"type":"text","text":"comment-removal transformation. A different source topology is a new child,"}
+{"type":"text","text":"not endpoint428 eligibility evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Static concurrency inventory"}
+{"type":"break"}
+{"type":"text","text":"The exact source contains all of the following:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"OpenMP compilation and static `libgomp` linkage through `-fopenmp` and"}
+{"type":"text","text":"  `-lgomp`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Hard-coded `num_threads(3)` regions in `LstmLayer::ForwardPass`,"}
+{"type":"text","text":"  `LstmLayer::BackwardPass`, `Lstm::Perceive`, and `Lstm::Predict`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A persistent `std::thread` running `Endpoint::RunWorker`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`Predictor::Perceive` releases that FX2 worker before compact-CMIX update so"}
+{"type":"text","text":"  the paths can overlap."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The wrapper forks the codec child and waits in the parent."}
+{"type":"break"}
+{"type":"text","text":"Static inspection therefore permits a three-thread OpenMP team to overlap the"}
+{"type":"text","text":"FX2 worker, while the wrapper parent normally waits. This is an inventory, not"}
+{"type":"text","text":"a legality conclusion. Observed live and runnable maxima must be measured."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authoritative rule binding"}
+{"type":"break"}
+{"type":"text","text":"The preflight receipt must store, rather than infer:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"rule authority URL"}
+{"type":"code","text":"retrieval UTC timestamp"}
+{"type":"code","text":"content SHA-256 or immutable snapshot"}
+{"type":"code","text":"quoted section locator"}
+{"type":"code","text":"adopted processor/core/thread interpretation"}
+{"type":"code","text":"reviewer or verification method"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The adopted interpretation must explicitly decide whether the source topology"}
+{"type":"text","text":"above is permitted. Missing, ambiguous, or internally inconsistent rule"}
+{"type":"text","text":"evidence yields `MALFORMED_EVIDENCE`; it cannot be replaced by a benchmark"}
+{"type":"text","text":"convention or an assumption about idle threads."}
+{"type":"break"}
+{"type":"text","text":"A 2026-08-02 read-only audit initially identified an apparent wording boundary:"}
+{"type":"text","text":"the prize homepage and FAQ use single-core language, while the detailed timing"}
+{"type":"text","text":"page presents both one-core and multicore reference calibration values. The"}
+{"type":"text","text":"current official pages resolve the broad interpretation. The homepage requires"}
+{"type":"text","text":"execution using a single CPU core, and the FAQ explains that a `C`-core"}
+{"type":"text","text":"algorithm does not receive a `100/C` wall-clock allowance. The multicore"}
+{"type":"text","text":"Geekbench values in the detailed rules describe available test machines; they"}
+{"type":"text","text":"do not authorize multicore execution. Use the one-core Geekbench score for the"}
+{"type":"text","text":"time inequality."}
+{"type":"break"}
+{"type":"text","text":"The exact retrieved page identities are:"}
+{"type":"break"}
+{"type":"columns","cells":[" Page "," Retrieved UTC "," Bytes "," SHA-256 "," Last-Modified "]}
+{"type":"alignment","cells":["---","---","---:","---","---"]}
+{"type":"row","cells":[" `https://www.hutter1.net/prize/` "," `2026-08-02T19:59:48Z` "," `48,606` "," `065186dc3e6ef61f295aa30873c142bd6e4a2f6f310cfbd1d28ec09cbc6cbff7` "," `2025-05-30T14:08:29Z` "]}
+{"type":"row","cells":[" `https://www.hutter1.net/prize/hrules.htm` "," `2026-08-02T19:59:49Z` "," `15,907` "," `e55d9f96b227e61ec0996adaf36304185d74db8c17093b403bb325240b2dc163` "," `2024-10-09T19:15:29Z` "]}
+{"type":"row","cells":[" `https://www.hutter1.net/prize/hfaq.htm` "," `2026-08-02T19:59:50Z` "," `96,252` "," `9233864b9ab2ce7b75ca2092416b518b196fcd498ab4e70e8c8f20b1bc42f52b` "," `2025-05-30T14:08:29Z` "]}
+{"type":"break"}
+{"type":"text","text":"The controlling locators are homepage `The Task` restriction, detailed-rules"}
+{"type":"text","text":"`Rules` resource paragraph, and FAQ `Why do you restrict to a single CPU core"}
+{"type":"text","text":"and exclude GPUs?`. The verification method is literal cross-page consistency:"}
+{"type":"text","text":"the specific single-core statements control the test-machine inventory."}
+{"type":"break"}
+{"type":"text","text":"One narrower policy question remains unresolved without committee confirmation:"}
+{"type":"text","text":"whether several software threads time-sharing one allowed logical CPU count as"}
+{"type":"text","text":"single-core execution. Therefore the current unconfined endpoint428 topology"}
+{"type":"text","text":"must not be called eligible, and the affinity preflight below may establish"}
+{"type":"text","text":"observed one-logical-CPU use but cannot by itself establish final prize"}
+{"type":"text","text":"eligibility. The live authoritative pages are:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"https://www.hutter1.net/prize/"}
+{"type":"code","text":"https://www.hutter1.net/prize/hrules.htm"}
+{"type":"code","text":"https://www.hutter1.net/prize/hfaq.htm"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Bounded external-policy preflight"}
+{"type":"break"}
+{"type":"text","text":"One source- and archive-neutral topology check remains unmeasured: run the"}
+{"type":"text","text":"exact binary under verifier-imposed single-logical-CPU affinity, optionally"}
+{"type":"text","text":"with `OMP_THREAD_LIMIT=1`, and collect the full observed topology required"}
+{"type":"text","text":"below. `OMP_NUM_THREADS=1` alone is insufficient because the source contains"}
+{"type":"text","text":"hard-coded `num_threads(3)` clauses."}
+{"type":"break"}
+{"type":"text","text":"This preflight can answer only whether the exact archive remains unchanged and"}
+{"type":"text","text":"whether every runnable thread is confined to one logical CPU. Committee"}
+{"type":"text","text":"confirmation or an explicitly adopted submission-time interpretation is still"}
+{"type":"text","text":"required to decide whether multiple time-sharing software threads satisfy the"}
+{"type":"text","text":"single-core rule. If the entrant must supply affinity or environment text,"}
+{"type":"text","text":"count every required command-line byte under the rule snapshot. Do not assume"}
+{"type":"text","text":"that verifier-imposed policy is a free archive dependency."}
+{"type":"break"}
+{"type":"text","text":"The preflight is not a runtime rescue and is not authorized while the score"}
+{"type":"text","text":"target is missed or another heavy job holds the lock. Existing active/passive,"}
+{"type":"text","text":"worker-count, spin-count, serial, persistent, and BPTT evidence leaves only"}
+{"type":"text","text":"`13.963%` optimistic exact-source leverage against the repository's prior"}
+{"type":"text","text":"`83.093%` runtime-reduction screen. The exact 10M timing receipt is contaminated"}
+{"type":"text","text":"by competing CPU work, so there is no clean official runtime rejection; the"}
+{"type":"text","text":"planning conclusion is nevertheless model-work removal or replacement, not an"}
+{"type":"text","text":"environment sweep."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Required observed topology"}
+{"type":"break"}
+{"type":"text","text":"For both compression and decompression, record:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"exact command and environment"}
+{"type":"code","text":"wrapper PID and codec child PID"}
+{"type":"code","text":"descendant process tree over time"}
+{"type":"code","text":"allowed CPU affinity for every process"}
+{"type":"code","text":"physical cores and logical CPUs in that affinity"}
+{"type":"code","text":"OpenMP runtime and linked-library identity"}
+{"type":"code","text":"OMP_NUM_THREADS, OMP_DYNAMIC, OMP_NESTED, OMP_PROC_BIND, OMP_PLACES"}
+{"type":"code","text":"maximum live threads per process and process tree"}
+{"type":"code","text":"maximum simultaneously runnable threads per process and process tree"}
+{"type":"code","text":"per-thread CPU time and total process-tree CPU time"}
+{"type":"code","text":"CPU model, topology, governor, and frequency policy"}
+{"type":"code","text":"GPU and network absence"}
+{"type":"code","text":"competing-process audit"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Sampling must cover startup, preprocessing, steady compression or"}
+{"type":"text","text":"decompression, recurrent retraining, flush, and teardown. Enumerating only"}
+{"type":"text","text":"process RSS is insufficient; the collector must sample `/proc/<pid>/task`,"}
+{"type":"text","text":"thread state, affinity, and CPU counters for every descendant."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reference calibration and clean 10M screen"}
+{"type":"break"}
+{"type":"text","text":"The later timing receipt must bind the exact Geekbench5 version, command,"}
+{"type":"text","text":"result, and host score `T`. It then runs independent compression and"}
+{"type":"text","text":"decompression on the exact canonical 10M archive identity:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"archive bytes   1,634,500"}
+{"type":"code","text":"archive SHA-256 93d7f5cb69ecad5457078ff9de34a63d8b0a8dcf21cc0fa9e20df895e13b1880"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Each direction independently must satisfy:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"elapsed_10m_seconds < 2,520,000 / T"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The receipt also binds exact raw roundtrip, deterministic re-encode, decimal"}
+{"type":"text","text":"10GB process-tree RSS, temporary disk, counted package, no GPU, no network, and"}
+{"type":"text","text":"clean-host evidence. Passing 10M authorizes only one full-1G resource proof."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Mechanical decision"}
+{"type":"break"}
+{"type":"text","text":"Return `MALFORMED_EVIDENCE` with nonzero process status when any source hash or"}
+{"type":"text","text":"required receipt field is absent or inconsistent. Return `REJECT` with process"}
+{"type":"text","text":"status zero only when complete evidence establishes that the frozen source"}
+{"type":"text","text":"topology violates the adopted authoritative concurrency condition. A valid"}
+{"type":"text","text":"rejection must not trigger a thread-count, affinity, compiler, or environment"}
+{"type":"text","text":"rescue sweep under the endpoint428 identity."}
+{"type":"break"}
+{"type":"text","text":"Return `AUTHORIZE_CLEAN_10M_RUNTIME_SCREEN` only when the exact topology is"}
+{"type":"text","text":"fully observed and explicitly permitted by the frozen authoritative rule"}
+{"type":"text","text":"interpretation. Do not run that screen while another heavy gate owns the lock"}
+{"type":"text","text":"or while endpoint428 remains above the score target without a target-bearing"}
+{"type":"text","text":"child."}

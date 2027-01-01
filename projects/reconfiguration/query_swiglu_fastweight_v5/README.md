@@ -4,7 +4,7 @@ Status: closed before lock on 2026-11-19. A diagnostic run declared in advance f
 classifier on the model's own activations beats the adapter by 6.9 points with the table removed
 (96.6% against 89.7% over 48 development tables), and a cached prompt matches the adapter's speed. By the
 owner's rule fixed before the run, the practical claim for the adapter as built is closed; see
-[RESULTS.md](RESULTS.md). Nothing was locked or confirmed: every number comes from the `dev` task split.
+[RESULTS.md](RESULTS.doc.jsonl). Nothing was locked or confirmed: every number comes from the `dev` task split.
 
 Follow-up the same evening, at the owner's direction: on recorded activations, a last-layer adapter
 compiled from the readout reaches 94.4% with the table removed in an exact offline simulation, against 87.6%
@@ -58,7 +58,7 @@ single-token answers where a constant guess scores 16. v5's tasks are ones the b
 
 The first three rows of that table are what matter. The last four (choosing the layer and ridge
 per table, and the self-check) were tried and made things worse; the adapter that works is the
-fixed one on the top two layers. Details and numbers are in [RESULTS.md](RESULTS.md).
+fixed one on the top two layers. Details and numbers are in [RESULTS.md](RESULTS.doc.jsonl).
 
 ## Files
 
@@ -106,7 +106,7 @@ python design_power_v5.py RECEIPT_DIR OUT.json   # needs numpy
 python3 -I gate_v5.py RECEIPT.json [...]  # the gate, per model
 ```
 
-Results are in [RESULTS.md](RESULTS.md).
+Results are in [RESULTS.md](RESULTS.doc.jsonl).
 
 ### Batched readout compilation on a local CPU
 
@@ -144,7 +144,7 @@ In the Doppler runner, `B1_WITH_FIRST_TOKEN_CONTROL=1` adds `ra_first_bare` and
 `kv_first_ctx` on development tables. Enable `B1_WITH_READOUT_ADAPTER=1`,
 `B1_WITH_CONTROLS=1` and `B1_WITH_KV_SNAPSHOT=1` alongside it. Compare each extra
 arm with `ra_bare` or `kv_ctx` on the same questions. A GPU run still needs the
-normal resource check. CPU evidence for the decoder rule is in [RESULTS.md](RESULTS.md).
+normal resource check. CPU evidence for the decoder rule is in [RESULTS.md](RESULTS.doc.jsonl).
 
 ### MiniCPM4 0.5B transfer
 

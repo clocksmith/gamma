@@ -1,0 +1,43 @@
+{"type":"document","version":1,"sha256":"06757d9f7a8fb25a602f769f512db6d1e23b37c3b82c4d4d8e608f008633ecd0","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CMIX Disk-Scratch Correction"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence requiring correction"}
+{"type":"break"}
+{"type":"text","text":"The active source-built Arm B uses a working directory under `/dev/shm`, whose"}
+{"type":"text","text":"filesystem is `tmpfs`. A live snapshot found 13,416,424 KiB allocated in that"}
+{"type":"text","text":"directory, 8,468,088 KiB anonymous process PSS, and 1,159,472 KiB mapped shmem."}
+{"type":"text","text":"Mapped shmem is part of the tmpfs allocation and is not added twice. Process RSS"}
+{"type":"text","text":"alone therefore cannot establish the prize memory boundary. Arm B remains useful"}
+{"type":"text","text":"for terminal roundtrip and A/B identity evidence but is resource-noncompliant."}
+{"type":"break"}
+{"type":"text","text":"The sealed PPM0 policy is probability-neutral in intent, but dropping mappings"}
+{"type":"text","text":"does not turn tmpfs backing into disk. Running PPM0 on `/dev/shm` would not prove"}
+{"type":"text","text":"the required memory boundary."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Correction-only successor"}
+{"type":"break"}
+{"type":"text","text":"The disk runner layer forces all inherited source/build/encode/decode temporary"}
+{"type":"text","text":"directories, Python temporary streams, and child `TMPDIR` onto the receipt-bound"}
+{"type":"text","text":"root selected by `GAMMA_ENWIK9_DISK_SCRATCH`, defaulting to"}
+{"type":"text","text":"`/home/x/enwiki9-scratch`. Before any build it parses `/proc/self/mountinfo` and"}
+{"type":"text","text":"rejects `tmpfs` and `ramfs`. The result receipt binds the resolved root, mount"}
+{"type":"text","text":"point, source, filesystem, mount options, and pre-run available bytes."}
+{"type":"break"}
+{"type":"text","text":"This changes no corpus byte, source revision, compression parameter, model,"}
+{"type":"text","text":"probability, archive contract, package boundary, or score. It has zero Gamma"}
+{"type":"text","text":"compression credit. The correction must prove:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"disk-backed scratch filesystem"}
+{"type":"code","text":"allocated scratch <= 100,000,000,000 bytes"}
+{"type":"code","text":"process-tree RSS <= 9,765,625 KiB"}
+{"type":"code","text":"exact payload identity against the matched clean control"}
+{"type":"code","text":"exact bare decode and canonical inverse"}
+{"type":"code","text":"complete scratch-before and scratch-after-cleanup receipts"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The first authorized diagnostic after Arm B audit is"}
+{"type":"text","text":"`cmix_obias_ppm_always_purge_250k_disk_q0_v2`. The midpoint v3 algorithm is"}
+{"type":"text","text":"replayed only through the separately versioned disk runner"}
+{"type":"text","text":"`cmix_obias_bithead_delta_midas512_disk_q0_v5`; the sealed v3 overlay is not"}
+{"type":"text","text":"mutated."}

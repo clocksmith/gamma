@@ -68,7 +68,7 @@ composition. A win does not require a selector that learns to improve itself.
 
 ## Results
 
-Two frozen trajectory edits passed the [original decision rule](../inkling_warp_v1/confirm_gate.md)
+Two frozen trajectory edits passed the [original decision rule](../inkling_warp_v1/confirm_gate.doc.jsonl)
 on fresh, separately authored records. Their combined exact count rose from
 9/48 for unedited Inkling to 30/48. The reference LoRAs scored 25/48.
 Both samples ask for the same kind of byte range. The [earlier changed-prompt
@@ -99,7 +99,7 @@ This is scoped evidence for formatting on the specified prompts. It does
 not establish a better arithmetic model, general superiority, a second
 distinct skill or an improving proposer. No Rung 3 or Rung 4 claim.
 
-[Protocol](PROTOCOL.md) · [Freeze](FREEZE.sha256) · [Scores and paired IDs](fresh/score.json) · [All predictions](fresh/predictions.jsonl)
+[Protocol](PROTOCOL.doc.jsonl) · [Freeze](FREEZE.sha256) · [Scores and paired IDs](fresh/score.json) · [All predictions](fresh/predictions.jsonl)
 
 The independent author generated two balanced synthetic samples under the
 original system message and compact JSON field order. Real tensor names and
@@ -113,7 +113,7 @@ was $0.
 
 ## Does the input key matter?
 
-The [CPU diagnostic](MATCHED.md) kept all twelve output contrasts fixed.
+The [CPU diagnostic](MATCHED.doc.jsonl) kept all twelve output contrasts fixed.
 On four archived query records excluded from fitting, the one-layer anchor
 reduced token loss from 0.24488 to 0.12195 at a support-selected step of
 0.25. The best of 64 random-key controls reached 0.12999 and their median
@@ -131,7 +131,7 @@ CPU and GPU shared a host. Timings are descriptive only.
 ## Can the edit undo itself?
 
 Yes, on the row-scaled integer representation, with significant cost.
-The [IQ02 test](INVERSE.md) used the 505 and 479 byte packets on actual
+The [IQ02 test](INVERSE.doc.jsonl) used the 505 and 479 byte packets on actual
 Inkling attention output weights in layers 22 and 23. Each packet adds
 31 bytes to IT01 to bind the choices that depend on later logits.
 Recomputing each layer's input from its unchanged or restored prefix
@@ -164,7 +164,7 @@ their direction and matrix hashes in the completed run.
 
 ## What changed when we rewrote the request?
 
-[Paired diagnostic](DIAG.md) · [Full responses](diagnose.jsonl) · [Checks](diagnose-summary.json)
+[Paired diagnostic](DIAG.doc.jsonl) · [Full responses](diagnose.jsonl) · [Checks](diagnose-summary.json)
 
 Four underlying records with a single tensor size were each presented four
 ways. Compare columns within rows. Every cell has just four answers. The
@@ -204,7 +204,7 @@ establishing a general mechanism of retention loss.
 
 ### Removing the closing terms worked better than projection here
 
-The [protection experiment](PROTECT.md) compared the two interventions
+The [protection experiment](PROTECT.doc.jsonl) compared the two interventions
 directly on 52 generations. All arms kept the same seven of eight correct
 archived arithmetic controls. These are separate from the eight new
 controls above. Both interventions removed the extra quote on the known
@@ -230,5 +230,5 @@ search, including the full cost of setup, switching and unrelated errors.
 The current work neither establishes that advantage nor justifies a
 self-improvement experiment.
 
-[Reproduce locally](REPLAY.md) with `bash verify.sh`. The verified
+[Reproduce locally](REPLAY.doc.jsonl) with `bash verify.sh`. The verified
 Self-Transform v1 paper is unchanged.

@@ -1,0 +1,38 @@
+{"type":"document","version":1,"sha256":"db9d619909e0aa9468d2fb2c84a22b878ecc2ed343edf6b17383d65d1444e9b2","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Research Register Archive - part 032"}
+{"type":"break"}
+{"type":"text","text":"[Current register](../../research_register.md) | [Register index](../README.md) | [Archive index](README.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-09-05 - Native MIDAS coder and causal scheduler pass synthetic checks"}
+{"type":"break"}
+{"type":"text","text":"`lib/midas_native_codec.hpp` provides native finite Q16 arithmetic encoding and"}
+{"type":"text","text":"decoding, explicit raw-byte identity framing, a pre-truth byte-to-bit adapter,"}
+{"type":"text","text":"complete coder checkpoints and an exact first-state-divergence comparison."}
+{"type":"text","text":"`lib/midas_midpoint_schedule.hpp` provides the P/K/F/S update boundary: ordinary"}
+{"type":"text","text":"parent updates after each 64 decoded bytes, an additional F update after the"}
+{"type":"text","text":"first 32, and S with those already decoded targets cyclically shifted left once."}
+{"type":"text","text":"Every update rebuilds the active prefix from its retained segment origin. K"}
+{"type":"text","text":"executes update and rebuild on a discarded copy, preserving the authoritative"}
+{"type":"text","text":"parent. These are reusable components, not a sealed corpus candidate."}
+{"type":"break"}
+{"type":"text","text":"Three targeted tests pass with strict C++17 compilation. Separate address and"}
+{"type":"text","text":"undefined-behavior sanitizer executions also pass. The native counting-fixture"}
+{"type":"text","text":"payload equals the independently implemented Python payload; finite inverses,"}
+{"type":"text","text":"repeats, corruption rejection, checkpoint continuation, P/K probability and"}
+{"type":"text","text":"payload identity, and encoder/decoder state synchronization pass on synthetic"}
+{"type":"text","text":"fixtures. The scheduler's sentinel deliberately invalidates recurrent state at"}
+{"type":"text","text":"update, so prediction without rebuilding fails. These fixtures do not implement"}
+{"type":"text","text":"or prove a neural predictor, complete-model gradients, or a MIDAS gain."}
+{"type":"break"}
+{"type":"field","key":"Evidence","space":" ","value":"`operations/evidence/20260905_midas_native_codec_scheduler_unit_validation.json`"}
+{"type":"text","text":"binds source SHA-256 values, test commands, compiler identity and observed output."}
+{"type":"text","text":"Score credit is zero. The standalone trainable parent roundtrip remains missing."}
+{"type":"text","text":"No corpus experiment was launched and no partial HORIZON science was read."}
+{"type":"break"}
+{"type":"text","text":"The concurrent unregistered `programs/compact_midas_open_parent_q0_v1` source"}
+{"type":"text","text":"tree was left untouched. Coordinate its owner before integrating the one compact"}
+{"type":"field","key":"challenger","space":" ","value":"validate full gradients and optimizer/recurrent state, measure its"}
+{"type":"text","text":"dominant kernel, and prospectively freeze the bounded parent P/K/F/S archive"}
+{"type":"text","text":"gate. An independent eligible-parent explorer must preserve that ownership and"}
+{"type":"text","text":"HORIZON's sole observer, retain source/package/resource bindings, and produce"}
+{"type":"text","text":"exact finite archives without inheriting compression claims from a teacher."}

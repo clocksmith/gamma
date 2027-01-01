@@ -1,0 +1,95 @@
+{"type":"document","version":1,"sha256":"c249a1a667eb16332b84d853c37e7bbf2ab2de99388efa9aa8d9621fe80c0efc","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"WGSL Repair V9 Status"}
+{"type":"break"}
+{"type":"text","text":"This is the historical preflight and mechanics receipt. The missing-weights"}
+{"type":"text","text":"blocker was resolved, and the primary seed-11 SFT result is recorded in"}
+{"type":"text","text":"[WGSL Repair V10](wgsl-repair-v10-2026-07-12.md)."}
+{"type":"break"}
+{"type":"text","text":"At freeze, V9 was harness-ready and blocked only on the primary Qwen 3.5 9B"}
+{"type":"text","text":"weights. V9 itself is not a capability result."}
+{"type":"break"}
+{"type":"text","text":"The rejected V8 replay used Gemma 270M, four unique WGSL repairs duplicated to"}
+{"type":"text","text":"eight rows, and prose-shaped outputs. V9 changes the experiment rather than"}
+{"type":"text","text":"resuming that adapter:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Qwen 3.5 9B is the primary student; Qwen 3.5 2B is an efficiency control."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Qwen 3.6 27B is an already provisioned teacher and ceiling, not a substitute"}
+{"type":"text","text":"  student."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The response contract is replacement-only. The harness owns the source file"}
+{"type":"text","text":"  and span; the model returns only replacement WGSL."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The corpus builder requires the clean module to compile, the mutation to"}
+{"type":"text","text":"  reproduce a compiler failure, and the reference replacement to restore the"}
+{"type":"text","text":"  clean source."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Kernel families, rather than individual mutation rows, choose the"}
+{"type":"text","text":"  train/diagnostic/public split."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Prepared corpus"}
+{"type":"break"}
+{"type":"text","text":"The Radeon WebGPU verifier admitted 2,714 repairs from 345 distinct kernels:"}
+{"type":"break"}
+{"type":"columns","cells":[" Source "," Accepted rows "]}
+{"type":"alignment","cells":[" --- "," ---: "]}
+{"type":"row","cells":[" Doppler "," 1,823 "]}
+{"type":"row","cells":[" Zero-TVM at `32406c88acc201694df83a4e22df64bf4391d380` "," 891 "]}
+{"type":"break"}
+{"type":"text","text":"It discovered 348 shader files, compiled 347 clean modules, generated 2,973"}
+{"type":"text","text":"mutations, accepted 2,714, and rejected 259. The split contains 2,130 training"}
+{"type":"text","text":"rows, 285 diagnostic rows, and 299 public-test rows, with no kernel-family"}
+{"type":"text","text":"overlap."}
+{"type":"break"}
+{"type":"text","text":"Three equal-size data lanes isolate external diversity:"}
+{"type":"break"}
+{"type":"columns","cells":[" Lane "," Doppler "," External "," Dataset hash "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," --- "]}
+{"type":"row","cells":[" `anchor` "," 1,200 "," 0 "," `2e2235c9fa7db5037c19d0c0f029bb49e9cc929bc2df5bc23ec395506b4941a8` "]}
+{"type":"row","cells":[" `external20` "," 960 "," 240 "," `02ff49fede38256a4d891a13315cb2d2d102e626faf52671be88bd101fb84baf` "]}
+{"type":"row","cells":[" `random20` "," 1,200 "," 0 "," `f00ff4254475513172ccc14c958a978154d812c2b646e448baa884a978f832d4` "]}
+{"type":"break"}
+{"type":"text","text":"The corpus measures compiler repair, not complete semantic kernel correctness."}
+{"type":"text","text":"The sealed promotion suite must add dispatch, oracle, numerical, metamorphic,"}
+{"type":"text","text":"and historical-regression checks."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Optimizer surface"}
+{"type":"break"}
+{"type":"text","text":"Gamma now exposes versioned JSON actions for completion-masked SFT, DPO,"}
+{"type":"text","text":"grouped sampling, and clipped GRPO updates. Doppler verifies rollouts and emits"}
+{"type":"field","key":"the six artifact classes required by the RLVR contract","space":" ","value":"reward vector,"}
+{"type":"text","text":"verifier report, rollout group, policy update, policy checkpoint, and promotion"}
+{"type":"text","text":"decision."}
+{"type":"break"}
+{"type":"text","text":"The group contract preserves prompt, completion, token IDs, completion masks,"}
+{"type":"text","text":"policy and reference token log-probabilities, raw checks, scalarization,"}
+{"type":"text","text":"group statistics, advantages, clipping configuration, KL configuration, and"}
+{"type":"text","text":"policy hashes. Best-of-eight and DPO pairs are derived from the same frozen"}
+{"type":"text","text":"groups used by the GRPO comparison."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Runtime and blocker"}
+{"type":"break"}
+{"type":"text","text":"The Gamma ROCm environment passed a BF16 matrix multiplication on Radeon 8060S"}
+{"type":"text","text":"with Torch `2.12.1+rocm7.2`, HIP `7.2.53211`, and Transformers `5.13.1`. The"}
+{"type":"text","text":"already present Qwen 3.6 27B snapshot passed model and runtime preflight against"}
+{"type":"text","text":"the 65,945,612,288-byte device pool."}
+{"type":"break"}
+{"type":"text","text":"The primary preflight failed closed with"}
+{"type":"text","text":"`model_not_provisioned:Qwen/Qwen3.5-9B@main`. The trainer does not download"}
+{"type":"text","text":"model weights. Once that snapshot is provided, the next command can continue"}
+{"type":"text","text":"through SFT, rollout verification, rejection sampling, DPO, and GRPO without a"}
+{"type":"text","text":"change to the frozen model identity."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Mechanics fixture"}
+{"type":"break"}
+{"type":"text","text":"A one-step Gemma 3 270M fixture was used only to execute every optimizer path;"}
+{"type":"text","text":"it is not a V9 student and cannot gate Qwen 3.5 9B. BF16 SFT completed with"}
+{"type":"text","text":"loss `7.795848369598389`, then two on-policy samples preserved 96 rollout"}
+{"type":"text","text":"tokens and both policy/reference log-probability streams. Neither sample"}
+{"type":"text","text":"compiled, so the verifier retained zero accepted rejection rows and zero DPO"}
+{"type":"text","text":"pairs from that rollout."}
+{"type":"break"}
+{"type":"text","text":"Separate frozen mechanics inputs then completed one DPO update at loss"}
+{"type":"text","text":"`0.6911851167678833`. The verified zero-reward rollout completed one GRPO"}
+{"type":"text","text":"update at loss `0.000003924668362742523`, recording the declared zero-variance"}
+{"type":"text","text":"advantage behavior. These receipts prove the code paths execute; the zero"}
+{"type":"text","text":"constructive passes are not a capability improvement."}
+{"type":"break"}
+{"type":"text","text":"The machine-readable receipt is"}
+{"type":"text","text":"[wgsl-repair-v9-2026-07-11.json](wgsl-repair-v9-2026-07-11.json)."}

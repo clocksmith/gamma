@@ -1,0 +1,45 @@
+{"type":"document","version":1,"sha256":"50b189bcf192373209fc9eb82b70d1122c209dec65965ddecb73ee1641c0cf7e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Natural Language to GAMMA Commands"}
+{"type":"break"}
+{"type":"text","text":"GAMMA’s CLI is the source of truth. If you want to go from “what I want” to “what to run”, use an LLM as a translator, but keep it constrained:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"output a single command you can run"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"use only real GAMMA flags (verify with `--help`)"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"keep commands reproducible and reviewable"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Quick Prompt (copy/paste into any LLM)"}
+{"type":"break"}
+{"type":"text","text":"> You are a CLI translator for the GAMMA project. Convert my request into a single `python gamma.py ...` command (or `python tools/...` when appropriate). Do not invent flags. If unsure, output a `--help` command instead of guessing. Prefer explicit flags for reproducibility (engine, model, temperature, top-k, top-p, steps). If the request needs logits (game probabilities, comparison, mind-meld), avoid engines that can’t provide logits."}
+{"type":"break"}
+{"type":"text","text":"If you use Codex, the same guidance exists as a skill named `gamma-nl-cli`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Verification Commands"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python gamma.py help"}
+{"type":"code","text":"python gamma.py game --help"}
+{"type":"code","text":"python gamma.py help select"}
+{"type":"code","text":"python gamma.py list"}
+{"type":"code","text":"python gamma.py select --validate pytorch:google/gemma-2-2b-it"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Examples"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"# \"I want to play with Gemma 2B using temperature 0.9\""}
+{"type":"code","text":"python gamma.py game --engine pytorch --model google/gemma-2-2b-it --temperature 0.9"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"# \"Compare Qwen and DeepSeek on a coding prompt\""}
+{"type":"code","text":"python gamma.py game --comparison \\"}
+{"type":"code","text":"  --comparison-models \\"}
+{"type":"code","text":"    ollama:qwen3-coder:30b \\"}
+{"type":"code","text":"    ollama:deepseek-r1:32b \\"}
+{"type":"code","text":"  --prompt \"Write a Python function to calculate fibonacci\""}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"# \"Meld Gemma models with dynamic blending\""}
+{"type":"code","text":"python gamma.py mind-meld gemma-1b gemma-2b --blend dynamic"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}

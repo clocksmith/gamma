@@ -1,0 +1,63 @@
+{"type":"document","version":1,"sha256":"5ed0bef6aa7254f2b02cc6c85476974e059266221bdb2918fac39d6c80accc98","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Research Register Archive 016"}
+{"type":"break"}
+{"type":"text","text":"[Register index](../README.md) | [Current register](../../research_register.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - GGML output-head gradient and update parity proposed"}
+{"type":"break"}
+{"type":"text","text":"Candidate `nncp_ggml_output_head_update_parity_qm0_v1` is the smallest"}
+{"type":"text","text":"NNCP-shaped descendant of the passed open GGML substrate. It does not port the"}
+{"type":"text","text":"transformer. Instead, it binds the frozen four-state LibNC miniature's teacher"}
+{"type":"text","text":"probabilities, initial output matrix and bias, exact named output gradients,"}
+{"type":"text","text":"and final output matrix and bias after one source-native update."}
+{"type":"break"}
+{"type":"text","text":"The four post-final-normalization hidden states are reconstructed from the"}
+{"type":"text","text":"identity `G_W = R H / 4`, where `R` is the teacher"}
+{"type":"text","text":"`probability-minus-onehot` matrix and `G_W` is the captured LibNC output-matrix"}
+{"type":"text","text":"gradient. A reconstruction residual gate prevents this proof fixture from"}
+{"type":"text","text":"claiming information it does not contain. GGML then evaluates only"}
+{"type":"text","text":"`hidden -> output projection + bias -> cross entropy`, obtains both parameter"}
+{"type":"text","text":"gradients through its CPU backward graph, and applies the frozen LibNC"}
+{"type":"text","text":"per-tensor L2 clipping and first Adam update in small counted scalar code."}
+{"type":"break"}
+{"type":"text","text":"Promotion requires fixture hash identity, hidden-gradient reconstruction error"}
+{"type":"text","text":"at most `2e-6`, GGML output-matrix and bias gradient errors at most `2e-6`"}
+{"type":"text","text":"with zero sign mismatches, final updated head errors at most `2e-5`,"}
+{"type":"text","text":"byte-identical repeated outputs, no uncounted GGML or accelerator dependency,"}
+{"type":"text","text":"compressed source closure at most `2,000,000` bytes, and decimal-memory pass."}
+{"type":"text","text":"Any miss kills this exact head graph, reduction, clipping, and update contract"}
+{"type":"text","text":"without optimizer or tolerance sweeps. A pass authorizes the open implementation"}
+{"type":"text","text":"substrate for conditional native arm `O` after the production-alphabet bridge"}
+{"type":"text","text":"passes; it grants no compression, mature-transfer, or full-model parity credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - GGML head q0 isolates an optimizer-period normalization defect"}
+{"type":"break"}
+{"type":"text","text":"Candidate `nncp_ggml_output_head_update_parity_qm0_v1` reconstructed the frozen"}
+{"type":"text","text":"four-state hidden fixture within `2.98e-8` and reproduced the LibNC first Adam"}
+{"type":"text","text":"head update within `2.84e-7`. Repeated outputs were byte-identical; the MIT"}
+{"type":"text","text":"source closure was `1,170,500` bytes, had no forbidden dynamic dependency, and"}
+{"type":"text","text":"used at most `895,304 KiB` sampled process-tree RSS."}
+{"type":"break"}
+{"type":"text","text":"The gradient gate failed because the probe set GGML `opt_period=2` but supplied"}
+{"type":"text","text":"one physical batch. GGML therefore exposed exactly one-half of the LibNC mean"}
+{"type":"field","key":"gradient","space":" ","value":"diagnostic nonzero-element median ratios were `0.5` for both matrix"}
+{"type":"text","text":"and bias, with no sign mismatches. The update still matched because the frozen"}
+{"type":"text","text":"first clipped Adam step is invariant to a uniform positive gradient scale."}
+{"type":"break"}
+{"type":"field","key":"Verdict","space":" ","value":"q0 receives zero compression credit and is preserved as a failed"}
+{"type":"text","text":"normalization receipt. One immutable q1 child may change only `opt_period` from"}
+{"type":"text","text":"`2` to `1` and rerun the complete parity gate. Evidence:"}
+{"type":"text","text":"`results/nncp_ggml_output_head_update_parity_qm0_v1/decision.json`, guard"}
+{"type":"text","text":"`results/nncp_ggml_output_head_update_parity_qm0_guard_v1.json`, and job"}
+{"type":"text","text":"`20260809T234726Z_df6daaf1af`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2026-08-09 - GGML head q1 exposes the direct-optimizer API boundary"}
+{"type":"break"}
+{"type":"text","text":"Candidate `nncp_ggml_output_head_update_parity_qm1_v1` changed only"}
+{"type":"text","text":"`opt_period` from `2` to `1`. GGML then built and executed its direct optimizer"}
+{"type":"text","text":"graph, for which `ggml_opt_grad_acc` returned null; the probe exited `12` before"}
+{"type":"text","text":"emitting a scientific decision. This is zero compression evidence and does not"}
+{"type":"text","text":"reject head parity. One q2 infrastructure child may restore period `2`, submit"}
+{"type":"text","text":"the identical logical batch twice, and read the completed accumulator. Evidence:"}
+{"type":"text","text":"guard `results/nncp_ggml_output_head_update_parity_qm1_guard_v1.json`, log"}
+{"type":"text","text":"`run_logs/adaptive/20260809T235307Z_b80d31c199.log`."}

@@ -1,0 +1,49 @@
+{"type":"document","version":1,"sha256":"3ca295e498514e907595039bf03a210068faf4e8b10eafb9fd6089315a2108af","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"FP-1: Fingerprint-Capacity Packing"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Status"}
+{"type":"break"}
+{"type":"text","text":"Independent finite mathematics problem with an explicit cmix21 transfer. A"}
+{"type":"text","text":"solution defines physical candidate layouts; it does not establish predictive"}
+{"type":"text","text":"gain."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Problem"}
+{"type":"break"}
+{"type":"text","text":"A set-associative predictor bucket contains \\(A\\) ways. Each way stores seven"}
+{"type":"text","text":"one-byte predictor states and one \\(b\\)-bit fingerprint. The fingerprints are"}
+{"type":"text","text":"packed consecutively without padding. The bucket also stores one shared byte,"}
+{"type":"text","text":"and the allocator rounds every bucket to a multiple of 32 bytes."}
+{"type":"break"}
+{"type":"text","text":"Define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"R(A,b)=7A+1+\\left\\lceil\\frac{Ab}{8}\\right\\rceil"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"C(A,b)=32\\left\\lceil\\frac{R(A,b)}{32}\\right\\rceil."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Solve all clauses."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"For a positive multiple \\(Q\\) of 32, prove an exact necessary and sufficient"}
+{"type":"text","text":"   condition for \\(C(A,b)\\le Q\\)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Derive the largest feasible associativity \\(A_{\\max}(Q,b)\\)."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Derive the largest feasible fingerprint width \\(b_{\\max}(Q,A)\\)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Classify the maximum-associativity layouts using \\(b=16\\) for"}
+{"type":"text","text":"   \\(Q\\in\\{32,64,96,128\\}\\)."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Show that eleven ways fit in 96 bytes exactly when \\(b\\le13\\), and that"}
+{"type":"text","text":"   twelve ways cannot fit even with \\(b=7\\)."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Assume a query fingerprint and the \\(A\\) resident fingerprints are"}
+{"type":"text","text":"   independent and uniform in \\(\\{0,\\ldots,2^b-1\\}\\). Derive the exact"}
+{"type":"text","text":"   probability of at least one false fingerprint match and a distribution-free"}
+{"type":"text","text":"   union-bound expression conditional on those assumptions."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Compare the false-match ceilings of \\((A,b)=(10,16)\\) and \\((11,13)\\)."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"State the exact transfer boundary between this theorem and a valid"}
+{"type":"text","text":"   compression result."}
+{"type":"break"}
+{"type":"text","text":"All integer encodings, packing order, and tie rules are canonical and fixed"}
+{"type":"text","text":"before any compression measurement."}
+{"type":"break"}

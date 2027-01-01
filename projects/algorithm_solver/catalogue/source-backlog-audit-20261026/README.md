@@ -1,6 +1,6 @@
 # Source backlog reconciliation, 2026-10-26
 
-This is a dated evidence snapshot. [The milestone registry](../MILESTONES.md)
+This is a dated evidence snapshot. [The milestone registry](../MILESTONES.doc.jsonl)
 remains the current status owner. Source availability, catalogue metadata,
 independent qualification and permission to execute remain separate.
 
@@ -42,10 +42,10 @@ apply the reported patches. Existing corrected implementations stay intact.
 
 ## Preserved inputs
 
-- [REPORT.md](REPORT.md): original supplied source audit, with its original scope
+- [REPORT.md](REPORT.doc.jsonl): original supplied source audit, with its original scope
   and observation dates. Its earlier unverified Jupiter statement is superseded
   only for the metadata count and snapshot identity by the reconciliation above.
-- [already-written-patch-only.md](already-written-patch-only.md): reported pending
+- [already-written-patch-only.md](already-written-patch-only.doc.jsonl): reported pending
   integration candidates, not new implementation assignments.
 - [source-inventory-4081.json](source-inventory-4081.json): source-reference census;
   not a canonical qualification catalogue or an authorization list.

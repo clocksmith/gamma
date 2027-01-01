@@ -1,0 +1,51 @@
+{"type":"document","version":1,"sha256":"9c4422e310343b6e3831111e209e89e2fce4ea0eba5e4e342e578d533e91b0e8","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Streaming Retrieval Receipt Audit"}
+{"type":"break"}
+{"type":"text","text":"This report audits cached SRSTC shadow receipts. It is not a compressor"}
+{"type":"text","text":"benchmark and does not mutate the active cmix21 runner."}
+{"type":"break"}
+{"type":"text","text":"Promotion rule:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"positive_net_shadow is evidence, not promotion."}
+{"type":"code","text":"promotion requires held-out gain, no alignment warning, bounded state,"}
+{"type":"code","text":"and complete block-regression evidence."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Summary"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Receipts scanned: `0`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Positive net receipts: `0`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Promotion-ready shadow receipts: `0`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Max block regression cap: `0` bytes"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Max online state cap: `64,000,000` bytes"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Objective Selection"}
+{"type":"break"}
+{"type":"text","text":"This is the SRSTC generator-verifier-selector loop in receipt form:"}
+{"type":"text","text":"candidate receipts are generated separately, verified by held-out"}
+{"type":"text","text":"same-coder bytes, then selected by net bytes after counted costs"}
+{"type":"text","text":"and promotion blockers."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Current winner score: `110,793,128`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Best forecast score: `110,181,114`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Target score: `108,000,000`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Public-record gap to target: `2,793,128` bytes"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Forecast gap to target: `2,181,114` bytes"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Recommended action: `generate_more_shadow_receipts_before_packaging`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Reason: `no positive promotion-ready receipt is available`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Target-substrate receipts: `0`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Positive-net target-substrate receipts: `0`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Replay-ready target-substrate receipts: `0`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Top Rows"}
+{"type":"break"}
+{"type":"columns","cells":[" Receipt "," Net Saved "," Held-out Saved "," State Bytes "," Block Audit "," Largest Regression "," Ready "," Blockers "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---","---:","---","---"]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Readout"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A positive net receipt can justify more shadow work."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Raw-shadow promotion readiness does not prove additive transfer onto fx2 or cmix21."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Packaging requires a positive counted target-substrate replay, not only a raw-shadow win."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Existing receipts without full block rows should be regenerated with complete block diagnostics before packaging."}

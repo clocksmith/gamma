@@ -23,8 +23,8 @@ optimality claim. AllP1–P5predictions hold. Exact qualification is finite
 evidence, not semantic equivalence or independent generalization. M1/JS rows
 and all protected populations remain unchanged.
 
-[Freeze](FREEZE.md), [design](DRAFT.md), [review](REVIEW.md),
-[detailed report](evidence/REPORT.md), [metadata](evidence/results.json).
+[Freeze](FREEZE.doc.jsonl), [design](DRAFT.doc.jsonl), [review](REVIEW.doc.jsonl),
+[detailed report](evidence/REPORT.doc.jsonl), [metadata](evidence/results.json).
 
 The detailed report's median/p90 columns are actions including Finish; this
 summary explicitly uses selections. Full dictionaries, packets, headers,

@@ -1,0 +1,19 @@
+{"type":"document","version":1,"sha256":"9d32a3646ed26134cd14648cd4353c822de29612a2884dca67510a341cd804fc","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Dated runtime note, 2026-10-23T21:35Z: mid-run core reassignment"}
+{"type":"break"}
+{"type":"text","text":"The owner direction of 21:35Z (`parallel-20261023-gamma.md`) limits the team to cores 0–15 and explicitly keeps item"}
+{"type":"text","text":"22 running. At 21:35Z the three running arm processes were moved without being stopped or restarted"}
+{"type":"text","text":"(`taskset -a -cp`, all threads):"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Before "," After "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" unweighted "," cores 26–27 "," core 8 "]}
+{"type":"row","cells":[" nonregress "," cores 28–29 "," core 9 "]}
+{"type":"row","cells":[" relative "," cores 30–31 "," core 10 "]}
+{"type":"break"}
+{"type":"text","text":"Each arm then had one core instead of two for the remaining LNS budget, which ran from launch at about 20:49Z to"}
+{"type":"text","text":"about 22:19Z. The change applied to all three arms at the same moment, so they stay matched with each other. Fewer"}
+{"type":"text","text":"moves may fit in the remaining time than under the frozen two-core allocation. The results will report move counts"}
+{"type":"text","text":"and solver statuses, and will state this change."}
+{"type":"break"}
+{"type":"text","text":"No code, input, budget, seed or decision rule changed, and no validation data had been opened."}

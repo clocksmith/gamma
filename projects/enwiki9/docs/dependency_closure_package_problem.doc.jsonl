@@ -1,0 +1,51 @@
+{"type":"document","version":1,"sha256":"759b0a4abaedce3fbdf95b9542a880e8d19b5a4ae0bf231eb91c80862a051c89","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Dependency-Closure Package Problem"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Problem"}
+{"type":"break"}
+{"type":"text","text":"Let `G=(V,E)` be a finite directed graph. An edge `(u,v)` means that including"}
+{"type":"text","text":"artifact `u` requires artifact `v`. Let `R` be a finite set of required roots."}
+{"type":"text","text":"A package `S` is dependency-closed when:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"R is a subset of S"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"and every edge leaving a vertex in `S` ends in `S`."}
+{"type":"break"}
+{"type":"text","text":"Prove:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The vertices reachable from `R`, including `R`, form a dependency-closed"}
+{"type":"text","text":"   package."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Every dependency-closed package containing `R` contains that reachable"}
+{"type":"text","text":"   set."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"The reachable set is the unique inclusion-minimal valid package."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"If every artifact has strictly positive cost, it is also the unique"}
+{"type":"text","text":"   minimum-cost valid package."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Give a canonical traversal, package listing, and finite verifier."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen NC5 instance"}
+{"type":"break"}
+{"type":"text","text":"The root is the CPU `nncp` build. Its dependency graph closes over:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Makefile VERSION"}
+{"type":"code","text":"nncp.c"}
+{"type":"code","text":"cmdopt.c cmdopt.h"}
+{"type":"code","text":"cp_utils.c cp_utils.h"}
+{"type":"code","text":"arith.c arith.h"}
+{"type":"code","text":"preprocess.c preprocess.h"}
+{"type":"code","text":"cutils.c cutils.h"}
+{"type":"code","text":"list.h"}
+{"type":"code","text":"libnc.h libnc.so"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"CUDA libraries, documentation, changelogs, and an already-built executable"}
+{"type":"text","text":"are not reachable build dependencies. Serialize the closure with sorted names,"}
+{"type":"text","text":"zero timestamps, numeric owner/group zero, and gzip compression."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Transfer boundary"}
+{"type":"break"}
+{"type":"text","text":"This problem proves package closure, not codec quality or contest eligibility."}
+{"type":"text","text":"The final submission must additionally count launch wrappers and any required"}
+{"type":"text","text":"framing, and must pass native build, decode, runtime, memory, and score gates."}

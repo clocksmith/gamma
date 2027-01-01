@@ -4,7 +4,7 @@ One small frozen comparison: five ways of choosing a code vocabulary are trained
 frozen, and scored on files none of them has seen. It asks which rule uses fewer tokens and which makes
 smaller complete archives out of sample. It does not search for a best dictionary.
 
-Read [`PREREGISTRATION.md`](PREREGISTRATION.md) first. [`FORMAT.md`](FORMAT.md) defines the archive.
+Read [`PREREGISTRATION.md`](PREREGISTRATION.doc.jsonl) first. [`FORMAT.md`](FORMAT.doc.jsonl) defines the archive.
 
 To check and reproduce it, copy and paste one command. It needs no network:
 
@@ -28,7 +28,7 @@ retraining. It does not verify the proofs in the paper's appendix, and it does n
 this lane. The frozen scripts it wraps are not a verification when run alone: see "Known limits of the frozen code"
 below. The same holds for the older standalone checker of the earlier transfer experiment,
 [`../witness-length-sweep-v1/check_unseen_transfer.py`](../witness-length-sweep-v1/check_unseen_transfer.py): it
-is partial, and [`../witness-length-sweep-v1/VERIFY.md`](../witness-length-sweep-v1/VERIFY.md) gives the command
+is partial, and [`../witness-length-sweep-v1/VERIFY.md`](../witness-length-sweep-v1/VERIFY.doc.jsonl) gives the command
 that completes it.
 
 `check` alone needs only Python 3 and zstd. Replaying the selection of the test files is separate: it needs the 568 MB CodeNet mirror and IBM's

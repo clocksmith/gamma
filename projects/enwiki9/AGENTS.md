@@ -16,16 +16,16 @@ scientific impossibility.
 
 Applies throughout `projects/enwiki9/`, including `ledger/` and `workbench/`.
 Follow [Gamma's instructions](../../AGENTS.md) and its
-[Unicode policy](../../EMOJI.md). Consult component `CATSCAN.md` maps when
+[Unicode policy](../../EMOJI.doc.jsonl). Consult component `CATSCAN.md` maps when
 needed; archive maintenance has no mandatory ancestor-reading chain.
 
-Use [ADAPTIVE_WORKFLOW.md](ADAPTIVE_WORKFLOW.md) as the command manual and
+Use [ADAPTIVE_WORKFLOW.md](ADAPTIVE_WORKFLOW.doc.jsonl) as the command manual and
 `tools/enwiki9_lab.py` as the operational entrance. [README.md](README.md) is the
 directory map; [ledger/README.md](ledger/README.md#record-map) maps canonical records.
 When active, “go” means: inspect ownership and evidence, carry the next justified
 action to a recorded result, and continue independent work when one gate is held.
-At decision boundaries, use the manual's [test/mutate/explore rules](ADAPTIVE_WORKFLOW.md#choose-testing-mutation-or-exploration)
-and the [creative prompts](workbench/PROMPTS.md#creative-discovery) when changing direction.
+At decision boundaries, use the manual's [test/mutate/explore rules](ADAPTIVE_WORKFLOW.doc.jsonl#choose-testing-mutation-or-exploration)
+and the [creative prompts](workbench/PROMPTS.doc.jsonl#creative-discovery) when changing direction.
 
 ## Authority and permissions
 
@@ -36,7 +36,7 @@ and the [creative prompts](workbench/PROMPTS.md#creative-discovery) when changin
 - Before resource-intensive work, inspect host occupancy
   with `python3 tools/enwiki9_lab.py start` (CPU, RAM, cgroup limits, jobs,
   budgets) and size the move with the manual's
-  [resource planning instructions](ADAPTIVE_WORKFLOW.md#resources-parallel-work-and-event-timing),
+  [resource planning instructions](ADAPTIVE_WORKFLOW.doc.jsonl#resources-parallel-work-and-event-timing),
   preferring admitted independent parallel work when capacity permits. Refresh
   the sample before launching; available capacity is not a claim. Preserve
   claims, leases, workers, and existing sole observers, including HORIZON's.
@@ -67,22 +67,22 @@ and the [creative prompts](workbench/PROMPTS.md#creative-discovery) when changin
 - The stretch target is 95,000,000 complete bytes. The last research priority
   (a better exported compact model from preserved P, without metadata, judged
   by native archives and separately measured packed-model costs) is in the
-  [training handoff](docs/fx2_matched_training_20260920.md#current-research-priority).
+  [training handoff](docs/fx2_matched_training_20260920.doc.jsonl#current-research-priority).
 - Parked until a proposal identifies a different decoder-available information
   source: the [causal relational binding design](operations/adaptive/experiments/fx2_relational_binding_design_q0_v1.json)
   and the broader cross-history hypothesis. The
-  [first fixed realization](docs/causal_relational_grammar_20260920.md) lost on
+  [first fixed realization](docs/causal_relational_grammar_20260920.doc.jsonl) lost on
   all three declared populations; add no mechanism, reset change, or scale-up
   without a specific unresolved cause from its terminal attribution. Preserve
   the hypothesis, census, and retired split-stream result; raw shares are not
   savings forecasts.
 - Closed; do not rebuild, scale, raise budgets, add metadata, or redo as
   unfinished parity/attribution work from them: the
-  [donor-coverage diagnostic](docs/fx2_donor_coverage_20260920.md) (keep its
+  [donor-coverage diagnostic](docs/fx2_donor_coverage_20260920.doc.jsonl) (keep its
   conditional event costs and the four-slot capacity vs pair eligibility
-  distinction), the [matched native-forward comparison](docs/fx2_matched_training_20260920.md)
+  distinction), the [matched native-forward comparison](docs/fx2_matched_training_20260920.doc.jsonl)
   (J saves fixed model bytes but worsens native payload; 16-update profile),
-  and the [fixed P/A/J trajectory attribution](docs/fx2_training_trajectory_20260920.md)
+  and the [fixed P/A/J trajectory attribution](docs/fx2_training_trajectory_20260920.doc.jsonl)
   (off-window losses overwhelm trained-position gains; no causal mixer defect
   or surrogate-Jacobian cause is established). The next question is coverage
   or preservation of parent behavior, without pre-selecting a remedy.
@@ -131,7 +131,7 @@ outcomes, and next actions in canonical records, not another registry, queue,
 or device-local notebook. Regenerate disposable views after changes. Complete
 cross-device handoff by publishing source, ownership, receipts, run rows,
 conclusions, and generated status through the
-[manual's handoff procedure](ADAPTIVE_WORKFLOW.md#cross-device-operation).
+[manual's handoff procedure](ADAPTIVE_WORKFLOW.doc.jsonl#cross-device-operation).
 
 When explicitly asked for Hutter status, include the `96,000,000` byte and
 `9.6000000%` targets, the verified full-1G score or `unknown`, the best counted

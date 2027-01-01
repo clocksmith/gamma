@@ -16,4 +16,4 @@ The partial root computation hashes each 2,560-byte chunk of a site's deployed b
 
 **Cost.** The driver reads 100 bytes per change, including a status word and three 32-byte roots. The independent benchmark separately reads entire matrices. For the small fixture the component reserved 429,740 device bytes beyond the weights, uploaded at most 239,724 command bytes and retained a 96-byte expected digest per registered state plus packet identities. The host also holds packets, expanded commands, parameter tables and test data. The cost of registering new states is outside this clock. Full matrices require larger tree buffers. No claim of zero total workspace follows from zero numerical backup.
 
-[Predeclared test](PLAN.md) · [Device code](pair12.wgsl) · [Driver](device12.mjs) · [All requests](events.jsonl) · [Offline judge](audit_device.py) · [Run and correction](REPLAY.md)
+[Predeclared test](PLAN.doc.jsonl) · [Device code](pair12.wgsl) · [Driver](device12.mjs) · [All requests](events.jsonl) · [Offline judge](audit_device.py) · [Run and correction](REPLAY.doc.jsonl)

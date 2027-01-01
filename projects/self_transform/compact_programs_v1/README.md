@@ -2,7 +2,7 @@
 
 **Stop after the specialist comparison.** Neither program improved top-1 decisions over the untouched model. The two searches returned byte-identical programs. There is no evidence here that learning to select programs would help. B versus C was not run. The digit configuration stays closed.
 
-[One-page frozen protocol](output/pdf/protocol.pdf) · [Search design](DESIGN.md) · [Scored decisions and gates](scores/verdict.json) · [Per-candidate development feedback and timing](fitted/receipt.json)
+[One-page frozen protocol](output/pdf/protocol.pdf) · [Search design](DESIGN.doc.jsonl) · [Scored decisions and gates](scores/verdict.json) · [Per-candidate development feedback and timing](fitted/receipt.json)
 
 ## What was tested
 

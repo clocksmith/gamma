@@ -7,8 +7,8 @@ constructor bundle. Its improvement over T1 therefore does not establish an
 atomic-constructor benefit. All searches stop at their300-second boundaries;
 this is bounded search evidence, not impossibility of the mechanism.
 
-[Freeze](FREEZE.md), [design](DRAFT.md), [review](REVIEW.md),
-[accepted move counts](ADMISSION-COUNTS.md), [complete metadata](evidence/results.json).
+[Freeze](FREEZE.doc.jsonl), [design](DRAFT.doc.jsonl), [review](REVIEW.doc.jsonl),
+[accepted move counts](ADMISSION-COUNTS.doc.jsonl), [complete metadata](evidence/results.json).
 
 The tables below label median/p90 in **actions**, including Finish; subtract
 one for selection quantiles. L1/LB/TB median61.5,p90154,p95197 selections;

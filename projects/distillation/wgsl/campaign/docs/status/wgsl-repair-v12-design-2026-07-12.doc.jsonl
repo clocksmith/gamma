@@ -1,0 +1,103 @@
+{"type":"document","version":1,"sha256":"d200749ef66c54d47e207c1b52e7e1437ffad4d62545366d1c7277e8587e04a3","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"WGSL Repair V12 Controlled-Lane Design"}
+{"type":"break"}
+{"type":"text","text":"> Historical freeze: V12 has now completed. See the"}
+{"type":"text","text":"> [V12 controlled-data result](wgsl-repair-v12-2026-07-13.md). Statements below"}
+{"type":"text","text":"> that no V12 result exists describe the state when this design was frozen."}
+{"type":"break"}
+{"type":"text","text":"V12 is harness-ready and has no training result. It fixes two design defects"}
+{"type":"field","key":"found while interpreting V10","space":" ","value":"the three 1,200-row data lanes shared the same"}
+{"type":"text","text":"first 800 rows, and one 64-token generation ceiling was too short for a small"}
+{"type":"text","text":"but real external-kernel repair stratum."}
+{"type":"break"}
+{"type":"text","text":"The original machine-readable design receipt recorded a seed-11-first"}
+{"type":"text","text":"selection followed by replication. Before any V12 capability outcome was"}
+{"type":"text","text":"opened, commit `df8da5d160a12aedd69c1a2ea541af1f3dd7910f` strengthened that"}
+{"type":"text","text":"contract to require all three lanes at all three seeds. The checked-in"}
+{"type":"text","text":"[evaluation policy](../../tools/policies/wgsl-repair-v12-evaluation-policy.json)"}
+{"type":"text","text":"is authoritative for execution and public-split access; the JSON design"}
+{"type":"text","text":"receipt remains the historical initial freeze."}
+{"type":"break"}
+{"type":"text","text":"Before any V12 verifier score was opened, evaluation execution was also made"}
+{"type":"field","key":"explicitly evaluation-only","space":" ","value":"completion generation omits GRPO policy/reference"}
+{"type":"text","text":"log-probability passes that the compiler metrics do not consume. The verified"}
+{"type":"text","text":"group records carry `rolloutPurpose=\"evaluation\"`, and Doppler rejects those"}
+{"type":"text","text":"groups if they are passed to rejection-sampling or DPO row builders. Sampling,"}
+{"type":"text","text":"seeds, completions, compiler checks, denominators, and the lane decision are"}
+{"type":"text","text":"unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Full-lane data comparison"}
+{"type":"break"}
+{"type":"text","text":"Every lane at seeds 11, 29, and 47 executes 1,200 microsteps with accumulation"}
+{"type":"text","text":"8, or 150 optimizer updates. Gamma orders every row by"}
+{"type":"text","text":"`sha256(seed + \"\\0\" + rowId)`, records the resulting order hash, and consumes"}
+{"type":"text","text":"the full lane once. The model, rank-32 adapter, learning rate, precision,"}
+{"type":"text","text":"sequence length, and checkpoint rule are identical."}
+{"type":"break"}
+{"type":"text","text":"The seed-11 orders are:"}
+{"type":"break"}
+{"type":"columns","cells":[" Lane "," Doppler rows "," Zero-TVM rows "," Row-order SHA-256 "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," --- "]}
+{"type":"row","cells":[" anchor "," 1,200 "," 0 "," `d03f28eafc80a94958a7d0e24d07f7f6214c0dfebe3212f2572abe73d39c744c` "]}
+{"type":"row","cells":[" external20 "," 960 "," 240 "," `033c182d1c1e28adf71977934803c0d539487dfa466db49d7cd1e0a09794593e` "]}
+{"type":"row","cells":[" random20 "," 1,200 "," 0 "," `29fbb49b0a9350f101100b84c24bcf893d9a2d53741885a5fabeafd53b7f908e` "]}
+{"type":"break"}
+{"type":"text","text":"This comparison must train a new anchor. V10's 800-step adapter is a successful"}
+{"type":"text","text":"compiler-repair baseline, but it is not a valid control for the 1,200-step,"}
+{"type":"text","text":"seed-ordered V12 lanes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Short and long repair strata"}
+{"type":"break"}
+{"type":"text","text":"The split rule uses only the visible broken span:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"short: span.broken.length <= 128 Unicode code units, maxTokens = 64"}
+{"type":"code","text":"long:  span.broken.length > 128 Unicode code units, maxTokens = 640"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The threshold and ceilings were derived from the 1,200-row external20 training"}
+{"type":"text","text":"lane. Under the pinned Qwen tokenizer, its short partition has a maximum"}
+{"type":"text","text":"54-token target. Its long partition contains 22 rows, 21 targets over 64"}
+{"type":"text","text":"tokens, and a maximum 619-token target; 640 adds a 21-token margin. Holdout"}
+{"type":"text","text":"references do not assign tasks to a stratum."}
+{"type":"break"}
+{"type":"text","text":"The immutable partitions are:"}
+{"type":"break"}
+{"type":"columns","cells":[" Task set "," Short "," Long "," Original total "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" diagnostic "," 275 "," 10 "," 285 "]}
+{"type":"row","cells":[" public test "," 290 "," 9 "," 299 "]}
+{"type":"break"}
+{"type":"text","text":"Every policy must run both strata. Overall pass rates are recombined over all"}
+{"type":"text","text":"original tasks and samples; the long denominator cannot be omitted because it"}
+{"type":"text","text":"is harder or more expensive. Short and long results are also reported"}
+{"type":"text","text":"separately."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Experimental order"}
+{"type":"break"}
+{"type":"text","text":"V11 answered the optimizer question from the existing seed-11 SFT checkpoint:"}
+{"type":"text","text":"one diagnostic-only GRPO update improved public pass@1 from 88.29% to 94.98%,"}
+{"type":"text","text":"while the matched DPO lane regressed and was rejected. V12 answers the data"}
+{"type":"text","text":"question from nine new base-initialized SFT runs. Mixing the new row order,"}
+{"type":"text","text":"external data, longer decoder, and an optimizer in one lane would destroy"}
+{"type":"text","text":"attribution. See the"}
+{"type":"text","text":"[V11 optimizer result](wgsl-repair-v11-2026-07-12.md)."}
+{"type":"break"}
+{"type":"text","text":"The V12 data gate is:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"train anchor, external20, and random20 at seeds 11, 29, and 47 under their"}
+{"type":"text","text":"   checked-in workloads;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"evaluate all nine adapters on the same frozen short and long diagnostic"}
+{"type":"text","text":"   strata;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"select external20 only if it beats anchor on recombined diagnostic pass@1"}
+{"type":"text","text":"   at every seed, beats random20 on mean recombined diagnostic pass@1, and does"}
+{"type":"text","text":"   not reduce mean long-stratum pass@1 versus anchor;"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"record the treatment decision without reading the public or sealed semantic"}
+{"type":"text","text":"   outcomes;"}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"open the frozen public diagnostic only after all nine diagnostic receipts"}
+{"type":"text","text":"   are sealed, then run the sealed semantic suite once for the selected result."}
+{"type":"break"}
+{"type":"text","text":"Compilation remains a partial reward. Promotion still requires dispatch,"}
+{"type":"text","text":"CPU-oracle, numerical, metamorphic, and historical-regression checks. The"}
+{"type":"text","text":"machine-readable design receipt is"}
+{"type":"text","text":"[wgsl-repair-v12-design-2026-07-12.json](wgsl-repair-v12-design-2026-07-12.json)."}

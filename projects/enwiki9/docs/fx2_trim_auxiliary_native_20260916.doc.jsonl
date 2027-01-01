@@ -1,0 +1,84 @@
+{"type":"document","version":1,"sha256":"03c45c0d912042ad3796afa9dfeb830b4e257b2d2eeaa93fdd777885d0e5d3d8","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Native test of the trimmed auxiliary package"}
+{"type":"break"}
+{"type":"text","text":"Candidate `fx2_trim_auxiliary_ppm_v1` tests the separate"}
+{"type":"text","text":"[packaging repair](fx2_trim_auxiliary_ppm_20260916.md). The comparator is the"}
+{"type":"text","text":"original 3,910,568-byte source ZIP. The treatment is the already materialized"}
+{"type":"text","text":"3,907,353-byte repaired ZIP. Neither is the held value-feedback treatment."}
+{"type":"break"}
+{"type":"text","text":"The question is whether removing the neural fallback and using PPM-only coding"}
+{"type":"text","text":"for the fixed auxiliary assets produces a functional, smaller set of native"}
+{"type":"text","text":"components while preserving the same main transformer archive. The expected"}
+{"type":"text","text":"gain is unknown; larger auxiliary streams may consume the executable saving."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen population and execution"}
+{"type":"break"}
+{"type":"text","text":"Both arms retain the exact 411,996-byte dictionary, 1,094,862-byte article-order"}
+{"type":"text","text":"table and 2,930,652-byte trained model. The main-path check uses the exposed cold"}
+{"type":"text","text":"raw interval `[0,250000)` and its retained 33,429-byte native reference. This is"}
+{"type":"text","text":"not a previously unseen confirmation population and does not run the complete"}
+{"type":"text","text":"split/PHDA/reorder corpus pipeline."}
+{"type":"break"}
+{"type":"text","text":"P uses the original auxiliary codec. D uses the delivered PPM-only packager."}
+{"type":"text","text":"Each arm clean-builds twice, compresses/decompresses/repeats both fixed assets,"}
+{"type":"text","text":"and encodes/decodes/repeats the main sample. All restored bytes, repeated assets,"}
+{"type":"text","text":"and main archives must match their exact references. There is no predictive"}
+{"type":"text","text":"parameter fit or backend sweep."}
+{"type":"break"}
+{"type":"text","text":"The gate has 29 outer subprocess phases, including one delivered-packager"}
+{"type":"text","text":"phase containing four child codec invocations. It retains those four child"}
+{"type":"text","text":"commands and return codes. CPU 2, memory 9,999,998,976 bytes, zero swap, logical"}
+{"type":"text","text":"scratch 16,000,000,000 bytes and a 7,200-second aggregate stop bound execution."}
+{"type":"text","text":"Per-phase stops are explicit in the runner. Timing is shared-host diagnostic."}
+{"type":"text","text":"It stays held behind the current trimming and value-feedback execution order."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Real embedded extraction, separately identified fixture"}
+{"type":"break"}
+{"type":"text","text":"A test executable includes the arm's exact `self_extract.h` and calls its"}
+{"type":"text","text":"compressor/decompressor extraction functions. Their subprocesses execute the"}
+{"type":"text","text":"actual compiled native compressor with its appended assets. The fixture does"}
+{"type":"text","text":"not replace those subprocesses with a mock during the native gate."}
+{"type":"break"}
+{"type":"text","text":"Each extraction starts inside an otherwise empty Bubblewrap filesystem. It"}
+{"type":"text","text":"contains one assembled container, the extraction fixture, `/bin/sh`, the five"}
+{"type":"text","text":"declared ELF runtime files, and scratch. It has no repository, external model,"}
+{"type":"text","text":"dictionary, order table, full `/usr`, or network. Exact asset hashes are checked"}
+{"type":"text","text":"after extraction. A separate restricted native decode then reconstructs the"}
+{"type":"text","text":"main sample using only the dictionary, weights and payload obtained from the"}
+{"type":"text","text":"container."}
+{"type":"break"}
+{"type":"text","text":"The decoder container's payload is the native opening-prefix archive. Its"}
+{"type":"text","text":"extraction is an explicit bootstrap fixture, not an official enwik9 submission"}
+{"type":"text","text":"or a successful invocation of the full argumentless reconstruction pipeline."}
+{"type":"break"}
+{"type":"text","text":"Four synthetic tests already exercise the actual header extraction and sandbox"}
+{"type":"text","text":"wiring. Those tests deliberately use an ELF copy stub in place of the codec;"}
+{"type":"text","text":"their synthetic asset streams are not compressed. They prove helper invocation,"}
+{"type":"text","text":"layout, dictionary rejection and host-file isolation, **not PPM correctness**."}
+{"type":"text","text":"The admitted native gate supplies that missing evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Accounting and decisions"}
+{"type":"break"}
+{"type":"text","text":"Let `B` be the rebuilt executable, `D` the compressed dictionary, `O` the"}
+{"type":"text","text":"compressed order table, `W` the model and `A` the native sample archive. The"}
+{"type":"text","text":"assembled compressor has `B+D+O+W+16` bytes. The decoder bootstrap fixture has"}
+{"type":"text","text":"`B+D+W+A+16` bytes. Both byte counts are measured from actual files."}
+{"type":"break"}
+{"type":"text","text":"Two diagnostic component comparisons are reported separately:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Assembled compressor plus decoder fixture."}
+{"type":"item","indent":"","marker":"*","space":" ","text":"Delivered source ZIP plus decoder fixture."}
+{"type":"break"}
+{"type":"text","text":"For each, compute the P total minus the D total. These are alternative component"}
+{"type":"text","text":"forms; their savings are never summed. Required invocation/build options,"}
+{"type":"text","text":"licensing, target-platform treatment and the full-corpus pipeline remain"}
+{"type":"text","text":"unresolved. The actual assembly includes the model and dictionary; they are"}
+{"type":"text","text":"not counted as free. No published external score is inherited."}
+{"type":"break"}
+{"type":"text","text":"All required inverses, repeats, source/runtime identities, main archive parity,"}
+{"type":"text","text":"guards and cleanup must pass before economic interpretation. A positive"}
+{"type":"text","text":"component comparison retains this package realization for subsequent integrated"}
+{"type":"text","text":"qualification. Nonpositive comparisons close this realization's paying-package"}
+{"type":"text","text":"claim at the tested component boundary. A correctness, resource or evidence"}
+{"type":"text","text":"failure leaves the comparison incomplete. No automatic larger or full-1G run"}
+{"type":"text","text":"is authorized; the 90,000,000-byte complete target remains unproved."}

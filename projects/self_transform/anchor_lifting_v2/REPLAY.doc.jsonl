@@ -1,0 +1,91 @@
+{"type":"document","version":1,"sha256":"39c9595f357a000bf9dcbd0f4bf3936d8412027200392059f62cfa59fda03db0","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Reproducing the CPU screen"}
+{"type":"break"}
+{"type":"text","text":"[Pre-run freeze](https://github.com/clocksmith/gamma/commit/8030ff1fc9ce780ba261723069fc9b944e283067)"}
+{"type":"text","text":"includes the method, task hashes, thresholds and independent scorer. The"}
+{"type":"text","text":"author and scorer worked in separate contexts. The author saw the task"}
+{"type":"text","text":"contract and no method or development cases. The scorer saw the schema and"}
+{"type":"text","text":"decision rule and no method or cases. The builder opened cases after the"}
+{"type":"text","text":"freeze and qualification. The splits are by instance. The templates recur"}
+{"type":"text","text":"between support and test. The two skills and small sample sizes limit"}
+{"type":"text","text":"inference. No claims about unseen template families or pretraining overlap."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Receipt-only verification"}
+{"type":"break"}
+{"type":"text","text":"From this directory, use Python 3.13 without optimization. No checkpoint,"}
+{"type":"text","text":"network, accelerator or third-party packages are needed for these steps."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"shasum -a 256 -c FREEZE.sha256"}
+{"type":"code","text":"shasum -a 256 -c CASES.sha256"}
+{"type":"code","text":"shasum -a 256 -c RECEIPT.sha256"}
+{"type":"code","text":"python3 -B -m unittest -v test_score"}
+{"type":"code","text":"python3 -B audit.py first"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The [generator](make.py) reproduces the exact JSON case array. The verifier"}
+{"type":"text","text":"checks it in memory, reruns the [scoring rule](criteria.md) on the saved"}
+{"type":"text","text":"outputs, recomputes packet checksums and sign choices, compares unchanged"}
+{"type":"text","text":"answers and validates the recorded restoration checks."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Full local replay"}
+{"type":"break"}
+{"type":"text","text":"The original machine was an Apple Silicon Mac with 24 GiB RAM. Dependencies"}
+{"type":"text","text":"were Python 3.13, NumPy 2.2.3, gguf 0.17.1, PyTorch 2.9.1 and tokenizers"}
+{"type":"text","text":"0.22.2. Use three PyTorch CPU threads. The code performs no downloads."}
+{"type":"text","text":"Set QWEN_ROOT to the local converted"}
+{"type":"text","text":"`qwen-3-5-0-8b-q4k-ef16-af32-vf16` directory if it is outside the default"}
+{"type":"text","text":"Reploid weight store. The exact manifest SHA-256 is"}
+{"type":"text","text":"`cdda7ddc748f581e3c79b5067fc8647a20d43c7030644e0c48b1560a1ac30d7d`."}
+{"type":"text","text":"The [CPU implementation](model.py) verifies the tokenizer and all 18"}
+{"type":"text","text":"shards. It dequantizes Q4_K to FP32, uses the packaged output matrix,"}
+{"type":"text","text":"and evaluates all 24 text layers, including the recurrent layers."}
+{"type":"text","text":"No native Doppler benchmark or cross-runtime bit-parity claim is implied."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"set -e"}
+{"type":"code","text":"python3 -B -m unittest -v test_packets"}
+{"type":"code","text":"out=$(mktemp -d)"}
+{"type":"code","text":"python3 -B hybrid.py \"$(cat first/seed.txt)\" > \"$out/hybrid.json\""}
+{"type":"code","text":"cmp first/hybrid.json \"$out/hybrid.json\""}
+{"type":"code","text":"python3 -B lift.py \"$out/stack.json\""}
+{"type":"code","text":"python3 -B -u run.py cases.json \"$out/screen\""}
+{"type":"code","text":"python3 -B score.py cases.json \"$out/screen/predictions.json\" > \"$out/score.json\""}
+{"type":"code","text":"python3 -B reconstruct.py \"$out\" > \"$out/reconstruction.json\""}
+{"type":"code","text":"python3 -B audit.py \"$out\""}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Reconstruction runs in a fresh process. It reads the packet bytes and"}
+{"type":"text","text":"reference hashes, without the support file or an activation cache. It"}
+{"type":"text","text":"regenerates all selected matrices and all intermediate stack states. The"}
+{"type":"text","text":"negative control deliberately attempts to remove one overlapping program"}
+{"type":"text","text":"without clearing the other. That disposable process exits with the altered"}
+{"type":"text","text":"RAM copy. The model files remain untouched. Compare token sequences,"}
+{"type":"text","text":"scores, matrix hashes and sign choices. Timings and memory readings vary"}
+{"type":"text","text":"across runs. Floating-point reductions may differ on other hosts."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Cost boundaries"}
+{"type":"break"}
+{"type":"text","text":"Each edited matrix is 1,024 × 3,584. Its Q4_K packed data takes 2,064,384"}
+{"type":"text","text":"bytes, Q16 data takes 7,340,032 bytes plus 4,096 scale bytes, and an FP32"}
+{"type":"text","text":"working copy takes 14,680,064 bytes. There are two Q16 matrices. The screen"}
+{"type":"text","text":"keeps extra evaluation copies for prefix sharing and the original conversion"}
+{"type":"text","text":"control."}
+{"type":"break"}
+{"type":"text","text":"All fitted arms use four score-bearing prefills plus eight readouts on cached"}
+{"type":"text","text":"upstream states, four prefix replays to reconstruct, and for Q16 arms another"}
+{"type":"text","text":"four to undo. These replays see no new labels. The seed control could omit"}
+{"type":"text","text":"anchor records and prefix replay in a specialized implementation. The measured"}
+{"type":"text","text":"LoRA path reconstructs two FP32 factors (18,432 bytes) and materializes their"}
+{"type":"text","text":"product for scoring. Its revert timer excludes deallocation. ICL repeats the"}
+{"type":"text","text":"four demonstrations on every test prompt. They occupy 131 and 153 tokenizer"}
+{"type":"text","text":"IDs for formatting and arithmetic, respectively, or 295 and 345 bytes if"}
+{"type":"text","text":"packed at 18 bits per token before framing. The raw demonstration strings"}
+{"type":"text","text":"are 478 and 519 UTF-8 bytes. No common wall-time or RAM advantage follows."}
+{"type":"break"}
+{"type":"text","text":"Identical prefixes share one upstream computation within a test question."}
+{"type":"text","text":"Generated token counts, calls and timing include early stops. This favors"}
+{"type":"text","text":"later arms on cache hits. Per-arm decode seconds must not be ranked."}
+{"type":"text","text":"The support comparison uses the same label and score budget with slightly"}
+{"type":"text","text":"different linear algebra work. This is one reset rank-one fitting rule, with"}
+{"type":"text","text":"no full gradient step, iterative Adam training or unrestricted LoRA search."}

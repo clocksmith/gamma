@@ -1,0 +1,21 @@
+{"type":"document","version":1,"sha256":"a53a48a7e769254b1dacd8ac97ad11e043e2f05a3270d7658b724237220537f9","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Result: stock Inkling can call Reploid's tools once it is shown how"}
+{"type":"break"}
+{"type":"text","text":"**Stop.** With a one-line list, three solved examples and a short thought, stock Inkling gets 46 of 48 requests right. Its thoughts average 10 tokens a request. [The rule](PLAN.md#the-rule), fixed beforehand, calls that cheap and leaves at most 2 requests for a trained edit to win. No LoRA will be trained on this."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Tool list "," Examples "," Thinks "," Right of 48 "," Steps "," Seconds "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" `bare` "," none "," no "," no "," 1 "," 2,935 "," 437 "]}
+{"type":"row","cells":[" `three` "," none "," yes "," no "," 8 "," 2,717 "," 323 "]}
+{"type":"row","cells":[" `short` "," one line a tool "," no "," no "," 7 "," 2,273 "," 311 "]}
+{"type":"row","cells":[" `short3` "," one line a tool "," yes "," no "," 38 "," 2,721 "," 406 "]}
+{"type":"row","cells":[" `full3` "," every argument explained "," yes "," no "," 42 "," 2,700 "," 497 "]}
+{"type":"row","cells":[" `think` "," one line a tool "," yes "," yes, briefly "," **46** "," 3,374 "," 577 "]}
+{"type":"break"}
+{"type":"text","text":"The list and the examples are needed together. Either one alone gives 7 or 8."}
+{"type":"break"}
+{"type":"text","text":"**What is left to save** is the list itself: 1,263 tokens read once and copied, 120 seconds and 500 MB on this computer. The plan set that aside as something a prompt cache already handles."}
+{"type":"break"}
+{"type":"text","text":"**Checks.** [The six answer files](ANSWERS.sha256) were hashed and pushed before any was marked, in commit 2e581a4d8. Every arm ran with [the published files](PINS.sha256) and was marked with [the published grader](GRADER.sha256). A first run, killed at 36 of 48, had written the same text and step counts for all 36 in all six arms."}
+{"type":"break"}
+{"type":"text","text":"**Limits.** These are 48 open questions by one author, who is the same kind of model as the builder. The seconds come from a computer that was busy with other work."}

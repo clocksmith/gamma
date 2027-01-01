@@ -1,0 +1,107 @@
+{"type":"document","version":1,"sha256":"b87c59d21fa18a0b4263eaba4c91397fcc2e704d95baace791d374c2986ee32c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Solution: FXCM Joint Budget Composition"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Feasibility"}
+{"type":"break"}
+{"type":"text","text":"For every integer `n >= 0`,"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Delta(n) = C - S + n Q >= C - S"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"because `Q >= 1`. Therefore no allocation is feasible when"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"C - S > M - G."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Conversely, if `C - S <= M - G`, choosing `n = 0` satisfies the admission"}
+{"type":"text","text":"condition. Hence feasibility is equivalent to"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"C - S <= M - G."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Largest fungible allocation"}
+{"type":"break"}
+{"type":"text","text":"Assume feasibility. Rearranging the admission condition gives"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"n Q <= M - G - C + S."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Since `n` is a nonnegative integer and `Q` is positive, the largest admissible"}
+{"type":"text","text":"value is"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"n* = floor((M - G - C + S) / Q)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This value is feasible by the definition of the floor. Increasing it by one"}
+{"type":"text","text":"would require more than the available margin, so it is maximal."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Residual"}
+{"type":"break"}
+{"type":"text","text":"Define"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"R = M - G - Delta(n*)."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Euclidean division gives"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"0 <= R < Q."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Thus the maximal quantized allocation leaves a nonnegative residual smaller"}
+{"type":"text","text":"than one allocation quantum."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Application arithmetic"}
+{"type":"break"}
+{"type":"text","text":"The restored `idx13` table minus the tight-cell saving costs:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"192,937,984 - 111,820,800 = 81,117,184 bytes."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The PPMD increase costs:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"24 * 1,048,576 = 25,165,824 bytes."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Therefore the joint static payload delta is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"81,117,184 + 25,165,824 = 106,283,008 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"or exactly:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"106,283,008 / 1024 = 103,792 KiB."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The PPMD arena grows from `20,352 KiB` to:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"20,352 + 24,576 = 44,928 KiB."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Transfer boundary"}
+{"type":"break"}
+{"type":"text","text":"The proof establishes exact static requested-payload arithmetic only. It does"}
+{"type":"text","text":"not establish:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"allocator and page-rounding overhead;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"process-tree or single-process peak RSS;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"archive improvement;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"deterministic arithmetic-coder behavior;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact reconstruction;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"source-package cost;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"runtime eligibility."}
+{"type":"break"}
+{"type":"text","text":"The candidate receives zero score credit until a native guarded gate supplies"}
+{"type":"text","text":"all applicable receipts. Final eligibility still requires complete full-corpus"}
+{"type":"text","text":"execution under the official resource rules."}

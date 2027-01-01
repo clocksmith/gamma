@@ -1,0 +1,91 @@
+{"type":"document","version":1,"sha256":"70754b6636f81c4dadf769044abda73622a2b953431ec772f17f2fcc0ef8698b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"PCMF-1: Paid Conditional Multinomial Fibers"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"`FROZEN RESEARCH PROBLEM`"}
+{"type":"field","key":"Version","space":" ","value":"`PCMF-1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Definitions"}
+{"type":"break"}
+{"type":"text","text":"Let \\(x=x_1\\ldots x_n\\) be a word over a finite ordered alphabet \\(A\\)."}
+{"type":"text","text":"Before position \\(i\\), a deterministic causal function of"}
+{"type":"text","text":"\\(x_1\\ldots x_{i-1}\\) produces a context \\(\\kappa_i\\) in a finite set \\(C\\)."}
+{"type":"text","text":"For \\(c\\in C\\), define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"I_c=\\{i:\\kappa_i=c\\},\\qquad"}
+{"type":"text","text":"n_{c,a}=|\\{i\\in I_c:x_i=a\\}|,\\qquad"}
+{"type":"text","text":"N_c=|I_c|."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The exact parent ideal cost on \\(I_c\\) is \\(P_c\\). A selected context transmits"}
+{"type":"text","text":"its nonzero count vector at price \\(d_c\\) bits and codes its next-symbol"}
+{"type":"text","text":"subsequence without replacement. Unselected contexts retain the parent code."}
+{"type":"text","text":"A nonempty selected family pays one shared framing price \\(h\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"text","text":"Prove all of the following."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The sets \\(I_c\\) uniquely partition the sequence positions."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Conditional on the count vector, the number of possible symbol"}
+{"type":"text","text":"   subsequences at context \\(c\\) is"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   M_c=\\frac{N_c!}{\\prod_{a\\in A}n_{c,a}!}."}
+{"type":"text","text":"   \\]"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"If the next symbol at context \\(c\\) receives probability equal to its"}
+{"type":"text","text":"   remaining count divided by the remaining total for \\(c\\), every admissible"}
+{"type":"text","text":"   subsequence has probability \\(1/M_c\\)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Prove the same probability identity after factoring every categorical"}
+{"type":"text","text":"   choice through a fixed ordered binary tree over \\(A\\)."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"For a selected context family \\(U\\), define ideal saving"}
+{"type":"text","text":"   \\["}
+{"type":"text","text":"   G(U)="}
+{"type":"text","text":"   \\sum_{c\\in U}"}
+{"type":"text","text":"   \\left[P_c-d_c-\\log_2M_c\\right]-h,"}
+{"type":"text","text":"   \\]"}
+{"type":"text","text":"   and \\(G(\\varnothing)=0\\). Prove that the inclusion-minimal optimum contains"}
+{"type":"text","text":"   every context with strictly positive bracketed contribution if their sum"}
+{"type":"text","text":"   exceeds \\(h\\), and otherwise is empty."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Give canonical tie rules, a finite certificate, and construction bounds."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Prove exact causal reconstruction when the decoder receives selected"}
+{"type":"text","text":"   contexts and count vectors before the stream, chooses the parent or"}
+{"type":"text","text":"   multinomial code from its reconstructed prefix, and updates the parent"}
+{"type":"text","text":"   predictor after every reconstructed symbol."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"Explain why ideal type-class length does not determine the exact bytes of"}
+{"type":"text","text":"   a finite-precision range coder."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen application"}
+{"type":"break"}
+{"type":"text","text":"For WRT position \\(i\\ge2\\),"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\kappa_i=256x_{i-2}+x_{i-1}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The first two positions always use the parent. The exact input is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"results/wrt_wiki_shell_v1/trace_1m_v1/residual_cache.tsv"}
+{"type":"code","text":"results/wrt_wiki_shell_v1/trace_1m_v1/wrt_stream.bin"}
+{"type":"code","text":"results/wrt_wiki_shell_v1/trace_1m_v1/output.cmix"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The side model uses:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"selected-context count: 4 bytes"}
+{"type":"code","text":"side-payload length:    4 bytes"}
+{"type":"code","text":"each context key:       2 bytes"}
+{"type":"code","text":"each support size:      2 bytes"}
+{"type":"code","text":"each support symbol:    1 byte"}
+{"type":"code","text":"each symbol count:      3 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"All selected contexts share one frozen 16-bit binary-tree range stream."}
+{"type":"text","text":"Unselected contexts retain exact parent bit probabilities."}
+{"type":"break"}
+{"type":"text","text":"Promotion requires parent payload identity, a nonempty side-coder roundtrip,"}
+{"type":"text","text":"exact WRT reconstruction, at least 2,000 net bytes per million raw bytes, and"}
+{"type":"text","text":"complete source cost. Failure retires this context-two complete-distribution"}
+{"type":"text","text":"representation without a context-length, support-pruning, or probability"}
+{"type":"text","text":"resolution sweep."}

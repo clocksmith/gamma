@@ -1,6 +1,6 @@
 # Short weight edits helped motion but missed the posture gate
 
-**Stop here.** Both dense adapters worked. A 200-byte program recovered 81.8% of the motion adapter's net improvement and 35.5% of the posture adapter's. The [frozen rule](PROTOCOL.md) required at least half on **each** skill. A single six-way softmax refit beat both programs on their respective skills. For this sensor problem, use that refit if replacing the head is practical. No B versus C, new search, scaling or Self-Transform Rung 3 claim.
+**Stop here.** Both dense adapters worked. A 200-byte program recovered 81.8% of the motion adapter's net improvement and 35.5% of the posture adapter's. The [frozen rule](PROTOCOL.doc.jsonl) required at least half on **each** skill. A single six-way softmax refit beat both programs on their respective skills. For this sensor problem, use that refit if replacing the head is practical. No B versus C, new search, scaling or Self-Transform Rung 3 claim.
 
 ## What the positive control established
 

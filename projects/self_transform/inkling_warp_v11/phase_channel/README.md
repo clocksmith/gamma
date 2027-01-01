@@ -1,8 +1,8 @@
 # Learning sequences of quarter turns before measuring real placements
 
-The 16-state phase method qualifies for the separate [physical test](../phase_stream/PLAN.md). In two **generated** distributions it projected 168,547,898 and 177,433,518 changes. The latter cost is 9.87% below the lower bound for any decoder receiving one binary observation per position under uniform independent demand. A weaker conclusion follows against competitors with more observations. The multilevel control needed only 35,436 more projected changes on the broad distribution and fewer on the centered one. The additional nonlinear coupling lost to simpler phase transitions on both distributions at both widths.
+The 16-state phase method qualifies for the separate [physical test](../phase_stream/PLAN.doc.jsonl). In two **generated** distributions it projected 168,547,898 and 177,433,518 changes. The latter cost is 9.87% below the lower bound for any decoder receiving one binary observation per position under uniform independent demand. A weaker conclusion follows against competitors with more observations. The multilevel control needed only 35,436 more projected changes on the broad distribution and fewer on the centered one. The additional nonlinear coupling lost to simpler phase transitions on both distributions at both widths.
 
-[Rate question](PLAN.md) · [Information bound](PROOF.md) · [Equal-budget fits](TRAIN.md) · [All results](TABLES.md) · [Reconstruction](REPLAY.md)
+[Rate question](PLAN.doc.jsonl) · [Information bound](PROOF.doc.jsonl) · [Equal-budget fits](TRAIN.doc.jsonl) · [All results](TABLES.doc.jsonl) · [Reconstruction](REPLAY.doc.jsonl)
 
 ## What was learned
 

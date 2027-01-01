@@ -109,7 +109,7 @@ retaining a legal dictionary. Both left 71 and 72 unresolved within their
 run budgets. The existing 72-entry dictionary remains independently checked,
 and the minimum remains 71 or 72.
 
-The fresh test followed the [sealed selection rule](FRESH-PROTOCOL.md).
+The fresh test followed the [sealed selection rule](FRESH-PROTOCOL.doc.jsonl).
 Seven new groups qualified. Across the five full-rank groups BITS checked
 10 of 10 questions and Canzar checked one, with one additional concordant
 solver-only no. Across two lower-rank groups the counts were four versus

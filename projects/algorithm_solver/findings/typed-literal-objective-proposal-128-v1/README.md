@@ -69,7 +69,7 @@ frozen candidate and authority; new training never grants protected access.
 including the shared 2,048-token full-text context, within the stated budgets. This does not authorize the older
 rebuilt-corpus training proposal, installs, new models or expanded search bounds.
 
-The [complete owner approval packet](OWNER_APPROVAL.md) and
+The [complete owner approval packet](OWNER_APPROVAL.doc.jsonl) and
 [machine-readable identities and bounds](owner-approval-packet.json) now include
 the original/checkpoint/initialization hashes, explicit family separation, full
 combined budget, matched baseline and GPU measurement caveats. The opt-in loss

@@ -1,0 +1,30 @@
+{"type":"document","version":1,"sha256":"1bc2b028ee4ef9f0c6b82f1bc0cdf7564037bbbf01ef7120e31065db8b290c2f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Bounded source audit"}
+{"type":"break"}
+{"type":"text","text":"The 32 frozen reference sources and both transformed arms passed the original"}
+{"type":"field","key":"typed/effect replay","space":" ","value":"2,826 cases and 106 isolated executions per arm, with zero"}
+{"type":"text","text":"reference fallbacks. Independent verification regenerated the transformations"}
+{"type":"text","text":"and checked all retained observations. See `qualification-summary.json`."}
+{"type":"break"}
+{"type":"text","text":"The syntactic reflection guard is intentionally **not a general reflection"}
+{"type":"text","text":"detector or equivalence proof**. `String(functionValue)`, aliases of reflective"}
+{"type":"text","text":"methods and computed property names can observe source formatting or binding"}
+{"type":"text","text":"names without a literal `.toString` or `.name`. New source populations require"}
+{"type":"text","text":"their own source audit, conservative rejection and fresh exact-byte replay."}
+{"type":"break"}
+{"type":"text","text":"For this fixed pilot, an AST inventory of every call/new target and string"}
+{"type":"text","text":"literal found no eval/Function/Reflect/Object reflection route or reflective"}
+{"type":"text","text":"property string. The sole direct `String` calls are in problem 1088: its numeric"}
+{"type":"text","text":"limit and numeric digit/rotation array entries; they do not receive functions."}
+{"type":"text","text":"`String.fromCharCode` in 1061 constructs characters from integer codes. Other"}
+{"type":"text","text":"calls target explicit local algorithms, numeric helpers, collection methods,"}
+{"type":"text","text":"typed arrays, node constructors or ordinary string operations. This is a"}
+{"type":"text","text":"bounded inspection of admitted sources, not a claim about arbitrary JavaScript"}
+{"type":"text","text":"or adversarial callable/proxy inputs outside the pinned problem contracts."}
+{"type":"break"}
+{"type":"text","text":"The post-rename graph currently checks variable order, scope, neighbor sets and"}
+{"type":"text","text":"reference counts, not a canonical occurrence-to-binding map. Exact-span edits,"}
+{"type":"text","text":"capture constraints, AST checks and the independent finite replay support this"}
+{"type":"text","text":"pilot. A future generalization should strengthen occurrence-level resolution"}
+{"type":"text","text":"checking in a new version and requalify its exact output bytes; historical"}
+{"type":"text","text":"contracts and receipts must not be silently changed."}

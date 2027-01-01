@@ -1,0 +1,35 @@
+{"type":"document","version":1,"sha256":"5a9ef91f4290db0519ed406a65889ff4b4a24d403d1bd8f996d69e8dceef0e5f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Hutter Frontier Schema"}
+{"type":"break"}
+{"type":"text","text":"`docs/hutter_frontier.json` is the curated research frontier. It complements the"}
+{"type":"text","text":"generated operational `docs/status_receipt.json`; it does not replace it."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Candidate fields"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`id`, `name`, `rank`, `status`, `evidence_tier`: required identity fields."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`scope_bytes`: measured raw input scope."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`archive_bytes`, `program_bytes`, `forecast_score`: counted metrics when known."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`measured_gain_bytes`, `gain_bytes_per_1m`: direct matched measurements."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`score_credit_bytes`: bytes allowed to affect the constructive forecast; always zero"}
+{"type":"text","text":"  for idea, proxy, oracle, and causal-shadow rows."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`source_paths`: receipt paths supporting the row."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`source_required`: whether missing source paths fail strict validation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`metric_assertions`: optional JSON-pointer checks binding values to source receipts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`decision`, `next_gate`, `disqualifiers`: current interpretation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`parent_candidate_id`: optional lineage parent."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`additional_runs`: source-bound measurements for other scopes or populations."}
+{"type":"break"}
+{"type":"text","text":"Allowed status values are `active`, `promotable`, `retired_unchanged`, `quarantined`,"}
+{"type":"text","text":"and `historical_control`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arithmetic"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"target_score = 105000000"}
+{"type":"code","text":"margin_bytes = target_score - forecast_score"}
+{"type":"code","text":"debt_bytes = max(forecast_score - target_score, 0)"}
+{"type":"code","text":"required_gain_B_per_M = debt_bytes / 1000 + added_program_bytes / 1000"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Do not infer a full score from a measured gain unless the row records a projection basis"}
+{"type":"text","text":"and fully counted program size."}

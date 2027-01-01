@@ -1,0 +1,37 @@
+{"type":"document","version":1,"sha256":"6138f9d6c9d08e9aac8a446859eb1e1b243106f036013eee2609505c68d1d156","eol":"\n"}
+{"type":"field","key":"North-star link","space":" ","value":"[G4](../../../../README.md#g4-specialization) accepts \"cost at equal quality\", with everything charged."}
+{"type":"field","key":"Headroom check","space":" ","value":"three solved questions that never change cost what the LoRA costs, and they got as many right."}
+{"type":"break"}
+{"type":"heading","level":1,"space":" ","title":"Result: the SQL LoRA isn't worth it for cost either"}
+{"type":"break"}
+{"type":"text","text":"**Three fixed examples in the prompt match the LoRA, 52 of 64 each, for the same price.** So [the rule](PLAN.md#the-rule), published before the first answer, closes the test at 64 questions. It asked for at least 2 more right than a prompt that costs the same. The other 64 questions stay unasked. G4 stays at zero qualified skills."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Before the question "," Right of 32 "," Next 32 "," Right of 64 "," Tokens written "," The LoRA's least saving "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" `lora` "," the tables "," 27 "," 25 "," **52** "," 1,899 "," "]}
+{"type":"row","cells":[" `fixed` "," three solved questions that never change, the tables, five sentences on the form "," 26 "," 26 "," **52** "," 1,648 "," none, 10% dearer "]}
+{"type":"row","cells":[" `fast` "," three looked-up solved questions, the rest the same "," 26 "," 24 "," 50 "," 1,969 "," 16% "]}
+{"type":"row","cells":[" `one` "," one looked-up solved question, the rest the same "," 24 "," 24 "," 48 "," 2,040 "," 8% "]}
+{"type":"break"}
+{"type":"text","text":"\"Least saving\" is the lowest of the six ways of counting in [the plan](PLAN.md#the-rule)."}
+{"type":"break"}
+{"type":"columns","cells":[" The LoRA against "," Only the LoRA right "," Only the prompt right "," A coin toss does as well "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" `fixed` "," 5 "," 5 "," 62 in 100 "]}
+{"type":"row","cells":[" `fast` "," 6 "," 4 "," 38 in 100 "]}
+{"type":"row","cells":[" `one` "," 9 "," 5 "," 21 in 100 "]}
+{"type":"break"}
+{"type":"text","text":"**What it adds to [round 2](../RESULT2.md).** That round compared the LoRA with looked-up examples and found that it reads less. Nobody had asked for fixed examples without a thought. They are read once and then kept, they need no search through 6,929 solved questions, and here they were as right as the LoRA."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Checks"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The answers' [hashes](ANSWERS.sha256) were pushed before each half was marked. The files are the same on both computers."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"[read.py](read.py) applied the rule. An independent reviewer had blocked its first version, and it was mended before any mark."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The grader refused the second half at first, because [one database wasn't on its list](PLAN.md#limits). Its hash was published before any mark of that half existed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every reply held a query."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Limits"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"64 questions can't show that two ways are equally good. They show that this LoRA has no lead worth another 64 under our rule."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`fixed` wins on price only where a server keeps the three examples in memory. Read afresh for every question, they would cost more than the LoRA."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The questions share databases, so the coin toss flatters every difference."}

@@ -1,0 +1,47 @@
+{"type":"document","version":1,"sha256":"641448a5c447286f7ff326656d770f22e914223965295f9f7b5e8e2e09b7de40","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"scaling-v1: predicting where token gain stops beating BPE, from training data alone"}
+{"type":"break"}
+{"type":"text","text":"Frozen 2026-11-27 before any confirmatory chain was scored, before predictions for the confirmatory sizes were"}
+{"type":"text","text":"computed, and before any file of the test pool was opened by any session."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"Exact-parser token gain (open, lazy greedy, `fixed-source-v3` `greedy-entry`, policy `s1-whole`, L = 16) beats BPE"}
+{"type":"text","text":"(same engine, mode `bpe`) at small fragment counts and loses at large ones. K* is the smallest fragment count k on a"}
+{"type":"text","text":"50-fragment grid from which open uses more tokens than BPE at every larger grid point, refined to 10 fragments"}
+{"type":"text","text":"(`explore_scaling.py`). Can K* be predicted from the training files and the open chain alone, without held-out data?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Development evidence (already seen)"}
+{"type":"break"}
+{"type":"field","key":"Eight points","space":" ","value":"CodeNet `primary` subsets of 50, 100, 150, 200 problems scored on CodeNet `dev`; catalogue training"}
+{"type":"text","text":"subsets of 50, 100, 200, 400 problems scored on catalogue `dev` (`out/dev-scaling-*.json`). K* grows about as"}
+{"type":"text","text":"N^0.75 to N^0.8 and its bytes per slot are not constant (86.6 to 185.0). The onset statistic (`explore_onset.py`,"}
+{"type":"text","text":"`out/dev-onset-*.json`) at threshold 0.6, window 200 and scale 0.913 predicts all eight within 10.4% (mean 4.7%);"}
+{"type":"text","text":"constant bytes per slot (B1) misses by up to 49.7%."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen rule and baselines (`predict.py`)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Onset:** K_0.6 = first k at which at least 60% of the 200 open fragments ending at k occur in exactly one training"}
+{"type":"text","text":"  problem's text; prediction round(K_0.6 / 0.913)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B1:** round(N / 123.6), N = training bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**B2:** round(exp(-1.810) N^0.743), a power law fitted on the four catalogue development sizes (it uses held-out"}
+{"type":"text","text":"  sweeps; the onset rule does not)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Confirmatory test"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Training: the first 800, 1,600 and 2,269 catalogue training problems (`sets/catalogue-train.json`, nested), open"}
+{"type":"text","text":"  and BPE chains to 16,384, 24,576 and 32,768 entries, engine `build_engine.sh` (frozen engine, file cap raised only)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Deciding set: the sealed catalogue test pool, 600 problems (`sets/catalogue-test.json`), never opened before"}
+{"type":"text","text":"  `score.py` runs. Secondary: catalogue dev."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Pass:** the onset prediction is within 20% of the test-pool K* at every size, and its mean absolute log error is"}
+{"type":"text","text":"  below B1's. Whether it beats B2 is reported, not decisive. A size whose K* or prediction is undefined counts as a"}
+{"type":"text","text":"  miss."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Order: chains finish; `predict.py` writes `out/predictions.json` (training data only) and it is committed; then a"}
+{"type":"text","text":"  separate agent session runs `score.py` and nothing else."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Limits"}
+{"type":"break"}
+{"type":"text","text":"The catalogue solutions were written by agents in this project. Builder, rule fitting and holdout split are one"}
+{"type":"text","text":"author; the split is a hash rule committed with this file; the scorer is a separate agent session running frozen code,"}
+{"type":"text","text":"not an independent party. The test pool is a different set of problems from the same catalogue, not a different"}
+{"type":"text","text":"domain."}

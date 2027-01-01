@@ -1,6 +1,6 @@
 # J/K boundary-repaired qualification lane
 
-This lane holds the five J/K problems whose mandatory review set `independent_references_and_boundaries` to false: 3820, 3821, 3825, 3835 and 3850, each in Python and JavaScript. See the [J/K rejection results](../continuation-jk-rejection-20261028-v1/RESULTS.md). The case set is every original J/K case for those problems plus new boundary cases from [boundary_cases.py](boundary_cases.py). Boundary rows that repeat an original row are dropped.
+This lane holds the five J/K problems whose mandatory review set `independent_references_and_boundaries` to false: 3820, 3821, 3825, 3835 and 3850, each in Python and JavaScript. See the [J/K rejection results](../continuation-jk-rejection-20261028-v1/RESULTS.doc.jsonl). The case set is every original J/K case for those problems plus new boundary cases from [boundary_cases.py](boundary_cases.py). Boundary rows that repeat an original row are dropped.
 
 Each new expected value comes from a method different from the candidates', and no candidate source is read:
 

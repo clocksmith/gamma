@@ -1,0 +1,213 @@
+{"type":"document","version":1,"sha256":"1d52516de12a4094cd4ba6704b367ecc5836384b6d23741bc1c77b81973b5065","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Stage 3 workflow"}
+{"type":"break"}
+{"type":"text","text":"The public repo contains the runner, a blocked [config template](stage3.json),"}
+{"type":"text","text":"and process documents. Put the unseen task and all answer keys outside the Git"}
+{"type":"text","text":"checkout. Do not adapt anything in the starter repos or the frozen practice run"}
+{"type":"text","text":"to a scored task."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Prepare the private task"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"A task author drafts the initial workflow, deterministic service simulator,"}
+{"type":"text","text":"   and two changes. Give that brief to a separate check author, without the"}
+{"type":"text","text":"   starters or any submissions. The check author writes the checks, records"}
+{"type":"text","text":"   ambiguous requirements, and proves that two differently structured"}
+{"type":"text","text":"   reference apps pass and that planted behavior faults fail the intended"}
+{"type":"text","text":"   checks. The check author hands over those apps as the"}
+{"type":"text","text":"   [controls](#controls-the-freeze-runs) the freeze runs. No scored run starts"}
+{"type":"text","text":"   with these checks unvalidated."}
+{"type":"text","text":"   For the repair plan the check author also builds one finished app on each"}
+{"type":"text","text":"   pinned starter, changing nothing under `packages/` or `tool/` and leaving the"}
+{"type":"text","text":"   supplied service untouched, and plants the same app-level fault in both. Each"}
+{"type":"text","text":"   fault patch removes the app's own tests of the faulted behavior, and the"}
+{"type":"text","text":"   faulted app must still pass its own test suite."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Give the participant materials to separate reviewers. Ask one to make the"}
+{"type":"text","text":"   case that the setup unfairly favors vanilla and the other to look for the"}
+{"type":"text","text":"   opposite. Neither edits the tests. Save the two reports and any unresolved"}
+{"type":"text","text":"   objections. Use [the role briefs](templates/roles.md) to hand off the work."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Prepare a directory owned by the operator, with access only for that user"}
+{"type":"text","text":"   (mode 0700). Put the private config at `stage3.json`, task materials under"}
+{"type":"text","text":"   `task/`, and reviewer reports at `review/react.md` and `review/vanilla.md`."}
+{"type":"text","text":"   Put run receipts under `state/`, not under the hashed task tree. Build"}
+{"type":"text","text":"   assignments must not have that private directory in their working tree."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Pin the two starter commits, the tested Opus and Neon CLI versions, and"}
+{"type":"text","text":"   Sol's API adapter digest, model, and effort. The third route is `sol-api`;"}
+{"type":"text","text":"   do not silently substitute the Codex CLI when a quota or provider fails."}
+{"type":"text","text":"   Record the paired order, per-step caps, per-provider caps, and machine load"}
+{"type":"text","text":"   rules. The blocked template cannot launch a paid assignment."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Each pinned starter commit must contain `tool/check_boundaries.mjs` and"}
+{"type":"text","text":"     `tool/architecture.json`; the runner scores with those copies."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"`adapterSha256` is the SHA-256 of `runner/openai_api_agent.mjs` at the"}
+{"type":"text","text":"     runner revision being frozen. The adapter changed on 2026-12-09, so an"}
+{"type":"text","text":"     older digest no longer matches."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Every route other than the Claude CLI needs a price table in the config."}
+{"type":"text","text":"     The runner meters those routes from it and refuses a config without one."}
+{"type":"item","indent":"   ","marker":"-","space":" ","text":"Each route needs a passing probe receipt under `state/probes/`, made on"}
+{"type":"text","text":"     the run host with the sandbox code being frozen. Receipts made before a"}
+{"type":"text","text":"     sandbox change are refused. A probe is one small paid call per route (cap"}
+{"type":"text","text":"     $0.50) and needs the owner's agreement; a scored config cannot launch one."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Controls the freeze runs"}
+{"type":"break"}
+{"type":"text","text":"The checks have to be seen accepting finished work and rejecting unfinished or"}
+{"type":"text","text":"broken work before anything is sealed. Declare the check author's apps in the"}
+{"type":"text","text":"private config. Each control is a directory under `task/` with `index.html` at"}
+{"type":"text","text":"its root, served as it is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"json"}
+{"type":"code","text":"\"controls\": ["}
+{"type":"code","text":"  { \"id\": \"ref-a-release\", \"path\": \"task/controls/ref-a\", \"query\": \"stage=release\", \"stage\": \"release\", \"expect\": \"pass\" },"}
+{"type":"code","text":"  { \"id\": \"ref-b-release\", \"path\": \"task/controls/ref-b/release\", \"stage\": \"release\", \"expect\": \"pass\" },"}
+{"type":"code","text":"  { \"id\": \"fault-1\", \"path\": \"task/controls/fault-1\", \"stage\": \"change1\", \"expect\": \"fail\", \"failedGates\": [\"<check it must fail>\"] }"}
+{"type":"code","text":"],"}
+{"type":"code","text":"\"diagnosis\": { \"faultsByArm\": { \"v2\": {"}
+{"type":"code","text":"  \"patchPath\": \"...\", \"symptomPath\": \"...\", \"checkPath\": \"...\", \"assertionId\": \"...\","}
+{"type":"code","text":"  \"control\": { \"reproPath\": \"task/controls/v2-fault/REPRO.json\", \"cleanPath\": \"task/controls/v2-fault/clean\", \"faultedPath\": \"task/controls/v2-fault/faulted\" }"}
+{"type":"code","text":"} } }"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"That `diagnosis` shape belongs to a practice config that chains diagnosis after"}
+{"type":"text","text":"an agent's own changes. A scored repair plan (`links` of `diagnose`, `repair`)"}
+{"type":"text","text":"declares its inherited apps instead:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"json"}
+{"type":"code","text":"\"diagnosis\": { \"faultsByArm\": { \"v2\": {"}
+{"type":"code","text":"  \"inheritedPath\": \"task/repair/inherited/v2\", \"patchPath\": \"task/repair/fault-v2.patch\","}
+{"type":"code","text":"  \"symptomPath\": \"task/repair/SYMPTOM.md\", \"checkPath\": \"task/checks/<app>/check.mjs\","}
+{"type":"code","text":"  \"assertionId\": \"...\", \"reproPath\": \"task/repair/REPRO.reference.json\""}
+{"type":"code","text":"} } }"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"`inheritedPath` is a plain source tree. Each top-level entry in it replaces the"}
+{"type":"text","text":"pinned starter's, so it normally holds `example/` alone."}
+{"type":"break"}
+{"type":"text","text":"`stage` is `release`, `change1` or `change2`. `query` is optional, for a"}
+{"type":"text","text":"reference app that serves every step from one directory. The freeze refuses"}
+{"type":"text","text":"unless all of these hold:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Each untouched pinned starter builds under the harness, passes its own"}
+{"type":"text","text":"  boundary check, and fails the release checks."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"At every step the study scores, two reference apps in different directories"}
+{"type":"text","text":"  pass."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"At every step, at least one control fails. At release the untouched starters"}
+{"type":"text","text":"  count. A failing control that lists `failedGates` must fail those checks, not"}
+{"type":"text","text":"  only some other one."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"For each arm's fault, the reference reproduction passes on the clean app and"}
+{"type":"text","text":"  fails on the faulted app for the declared assertion."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"In a repair plan, each inherited app builds under the harness clean and"}
+{"type":"text","text":"  faulted. Clean, it passes its boundary check and every check. Faulted, it"}
+{"type":"text","text":"  fails the check the fault was planted for."}
+{"type":"break"}
+{"type":"text","text":"A check that crashes, or returns an incomplete verdict, on a control is reported"}
+{"type":"text","text":"as a fault of the check. The results are recorded in `SEALED.json`. To run the"}
+{"type":"text","text":"controls alone, with no agent, no spend and nothing sealed:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"STAGE3_STATE=/absolute/path/to/private-root/state \\"}
+{"type":"code","text":"  node stage3/runner/run.mjs controls --config /absolute/path/to/private-root/stage3.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"It prints every result and exits 2 with a list of problems when a rule fails."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Three owner approvals"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Task:** The owner reviews the brief, both changes, check validation and"}
+{"type":"text","text":"  both review reports before the freeze. Approval applies only to the exact"}
+{"type":"text","text":"  reviewed bundle."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Spending:** The owner approves the per-step and provider-wide caps"}
+{"type":"text","text":"  separately. The practice-run dollar reservations do not authorize spending"}
+{"type":"text","text":"  on this study. Stop on unknown spend instead of assuming it was zero."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Publication:** The owner approves the exact sanitized public materials after"}
+{"type":"text","text":"  the audit. Approval to run is not approval to publish. The factory does not"}
+{"type":"text","text":"  push a report or copy original receipts into a public repo."}
+{"type":"break"}
+{"type":"text","text":"From `projects/ui_default_bench/`, use the factory to read the pending digests and see which approval is missing:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"bash stage3/runner/launch.sh inspect --root /absolute/path/to/private-root"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"After the owner authorizes the relevant step, the operator records the matching"}
+{"type":"text","text":"digest as `{\"digest\":\"<64-character hash>\"}` in `approve-task.json` or"}
+{"type":"text","text":"`approve-spend.json`. The `publication` phase checks the corresponding"}
+{"type":"text","text":"`approve-publication.json`; it does not upload anything. Do not create an"}
+{"type":"text","text":"approval on the owner's behalf without authorization. The phases are `freeze`, `run`, `measure`, `audit`"}
+{"type":"text","text":"and `report`; explicit execution requires `--execute`. A change to the approved"}
+{"type":"text","text":"inputs invalidates the approval. No approval or scored seal ships with the"}
+{"type":"field","key":"public template. The digest files are the only approvals","space":" ","value":"a `launchApproved`"}
+{"type":"text","text":"key in the config is refused, because nothing ever read it."}
+{"type":"break"}
+{"type":"text","text":"The `report` phase writes `publication/summary.json` and"}
+{"type":"text","text":"`publication/tables.md` from the audited scorecard. The writer quotes figures"}
+{"type":"text","text":"only from those two files. The `publication` phase refuses when either is"}
+{"type":"text","text":"missing or differs from the audited scorecard, so a retyped or edited number"}
+{"type":"text","text":"cannot be approved."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Score without changing the test"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Build, change, and change again. Each fresh builder receives the last"}
+{"type":"text","text":"  submitted source plus the currently released request. The scored runner starts"}
+{"type":"text","text":"  a new Git history for that worktree after installing the current request or"}
+{"type":"text","text":"  fault, so earlier commits are not part of the agent's checkout. Builders must not"}
+{"type":"text","text":"  receive hidden tests, future requests, reviewers' notes, or another arm's"}
+{"type":"text","text":"  checkouts. Check the exact submitted commit, not whatever is at HEAD."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The boundary check is the runner's. It takes the checker and its policy from"}
+{"type":"text","text":"  the pinned starter commit, writes them over whatever the submission has, and"}
+{"type":"text","text":"  runs them after the build. A violation is the builder's failure. A checker"}
+{"type":"text","text":"  that cannot run is a harness fault."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every route stops at its step cap during the call: the Claude CLI through its"}
+{"type":"text","text":"  own budget flag, the OpenAI adapter between requests, and the runner for a CLI"}
+{"type":"text","text":"  that reports usage as it goes, by ending the process. A stopped step is"}
+{"type":"text","text":"  recorded as `budget-stopped` with the spend at the stop and is scored as it"}
+{"type":"text","text":"  stands. A CLI that gives its total only at the end has no total after a stop:"}
+{"type":"text","text":"  that step's spend is unknown, stays reserved at its cap, and blocks the"}
+{"type":"text","text":"  provider until the operator reconciles it."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Builders run in a container on its own network, so services listening on the"}
+{"type":"text","text":"  host's loopback address are out of reach. The Claude CLI sees a private config"}
+{"type":"text","text":"  directory that holds only the login; host settings, history, skills, project"}
+{"type":"text","text":"  list and MCP servers are not mounted."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Diagnosis earns credit only if the submitted reproduction passes against a"}
+{"type":"text","text":"  clean control and fails on the broken snapshot for the expected behavior."}
+{"type":"text","text":"  A missing import, a timeout, or a broken test runner does not count. Use the"}
+{"type":"text","text":"  same approved behavior fault on matched controls. A patch that will not apply"}
+{"type":"text","text":"  is an infrastructure issue, not an agent failure. Repairs must pass both"}
+{"type":"text","text":"  the verified reproduction and the full check suite. Keep diagnosis and repair"}
+{"type":"text","text":"  times, spend, and pass rates separate from build/change survival."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Time passing builds on one machine, serially, in a seeded interleaved order."}
+{"type":"text","text":"  Match browser settings, cache, throttle, and workload. Capture rejected and"}
+{"type":"text","text":"  missing samples alongside valid ones; do not claim a win from fewer than"}
+{"type":"text","text":"  the required repeats. The private checker or dedicated timing driver must"}
+{"type":"text","text":"  return actual browser measurements and declare the environment; a correctness"}
+{"type":"text","text":"  checker that cannot measure timing does not satisfy that gate."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Recompute totals from receipts. Report all assigned runs, including stopped"}
+{"type":"text","text":"  ones, and do not count infrastructure errors as a loss for a starter."}
+{"type":"text","text":"  Report paired cases by task and model rather than hiding a reversal in a"}
+{"type":"text","text":"  pooled average. The [report template](templates/report.md) separates what"}
+{"type":"text","text":"  measurements showed from reviewer judgment."}
+{"type":"break"}
+{"type":"text","text":"Do not use a live agent to prove the runner works. First run the local synthetic"}
+{"type":"field","key":"tests","space":" ","value":"known-bad output must not become a pass, and an incidental diagnosis"}
+{"type":"text","text":"failure must not reach the repair step. No provider requests are needed."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"node --test stage3/runner/*.test.mjs"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"They take an untouched starter, a tampered boundary checker, a reproduction that"}
+{"type":"text","text":"passes or fails on both snapshots, a repair that breaks an earlier change, a"}
+{"type":"text","text":"changed seal and a run that reaches its spending cap through the real commands."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Publication checklist"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Include task identity, starter and runner revisions, check coverage, pairing,"}
+{"type":"text","text":"  exact byte units, timing conditions, and counts of failures and missing data."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Scrub credentials, machine names, usernames, full paths, unrelated work,"}
+{"type":"text","text":"  private source, and any real records from logs or example data. Inspect"}
+{"type":"text","text":"  nested JSON, filenames, screenshots, and Git metadata as well as prose."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Preserve sealed originals unchanged offline. Publish only the approved,"}
+{"type":"text","text":"  sanitized subset. Link from the starter READMEs to Gamma instead of copying"}
+{"type":"text","text":"  receipts into the starters."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Do not publish a still-unseen brief or answer key until its reuse plan"}
+{"type":"text","text":"  permits release. Do not reuse a published task as an unseen holdout."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Keep the library-choice comparison in its own study and config. Do not"}
+{"type":"text","text":"  interpret starter-only bundle sizes as an ecosystem comparison."}

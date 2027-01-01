@@ -1,0 +1,62 @@
+{"type":"document","version":1,"sha256":"b19039f57aebef05c838fc8f957b9d11dbf353b3d8c958583238b1bae2d93782","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 faithful ROCm constructive one-update Q0"}
+{"type":"break"}
+{"type":"field","key":"Proposal and candidate","space":" ","value":"`nncp_v33_rocm_constructive_one_update_q0_v1`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Purpose"}
+{"type":"break"}
+{"type":"text","text":"The official NNCP v3.3 enwik9 result is below the 108,000,000-byte target, but"}
+{"type":"text","text":"its CUDA LibNC runtime cannot execute on this AMD host. Frozen forward parity"}
+{"type":"text","text":"is established, while exact LibNC online-update parity remains false. This gate"}
+{"type":"text","text":"therefore makes no LibNC-equivalence claim. It asks whether a self-consistent"}
+{"type":"text","text":"source-level PyTorch/ROCm realization can perform an actual encode and an"}
+{"type":"text","text":"independent model-driven decode."}
+{"type":"break"}
+{"type":"text","text":"This differs from the retired ROCm ALiBi teacher. It freezes the official"}
+{"type":"text","text":"profile structure:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"20 layers, width 1024, eight 128-wide heads, and GEGLU width 3072."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Learned per-layer relative tables of width 320 and one shared relative bias."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Memory 256, segment 64, batch 32, and the official contiguous-stream block"}
+{"type":"text","text":"  layout."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"F32 input embedding, BF16 remaining parameters, RMS normalization with"}
+{"type":"text","text":"  learned gain and bias and epsilon `1e-5`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The directly measured LibNC unfused F32 tanh-GELU contract."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Adam `(beta1=0, beta2=0.9999, epsilon=1e-8)` with per-parameter norm clipping"}
+{"type":"text","text":"  at `0.05`."}
+{"type":"break"}
+{"type":"text","text":"No dropout or retraining occurs in this one normal update block."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen population and execution"}
+{"type":"break"}
+{"type":"text","text":"Use exactly the first 2,048 symbols of the receipt-bound official"}
+{"type":"text","text":"16,392-symbol preprocessed stream. Arrange them as 32 contiguous streams of 64"}
+{"type":"text","text":"symbols, matching `process_block()`."}
+{"type":"break"}
+{"type":"text","text":"The encoder evaluates the complete causally masked shifted-input segment,"}
+{"type":"text","text":"range-codes symbols in state-major then stream-major order, applies one update,"}
+{"type":"text","text":"and hashes every final parameter byte."}
+{"type":"break"}
+{"type":"text","text":"The decoder starts from a separately seeded model. For each state it evaluates"}
+{"type":"text","text":"only the decoded prefix, derives its branch frequencies, and decodes all 32"}
+{"type":"text","text":"stream symbols. After state 63 it applies the identical update. It may recompute"}
+{"type":"text","text":"the masked segment during Q0; runtime optimization is a successor concern."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Gate"}
+{"type":"break"}
+{"type":"text","text":"Require:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Real ROCm matrix compute in the declared runtime mode."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exact future-perturbation prefix identity."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Two seeded encoder archives byte-identical."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Encoder and decoder branch-frequency streams byte-identical."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exact decoded preprocessed symbols."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exact complete final model-state hashes across both encoders and decoder."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exact official preprocessor inverse to the bound raw prefix."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Legal nonzero 15-bit range frequencies."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Peak allocated GPU memory below decimal 10 GB."}
+{"type":"break"}
+{"type":"text","text":"A pass authorizes one frozen 65,536-symbol headroom gate. It receives zero"}
+{"type":"text","text":"score credit and does not inherit the published NNCP score. A miss retires this"}
+{"type":"text","text":"realization without architecture, precision, stream-count, or optimizer rescue"}
+{"type":"text","text":"sweeps."}

@@ -1,0 +1,127 @@
+{"type":"document","version":1,"sha256":"7e3b0de70a59b134c5cbe202f5aef11c3449dd75b3e19b246b65136d54c3125e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item52 proposed synthetic timing specification"}
+{"type":"break"}
+{"type":"text","text":"2026-10-24. **No benchmark has run.** The synthetic harness is implemented for"}
+{"type":"text","text":"final pinned-script review; root must review before measurement. No corpus inputs,"}
+{"type":"text","text":"scientific loader/binder, real dictionary, item46 continuation or budget extension."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed comparison and supplied fixtures"}
+{"type":"break"}
+{"type":"text","text":"Compare unchanged inherited41 `banned()` against this sequential persistent"}
+{"type":"text","text":"client. There are no source, parser-result or trie caches. Both paths retain both"}
+{"type":"text","text":"parser passes. Both invoke unchanged46 menu/apply for the engine portion; only"}
+{"type":"text","text":"the test process's inherited41 `core.banned` binding is temporarily substituted."}
+{"type":"break"}
+{"type":"text","text":"Use four isolated comparison blocks in this fixed order:"}
+{"type":"text","text":"`old-A, persistent-A, persistent-B, old-B`. A and B use identical fixtures and"}
+{"type":"text","text":"request order. Each block has a fresh Python worker and, for the persistent"}
+{"type":"text","text":"path, one fresh Node service. All blocks run sequentially on core4. Do not tune"}
+{"type":"text","text":"fixture size, repeats, timeouts or ordering after seeing results."}
+{"type":"break"}
+{"type":"text","text":"Each block performs these exact operations:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Scalar requests i=0..31, in order. Define"}
+{"type":"text","text":"   `name = ['a','b','c','d'][i % 4]`,"}
+{"type":"text","text":"   `text = 'function solve(' + name + '){/*scalar' + str(i) + '*/return ' + name + '+' + name + '}'`."}
+{"type":"text","text":"   The input dictionary is the single insertion `(str(i), text)`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Repeat the identical32 requests in the identical order. Neither implementation"}
+{"type":"text","text":"   may cache them. Compare the ordered sequence of returned sorted ban sets."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Build an insertion-ordered engine input with keys `'10'`, then `'2'`:"}
+{"type":"text","text":"   `'function solve(a){return a+a}'` and"}
+{"type":"text","text":"   `'function solve(b){return b+b}'`, respectively. The vocabulary is reversed"}
+{"type":"text","text":"   inherited41 `ALPHABET`, followed by `'aa'`, `'ab'`. Invoke unchanged46"}
+{"type":"text","text":"   `engine.menu(texts,vocab)`, then unchanged `engine.apply(texts,vocab,menu)`"}
+{"type":"text","text":"   with its original two-pass semantics and proposal cap153600. Keep all returned"}
+{"type":"text","text":"   menus, traces, ledger events, variants, source bytes and scores for exact"}
+{"type":"text","text":"   untimed comparison. Sources are invented and need no behavioral execution."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Close/reap the service if present; restore the monkeypatched module binding."}
+{"type":"break"}
+{"type":"text","text":"All scalar requests must succeed; a parser/transport failure fails that block"}
+{"type":"text","text":"and the comparison. Do not substitute a smaller fixture or omit a failing block."}
+{"type":"text","text":"Failure equivalence is covered separately by the focused tests; this benchmark"}
+{"type":"text","text":"does not time retries, malformed sources or cap-triggering requests."}
+{"type":"break"}
+{"type":"text","text":"Before measurement, compute and retain an input-spec digest and exact code/"}
+{"type":"field","key":"runtime inventory hashes","space":" ","value":"this directory's implementation and benchmark code,"}
+{"type":"text","text":"unchanged46 engine/common, inherited41 helpers and transitive parser/scorer"}
+{"type":"text","text":"dependencies, Node executable, Acorn/eslint-scope packages, and the pinned Python"}
+{"type":"text","text":"runtime. No code or input mutation follows the pinning step. A mismatch fails"}
+{"type":"text","text":"before timed work. This file alone is not a binder or activation artifact."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Clock, processes and resources"}
+{"type":"break"}
+{"type":"text","text":"Use one external120-second hard deadline for the entire four-block measurement,"}
+{"type":"text","text":"including fixture construction, imports, instrumentation, service startup, every"}
+{"type":"text","text":"request, parsing, response handling, engine work, comparison and cleanup. No"}
+{"type":"text","text":"per-block refresh or extension. Preserve partial receipts and fail the benchmark"}
+{"type":"text","text":"if any block is missing. The outer guard kills its owned process group; the"}
+{"type":"text","text":"service and legacy children inherit that group and core4 affinity. Normal cleanup"}
+{"type":"text","text":"is inside120 seconds. Failure gets at most ten additional seconds for group kill,"}
+{"type":"text","text":"reaping and incomplete-receipt publication, never more measurement. The supervisor"}
+{"type":"text","text":"uses process-local Linux subreaping to reap orphaned descendants; it does not"}
+{"type":"text","text":"change host configuration. Timed-out publication withdraws both success markers."}
+{"type":"text","text":"The clock is captured before the supervisor's other imports. Root's independent"}
+{"type":"text","text":"external guard must allow130 seconds for the internal120-second acceptance cap"}
+{"type":"text","text":"plus bounded failure cleanup, rather than sending a120-second TERM that bypasses"}
+{"type":"text","text":"that cleanup. The external guard must also kill the owned descendant group if"}
+{"type":"text","text":"the internal supervisor cannot finish its cleanup; it grants no accepted overrun."}
+{"type":"break"}
+{"type":"text","text":"Every process inherits8 GiB RLIMIT_AS; the new service also retains its256 MiB"}
+{"type":"text","text":"V8 old-space ceiling. This is a narrower new service resource envelope, explicitly"}
+{"type":"text","text":"part of the comparison. There is **no aggregate8 GiB cap claim**, no cgroup change"}
+{"type":"text","text":"and no uncharged background service. Client request timeout remains ten seconds,"}
+{"type":"text","text":"but is clamped to the remaining whole deadline. Request/response limits remain"}
+{"type":"text","text":"4/16 MiB and the lexical stdout limit32 MiB. Stop on any failure; no rerun."}
+{"type":"break"}
+{"type":"text","text":"Use a monotonic wall clock. Report worker total and scalar/menu/apply/cleanup"}
+{"type":"text","text":"subintervals, but treat end-to-end time including imports/startup/cleanup as the"}
+{"type":"text","text":"primary comparison. Record service process-spawn time separately without"}
+{"type":"text","text":"subtracting it; Node/module initialization after Popen returns is included in"}
+{"type":"text","text":"the first scalar request, not mislabeled as fully captured by spawn time."}
+{"type":"text","text":"The old path includes every fresh helper startup and nested lexical child."}
+{"type":"text","text":"Do not compare a warm persistent service to old subprocess startup while hiding"}
+{"type":"text","text":"the service's own startup. There are exactly two observed blocks per path;"}
+{"type":"text","text":"report both individually and their sum, without a significance claim."}
+{"type":"break"}
+{"type":"text","text":"Measure each worker's own peak RSS and child-resource high-water receipts."}
+{"type":"text","text":"If sampling descendants, apply identical instrumentation to both paths: record"}
+{"type":"text","text":"observed parent, service and legacy helper RSS, plus sampled concurrent sums."}
+{"type":"text","text":"Label sampling interval and missed/exited-process limitations. A sum of separate"}
+{"type":"text","text":"peaks is not a measured simultaneous aggregate peak; a child `ru_maxrss` maximum"}
+{"type":"text","text":"is not the sum across children. Report those quantities separately and disclose"}
+{"type":"text","text":"that persistence changes which process holds parser memory. Instrumentation"}
+{"type":"text","text":"costs remain inside the overall clock. Do not claim total RSS equals V8 old-space."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Acceptance and interpretation"}
+{"type":"break"}
+{"type":"text","text":"Remove only the engine result's top-level `seconds` field for untimed equality;"}
+{"type":"text","text":"do not strip proposal counts, trace/ledger fields, failure state or source bytes."}
+{"type":"text","text":"Each pair must have identical scalar results, menu, selected sources, complete"}
+{"type":"text","text":"trace and ledger, and both pair outcomes must agree. All four blocks must finish"}
+{"type":"text","text":"within the single cap with every child reaped. Any mismatch/failure gives no"}
+{"type":"text","text":"accepted speed ratio. Report completed work and the failure without adjustment."}
+{"type":"break"}
+{"type":"text","text":"A successful synthetic comparison measures process persistence on these exact"}
+{"type":"text","text":"invented requests. It does not predict item46 throughput, establish scientific"}
+{"type":"text","text":"completion under1800 seconds, authorize a retry or qualify any spelling result."}
+{"type":"text","text":"No engineering or corpus-runtime timeline is proposed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Implemented harness and review gate"}
+{"type":"break"}
+{"type":"text","text":"`fixtures.py` constructs only the exact invented inputs above. `pin_timing.py`"}
+{"type":"text","text":"verifies inherited public pins and writes `timing-pins.json` without invoking any"}
+{"type":"text","text":"measurement. `timing.py` owns the isolated process group and deadline, starts a"}
+{"type":"text","text":"coordinator, samples only its owned worker descendants, and publishes success"}
+{"type":"text","text":"only after cleanup. `timing_worker.py` uses fresh workers and the supplied-input"}
+{"type":"text","text":"client. Output contains only semantic hashes/counts and timing/resource metadata."}
+{"type":"break"}
+{"type":"text","text":"Seven focused `test_timing.py` tests passed in0.838 seconds using invented stub"}
+{"type":"text","text":"workers, not the timing fixtures. They include real child/grandchild termination"}
+{"type":"text","text":"and reaping on timeout/worker failure, partial-output rejection, post-success-write"}
+{"type":"text","text":"deadline withdrawal, failure-I/O faults, bounded failure-publication timeout and"}
+{"type":"text","text":"non-debug rejection. These tests are fault checks, not benchmark observations."}
+{"type":"break"}
+{"type":"text","text":"Root's final review must identify the exact `timing-pins.json` SHA256. The later"}
+{"type":"text","text":"approved command must supply that digest via `--pin-sha256`; runtime/code/fixture"}
+{"type":"text","text":"drift fails before spawning measured workers. There is no automatic launch,"}
+{"type":"text","text":"scientific activation or retry."}

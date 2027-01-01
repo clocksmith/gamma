@@ -1,0 +1,38 @@
+{"type":"document","version":1,"sha256":"e5b1922b8131a5a582197be88f6c6e4d69a3fe75da2f88a20ba2cade02e2aa21","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"One reversed reading pass | development scorecard"}
+{"type":"break"}
+{"type":"text","text":"Paired wins count sentences mirror alone got entirely right. Losses count the reverse. Every method uses a 9,968-byte program. All 80 development documents are distinct. Selection used 64 different documents. The reserve is closed."}
+{"type":"break"}
+{"type":"columns","cells":[" Reader "," State "," Validation / 64 "," Exact / 80 "," Tokens / 1,182 "," Mirror wins "," Mirror losses "," Net "]}
+{"type":"alignment","cells":["---","---","---:","---:","---:","---:","---:","---:"]}
+{"type":"row","cells":[" forward "," p3 "," 1 "," 2 "," 952 "," 4 "," 1 "," +3 "]}
+{"type":"row","cells":[" mirror "," p3 "," 1 "," 5 "," 957 "," 0 "," 0 "," +0 "]}
+{"type":"row","cells":[" shuffle "," p3 "," 1 "," 6 "," 968 "," 2 "," 3 "," -1 "]}
+{"type":"row","cells":[" open "," p3 "," 1 "," 4 "," 956 "," 2 "," 1 "," +1 "]}
+{"type":"row","cells":[" allopen "," p3 "," 0 "," 0 "," 811 "," 5 "," 0 "," +5 "]}
+{"type":"row","cells":[" echo "," p3 "," 0 "," 2 "," 879 "," 5 "," 2 "," +3 "]}
+{"type":"row","cells":[" backward "," p3 "," 0 "," 6 "," 929 "," 5 "," 6 "," -1 "]}
+{"type":"row","cells":[" lookahead "," p3 +1 "," 1 "," 0 "," 765 "," 5 "," 0 "," +5 "]}
+{"type":"row","cells":[" twoway "," p3 "," 1 "," 5 "," 987 "," 3 "," 3 "," +0 "]}
+{"type":"break"}
+{"type":"text","text":"Eight-sentence margin over forward and shuffle — fail."}
+{"type":"break"}
+{"type":"text","text":"Four-sentence margin over every remaining control — fail."}
+{"type":"break"}
+{"type":"text","text":"An oracle choosing one complete output per sentence from all nine readers would get 16/80."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"CPU work"}
+{"type":"break"}
+{"type":"text","text":"Total encoder seconds cover 400 examples per stream including fit and validation. They include graph construction and feature collection. Readout seconds include fitting all choices, selection, packet write, replay and scoring input preparation. Lookahead uses saved forward features. Twoway consumes forward and backward. The training study stores more states than a deployed reader would require."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Input subtokens "," Encoder seconds "," Readout seconds "," Graph bytes at largest batch "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:"]}
+{"type":"row","cells":[" forward "," 6976 "," 304.95 "," 2.26 "," 1,198,080 "]}
+{"type":"row","cells":[" mirror "," 6976 "," 302.68 "," 1.49 "," 2,396,160 "]}
+{"type":"row","cells":[" shuffle "," 6976 "," 311.06 "," 1.54 "," 2,396,160 "]}
+{"type":"row","cells":[" open "," 6976 "," 330.81 "," 1.50 "," 2,396,160 "]}
+{"type":"row","cells":[" allopen "," 6976 "," 334.26 "," 1.56 "," 2,396,160 "]}
+{"type":"row","cells":[" echo "," 14352 "," 635.42 "," 1.55 "," 1,198,080 "]}
+{"type":"row","cells":[" backward "," 6976 "," 309.25 "," 1.42 "," 2,396,160 "]}
+{"type":"row","cells":[" lookahead "," 6976 "," 304.95 "," 3.11 "," 1,198,080 "]}
+{"type":"row","cells":[" twoway "," 13952 "," 614.20 "," 1.59 "," 2,396,160 "]}

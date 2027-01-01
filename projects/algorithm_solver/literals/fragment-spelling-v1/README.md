@@ -1,6 +1,6 @@
 # Long fragments with counted spelling
 
-Owner: [Algorithm Solver](../../CATSCAN.md), goal2a.
+Owner: [Algorithm Solver](../../CATSCAN.doc.jsonl), goal2a.
 The owner chose long fragments plus explicit counted spelling on2026-10-27.
 This protocol is separate from historical pure-literal experiments. It does not
 change their source identities, M1 gates or promotion results.

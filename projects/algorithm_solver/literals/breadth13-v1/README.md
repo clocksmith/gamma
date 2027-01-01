@@ -1,6 +1,6 @@
 # breadth13-v1: breadth-aware exact repairs carried onto item 13 (board item 29)
 
-[Freeze](FREEZE.md) `942f8cc6e`, [amendment 1](AMENDMENT-1.md) `5678466b5` and its receipt correction `5ad8e7bf3`,
+[Freeze](FREEZE.doc.jsonl) `942f8cc6e`, [amendment 1](AMENDMENT-1.doc.jsonl) `5678466b5` and its receipt correction `5ad8e7bf3`,
 all codex-approved. The run started at 21:53Z on cores 11–13, one per arm. Each arm used its full 5,400 s LNS budget
 (5,402 s), and all three exited 0.
 

@@ -1,0 +1,47 @@
+{"type":"document","version":1,"sha256":"e35427db8caae84ba7f95046ebfb3fe53803a337abde304c8f0a9ba7e0616f36","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Gamma architecture"}
+{"type":"break"}
+{"type":"text","text":"Use this page to find the owner of a change. For installation, paths, workspace"}
+{"type":"text","text":"selection and recovery, see the [repository layout](REPOSITORY_LAYOUT.md)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Python toolkit"}
+{"type":"break"}
+{"type":"text","text":"The installed `gamma` command and `python -m gamma` both call"}
+{"type":"text","text":"[`gamma.cli.main`](../gamma/cli.py). The [command router](../gamma/core/cli_router.py)"}
+{"type":"text","text":"dispatches each request to its workflow. The checkout's [`gamma.py`](../gamma.py)"}
+{"type":"text","text":"is a compatibility launcher."}
+{"type":"break"}
+{"type":"columns","cells":[" Change "," Owner "," Dependency "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" Parse and dispatch a command "," [CLI](../gamma/cli.py) and [router](../gamma/core/cli_router.py) "," Call the selected workflow with its arguments. "]}
+{"type":"row","cells":[" Choose models, present predictions or coordinate generation "," [Game](../gamma/game/CATSCAN.md), [comparison](../gamma/comparison/CATSCAN.md) and [Mind Meld](../gamma/mind_meld/CATSCAN.md) "," Ask the [factory](../gamma/engines/engine_factory.py) for an engine. "]}
+{"type":"row","cells":[" Define the common engine operations "," [`LLMEngine`](../gamma/core/engine_interface.py) "," [Backends](../gamma/engines/CATSCAN.md) implement the interface and declare [capabilities](../gamma/engines/capability_registry.py). "]}
+{"type":"row","cells":[" Set workloads and measure them "," [Python benchmarks](../gamma/benchmarks/CATSCAN.md) "," Consume engine results under a named test protocol. "]}
+{"type":"break"}
+{"type":"text","text":"For example, comparison needs next-token scores (logits). Its"}
+{"type":"text","text":"[loader](../gamma/comparison/comparison_mode.py) checks for that capability"}
+{"type":"text","text":"before loading a model. Streaming text alone cannot supply those scores."}
+{"type":"break"}
+{"type":"text","text":"The toolkit depends on the separately packaged [gamma-core](../gamma-core/CATSCAN.md)"}
+{"type":"text","text":"through a [Python adapter](../gamma/core/gamma_core_adapter.py). Shared engine,"}
+{"type":"text","text":"game and UI primitives belong in that package. Command routing and research"}
+{"type":"text","text":"policy stay with their respective owners in Gamma."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Apps and tools"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The [web game](../apps/web/CATSCAN.md) loads browser modules directly from"}
+{"type":"text","text":"  [its HTML entry point](../apps/web/index.html). It has its own inference"}
+{"type":"text","text":"  runtime and static hosting configuration."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The [MCP server](../apps/mcp-server/README.md) owns its integration surface."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The [language benchmark](../tools/codegen-bench/README.md) owns its Node"}
+{"type":"text","text":"  runtime and dependencies. The Python [codegen dispatcher](../gamma/core/command_router.py)"}
+{"type":"text","text":"  starts that workspace as a separate process."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Research"}
+{"type":"break"}
+{"type":"text","text":"[Projects](../projects/CATSCAN.md) own their protocols, implementations and"}
+{"type":"text","text":"claims. For example, [distillation](../projects/distillation/README.md) owns its"}
+{"type":"text","text":"embedding and translation pipelines. A study's result applies to its tested"}
+{"type":"text","text":"setup. Supporting a toolkit command carries no permission to run a study."}
+{"type":"break"}
+{"type":"text","text":"Find the nearest component charter in the [component index](COMPONENT_INDEX.md)."}

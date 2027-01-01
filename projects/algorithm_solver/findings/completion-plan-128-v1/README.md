@@ -77,7 +77,7 @@ is authorized. Operational approvals do not permit human steering at query time.
 The [qualified named-output extension](../known-named-output-1a-128-v1/README.md)
 raises exact coverage to 2,487 of 3,288 eligible entries with zero failures in
 full serving verification. It leaves 801 abstentions; 1b and 2b remain unqualified.
-The [owner-ready paired training packet](../typed-literal-objective-proposal-128-v1/OWNER_APPROVAL.md)
+The [owner-ready paired training packet](../typed-literal-objective-proposal-128-v1/OWNER_APPROVAL.doc.jsonl)
 contains the exact two-arm identities and combined budget. Training and the
 separate dependency packaging remain unstarted pending explicit approval.
 

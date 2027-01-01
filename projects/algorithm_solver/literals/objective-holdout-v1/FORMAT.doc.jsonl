@@ -1,0 +1,67 @@
+{"type":"document","version":1,"sha256":"95961dbf13036cf767fa22267703f98e3edd74e3ed280d97a1ef7267c7c2594c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Archive format `BOH1`"}
+{"type":"break"}
+{"type":"text","text":"This is the whole specification. An independent decoder is written from this file alone."}
+{"type":"break"}
+{"type":"text","text":"An archive stores a list of files. It is read from the first byte to the last; file boundaries come from the"}
+{"type":"text","text":"archive itself. Nothing outside the archive is needed to decode it."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Layout"}
+{"type":"break"}
+{"type":"columns","cells":[" Part "," Bytes "," Meaning "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" Magic "," 4 "," ASCII `BOH1` "]}
+{"type":"row","cells":[" Entry count "," varint "," `n`, the number of dictionary entries "]}
+{"type":"row","cells":[" Dictionary "," sum of `1 + len` "," For each entry in order: one byte holding its length (1 to 16), then that many bytes "]}
+{"type":"row","cells":[" Code table "," `n + 2` "," One byte per symbol: its code length in bits (1 to 255) "]}
+{"type":"row","cells":[" File count "," varint "," `f`, the number of files "]}
+{"type":"row","cells":[" Payload "," rest "," The coded files, as a bit string "]}
+{"type":"break"}
+{"type":"text","text":"The first four parts are the **header**. The header is fixed before any test file is seen. It is the same bytes"}
+{"type":"text","text":"in every archive made with that dictionary."}
+{"type":"break"}
+{"type":"text","text":"A varint stores an unsigned integer seven bits at a time, least significant group first. Every byte except the"}
+{"type":"text","text":"last has its top bit set."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Symbols"}
+{"type":"break"}
+{"type":"text","text":"There are `n + 2` symbols. Symbol `i` for `0 <= i < n` is dictionary entry `i`. Symbol `n` is the **escape**. Symbol"}
+{"type":"text","text":"`n + 1` is **end of file**. The code table lists their code lengths in that order."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Codes"}
+{"type":"break"}
+{"type":"text","text":"Codes are canonical. Sort the symbols by code length, then by symbol number. The first symbol gets the all-zero"}
+{"type":"text","text":"code of its length. Each later symbol gets the previous code plus one, shifted left by the difference in length."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Payload"}
+{"type":"break"}
+{"type":"text","text":"Bits are written most significant bit first within each byte. For each file, in order:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Write the codes of its tokens. A token that is a dictionary entry stands for that entry's bytes. An escape"}
+{"type":"text","text":"   code is followed by eight raw bits, most significant first, and stands for that one byte."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Write the end-of-file code."}
+{"type":"break"}
+{"type":"text","text":"After the last file the bit string is padded with zero bits to a whole byte. A decoder stops after `f`"}
+{"type":"text","text":"end-of-file codes and ignores the padding."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What is counted"}
+{"type":"break"}
+{"type":"columns","cells":[" Name "," Bytes "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" Magic and counts "," 4, plus the two varints "]}
+{"type":"row","cells":[" Dictionary "," sum of `1 + len(entry)` "]}
+{"type":"row","cells":[" Table "," `n + 2` "]}
+{"type":"row","cells":[" Payload "," the bit string, rounded up to a byte "]}
+{"type":"row","cells":[" **Complete** "," the size of the archive file "]}
+{"type":"row","cells":[" Dictionary already held "," complete minus the header "]}
+{"type":"break"}
+{"type":"field","key":"The escape is charged twice","space":" ","value":"it takes one of the slots a cap allows, and every escaped byte costs the escape"}
+{"type":"text","text":"code plus eight bits."}
+{"type":"break"}
+{"type":"text","text":"One table serves every file. There is no per-language routing, so no routing bytes."}
+{"type":"break"}
+{"type":"text","text":"The format gives sequential access only. The **random-access** figure is a separate count, never mixed with"}
+{"type":"field","key":"the complete figure","space":" ","value":"each file's bits are padded to a byte, and one varint per file stores that file's byte"}
+{"type":"text","text":"length. The zstd rows are counted under the same two contracts. Sequential: the dictionary plus one frame per"}
+{"type":"text","text":"file, concatenated; a zstd frame ends itself, so no index is needed. Random access: the same plus one varint"}
+{"type":"text","text":"per frame."}

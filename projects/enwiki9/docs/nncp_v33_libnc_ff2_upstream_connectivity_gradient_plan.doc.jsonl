@@ -1,0 +1,51 @@
+{"type":"document","version":1,"sha256":"5f11a5394ce94ae2ac0fa32384b6751f0656ab4ef42d0475534b3cd4759a173c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC FF2 upstream connectivity gradient"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_v33_libnc_ff2_upstream_connectivity_gradient_v1`"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen zero-credit source-bound graph-connectivity diagnostic."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Purpose"}
+{"type":"break"}
+{"type":"text","text":"The output-only complete source graph reproduces bound FF2 gradients, while a"}
+{"type":"text","text":"synthetic output-only graph beginning at exact captured FF2 inputs agrees with"}
+{"type":"text","text":"PyTorch and misses those gradients. Root-set membership is not responsible."}
+{"type":"text","text":"The remaining distinction is whether the FF2 hidden input and residual retain"}
+{"type":"text","text":"their upstream graph nodes while recursive concat optimization traverses the"}
+{"type":"text","text":"output root."}
+{"type":"break"}
+{"type":"text","text":"This gate inserts an explicit constant tensor copy in a temporary source copy"}
+{"type":"text","text":"without changing any forward value. This is used instead of `nc_stop_grad`,"}
+{"type":"text","text":"which mutates a uniquely owned graph node in place and is unsafe in the saved"}
+{"type":"text","text":"concat-optimized source graph:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"none           no cut"}
+{"type":"code","text":"hidden_stop    cut the activated FF2 input graph"}
+{"type":"code","text":"residual_stop  cut the residual graph"}
+{"type":"code","text":"both_stop      cut both upstream graphs"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"All original key/value/output concat roots remain enabled."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Identity contract"}
+{"type":"break"}
+{"type":"text","text":"Every variant runs twice and must reproduce the exact bound archive and teacher"}
+{"type":"text","text":"trace and repeat its complete named-gradient directory. The uncut variant must"}
+{"type":"text","text":"reproduce every prior named gradient byte. Cut variants may omit callbacks for"}
+{"type":"text","text":"disconnected upstream parameters, but must name the complete downstream set,"}
+{"type":"text","text":"including `ff2_0` and `ff_bias2_0`, without duplicates."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision"}
+{"type":"break"}
+{"type":"text","text":"Compare each variant's FF2 matrix and bias gradients against both the bound"}
+{"type":"text","text":"source and matched PyTorch. `CONNECTIVITY_LOCALIZED` requires the uncut source"}
+{"type":"text","text":"to match bound, both-stop to match PyTorch but not bound, and at least one"}
+{"type":"text","text":"frozen stop set to isolate the transition. The earliest passing set in"}
+{"type":"text","text":"`hidden_stop`, `residual_stop`, `both_stop` identifies the authorized"}
+{"type":"text","text":"connectivity contract."}
+{"type":"break"}
+{"type":"text","text":"If both-stop retains the bound gradients or fails to match PyTorch, upstream"}
+{"type":"text","text":"connectivity is retired as the isolated cause. No forward primitive may change."}
+{"type":"text","text":"The gate carries zero score and forecast credit; the planning forecast remains"}
+{"type":"text","text":"`109,389,323` bytes and the verified full-1G score remains unknown."}

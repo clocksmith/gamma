@@ -1,0 +1,91 @@
+{"type":"document","version":1,"sha256":"1c3ebb2e0dfe2e58929aadaf25a0558ede50a63767fb46ce6437d4fec48f36ae","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Results: cheap checks against the flow method on nine unseen projects near 64 characters"}
+{"type":"break"}
+{"type":"text","text":"Run on 2026-11-22 (UTC). Pre-registration, runner and checker at Gamma `64b1ea0d`; results as run at"}
+{"type":"text","text":"`7aa9b02c`; the capped rerun is described in `ADDENDUM-CAPPED.md`. Every lower bound below is a recomputed"}
+{"type":"text","text":"rank or a certificate checked in exact fractions. Every dictionary is replayed against the frozen bytes."}
+{"type":"break"}
+{"type":"text","text":"**Under the 160-byte entry cap, which is the rule of `sixbit-v1`: eight of the nine projects do not fit 64"}
+{"type":"text","text":"entries and one does. The shipped diagnostic certifies all eight rejections, and block rank alone certifies"}
+{"type":"text","text":"seven.**"}
+{"type":"break"}
+{"type":"text","text":"**Correction, same day.** This file first said none of the nine fits. That was wrong: PY-3 was unresolved,"}
+{"type":"text","text":"not rejected. The upgraded diagnostic (Gamma `084f50a8`) then found a 62-entry dictionary for PY-3, which"}
+{"type":"text","text":"`capped.py` replays as legal. PY-3 has 68 characters and fits 64 entries, so the grid decision does change"}
+{"type":"text","text":"on one project of nine. The dictionary is stored in `external-dictionaries.json`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"A mistake in the setup"}
+{"type":"break"}
+{"type":"text","text":"The pre-registration said all methods ran under identical entry rules. They did not. The shipped diagnostic"}
+{"type":"text","text":"caps a multi-character entry at 160 bytes; the flow method as first run had no cap. I did not check before"}
+{"type":"text","text":"freezing. Both runs are reported. The capped one is the like-for-like comparison."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Capped rule (like for like)"}
+{"type":"break"}
+{"type":"columns","cells":[" Corpus "," Alphabet "," Block rank "," Shipped diagnostic bound "," Flow certificate "," Dictionary replayed "," Minimum "," Fits 64 "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "," --- "]}
+{"type":"row","cells":[" JS-1 "," 69 "," 69 "," 69 "," 69 "," 69 "," 69 "," no "]}
+{"type":"row","cells":[" JS-2 "," 66 "," **64** "," 65 "," 65 "," 65 "," 65 "," no "]}
+{"type":"row","cells":[" JS-3 "," 70 "," 70 "," 70 "," 70 "," 70 "," 70 "," no "]}
+{"type":"row","cells":[" PY-1 "," 69 "," 69 "," 69 "," 69 "," 69 "," 69 "," no "]}
+{"type":"row","cells":[" PY-2 "," 69 "," 68 "," 68 "," 68 "," 68 "," 68 "," no "]}
+{"type":"row","cells":[" PY-3 "," 68 "," 51 "," 57 "," not attempted "," 62, from the upgraded diagnostic "," 51 to 62 "," **yes** "]}
+{"type":"row","cells":[" C-1 "," 69 "," 68 "," 68 "," 68 "," 68 "," 68 "," no "]}
+{"type":"row","cells":[" C-2 "," 67 "," 65 "," 65 "," 65 "," 65 "," 65 "," no "]}
+{"type":"row","cells":[" C-3 "," 70 "," 66 "," 66 "," 66 "," 66 "," 66 "," no "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**The grid decision changes on one project of nine.** PY-3 has 68 characters and fits in 62 entries. The"}
+{"type":"text","text":"  other eight have more than 64 characters and do not fit."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Shared fragments save little:** 0, 1, 0, 0, 1, 1, 2 and 4 entries on the eight settled projects."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Block rank is exact on seven of eight.** On JS-2 it is one short, and at 64 entries it cannot reject."}
+{"type":"text","text":"  This is the first real corpus where it falls short."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**The shipped diagnostic's bound equals the minimum on all eight** and rejects all eight at 64 entries. Its"}
+{"type":"text","text":"  bound on PY-3 (57) is its own and is not re-checked here; the interval above uses only bounds checked here."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**PY-3's minimum is still an interval**, 51 to 62, but its answer at 64 entries is settled. The flow"}
+{"type":"text","text":"  method did not settle it: 776,363 eligible occurrences under the cap, over the limit set for the linear"}
+{"type":"text","text":"  program, and its restricted dictionary search reached only 66."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Time to the same verified answer"}
+{"type":"break"}
+{"type":"columns","cells":[" Corpus "," Block rank and forced characters "," Shipped diagnostic "," Flow method (bound + dictionary) "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" JS-1 "," 0.04 s "," 1.9 s "," 10 s "]}
+{"type":"row","cells":[" JS-2 "," 0.02 s "," 7.4 s "," 161 s "]}
+{"type":"row","cells":[" JS-3 "," 0.03 s "," 3.9 s "," 33 s "]}
+{"type":"row","cells":[" PY-1 "," 0.05 s "," 2.7 s "," 30 s "]}
+{"type":"row","cells":[" PY-2 "," 0.03 s "," 4.2 s "," 42 s "]}
+{"type":"row","cells":[" PY-3 "," 0.01 s "," 34 s, no answer at 64 "," 258 s, dictionary only "]}
+{"type":"row","cells":[" C-1 "," 0.03 s "," 1.0 s "," 5 s "]}
+{"type":"row","cells":[" C-2 "," 0.02 s "," 2.7 s "," 20 s "]}
+{"type":"row","cells":[" C-3 "," 0.05 s "," 1.8 s "," 16 s "]}
+{"type":"break"}
+{"type":"text","text":"Single runs on one laptop with other work running, except the first column (best of three). For a rejection"}
+{"type":"text","text":"the flow method needs only its linear program, which is about half of each figure in its column."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Uncapped rule (as pre-registered and first run)"}
+{"type":"break"}
+{"type":"field","key":"Seven minimums are the same as above. JS-2 differs","space":" ","value":"with entries of 246 and 175 characters it has a replayed"}
+{"type":"text","text":"dictionary of 64 entries and a certificate of 64, so it fits. C-2's dictionary used one entry of 161"}
+{"type":"text","text":"characters; its minimum is 65 either way."}
+{"type":"break"}
+{"type":"columns","cells":[" Prediction "," Outcome "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" B1. Block rank equals every established minimum "," held without the cap; **fails on JS-2 with the cap** "]}
+{"type":"row","cells":[" B2. The flow method establishes at least 7 of the 8 minimums under the size limit "," held: 8 of 8 "]}
+{"type":"row","cells":[" B3. Two to four projects fit 64 entries, JS-2 among them "," **wrong**: one fits without the cap, none with it "]}
+{"type":"row","cells":[" B4. Rejections are certified by block rank alone; fits need a dictionary from the search "," held without the cap; with the cap block rank misses JS-2 "]}
+{"type":"row","cells":[" B5. Cheap checks under 1 second; flow method at least 50 times slower "," held on every project "]}
+{"type":"row","cells":[" B6. The alphabet exceeds the minimum by 1 to 8 "," **wrong**: three projects save nothing "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What this shows and what it does not"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"For the question \"does this project fit 64 keys\", counting characters gave the right answer on eight"}
+{"type":"text","text":"  projects and the wrong one on PY-3."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"For rejection, the shipped diagnostic reached the verified answer on all eight in 1 to 7 seconds. The flow"}
+{"type":"text","text":"  method reached the same answers in 5 to 161 seconds."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Neither method benchmarked here gave a \"fits\" answer when the alphabet is above 64 under the cap. The one"}
+{"type":"text","text":"  such case, PY-3, was settled afterwards by a constructor in the upgraded diagnostic."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Nine projects of four files each, from four repositories of one owner, chosen by a seeded rule written"}
+{"type":"text","text":"  by the author of the methods. The flow method is a reimplementation of the published formulation on a"}
+{"type":"text","text":"  general solver, not the original authors' software."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"This counts dictionary entries. It says nothing about presses."}

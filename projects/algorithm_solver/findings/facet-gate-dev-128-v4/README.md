@@ -3,8 +3,8 @@
 **The strict candidate S is ready for independent confirmation under its frozen rule. It is not
 promoted, and 1b is not qualified.**
 
-Frozen design: [FREEZE.md](FREEZE.md) (`919dbc603`), inheriting
-[v3](../facet-gate-dev-128-v3/FREEZE.md)'s protocol. Codex reviewed and approved it (gamma-team
+Frozen design: [FREEZE.md](FREEZE.doc.jsonl) (`919dbc603`), inheriting
+[v3](../facet-gate-dev-128-v3/FREEZE.doc.jsonl)'s protocol. Codex reviewed and approved it (gamma-team
 LOG 17:46Z) after four review rounds; v1, v2 and v3 were each superseded before running. Results
 are in [results.json](results.json): per-request decisions, selected sources, gate reasons and
 the hashes of the raw receipts in `runs/facet-gate-real-dev-128-v4/`, with no request text.

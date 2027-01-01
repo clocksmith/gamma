@@ -1,0 +1,53 @@
+{"type":"document","version":1,"sha256":"59705d94f6980354c703d992d36d05f4e24a67dc15e88b83ba6e57d87cd5f347","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC concat-RMSNorm multi-update parity"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_v33_libnc_concat_rmsnorm_multiupdate_parity_v1`"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"frozen source-bound multi-update gate; zero score and forecast credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Population"}
+{"type":"break"}
+{"type":"text","text":"Use the first 32 raw bytes of the canonical one-billion-byte `enwik9` file."}
+{"type":"text","text":"The miniature has a four-symbol training segment, so the population exercises"}
+{"type":"text","text":"eight sequential online updates with evolving parameters and memory. It is not"}
+{"type":"text","text":"the older synthetic receipt whose nonzero targets were separated by zeros."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Source receipt"}
+{"type":"break"}
+{"type":"text","text":"Build the exact recovered `2024-06-05` NNCP source and an observation-only"}
+{"type":"text","text":"coefficient-save hook. The native source uses its deterministic configured"}
+{"type":"text","text":"seed; the already source-bound initial tensor export supplies the identical"}
+{"type":"text","text":"analytic state. Run the native encoder twice. Require byte-identical:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"archive"}
+{"type":"code","text":"teacher probability trace"}
+{"type":"code","text":"final coefficient package"}
+{"type":"code","text":"canonical final tensor export"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The command line advertises `--load_coefs`, but upstream compiles both load"}
+{"type":"text","text":"calls out and the disabled generic expression is not type-correct. This gate"}
+{"type":"text","text":"therefore does not pass the inert option or patch the model initializer. Decode"}
+{"type":"text","text":"the first archive with the same exact seeded source and require restoration of"}
+{"type":"text","text":"the 32 input bytes. A decoder-side teacher trace and first differing byte are"}
+{"type":"text","text":"recorded even on a miss so reconstruction defects remain separable from the"}
+{"type":"text","text":"analytic update result."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Analytic replay"}
+{"type":"break"}
+{"type":"text","text":"Replay all eight segments from the initial tensor export using the frozen"}
+{"type":"text","text":"concat-optimized final RMSNorm formula:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"inverse * (g - mean(g) - output * mean(g * output))"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"No captured adjoint is available or consumed. Require source probability and"}
+{"type":"text","text":"final-tensor errors at or below `2e-5`, plus a byte-identical second analytic"}
+{"type":"text","text":"model/probability/loss replay."}
+{"type":"break"}
+{"type":"text","text":"A pass authorizes only the smallest faithful-profile constructive prefix gate."}
+{"type":"text","text":"It does not assign bytes to the Hutter forecast. A valid miss exits zero and"}
+{"type":"text","text":"retires the analytic contract as a multi-update parity solution without"}
+{"type":"text","text":"shortening the population or sweeping optimizer and tolerance settings."}

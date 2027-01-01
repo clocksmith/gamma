@@ -1,0 +1,78 @@
+{"type":"document","version":1,"sha256":"c57cf3332a1035e518c66831caf3e5e2a67166680b8898daaac78ff2d75ff99a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Exact fixed-codebook minimum character-fraction certificate"}
+{"type":"break"}
+{"type":"text","text":"Board21, goal2a diagnostic. Item16 minimized absolute character count C, with N"}
+{"type":"field","key":"selections secondary. That need not minimize C/N","space":" ","value":"using more learned symbols can"}
+{"type":"text","text":"lower the fraction without reducing character codes. Determine the exact minimum"}
+{"type":"text","text":"aggregate fraction attainable by ANY segmentation for three fixed source/codebook"}
+{"type":"field","key":"pairs","space":" ","value":"item13 control128, control256 and scope_joint256. No dictionary fitting,"}
+{"type":"text","text":"source rewriting, candidate promotion or M1 threshold change."}
+{"type":"break"}
+{"type":"text","text":"Use the pinned item13 fit300/consumed-validation100 source and qualification"}
+{"type":"text","text":"identities, independently for each split. Final held-out100/protected66 remain"}
+{"type":"text","text":"closed. These are retrospective diagnostics on consumed development, not fitted"}
+{"type":"text","text":"encoder parameters evaluated out of sample. A split-specific coefficient p/q is"}
+{"type":"text","text":"chosen using all that split's sources; do not call it a learned transfer policy."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact objective and independently replayed certificate"}
+{"type":"break"}
+{"type":"text","text":"For complete path choices across a split, C is the sum of selections whose literal"}
+{"type":"text","text":"has length one, N the sum of all selections. Within a fixed width, C/N is exactly"}
+{"type":"text","text":"the single-character selection-bit fraction. Finish is counted in actions, but is"}
+{"type":"text","text":"not a literal payload selection. Framing and padding remain separate storage."}
+{"type":"text","text":"No average of per-program fractions substitutes for this ratio of sums."}
+{"type":"break"}
+{"type":"text","text":"Start at canonical minimum-N paths. Use exact integer fractional optimization:"}
+{"type":"text","text":"for current reduced p/q, each literal edge costs q*is_character - p. A backward"}
+{"type":"text","text":"DAG shortest path minimizes this signed cost, then N, then the ID sequence."}
+{"type":"text","text":"Sum costs across all programs. If negative, update p/q to the resulting C/N;"}
+{"type":"text","text":"if zero, the optimum is proved for these fixed sources and dictionary. Every"}
+{"type":"text","text":"update strictly decreases the ratio; the finite path set terminates. Cap64"}
+{"type":"text","text":"iterations, failing closed if no certificate rather than claiming an optimum."}
+{"type":"break"}
+{"type":"text","text":"Independently replay the final coefficient with a forward DAG that enumerates"}
+{"type":"text","text":"literal strings directly, sharing neither trie nor backpointers. Require its"}
+{"type":"text","text":"summed minimum transformed cost to be exactly zero and its minimum total N at"}
+{"type":"text","text":"that cost to match the selected witness. Decode every packet with the independent"}
+{"type":"text","text":"canonical decoder to the qualified source hash. The certificate is restricted to"}
+{"type":"text","text":"these fixed codebooks and sources; it bounds no other dictionary, rewrite or"}
+{"type":"text","text":"representation. Per-program minima can be nonzero; their sum is the certificate."}
+{"type":"break"}
+{"type":"text","text":"Compare canonical, min_char (minimize C then N then ID) and min_fraction (minimize"}
+{"type":"text","text":"aggregate C/N, then total N then IDs). For three seeds this is3600packets. Every"}
+{"type":"text","text":"literal is charged normally, including extra learned-symbol selections used to"}
+{"type":"text","text":"lower the denominator ratio. No insertion of new source bytes or empty symbols."}
+{"type":"text","text":"No new source execution; reuse qualification by exact hash. Original dictionaries,"}
+{"type":"text","text":"canonical encoding and all previous verdicts remain unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Outputs, predictions and resources"}
+{"type":"break"}
+{"type":"field","key":"Report both splits and every program","space":" ","value":"selections/actions, median/p90/p95/worst,"}
+{"type":"text","text":"<=32/96, absolute character codes/fraction, raw and decoder-source-inclusive"}
+{"type":"text","text":"packages, payload/framing/padding, extra selections/actions vs canonical/min_char,"}
+{"type":"text","text":"ratio coefficients/iterations, independent certificate sum and minimum-N witness."}
+{"type":"text","text":"Show 10% reachability exactly as 10*p<=q. If false, no segmentation of that fixed"}
+{"type":"text","text":"pair reaches the fraction gate, even without an action budget. If true, report the"}
+{"type":"text","text":"witness costs and do not infer the other M1 gates. This does not qualify the500."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"F1: canonical paths reproduce all pinned counts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"F2: all six split certificates replay exactly and all3600packets decode."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"F3: minimum ratio is strictly lower than min_char's ratio on both256validation"}
+{"type":"text","text":"  cohorts (R and naming)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"F4: no validation seed reaches10% under ANY segmentation of its fixed source/"}
+{"type":"text","text":"  dictionary pair."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"F5: both256validation minimum-ratio witnesses require more than5% additional"}
+{"type":"text","text":"  actions versus canonical."}
+{"type":"break"}
+{"type":"text","text":"These are predictions, not assumptions or promotion rules. Report failures."}
+{"type":"text","text":"No candidate selection. Five synthetic tests include100 exhaustive paired-text"}
+{"type":"text","text":"cases, exact ties, ratio-of-sums, denominator effects, zero/all-character cases,"}
+{"type":"text","text":"certificate rejection, missing coverage and iteration cap. No corpus cost probe"}
+{"type":"text","text":"preceded this freeze. One process/core8,1GiBaddress space,600-second overall limit;"}
+{"type":"text","text":"Python3.14.4, no GPU/solver/model. Freeze/code/contract pushed, then Claude review"}
+{"type":"text","text":"or PLAN30-minute timeout before measurement. Reporting remains separate from the"}
+{"type":"text","text":"frozen encoder/runner and may be corrected without rerunning or changing choices."}
+{"type":"break"}
+{"type":"text","text":"Component intent preserved. Private source/codebook/sequence artifacts stay private;"}
+{"type":"text","text":"public evidence contains only costs, hashes and integer certificate metadata."}
+{"type":"text","text":"Owner gates and M1 unchanged; no ledger/catalog/claim writes or production changes."}

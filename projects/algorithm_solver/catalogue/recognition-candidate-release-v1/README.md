@@ -81,7 +81,7 @@ changes do not request document embeddings.
 - [`recognition_bundle.py`](../../algsolve/recognition_bundle.py): exact index/BITS
   identities and file hashes, external asset-specific publication grants, an
   atomic complete-release pointer and one-operation rollback. See the
-  [bundle contract](../../algsolve/RECOGNITION-RELEASE.md).
+  [bundle contract](../../algsolve/RECOGNITION-RELEASE.doc.jsonl).
 
 Private documents, vector arrays, alias inventories, source locators, cases,
 model assets and BITS packets are not part of this source checkpoint. Matching

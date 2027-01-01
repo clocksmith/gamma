@@ -1,12 +1,12 @@
 # Self-transform studies
 
-Follow [Gamma's instructions](../../AGENTS.md), [Self-Transform INTENT](INTENT.md),
-and [CATSCAN](CATSCAN.md). Use the [family index](README.md) for Node and Python
+Follow [Gamma's instructions](../../AGENTS.md), [Self-Transform INTENT](INTENT.doc.jsonl),
+and [CATSCAN](CATSCAN.doc.jsonl). Use the [family index](README.md) for Node and Python
 test commands.
 
 ## Interpreting Inkling 2 research
 
-- Read [INTENT](INTENT.md) for the research question and evidence requirements,
+- Read [INTENT](INTENT.doc.jsonl) for the research question and evidence requirements,
   [GOALS](README.md#project-goals) for the owner's priorities and gaps, and the relevant
   strategy and study records. Follow the [execution order](README.md#execution-order);
   parallelize independent work and preserve frozen runs. When direction changes, record the dated owner
@@ -14,7 +14,7 @@ test commands.
   proposed implementations separately. Link back to that source in summaries.
 - Preserve what a new idea changes, which constraints it keeps, what would
   distinguish it from a simpler mechanism and which parts remain open. For
-  [nonlinear layer folding](FOLDING.md), the topology question concerns how
+  [nonlinear layer folding](FOLDING.doc.jsonl), the topology question concerns how
   operations compose within and across layers, including diagonal connections
   and recurrent passes. Trace the dependencies before and after the change.
   In the owner's wording it includes mixing a layer's own mixture-of-experts

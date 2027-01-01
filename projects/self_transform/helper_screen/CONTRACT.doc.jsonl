@@ -1,0 +1,34 @@
+{"type":"document","version":1,"sha256":"b3ae7cf19c91c60b9b57657627fa129047051e35fb5cf5e67cf9511b600b1bfa","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Contract for writing screen jobs"}
+{"type":"break"}
+{"type":"text","text":"You are writing development jobs for a study of a small local assistant. You need nothing else about the study. Do not read other files in this repository."}
+{"type":"break"}
+{"type":"text","text":"Write 20 fictional recurring jobs. Each job has one rule, a list of answer options and 12 items. A reader who knows only the rule and one item must reach exactly one option."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What a job contains"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`id`: use the ids you are given."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`title`: a few words."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`rule`: plain English, at most 220 characters. It holds everything needed to answer. No outside knowledge."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`options`: 5 to 8 answers. Either all whole numbers from 0 to 99, or all single words of at most 8 letters (letters only, such as `Tue`, `refund` or `Ann`)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`items`: 12 objects with `text` (at most 110 characters, printable ASCII) and `answer` (one of the options)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What makes a job fit"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Reaching the answer takes at least three steps. Good shapes: counting things that pass two filters; arithmetic with a cap, rounding or an exception; working-day or clock arithmetic; ranking several entries with a tie-break; an order of exceptions where a later fact overrides an earlier one. A job answered by spotting one keyword does not fit."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Vary the shapes. At most three jobs may share a shape. Use different settings, such as a clinic, a depot, a library, a league, a kitchen or a lab."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Every option is the correct answer for at least one item and for at most three."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Items state facts only. They never state or hint at the answer. Include items that trigger each exception and items near each threshold."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Each answer must be certain. Work every item out step by step before recording its answer, and recheck all 12 after finishing a job. If two careful readers could disagree, rewrite the item or the rule."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Fictional only. No real people, companies or products."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Output"}
+{"type":"break"}
+{"type":"text","text":"Write one JSON file at the path you are given."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"json"}
+{"type":"code","text":"{\"jobs\": [{\"id\": \"a01\", \"title\": \"...\", \"rule\": \"...\", \"options\": [\"...\"],"}
+{"type":"code","text":"           \"items\": [{\"text\": \"...\", \"answer\": \"...\"}]}]}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Run the validator command you are given. Fix every problem it prints and rerun it until it prints `OK`. Report only the output path and that it validates. Do not describe the jobs."}

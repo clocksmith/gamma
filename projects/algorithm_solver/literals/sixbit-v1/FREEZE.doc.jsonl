@@ -1,0 +1,109 @@
+{"type":"document","version":1,"sha256":"64aac1dd64b6add076e4f1f0cd6b7259fff8b5403b7f484748e0effe768501fc","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Six-bit capacity on the matched 80 (frozen design)"}
+{"type":"break"}
+{"type":"text","text":"Goal v2:2a/2b, Track A development optimization. Requested by the owner on 2026-10-22"}
+{"type":"text","text":"after the earlier six-bit note argued from character counts. This design, its code and"}
+{"type":"text","text":"[contract.json](contract.json) are committed before any job runs; results are added in a"}
+{"type":"text","text":"separate commit and never edit this file."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Why a new experiment"}
+{"type":"break"}
+{"type":"text","text":"The 80 compact programs use 92 distinct characters, and 9 of them occur in only one"}
+{"type":"text","text":"problem (`H K Q V W Y Z` in #709, `\\` in #917, `@` in #929). That does not show that 64"}
+{"type":"field","key":"entries cannot cover the cohort","space":" ","value":"one multi-character entry can hold several characters,"}
+{"type":"text","text":"so character coverage and vocabulary size are different quantities. Feasibility is"}
+{"type":"field","key":"decided here by segmentation constraints","space":" ","value":"every program must be an exact concatenation"}
+{"type":"text","text":"of entries."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Cohort and rules"}
+{"type":"break"}
+{"type":"text","text":"The 80 matched80 problems, verified on load exactly as in"}
+{"type":"text","text":"[matched80-v1](../matched80-v1/README.md). Compact sources for all three experiments;"}
+{"type":"text","text":"canonical sources for experiment A only."}
+{"type":"break"}
+{"type":"columns","cells":[" Rule "," Entries allowed "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" W (existing witnessed-literal rules) "," any single character; multi-character strings occurring in at least two distinct problems, at most 160 UTF-8 bytes, never a whole program "]}
+{"type":"row","cells":[" U (unrestricted) "," any substring of a cohort program that is not a whole cohort program "]}
+{"type":"break"}
+{"type":"text","text":"The live rules also charge a mandatory 96-entry ASCII/newline fallback, which cannot fit"}
+{"type":"text","text":"in 64 codes, so W keeps the witness rule and drops the mandatory fallback. Under a"}
+{"type":"text","text":"stricter W where single characters also need two witnesses, problems 709, 917 and 929"}
+{"type":"text","text":"are uncoverable, because any entry containing one of their unique characters occurs"}
+{"type":"text","text":"only in that problem. That variant is stated analytically and not run."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Experiments"}
+{"type":"break"}
+{"type":"columns","cells":[" Job "," Question "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" A (U, W; compact and canonical) "," the minimum number of entries that exactly segments all 80 programs; six-bit exact coverage is feasible iff it is at most 64 "]}
+{"type":"row","cells":[" B (U, W; compact) "," the most programs 64 entries can cover, then the fewest selections at that coverage "]}
+{"type":"row","cells":[" C (U, W; compact) "," [literal-escape6-v1](ESCAPE6.md): 63 entries plus an escape code; fewest input presses for all 80 programs "]}
+{"type":"break"}
+{"type":"text","text":"C is a separately specified codec. The canonical LTD1/LTV1 codec and BITS are unchanged."}
+{"type":"text","text":"Every escaped character is charged its escape frame and its raw frame (15 presses), and"}
+{"type":"text","text":"the reference decoder's bytes are charged in the package."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Method"}
+{"type":"break"}
+{"type":"text","text":"[model.py](model.py) builds each program's segmentation graph over every eligible"}
+{"type":"text","text":"substring. A string occurring at least twice gets one binary; under U a string occurring"}
+{"type":"text","text":"once can only be used there, and its extensions from the same start are also unique, so"}
+{"type":"text","text":"these become one arc per start at the cost of one entry. Whole programs are excluded."}
+{"type":"text","text":"This is an exact integer program for each question, solved with HiGHS through scipy."}
+{"type":"break"}
+{"type":"text","text":"LP relaxations give node potentials. [verify.py](verify.py) recomputes a Lagrangian"}
+{"type":"text","text":"bound from them by enumerating every eligible substring of every program, sharing no"}
+{"type":"text","text":"code with the model; any potentials give a valid bound, so a solver error can weaken it"}
+{"type":"text","text":"but not make it wrong. A bound above 64 proves A infeasible; a bound equal to a found"}
+{"type":"text","text":"vocabulary's size proves it optimal. For B the bound caps coverage; for C it bounds"}
+{"type":"text","text":"presses from below. Every found vocabulary is reparsed by an exact dynamic program and"}
+{"type":"field","key":"encoded","space":" ","value":"canonical LTV1 at width 6 for A and B, literal-escape6-v1 for C. verify.py"}
+{"type":"text","text":"decodes every packet against the qualified source hashes and recounts selections,"}
+{"type":"text","text":"escapes and presses from the packet bits."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Budgets"}
+{"type":"break"}
+{"type":"text","text":"LP 1,800 s, MILP 3,600 s (B phase 2: 1,800 s) per job, four jobs at a time on Mars, one"}
+{"type":"text","text":"HiGHS thread each, default options. No random seeds. A job reaching a time limit reports"}
+{"type":"text","text":"its best solution, solver bound and gap and is flagged machine-dependent."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scoring and comparison"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A: infeasible, feasible or unresolved, as above."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"B: coverage, then selections, then package bytes (dictionary plus packets); presses"}
+{"type":"text","text":"  at 7 per selection (6-bit code plus frame bit)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"C: total presses, then package bytes with and without decoder bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Live comparison on these 80 programs: 7-bit v2 uses 9,910 x 8 = 79,280 presses"}
+{"type":"text","text":"  (12,798 package bytes); 8-bit v1 uses 6,413 x 9 = 57,717 presses (11,781 bytes)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Promotion follows [BITS_PROMOTION.md](../BITS_PROMOTION.md): a first six-bit profile"}
+{"type":"text","text":"  must cover its whole declared cohort and use fewer presses than the cheapest existing"}
+{"type":"text","text":"  profile on that cohort (57,717 here)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions (before results)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"W-strict cannot cover #709, #917 and #929 (analytic)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Under W the minimum exceeds 64 entries."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Under U the minimum exceeds 64 entries."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"With 64 entries coverage is below 80 under both rules, and W covers no more than U."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"literal-escape6-v1 covers 80/80 but needs more than 57,717 presses: not promoted."}
+{"type":"break"}
+{"type":"field","key":"Disclosure","space":" ","value":"while designing, restricted exact-coverage programs on compact sources under"}
+{"type":"text","text":"U with pieces capped at 4, 8 and 16 characters reached minima of 89, 86 and 84 entries."}
+{"type":"text","text":"Capped models only bound the unrestricted minimum from above, so they are design"}
+{"type":"text","text":"probes, not results."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reproduce"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"python3 -B -m unittest test_sixbit -v"}
+{"type":"code","text":"python3 -B run.py --output run-v1"}
+{"type":"code","text":"python3 -B verify.py run-v1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"`run.py` refuses an existing output and any change to a pinned input."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Limits"}
+{"type":"break"}
+{"type":"text","text":"All 80 problems are exposed development material. Nothing here is a generalization,"}
+{"type":"text","text":"autonomous-composition or human-learning result, and nothing changes BITS."}

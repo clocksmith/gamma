@@ -1,0 +1,42 @@
+{"type":"document","version":1,"sha256":"a35896be07c10a1469582ae5441c8c67ef01ea31b042be9c3a06e673da47364e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"endpoint428 FX2 update-schedule audit"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"source-level no-bug finding. No compressor mutation and no score credit."}
+{"type":"break"}
+{"type":"text","text":"The exact recovered endpoint428 source was inspected after parent identity was"}
+{"type":"text","text":"reproduced. The apparent \"FX2 double update\" is not two updates of one model"}
+{"type":"text","text":"state."}
+{"type":"break"}
+{"type":"text","text":"`Predictor::Perceive` performs these distinct operations once per truth bit:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"`fx2lite_endpoint428::Perceive(...)` schedules the independent endpoint"}
+{"type":"text","text":"   branch update."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"The compact CMIX model loop skips `fxcm_index_`."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"After the compact byte mixer has produced `lstmpr` and `lstmex`, the compact"}
+{"type":"text","text":"   `models_[fxcm_index_]` state is updated exactly once."}
+{"type":"break"}
+{"type":"text","text":"The endpoint branch owns a separate `Fx2LiteFXCM` instance and updates it once"}
+{"type":"text","text":"inside `Endpoint::PerceiveSync`. The Makefile compiles that branch with symbol"}
+{"type":"text","text":"renames including `FXCM=Fx2LiteFXCM`, `fxcmv1=fx2lite_fxcmv1`,"}
+{"type":"text","text":"`lstmpr=fx2lite_lstmpr`, and `lstmex=fx2lite_lstmex`. Its object file exports"}
+{"type":"text","text":"the renamed globals, not the compact branch globals. The two FXCM builds also"}
+{"type":"field","key":"use different compound-context divisors","space":" ","value":"compact `CMIX_FXCM_CMC2_DIV=2` and"}
+{"type":"text","text":"endpoint `FX2LITE_CMC2_DIV=4`."}
+{"type":"break"}
+{"type":"text","text":"The recovered source therefore contains two independent ensemble experts,"}
+{"type":"text","text":"each advanced once, rather than one state accidentally advanced twice."}
+{"type":"text","text":"Removing either update would change the endpoint428 algorithm and must be"}
+{"type":"text","text":"evaluated as expert deletion, not described as a correctness correction."}
+{"type":"text","text":"Existing FX2 freeze experiments already cover reduced training/update work and"}
+{"type":"text","text":"do not establish target-bearing archive gain."}
+{"type":"break"}
+{"type":"field","key":"Decision","space":" ","value":"do not create a silent FX2 \"double-update fix.\" The next compression"}
+{"type":"text","text":"experiment must change the information source or coded representation."}
+{"type":"break"}
+{"type":"text","text":"Evidence:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`docs/typed_event_sleeping_bayes_envelope_plan.md`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`results/typed_event_sleeping_bayes_parent_recovery_q0_v1/decision.json`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact recovered source under"}
+{"type":"text","text":"  `/home/x/enwiki9-nonproof/results/endpoint428_pair_layer0_gate_dot_fuse_output_update_loop_lzma_source_package_v1/clean-build-a/build/`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`results/endpoint428_fx2_snapshot_freeze_campaign_v1/decision.json`"}

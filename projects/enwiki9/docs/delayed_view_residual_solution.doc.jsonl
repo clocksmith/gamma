@@ -1,0 +1,26 @@
+{"type":"document","version":1,"sha256":"fd90ad1bc5af92de2fb6db81d7169aebc40dd5861b9d7736b4b7479b22d7761d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"DV-1 Solution: Delayed-View Residual Prediction"}
+{"type":"break"}
+{"type":"text","text":"Induct on encoded bit position. Before the first bit, both sides have empty"}
+{"type":"text","text":"completed-group history, the same current-group state, and identical empty"}
+{"type":"text","text":"tables."}
+{"type":"break"}
+{"type":"text","text":"Assume equality before bit \\(t\\). All context coordinates are deterministic"}
+{"type":"text","text":"functions of this common state, so both sides form the same key, obtain the"}
+{"type":"text","text":"same \\(r_t\\), and compute the same integer \\(q_t\\). Arithmetic decoding"}
+{"type":"text","text":"therefore recovers the encoder's truth bit. Both sides then apply the same"}
+{"type":"text","text":"counter update, insertion rule, and deterministic eviction rule."}
+{"type":"break"}
+{"type":"text","text":"If the bit does not finish its group, neither side exposes the raw expansion."}
+{"type":"text","text":"If it does, the group inverse is a deterministic function of the now-complete"}
+{"type":"text","text":"encoded group, so both sides obtain the same \\(R_j\\) and append it"}
+{"type":"text","text":"simultaneously. This restores the invariant for the next bit."}
+{"type":"break"}
+{"type":"text","text":"By induction, every encoded bit and every completed raw expansion agrees."}
+{"type":"text","text":"After the final group, concatenating the identical expansions yields the"}
+{"type":"text","text":"original raw stream."}
+{"type":"break"}
+{"type":"text","text":"No learned table is transmitted because decoding reconstructs every update."}
+{"type":"text","text":"This is a correctness theorem only. The implementation and fixed source are"}
+{"type":"text","text":"still counted, bounded storage must respect the memory limit, and only an"}
+{"type":"text","text":"exact arithmetic replay can establish compression benefit."}

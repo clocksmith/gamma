@@ -1,0 +1,113 @@
+{"type":"document","version":1,"sha256":"47d83c72aaf0458ce1bf6a662de858cb7adb6c2f01cd2e43d2fdae90a573b97b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"mip-lns-v1: exact large-neighbourhood search on the full dev-fit problem"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Question"}
+{"type":"break"}
+{"type":"text","text":"This is gamma-team board item 11 (claude), goals 2a/2b. [mip-audit-v2](../mip-audit-v2/README.md)"}
+{"type":"text","text":"found the shared matched80-v3 local search ending 2.36–8.86% above exact pool optima, on every one of"}
+{"type":"text","text":"18 dev-fit sub-instances of 20–40 programs. This stage tests whether a stronger conventional search,"}
+{"type":"text","text":"with exact repairs at full scale, improves the full 300-program dev-fit dictionaries, and whether"}
+{"type":"text","text":"any gain carries to dev-val. There is no learned component and no new representation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs"}
+{"type":"break"}
+{"type":"text","text":"These come from cost-decomposition-v1's allowlist only:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the R dev-fit 300 and dev-val 100;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the pinned L-R-128 and L-R-256 dictionaries."}
+{"type":"break"}
+{"type":"text","text":"Validation is opened only after each width's dictionaries are sealed. The final held-out 100 and"}
+{"type":"text","text":"the protected 66 stay closed. Dev-val is consumed development data."}
+{"type":"break"}
+{"type":"text","text":"**Pre-freeze exposure, dev-fit only:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"three single-repair timing probes:"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"256 entries, 16 of 160 freed, 515 candidates: 3.3 s, 26,108 to 26,096;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"256 entries, 40 freed, 3,000 candidates: 83 s, to 26,090;"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"128 entries, 16 of 32 freed, 2,000 candidates: 155 s, 41,684 to 41,409;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a 200 s smoke of the frozen loop: one accepted move at 256 entries, to 25,847; none at 128."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Method ([lns.py](lns.py))"}
+{"type":"break"}
+{"type":"text","text":"**Pool and ranking.** The pool is lagrange-select-v2's: substrings of 2–64 characters shared by at"}
+{"type":"text","text":"least two fit programs, never a source or solve body. Pool strings are ranked by occurrences ×"}
+{"type":"text","text":"(length − 1)."}
+{"type":"break"}
+{"type":"text","text":"**One move.** Per width:"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Free k learned entries of the incumbent, chosen at random with a frozen seed."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Build the candidates: the freed entries, the top M ranked pool strings not already fixed, and R"}
+{"type":"text","text":"   further pool strings drawn at random for that move."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"HiGHS (scipy milp, `mip_rel_gap=0`) chooses at most k candidates to minimize total selections"}
+{"type":"text","text":"   over all 300 fit programs. The kept entries and the 96 characters are free arcs. The time limit"}
+{"type":"text","text":"   is per move."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"The trial dictionary is re-scored by exact canonical segmentation."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"The move is accepted only if that score strictly improves the incumbent. A solver time limit"}
+{"type":"text","text":"   simply yields whatever solution it has, and the acceptance test is unchanged."}
+{"type":"break"}
+{"type":"text","text":"Moves repeat until the LNS wall budget is spent."}
+{"type":"break"}
+{"type":"columns","cells":[" "," 128 entries "," 256 entries "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" k "," 16 "," 40 "]}
+{"type":"row","cells":[" M "," 2,000 "," 3,000 "]}
+{"type":"row","cells":[" R "," 1,000 "," 1,000 "]}
+{"type":"row","cells":[" per-move limit "," 300 s "," 300 s "]}
+{"type":"row","cells":[" LNS budget "," 5,400 s "," 5,400 s "]}
+{"type":"row","cells":[" seed "," 7 "," 8 "]}
+{"type":"row","cells":[" cores "," 28,29 "," 30,31 "]}
+{"type":"break"}
+{"type":"text","text":"Each width is a process pinned to 2 cores by `sched_setaffinity`."}
+{"type":"break"}
+{"type":"text","text":"**Polish.** Both arms then run the same exact local search used everywhere: matched80-v3 with the"}
+{"type":"text","text":"minify-control neighborhood, chosen-span proposer, refill shortlist 24, 60,000 trials and 3,600 s."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms (per width)"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Start "," Then "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" control "," pinned L-R "," polish "]}
+{"type":"row","cells":[" lns "," the LNS incumbent "," polish "]}
+{"type":"row","cells":[" lns_raw "," the LNS incumbent "," none "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Measurement"}
+{"type":"break"}
+{"type":"text","text":"**Per width:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"moves and accepted moves;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"MILP statuses;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"LNS fit trajectory;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"start and final fit selections."}
+{"type":"break"}
+{"type":"text","text":"**Per arm:**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"fit selections;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"dev-val selections and actions, with median, p90, p95 and worst, and the counts within 32 and 96;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"single-character fraction;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"dictionary and package bytes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"polish trials and stop reason;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"per-problem dev-val actions."}
+{"type":"break"}
+{"type":"text","text":"Every program is encoded and decoded through the canonical codec, and the whole-solution audit covers"}
+{"type":"text","text":"fit and validation."}
+{"type":"break"}
+{"type":"text","text":"**Readiness.** This is the frozen bar shared with tail-search-v1, name-search-v1 and"}
+{"type":"text","text":"lagrange-select-v2. Against the pinned same-width L-R baseline on dev-val, an arm is ready only if all"}
+{"type":"text","text":"of these hold:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"100/100 programs decode;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the audit is clean;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 5% fewer actions;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"median and p90 actions both lower;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"at least 60 programs improve and at most 25 worsen;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the single-character fraction does not increase;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"package bytes are at most 105% of baseline."}
+{"type":"break"}
+{"type":"text","text":"Readiness allows only proposing a separately frozen confirmation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**L1:** the control polish reproduces the pinned baselines exactly, on fit and dev-val."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**L2:** LNS improves fit selections over the start by at least 1.5% at 256 entries and at least"}
+{"type":"text","text":"  0.5% at 128."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**L3:** lns beats control on dev-val actions at both widths, but by less than 5%, so it is not"}
+{"type":"text","text":"  ready."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**L4:** everything decodes, and the audit is clean."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**L5:** no arm meets the M1 indicators on dev-val."}
+{"type":"break"}
+{"type":"text","text":"No source execution, scorer, training, BITS change or M1 claim. Dictionaries and pool strings stay"}
+{"type":"text","text":"private."}

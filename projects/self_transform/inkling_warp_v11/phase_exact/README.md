@@ -1,6 +1,6 @@
 # The exact best integer turn still loses on all nine pooled releases
 
-The earlier [length argument](../radius/BOUND.md) excluded a single Q14 three-shear rotation on five of nine public adapters. Four were unresolved because the last stages of rounding can actually **help** the turn. Here we solve those four cases. The fitted four-bit rank-eight approximation has less error on every one of them, even if each adjacent pair gets its own best turn and two free quarter-turn choices.
+The earlier [length argument](../radius/BOUND.doc.jsonl) excluded a single Q14 three-shear rotation on five of nine public adapters. Four were unresolved because the last stages of rounding can actually **help** the turn. Here we solve those four cases. The fitted four-bit rank-eight approximation has less error on every one of them, even if each adjacent pair gets its own best turn and two free quarter-turn choices.
 
 We measure the difference between the applied integer change and the directly merged published change on the same starting Q16 grid. The result applies to the **sum of weighted squared errors over the thirteen specified matrices of each release**. It is a limit on this family of functions and these inputs. It is not a score on prompts.
 
@@ -17,6 +17,6 @@ These are relative error norms. An unconstrained real rotation misses about 70.7
 
 ## What we checked
 
-All 184,025,088 pairs were optimized independently. An [integer necessary condition](PROOF.md) discards only angles incapable of improving the current witness. A separate implementation recomputed every realized error and weight digest. A literal search with no pruning checked 312 actual pairs and a separate [adversarial suite](test_cells.py) challenged the boundary assumptions. Both programs applied at each of the 52 matrices and all 104 returned to the original codes and scales. No initial matrix was read on inverse. The target matrix was needed during optimization and discarded before installation.
+All 184,025,088 pairs were optimized independently. An [integer necessary condition](PROOF.doc.jsonl) discards only angles incapable of improving the current witness. A separate implementation recomputed every realized error and weight digest. A literal search with no pruning checked 312 actual pairs and a separate [adversarial suite](test_cells.py) challenged the boundary assumptions. Both programs applied at each of the 52 matrices and all 104 returned to the original codes and scales. No initial matrix was read on inverse. The target matrix was needed during optimization and discarded before installation.
 
-Read the [fixed scope](PLAN.md), [complete table including individual projections](TABLES.md), [exact integer comparison](fc_judge.py) and [replay instructions](REPLAY.md). The first five exclusions use the [prior bound](../radius/TABLES.md) and do not require an exact enumeration.
+Read the [fixed scope](PLAN.doc.jsonl), [complete table including individual projections](TABLES.doc.jsonl), [exact integer comparison](fc_judge.py) and [replay instructions](REPLAY.doc.jsonl). The first five exclusions use the [prior bound](../radius/TABLES.doc.jsonl) and do not require an exact enumeration.

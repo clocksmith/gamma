@@ -27,12 +27,12 @@ See the [machine-readable status](evidence/comparison-status.json) and
 - `qualify.py` freezes new synthetic/public cases and exact source/code identities,
   then requires the existing isolated judge. Independent semantic cases and the
   grid's aliased-row predecessor-compatibility control remain distinct. Details:
-  [qualification contract](QUALIFICATION.md).
+  [qualification contract](QUALIFICATION.doc.jsonl).
 - `compare.py` crosses original/shared source with original-fitted/shared-refitted
   dictionaries at 128/256-entry caps. Both use the existing 96 paid printable-ASCII
   plus LF entries, complete short readable lines/blocks, bounded deterministic
   exact-marginal fitting, and fully charged LTD1/LTV1 packets. Details:
-  [predeclared experiment](FREEZE.md).
+  [predeclared experiment](FREEZE.doc.jsonl).
 - The comparison independently replays the whole qualification evidence bundle,
   rather than trusting pass flags. It requires current cases/code/sandbox hashes,
   all planned checks/executions, zero failures and all retained observations.
@@ -41,7 +41,7 @@ See the [machine-readable status](evidence/comparison-status.json) and
   full byte accounting, complete evidence replay and stale/incomplete receipt
   rejection. These tests use inert synthetic text, not candidate execution.
 
-The [development-transfer tooling](TRANSFER.md) is a separate preparation path
+The [development-transfer tooling](TRANSFER.doc.jsonl) is a separate preparation path
 for the explicitly allowed data. It does not authorize protected-data access or
 replace this pilot's correctness gate.
 

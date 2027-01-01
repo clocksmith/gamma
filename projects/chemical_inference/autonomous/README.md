@@ -25,7 +25,7 @@ where the optimum differed from the original, the model scored the
 optimum strictly higher. Faster search alone would still select a
 wrong answer in those cases.
 
-See the [decision and replay](layout_decision.md), [solver](layout_model.md),
+See the [decision and replay](layout_decision.doc.jsonl), [solver](layout_model.doc.jsonl),
 [inputs](layout_cases.py), [scorer](layout_score.py) and [report](layout_report.json).
 This development test evaluates a single learned patch model. Replays
 on Orin with Python 3.12 and Mars with Python 3.13 reproduced the same
@@ -35,17 +35,17 @@ non-timing evidence digest. Timings varied by machine.
 
 **Longer simulated evolution found more correct answers with the same terminal
 read budget, but the digital solver still won.** Across four inputs with 32
-seeds each, the [population test](population_notes.md) rose from 63 to 96
+seeds each, the [population test](population_notes.doc.jsonl) rose from 63 to 96
 optima in 128 attempts. Exact digital decoding returned 128. The population
 used 172 modeled bits per attempt versus 49. Time, dollars and energy per
 answer are unmeasured.
 
-On ten new Qwen prompts, the [position-specific predictor](predictor_notes.md)
+On ten new Qwen prompts, the [position-specific predictor](predictor_notes.doc.jsonl)
 accepted 18 draft tokens in total. Pairwise scoring raised that to 21, all
 three extra tokens on one prose prompt. Checking 64 slots instead of 32
 added no accepted tokens for this method. Digital prompt lookup accepted 65,
 of which 64 came from one repetition prompt. See the [decision and replay
-commands](decision.md) and [per-prompt results](report.json).
+commands](decision.doc.jsonl) and [per-prompt results](report.json).
 
 These are development runs. The [prompt sets](prompts.json) use separate
 inputs with shared templates. To regenerate [training](train.json) or
@@ -54,7 +54,7 @@ the capture command below. The rest of this page describes the first pilot.
 
 ## What the shortlist rules out
 
-[The interface](../PREFILL.md) emits the first greedy token, the anchor,
+[The interface](../PREFILL.doc.jsonl) emits the first greedy token, the anchor,
 before asking for a draft. We took the 64 highest-probability IDs in that
 same prefill row and allowed each draft position to use any of them. The
 anchor earns no second credit. The diagnostic looks ahead at the recorded

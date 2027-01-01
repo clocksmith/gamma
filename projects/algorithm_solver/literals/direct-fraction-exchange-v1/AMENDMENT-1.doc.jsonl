@@ -1,0 +1,39 @@
+{"type":"document","version":1,"sha256":"516719e1ba63396f43c58027c48aab44339a8ae6de3755dac55dd8fa9d3110a8","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Item 44 prelaunch amendment 1: finalization failure dominance"}
+{"type":"break"}
+{"type":"text","text":"2026-10-23 EDT. The prior activation `6a7070a9a` was not launched. Review found"}
+{"type":"text","text":"that the supervisor published a successful result before cleanup, then an"}
+{"type":"text","text":"unguarded log close or supervisor-receipt write could bypass failure publication."}
+{"type":"text","text":"The launch is held until this amendment and replacement pending binding receive"}
+{"type":"text","text":"root and Claude review and exact-match activation."}
+{"type":"break"}
+{"type":"text","text":"The amended supervisor collects worker results without publishing overall success."}
+{"type":"text","text":"It then kills/reaps worker groups and closes logs under the separate ten-second"}
+{"type":"text","text":"cleanup tolerance. A close failure does not skip subsequent log-close attempts within the remaining"}
+{"type":"text","text":"cleanup budget; an exhausted cleanup budget stops further blocking I/O."}
+{"type":"text","text":"Success receipt and result/report publication occur only after successful cleanup,"}
+{"type":"text","text":"under the remaining original 1200-second phase deadline. Cleanup does not extend"}
+{"type":"text","text":"that success deadline."}
+{"type":"break"}
+{"type":"text","text":"Any finalization error records an incomplete outcome. Failure-receipt writes are"}
+{"type":"text","text":"independent, and failure to write a receipt cannot bypass result/report withdrawal."}
+{"type":"text","text":"If replacing an artifact with incomplete metadata fails, the supervisor attempts"}
+{"type":"text","text":"to remove that artifact; if failure publication itself fails, it independently"}
+{"type":"text","text":"attempts removal of both public success artifacts. No implementation can guarantee"}
+{"type":"text","text":"filesystem changes after the filesystem refuses both writes and removal; the"}
+{"type":"text","text":"process fails and never reports completion in that case. Refused production reruns"}
+{"type":"text","text":"continue to preserve the pre-existing production directory."}
+{"type":"break"}
+{"type":"text","text":"The new focused synthetic tests inject cleanup, log-close, receipt-writing,"}
+{"type":"text","text":"partial-publication, failure-publication, and publication-timeout faults, plus a"}
+{"type":"text","text":"successful completion control. Existing actual child-group cleanup tests remain"}
+{"type":"text","text":"unchanged and are rerun. No private input is opened for these checks."}
+{"type":"break"}
+{"type":"text","text":"Scientific scope, source/pool identity, objectives, search opportunities, all"}
+{"type":"text","text":"budgets, predictions, primary independent replay, and decoder charges are unchanged."}
+{"type":"text","text":"The binder additionally pins this amendment and the new test; its own changed hash"}
+{"type":"text","text":"and the supervisor hash change. Offline encoder source-byte accounting changes by"}
+{"type":"text","text":"the exact changed implementation sizes. The original synthetic mechanism, spec,"}
+{"type":"text","text":"benchmark, tests, and recorded timings remain byte-identical. This amendment does"}
+{"type":"text","text":"not authorize a run by itself; the replacement contract remains inactive until"}
+{"type":"text","text":"reviewed activation."}

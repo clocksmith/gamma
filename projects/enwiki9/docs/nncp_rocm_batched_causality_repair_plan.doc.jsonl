@@ -1,0 +1,71 @@
+{"type":"document","version":1,"sha256":"1b5871a0922f91b57f66851345d9e2af24bc3ecd11c594f1c6e5980ed46f1d88","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"ROCm Batched Causality Repair Plan"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"PASS - batched teacher headroom receipt authorized"}
+{"type":"break"}
+{"type":"field","key":"Score credit","space":" ","value":"zero"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Correction under test"}
+{"type":"break"}
+{"type":"text","text":"The prior batched NNCP-like ROCm path was rejected after changing input position"}
+{"type":"text","text":"9 changed output position 9. That is not a future-leakage test when model inputs"}
+{"type":"text","text":"are shifted:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"input[0] = BOS"}
+{"type":"code","text":"input[t] = target[t - 1], t > 0"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Changing `target[8]` changes `input[9]`. Prediction 9 may therefore change,"}
+{"type":"text","text":"because target 8 has already been decoded. Predictions 0 through 8 must not"}
+{"type":"text","text":"change."}
+{"type":"break"}
+{"type":"text","text":"This diagnostic does not reopen LibNC parity or claim a constructive decoder."}
+{"type":"text","text":"It tests only whether the existing batched ROCm teacher is causally legal as an"}
+{"type":"text","text":"offline source of probability evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed audit"}
+{"type":"break"}
+{"type":"text","text":"Using the frozen 20-layer ROCm teacher architecture and the first 64 official"}
+{"type":"text","text":"preprocessed symbols:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Construct `input_a = BOS || target_a[:-1]`."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Change only `target_b[8]`."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Construct `input_b = BOS || target_b[:-1]`."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Evaluate each complete shifted segment in one masked forward pass."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Require exact equality of logits at output positions 0 through 8."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Record, but do not gate on, the change at output position 9."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Compare batched and one-token-at-a-time execution as a separate numerical"}
+{"type":"text","text":"   diagnostic."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"PASS:"}
+{"type":"code","text":"    maximum absolute batched prefix error at outputs 0..8 == 0"}
+{"type":"code","text":"    and the algebraic dependency graph excludes all future inputs"}
+{"type":"code","text":""}
+{"type":"code","text":"REJECT:"}
+{"type":"code","text":"    either condition fails"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A pass authorizes one new zero-credit batched teacher headroom receipt. It does"}
+{"type":"text","text":"not authorize a student, forecast movement, or native integration."}
+{"type":"break"}
+{"type":"text","text":"A rejection closes the batched ROCm teacher unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Result"}
+{"type":"break"}
+{"type":"text","text":"Job `20260728T190454Z_29f61f6127` passed:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"mask dependency graph isolated                 true"}
+{"type":"code","text":"maximum prefix error, outputs 0 through 8      0.0"}
+{"type":"code","text":"legal output-9 change                          1.046875"}
+{"type":"code","text":"batched/incremental maximum logit drift        0.0078125"}
+{"type":"code","text":"batched/incremental maximum probability drift  9.886134648695588e-7"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The prior batched-teacher rejection was an off-by-one causality audit error."}
+{"type":"text","text":"The batched execution is authorized as a zero-credit offline teacher. The"}
+{"type":"text","text":"batched/incremental drift prevents any constructive decoder claim."}

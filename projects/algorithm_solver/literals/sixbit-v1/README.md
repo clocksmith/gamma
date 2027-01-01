@@ -1,10 +1,10 @@
 # Six-bit capacity on the matched 80
 
-Design: [FREEZE.md](FREEZE.md) (frozen at `2bd349e51` before any job ran) and the
-[Jupiter compute supplement](FREEZE-jupiter.md) (declared at `542187a26` before its
-targets' results were seen). Codec C: [ESCAPE6.md](ESCAPE6.md). All numbers:
-[RESULTS.md](RESULTS.md). The Jupiter supplement `run-jupiter-v1` finished on 2026-10-22 and is
-recorded below ([JUPITER_HANDOFF.md](JUPITER_HANDOFF.md), complete).
+Design: [FREEZE.md](FREEZE.doc.jsonl) (frozen at `2bd349e51` before any job ran) and the
+[Jupiter compute supplement](FREEZE-jupiter.doc.jsonl) (declared at `542187a26` before its
+targets' results were seen). Codec C: [ESCAPE6.md](ESCAPE6.doc.jsonl). All numbers:
+[RESULTS.md](RESULTS.doc.jsonl). The Jupiter supplement `run-jupiter-v1` finished on 2026-10-22 and is
+recorded below ([JUPITER_HANDOFF.md](JUPITER_HANDOFF.doc.jsonl), complete).
 
 ## Outcome (2026-10-22, from the frozen Mars run `run-v1`)
 
@@ -56,7 +56,7 @@ alone would not prove the bound, since multi-character entries can hold several.
   use fewer presses than live 7-bit v2 (79,280).
 - U: 24,613 presses, optimal, certified lower bound 24,166 (replicated exactly on Jupiter). This comes from macro entries:
   22 entries meet the BITS macro rule and 59 of the 63 are near-whole programs. It is
-  reported in the macro category and, per [BITS_PROMOTION.md](../BITS_PROMOTION.md), not
+  reported in the macro category and, per [BITS_PROMOTION.md](../BITS_PROMOTION.doc.jsonl), not
   compared with primitive bars.
 
 Predictions:

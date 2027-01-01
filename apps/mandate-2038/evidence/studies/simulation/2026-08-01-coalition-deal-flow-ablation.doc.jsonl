@@ -1,0 +1,132 @@
+{"type":"document","version":1,"sha256":"446a22cb7e11772c655578dbb64fa854ee06adb2dc4a971ca2960b19d42c38cb","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Coalition Deal Flow causal ablation"}
+{"type":"break"}
+{"type":"text","text":"**Date:** 2026-08-01"}
+{"type":"break"}
+{"type":"text","text":"**Evidence label:** Simulation / deterministic paired causal study"}
+{"type":"break"}
+{"type":"text","text":"**Status:** Valid complete study; mixed causal response; no rule candidate and"}
+{"type":"text","text":"no canonical rule change selected."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Registered execution"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Preregistration: `coalition-deal-flow-ablation-v1`, committed before results"}
+{"type":"text","text":"  at `bff79d45`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exact source: commit `bff79d457698ba9633125d689fea76e9613b6e3a`,"}
+{"type":"text","text":"  `sourceDirty: false`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Executable game `0.8.30`; selected-rules engine `0.10.29` under"}
+{"type":"text","text":"  `three-to-five-grid-ready-v1`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Ruleset fingerprint:"}
+{"type":"text","text":"  `sha256:fc8bd0450b923b4b613ad9f5f855ea1f3832d1468b9be7496ba7f439e0d3ac4d`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Engine fingerprint:"}
+{"type":"text","text":"  `sha256:f02f7c9c49b3244cd1a2e6bf5f5b4d07b8ea021946bb2ff91ca8971113a576fe`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Root seed:"}
+{"type":"text","text":"  `frontier-2038-coalition-deal-flow-ablation-2026-08-01-v1`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The balance matrix contained 9,600 complete games: 4,800 canonical and"}
+{"type":"text","text":"  4,800 matched-seed intervention games across three, four, and five players."}
+{"type":"text","text":"  The intervention paused only Coalition Lab's `deal_flow` trigger; underlying"}
+{"type":"text","text":"  trades remained legal and executable."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A separate 70-game adversarial diagnostic slice was retained and was not"}
+{"type":"text","text":"  pooled into the balance aggregate."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Batch projection used seven workers and stable run-index restoration. There"}
+{"type":"text","text":"  were zero policy fallbacks, zero integrity violations, and a combined forced"}
+{"type":"text","text":"  no-op rate of `0.02824%`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No LLM provider was enabled or called."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Raw local report:"}
+{"type":"text","text":"  `evidence/studies/simulation/2026-08-01-coalition-deal-flow-ablation-v1.raw.json`."}
+{"type":"text","text":"  SHA-256:"}
+{"type":"text","text":"  `a9d7da7507b87dbc60ef81814f3868fcb80b270bb8302f917ea81ca44e60abbf`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Paired causal results"}
+{"type":"break"}
+{"type":"text","text":"The table reports paused-Deal-Flow minus canonical outcomes for Coalition Lab"}
+{"type":"text","text":"on 4,800 matched seed pairs. Negative win credit means Deal Flow helped the"}
+{"type":"text","text":"canonical Coalition arm."}
+{"type":"break"}
+{"type":"columns","cells":[" Players "," Policy backend "," Coalition appearances "," Win-credit delta "," Mandate-score delta "," Rank-advantage delta "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" 3 "," Weighted "," 394 "," -2.157 pp "," -0.145 "," -0.028 "]}
+{"type":"row","cells":[" 3 "," Greedy "," 388 "," 0.000 pp "," 0.000 "," 0.000 "]}
+{"type":"row","cells":[" 4 "," Weighted "," 528 "," -2.841 pp "," -0.460 "," -0.097 "]}
+{"type":"row","cells":[" 4 "," Greedy "," 512 "," -0.586 pp "," -0.021 "," -0.016 "]}
+{"type":"row","cells":[" 5 "," Weighted "," 624 "," +0.721 pp "," +0.143 "," +0.011 "]}
+{"type":"row","cells":[" 5 "," Greedy "," 614 "," +0.407 pp "," -0.080 "," -0.010 "]}
+{"type":"row","cells":[" **All** "," **Combined** "," **3,060** "," **-0.637 pp** "," **-0.089** "," **-0.023** "]}
+{"type":"break"}
+{"type":"text","text":"At three players, canonical Coalition won `27.238%` of 782 appearances and"}
+{"type":"text","text":"the paused arm won `26.151%`: a raw loss of 1.087 percentage points when Deal"}
+{"type":"text","text":"Flow was removed. Mean Mandate score moved from `16.597` to `16.524`, and mean"}
+{"type":"text","text":"rank moved from `2.107` to `2.121`. Deal Flow therefore has detectable positive"}
+{"type":"text","text":"realized value under the weighted policy, but no realized value under greedy."}
+{"type":"break"}
+{"type":"text","text":"Across the canonical arms, Coalition triggered Deal Flow 752 times at three"}
+{"type":"text","text":"players, 1,279 times at four players, and 1,817 times at five players. The"}
+{"type":"text","text":"paused arms triggered it zero times while retaining their underlying trades."}
+{"type":"text","text":"The causal contrast is mechanically live rather than a dormant intervention."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Balance gates and interpretation"}
+{"type":"break"}
+{"type":"columns","cells":[" Players "," Canonical faction range "," Paused faction range "," Provisional gate "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," ---: "]}
+{"type":"row","cells":[" 3 "," 10.35 pp "," 11.92 pp "," 15 pp "]}
+{"type":"row","cells":[" 4 "," 9.33 pp "," 11.07 pp "," 15 pp "]}
+{"type":"row","cells":[" 5 "," 13.24 pp "," 13.22 pp "," 15 pp "]}
+{"type":"break"}
+{"type":"text","text":"All supported-count observed faction-range gates passed in both arms. No"}
+{"type":"text","text":"faction, strategy, interaction, or pairwise cell met the registered credible-"}
+{"type":"text","text":"dominance standard. The study remained"}
+{"type":"text","text":"`inconclusive_precision_not_reached`; maximum core confidence-sequence"}
+{"type":"text","text":"half-width was `0.2761282869139463`."}
+{"type":"break"}
+{"type":"text","text":"The preregistered materially-valuable classification required the three-player"}
+{"type":"text","text":"pause to reduce Coalition win credit by at least 3 percentage points, worsen"}
+{"type":"text","text":"mean rank, and remain nonpositive in both weighted and greedy schedules. It"}
+{"type":"field","key":"failed","space":" ","value":"weighted lost 2.157 points and greedy was exactly unchanged."}
+{"type":"break"}
+{"type":"text","text":"The preregistered inert classification required an absolute three-player win"}
+{"type":"text","text":"effect no larger than 1 percentage point, an absolute mean-rank effect no"}
+{"type":"text","text":"larger than `0.02`, and no schedule reversal of at least 3 points. It also"}
+{"type":"field","key":"failed narrowly","space":" ","value":"the combined raw win difference was 1.087 points, with a"}
+{"type":"text","text":"clear weighted/greedy asymmetry."}
+{"type":"break"}
+{"type":"text","text":"The registered classification is therefore **mixed**. Deal Flow is neither a"}
+{"type":"text","text":"plausible explanation for the full Coalition deficit nor safely inert. The"}
+{"type":"text","text":"registered next action is policy-refinement and negotiation-conversion work,"}
+{"type":"text","text":"not a faction-rule candidate. In particular, this result does not authorize"}
+{"type":"text","text":"the proposed Deal-Flow-to-Trust replacement or any starting-resource change."}
+{"type":"break"}
+{"type":"text","text":"The `0.8.30` report's paired comparison families did not expose Mandate mode,"}
+{"type":"text","text":"so the registered variable-versus-fixed paired split cannot be recovered from"}
+{"type":"text","text":"this batch artifact. Executable `0.8.31` corrects that reporting limitation by"}
+{"type":"text","text":"adding the `factionBackendPlayerCountMandateMode` family for future studies. It"}
+{"type":"text","text":"does not alter this result or make the present candidate eligible because the"}
+{"type":"text","text":"backend-specific materiality gate already failed."}
+{"type":"break"}
+{"type":"text","text":"The 70 adversarial games remain an unpooled four-player strategy diagnostic."}
+{"type":"text","text":"Their report status is `diagnostic_not_balance_authority`; they contain no"}
+{"type":"text","text":"three-player faction standings and therefore cannot reproduce, weaken, or"}
+{"type":"text","text":"reverse the three-player Coalition/Safety signal."}
+{"type":"break"}
+{"type":"text","text":"The ordinary matrix again produced zero legal AGI declaration windows. That is"}
+{"type":"text","text":"a coverage boundary, not neutral AGI evidence. The separately registered AGI"}
+{"type":"text","text":"route coverage study reached a canonical legal window and declaration; see"}
+{"type":"text","text":"`2026-08-01-agi-route-coverage.md`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Affected-surface audit"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Canonical rulebook and faction card: no change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Physical semantics, balance constants, and setup: no change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Semantic content and generated gameplay data: no change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Simulator: executable `0.8.30` fixed the intervention contract so"}
+{"type":"text","text":"  `pausedFactionAbilities` actually suppresses Deal Flow without suppressing"}
+{"type":"text","text":"  the underlying trade. That instrumentation change was committed and tested"}
+{"type":"text","text":"  before registration and execution. Executable `0.8.31` adds the omitted"}
+{"type":"text","text":"  Mandate-mode dimension to future paired reports. Neither delta is a canonical"}
+{"type":"text","text":"  rule change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Browser prototype: canonical play remains unchanged."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Reference cards and player aids: no change."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Tests: the frozen executable passed 167 of 167 tests, `npm run check`, and"}
+{"type":"text","text":"  `git diff --check` before study launch."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Playtest protocol: observe whether Coalition converts its trading and"}
+{"type":"text","text":"  promises into Mandate outcomes. Do not introduce a physical rule variant"}
+{"type":"text","text":"  from this mixed result."}

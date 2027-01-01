@@ -1,6 +1,6 @@
 # minify-control-v1: compaction-only control on the frozen 500
 
-Frozen design: [FREEZE.md](FREEZE.md) (commit `71fd3d4b5`). Implementation, minified-source
+Frozen design: [FREEZE.md](FREEZE.doc.jsonl) (commit `71fd3d4b5`). Implementation, minified-source
 receipt and [contract.json](contract.json) are pinned at `7de4413cf`, before any arm ran. Public
 evidence: [evidence/results.json](evidence/results.json), written by [evidence.py](evidence.py).
 It holds aggregates, per-problem counts, hashes, the minified-source qualification rows and the

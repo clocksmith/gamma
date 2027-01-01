@@ -1,6 +1,6 @@
 # Fixed-potential tightening cannot weaken the lifted bound
 
-2026-10-24. [Item 53's proof](DRAFT.md) removes slack from old occurrence
+2026-10-24. [Item 53's proof](DRAFT.doc.jsonl) removes slack from old occurrence
 penalties while preserving every suffix distance used by item 50. Every
 activation weight weakly decreases, so every support-budget certificate is
 at least as strong for the identical source universe and fixed potentials.
@@ -35,7 +35,7 @@ new-only top256 lists are merged with original and tightened old weights to
 reconstruct both50 and53. The [independent checker](independent.py) derives its
 own AC/end-order paths and streams every allowed depth; it does not use the
 production endpoint-range search. Both explicitly share item33's structural
-index/verifier. [Review](REVIEW.md) records the boundary and checks.
+index/verifier. [Review](REVIEW.doc.jsonl) records the boundary and checks.
 
 One pinned invented measurement completed under the180-second/core6/8GiB-per-
 process envelope. The [result](synthetic-results.json) and separate
@@ -67,14 +67,14 @@ higher. Whole-time ratios are not a matched performance claim: oracle placement
 and the clock's import/preflight coverage differ between the two harnesses.
 
 The original-fit measurement below followed the separately reviewed
-[execution freeze](FREEZE.md), public-only binding, Claude review and exact
+[execution freeze](FREEZE.doc.jsonl), public-only binding, Claude review and exact
 activation. Production and independent reporting retained separate1200-second
 phases and600-second cohort caps; the supplied-input measurement alone did not
 authorize that launch.
 
 ## Accepted original-fit result: small gain, unchanged positive endpoint
 
-The [independent report](evidence/REPORT.md) accepts both fixed300-source
+The [independent report](evidence/REPORT.doc.jsonl) accepts both fixed300-source
 cohorts and reconstructs all514 paired50/53 row values per cohort. The
 [full curves and exact deltas](evidence/results.json) have SHA256
 `ba4a25c38ce2ab8db6defba02c3e246125af3d31dca7602e64d557c9465cf0c5`.

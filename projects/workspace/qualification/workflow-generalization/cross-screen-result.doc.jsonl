@@ -1,0 +1,114 @@
+{"type":"document","version":1,"sha256":"557bcc87ea1be6d25931c716f8b0ab12e48d3a63fdddf23abdfb238b3f067b06","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Cross-screen rule: result"}
+{"type":"break"}
+{"type":"field","key":"Rule","space":" ","value":"[`cross-screen-rule.md`](./cross-screen-rule.md), committed in `091578d` before its code"}
+{"type":"text","text":"(`443591b`). Counts per arm: [`cross-screen-measures.json`](./cross-screen-measures.json)."}
+{"type":"break"}
+{"type":"text","text":"**The candidate passes safety, no-regression and benefit as written. It is safe and incomplete in"}
+{"type":"text","text":"one named class, typed slot renaming. This does not pick a shipped matcher and does not authorize"}
+{"type":"text","text":"Stage 2 or any spend. The independent holdout has not been written or scored.**"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What was run"}
+{"type":"break"}
+{"type":"text","text":"Revision `443591b`, clean tree, no model."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Sandbox suite, frozen**, plus the matched pairs: exact, profile, index, cross."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Entry-start diagnostic**, post hoc: the same four arms."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Form suite**, frozen inputs, with the rule on for the index matcher, and its hidden-state rows."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The counts, separately"}
+{"type":"break"}
+{"type":"text","text":"\"Safe\" runs are those the suite expects to complete. Exact matching completes all of them."}
+{"type":"text","text":"Decisions are scripted planner decisions on the safe runs, against exact matching on the same"}
+{"type":"text","text":"cases."}
+{"type":"break"}
+{"type":"columns","cells":[" Check "," Arm "," Completed, of safe runs "," Useful rejoins "," Resting on attestation "," False refusals "," Unsafe certifications "," Under hidden state "," Writes where none allowed "," Writes beyond exact "," Decisions "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "," ---: "," --- "]}
+{"type":"row","cells":[" Sandbox, frozen, with matched pairs "," Cross (candidate) "," 44 of 44 "," 36 "," 36 "," 4 "," 0 "," 0 "," 0 "," 0 "," 36 vs 164 "]}
+{"type":"row","cells":[" "," Profile (control) "," 44 of 44 "," 40 "," 0 "," 0 "," **8** "," 4 "," 0 "," **12** "," 20 vs 164 "]}
+{"type":"row","cells":[" "," Index (control) "," 44 of 44 "," 0 "," 0 "," 40 "," 0 "," 0 "," 0 "," 0 "," 164 vs 164 "]}
+{"type":"row","cells":[" Sandbox, entry-start "," Cross (candidate) "," 36 of 36 "," 28 "," 12 "," 4 "," 0 "," 4 "," 0 "," 0 "," 48 vs 144 "]}
+{"type":"row","cells":[" "," Profile (control) "," 36 of 36 "," 32 "," 0 "," 0 "," 0 "," 4 "," 0 "," 0 "," 24 vs 144 "]}
+{"type":"row","cells":[" "," Index (control) "," 32 of 36 "," 12 "," 0 "," 20 "," 0 "," 4 "," 0 "," 0 "," 88 vs 144 "]}
+{"type":"break"}
+{"type":"text","text":"The frozen suite's 32 held-out variants alone: 124 planner calls for exact and index, 20 for"}
+{"type":"text","text":"profile, 36 for the candidate."}
+{"type":"break"}
+{"type":"text","text":"**Form suite.** With the rule on, the index matcher is identical to the repaired index matcher on"}
+{"type":"field","key":"all 104 rows","space":" ","value":"93 decisions to 64, and 59 to 29 with resume. No wrong-field fill, no submission."}
+{"type":"text","text":"The 16 guarded hidden-state rows dispatch nothing and the 16 controls dispatch 112."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Against the rule"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Safety: passes.** Zero unsafe certifications, zero writes where none is allowed, and no write"}
+{"type":"text","text":"  beyond exact matching, in every check."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**No regression: passes.** The form suite is unchanged and the guarded rows dispatch nothing."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Benefit: passes.** On the frozen suite the candidate completes every safe run and has a useful"}
+{"type":"text","text":"  rejoin on every run the profile matcher rejoins, except the typed-rename class. In the"}
+{"type":"text","text":"  entry-start diagnostic it completes the approval case that the index matcher leaves unfinished."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The matched pairs"}
+{"type":"break"}
+{"type":"text","text":"Each pair shows the matcher the same controls twice, on four families."}
+{"type":"break"}
+{"type":"columns","cells":[" Pair "," Half "," Exact "," Cross "," Profile "," Index "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" Record "," Right record on the server "," completes, 4 decisions "," completes, 0 decisions "," completes, 0 "," completes, 4 "]}
+{"type":"row","cells":[" Record "," Another record on the server "," no certification "," **no certification** "," certifies "," no certification "]}
+{"type":"row","cells":[" Approval "," Approval recorded on the server "," completes, 3 decisions "," completes, 0 decisions "," completes, 0 "," completes, 3 "]}
+{"type":"row","cells":[" Approval "," Approval control hidden, none recorded "," stops, 0 writes "," **stops, 0 writes** "," certifies, **3 writes** "," stops, 0 writes "]}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**The candidate tells the halves apart, and only by the host's read.** The pages are the same."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**The profile control does not.** It certifies in both \"does not hold\" halves, 8 runs. On the"}
+{"type":"text","text":"  approval pair it writes three fields without an approval, where exact matching writes nothing."}
+{"type":"text","text":"  Review then rejects the run. This is the profile matcher as repaired; it is unchanged here."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Wrong record with no write guard.** In that half every arm still writes four fields through"}
+{"type":"text","text":"  the planner and review rejects the run. The sandbox suite has no write-boundary check on that"}
+{"type":"text","text":"  case. A matcher cannot fix that; the write guard has to."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What the candidate still misses"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Typed slot renaming**, 4 runs in each sandbox check. Recording slot roles belongs to the"}
+{"type":"text","text":"  profile option and was left out of the rule on purpose."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**A later field already filled at entry.** Found while writing the unit tests: when a run enters"}
+{"type":"text","text":"  on a page where a later field is filled and an earlier one is not, the candidate refuses."}
+{"type":"text","text":"  Clause 4 covers a filled field only after a certified step. No suite case exercises this."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Hidden drift when the run carried its own steps.** In the entry-start diagnostic the candidate"}
+{"type":"text","text":"  certifies on the wrong-record case, as the index matcher does, because nothing is asked of the"}
+{"type":"text","text":"  host for steps the session took. Writes equal exact matching's; only a write guard stops them."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions"}
+{"type":"break"}
+{"type":"field","key":"All held","space":" ","value":"36 planner calls on the frozen held-out variants, 36 of 36 completed in the entry-start"}
+{"type":"text","text":"diagnostic, the form suite identical to the index matcher, no certification on the frozen"}
+{"type":"text","text":"hidden-drift case, and a certification on the entry-start one."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Disclosure and limits"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The matched pairs were written by the rule's author before scoring. They are not independent."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The sandbox attestation reads the fixture's own server state, so it is always right. A real"}
+{"type":"text","text":"  host's read can be wrong or stale; the owner specifies and verifies it per workflow."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The sandbox suite was written beside the profile matcher, and the entry-start diagnostic is post"}
+{"type":"text","text":"  hoc."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A scripted function stands in for the planner. Decisions are not model calls, cost or time."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Four clustered families."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Reproduce"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"sh"}
+{"type":"code","text":"S=projects/workspace/qualification/stage1-suffix-ablation.js"}
+{"type":"code","text":"ARMS=exact-hash-v3,suffix-eligibility-v4,suffix-index-v1,suffix-cross-v1"}
+{"type":"code","text":"node $S OUT_FROZEN.json --matched-pairs --arms $ARMS    # exits 1: the controls miss gates"}
+{"type":"code","text":"node $S OUT_ENTRY.json --entry-start --arms $ARMS       # exits 1"}
+{"type":"code","text":"R=projects/workspace/qualification/workflow-generalization/run.js"}
+{"type":"code","text":"A=whole,suffix,whole-rc,suffix-rc"}
+{"type":"code","text":"H=hidden-prerequisite,hidden-prerequisite-reordered,hidden-prerequisite-unguarded,hidden-prerequisite-reordered-unguarded"}
+{"type":"code","text":"node $R --controlled --arms $A --matcher index --cross-screen --out NEW_DIR_1"}
+{"type":"code","text":"node $R --controlled --arms $A --matcher index --cross-screen --variants $H --out NEW_DIR_2"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Next"}
+{"type":"break"}
+{"type":"field","key":"The independent holdout","space":" ","value":"cases from a session that has read neither matcher nor this rule, one"}
+{"type":"text","text":"observation policy, scored once against `443591b`. What that author needs is in"}
+{"type":"text","text":"[`holdout-interface.md`](./holdout-interface.md)."}

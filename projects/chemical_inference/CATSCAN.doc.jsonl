@@ -1,0 +1,42 @@
+{"type":"document","version":1,"sha256":"53f73919c172097a850853383c5c44d5b28b53cfc78434d33925426f2c58c935","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"CATSCAN: Chemical inference"}
+{"type":"break"}
+{"type":"field","key":"Parent","space":" ","value":"[Gamma research projects](../CATSCAN.md)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target"}
+{"type":"break"}
+{"type":"text","text":"Decide, with independently reproduced models and a sourced cost ledger, whether any chemical design for inference is worth a qualified laboratory's bench test, and name that test."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authority"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Owns the [protocol](PROTOCOL.md), the [ledger](ledger/ledger.py) and its parameters, the development cases, the scorer and this project's results."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Does not own laboratory work, purchases or any claim about a physical system. Those need a qualified laboratory and the owner's separate approval."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Does not own PICK #128's Need or Target, which are the owner's challenge."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Scope"}
+{"type":"break"}
+{"type":"text","text":"`projects/chemical_inference/`. Separate from Inkling and Self-Transform."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Contracts"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Input: the frozen [protocol](PROTOCOL.md); [`ledger/parameters.json`](ledger/parameters.json), where every number has a status and a source; and case files in the protocol's two schemas."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Output: per-case result files, a pass or fail for gates G1 and G2, the [candidate-task ledger](ledger/ledger.md), and one G3 decision."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Invariants"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The three milestones in [GOALS](README.md#milestones) are separate claims. Evidence for one is never reported for another."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No gate passes on an input whose status is assumed, extrapolated or unverified."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Builder, holdout author and scorer are separate seats. Cases, scorer and thresholds are frozen and hashed before any comparison."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A simulated result is never reported as a physical one."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Acceptance"}
+{"type":"break"}
+{"type":"text","text":"`python3 run_checks.py` passes from the project folder. No gate has run. The first acceptance evidence is the protocol freeze in the [README](README.md#freeze-record)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Non-goals"}
+{"type":"break"}
+{"type":"text","text":"Laboratory recipes, purchases, scale-up, or a claim that a datacenter advantage has been shown."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Freedom"}
+{"type":"break"}
+{"type":"text","text":"Any implementation that meets the protocol's definitions and file formats with the standard library alone."}

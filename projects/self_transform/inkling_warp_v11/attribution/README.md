@@ -4,7 +4,7 @@ After three updates on the original public decision tables, average fitting loss
 
 After 25 ordinary updates the loss reached 0.53577 and the fraction fell to 66.41%. Within-pair separation also improved. Its contribution to loss fell from 0.89162 to 0.52728. A cutoff cannot produce that reduction. The three tables contain only 24 fitting cases and are directly executable as code.
 
-[Question fixed during the run](PLAN.md) · [All conditions](TABLES.md) · [Source fits and margins](../revisit/) · [Independent calculation](independent.py)
+[Question fixed during the run](PLAN.doc.jsonl) · [All conditions](TABLES.doc.jsonl) · [Source fits and margins](../revisit/) · [Independent calculation](independent.py)
 
 ## What the statistic means
 

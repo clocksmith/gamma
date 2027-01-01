@@ -1,0 +1,69 @@
+{"type":"document","version":1,"sha256":"f9b4f341550c778bdfa02c4fbac7be305737dc479ed4d7376a41e50b5c3eb643","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Trimmed FX2: restricted load-time dependency evidence"}
+{"type":"break"}
+{"type":"text","text":"The frozen trimmed executable loads with exactly four shared libraries and the"}
+{"type":"text","text":"ELF loader in an otherwise empty filesystem. This resolves the transitive"}
+{"type":"text","text":"**ELF load-time inventory on this host**. It does not establish the files needed"}
+{"type":"text","text":"by an actual compression or decompression, licensing closure, target-machine"}
+{"type":"text","text":"compatibility, or a complete submission package."}
+{"type":"break"}
+{"type":"text","text":"The executable is the measured trimmed parent, 438,792 bytes, SHA-256"}
+{"type":"text","text":"`1bbae21a0a5a8e50669bce1e68f565296155af4b7610c2a7ac079b8d8f4aa890`."}
+{"type":"text","text":"Neither it nor the source packages of the active 10MB or held feedback gate"}
+{"type":"text","text":"were changed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What was executed"}
+{"type":"break"}
+{"type":"text","text":"[The bounded audit](../tools/fx2_trim_load_closure_v1.py) identifies the actual"}
+{"type":"text","text":"host providers, records their bytes and hashes, follows every `DT_NEEDED` edge,"}
+{"type":"text","text":"and verifies each provider's `SONAME`. It then invokes the loader with `--list`"}
+{"type":"text","text":"inside an empty Bubblewrap filesystem. Only the binary and the five identified"}
+{"type":"text","text":"runtime files are mounted. The library cache is disabled, the environment is"}
+{"type":"text","text":"cleared, the library search path is explicit, and networking is isolated."}
+{"type":"text","text":"There is no whole-`/usr` mount. The loader does not enter codec main."}
+{"type":"break"}
+{"type":"columns","cells":[" Object "," Required providers "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" `cmix` "," `libstdc++.so.6`, `libm.so.6`, `libgcc_s.so.1`, `libc.so.6` "]}
+{"type":"row","cells":[" `libstdc++.so.6` "," `libm.so.6`, `libc.so.6`, loader, `libgcc_s.so.1` "]}
+{"type":"row","cells":[" `libm.so.6` "," `libc.so.6`, loader "]}
+{"type":"row","cells":[" `libgcc_s.so.1` "," `libc.so.6`, loader "]}
+{"type":"row","cells":[" `libc.so.6` "," loader "]}
+{"type":"row","cells":[" loader "," none "]}
+{"type":"break"}
+{"type":"text","text":"The positive listing succeeds. Four controls each omit one required shared"}
+{"type":"text","text":"library; every control exits 127 and names that missing library. All supplied"}
+{"type":"text","text":"files retain their original hashes. Local package ownership is also recorded;"}
+{"type":"text","text":"it is provenance, not a license determination."}
+{"type":"break"}
+{"type":"text","text":"The five runtime files occupy **6,566,680 bytes** in their current host forms."}
+{"type":"text","text":"This is a file inventory, not an extra score charge or a claim of exemption."}
+{"type":"text","text":"The final packaging arrangement and permitted target-platform facilities must"}
+{"type":"text","text":"determine their treatment. The prior static audit's GLIBC 2.38 and GLIBCXX"}
+{"type":"text","text":"3.4.29 requirements remain unchanged."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Preserved implementation failure"}
+{"type":"break"}
+{"type":"text","text":"The first audit's restricted loader listing succeeded, but the parser rejected"}
+{"type":"text","text":"the explicit mapping of `/lib64/ld-linux-x86-64.so.2` into `/runtime/lib`."}
+{"type":"text","text":"[Its source and outputs](../operations/provenance/fx2_trim_load_closure_20260916/failure.json)"}
+{"type":"text","text":"are retained. The correction requires that exact mapping separately, while"}
+{"type":"text","text":"still requiring the four expected shared libraries. The successful successor"}
+{"type":"text","text":"uses a new output directory. No codec or scientific parameter changed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Remaining boundary"}
+{"type":"break"}
+{"type":"text","text":"Actual encode/decode can open assets, create scratch, or dynamically load code"}
+{"type":"text","text":"that a loader listing does not exercise. A separately admitted restricted"}
+{"type":"text","text":"filesystem replay must therefore include the exact model, dictionary, commands,"}
+{"type":"text","text":"input/output paths, and scratch behavior. Build tools are a separate closure."}
+{"type":"text","text":"Copied-header lineage, model-specific permission, and the declared libdevice"}
+{"type":"text","text":"transcription remain unresolved; this audit makes no legal conclusion."}
+{"type":"break"}
+{"type":"text","text":"There is zero compression credit and no full-corpus score. The active 10MB"}
+{"type":"text","text":"trim comparison proceeds unchanged. The frozen value-feedback gate remains"}
+{"type":"text","text":"held until its resource admission is possible."}
+{"type":"break"}
+{"type":"field","key":"Evidence","space":" ","value":"[successful receipt](../operations/provenance/fx2_trim_load_closure_20260916_v2/receipt.json),"}
+{"type":"text","text":"[restricted listing](../operations/provenance/fx2_trim_load_closure_20260916_v2/restricted-loader-list.json),"}
+{"type":"text","text":"[prior static ELF audit](../operations/provenance/fx2_trim_runtime_static_audit_20260915.json)."}

@@ -1,0 +1,185 @@
+{"type":"document","version":1,"sha256":"86ce0a5642824b11237a8d60d930024a455013b8f037e5ae903df7af96a46132","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Post-Arm-B Serial Execution Runbook v1"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Global invariant"}
+{"type":"break"}
+{"type":"text","text":"Execute exactly one heavy build, compressor, decompressor, or NNCP arithmetic"}
+{"type":"text","text":"gate at a time. Before every command, require no live `cmix`, `cmix_orig`,"}
+{"type":"text","text":"`archive9`, NNCP gate, or adaptive worker process. Never reuse an active result"}
+{"type":"text","text":"directory or `/dev/shm` for CMIX scratch."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Terminal external A/B audit"}
+{"type":"break"}
+{"type":"text","text":"Do not invoke this command until the Arm B driver and complete process tree are"}
+{"type":"text","text":"absent and its terminal receipt is durable:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/cmix_obias_source_full1g_ab_terminal_audit_v2.py"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The audit may establish source-built A/B archive and payload identity plus exact"}
+{"type":"text","text":"canonical inverse. It must separately record Arm B's process-RSS and tmpfs"}
+{"type":"text","text":"resource failures. It grants zero Gamma compression or score credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Open NNCP probability-adjoint gate"}
+{"type":"break"}
+{"type":"text","text":"Run alone after the A/B audit:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 projects/enwiki9/tools/run_with_rss_guard.py \\"}
+{"type":"code","text":"  --limit-kib 9765625 \\"}
+{"type":"code","text":"  --limit-mode tree \\"}
+{"type":"code","text":"  --official-decimal-limit-kib 9765625 \\"}
+{"type":"code","text":"  --guard-json projects/enwiki9/results/nncp_open_top_attention_value_transpose_64_q0_v1/guard.json \\"}
+{"type":"code","text":"  --label nncp-open-top-attention-value-transpose-64-q0-v1 \\"}
+{"type":"code","text":"  --phase diagnostic \\"}
+{"type":"code","text":"  --scratch-path projects/enwiki9/results/nncp_open_top_attention_value_transpose_64_q0_v1 \\"}
+{"type":"code","text":"  --temporary-disk-limit-bytes 100000000000 \\"}
+{"type":"code","text":"  -- \\"}
+{"type":"code","text":"  python3 projects/enwiki9/tools/nncp_open_top_attention_value_transpose_64_q0.py \\"}
+{"type":"code","text":"    --experiment projects/enwiki9/operations/adaptive/experiments/nncp_open_top_attention_value_transpose_64_q0_v1.json \\"}
+{"type":"code","text":"    --output projects/enwiki9/results/nncp_open_top_attention_value_transpose_64_q0_v1/decision.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Frozen identities:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"runner SHA-256      5f8d979a9930df07af9de7d062a775bfac327aa54c38dcb295adcbf8a0008865"}
+{"type":"code","text":"experiment SHA-256  d7a4a4ce592be614fe1a44e44545e0c551a45bc5f03e512f5dc05ec97ae06931"}
+{"type":"code","text":"population          5,242,880 BF16 probability-adjoint words"}
+{"type":"code","text":"compression credit  0"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A pass proves only `dP = dAttended * V^T` for the frozen population and controls."}
+{"type":"text","text":"It does not prove a complete open NNCP backward pass or any archive gain."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Held NNCP score-adjoint source oracle"}
+{"type":"break"}
+{"type":"text","text":"After an exact dP decision, the following source oracle is eligible to be"}
+{"type":"text","text":"enqueued under the adaptive runner, still alone and under the same guards. It"}
+{"type":"text","text":"must not be invoked as an unbound direct command because its runner requires"}
+{"type":"text","text":"the job's experiment and candidate-revision environment bindings."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"candidate              nncp_libnc_top_attention_softmax_input_adjoint_oracle_64_q0_v1"}
+{"type":"code","text":"candidate tree          b5f1f7590ea02f7cfdcbe7d62bdb38ad1d0f5bb99522093d0d3298664bda278c"}
+{"type":"code","text":"revision receipt SHA    24803a0585fdf71942938a783ed6281edad612070b6d0c5a97523f1fceff841f"}
+{"type":"code","text":"experiment v2 SHA       af46a8014fb67ec6b1f31d4e3fe74cd92d2953e6a8472bdbdeaf2a07de84db8e"}
+{"type":"code","text":"runner SHA              988ed38ab70fcfb1c651e24cf2f5503ad6d43f422ba0fef5fb5ef846cef69dc7"}
+{"type":"code","text":"probe SHA               81aa38a12cc4ea15321c8a5dd34653522da0ad4767a117fecd6d05b64ede2bc5"}
+{"type":"code","text":"compression credit      0"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A pass yields only the complete source `score_input` and `score_adjoint`"}
+{"type":"text","text":"oracle populations. It authorizes a separately frozen open softmax-backward"}
+{"type":"text","text":"gate for `dS = P * (dP - sum(P*dP))`; it does not prove that arithmetic."}
+{"type":"break"}
+{"type":"text","text":"The LibNC-free scalar reference is prepared but not materialized:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"kernel SHA-256          c8a403d96016a00ed653d63717bfbd5baa6bc5aeaf7d379fc556673502184ad5"}
+{"type":"code","text":"runner SHA-256          9603e1b92663f1d0712ca416a408115aae828ab34b74036cee9047d8e0bdf71e"}
+{"type":"code","text":"contract SHA-256        2ea69a90836195dadcd1307435dd1ff5a58dd7ac963ecb3c06585c835f9c6207"}
+{"type":"code","text":"experiment              absent until source score-adjoint terminal pass"}
+{"type":"code","text":"compression credit      0"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Do not compile or run it before the source oracle passes. Then freeze a new"}
+{"type":"text","text":"experiment binding the actual `P`, exact open `dP`, source `dS`, candidate"}
+{"type":"text","text":"revision, compiler, flags, guards, controls, and output paths before execution."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Disk-backed PPM0 resource diagnostic"}
+{"type":"break"}
+{"type":"text","text":"Run the clean control, PPM0 treatment, and joint decision serially:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"GAMMA_ENWIK9_DISK_SCRATCH=/home/x/enwiki9-scratch \\"}
+{"type":"code","text":"python3 projects/enwiki9/tools/cmix_obias_ppm_clean_250k_disk_q0_v1.py"}
+{"type":"code","text":"GAMMA_ENWIK9_DISK_SCRATCH=/home/x/enwiki9-scratch \\"}
+{"type":"code","text":"python3 projects/enwiki9/tools/cmix_obias_ppm_always_purge_250k_disk_q0_v2.py"}
+{"type":"code","text":"python3 projects/enwiki9/tools/cmix_obias_ppm_disk_joint_q0_v3.py"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Frozen identities:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"clean runner SHA-256      26c5858bcd036b574618ddb367ed565b948045e2dd50652535695af00e723751"}
+{"type":"code","text":"PPM0 runner SHA-256       1ca9f2d978b45a1ff30b638ffe3ddbb2fe9e68070f2b59de194048ebe4173c39"}
+{"type":"code","text":"joint evaluator SHA-256   dbc171b46b55acd3514df925d8908c1922739ac1e699616db1ca28cd0248b8e1"}
+{"type":"code","text":"experiment SHA-256        4335c88ebafc7e7487d463d0816ba01b98ecf14e52a8987e0a2fd2e159037079"}
+{"type":"code","text":"compression credit        0"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Require exact payload identity against the matched clean control,"}
+{"type":"text","text":"non-memory-backed scratch, process-tree RSS at most 9,765,625 KiB, allocated"}
+{"type":"text","text":"scratch at most 100,000,000,000 bytes, exact inverse, and complete cleanup. PPM0"}
+{"type":"text","text":"changes residency only and receives zero compression credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Midpoint v3 diagnostic"}
+{"type":"break"}
+{"type":"text","text":"Only if step 3 passes, execute C/P/K/O/R/D/S serially, never concurrently:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"for arm in C P K O R D S; do"}
+{"type":"code","text":"  GAMMA_ENWIK9_DISK_SCRATCH=/home/x/enwiki9-scratch \\"}
+{"type":"code","text":"  python3 projects/enwiki9/tools/cmix_obias_bithead_delta_midas512_disk_q0_v5.py \\"}
+{"type":"code","text":"    --arm \"$arm\" --ppm-always-purge || exit $?"}
+{"type":"code","text":"done"}
+{"type":"code","text":"python3 projects/enwiki9/tools/cmix_obias_bithead_delta_midas512_joint_disk_q0_v5.py \\"}
+{"type":"code","text":"  --ppm-always-purge"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"This evaluates the sealed midpoint algorithm through corrected disk runner"}
+{"type":"text","text":"infrastructure. Its joint decision remains zero-credit opening evidence."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Online FTRL v5 diagnostic"}
+{"type":"break"}
+{"type":"text","text":"Execute C/P/K/O/R/D/S serially:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"for arm in C P K O R D S; do"}
+{"type":"code","text":"  GAMMA_ENWIK9_DISK_SCRATCH=/home/x/enwiki9-scratch \\"}
+{"type":"code","text":"  python3 projects/enwiki9/tools/cmix_obias_bithead_ftrl512_disk_q0_v5.py \\"}
+{"type":"code","text":"    --arm \"$arm\" --ppm-always-purge || exit $?"}
+{"type":"code","text":"done"}
+{"type":"code","text":"python3 projects/enwiki9/tools/cmix_obias_bithead_ftrl512_joint_disk_q0_v7.py \\"}
+{"type":"code","text":"  --ppm-always-purge"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The v7 decision reads unchanged v5 arm artifacts and requires durable payload"}
+{"type":"text","text":"bytes, SHA-256 and direct byte identity for C=P and P=K, live K shadow"}
+{"type":"text","text":"arithmetic, plus probability, recurrent-state, adapter, maximum, and finite"}
+{"type":"text","text":"synchronization across encode, repeat, and bare decode."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Held Scalar-MIDAS64 sibling"}
+{"type":"break"}
+{"type":"text","text":"`cmix_obias_scalar_midas64_ppm0_q0_v1` is rejected before execution because it"}
+{"type":"text","text":"did not bind the parent's byte-zero cold start or midpoint/reset order relative"}
+{"type":"text","text":"to `Advance`. It has no scientific verdict and no compression credit."}
+{"type":"break"}
+{"type":"text","text":"The corrected proposal is held at the development boundary:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"proposal                cmix_obias_scalar_midas64_ppm0_q0_v2"}
+{"type":"code","text":"contract SHA-256         c18dff2db137575448d4875db549a038c98c015da6c109bdb7002dd6516164a5"}
+{"type":"code","text":"experiment SHA-256       26422998d140c54c90d4f8cc7b20529d64973cff8ac018ff8e5e7097334bb008"}
+{"type":"code","text":"expected savings         0 (unmeasured)"}
+{"type":"code","text":"maximum package bytes    65,536"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Do not develop or enqueue v2 until the disk-backed PPM0 joint decision passes."}
+{"type":"text","text":"Its implementation must preserve byte zero's all-zero initial prior, select"}
+{"type":"text","text":"the byte-32 gate before `Advance(byte31,p32)`, and restore the byte-64 gate"}
+{"type":"text","text":"before `Advance(byte63,p64)`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"6. Promotion boundary"}
+{"type":"break"}
+{"type":"text","text":"Do not promote from projected log loss, equal archive size, one successful"}
+{"type":"text","text":"encode, or partial controls. Promotion requires actual smaller payload bytes,"}
+{"type":"text","text":"exact inverse, deterministic repeat, complete package accounting, disk/RSS"}
+{"type":"text","text":"compliance, cleanup, and D smaller than P/K/O/R/S."}
+{"type":"break"}
+{"type":"text","text":"The 10MB opening threshold is a 40,793-byte gross payload signal gate; package"}
+{"type":"text","text":"debt is tracked separately. At the maximum 65,536-byte incremental package,"}
+{"type":"text","text":"full-corpus archive size must be at most 104,442,981 bytes to keep the complete"}
+{"type":"text","text":"counted total at or below 105,000,000 bytes."}

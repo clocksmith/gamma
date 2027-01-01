@@ -1,0 +1,78 @@
+{"type":"document","version":1,"sha256":"4c7a0568678f7e3e714066a5492a50da2cfa0038851d75a1f1d95f2f075c2177","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Backend-regime v2 allocation correction"}
+{"type":"break"}
+{"type":"field","key":"Date","space":" ","value":"2026-07-27  "}
+{"type":"field","key":"Evidence label","space":" ","value":"simulation-harness validity  "}
+{"type":"field","key":"Decision","space":" ","value":"do not use the v2 matrix to change rules; correct allocation and gate"}
+{"type":"text","text":"semantics, then rerun"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Identity"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Raw local report:"}
+{"type":"text","text":"  `20260727T192803769Z-unified-matrix-audit-0-7-1-c4b26a0f3867-m3t4-unified-backend-regimes-v2-20260727-11998x4-unified-matrix-cli.json`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Report SHA-256:"}
+{"type":"text","text":"  `bd03d4d72bf5cc46556c0bc22184fc413e6b67335bafc78e3dfa6a51539f8e9a`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Source commit:"}
+{"type":"text","text":"  `ec776a632d1eae96f8a62d865ccec7209a3daba0`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Source dirty: `false`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Executable: `0.7.1`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Ruleset fingerprint:"}
+{"type":"text","text":"  `sha256:c4b26a0f3867f595a33ac8e83f951852b536d0114a0d46d47405205ded69a6ac`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Preregistration: `unified-backend-regimes-v2`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Root seed: `m3t4-unified-backend-regimes-v2-20260727`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Matrix matches: `11,928`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Bounded adversarial matches: `70`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"LLM calls: `0`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Integrity violations: `0`"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Policy fallbacks: `0`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Finding"}
+{"type":"break"}
+{"type":"text","text":"The report correctly created all-weighted, all-greedy, and both alternating"}
+{"type":"text","text":"backend regimes. Initial coverage was balanced. Adaptive allocation, however,"}
+{"type":"text","text":"still scored uncertainty in the older pooled `strategy` and `backend`"}
+{"type":"text","text":"families. It did not score `strategyBackendRegime` or"}
+{"type":"text","text":"`factionBackendRegime` uncertainty. Later batches therefore concentrated in"}
+{"type":"text","text":"mixed cells while homogeneous cells remained shallow."}
+{"type":"break"}
+{"type":"text","text":"At four through six players, homogeneous strategy exposures were only"}
+{"type":"text","text":"`96–192` and homogeneous faction exposures were only `112–224`, despite the"}
+{"type":"text","text":"11,928-match total. The multiplicity-safe confidence sequences remained too"}
+{"type":"text","text":"wide for the intended homogeneous comparison."}
+{"type":"break"}
+{"type":"text","text":"The headline gate also treated pooled and alternating-regime dominance as a"}
+{"type":"text","text":"rules failure. Its credible cells were driven by pooled faction/strategy"}
+{"type":"text","text":"interactions and mixed regimes, including"}
+{"type":"text","text":"`alternating_greedy_first`. No regime-specific homogeneous cell cleared the"}
+{"type":"text","text":"registered rule threshold and confidence sequence together."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Valid descriptive results"}
+{"type":"break"}
+{"type":"text","text":"The report remains a reproducible description of its exact sampler:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"declarations: `18 / 11,928` (`0.151%`);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Genuine AGI endings: `17 / 11,928` (`0.143%`);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"all declarations had a causally necessary supplier;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"emergent cooperation: `35.30%`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"betrayal: `1.17%`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"suppliers finishing in the top half: `56.10%` across 1,870 observations;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"mean Audit hits: `15.11`; and"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"no credible meta cycle under the strict registered gate."}
+{"type":"break"}
+{"type":"text","text":"These values do not repair the allocation mismatch and do not authorize a"}
+{"type":"text","text":"rules change."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Correction"}
+{"type":"break"}
+{"type":"text","text":"The v3 runner:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"adds backend regime to seat-level inference;"}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"allocates batches using regime-specific faction and strategy uncertainty;"}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"uses homogeneous-regime seat, faction, strategy, interaction, and pairwise"}
+{"type":"text","text":"   cells for the rules gate; and"}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"publishes pooled and alternating-regime dominance separately as diagnostic"}
+{"type":"text","text":"   evidence."}
+{"type":"break"}
+{"type":"text","text":"This changes evidence interpretation, not game mechanics. The canonical"}
+{"type":"text","text":"rulebook, semantic game graph, generated data, prototype, player aids, physical"}
+{"type":"text","text":"test protocol, and immutable game release require no change."}

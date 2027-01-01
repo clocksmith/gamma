@@ -1,0 +1,137 @@
+{"type":"document","version":1,"sha256":"72122753646ccfecfe9fd03f5ca4450ad7a4abca263629c9c7c380f18fad6f3d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Mined identifier-parameterized AST templates"}
+{"type":"break"}
+{"type":"text","text":"Board20, goal2c, separate structured representation. Earlier structural-v1 used"}
+{"type":"text","text":"31handwritten components; expression-prefix-v1 used32short expression patterns"}
+{"type":"text","text":"with each child/repeated identifier separately charged. Test automatically mined"}
+{"type":"text","text":"AST-span templates whose repeated identifier arguments are explicit parameters."}
+{"type":"text","text":"No source/algorithm rewrite, model training or hidden identifier table."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed sources and matched arms"}
+{"type":"break"}
+{"type":"field","key":"Two fixed-source cohorts","space":" ","value":"item13 control256 R and selected scope_joint256 naming,"}
+{"type":"text","text":"each qualified fit300/consumed-validation100. The naming seed was selected using"}
+{"type":"text","text":"validation outcomes; this is adaptive development. Final held-out100/protected66"}
+{"type":"field","key":"stay closed. Four256-entry/eight-bit arms","space":" ","value":"literal and typed for each cohort,"}
+{"type":"text","text":"starting from the same cohort dictionary and exact source bytes. No corpus"}
+{"type":"text","text":"extraction, eligibility or cost search preceded this freeze. Twelve synthetic"}
+{"type":"text","text":"tests cover repeated/distinct arguments, shared alpha patterns, fixed properties,"}
+{"type":"text","text":"whole-body/free-byte checks, unavailable long identifiers, literal-span boundaries,"}
+{"type":"text","text":"malformed arguments, independent ASTIdentifier span checks, escaped identifiers"}
+{"type":"text","text":"and exact-cache parity. Compile/import/help checks pass."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Mining and parameter semantics"}
+{"type":"break"}
+{"type":"text","text":"Acorn identifies candidate spans of2–160bytes. Node kinds: for/for-of/for-in,"}
+{"type":"text","text":"while/do-while,if,return,variable declarations and expression statements;"}
+{"type":"text","text":"assignment,call,binary,logical,conditional,new,member,array,object,unary/update"}
+{"type":"text","text":"expressions. Identifier nodes also supply whole-identifier literal proposals."}
+{"type":"text","text":"Standalone parsing (expressions, or one statement in a function wrapper) must"}
+{"type":"text","text":"recover the same root kind; unsupported contextual syntax remains literal."}
+{"type":"break"}
+{"type":"text","text":"Within a candidate, parameterize exact-spelled Identifier spans, grouped by the"}
+{"type":"text","text":"same identifier text in first-occurrence order. These are text parameters, not"}
+{"type":"text","text":"new semantic bindings or claims about variable resolution. Leave fixed:"}
+{"type":"text","text":"noncomputed member/property/method keys, labels, escaped identifier spellings,"}
+{"type":"text","text":"and solve/undefined/Infinity/NaN/Math/Number/Array/Object/JSON/Map/Set/String/"}
+{"type":"text","text":"Boolean/BigInt/Date/RegExp/console. Require1–4distinct parameters, at most16"}
+{"type":"text","text":"occurrences and2–96fixed bytes. Store root kind, all fixed parts, occurrence-to-"}
+{"type":"text","text":"parameter indices and arity in the charged dictionary entry."}
+{"type":"break"}
+{"type":"text","text":"One constructor selection is followed by one literal selection per distinct"}
+{"type":"text","text":"parameter. That literal must be the complete actual identifier, not a character"}
+{"type":"text","text":"fragment. If it is absent, the constructor match is unavailable. No default"}
+{"type":"text","text":"name, external lookup, free raw spelling, END or recursive argument exists."}
+{"type":"text","text":"The decoder repeats the charged argument bytes only where stored occurrence"}
+{"type":"text","text":"indices specify. Sharing a name across distinct lexical bindings inside a"}
+{"type":"text","text":"match is a text equality, not a semantic rewrite; the full decoded source must"}
+{"type":"text","text":"still equal the qualified source exactly."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Whole-solution and decoder checks"}
+{"type":"break"}
+{"type":"text","text":"Reject a match equal to a complete source, solve definition, solve body or its"}
+{"type":"text","text":"trimmed block contents. For each use, fixed bytes plus repeated copies of argument"}
+{"type":"text","text":"bytes must be strictly less than half the complete program bytes. This preserves"}
+{"type":"text","text":"structural-v1's per-match rule. Report summed free bytes and the maximum per-program"}
+{"type":"text","text":"share; no new aggregate half-program limit is imposed, because combining reusable"}
+{"type":"text","text":"small templates is the representation being tested. All fixed text/repetition"}
+{"type":"text","text":"metadata is stored and charged, and each distinct argument is selected explicitly."}
+{"type":"break"}
+{"type":"text","text":"The independent Node decoder validates dictionary shapes,1–4arity/16occurrence/"}
+{"type":"text","text":"96fixed-byte bounds, identifier arguments, and each expanded root kind. It"}
+{"type":"text","text":"reparses every expansion and requires each inserted span to be exactly one"}
+{"type":"text","text":"Identifier with the same name, rejecting token-pasting and contextual changes."}
+{"type":"text","text":"After reconstructing the full solve program, it independently enforces the same"}
+{"type":"text","text":"per-use free-byte and whole-source/body exclusion. Malformed/truncated packets,"}
+{"type":"text","text":"wrong hashes/widths, unknown IDs, nonliteral/nonidentifier arguments and invalid"}
+{"type":"text","text":"AST shapes fail closed. Expansion output is bounded at4MiB. No source execution"}
+{"type":"text","text":"inside either encoder/decoder; unchanged-source qualification is reused by hash."}
+{"type":"break"}
+{"type":"text","text":"ITD1 stores canonical JSON for every literal/template and all metadata. ITB1"}
+{"type":"text","text":"stores41-byte magic/width/dictionary-hash/count framing and8-bit IDs. Literal"}
+{"type":"text","text":"controls retain LTD1/canonical packets. Both have<=256entries and all96fallback"}
+{"type":"text","text":"characters. Every constructor, argument literal and ordinary literal is one"}
+{"type":"text","text":"selection; Finish adds one. Repeated identifier occurrences cost through the"}
+{"type":"text","text":"constructor/argument mechanism, not through invented free declarations."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fit-only pools and bounded search"}
+{"type":"break"}
+{"type":"text","text":"Templates require at least two distinct fit owners. Rank by summed"}
+{"type":"text","text":"(fixed bytes + repeated argument-copy bytes -1) across occurrences, then canonical"}
+{"type":"text","text":"specification text; keep64. This byte heuristic only proposes candidates;"}
+{"type":"text","text":"acceptance uses exact full-program selection counts. Whole-AST/identifier literal"}
+{"type":"field","key":"pool","space":" ","value":"lengths2–160, at least two fit owners, exclude all fit source/body strings;"}
+{"type":"text","text":"rank occurrence*(bytes-1),length,text and keep256. Both arms receive that same"}
+{"type":"text","text":"literal pool and selected-literal-span proposer (24span merges plus24pool literals)."}
+{"type":"text","text":"Merge up to6adjacent selected ordinary literal spans, max160bytes. Constructor"}
+{"type":"text","text":"arguments never masquerade as adjacent output spans for proposal merging."}
+{"type":"text","text":"Typed additionally receives the64template candidates; controls cannot emit"}
+{"type":"text","text":"constructors. Proposal counts/paths can differ after parsing changes; both share"}
+{"type":"text","text":"the same evaluation/time ceilings. This compares complete search procedures,"}
+{"type":"text","text":"not equal internal proposal trajectories."}
+{"type":"break"}
+{"type":"text","text":"Each source encoder finds a minimum selection-count path over literal edges"}
+{"type":"text","text":"and available template calls, tie by complete ID sequence. No recursive template"}
+{"type":"text","text":"matching. Each dictionary round measures all nonmandatory deletions, shortlists"}
+{"type":"text","text":"12removals by exact loss, considers additions with room and all proposal/removal"}
+{"type":"text","text":"swaps; accept a strict total-fit-selection gain, tie by package and dictionary"}
+{"type":"text","text":"order. No pair moves, random kicks or learned scorer. Cap12000exact evaluations"}
+{"type":"text","text":"or600seconds per arm; retain incumbent and report every stop. Fourworkers on"}
+{"type":"text","text":"cores0–7,4GiBperprocess,1800-second overall ceiling,PYTHONHASHSEED0."}
+{"type":"break"}
+{"type":"text","text":"Seal fit dictionaries/pools before loading validation values. No validation"}
+{"type":"text","text":"refit, source adaptation or test-driven repair. Audit final literal entries against"}
+{"type":"text","text":"both splits' source/solve-body strings; preserve any failure. All1600packets decode"}
+{"type":"text","text":"independently to original source hashes; no new case execution is claimed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Costs, conditional evidence and decisions"}
+{"type":"break"}
+{"type":"text","text":"Report all programs, eligibility and actual template-use subsets separately:"}
+{"type":"text","text":"selection/action totals and median,p90,p95,worst,<=32/96; paired better/same/worse;"}
+{"type":"text","text":"absolute literal single-character codes/fraction; constructor entries/codes/"}
+{"type":"text","text":"programs, argument codes, fixed bytes and repeated copied bytes, summed/max free"}
+{"type":"text","text":"byte share; dictionary/packet/framing/padding and decoder-source-inclusive storage."}
+{"type":"text","text":"Typed decoder.cjs+Acorn source are charged; literal decoder dependencies unchanged."}
+{"type":"text","text":"Offline extraction/search tooling is separately inventoried; full runtime footprint"}
+{"type":"text","text":"unmeasured. No human fluency or autonomous-solving claim from offline source encoding."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"I1: initial dictionaries reproduce each cohort's recorded fit/validation counts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"I2: typed uses at least one template in at least20Rvalidation programs."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"I3: typed saves at least5%validation actions versus matched literal in both cohorts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"I4: relative typed action gain is greater on R than on naming."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"I5: all1600packets decode/source hashes qualify and whole-solution audits are clean."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"I6: no arm meets every M1 numerical cost indicator; typed remains a separate2c"}
+{"type":"text","text":"  representation regardless of those indicators."}
+{"type":"break"}
+{"type":"text","text":"Input readiness versus matched literal remains100validation decode/qualify,"}
+{"type":"text","text":"clean audits,>=5%fewer actions,strictly lower median/p90,>=60better/<=25worse,"}
+{"type":"text","text":"nonincreasing literal-single-character fraction,rawpackage<=105%. Rank any ready"}
+{"type":"text","text":"structured arms by actions,package,cohort. This only motivates separately frozen"}
+{"type":"text","text":"owner-approved confirmation of that representation; it does not relabel templates"}
+{"type":"text","text":"as flat literals or change M1. Report every failed predicate and the conditional"}
+{"type":"text","text":"eligible/used contrasts even if no overall candidate is ready."}
+{"type":"break"}
+{"type":"text","text":"Freeze/code/contract pushed then Claude review (or PLAN30-minute timeout) before"}
+{"type":"text","text":"launch. Component intent preserved; no production/canonical codec or ledger/catalog/"}
+{"type":"text","text":"claim change. Training,protected opening,publication,BITS deployment,independent"}
+{"type":"text","text":"confirmation and human studies remain owner-gated."}

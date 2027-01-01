@@ -35,7 +35,7 @@ The later explicitly frozen ≤64-entry arm keeps every dictionary ID and source
 
 All six packets were decoded by separate bit extraction and checked against the qualified source hashes; 29 wrong-hash/truncated/trailing/unused-ID/padding controls were rejected. Small host codec measurements and traced allocation peaks are in `comparison.json`; they are not execution benchmarks. Source runtime/memory behavior is inherited only through exact byte identity with the qualified programs, not a new solver speedup. This export remains a proposed guide package, not a deployment receipt.
 
-See [complete source and ID examples](EXAMPLES.md).
+See [complete source and ID examples](EXAMPLES.doc.jsonl).
 
 ## Reproduce the encoding from this installed package
 

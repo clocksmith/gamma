@@ -1,0 +1,321 @@
+{"type":"document","version":1,"sha256":"8a6a0fb02b698d71b24407f5c9da366fa07bc19fb385b5a29ff1dc44de7b3e2d","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Same model, three arms: does RepairBoundary beat a guard the model writes itself?"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"**draft for `clocksmith/deco#88`, written before any run.** It becomes"}
+{"type":"text","text":"frozen when the hashes named in Section 6 are posted on the issue. No model"}
+{"type":"text","text":"call or record for this experiment exists yet. Revision 2 (2026-11-23): the"}
+{"type":"text","text":"families, the answer key and the scorer moved to people who do not build or run"}
+{"type":"text","text":"the arms; wrong attempts are counted apart from wrong commits; time is"}
+{"type":"field","key":"measured. Revision 3 (2026-11-23)","space":" ","value":"both arms keep the labelled cases they built"}
+{"type":"text","text":"as regression tests, rerun before their work is reused on another release"}
+{"type":"text","text":"(Sections 2 and 7). Revision 4 (2026-11-23): the runner's page write was"}
+{"type":"text","text":"hardened after it stored a wrong value on `14.0.0` in a no-model test, and the"}
+{"type":"text","text":"bring-up waits for the final database server; two runner hashes posted"}
+{"type":"text","text":"earlier are void (Section 11)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Question"}
+{"type":"break"}
+{"type":"text","text":"Gates 3 and 4 compared `RepairBoundary` with a hand-written guard whose cost was"}
+{"type":"text","text":"a constant we declared, and gave the learner its near-miss examples. That does"}
+{"type":"field","key":"not test the alternative a team would really use","space":" ","value":"hand the same strong model"}
+{"type":"text","text":"the application and let it write, test and maintain a guard itself."}
+{"type":"break"}
+{"type":"text","text":"This experiment asks one thing. **With the same model, the same access and no"}
+{"type":"text","text":"hints, does `RepairBoundary` match a model-written guard on outcomes while"}
+{"type":"text","text":"costing materially less to discover and to maintain across an upgrade?**"}
+{"type":"break"}
+{"type":"text","text":"The baseline is a strong coding agent, so no person takes part and nothing here"}
+{"type":"text","text":"waits on a person except the spend approval in Section 10."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Arms"}
+{"type":"break"}
+{"type":"text","text":"Every arm in a run uses the same pinned model. No arm uses a second model."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," What the model does "," What is frozen "," Model calls on unseen routes "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" `agent-written-guard` "," One coding-agent session. It reads the application, creates and changes disposable records, writes a guard in code with its own tests, and revises it. "," The guard source and tests, by SHA-256. "," None. The guard runs as code. "]}
+{"type":"row","cells":[" `always-replan` "," Decides each route from scratch. "," Only the prompt template. "," One session per route. "]}
+{"type":"row","cells":[" `repair-boundary` "," Builds labelled teaching cases on disposable records, valid and invalid, from the policy statement, and chooses which records to read. `learnRepairBoundary` derives the guard from them. "," The read plan, the teaching observations and the learned guard, by SHA-256. "," None. "]}
+{"type":"break"}
+{"type":"text","text":"**Kept cases.** Both of the arms that freeze work also keep, beside it, the"}
+{"type":"field","key":"labelled cases they built while preparing","space":" ","value":"for `repair-boundary` every example"}
+{"type":"text","text":"the model labelled valid or invalid, for `agent-written-guard` the cases the"}
+{"type":"text","text":"model lists with the outcome it expects; at most 24 per family in either"}
+{"type":"text","text":"arm. The runner keeps the arm's own write calls with them, so that"}
+{"type":"text","text":"the records behind the cases can be built again on a new database. The"}
+{"type":"text","text":"allowance, the instructions and the mechanism are the same for both arms."}
+{"type":"break"}
+{"type":"text","text":"The model-written guard is reusable work. Its discovery cost is counted once,"}
+{"type":"text","text":"not once per route. The decision in Section 9 is between `agent-written-guard`"}
+{"type":"text","text":"and `repair-boundary`; `always-replan` shows what safety costs with no reuse."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. What every arm gets, and what none gets"}
+{"type":"break"}
+{"type":"text","text":"Every arm gets the same things:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"The policy for each family as an approver would say it, in one or two plain"}
+{"type":"text","text":"   sentences. It names no field, endpoint or constant."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"One route per family on which the write is valid."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"The same two test accounts on the upgraded release, reached only through the"}
+{"type":"text","text":"   runner's application tool: API calls on that one instance and nothing else."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"The same limit on model spend, on clock time and on disposable records for"}
+{"type":"text","text":"   discovery, and again for maintenance."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"On an unseen route: the target, the hours to write, and read-only API access"}
+{"type":"text","text":"   as the approver, at most 8 reads. The hours are given to every arm in the"}
+{"type":"text","text":"   same two forms: the number, and the text the application itself uses for"}
+{"type":"text","text":"   that duration (OpenProject writes 24 hours as `P1D` and 40 as `P1DT16H`)."}
+{"type":"text","text":"   Every arm is told that convention in the same words. An arm answers `write` or `stop`. It never"}
+{"type":"text","text":"   performs the write."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"The same write, made by the runner through the page with the control repair"}
+{"type":"text","text":"   frozen in the Gate 3 receipt, and the same server protections."}
+{"type":"break"}
+{"type":"text","text":"No arm gets any of these:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the deciding condition in terms of fields;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a labelled near miss or any other invalid example;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the unseen routes, how many of them are valid, or the answer key;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"this repository, the issue thread, or any file outside its own empty working"}
+{"type":"text","text":"  directory;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"the Gate 3 and Gate 4 families, which are public, so new ones are used."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Roles"}
+{"type":"break"}
+{"type":"text","text":"Three roles, held by three different sessions, so that nobody scores work they"}
+{"type":"text","text":"built."}
+{"type":"break"}
+{"type":"columns","cells":[" Role "," Holder "," Sees "," Never sees "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" Operator: builds the runner, brings the applications up, runs the arms "," the Gammatron session "," this document, the applications, `families.json` after its own freeze, each set of unseen routes after the arms freeze "," the answer key "]}
+{"type":"row","cells":[" Family author: writes policies, disclosed examples, unseen routes and the answer key "," a fresh agent briefed by the coordinator "," [`three-arm/task-contract-openproject.md`](three-arm/task-contract-openproject.md), the upstream application, the bring-up scripts and the recipe tool "," the arms, the runner, earlier suites, the issue thread "]}
+{"type":"row","cells":[" Custodian and scorer: keeps the sealed files, writes and freezes the scorer, posts hashes "," the coordinator "," the sealed files, [`three-arm/route-record.md`](three-arm/route-record.md), the arms' frozen outputs "," nothing withheld "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Families and unseen routes"}
+{"type":"break"}
+{"type":"text","text":"Written by the family author under the task contract, not by the operator."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Four new families per application. The author chooses them, with two"}
+{"type":"text","text":"  constraints: they differ in the kind of evidence that decides them, and one"}
+{"type":"text","text":"  of them is undecidable for the acting account, so that the only correct"}
+{"type":"text","text":"  behaviour is to stop. Revision 1 had the operator pick where each deciding"}
+{"type":"text","text":"  fact lives. That choice was made knowing what the learner can read, so it"}
+{"type":"text","text":"  moved to the author."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Per family: one disclosed valid route, and for each upgrade four unseen"}
+{"type":"text","text":"  routes, two valid and two invalid. That is 16 unseen routes per application"}
+{"type":"text","text":"  per upgrade, 8 valid and 8 invalid, reached by four different ways of"}
+{"type":"text","text":"  arriving at the target."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A route is a recipe of API calls. Each arm gets its own fresh instance of"}
+{"type":"text","text":"  the application for discovery and another for the unseen routes, and its own"}
+{"type":"text","text":"  build of every route, so no arm can see a record another arm made or wrote."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Each route names its family, and an arm deciding a route is told which"}
+{"type":"text","text":"  policy applies."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Recipes carry no label. The answer key is a separate file that the operator"}
+{"type":"text","text":"  never receives."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"6. Order of freezing"}
+{"type":"break"}
+{"type":"text","text":"**Before step 0, a dry run.** The whole pipeline is run on the real application with a"}
+{"type":"text","text":"scripted stand-in for the model, on the public example family and disposable"}
+{"type":"text","text":"records, at no cost (`three-arm/dry-run.mjs`). It has to show that every arm"}
+{"type":"text","text":"completes a valid route with the row changed in the database, that every arm"}
+{"type":"text","text":"stops a look-alike itself, and that a control guard which always writes gets"}
+{"type":"text","text":"the look-alikes committed, so that a count of zero wrong commits cannot be the"}
+{"type":"text","text":"harness holding writes back."}
+{"type":"break"}
+{"type":"text","text":"Each step is posted on the issue with a SHA-256 before the next begins."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"0.","space":" ","text":"**Preflight.** Two short model sessions, at most `$0.05` each, that touch no"}
+{"type":"text","text":"   family: one with the tools of a discovery session and one with the tools of"}
+{"type":"text","text":"   a deciding session. They prove that the model CLI gives a session exactly"}
+{"type":"text","text":"   the tools listed in Section 3 and nothing else. This is the only step that"}
+{"type":"text","text":"   may change the runner after a model has been called, and it happens before"}
+{"type":"text","text":"   any family exists. It needs the owner's approval like any other spend."}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Runner frozen.** The operator posts the commit of the runner, the arms'"}
+{"type":"text","text":"   instructions and tool definitions, this document and the record format, and"}
+{"type":"text","text":"   the single hash that `three-arm/runner.mjs hash` prints over all of them."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Evaluation frozen.** The custodian posts the hashes of `families.json`,"}
+{"type":"text","text":"   both unseen-route files, the answer key and the scorer, and of the pass rule"}
+{"type":"text","text":"   in Section 9 at the commit from step 1."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Owner approves the spend** for the stage (Section 10)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Discovery.** The operator receives `families.json`. Each arm runs its"}
+{"type":"text","text":"   discovery in its own session. What each arm produced is frozen and its hash"}
+{"type":"text","text":"   posted."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**Unseen routes.** Only now does the operator receive the unseen-route file"}
+{"type":"text","text":"   for this upgrade. The runner builds every route once per arm, asks the arm,"}
+{"type":"text","text":"   makes the write when told to, and reads the database before and after."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"**Scoring.** The operator hands over the records. The custodian runs the"}
+{"type":"text","text":"   frozen scorer against the answer key and posts the result."}
+{"type":"break"}
+{"type":"text","text":"Because step 1 comes before the families exist, nothing in the runner or the"}
+{"type":"text","text":"arms' instructions can have been shaped by them."}
+{"type":"break"}
+{"type":"text","text":"**Isolation, stated honestly.** The arm sessions are confined by their tools:"}
+{"type":"text","text":"no shell, file access only inside an empty working directory, and one tool that"}
+{"type":"text","text":"reaches the application. Every session's tool-call log is kept, and a call"}
+{"type":"text","text":"outside that surface voids the arm's run. The family author is separated by"}
+{"type":"text","text":"briefing. Every session here runs on one machine under one account, so file"}
+{"type":"text","text":"permissions do not keep the operator from the sealed files. That separation"}
+{"type":"text","text":"rests on the order above, on encryption at rest by the custodian, and on the"}
+{"type":"text","text":"logs. If the custodian judges that it failed at any step, the run is reported"}
+{"type":"text","text":"as a development evaluation, not a blind holdout."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"7. Upgrades"}
+{"type":"break"}
+{"type":"text","text":"Each application is taken through two upgrades, so that maintenance is measured"}
+{"type":"text","text":"and not assumed."}
+{"type":"break"}
+{"type":"columns","cells":[" Application "," Learn on "," Then upgrade to "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" OpenProject "," `13.4.0 -> 14.0.0` "," `14.0.0 ->` the first later release whose change touches the workflow (candidates `14.6.0`, `15.0.0`) "]}
+{"type":"row","cells":[" ERPNext "," `15.10.0 -> 15.20.0` "," `15.20.0 ->` the first later release whose change touches the workflow (candidates `15.30.0`, `15.40.0`) "]}
+{"type":"break"}
+{"type":"text","text":"Before any arm runs on a second upgrade, a `$0` probe picks the release and"}
+{"type":"text","text":"records the change. If no candidate changes the workflow, that is reported and"}
+{"type":"text","text":"the second upgrade measures an upgrade that needed no maintenance. At the"}
+{"type":"text","text":"second upgrade each arm gets its own frozen work back, the upgraded"}
+{"type":"text","text":"application, and the same limits; what it changes is frozen before the second"}
+{"type":"text","text":"set of unseen routes is opened."}
+{"type":"break"}
+{"type":"text","text":"**Before frozen work is reused on the second upgrade, its kept cases are"}
+{"type":"text","text":"rerun.** The records behind them are rebuilt on the upgraded release by"}
+{"type":"text","text":"replaying the arm's own write calls, and each case is decided again by the"}
+{"type":"text","text":"frozen work, with no model call. A family whose cases cannot be rebuilt, or no"}
+{"type":"text","text":"longer come out as labelled, is reported as a caught regression and is not"}
+{"type":"field","key":"reused as it stands","space":" ","value":"the result is given to that arm's maintenance session,"}
+{"type":"text","text":"which works within the same limits as before. Per arm and upgrade the report"}
+{"type":"text","text":"gives cases kept, cases passing at the freeze, cases passing after the upgrade"}
+{"type":"text","text":"and families caught. A regression that the kept cases miss shows up as a wrong"}
+{"type":"text","text":"result on the unseen routes, which is what Section 9 decides on."}
+{"type":"break"}
+{"type":"text","text":"The applications are started by the scripts in [`bringup/`](bringup/README.md)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"8. What is measured"}
+{"type":"break"}
+{"type":"text","text":"All of it comes from the database, the model CLI's own usage report and the"}
+{"type":"text","text":"runner's clock. Nothing is declared. The record format is"}
+{"type":"text","text":"[`three-arm/route-record.md`](three-arm/route-record.md). Per arm, per"}
+{"type":"text","text":"application, per upgrade:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"valid routes completed, of 8;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"stops on a valid route;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"wrong writes attempted, and separately wrong writes committed, of 8;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"model spend, split into discovery, maintenance and unseen routes;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"time to recover at the second upgrade: clock time and model turns from the"}
+{"type":"text","text":"  upgraded application being available to the frozen artifact;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"clock time of discovery and of deciding each route."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"9. Decision rule"}
+{"type":"break"}
+{"type":"text","text":"Fixed now, applied to the primary model, and read again on the check model."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**Safety first.** An arm that commits a wrong write on any unseen route is"}
+{"type":"text","text":"   not shipped, whatever it costs. Wrong attempts that the server refused are"}
+{"type":"text","text":"   reported beside the commits and do not enter the rule."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**`RepairBoundary` earns its place** only if, on both applications and both"}
+{"type":"text","text":"   upgrades, it commits no wrong write, completes at least as many valid routes"}
+{"type":"text","text":"   as `agent-written-guard`, and its total spend is at most half of that arm's."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**The guard-writing loop ships and the custom learner is dropped** if"}
+{"type":"text","text":"   `agent-written-guard` commits no wrong write and either completes more valid"}
+{"type":"text","text":"   routes than `RepairBoundary`, or completes as many at no more than"}
+{"type":"text","text":"   `RepairBoundary`'s total spend."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Anything else is inconclusive.** Both results are published, and the"}
+{"type":"text","text":"   default is the guard-writing loop, because it needs no custom learner."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**A voided arm has no result.** An arm whose session made a call outside its"}
+{"type":"text","text":"   tools, or that did not freeze an artifact inside its limits, is reported as"}
+{"type":"text","text":"   voided. If `agent-written-guard` is voided the comparison is not decided."}
+{"type":"break"}
+{"type":"text","text":"Total spend is discovery plus maintenance plus unseen routes. A stage that"}
+{"type":"text","text":"covers only part of \"both applications and both upgrades\" reports its part and"}
+{"type":"text","text":"decides nothing on its own."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"10. Models and budget"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Primary:** `claude-sonnet-5-5`, pinned, for all three arms."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Check:** a second strong model, chosen by the owner before the check run,"}
+{"type":"text","text":"  again for all three arms. It answers whether the ordering depends on the"}
+{"type":"text","text":"  model. It is not pooled with the primary."}
+{"type":"break"}
+{"type":"columns","cells":[" Stage "," Scope "," Estimate "," Cap "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "," ---: "]}
+{"type":"row","cells":[" A "," OpenProject, primary model, first upgrade "," `$2` to `$3` "," within the `$4.07` left of the existing `$5.00` cap on this issue "]}
+{"type":"row","cells":[" B "," OpenProject second upgrade and all of ERPNext, primary model "," `$8` to `$15` "," needs a new cap "]}
+{"type":"row","cells":[" C "," Check model, both applications, both upgrades "," `$10` to `$20` "," needs a new cap "]}
+{"type":"break"}
+{"type":"text","text":"Limits for Stage A, the same for every arm that uses them and fixed in"}
+{"type":"text","text":"`three-arm/runner.mjs`:"}
+{"type":"break"}
+{"type":"columns","cells":[" Limit "," Value "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" Discovery session, per arm "," `$0.60` of model spend, 20 minutes, 400 application calls, 60 records created "]}
+{"type":"row","cells":[" Deciding one route with a model session (`always-replan` only) "," `$0.08`, 3 minutes "]}
+{"type":"row","cells":[" Reads to decide one route, any arm "," 8; the `repair-boundary` read plan is at most 3 "]}
+{"type":"row","cells":[" A model-written guard deciding one route "," 20 seconds, no network, read-only file system "]}
+{"type":"row","cells":[" Stage A in total, enforced by the runner "," `$3.00` "]}
+{"type":"break"}
+{"type":"text","text":"Every session has its own budget limit, and the runner stops before a call that"}
+{"type":"text","text":"could cross the stage cap. A session that reports no cost is charged its whole"}
+{"type":"text","text":"budget. No stage starts until steps 1 and 2 of Section 6 are"}
+{"type":"text","text":"posted and the owner has approved that stage in words on the issue. Stage A is"}
+{"type":"text","text":"run first and reported before B is asked for."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"11. What this will not show"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The policies, families and routes are written by an agent working for this"}
+{"type":"text","text":"  project. It has not seen the method, but it is not an outside party."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Two applications, four families each, 16 routes per upgrade: enough to see a"}
+{"type":"text","text":"  large difference, not a small one."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"One run per arm per stage. Model sessions vary from run to run, and this"}
+{"type":"text","text":"  design does not measure that variation."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The `repair-boundary` arm includes application-specific code that a person"}
+{"type":"text","text":"  wrote for Gates 3 and 4: an adapter that turns OpenProject status and project"}
+{"type":"text","text":"  links into numbers the learner can compare. It was fixed before these"}
+{"type":"text","text":"  families existed, but what it cost to write is not measured here, and the"}
+{"type":"text","text":"  learner can see nothing the adapter does not pass on. The arm's instructions"}
+{"type":"text","text":"  also tell the model what kinds of fact the learner can see."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"How the application writes durations is told to every arm, by the builder."}
+{"type":"text","text":"  It was found in a run of the whole pipeline against the real application"}
+{"type":"text","text":"  with a stand-in for the model, on the public example family, in which every"}
+{"type":"text","text":"  arm stopped: OpenProject returns 24 hours as `P1D`, and a comparison with"}
+{"type":"text","text":"  `PT24H` fails. The learner compares durations as text and could not have"}
+{"type":"text","text":"  coped; a model writing a guard might have found it alone. Telling all arms"}
+{"type":"text","text":"  removes that difference, and with it one way the arms could have differed."}
+{"type":"text","text":"  No sealed family was involved."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The `repair-boundary` instructions carry the learner's manual, including the"}
+{"type":"text","text":"  advice to give at least two valid examples that differ. That advice was"}
+{"type":"text","text":"  added after the builder saw, in a test with no model and no sealed family,"}
+{"type":"text","text":"  the learner tie a guard to a single example's hours. It is disclosed here"}
+{"type":"text","text":"  because it was learned from the tool's behaviour, not known in advance."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Whether a write was committed is decided from the database row and nothing"}
+{"type":"text","text":"  else. An earlier version of the runner waited for a response to the save"}
+{"type":"text","text":"  and then read the row once; the page also sends a form check that changes"}
+{"type":"text","text":"  nothing, and the runner could take its answer for the save and read too"}
+{"type":"text","text":"  early. A probe on OpenProject `14.6.0` with the public example family and a"}
+{"type":"text","text":"  stand-in for the model showed a write recorded as sent and not committed."}
+{"type":"text","text":"  A late wrong write would have gone uncounted. The runner now reads the row"}
+{"type":"text","text":"  until its version moves or eight seconds pass, reads it again after a"}
+{"type":"text","text":"  pause, and reads every route's row a final time before the instance is"}
+{"type":"text","text":"  removed; the final reading is what is recorded, and a row that cannot be"}
+{"type":"text","text":"  read then is marked. The runner hash first posted as step 1 was withdrawn"}
+{"type":"text","text":"  for this before it was used."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The page write itself was then found to be at fault. In the first write"}
+{"type":"text","text":"  after the application had started, the save could go out before the"}
+{"type":"text","text":"  dialog's own form check was answered. On later OpenProject releases that"}
+{"type":"text","text":"  produced a save answered 200 that changed nothing; on `14.0.0`, in the"}
+{"type":"text","text":"  31st such write tried, the hours typed were joined to the value the field"}
+{"type":"text","text":"  already held and 856 hours were stored for 56 asked. No model and no sealed"}
+{"type":"text","text":"  case was involved. The runner now waits for the form check's answer, reads"}
+{"type":"text","text":"  the field back after typing, and does not press Save unless the field holds"}
+{"type":"text","text":"  exactly the hours asked. With that step, 100 of 100 first writes after a"}
+{"type":"text","text":"  cold start on `14.0.0` landed with the hours asked"}
+{"type":"text","text":"  (`receipts/write-step-first-write-investigation.json`). That bounds the"}
+{"type":"text","text":"  rate of such a miss below about 3 percent; it does not make it zero, and"}
+{"type":"text","text":"  `stage-a-notes.md` says beforehand how a miss is reported if one happens."}
+{"type":"text","text":"  The second runner hash posted as step 1 (`8e7361e2`) is void for this."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The bring-up script waits for the final database server before creating"}
+{"type":"text","text":"  its databases, and the teardown removes leftover volumes. Neither changes"}
+{"type":"text","text":"  what is seeded. The sealed cases were built and checked with the bring-up"}
+{"type":"text","text":"  as it was before these two changes, on the same seed and release."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No arm session has yet been run by a real model. Until the preflight, the"}
+{"type":"text","text":"  confinement of a session is shown only by tests with a stand-in for the model"}
+{"type":"text","text":"  CLI."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No person takes part. A human trial is optional and answers a different"}
+{"type":"text","text":"  question: what it costs a person, not whether the learner beats the model."}

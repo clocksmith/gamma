@@ -1,0 +1,27 @@
+{"type":"document","version":1,"sha256":"37072dbe223a8f71d9513a61444b0165f32ec2c41c25a29bee588478bcc1df87","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 tanh-GELU plus LibNC-order RMSNorm update parity"}
+{"type":"break"}
+{"type":"text","text":"Candidate and proposal:"}
+{"type":"text","text":"`nncp_v33_libnc_tanh_gelu_rmsnorm_update_parity_v1`."}
+{"type":"break"}
+{"type":"text","text":"Two direct LibNC component gates now prove differences from ordinary PyTorch:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"GELU       unfused tanh formula with positive-tail saturation"}
+{"type":"code","text":"RMSNorm    inverse * (g - y * mean(g*y)) backward order"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Apply exactly those two corrections to the same serialized one-layer,"}
+{"type":"text","text":"32-wide, four-symbol bound miniature used by the previous full-update gate."}
+{"type":"text","text":"Retain its initial tensors, LibNC teacher distributions, final LibNC tensors,"}
+{"type":"text","text":"learning rate `0.00016`, per-parameter gradient clip `0.05`, optimizer, and"}
+{"type":"text","text":"`2e-5` tolerance."}
+{"type":"break"}
+{"type":"text","text":"Run twice from the serialized initial state. Promotion requires repeated"}
+{"type":"text","text":"probabilities, losses, and final tensor hashes to be byte-identical, and both"}
+{"type":"text","text":"the maximum distribution error and every final parameter error to be no more"}
+{"type":"text","text":"than `2e-5`."}
+{"type":"break"}
+{"type":"text","text":"A miss retires the combined correction as sufficient and authorizes no mature"}
+{"type":"text","text":"trace. A pass authorizes only the next exact primitive localization or frozen"}
+{"type":"text","text":"full-profile parity gate. Score and forecast credit remain zero."}

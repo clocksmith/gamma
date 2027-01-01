@@ -3,7 +3,7 @@
 **L3 was the only pair to beat both individual vocabularies and the adaptive
 byte baseline by at least 1% in both conditions.** Its projected cost was
 1,878,608 bytes cold and 1,723,488 warm. The cold pass had only 117 bytes
-to spare against the strongest matched control. This is the [plan](PLAN.md)
+to spare against the strongest matched control. This is the [plan](PLAN.doc.jsonl)
 outcome `Y-ind` on a tuning slice. It warrants a separate confirmation on
 fresh data before any general claim. A second stage would need its own
 review and compute authorization.
@@ -108,7 +108,7 @@ The run used Python 3.12.3, NumPy 1.26.4, GCC and G++ 13.3.0, and xz 5.4.5.
 
 ## Review and reproduce
 
-The [plan](PLAN.md) and [source manifest](sources.sha256) were reviewed before
+The [plan](PLAN.doc.jsonl) and [source manifest](sources.sha256) were reviewed before
 measurement. From this directory, these checks need only Python 3.10 or newer
 and the adjacent frozen E3 files. They read no corpus data.
 

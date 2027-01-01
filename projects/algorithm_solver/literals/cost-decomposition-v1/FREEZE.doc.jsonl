@@ -1,0 +1,113 @@
+{"type":"document","version":1,"sha256":"34882a9cd4300258ef1d9d8a28ba2ab74a898fd08216389173b892876f62dde1","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"cost-decomposition-v1: fixed-source costs and optimistic dictionary bounds"}
+{"type":"break"}
+{"type":"text","text":"Item A, owner direction of 2026-10-23; goals 2a/2b. This is a diagnostic,"}
+{"type":"text","text":"not a rewrite, trained scorer, M1 qualification, or autonomous assembly run."}
+{"type":"text","text":"[contract.json](contract.json) pins code, the two current L-R dictionaries,"}
+{"type":"text","text":"and the exact R sources for dev-fit 300 / dev-val 100 before execution."}
+{"type":"text","text":"No source text was inspected to design this stage. Historical source exposures"}
+{"type":"text","text":"remain as recorded in roles-v1. The final held-out 100 and protected 66 stay closed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs and execution"}
+{"type":"break"}
+{"type":"text","text":"Use only the 400 allowlisted R paths and hashes copied from minify-control-v1."}
+{"type":"text","text":"Do not call its all-500 `pools()` loader. Reuse the roles-v1 L-R-128/256"}
+{"type":"text","text":"codebooks, fitted on dev-fit. Do not refit, select sources or alter programs."}
+{"type":"text","text":"The current baseline is 14,014/8,948 dev-val selections, or 14,114/9,048"}
+{"type":"text","text":"complete actions including one Finish per program. Retain selections and"}
+{"type":"text","text":"actions separately; M1's existing selection thresholds do not change."}
+{"type":"break"}
+{"type":"text","text":"At most one analysis worker, 2 GiB address-space limit, 20-minute wall cap."}
+{"type":"field","key":"No sandbox source executions","space":" ","value":"unchanged source hashes reuse the existing"}
+{"type":"text","text":"qualification; newly encoded packets must independently decode exactly through"}
+{"type":"text","text":"the canonical codec. Run the charter's focused judge/lane checks and synthetic"}
+{"type":"text","text":"bound/attribution checks before execution. Check host load and BOARD first."}
+{"type":"text","text":"Commit and push this freeze and implementation, request Claude's review in LOG,"}
+{"type":"text","text":"and wait for reply (or the PLAN's documented 30-minute review timeout)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Cost attribution"}
+{"type":"break"}
+{"type":"text","text":"Acorn parses each allowed source without execution. ASCII-only input is"}
+{"type":"text","text":"required so parser offsets equal byte offsets; drift fails closed."}
+{"type":"text","text":"Identifiers include variable/function names and property names. Literal spans"}
+{"type":"text","text":"include numeric, string, regex, Boolean, null and template-content tokens."}
+{"type":"text","text":"The remaining syntax is split into keyword, operator, delimiter, layout and"}
+{"type":"text","text":"comment. This is lexical attribution, not an assertion of semantic roles."}
+{"type":"break"}
+{"type":"text","text":"A selection overlapping categories contributes its byte fraction to each;"}
+{"type":"text","text":"fractions sum to precisely one selection. Also publish an integer exclusive"}
+{"type":"text","text":"partition (single-category or mixed), source bytes per category, and the exact"}
+{"type":"text","text":"integer single-character tail per category. Do not count a mixed selection in"}
+{"type":"text","text":"full in several categories or call the fractions counterfactual savings."}
+{"type":"text","text":"Aggregate syntax subcategories when comparing identifiers/literals/syntax."}
+{"type":"text","text":"Report both splits, totals, median/p90/p95/worst, <=32/96 counts, payload,"}
+{"type":"text","text":"padding, 41-byte headers, dictionary bytes, packets and package bytes."}
+{"type":"text","text":"Finish is one additional action; navigation/corrections are zero for this"}
+{"type":"text","text":"already-final sequential stream. The canonical codec's two source files are"}
+{"type":"text","text":"reported separately by byte count; this is not its full interpreter footprint."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Optimistic bounds and their exact scope"}
+{"type":"break"}
+{"type":"text","text":"No general compressor is used as a lower bound. The sources are fixed; none"}
+{"type":"text","text":"of these bounds applies to all equivalent programs permitted by goal 2b."}
+{"type":"text","text":"Whole-solution entries are prohibited in legal dictionaries, so every complete"}
+{"type":"text","text":"program needs at least two literal selections, plus Finish. Existing legal"}
+{"type":"text","text":"baseline dictionaries retain their provenance; no oracle output is promoted."}
+{"type":"break"}
+{"type":"text","text":"**Capacity-aware necessary bound for arbitrary exact strings.** On the fixed"}
+{"type":"text","text":"400 development sources, let `b_p` be minimum selections when *every* substring"}
+{"type":"text","text":"that appears in another development program and *every* individual character"}
+{"type":"text","text":"is available. Each use costs one selection. Compute these paths exactly using"}
+{"type":"text","text":"cross-owner suffix matches; no length cap or mined-candidate shortlist."}
+{"type":"text","text":"Impose the necessary two-selection floor. This oracle optimistically permits"}
+{"type":"text","text":"whole bodies/foreign complete sources, unlimited shared vocabulary and free"}
+{"type":"text","text":"availability of characters (character uses still cost selections)."}
+{"type":"break"}
+{"type":"text","text":"For any actual single shared dictionary of at most K entries, at most K programs"}
+{"type":"text","text":"can use a multi-character string that appears in no other program: each such"}
+{"type":"text","text":"private entry belongs to one program. Every other program costs at least b_p."}
+{"type":"text","text":"Thus a necessary lower bound is obtained by lowering the K largest b_p to 2."}
+{"type":"text","text":"This is a simultaneous lower bound on total and sorted counts, hence median"}
+{"type":"text","text":"and p95; the optimizing dictionaries need not be attainable or the same."}
+{"type":"text","text":"Compute K=128 and K=256. All dictionary entries remain bounded in the real"}
+{"type":"text","text":"problem; the relaxation uses the capacity only to bound private-program"}
+{"type":"text","text":"exceptions and drops competition for shared slots. Giving all K slots to those"}
+{"type":"text","text":"exceptions while also granting unlimited shared strings is intentionally"}
+{"type":"text","text":"optimistic. Do not mistake the oracle for a feasible <=256-entry codebook."}
+{"type":"text","text":"Fallback's only universal bound here is zero. Charge one Finish to the action"}
+{"type":"text","text":"bound; packet/storage overhead is additional, never a reduction in selections."}
+{"type":"break"}
+{"type":"text","text":"**Fit-only substring transfer oracle.** Allow every substring witnessed in the"}
+{"type":"text","text":"300 fit programs plus characters, then exactly parse dev-val and impose the"}
+{"type":"text","text":"two-selection floor. Shared capacity and whole-body exclusion are relaxed."}
+{"type":"field","key":"This is a lower bound for the fit-witnessed-string policy only","space":" ","value":"a hand-designed"}
+{"type":"text","text":"literal absent from fit can beat it. It is not a universal M1 bound. It measures"}
+{"type":"text","text":"whether lack of repeated surface text alone explains baseline cost."}
+{"type":"break"}
+{"type":"text","text":"The cross-program oracle is retrospective development analysis, including"}
+{"type":"text","text":"validation text; it must not be reused as a fit-only vocabulary or presented as"}
+{"type":"text","text":"untouched validation. No source, dictionary or sequence is published: evidence"}
+{"type":"text","text":"contains only IDs, hashes, counts and aggregates."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions and decision rule"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A1: Both baseline dev-val totals reproduce exactly (14,014 and 8,948)."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A2: Syntax is the largest byte-fraction selection category and the largest"}
+{"type":"text","text":"  single-character selection category for L-R-256 on dev-val."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A3: The fit-only transfer oracle's dev-val median is below 32 selections."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A4: The arbitrary-dictionary capacity bound does not exclude median <=32"}
+{"type":"text","text":"  and p95 <=96 on the fixed 400. This is inconclusive, not feasibility proof."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A5: All 800 baseline packets decode to their pinned source hashes."}
+{"type":"break"}
+{"type":"text","text":"Acceptance requires exact decode, attribution conservation, reproduced totals,"}
+{"type":"text","text":"synthetic exhaustive checks of the capacity argument and oracle matching,"}
+{"type":"text","text":"and no out-of-allowlist source loads. Failures stop reporting of valid results."}
+{"type":"text","text":"No vocabulary promotion is possible in this diagnostic. Identify the largest"}
+{"type":"text","text":"remaining measured category and tail, then freeze the next board experiment"}
+{"type":"text","text":"against it; ties use syntax, identifier, literal order. Negative predictions"}
+{"type":"text","text":"remain recorded. A useful gap motivates stronger conventional search; it"}
+{"type":"text","text":"neither authorizes training nor proves that a learned scorer has headroom."}
+{"type":"break"}
+{"type":"text","text":"M1 unchanged; no final confirmation, BITS change, ledger/catalog/claim writes,"}
+{"type":"text","text":"human study, training, or private-source publication. Component intent and"}
+{"type":"text","text":"production boundaries are preserved."}

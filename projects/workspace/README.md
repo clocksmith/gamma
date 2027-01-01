@@ -19,7 +19,7 @@ module is trusted operator code, not part of the default runtime closure.
 
 ## Contract and qualification
 
-The [component charter](CATSCAN.md) defines Gamma's authority. The donor
+The [component charter](CATSCAN.doc.jsonl) defines Gamma's authority. The donor
 [Fawn workspace contract](https://github.com/clocksmith/fawn/blob/9234bc55953c43af7d53c7335d8fe24282e59dc6/docs/fawn-workspace-contract.md) and
 [status](https://github.com/clocksmith/fawn/blob/9234bc55953c43af7d53c7335d8fe24282e59dc6/docs/status/fawn-workspace.md)
 record the original acceptance rules and results. Older receipts retain
@@ -497,16 +497,16 @@ field-trace reuse with fresh product/quote checks and separately authorized orde
 submission. Its local merchant oracle and scripted control test completion,
 repeatability and recovery. It has no live Best Buy adapter or Cerebras comparator.
 
-The optional [trace session prototype](trace-dag.md) records completed
+The optional [trace session prototype](trace-dag.doc.jsonl) records completed
 parameterized paths and replays them through the service without planner calls,
 stopping at an unknown branch or the pre-submit boundary. It is a programmatic
 API, not automatic product-client behavior or a qualified live-site capability.
 
-The [workflow reuse comparison](qualification/workflow-reuse.md) adds explicit
+The [workflow reuse comparison](qualification/workflow-reuse.doc.jsonl) adds explicit
 Sonnet-driven learning and safe planner fallback, with a frozen synthetic
 application, independent review checks and fresh-planner controls.
 
-The opt-in [personal workflow store](workflow-store.md) persists account-isolated
+The opt-in [personal workflow store](workflow-store.doc.jsonl) persists account-isolated
 versions, verified repair suffixes and run records with cross-process publication.
 Trusted host task definitions supply account/review verifiers and pre-dispatch
 disclosure rules (`--workflow-module PATH` or `openWorkspaceApp({ workflowPersistence, workflowTasks })`).
@@ -528,7 +528,7 @@ charge reproduction. It is diagnostic: a single pair and mechanical source check
 establish neither semantic answer quality nor a product advantage. Historical
 workflow comparisons and frozen promotion criteria remain independently required.
 
-Private cross-client workflow storage and deployment: [shared registry](workflow-registry.md).
+Private cross-client workflow storage and deployment: [shared registry](workflow-registry.doc.jsonl).
 
 ### Standalone local document surface
 

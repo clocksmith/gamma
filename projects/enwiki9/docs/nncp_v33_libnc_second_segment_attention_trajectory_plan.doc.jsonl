@@ -1,0 +1,47 @@
+{"type":"document","version":1,"sha256":"63c91c8f65f7e9bf61819a275374201e370e8dc34ba0362a7cb993c39df1e9ce","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC second-segment attention trajectory"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_v33_libnc_second_segment_attention_trajectory_v1`"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Frozen question"}
+{"type":"break"}
+{"type":"text","text":"The exact source post-update-one state first differs from the analytic replay"}
+{"type":"text","text":"at state-zero `attn_out_bl`. Which first arithmetic node inside the nonzero-"}
+{"type":"text","text":"memory attention path explains that difference?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"One observation-only intervention"}
+{"type":"break"}
+{"type":"text","text":"Retain the exact 32-byte source run, post-update state capture, and existing"}
+{"type":"text","text":"forward observations. Add fixed `DUMP_HASH` observations only at state zero:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"embed"}
+{"type":"code","text":"attention normalized input"}
+{"type":"code","text":"query and current key/value projections"}
+{"type":"code","text":"transformed persistent memory"}
+{"type":"code","text":"complete decoder key/value buffers"}
+{"type":"code","text":"content score"}
+{"type":"code","text":"shifted relative score"}
+{"type":"code","text":"masked scaled score"}
+{"type":"code","text":"attention probability"}
+{"type":"code","text":"attended value"}
+{"type":"code","text":"concatenated heads"}
+{"type":"code","text":"attention output projection"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Run twice and require unchanged archive, teacher trace, update-state files, and"}
+{"type":"text","text":"existing forward records. Replay the same nodes from the exact source state."}
+{"type":"text","text":"Tensor layout conversions are fixed from the declared LibNC dimensions, not"}
+{"type":"text","text":"chosen by minimum error."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision"}
+{"type":"break"}
+{"type":"text","text":"The first aligned node above `2e-6` authorizes one operation-contract child."}
+{"type":"text","text":"If all added nodes match but `attn_out_bl` does not, localize the residual-add"}
+{"type":"text","text":"operation. Changed outputs, nondeterministic dumps, unmatched labels/shapes, or"}
+{"type":"text","text":"an unaccounted layout is an infrastructure failure."}
+{"type":"break"}
+{"type":"text","text":"No parameter, tolerance, width, optimizer, memory-length, or population sweep"}
+{"type":"text","text":"is authorized. This diagnostic has zero score and forecast credit; the"}
+{"type":"text","text":"forecast remains `109,389,323` bytes and the verified full-1G score remains"}
+{"type":"text","text":"unknown."}

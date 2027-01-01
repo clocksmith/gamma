@@ -1,0 +1,88 @@
+{"type":"document","version":1,"sha256":"be232b53cd39665b2ac62b6b059396901d7d36f8eb31d9d32161f3f8ac485452","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"JANUS Paid Residual MDL Plan"}
+{"type":"break"}
+{"type":"field","key":"Status","space":" ","value":"predeclared bounded oracle"}
+{"type":"break"}
+{"type":"field","key":"Score credit","space":" ","value":"zero"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Distinction from CHIRON"}
+{"type":"break"}
+{"type":"text","text":"CHIRON trained chronologically and required development and holdout transfer. It"}
+{"type":"text","text":"failed that question and remains terminal."}
+{"type":"break"}
+{"type":"text","text":"JANUS asks a different legal two-part coding question:"}
+{"type":"break"}
+{"type":"text","text":"> If future-informed model parameters are explicitly transmitted and counted,"}
+{"type":"text","text":"> can a compact frozen causal model describe the fixed corpus cheaply enough to"}
+{"type":"text","text":"> close the target debt?"}
+{"type":"break"}
+{"type":"text","text":"The runtime predictor remains causal. Only offline parameter construction sees"}
+{"type":"text","text":"the complete evaluated population. The parameter bytes pay for that"}
+{"type":"text","text":"information."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Fixed Q0 construction"}
+{"type":"break"}
+{"type":"text","text":"Use the receipt-bound opening-1M endpoint428 probability trace and the same"}
+{"type":"text","text":"declared causal model shape used by CHIRON:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"WRT reset block            256 bytes"}
+{"type":"code","text":"input                      BOS or previous completed WRT byte"}
+{"type":"code","text":"embedding width             64"}
+{"type":"code","text":"GRU hidden width            96"}
+{"type":"code","text":"GRU layers                   2"}
+{"type":"code","text":"binary-prefix outputs       255"}
+{"type":"code","text":"training epochs              8"}
+{"type":"code","text":"parameter quantization      signed int8 per tensor"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"All complete blocks are training and evaluation data. Use the final eighth"}
+{"type":"text","text":"epoch; there is no epoch or architecture selection."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Controls"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"J0  exact endpoint428 p1"}
+{"type":"code","text":"J1  one future-trained scalar residual per binary-prefix node"}
+{"type":"code","text":"J2  future-trained quantized JANUS residual"}
+{"type":"code","text":"JS  J2 residuals circularly shifted by 4093 WRT bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The complete parent trace must replay exactly before any training."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Accounting"}
+{"type":"break"}
+{"type":"text","text":"The provisional fixed cost is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"compressed int8 tensor certificate"}
+{"type":"code","text":"+ compressed JANUS oracle source"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Report both:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"literal 1M two-part result"}
+{"type":"code","text":"projected 1G amortized result"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Only the second is the intended discovery screen. Neither receives score credit."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Authorization"}
+{"type":"break"}
+{"type":"text","text":"Authorize a larger paid-model trace only when:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"J2 gross gain                  >= 3,000 B/M"}
+{"type":"code","text":"J2 projected net gain          >= 2,100 B/M"}
+{"type":"code","text":"J2 exact gain                  > J1 exact gain"}
+{"type":"code","text":"J2 exact gain                  > JS exact gain"}
+{"type":"code","text":"parent trace replay            exact"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"If any gate fails, reject paid frozen recurrent residual modeling unchanged. Do"}
+{"type":"text","text":"not sweep model shape, epochs, precision, reset length, optimizer, or"}
+{"type":"text","text":"quantization."}
+{"type":"break"}
+{"type":"text","text":"A pass authorizes a 10M paid-MDL screen, not a native decoder or forecast"}
+{"type":"text","text":"movement."}

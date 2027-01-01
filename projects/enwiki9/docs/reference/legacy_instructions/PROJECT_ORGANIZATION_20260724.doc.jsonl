@@ -1,0 +1,359 @@
+{"type":"document","version":1,"sha256":"4853f99f8a79fc348c47420e1f30e0968aa32c91117ab09ea8812ab21a665087","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"enwiki9 Project Organization"}
+{"type":"break"}
+{"type":"text","text":"This file is the ownership map for the `enwiki9` compression project. It"}
+{"type":"text","text":"defines where strategy, algorithms, evidence, tools, and submission accounting"}
+{"type":"text","text":"belong so the project does not drift back into scattered notes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Filesystem Zones"}
+{"type":"break"}
+{"type":"text","text":"The project root contains only canonical routing documents, project policy,"}
+{"type":"text","text":"certificates, generated canonical inventories, and supported entry points."}
+{"type":"text","text":"Everything else has one owner:"}
+{"type":"break"}
+{"type":"columns","cells":[" Zone "," Owns "]}
+{"type":"alignment","cells":["---","---"]}
+{"type":"row","cells":[" `docs/research/` "," Historical and active design notes that are not canonical project status. "]}
+{"type":"row","cells":[" `docs/handoffs/` "," Durable operator handoffs. "]}
+{"type":"row","cells":[" `results/probes/` "," Diagnostic JSON and other non-candidate measurement outputs. "]}
+{"type":"row","cells":[" `operations/queues/` "," Durable queue inputs consumed by operator tools. "]}
+{"type":"row","cells":[" `run_logs/` "," Transient logs, progress files, and status snapshots. "]}
+{"type":"row","cells":[" `tools/` "," Runnable utilities at stable compatibility paths. "]}
+{"type":"break"}
+{"type":"text","text":"Do not write ad hoc JSON, logs, queue lists, or research notes to the project"}
+{"type":"text","text":"root. Tool defaults must point to the owning zone."}
+{"type":"break"}
+{"type":"text","text":"`tools/` remains a flat compatibility surface because receipts, tests, and"}
+{"type":"text","text":"operator commands invoke those paths directly. Use `tools/README.md` for"}
+{"type":"text","text":"purpose-based routing and `docs/tooling_inventory.md` for the detailed catalog."}
+{"type":"text","text":"New tool families may use subdirectories when they do not break those stable"}
+{"type":"text","text":"paths."}
+{"type":"break"}
+{"type":"text","text":"The two program registries have distinct ownership:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`index.json` is the curated public program and leaderboard registry."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`candidate_inventory.json` is the generated audit of every directory under"}
+{"type":"text","text":"  `programs/`, including retired, blocked, historical, and unregistered work."}
+{"type":"break"}
+{"type":"text","text":"Count differences between them are expected. Missing lifecycle classification"}
+{"type":"text","text":"in the generated inventory is not expected. Refresh the inventory with"}
+{"type":"text","text":"`python3 tools/candidate_audit.py --write`; never mirror its counts manually."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Current Operating Thesis"}
+{"type":"break"}
+{"type":"text","text":"The project has one proof objective:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"full enwik9 official score <= 109,500,000 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The project currently has no full-corpus constructive proof at that target. A"}
+{"type":"text","text":"counted heterogeneous-recurrent cumulative-`10M` backend screen and exact"}
+{"type":"text","text":"source-wrapper replay are terminal, but neither can prove the target. The unchanged"}
+{"type":"text","text":"`cmix21_text_mmap_paq5_ppmd20352k_fxcm2_fxcmrcm20_ppmdguard2_rcm32_buffull_minmaps_v1`"}
+{"type":"field","key":"package is economically retired","space":" ","value":"its exact `100M` first archive was"}
+{"type":"text","text":"`14,864,716` bytes, which missed the unified-executable promotion screen by"}
+{"type":"text","text":"`149,143` bytes, so it must not advance to `1G`."}
+{"type":"break"}
+{"type":"text","text":"The original-order archive-neutral `CMIX21F3` trace is terminal, and its large"}
+{"type":"text","text":"full-teacher complement is not additive to the constructive geometry `96x2`"}
+{"type":"text","text":"candidate. The corrected matched-geometry opening experiment retained only"}
+{"type":"text","text":"`290 B/1M` overall and `355 B/1M` on internal holdout. The frozen blend then"}
+{"type":"text","text":"retained only `61 B/1M` on an offset-`500M` same-store slice, versus the"}
+{"type":"text","text":"repackaged base's `252.737 B/1M` debt before integration. Family averages,"}
+{"type":"text","text":"individual layer-0 outputs, continuous 160/200-cell probes, the full final"}
+{"type":"text","text":"endpoint, and the measured contextual maps are retired as add-on experts in"}
+{"type":"text","text":"their measured forms. Separately, the standalone PAQ-free"}
+{"type":"text","text":"`200x2` codec has an exact first-`1M` archive of `174,055` and saves"}
+{"type":"text","text":"`1,149 B/1M`, but the frozen offset-`500M` reset slice retains only"}
+{"type":"text","text":"`370 B/1M` against its source-accounted `762.424 B/1M` floor. It is retired"}
+{"type":"text","text":"without replay or a larger unchanged gate. The lower-cost heterogeneous `112+80`"}
+{"type":"text","text":"construction saves `1,084 B/1M` at the first `1M` and `795.6 B/1M`"}
+{"type":"text","text":"cumulatively at `10M`. Its `1,635,670`-byte archive misses deflate-ZIP"}
+{"type":"text","text":"accounting by `37` bytes. A reproducible `264,646`-byte direct-entry bzip2 ZIP"}
+{"type":"text","text":"reconstructs all `77` source files and clean-builds twice to the exact"}
+{"type":"text","text":"wrapper-proven program, saving `23,619` counted bytes over the prior selected"}
+{"type":"text","text":"package. The selected linear forecast is `109,467,156`; applying the same"}
+{"type":"text","text":"package saving to the `1M`-to-`10M` tail forecast gives `109,498,879`."}
+{"type":"text","text":"The wrapper passes identity, roundtrip, determinism, and RSS. On the matched"}
+{"type":"text","text":"offset-`500M` reset slice, however, `112+80` saves only `353 B/1M` total and"}
+{"type":"text","text":"only `4 B/1M` over native `112`; it is retired from promotion. Raw-order SRSTC"}
+{"type":"text","text":"shadow saving remains non-additive evidence. The explicit command-costed WRT"}
+{"type":"field","key":"phrase-copy macro has now been tested","space":" ","value":"all `432` active development"}
+{"type":"text","text":"configurations lose bytes, so its frozen holdout action is abstention. Do not"}
+{"type":"text","text":"duplicate that endpoint shape."}
+{"type":"break"}
+{"type":"text","text":"The active construction gate is instead a matched original-order replacement."}
+{"type":"text","text":"On the archive-identical exact FX2 stream, a fixed compact-`200` blend saves"}
+{"type":"text","text":"`1,345 B/1M` overall and `1,325 B/1M` on internal holdout with zero block"}
+{"type":"text","text":"regressions and exact range-decoder replay. This cannot be added to the geometry"}
+{"type":"field","key":"forecast","space":" ","value":"original order gives back `506.4 B/1M` at the exact `10M` FX2"}
+{"type":"text","text":"boundary, and the separately evolved predictors do not yet establish a counted"}
+{"type":"text","text":"combined program or memory bound. The `750000`-ppm blend is frozen for"}
+{"type":"text","text":"cumulative `10M`; a pass advances only to one-process shared-state integration."}
+{"type":"break"}
+{"type":"text","text":"Fixed `96x2` now has a reproducible `264,427`-byte source package that"}
+{"type":"text","text":"clean-builds twice to the exact backend and wrapper. This lowers its"}
+{"type":"text","text":"cumulative-tail forecast debt to `252,737` bytes. The package authorized one"}
+{"type":"text","text":"frozen disjoint test of the already replayable fixed full-CMIX complement; the"}
+{"type":"text","text":"measured `61 B/1M` result retires that complement without native integration or"}
+{"type":"text","text":"a larger gate. Receipt:"}
+{"type":"text","text":"`results/fx2_cmix21_matched_disjoint_terminal_v1/receipt.json`."}
+{"type":"break"}
+{"type":"text","text":"The older structural concepts are not discarded. They become backup lanes,"}
+{"type":"text","text":"baselines, SRSTC components, or offline-teacher discovery tools until exact"}
+{"type":"text","text":"receipts show that one should be promoted."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Source Of Truth Map"}
+{"type":"break"}
+{"type":"columns","cells":[" Question "," Source of truth "," What belongs there "]}
+{"type":"alignment","cells":["---","---","---"]}
+{"type":"row","cells":[" What is the project and how are results reported? "," `README.md` "," Scoring math, result JSON fields, scope discipline, reporting vocabulary. "]}
+{"type":"row","cells":[" What algorithms exist and what evidence do they have? "," `ALGORITHMS.md` "," Mechanism explanations, measured rows, current strategy register, paper/design note index. "]}
+{"type":"row","cells":[" How can a reader orient on the main algorithms? "," `docs/algorithm_cards.md` "," Plain-English cards: mechanism, score, proof boundary, next role. "]}
+{"type":"row","cells":[" What are the canonical per-run stored records? "," `results/run_ledger.jsonl` "," Append-only run registry with `run_id`, scope labels, purpose/context tags, timing, memory snapshots, determinism, and result-pointer fields. "]}
+{"type":"row","cells":[" What artifact-backed rows currently rank best by scope? "," `docs/evidence_matrix.md` "," Generated score/archive matrix from result JSONs only; no forecasts or inherited metadata. "]}
+{"type":"row","cells":[" What are the top rows without the full evidence matrix? "," `docs/best_results.md` "," Generated compact top-three score/archive rows for selected measured scopes. "]}
+{"type":"row","cells":[" What is the current one-page operator status? "," `docs/status_receipt.md` and `docs/status_receipt.json` "," Generated target state, lock state, active RSS, gate decision, and proof boundary. "]}
+{"type":"row","cells":[" What candidate folders are valid or retired? "," `CANDIDATES.md` "," Candidate contract, lifecycle, evidence basis, retirement rules, audit commands. "]}
+{"type":"row","cells":[" What is the generated candidate audit snapshot? "," `CANDIDATE_INVENTORY.md` and `candidate_inventory.json` "," Generated inventory and status counts. Do not hand-edit generated facts. "]}
+{"type":"row","cells":[" What is the source-bound frontier ledger? "," `docs/hutter_run_ledger.json` and `docs/hutter_run_ledger.md` "," Candidate-run frontier rows with measured scope, evidence tier, forecast fields, proof/disqualifier states, and source-pointer assertions. "]}
+{"type":"row","cells":[" What is the current cmix21 execution queue? "," `CMIX21_LOCK_SAFE_QUEUE.md` "," Active memory-valve candidates, lock-safe gates, memory-value table, promotion posture. "]}
+{"type":"row","cells":[" What does the measured PPMD memory-valve ladder show? "," `docs/cmix21_memory_valves.md` "," Generated cmix21 cap ladder, 10M archive deltas, and recorded RSS outcomes. "]}
+{"type":"row","cells":[" What non-PPMD cmix21 memory surfaces have evidence? "," `docs/cmix21_memory_surfaces.md` "," Generated scan of PAQ, FXCM-RCM, RCM, buffer, guard, and match-token evidence from saved receipts. "]}
+{"type":"row","cells":[" Has anything proven the target? "," `UPPER_BOUND_CERTIFICATE.md` and `upper_bound_certificate.json` "," Exact constructive proof state and best exact bounds by scope. "]}
+{"type":"row","cells":[" What is the main novel sidecar architecture? "," `FX2_SC.md` and `FX2_SC_PAPER.md` "," Non-destructive structural/cognitive context mixing design and rollout. "]}
+{"type":"row","cells":[" What residual/SSE proof work exists? "," `RESIDUAL_CERTIFICATE_REPORT.md`, `RESIDUAL_ROUTER_LOCK_SAFE_REPORT.md`, `docs/shadow_coder_spec.md`, `docs/residual_shadow_matrix.md` "," Residual proof reports, generated cached shadow matrix, negative evidence, required trace schema. "]}
+{"type":"row","cells":[" What is the primary novel strategy? "," `docs/streaming_retrieval_mixer.md` "," Generated SRSTC algorithm, determinism contract, receipt schema, implementation queue, and kill gates for causal self-referential semantic retrieval. "]}
+{"type":"row","cells":[" Which SRSTC receipts are actually promotable? "," `docs/streaming_retrieval_receipt_audit.md` and `docs/streaming_retrieval_receipt_audit.json` "," Conservative audit of held-out net savings, alignment safety, online state bounds, and complete block-regression evidence. "]}
+{"type":"row","cells":[" What corpus regimes explain the SRSTC regressions? "," `docs/streaming_retrieval_block_regime_audit.md` and `docs/streaming_retrieval_block_regime_audit.json` "," Offline teacher-only labels and weak-positive controls; only the causal prefix checkpoints may seed a final distilled rule. "]}
+{"type":"row","cells":[" How could offline teachers and decoder-rebuilt retrieval close the target debt? "," `docs/offline_teacher_retrieval_investigation.md` "," Target-debt math, admissible embedding-teacher use, deterministic rule/dictionary/routing/retrieval lanes, and proof gates for counted replay. "]}
+{"type":"row","cells":[" Does the current search follow Gamma's latest SAME-R strategy? "," `docs/same_r_hutter_strategy_audit.md` "," Matched-evaluation audit, exact-codelength controls, oracle-economics gates, candidate-universe saturation, mechanism priorities, and missing constructive evidence. "]}
+{"type":"row","cells":[" What did the PAQ-free FX2/CMIX21 LSTM frontier prove? "," `docs/fx2_cmix21_nopaq_lstm_frontier.md` "," Exact first-`1M` constructive evidence, cumulative `10M` economics, runtime/RSS frontier, counted package boundary, retirement reason, and the conditional-endpoint next gate. "]}
+{"type":"row","cells":[" What did the matched CMIX21/96x2 endpoint screen prove? "," `docs/cmix21_fx2_family_trace_correction.md` "," The original-order basis mismatch, constant FXCM/PAQ trace bug, archive-neutral geometry correction, exact `290 B/1M` replay, and current endpoint-universe retirement boundary. "]}
+{"type":"row","cells":[" What evidence level does a teacher, shadow, prefix, block, or full replay prove? "," `ALGORITHMS.md` and `docs/research_register.md` "," Five-level evidence ladder separating proxy forecasts, target-substrate shadows, counted prefix receipts, disjoint block receipts, and full official score claims. "]}
+{"type":"row","cells":[" Where are strategy and novel-algorithm research lanes tracked? "," `docs/research_register.md` "," Research lane, local files, evidence class, promote gate, and kill gate. "]}
+{"type":"row","cells":[" What non-heavy official accounting docs exist? "," `docs/official_accounting_checklist.md` "," Submission byte accounting, memory-unit risk, promoted-result receipt. "]}
+{"type":"row","cells":[" What offline embedding-teacher rules are allowed? "," `docs/embedding_teacher_rules.md` "," Distillation-only rules and forbidden model-payload shortcuts. "]}
+{"type":"row","cells":[" What scripts exist and what are they for? "," `docs/tooling_inventory.md` "," Grouped tool inventory and lock-safety expectations. "]}
+{"type":"row","cells":[" What cleanup/audit work remains? "," `docs/organization_audit.md` "," Registry drift, inventory staleness, pending memory-value rows, and doc hygiene. "]}
+{"type":"row","cells":[" How should the next operator continue? "," `docs/takeover_runbook.md` "," First checks, active candidate decision tree, promotion command pattern, update rules. "]}
+{"type":"row","cells":[" What receipt shape backs each claim? "," `docs/evidence_receipts.md` "," Standard receipts for gates, memory values, shadow residuals, and official claims. "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Active Proof Lane"}
+{"type":"break"}
+{"type":"text","text":"No target-bearing full-corpus proof gate is active. The unchanged CMIX21 package was"}
+{"type":"text","text":"stopped after its `14,864,716`-byte `100M` first archive missed the"}
+{"type":"text","text":"`14,715,573` unified-executable screen by `149,143` bytes. It must not advance"}
+{"type":"text","text":"to `1G`."}
+{"type":"break"}
+{"type":"text","text":"Active baseline:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"fx2_geometry_sort_dictcmix_xz_zlibpy_min_v1"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Certificate-active candidate:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"none"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A serialized source-wrapper replay is terminal for the exact geometry-title"}
+{"type":"text","text":"`112+80` recurrent construction. Its two framed archives are byte-identical at"}
+{"type":"text","text":"`1,635,671`, marker `G`, backend payload identity, roundtrip, determinism, and"}
+{"type":"text","text":"clean resources all pass. The later-region matched control retains only"}
+{"type":"text","text":"`4 B/1M` over native `112`, so no larger recurrent gate is authorized. The"}
+{"type":"text","text":"archive-neutral individual/nested endpoint probe and its contextual selector"}
+{"type":"text","text":"are complete and insufficient. No prefix can prove `109,500,000` without"}
+{"type":"text","text":"counted full-corpus replay."}
+{"type":"break"}
+{"type":"text","text":"Retired cmix21 bracket:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"ppmd22400k -> ppmd22272k -> ppmd21888k -> ppmd21760k -> ppmd21632k -> ppmd21504k -> ppmd21376k -> ppmd21248k -> ppmd21120k -> ppmd20992k -> ppmd20864k -> ppmd20736k -> ppmd20608k -> ppmd20480k"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Interpretation:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The fx2 geometry baseline has `100M` archive `14,857,781`, counted program"}
+{"type":"text","text":"  `183,008`, and calibrated full forecast `110,181,114`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The remaining forecast debt is `681,114` bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A global blend of original-order FX2 and the full CMIX21 final probability"}
+{"type":"text","text":"  saved `1,400.007 B/1M` on sealed holdout, but that stream differs from the"}
+{"type":"text","text":"  geometry `96x2` substrate and the value is not additive to its forecast."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The original compact-family trace recorded FXCM and PAQ8 as constant midpoint"}
+{"type":"text","text":"  padding outputs. `CMX21F3` corrected that observation bug while preserving"}
+{"type":"text","text":"  the archive and final P1 trace exactly, but its best compact family mixture"}
+{"type":"text","text":"  retained only `323.434 B/1M` on sealed holdout and is retired."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"On the exact geometry `96x2` stream, the continuously evolved full-CMIX21"}
+{"type":"text","text":"  endpoint retained only `290 B/1M` overall and `355 B/1M` on internal"}
+{"type":"text","text":"  opening holdout. The opening-selected blend retained only `61 B/1M` on the"}
+{"type":"text","text":"  offset-`500M` same-store slice. Exact range decode passed with zero holdout"}
+{"type":"text","text":"  block regressions, but the result misses the revised debt by `191.737 B/1M`"}
+{"type":"text","text":"  even before integration. Existing individual and nested endpoints are"}
+{"type":"text","text":"  therefore retired from selector optimization."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The standalone PAQ-free `200x2` codec is a different construction. Its exact"}
+{"type":"text","text":"  first-`1M` gain is `1,149` bytes, but its reproducible package requires"}
+{"type":"text","text":"  `762.424 B/1M` and the frozen offset-`500M` slice retains only `370 B/1M`."}
+{"type":"text","text":"  Receipt: `results/fx2_cmix21_lstm200_disjoint_terminal_v1/receipt.json`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Native `112x2` saves `675.8 B/1M` cumulatively at `10M` but misses its"}
+{"type":"text","text":"  counted archive ceiling by `1,234` bytes. Heterogeneous `112+80` improves it"}
+{"type":"text","text":"  by `1,198` exact bytes and saves `795.6 B/1M`. Its accepted reproducible"}
+{"type":"text","text":"  source package is `264,646` bytes. Wrapper replay passes, but the offset-`500M`"}
+{"type":"text","text":"  reset slice retains only `4 B/1M` over native `112`; unchanged recurrent"}
+{"type":"text","text":"  factorization is retired from larger gates."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The static WRT dictionary boundary swap is retired: its storage proxy was"}
+{"type":"text","text":"  positive, but the exact cumulative-`10M` archive regressed by `1,140` bytes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The WRT token-span causal specialist is retired after losing `1` exact byte"}
+{"type":"text","text":"  on sealed holdout and matching its deterministic random control."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The retired FX2-SC sidecar candidate had counted program size `256,906`; its"}
+{"type":"text","text":"  canonical `10M` native-output lower bound reached `1,641,762`, which is"}
+{"type":"text","text":"  `10,181` bytes above the `1,631,581` promotion ceiling before final flush."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The compact XML residual screen failed to replace it: best cached key"}
+{"type":"text","text":"  `mode_char` saved `5` held-out bytes and `-6,139` net after code."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The block-posterior SRSTC raw receipt saves `900,464` net bytes, but the"}
+{"type":"text","text":"  unchanged aggregate expert did not transfer to fx2 probabilities. The next"}
+{"type":"text","text":"  SRSTC move is direct fx2 residual modeling or reversible layout, not a score"}
+{"type":"text","text":"  claim from raw shadow savings."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`ppmd20736k` reached `10,472,644` KiB during its `10M` gate, `707,019` KiB"}
+{"type":"text","text":"  above official decimal `10GB`, so the PPMD-only cmix21 family is retained as"}
+{"type":"text","text":"  research evidence rather than an active prize candidate."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`ppmd20608k` passed `1,024` bytes but exceeded decimal `10GB` at `250,000`"}
+{"type":"text","text":"  bytes by `240,207` KiB, so it is retained as a memory bracket."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`ppmd20480k` passed `1,024` bytes. Its latest recorded `250,000` gate"}
+{"type":"text","text":"  exceeded official decimal `10GB` by `3,275` KiB, so it is bracket evidence,"}
+{"type":"text","text":"  not the active proof lane."}
+{"type":"break"}
+{"type":"text","text":"The promotion rule is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Do not run a larger gate until the current component has terminal archive,"}
+{"type":"code","text":"roundtrip, determinism, RSS, and accounting receipts at the current scope."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Primary Novel Strategy Lane"}
+{"type":"break"}
+{"type":"text","text":"The primary research lane is:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"SRSTC / streaming self-referential semantic retrieval"}
+{"type":"code","text":"  -> causal span parser"}
+{"type":"code","text":"  -> deterministic sketch tables"}
+{"type":"code","text":"  -> self-referential patch-copy probability model"}
+{"type":"code","text":"  -> fixed-point regret router"}
+{"type":"code","text":"  -> exact shadow receipt"}
+{"type":"code","text":"  -> smallest paying integration into the strongest admissible substrate"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"This lane is allowed to use existing concepts as components","space":" ","value":"FX2-SC supplies"}
+{"type":"text","text":"outer calibration, causal schema tries supply table families, embedding teachers"}
+{"type":"text","text":"supply distilled sketch features, MWCC/I-SSA supply router/state coordinates,"}
+{"type":"text","text":"and cmix21/fx2 supply baselines or integration backends. None of those backup"}
+{"type":"text","text":"concepts becomes a target claim without its own exact receipt."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Parallel Work Allowed While Heavy Lock Is Busy"}
+{"type":"break"}
+{"type":"text","text":"Allowed:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"maintain docs and ledgers;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"audit official accounting;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"write residual/SSE trace specifications;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"maintain the SRSTC / streaming retrieval mixer plan and shadow receipt contract;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"design and shadow-score causal states without launching a compressor gate;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"update embedding-teacher distillation rules;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"inspect result JSONs and guard receipts;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"organize candidate contracts and source-boundary notes."}
+{"type":"break"}
+{"type":"text","text":"Not allowed:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"launch another compression gate;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"start a full reproduction run;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"change active candidate source under the current run;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"reinterpret prefix evidence as target proof;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"move untracked external source into a candidate without recording the source"}
+{"type":"text","text":"  boundary."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Evidence Levels"}
+{"type":"break"}
+{"type":"columns","cells":[" Level "," Evidence "," Claim allowed "]}
+{"type":"alignment","cells":["---:","---","---"]}
+{"type":"row","cells":[" 0 "," Source exists "," Mechanism exists. No performance claim. "]}
+{"type":"row","cells":[" 1 "," Build/import works "," Contract shape is valid. No compression claim. "]}
+{"type":"row","cells":[" 2 "," Prefix compression only "," Archive diagnostic only. "]}
+{"type":"row","cells":[" 3 "," Prefix roundtrip "," Same-scope upper bound only. "]}
+{"type":"row","cells":[" 4 "," Prefix determinism replay "," Same-scope deterministic evidence only. "]}
+{"type":"row","cells":[" 5 "," `100M` replay under guard "," Scale evidence, not full proof. "]}
+{"type":"row","cells":[" 6 "," `1G` replay under guard "," Local constructive candidate. "]}
+{"type":"row","cells":[" 7 "," `1G` official accounting audit "," Submission-grade target claim if score qualifies. "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Candidate Folder Discipline"}
+{"type":"break"}
+{"type":"text","text":"Every active candidate belongs under:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"programs/<candidate_id>/"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Required files:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"program.py"}
+{"type":"code","text":"meta.json"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"External binaries, dictionaries, compressed source payloads, and wrapper files"}
+{"type":"text","text":"must be counted by the driver or documented as official-accounting bytes. A"}
+{"type":"text","text":"candidate with untracked source files must remain in a source-tracking state"}
+{"type":"text","text":"until its source boundary is reproducible."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Report Update Rules"}
+{"type":"break"}
+{"type":"text","text":"Use these ownership rules when adding or changing facts:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Add measured algorithm facts to `ALGORITHMS.md`, not only chat notes."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Add cmix21 gate posture to `CMIX21_LOCK_SAFE_QUEUE.md`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Add target proof state only to `UPPER_BOUND_CERTIFICATE.md` when exact result"}
+{"type":"text","text":"  artifacts justify it."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Add candidate lifecycle and registry rules to `CANDIDATES.md`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Add theoretical sidecar architecture to `FX2_SC.md` or `FX2_SC_PAPER.md`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Add official submission accounting rules to"}
+{"type":"text","text":"  `docs/official_accounting_checklist.md`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Add residual/SSE trace schema to `docs/shadow_coder_spec.md`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Add cached residual/SSE measurement summaries through"}
+{"type":"text","text":"  `tools/fx2_residual_shadow_matrix.py`, not hand-written tables."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Add SRSTC / causal sketch-retrieval algorithm and proof gates through"}
+{"type":"text","text":"  `tools/streaming_retrieval_mixer_plan.py`."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Add embedding-teacher boundaries to `docs/embedding_teacher_rules.md`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Current Audit Findings"}
+{"type":"break"}
+{"type":"text","text":"The tree has hundreds of candidate directories and fewer registered programs."}
+{"type":"field","key":"That is not automatically wrong","space":" ","value":"historical negative evidence and local probes"}
+{"type":"text","text":"are expected. It does mean the registry, generated candidate inventory, and"}
+{"type":"text","text":"active queue must be kept separate."}
+{"type":"break"}
+{"type":"text","text":"Known organizational risks:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"candidate directories can outpace `index.json`;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`candidate_inventory.json` can become stale relative to the filesystem;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"result files under `results/` are generated evidence and should not become"}
+{"type":"text","text":"  the only place where a strategic fact lives;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"docs can accidentally mix prefix evidence, forecasts, and exact full-corpus"}
+{"type":"text","text":"  results;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"speculative algorithms can be mistaken for implemented candidates."}
+{"type":"break"}
+{"type":"text","text":"Mitigation:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"facts go into the owner doc;"}
+{"type":"code","text":"measurements point to result JSONs;"}
+{"type":"code","text":"proof claims stay in the certificate;"}
+{"type":"code","text":"strategy gates stay in the queue;"}
+{"type":"code","text":"speculation stays labeled as source-only or design-only."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"For the current cleanup receipt, see `docs/organization_audit.md`."}
+{"type":"break"}
+{"type":"text","text":"For continuation after an interruption or handoff, start with"}
+{"type":"text","text":"`docs/status_receipt.md`, then `docs/takeover_runbook.md`."}

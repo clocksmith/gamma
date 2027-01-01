@@ -63,7 +63,7 @@ global optimum certificates. All fit seals preceded validation source access.
 Qualification reuses item30's exact source receipts; **zero fresh case
 executions**. Item23's later unchanged-source exit137 remains separate evidence.
 
-[FREEZE.md](FREEZE.md), [contract.json](contract.json), [REVIEW.md](REVIEW.md),
+[FREEZE.md](FREEZE.doc.jsonl), [contract.json](contract.json), [REVIEW.md](REVIEW.doc.jsonl),
 and [evidence/results.json](evidence/results.json) bind the record. Private
 artifacts remain under `literal-admission500-v1/stacking-structured/run-v1`.
 Rerun `report.py --run PATH` with the pinned interpreter for full independent

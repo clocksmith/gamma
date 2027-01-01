@@ -1,0 +1,139 @@
+{"type":"document","version":1,"sha256":"9dd259277f4db1427123b78f104de683c40a376e29d466e177c42763e934dacf","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Vocabulary-aware bound-name rewriting"}
+{"type":"break"}
+{"type":"text","text":"Board item 4, goals 2a/2b. This is offline exact-string source/vocabulary joint"}
+{"type":"text","text":"optimization. The canonical decoder is unchanged; every identifier byte and"}
+{"type":"text","text":"every syntax byte in the chosen program is emitted by charged literal entries."}
+{"type":"text","text":"There is no decoder-side substitution, free binding, learned scorer or training."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs and exposure"}
+{"type":"break"}
+{"type":"text","text":"Use cost-decomposition-v1's pinned R sources and L-R dictionaries, only the"}
+{"type":"text","text":"allowlisted dev-fit 300 and dev-val 100. The final held-out 100 and protected 66"}
+{"type":"text","text":"remain closed. Previous validation results informed this design; these are"}
+{"type":"text","text":"consumed development results, not fresh confirmation."}
+{"type":"break"}
+{"type":"text","text":"Tail-search-v1 found little gain from short syntax proposals, while reclaiming"}
+{"type":"text","text":"alphabet entries broke three validation encodings. Keep all 96 fallback"}
+{"type":"text","text":"characters here. A's identifier single-character attribution motivates aligning"}
+{"type":"text","text":"bound names with useful dictionary contexts. It does not predict realized gain."}
+{"type":"break"}
+{"type":"field","key":"Pre-freeze exposure","space":" ","value":"fit-only binding audit, no name search or candidate cost"}
+{"type":"text","text":"measurement. On 300 programs, 2,237 eligible names have 11,307 bound occurrences;"}
+{"type":"text","text":"five programs are conservatively skipped. Seven synthetic mechanism checks pass."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Rewrite policy"}
+{"type":"break"}
+{"type":"text","text":"Acorn parses source; eslint-scope resolves declarations and references. Group"}
+{"type":"text","text":"eligible bindings by original spelling, across scopes. Replace all their bound"}
+{"type":"text","text":"occurrences consistently using an injective mapping. Shadowing relationships"}
+{"type":"text","text":"therefore remain aligned; an unresolved free occurrence of a spelling excludes"}
+{"type":"text","text":"that entire spelling. A new target may not be any reserved identifier spelling."}
+{"type":"text","text":"Swapping two eligible spellings is permitted. No substring replacement is used."}
+{"type":"break"}
+{"type":"text","text":"Preserve `solve`, `arguments`, function/class names and function/class-valued"}
+{"type":"text","text":"variable names. Shorthand property names are excluded; ordinary property keys,"}
+{"type":"text","text":"member names and labels are untouched. Skip the entire program for direct eval,"}
+{"type":"text","text":"with, or explicit name/toString member access. Unsupported non-ASCII text is"}
+{"type":"text","text":"retained unchanged (all pinned R inputs are ASCII). These conservative checks"}
+{"type":"text","text":"are not a proof against arbitrary reflection. Independent execution qualification"}
+{"type":"text","text":"below is mandatory, and finite tests do not establish universal equivalence."}
+{"type":"break"}
+{"type":"text","text":"One rewrite call performs up to two coordinate sweeps. Bindings are ordered by"}
+{"type":"text","text":"decreasing occurrence count, then name. For each, try targets `a` through `z`;"}
+{"type":"text","text":"an occupied eligible target swaps its current name with the candidate binding."}
+{"type":"text","text":"Score the whole resulting program by exact minimum literal selections under"}
+{"type":"text","text":"the current dictionary. Choose a strict selection improvement, tie-breaking by"}
+{"type":"text","text":"source bytes then source text. Otherwise retain the source. Stop a sweep early"}
+{"type":"text","text":"only when no binding improves. Original and round sources, accepted mappings,"}
+{"type":"text","text":"and rejected trial hashes/costs are retained privately, with reproducible code."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Six arms"}
+{"type":"break"}
+{"type":"text","text":"At 128/7-bit and 256/8-bit widths, start from the pinned L-R dictionary:"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Source policy "," Dictionary policy "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" control "," Fixed R "," Two bounded search rounds "]}
+{"type":"row","cells":[" rename "," Two rewrite calls "," Fixed starting dictionary "]}
+{"type":"row","cells":[" joint "," Rewrite, search, rewrite, search "," Alternating exact search "]}
+{"type":"break"}
+{"type":"text","text":"Fit search retains original and every prior round's candidate as alternatives."}
+{"type":"text","text":"The existing exact joint selector may select any of them; rewrite proposals"}
+{"type":"text","text":"start from its current chosen source. Each dictionary round uses the historical"}
+{"type":"text","text":"chosen-parse-span proposer, 60,000 trials, 900-second safety cap, shortlist 24,"}
+{"type":"text","text":"96 additions, 500 swaps, 16 pair additions, eight pair removals and 150 paired"}
+{"type":"text","text":"moves. No kicks or new learned ranker. No alphabet reclamation. Report both"}
+{"type":"text","text":"rounds' budgets and stops; time-capped contrasts are budget-limited."}
+{"type":"break"}
+{"type":"text","text":"After fit, persist dictionary, final fit sources and a hash seal before reading"}
+{"type":"text","text":"validation sources. Validation uses two rewrite calls under that fixed"}
+{"type":"text","text":"dictionary, with no dictionary search, test-feedback repair or refit. Controls"}
+{"type":"text","text":"leave validation sources unchanged. This is an offline encoder supplied with"}
+{"type":"text","text":"the program, not a problem-description solver or autonomous assembly result."}
+{"type":"break"}
+{"type":"text","text":"All newly proposed dictionary entries exclude exact full source, solve definition,"}
+{"type":"text","text":"and solve body (with/without braces) from every fit variant. Final audit adds"}
+{"type":"text","text":"selected validation programs; any whole-solution match fails the arm without"}
+{"type":"text","text":"repair. Every packet must independently decode to the selected source hash."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Qualification and failure policy"}
+{"type":"break"}
+{"type":"text","text":"Only final selected changed sources are independently executed, after all fit"}
+{"type":"text","text":"and validation decisions are sealed. Deduplicate by problem ID and source hash,"}
+{"type":"text","text":"across arms. Run every pinned existing case through the unchanged `style.parity`"}
+{"type":"text","text":"sandbox/harness and return oracle; require strict original observation parity,"}
+{"type":"text","text":"including argument mutations and aliases. Expected outputs stay outside the"}
+{"type":"text","text":"sandbox. Original R source hashes reuse their existing qualification."}
+{"type":"break"}
+{"type":"field","key":"Qualification is not optimizer feedback","space":" ","value":"a failed final rewrite is retained,"}
+{"type":"text","text":"fails the arm's readiness, and is not repaired or replaced. No automatic retry."}
+{"type":"text","text":"The private receipt retains diagnostics; public evidence reports counts/hashes"}
+{"type":"text","text":"only. Test, baseline-observation and population-manifest hashes are pinned in"}
+{"type":"text","text":"contract.json before launch. Only the 400 allowlisted cases/baselines are read;"}
+{"type":"text","text":"the manifest's other metadata does not authorize opening its sources or cases."}
+{"type":"break"}
+{"type":"text","text":"Four search workers; once they finish, four sandbox workers. No overlap between"}
+{"type":"field","key":"these phases. Launcher","space":" ","value":"PYTHONHASHSEED=0, 4 GiB process address-space ceiling,"}
+{"type":"text","text":"7,200-second overall cap. Sandbox limits remain 3 CPU seconds, 8 wall seconds,"}
+{"type":"text","text":"1 GiB memory per case batch, batch size 16, four workers. A global timeout or"}
+{"type":"text","text":"infrastructure failure is an incomplete/failed run, never an omitted denominator."}
+{"type":"break"}
+{"type":"text","text":"Seven synthetic checks and Python compilation/import precede launch. Reuse A's"}
+{"type":"text","text":"37 passing judge/lane checks because judge/lane code and limits are unchanged."}
+{"type":"text","text":"Publish this freeze, implementation and contract before asking Claude for review;"}
+{"type":"text","text":"launch after approval or PLAN's explicitly recorded review timeout."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Measurement, predictions and readiness"}
+{"type":"break"}
+{"type":"field","key":"Report both splits and all arms","space":" ","value":"coverage and qualification, total/median/p90/"}
+{"type":"text","text":"p95/worst selections and complete actions, <=32/96 counts, single-character"}
+{"type":"text","text":"fraction, category attributions, dictionary/packet/package bytes, header/padding,"}
+{"type":"text","text":"rewritten/unchanged counts, rewrite trials/moves, search trials/stops and wall"}
+{"type":"text","text":"time. Every successful encoded program adds one Finish; navigation/correction"}
+{"type":"text","text":"are zero. Runtime footprint remains unmeasured. Preserve paired ID-level changes."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"N1: searched controls reproduce both pinned validation totals exactly."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"N2: rename reduces validation actions by at least 1% at each width and improves"}
+{"type":"text","text":"  at least 50 of 100 programs at each width."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"N3: joint lowers validation actions at least 1% beyond rename at 256 entries."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"N4: all 2,400 selected programs encode/decode and qualify (reuse included),"}
+{"type":"text","text":"  and every arm's whole-solution audit is clean."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"N5: no arm meets all M1 cost indicators on validation."}
+{"type":"break"}
+{"type":"text","text":"For development readiness, require all 400 selected programs to qualify, all"}
+{"type":"text","text":"100 validation programs to decode, and clean whole-solution audit. Against the"}
+{"type":"text","text":"pinned same-width L-R baseline, require >=5% fewer validation actions, lower"}
+{"type":"text","text":"median and p90 actions, >=60 improved and <=25 worsened programs, nonincreasing"}
+{"type":"text","text":"single-character fraction, and package bytes <=105% of baseline. Rank ready arms"}
+{"type":"text","text":"by validation actions, then package bytes, then arm name. Report comparisons to"}
+{"type":"text","text":"searched control and rename separately. No aggregate improvement excuses a"}
+{"type":"text","text":"qualification failure. These thresholds do not alter M1."}
+{"type":"break"}
+{"type":"text","text":"Readiness permits only proposing a separately frozen confirmation. Opening any"}
+{"type":"text","text":"held-out set, publishing rewrites, BITS deployment, human studies or training"}
+{"type":"text","text":"remains at the owner's gate. No claim, catalog or ledger writes. All source,"}
+{"type":"text","text":"vocabulary, name mappings, candidate traces and sequences remain private."}
+{"type":"break"}
+{"type":"field","key":"Component","space":" ","value":"algorithm_solver literal research. Intent preserved; source-search"}
+{"type":"text","text":"policy changes, canonical representation and production boundaries do not."}

@@ -1,0 +1,44 @@
+{"type":"document","version":1,"sha256":"9005f1ca03d145e88274ff61e1007edc96a140318d9dbfd59f2e5f941ccda94b","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Relocatable open MIDAS source bundle"}
+{"type":"break"}
+{"type":"text","text":"The new `tools/midas_open_source_bundle_v1.py` packages the unchanged default"}
+{"type":"text","text":"incremental codec. It preserves the Gamma-relative source layout and LICENSE,"}
+{"type":"text","text":"including the forward `.cpp` included by the incremental translation unit."}
+{"type":"text","text":"The build-cache compiler dependency list supplies the C++ closure; the Python"}
+{"type":"text","text":"driver, its local helpers, this materializer and its ZIP writer are also included."}
+{"type":"text","text":"The optional reference backend is not promised by this bundle."}
+{"type":"break"}
+{"type":"text","text":"From the project directory, with a caller-owned cache and a new output path:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"bash"}
+{"type":"code","text":"python3 tools/midas_open_source_bundle_v1.py pack \\"}
+{"type":"code","text":"  --cache-dir /tmp/owned-midas-cache --output /tmp/midas-source.zip"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Retain the resulting `bundle_sha256` separately. Pass that exact digest to"}
+{"type":"text","text":"`verify --bundle ... --expected-sha256 ...` or"}
+{"type":"text","text":"`extract --bundle ... --expected-sha256 ... --output-dir NEW_DIRECTORY`."}
+{"type":"text","text":"Extraction verifies the digest, every member, canonical metadata, and bounded"}
+{"type":"text","text":"expanded size before publishing a new directory. Existing targets are refused,"}
+{"type":"text","text":"including empty directories and symlinks. No extracted code runs automatically."}
+{"type":"text","text":"The digest is an integrity binding, not a signature or authority to trust code."}
+{"type":"break"}
+{"type":"text","text":"The extracted project is `NEW_DIRECTORY/projects/enwiki9`. Its unchanged"}
+{"type":"text","text":"`tools/midas_open_codec_v1.py` supports build, inventory, encode and decode with"}
+{"type":"text","text":"the same explicit limits as the original driver. Build from that directory with"}
+{"type":"text","text":"a separate caller-owned cache. Cache keys include absolute paths and therefore"}
+{"type":"text","text":"change after relocation; a different key is not a probability mismatch."}
+{"type":"break"}
+{"type":"text","text":"Bundle entries have sorted names, fixed metadata and SHA-256/size records."}
+{"type":"text","text":"Bundle production reuses `tools/build_reproducible_source_zip.py`; byte identity"}
+{"type":"text","text":"is tested under the measured Python/zlib implementation. ZIP creation and"}
+{"type":"text","text":"extraction are capped at 512 files and 16 MiB compressed/expanded content."}
+{"type":"text","text":"Forced interruption can leave a private staging directory, never a sealed result."}
+{"type":"break"}
+{"type":"text","text":"This materializes and counts source bytes, not a complete submission package."}
+{"type":"text","text":"Compiler, system headers, Python, `prlimit`, `/usr/bin/ldd`, ELF runtime/loader, operating-system assumptions,"}
+{"type":"text","text":"license closure and accepted submission accounting remain external requirements."}
+{"type":"text","text":"Bundling Gamma LICENSE does not adjudicate every included source's provenance."}
+{"type":"text","text":"No trained assets, teacher state, corpus data or compression gain are implied."}
+{"type":"text","text":"Synthetic source reconstruction and codec replay do not qualify resources or"}
+{"type":"text","text":"award full-corpus objective credit. No scientific gate is queued or launched."}

@@ -1,0 +1,228 @@
+{"type":"document","version":1,"sha256":"5d0889dc26b61e9b33a168a97ed2d2a19ad81708332c554c0a6d0b243bd41c50","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"From prefill to a chemical surface and back to tokens"}
+{"type":"break"}
+{"type":"text","text":"**Can one patterned exposure and one image buy enough verified continuation"}
+{"type":"text","text":"tokens to beat a digital draft using the same prompt information?** This is a"}
+{"type":"text","text":"proposed test. Only the arithmetic at the two boundaries has been exercised."}
+{"type":"break"}
+{"type":"text","text":"This extends the [owner's challenge](INTENT.md#need) to language generation."}
+{"type":"text","text":"It leaves [the Ising and selection protocol](PROTOCOL.md) and [G3](G3.md)"}
+{"type":"text","text":"unchanged. The dimensions below are design choices. No material, timing,"}
+{"type":"text","text":"accuracy or cost has been qualified. No laboratory work is part of this plan."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"One round"}
+{"type":"break"}
+{"type":"columns","cells":[" Who "," Retained state "," Transfer "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "]}
+{"type":"row","cells":[" Target LLM "," Model, tokenizer, prompt, attention cache and sampling policy "," 32 bytes of quantized activations to the writer "]}
+{"type":"row","cells":[" Surface "," A fixed spatially coupled material with a known reset state "," One image reduced at the sensor to 130 bytes "]}
+{"type":"row","cells":[" Readout "," Frozen linear weights and a token numbering convention "," Up to four ordered draft IDs to the target "]}
+{"type":"row","cells":[" Target verifier "," Tentative cache rows and target decisions "," Only a verified prefix and the next target decision become output "]}
+{"type":"break"}
+{"type":"text","text":"Silicon processes the prompt once. Let `P` be the tokens already in the cache."}
+{"type":"text","text":"Take the last normalized hidden row `h(P)` immediately before the vocabulary"}
+{"type":"text","text":"projection. The target already knows its first greedy token `a` from this row."}
+{"type":"text","text":"Emit it. Keep it outside the cache until verification. Stop on a terminal"}
+{"type":"text","text":"token. The surface predicts what follows `a`, starting at generated position"}
+{"type":"text","text":"two. It receives neither future tokens nor target scores for those positions."}
+{"type":"break"}
+{"type":"text","text":"This first design is a **draft accelerator**. The target still holds the"}
+{"type":"text","text":"language model and verifies every block. A system that runs autonomously"}
+{"type":"text","text":"for hours would need a different workload or much larger useful blocks."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Write the prompt state"}
+{"type":"break"}
+{"type":"text","text":"Select 64 distinct hidden coordinates once using training data. Freeze indices"}
+{"type":"text","text":"`j[i]`, centers `m[i]` and positive spans `s[i]` with the target checkpoint."}
+{"type":"text","text":"For each coordinate independently, on the accelerator, compute"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"x[i] = clamp((h(P)[j[i]] - m[i]) / s[i], -1, 1)"}
+{"type":"code","text":"q[i] = 7 + round_to_nearest_even(7 * x[i])"}
+{"type":"code","text":"plus[i] = q[i] / 14"}
+{"type":"code","text":"minus[i] = (14 - q[i]) / 14"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Pack two 4-bit codes per byte, earlier address high. Code 15 is invalid."}
+{"type":"text","text":"A spatial light modulator projects the two complementary intensities onto"}
+{"type":"text","text":"adjacent regions of a light-responsive layer. Put pair i at row floor(i/8)"}
+{"type":"text","text":"and columns 2(i mod 8) and 2(i mod 8)+1. Both spots receive half drive for"}
+{"type":"text","text":"zero. For x = 0.5, the pair receives 11/14 and 3/14. Calibrate optical power"}
+{"type":"text","text":"per spot. Count clipped inputs and actual transfers, including any host copy."}
+{"type":"break"}
+{"type":"text","text":"The fixed writer touches one coordinate per pair. A dense prompt encoder,"}
+{"type":"text","text":"digital search for a good continuation, or an answer-dependent mask would"}
+{"type":"text","text":"change the comparison. Keep the cache on silicon. The activation vector is"}
+{"type":"text","text":"a lossy summary of its context."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What happens on the surface"}
+{"type":"break"}
+{"type":"text","text":"The hypothesis is a reversible change between two optical states. Light"}
+{"type":"text","text":"sets local conversion rates. Neighboring regions interact during a fixed"}
+{"type":"text","text":"write interval. Read the resulting spatial pattern after a fixed delay,"}
+{"type":"text","text":"before a common dark state erases it. No digital feedback occurs between"}
+{"type":"text","text":"write and read. Compare the transient with the steady state under maintained"}
+{"type":"text","text":"illumination separately. A simple candidate model for site p is"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"dz[p]/dt = k_on * I[p] * (1 - z[p]) - k_off * z[p]"}
+{"type":"code","text":"           + D / pitch^2 * sum_over_neighbors(z[n] - z[p])"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Here z is the local fraction in the colored state, I is normalized drive,"}
+{"type":"text","text":"the rates are per second and D is an effective lateral diffusivity. Use"}
+{"type":"text","text":"no-flux edges. This equation is an assumption for a possible medium with"}
+{"type":"text","text":"mobile states. A stationary film may have D near zero. Include an uncoupled"}
+{"type":"text","text":"control. Reject a proposed medium if it only copies the mask, washes the"}
+{"type":"text","text":"pattern out or cannot be reset repeatably at the required cost."}
+{"type":"break"}
+{"type":"text","text":"[Light-written transmittance memory](https://www.nature.com/articles/s43246-024-00553-w)"}
+{"type":"text","text":"and [chemical reservoir readout](https://www.nature.com/articles/s41586-024-07567-x)"}
+{"type":"text","text":"are separate precedents. Neither establishes this combined device or language"}
+{"type":"text","text":"prediction. Commodity materials, coupling, usable precision, probe disturbance,"}
+{"type":"text","text":"response time, aging, noise and reset remain open. The limestone example in"}
+{"type":"text","text":"Simulatte lacks this optical input and the trained readout."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Read the reaction"}
+{"type":"break"}
+{"type":"text","text":"Turn off the writing pattern. A separate uniform probe and a registered"}
+{"type":"text","text":"camera capture the whole field once. Reduce the frame to one 8-bit value"}
+{"type":"text","text":"per spot plus dark and clear references in the same exposure. This assumes"}
+{"type":"text","text":"sensor-side reduction. Charge the full frame if the host receives pixels."}
+{"type":"text","text":"For each region use its calibrated transmitted intensity S. The proposed"}
+{"type":"text","text":"forward model links that reading to the colored fraction at read time."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"optical_depth[p] = baseline[p] + contrast[p] * z[p]"}
+{"type":"code","text":"S[p] = round(dark + (clear - dark) * exp(-optical_depth[p]) + sensor_error[p])"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Baseline is the reference layer's optical depth at z = 0. Contrast is the"}
+{"type":"text","text":"change at z = 1. Both are dimensionless calibration parameters. Test whether"}
+{"type":"text","text":"the two-state model fits over the whole drive range. Reject saturated or"}
+{"type":"text","text":"unregistered frames. Convert a valid image back to features as follows."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"T = (S - dark) / (clear - dark)"}
+{"type":"code","text":"A = -ln(T)"}
+{"type":"code","text":"f[i] = A[plus] - A[minus] = ln((S[minus] - dark) / (S[plus] - dark))"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Require dark < S < clear. With dark 10, clear 210 and readings 60 and 110,"}
+{"type":"text","text":"the feature is ln(2). The signal represents a change in local optical depth."}
+{"type":"text","text":"A change in concentration, path length or scattering can cause similar"}
+{"type":"text","text":"values. Do not infer a unique chemical composition from it."}
+{"type":"break"}
+{"type":"text","text":"A second candidate could measure **local volume displacement** in addressed"}
+{"type":"text","text":"chambers. Keep the same spatial addresses and substitute calibrated height"}
+{"type":"text","text":"changes times known area. Density needs a known mass and volume per chamber."}
+{"type":"text","text":"Bulk volume or average density alone loses spatial identity. Two patterns"}
+{"type":"text","text":"with plus and minus exchanged have the same mean and opposite features."}
+{"type":"text","text":"Any added channel needs its own calibration, cost and ablation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Recover an ordered draft"}
+{"type":"break"}
+{"type":"text","text":"For a tokenizer with at most 262,144 contiguous IDs, write each ID as three"}
+{"type":"text","text":"base-64 digits, least significant first. Fit one linear classifier per"}
+{"type":"text","text":"position and digit. All twelve see the same 64 measured contrasts. There"}
+{"type":"text","text":"is no read between positions."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"d[position, place] = argmax_class (W[position, place, class] dot f + b[position, place, class])"}
+{"type":"code","text":"token[position] = d[position, 0] + 64*d[position, 1] + 4096*d[position, 2]"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Break ties toward the lowest class. For example, digits (1, 2, 1) yield ID"}
+{"type":"item","indent":"","marker":"4225.","space":" ","text":"Only the pinned tokenizer supplies meaning. Abstain on any invalid or"}
+{"type":"text","text":"forbidden ID. Truncate at the first stop or capacity limit. Four slots cost"}
+{"type":"text","text":"49,152 multiply-accumulates plus biases and comparisons. This is an explicit"}
+{"type":"text","text":"silicon cost. Independent digits can assemble an improbable token, and later"}
+{"type":"text","text":"slots can disagree with earlier ones. Score the **contiguous accepted prefix**."}
+{"type":"break"}
+{"type":"text","text":"For training, record each prefix's taps and use the frozen greedy target to"}
+{"type":"text","text":"produce the four labels after the anchor. Mask positions beyond termination."}
+{"type":"text","text":"Fit regularized multiclass cross-entropy on the paired observations and"}
+{"type":"text","text":"labels. Select taps, scaling, timing and abstention threshold on training and"}
+{"type":"text","text":"validation splits only. Freeze by model, tokenizer, material and sensor."}
+{"type":"text","text":"Evaluate on disjoint documents and actual rollout prefixes. Simulated and"}
+{"type":"text","text":"physical observations must have separate records. A model trained on synthetic"}
+{"type":"text","text":"images has no demonstrated transfer to a real surface."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Verify and continue"}
+{"type":"break"}
+{"type":"text","text":"Use Doppler's [greedy block verifier](https://github.com/clocksmith/doppler/blob/a39197964df17fdf01b7d8c9313c6c387d1e1cfa/src/inference/pipelines/text/generator/session/speculative-runtime.js)"}
+{"type":"text","text":"as the reference for supported configurations. It scores the pending anchor"}
+{"type":"text","text":"and the draft together. The following example uses synthetic IDs."}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"cache before    P"}
+{"type":"code","text":"already emitted a"}
+{"type":"code","text":"draft           4225   7    8    9"}
+{"type":"code","text":"verifier input  a      4225 7    8    9"}
+{"type":"code","text":"target choices  4225   7    42   --   --"}
+{"type":"code","text":"new output      4225   7    42"}
+{"type":"code","text":"cache after     P      a    4225 7"}
+{"type":"code","text":"next anchor     42"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Retain only the three consumed input rows. Roll back or replay any other"}
+{"type":"text","text":"state, including recurrent updates. Use the hidden row that predicted 42"}
+{"type":"text","text":"for the next write. Never use the final rejected row. On four matches emit"}
+{"type":"text","text":"the target's fifth decision as the next anchor. A stop or length limit takes"}
+{"type":"text","text":"priority. On abstention or timeout advance by ordinary target decoding."}
+{"type":"text","text":"Bind the write and response to a request ID, round, cache cursor, checkpoint,"}
+{"type":"text","text":"tokenizer, tap map, readout and calibration revision. Discard stale responses."}
+{"type":"break"}
+{"type":"text","text":"The current verifier materializes full float32 vocabulary rows. Five rows"}
+{"type":"text","text":"at vocabulary size V cost 20V bytes if copied to the host. At V = 131,072"}
+{"type":"text","text":"that is 2.5 MiB. A low-transfer implementation must select greedy IDs,"}
+{"type":"text","text":"compare the prefix and gather the next taps on the accelerator. Count"}
+{"type":"text","text":"synchronizations, bytes and cache replay separately. Those changes and"}
+{"type":"text","text":"the hardware bridge are unimplemented."}
+{"type":"break"}
+{"type":"text","text":"The 32-byte write and 130-byte return are payloads. If draft IDs return from a controller"}
+{"type":"text","text":"as four 32-bit integers, budget 16 more bytes. Count headers, calibration,"}
+{"type":"text","text":"host staging, reset checks and retries on each link actually crossed."}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"Sampling after the greedy test"}
+{"type":"break"}
+{"type":"text","text":"One conservative extension works even when the chemical proposal probability"}
+{"type":"text","text":"is unknown. Draw each target decision from the normal target sampler with"}
+{"type":"text","text":"randomness independent of the surface. Accept a draft ID only on equality,"}
+{"type":"text","text":"then emit the sampled target ID at the first mismatch. If all match, take"}
+{"type":"text","text":"the bonus draw. Each reached position has exactly the prefix used for its"}
+{"type":"text","text":"target distribution. Index random draws by committed output position and"}
+{"type":"text","text":"discard unused rows. Matching can be rare. This extension needs a new"}
+{"type":"text","text":"verifier since the cited path requires temperature zero."}
+{"type":"break"}
+{"type":"text","text":"The acceptance ratio in [speculative sampling](https://proceedings.mlr.press/v202/leviathan23a.html)"}
+{"type":"text","text":"needs the actual proposal law and residual correction. A classifier score"}
+{"type":"text","text":"on one noisy image cannot stand in for that law."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decide whether to continue"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Before simulating or buying anything, price the write, dwell, read, reset,"}
+{"type":"text","text":"   transfer, verification, replay, training and amortized equipment. With"}
+{"type":"text","text":"   matched output quality and mean L committed tokens per round, the necessary"}
+{"type":"text","text":"   serial latency condition is `T_round < L * T_baseline_per_token`. Even a"}
+{"type":"text","text":"   perfect four-slot draft commits at most five new tokens per round. The"}
+{"type":"text","text":"   already emitted anchor earns no second credit. If verification and reset"}
+{"type":"text","text":"   alone exhaust that budget, stop the serial latency claim before optimizing"}
+{"type":"text","text":"   the surface. For pipelined independent requests measure sustained"}
+{"type":"text","text":"   throughput and queueing."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Compare ordinary target decoding, Doppler lookup drafts, a strong digital"}
+{"type":"text","text":"   drafter and the identical readout trained on the 64 quantized inputs"}
+{"type":"text","text":"   directly. Also compare a digital approximation to the surface, a blank"}
+{"type":"text","text":"   surface, shuffled input pairings and zero coupling. Give each learned"}
+{"type":"text","text":"   control its own training fit and the same split. A win over a weak linear"}
+{"type":"text","text":"   baseline alone does not establish a physical advantage."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Require identical greedy output through cancellation, partial rejection,"}
+{"type":"text","text":"   stops and context limits. Report prefix lengths 0 through 4, abstentions,"}
+{"type":"text","text":"   useful tokens per read, bytes per token, latency distribution, energy and"}
+{"type":"text","text":"   total cost per verified token. Count failures. Follow the project's"}
+{"type":"text","text":"   [independence and freeze rules](INTENT.md#invariants) before claiming any win."}
+{"type":"break"}
+{"type":"text","text":"[Reference arithmetic](interface/surface.py) and [synthetic cases](interface/test_surface.py)"}
+{"type":"text","text":"cover packing, image contrasts, digit decoding and prefix settlement. Run"}
+{"type":"text","text":"`python3 run_checks.py`. They deliberately leave the material response between"}
+{"type":"text","text":"write and read unfilled. No model inference or physical performance is claimed."}

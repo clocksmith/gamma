@@ -1,0 +1,192 @@
+{"type":"document","version":1,"sha256":"036d22e656e26aed9bed543581d9b687e8cdd0c25bc60aabf6d3207f1c7e3717","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Residual Certificate Report"}
+{"type":"break"}
+{"type":"text","text":"> Superseded as an active target by `docs/target_revision_20260725.md`. Historical target arithmetic below is preserved."}
+{"type":"break"}
+{"type":"text","text":"This report tracks the certificate-first path toward the 10.95% target. It is"}
+{"type":"text","text":"not a leaderboard claim. It records whether a causal residual correction explains"}
+{"type":"text","text":"enough of `fx2`'s remaining log-loss to justify building a production candidate."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Target Ledger"}
+{"type":"break"}
+{"type":"text","text":"Current calibrated production path:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"S_baseline = 110,181,114"}
+{"type":"code","text":"S_target   = 109,500,000"}
+{"type":"code","text":"debt       =     681,114 bytes = 5,448,912 bits"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"A residual state machine clears the target only if:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"residual_gain_bits - added_code_bits >= 5,448,912"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Projected gain from a prefix is only a discovery signal. A constructive proof"}
+{"type":"text","text":"requires exact causal coverage of the scored stream or a conservative count-based"}
+{"type":"text","text":"certificate that covers the missing bits."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Tested Shape"}
+{"type":"break"}
+{"type":"text","text":"Residual rows are emitted by an `fx2-cmix` build compiled with"}
+{"type":"text","text":"`FX2_RESIDUAL_LOG=1`. For each encoded bit, the logger records the baseline"}
+{"type":"text","text":"probability and deterministic structural state derived from already observed"}
+{"type":"text","text":"history. `fx2_residual_apm_score.py` then applies a causal KT/APM correction:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"key = selected state tuple"}
+{"type":"code","text":"p_corrected = blend(p_fx2, p_KT(key))"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"The correction predicts from current counts, emits corrected log-loss, then"}
+{"type":"text","text":"updates with the realized bit. This avoids future leakage."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"64K Probe"}
+{"type":"break"}
+{"type":"text","text":"Probe label:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"residual_apm_64k_field_mode_full"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Initial key:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"p_bucket,bit_pos,field,mode"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Measured result:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"raw bytes requested       65,536"}
+{"type":"code","text":"residual rows scored     301,808 bits"}
+{"type":"code","text":"baseline loss            108,837.304688 bits"}
+{"type":"code","text":"corrected loss           108,811.566406 bits"}
+{"type":"code","text":"exact gain                    25.738281 bits"}
+{"type":"code","text":"projected 1G gain             85,280 bytes"}
+{"type":"code","text":"target debt                  681,114 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Verdict","space":" ","value":"positive signal, insufficient target coverage."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"64K Key Sweep"}
+{"type":"break"}
+{"type":"text","text":"The strongest completed sweep result was:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"key          p_bucket,bit_pos,mode,char_class"}
+{"type":"code","text":"blend_ppm    50000"}
+{"type":"code","text":"contexts     4444"}
+{"type":"code","text":"gain_bits    44.039"}
+{"type":"code","text":"projection   145,918 bytes at 1G"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Tied key:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"p_bucket,bit_pos,field,mode,char_class"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Verdict","space":" ","value":"stronger than the initial field/mode key, still below the 681,114-byte"}
+{"type":"text","text":"debt before code cost."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"64K Oracle Upper Bound"}
+{"type":"break"}
+{"type":"field","key":"The oracle scanner asks a different question","space":" ","value":"if a per-state calibration table"}
+{"type":"text","text":"were perfect after seeing the rows, is there enough residual bias in the state"}
+{"type":"text","text":"family to matter?"}
+{"type":"break"}
+{"type":"text","text":"Best raw oracle signal before table cost:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"key                p_bucket,bit_pos,mode,char_class"}
+{"type":"code","text":"contexts           4,444"}
+{"type":"code","text":"oracle gain        3,259.901 bits"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"With a 16-bit table-entry cost, this prefix is negative because the table is"}
+{"type":"text","text":"larger than the measured prefix gain. With zero table cost, this says the state"}
+{"type":"text","text":"family has theoretical calibration headroom, but the tested causal KT/APM"}
+{"type":"text","text":"coupling does not extract it."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Promotion Rule"}
+{"type":"break"}
+{"type":"text","text":"Promote this residual APM family only if a larger exact probe shows a material"}
+{"type":"text","text":"gain-slope increase and the projection approaches the target debt:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"projected_gain_bytes >= 681,114 + added_code_bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"If the 1M promotion probe remains below target scale, mark this exact coupling"}
+{"type":"text","text":"as `measured_negative` evidence and move to a different coupling, not a wider"}
+{"type":"text","text":"cross-product of the same weak state."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Active Promotion Probe"}
+{"type":"break"}
+{"type":"text","text":"The promotion probe used the best 64K key:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"label       residual_apm_1m_mode_charclass_b050"}
+{"type":"code","text":"limit       1,000,000"}
+{"type":"code","text":"key         p_bucket,bit_pos,mode,char_class"}
+{"type":"code","text":"blend_ppm   50000"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Measured result:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"raw bytes requested        1,000,000"}
+{"type":"code","text":"residual rows scored       4,805,936 bits"}
+{"type":"code","text":"compressed archive           175,614 bytes"}
+{"type":"code","text":"baseline loss            1,403,892.613281 bits"}
+{"type":"code","text":"corrected loss           1,403,613.664062 bits"}
+{"type":"code","text":"exact gain                     278.949219 bits"}
+{"type":"code","text":"projected 1G gain              58,043 bytes"}
+{"type":"code","text":"target debt                   681,114 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Exact shadow-coder sanity check:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"tool                 fx2_shadow_residual_coder.py"}
+{"type":"code","text":"encoded rows         4,805,936 bits"}
+{"type":"code","text":"baseline same-coder    175,577 bytes"}
+{"type":"code","text":"shadow coder           175,575 bytes"}
+{"type":"code","text":"saved bits                  13"}
+{"type":"code","text":"saved bytes                  2"}
+{"type":"code","text":"unique contexts          5,038"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Decision:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The gain slope weakened from the 64K sweep projection."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The exact same-coder delta is only 2 bytes on the 1M residual stream."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"This exact KT/APM residual coupling is not a 10.95 path."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Keep the residual logger and certificate tools."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Prune `p_bucket,bit_pos,*` KT/APM correction crosses from active search unless"}
+{"type":"text","text":"  a new correction rule changes the probability model, not merely the key width."}
+{"type":"break"}
+{"type":"text","text":"Next residual direction:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"Do not widen the same APM key."}
+{"type":"code","text":"Test a different coupling: calibrated SSE-style residual table, typed-anchor"}
+{"type":"code","text":"state inside fx2 update contexts, or a count-based structural certificate."}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Related Typed-Anchor Soft-State Prunes"}
+{"type":"break"}
+{"type":"text","text":"The narrow typed-anchor soft-SSE probes have already resolved at the 250K gate:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"fx2_typed_anchor_soft_field_sse_v1       archive 45,338"}
+{"type":"code","text":"fx2_typed_anchor_soft_mode_sse_v1        archive 45,338"}
+{"type":"code","text":"fx2_typed_anchor_soft_field_mode_sse_v1  archive 45,338"}
+{"type":"code","text":"promotion floor                          archive 45,331"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"All three are `measured_negative`. They should remain as historical evidence,"}
+{"type":"text","text":"but they should not be used as active parents unless the coupling changes from"}
+{"type":"text","text":"soft-SSE coordinate injection to a materially different update rule."}

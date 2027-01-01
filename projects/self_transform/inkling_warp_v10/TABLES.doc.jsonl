@@ -1,0 +1,71 @@
+{"type":"document","version":1,"sha256":"6c79e0f9984abb3b186e70f6112c3630e844069198cd11e7bbb887d07399a835","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Gate 1 · Decision results"}
+{"type":"break"}
+{"type":"text","text":"Each cell shows correct decisions out of 16, followed by complete contrast pairs out of eight. Each pair differs by a single flag and has opposite labels. The joint task requires both approvals."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Intake "," Appeal "," Release "," Intake and appeal "]}
+{"type":"alignment","cells":["---","---:","---:","---:","---:"]}
+{"type":"row","cells":[" Base "," 8/16 · 0/8 "," 8/16 · 0/8 "," 8/16 · 0/8 "," 8/16 · 0/8 "]}
+{"type":"row","cells":[" Four examples "," 8/16 · 0/8 "," 8/16 · 0/8 "," 10/16 · 2/8 "," 9/16 · 1/8 "]}
+{"type":"row","cells":[" Eight examples "," 9/16 · 1/8 "," 8/16 · 0/8 "," 9/16 · 2/8 "," 8/16 · 1/8 "]}
+{"type":"row","cells":[" Rank four "," 8/16 · 0/8 "," 8/16 · 0/8 "," 7/16 · 0/8 "," 10/16 · 2/8 "]}
+{"type":"row","cells":[" Execute rules "," 16/16 · 8/8 "," 16/16 · 8/8 "," 16/16 · 8/8 "," 16/16 · 8/8 "]}
+{"type":"break"}
+{"type":"columns","cells":[" Stream "," Base in range "," Both error types "," Rank four vs base (pp) "," vs best prompt (pp) "," Pass "]}
+{"type":"alignment","cells":["---","---","---","---:","---:","---"]}
+{"type":"row","cells":[" intake "," yes "," no "," +0.00 "," -6.25 "," no "]}
+{"type":"row","cells":[" appeal "," yes "," no "," +0.00 "," +0.00 "," no "]}
+{"type":"row","cells":[" release "," yes "," no "," -6.25 "," -18.75 "," no "]}
+{"type":"row","cells":[" intake+appeal "," yes "," no "," +12.50 "," +6.25 "," no "]}
+{"type":"break"}
+{"type":"text","text":"Stopped at Gate 1."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Where the adapter changed decisions"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"intake"}
+{"type":"break"}
+{"type":"text","text":"**Corrected** — none"}
+{"type":"break"}
+{"type":"text","text":"**Broken** — none"}
+{"type":"break"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"appeal"}
+{"type":"break"}
+{"type":"text","text":"**Corrected** — none"}
+{"type":"break"}
+{"type":"text","text":"**Broken** — none"}
+{"type":"break"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"release"}
+{"type":"break"}
+{"type":"text","text":"**Corrected** — none"}
+{"type":"break"}
+{"type":"text","text":"**Broken** — validation-release-1 (C D E F, gold YES)"}
+{"type":"break"}
+{"type":"break"}
+{"type":"heading","level":3,"space":" ","title":"intake+appeal"}
+{"type":"break"}
+{"type":"text","text":"**Corrected** — validation-intake+appeal-11 (A C F G H I J, gold NO), validation-intake+appeal-14 (A B D E I, gold NO)"}
+{"type":"break"}
+{"type":"text","text":"**Broken** — none"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Accounting"}
+{"type":"break"}
+{"type":"text","text":"Three full-batch Adam steps per single task. Each stream has eight fitting records. The joint adapter sums the two independently fitted updates. No joint record is used in training. Four or eight examples per policy appear in the corresponding ICL arm."}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Logical input tokens "," Distinct prefix nodes "," CPU seconds "]}
+{"type":"alignment","cells":["---","---:","---:","---:"]}
+{"type":"row","cells":[" Base "," 10,828 "," 1,031 "," 54.54 "]}
+{"type":"row","cells":[" Four examples "," 13,612 "," 1,205 "," 51.94 "]}
+{"type":"row","cells":[" Eight examples "," 16,140 "," 1,363 "," 59.10 "]}
+{"type":"row","cells":[" Rank four "," 10,828 "," 1,031 "," 46.93 "]}
+{"type":"break"}
+{"type":"text","text":"Elapsed time is a single, sequential packed CPU run. The runner shares prefixes among questions. It does not estimate interactive throughput or the cost of a resident cache. Adapter evaluation includes reading the factor files. It excludes optimization."}
+{"type":"break"}
+{"type":"columns","cells":[" Adapter "," Logistic loss entering steps 1 / 2 / 3 "," Training seconds "," FP32 factor bytes "]}
+{"type":"alignment","cells":["---","---","---:","---:"]}
+{"type":"row","cells":[" intake "," 1.2711 / 1.1270 / 0.9048 "," 56.89 "," 258,048 "]}
+{"type":"row","cells":[" appeal "," 2.3833 / 2.2443 / 1.9145 "," 49.86 "," 258,048 "]}
+{"type":"row","cells":[" release "," 1.4277 / 1.3072 / 0.9877 "," 48.97 "," 258,048 "]}
+{"type":"break"}
+{"type":"text","text":"Peak reported process RSS was 26.22 GiB including file-backed pages. Device serving memory, per-token decode cost and switch latency were outside this screen."}

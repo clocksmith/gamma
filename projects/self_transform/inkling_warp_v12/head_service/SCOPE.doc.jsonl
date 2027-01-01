@@ -1,0 +1,21 @@
+{"type":"document","version":1,"sha256":"d9aeba535c46f77d1caf9baf7a858fa4e24731364e99b337a6c5af36830621c4","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Fraction of request time inside the measured operations"}
+{"type":"break"}
+{"type":"text","text":"Imagine that the three timed projection bodies and all work outside generation take zero time. Keep the rest of generation unchanged. See the [assumptions](ACCOUNTING.md). The table gives the fraction of the measured window that would disappear in this calculation."}
+{"type":"break"}
+{"type":"columns","cells":[" Method "," Window "," Median % "," Maximum % "," Rounds reaching 5% "," Smallest shortfall (ms) "]}
+{"type":"alignment","cells":["---","---","---:","---:","---:","---:"]}
+{"type":"row","cells":[" M "," ready "," 0.675 "," 0.689 "," 0/8 "," 1858.02 "]}
+{"type":"row","cells":[" M "," bf16 "," 0.714 "," 0.732 "," 0/8 "," 1841.77 "]}
+{"type":"row","cells":[" M "," cold "," 1.108 "," 1.140 "," 0/8 "," 1669.89 "]}
+{"type":"row","cells":[" I "," ready "," 0.666 "," 0.687 "," 0/8 "," 1845.45 "]}
+{"type":"row","cells":[" I "," bf16 "," 0.705 "," 0.725 "," 0/8 "," 1829.99 "]}
+{"type":"row","cells":[" I "," cold "," 1.108 "," 1.146 "," 0/8 "," 1661.53 "]}
+{"type":"row","cells":[" F "," ready "," 0.627 "," 0.653 "," 0/8 "," 1846.64 "]}
+{"type":"row","cells":[" F "," bf16 "," 0.627 "," 0.653 "," 0/8 "," 1846.63 "]}
+{"type":"row","cells":[" F "," cold "," 0.668 "," 0.746 "," 0/8 "," 1808.71 "]}
+{"type":"row","cells":[" L "," ready "," 0.642 "," 0.658 "," 0/8 "," 1860.08 "]}
+{"type":"row","cells":[" L "," bf16 "," 0.642 "," 0.658 "," 0/8 "," 1860.08 "]}
+{"type":"row","cells":[" L "," cold "," 0.684 "," 0.758 "," 0/8 "," 1816.50 "]}
+{"type":"break"}
+{"type":"text","text":"M uses embedded recovery, I uses an index, and F and L use unmerged LoRA. Shortfall gives the additional time that would have to disappear elsewhere to reach 5%. See [individual rounds](scope.json) and [measured comparisons](TABLES.md). This secondary calculation was added after the first single-order replay."}

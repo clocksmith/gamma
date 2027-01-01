@@ -1,0 +1,89 @@
+{"type":"document","version":1,"sha256":"9530a860520efa206cd42c38717668e07a74a69ed0afe61dcf758a01c072a49e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"python-lexfrac-v1: fraction-aware w8 continuation and smaller-k w7 repair on the Python panel (board item 67, T4)"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Questions"}
+{"type":"break"}
+{"type":"text","text":"Item 65 (python-nonregress-v1, `5d88c9976`) carried the JS breadth-safe repair onto Python."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**w8.** It found real validation gain from item 31's anchor (935 → 929 actions, 4 better and 0 worse). It failed"}
+{"type":"text","text":"  the successor rule only because the single-character fraction rose from 56.91% to 57.39%."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**w7.** It did nothing: k = 32 freed every learned entry, and all 8 repairs hit the 120 s limit."}
+{"type":"break"}
+{"type":"text","text":"This stage asks two independent questions, proposed by codex as options (b) and (a) at LOG 04:23Z. The design is"}
+{"type":"text","text":"claude's."}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**w8.** Does item 51's lexicographic N-then-C objective, continued from item 65's w8 dictionary, keep the"}
+{"type":"text","text":"   selection gain while bringing the fraction back down? A matched flat control isolates the objective."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**w7.** With a smaller neighbourhood (k = 8), does the w7 repair find headroom, or was item 65's w7 null a real"}
+{"type":"text","text":"   absence of it?"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Inputs"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Population, partition, entry methods and anchors.** Item 34's public contract and item 65's, unchanged: 36 Python"}
+{"type":"text","text":"  problems, 27 fit and 9 consumed validation. The other 14, the final held-out 100 and the protected 66 stay closed."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Seeds.**"}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"w8 arms: item 65's sealed w8 dictionary (`4d80f02d…`), on the unchanged w8 item 31 sources."}
+{"type":"item","indent":"  ","marker":"-","space":" ","text":"w7 arm: the w7 item 31 anchor, which equals R."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Qualification.** Sources never change, so qualification is reused by exact source hash from item 31's receipts and"}
+{"type":"text","text":"  asserted for all 36."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Pre-freeze runs.** No search on the corpus. [test_python.py](test_python.py) passes 4 synthetic tests, including an"}
+{"type":"text","text":"  exhaustive check that the M·N + C model's optimum equals the brute-force lexicographic optimum under caps."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Arms (one core each, threads 1, warm, capped, canonical set-determined order, characters never freed)"}
+{"type":"break"}
+{"type":"columns","cells":[" Arm "," Seed "," k "," Objective and acceptance "]}
+{"type":"alignment","cells":[" --- "," --- "," ---: "," --- "]}
+{"type":"row","cells":[" w8lex "," item 65 w8 "," 48 "," Arcs cost M = 32,768 plus 1 if the word is a single character, so the solver minimises M·N + C. Accept a strict lexicographic decrease of (total canonical N, total canonical C). "]}
+{"type":"row","cells":[" w8flat "," item 65 w8 "," 48 "," Accept a strict decrease of total canonical N (matched control). "]}
+{"type":"row","cells":[" w7k8 "," w7 item 31 anchor "," 8 "," Accept a strict decrease of total canonical N. "]}
+{"type":"break"}
+{"type":"text","text":"Everything else is item 65's:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"item 26's direct-HiGHS model with one nonregression cap row per fit program;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"item 34's Python bans;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"a pool of 2–64 character strings shared by at least two fit programs, with candidates from the top 3,000 and 1,000"}
+{"type":"text","text":"  random strings;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"`random.Random(8)`, 120 s per repair and a 900 s LNS budget per arm."}
+{"type":"break"}
+{"type":"text","text":"Canonical N never exceeds the solver path's N, and is equal at optimality. Canonical C is taken from exact rescoring"}
+{"type":"text","text":"only. **Validation** opens only after each arm's seal, uses item 34's coverage-safe evaluation, and keeps all 9 IDs in"}
+{"type":"text","text":"every denominator."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Decision rules (frozen in evidence.py; actions unless labelled selections)"}
+{"type":"break"}
+{"type":"text","text":"Each arm is judged on its own width only, against **R** and against its **own-width item 31 anchor**. That anchor"}
+{"type":"text","text":"remains the Python decision reference, because item 65's w8 was not a successor. The thresholds are item 31's and"}
+{"type":"text","text":"item 65's, unchanged."}
+{"type":"break"}
+{"type":"text","text":"**Readiness against R.**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Full coverage, every program qualified, and no illegal entry."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"At least 5% fewer validation actions."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Strictly lower median and p90 actions."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"At least 6 programs better and at most 2 worse."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Single-character fraction no higher."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Package bytes at most 105%."}
+{"type":"break"}
+{"type":"text","text":"**Incremental against the anchor.**"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Strictly fewer actions."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Median, p90 and fraction no worse."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"At most 2 programs worse."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Package bytes at most 105%."}
+{"type":"break"}
+{"type":"text","text":"A **successor** passes both. The evidence also reports, descriptively:"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"each arm against its own search start (item 65 w8 for the w8 arms);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"w8lex against w8flat, as paired counts on fit and validation."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Predictions (None when the arms they need did not fully replay)"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Z1:** w8lex's validation single-character fraction is below w8flat's."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Z2:** w8lex's validation fraction is no higher than the w8 item 31 anchor's 56.91%."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Z3:** w8lex is a w8 successor of item 31. I put this at roughly even odds."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Z4:** w7k8 accepts at least 1 move."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"**Z5:** no arm is ready against R, because of the 5% bar."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Resources and rules"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Cores 8, 9 and 10, one process per arm, the launcher under `taskset -c 8-10`, and `OMP`, `OPENBLAS` and `MKL` threads"}
+{"type":"text","text":"  set to 1."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Each arm runs under `timeout --kill-after=10 1800` and an 8 GiB RLIMIT_AS. Optimized Python is refused."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A killed arm is a retained failure, and there are no restarts."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Cross-review by codex before launch. Nine validation programs are a small development sample, so a Python"}
+{"type":"text","text":"  successor does not touch the JS M1-GAP rows. No training, publication, protected opening, deployment, human study,"}
+{"type":"text","text":"  or ledger, claim or catalog write."}

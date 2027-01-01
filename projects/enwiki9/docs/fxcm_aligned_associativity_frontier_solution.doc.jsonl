@@ -1,0 +1,161 @@
+{"type":"document","version":1,"sha256":"c2bbcd46dcd355fc75fbd879531b1ddbce18c33efdfa93ad3c68817e3721256f","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"AF-1 Solution: The Aligned Associativity Frontier"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"1. Exact aligned sizes"}
+{"type":"break"}
+{"type":"text","text":"Direct substitution into"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"c(A)=32\\left\\lceil\\frac{9A+1}{32}\\right\\rceil"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"gives:"}
+{"type":"break"}
+{"type":"columns","cells":[" \\(A\\) "," \\(9A+1\\) "," \\(c(A)\\) "]}
+{"type":"alignment","cells":["---:","---:","---:"]}
+{"type":"row","cells":[" 1 "," 10 "," 32 "]}
+{"type":"row","cells":[" 2 "," 19 "," 32 "]}
+{"type":"row","cells":[" 3 "," 28 "," 32 "]}
+{"type":"row","cells":[" 4 "," 37 "," 64 "]}
+{"type":"row","cells":[" 5 "," 46 "," 64 "]}
+{"type":"row","cells":[" 6 "," 55 "," 64 "]}
+{"type":"row","cells":[" 7 "," 64 "," 64 "]}
+{"type":"row","cells":[" 8 "," 73 "," 96 "]}
+{"type":"row","cells":[" 9 "," 82 "," 96 "]}
+{"type":"row","cells":[" 10 "," 91 "," 96 "]}
+{"type":"row","cells":[" 11 "," 100 "," 128 "]}
+{"type":"row","cells":[" 12 "," 109 "," 128 "]}
+{"type":"row","cells":[" 13 "," 118 "," 128 "]}
+{"type":"row","cells":[" 14 "," 127 "," 128 "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"2. Complete Pareto frontier"}
+{"type":"break"}
+{"type":"text","text":"Within a fixed physical size, the largest associativity dominates every smaller"}
+{"type":"text","text":"one. Therefore:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"\\(A=3\\) dominates \\(A=1,2\\);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"\\(A=7\\) dominates \\(A=4,5,6\\);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"\\(A=10\\) dominates \\(A=8,9\\);"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"\\(A=14\\) dominates \\(A=11,12,13\\)."}
+{"type":"break"}
+{"type":"text","text":"The complete undominated set under the stated definition is therefore"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{\\{3,7,10,14\\}}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"No member of this set dominates another. Their memories are strictly"}
+{"type":"text","text":"increasing:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"32<64<96<128,"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"and their capacities are also strictly increasing:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"3<7<10<14."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Thus reducing memory between two frontier points necessarily reduces capacity,"}
+{"type":"text","text":"and increasing capacity necessarily increases memory."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"3. Ratios relative to fourteen ways"}
+{"type":"break"}
+{"type":"text","text":"Since \\(c(14)=128\\), the exact ratios are:"}
+{"type":"break"}
+{"type":"columns","cells":[" \\(A\\) "," memory ratio "," memory saving "," capacity ratio "]}
+{"type":"alignment","cells":["---:","---:","---:","---:"]}
+{"type":"row","cells":[" 14 "," \\(1\\) "," \\(0\\) "," \\(1\\) "]}
+{"type":"row","cells":[" 10 "," \\(3/4\\) "," \\(1/4\\) "," \\(5/7\\) "]}
+{"type":"row","cells":[" 7 "," \\(1/2\\) "," \\(1/2\\) "," \\(1/2\\) "]}
+{"type":"row","cells":[" 3 "," \\(1/4\\) "," \\(3/4\\) "," \\(3/14\\) "]}
+{"type":"break"}
+{"type":"field","key":"The alignment calculation has an important consequence","space":" ","value":"\\(A=12\\) is not a"}
+{"type":"text","text":"higher-capacity 112-byte alternative under the supplied representation."}
+{"type":"text","text":"Because \\(9(12)+1=109>96\\), it rounds to 128 bytes and is dominated by"}
+{"type":"text","text":"\\(A=14\\). Any claimed 112-byte twelve-way cell requires a different physical"}
+{"type":"text","text":"representation and a separate theorem."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"4. Exact budgeted allocation"}
+{"type":"break"}
+{"type":"text","text":"Let the tables be \\(i=1,\\ldots,n\\), and let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\mathcal A=\\{14,10,7,3\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Define the dynamic-programming value"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"D_i(r)="}
+{"type":"text","text":"\\min\\left\\{"}
+{"type":"text","text":"\\sum_{j=1}^{i}d_j(A_j):"}
+{"type":"text","text":"A_j\\in\\mathcal A,\\ "}
+{"type":"text","text":"\\sum_{j=1}^{i}B_jc(A_j)\\le r"}
+{"type":"text","text":"\\right\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Use \\(D_0(r)=0\\) for \\(r\\ge0\\), and \\(+\\infty\\) for an infeasible state. The"}
+{"type":"text","text":"recurrence is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\boxed{"}
+{"type":"text","text":"D_i(r)="}
+{"type":"text","text":"\\min_{\\substack{A\\in\\mathcal A\\\\B_ic(A)\\le r}}"}
+{"type":"text","text":"\\left[D_{i-1}(r-B_ic(A))+d_i(A)\\right]."}
+{"type":"text","text":"}"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"This is finite because there are \\(n(R+1)\\) states and at most four transitions"}
+{"type":"text","text":"per state. It uses at most"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"4n(R+1)"}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"candidate inspections. A sparse implementation may retain only reachable"}
+{"type":"text","text":"memory totals, but that does not change the optimum."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"5. Correctness"}
+{"type":"break"}
+{"type":"text","text":"The proof is by induction on \\(i\\). Every feasible allocation for the first"}
+{"type":"text","text":"\\(i\\) tables has a final choice \\(A_i=A\\); deleting that choice leaves a feasible"}
+{"type":"text","text":"allocation for the first \\(i-1\\) tables with budget \\(r-B_ic(A)\\). Conversely,"}
+{"type":"text","text":"appending any legal \\(A\\) to a feasible predecessor produces a feasible"}
+{"type":"text","text":"allocation for the first \\(i\\) tables. Taking the minimum over all final choices"}
+{"type":"text","text":"therefore considers every feasible allocation exactly through its final"}
+{"type":"text","text":"choice, proving the recurrence and global optimality."}
+{"type":"break"}
+{"type":"text","text":"Store with each finite state the selected predecessor. When objective values"}
+{"type":"text","text":"tie, compare their reconstructed associativity vectors under the frozen order"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"14\\prec10\\prec7\\prec3."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Selecting the first vector at every tie returns the lexicographically first"}
+{"type":"text","text":"global minimizer. Equivalently, one may store rank-preserving persistent"}
+{"type":"text","text":"backpointers and compare their finite ranks."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"6. Transfer boundary"}
+{"type":"break"}
+{"type":"text","text":"The theorem removes arbitrary associativity values and arbitrary memory"}
+{"type":"text","text":"allocation from the search. It guarantees the exact best allocation only after"}
+{"type":"text","text":"the penalty tables \\(d_i(A)\\) are supplied."}
+{"type":"break"}
+{"type":"text","text":"Those penalties cannot be inferred from alignment. Gamma must obtain them by"}
+{"type":"text","text":"native, causal, deterministic replay of each frozen option or by another exact"}
+{"type":"text","text":"factorization whose interaction assumptions are proved. The following remain"}
+{"type":"text","text":"mandatory:"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact archive bytes under the jointly selected allocation;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact package and source growth;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"exact reconstruction and deterministic second archive;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"decimal-10GB peak memory;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"official runtime eligibility;"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"distant and full-scope evidence where required."}
+{"type":"break"}
+{"type":"text","text":"Until those receipts exist, AF-1 is a mathematical candidate-family reduction"}
+{"type":"text","text":"with zero Hutter score credit."}
+{"type":"break"}

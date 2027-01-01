@@ -1,0 +1,46 @@
+{"type":"document","version":1,"sha256":"2a61dddad51bcac0cc187dd6707635e6d5ffbc61d64157d35431311386b95286","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"BQ-1: Clamped Binary Probability Quantization"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Status"}
+{"type":"break"}
+{"type":"text","text":"Independent finite analysis problem. Its transfer target is NNCP's binary range"}
+{"type":"text","text":"coder, whose pinned source uses"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"Q=2^{15}=32768."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Problem"}
+{"type":"break"}
+{"type":"text","text":"Let \\(Q\\ge3\\), \\(p\\in[0,1]\\), and define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"k(p)="}
+{"type":"text","text":"\\min\\left(Q-1,\\max\\left(1,\\left\\lfloor Qp+\\frac12\\right\\rfloor\\right)\\right),"}
+{"type":"text","text":"\\qquad"}
+{"type":"text","text":"q(p)=\\frac{k(p)}Q."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"For outcome \\(y\\in\\{0,1\\}\\), define binary log loss"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\ell(p,y)="}
+{"type":"text","text":"-y\\log_2p-(1-y)\\log_2(1-p)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Solve all clauses."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"Prove that \\(1\\le k(p)\\le Q-1\\)."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"Prove a global pointwise bound on the true-event probability ratio and"}
+{"type":"text","text":"   excess log loss."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"Give a sharper bound when the teacher's true-event probability is at least"}
+{"type":"text","text":"   \\(\\alpha>1/(2Q)\\)."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"Derive an expected Bernoulli KL bound under an interior-probability"}
+{"type":"text","text":"   condition."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"Combine probability quantization with an approximate binary logit."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"Derive a cumulative byte-margin condition for \\(N\\) coded bits."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"Specialize every exact constant to \\(Q=32768\\)."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"State the native-archive transfer boundary."}
+{"type":"break"}
+{"type":"text","text":"The rounding and tie rule are fixed and shared by encoder and decoder."}
+{"type":"break"}

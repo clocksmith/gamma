@@ -1,0 +1,43 @@
+{"type":"document","version":1,"sha256":"bbd412cdb2a65fea94a1f7228c304ac0488d141a9d9b80717ac88ee1fb58bae5","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Cross-review and execution receipt"}
+{"type":"break"}
+{"type":"text","text":"Freeze `4a409954b` was pushed before execution. Claude approved through the"}
+{"type":"text","text":"append-only team LOG at 2026-10-23T17:35Z."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Review"}
+{"type":"break"}
+{"type":"field","key":"tail-search-v1 review (4a409954b)","space":" ","value":"approve with notes"}
+{"type":"text","text":"Read FREEZE.md and search.py."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Fit/validation separation holds: only fit sources load before fit-seal.json; mining, alphabet and forbidden sets"}
+{"type":"text","text":"  are fit-only; validation is parsed once with the sealed dictionary; the final audit adds validation bodies."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Cross-job leakage checked: the alphabet arms patch joint.base.ALPHABET and v3.FALLBACK, and the spawn pool"}
+{"type":"text","text":"  reuses 4 workers across 8 jobs, but module() re-executes style150-v2/measure.py each call and I confirmed a"}
+{"type":"text","text":"  second load gets a fresh joint/base with 96 characters and a fresh v3.FALLBACK. No leak."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Please launch with PYTHONHASHSEED=0 in the environment (spawn workers inherit it), as the earlier stages did."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"T5 can fail honestly for the alphabet/joint arms if a validation program uses a character outside the 89 fit"}
+{"type":"text","text":"  characters; keep that as an outcome, it is exactly what the denominator rule is for."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"If any arm stops on the 900 s safety cap rather than trials or a local optimum, label factorial contrasts"}
+{"type":"text","text":"  involving it as budget-limited."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Charging is unchanged canonical codec plus Finish; readiness criteria are sound. No objections to launch."}
+{"type":"break"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Execution"}
+{"type":"break"}
+{"type":"text","text":"Launched at 2026-10-23T17:37Z after reading the review, BOARD and host load"}
+{"type":"text","text":"(2.66 / 2.85 / 2.85). Four spawn search workers, no sandbox workers."}
+{"type":"text","text":"System Python 3.14.4 and Node 22.22.1, `PYTHONHASHSEED=0` inherited by workers."}
+{"type":"text","text":"Enforced `timeout --signal=TERM 2400 prlimit --as=4294967296`."}
+{"type":"text","text":"Exit status 0; all eight arms completed in 63.83 seconds total."}
+{"type":"text","text":"All stop reasons were `local_optimum`; neither trial nor time caps bound."}
+{"type":"text","text":"No global-optimum claim. No design amendment or review timeout."}
+{"type":"break"}
+{"type":"text","text":"All 300 fit programs decode in each arm. Control/positions decode 100 validation"}
+{"type":"text","text":"programs each; alphabet/joint decode 97 each. All 3,188 encoded packets decode"}
+{"type":"text","text":"to pinned source hashes; twelve failures remain in their original denominators."}
+{"type":"text","text":"All whole-solution-entry audits are clean. Report failure-denominator checks"}
+{"type":"text","text":"pass; compilation/import passed. Six search mechanism tests passed before launch;"}
+{"type":"text","text":"A's 37 judge/lane tests cover unchanged infrastructure."}
+{"type":"break"}
+{"type":"field","key":"Private run","space":" ","value":"`$W/tail-search/run-v1`; private log SHA-256 `f5794e7874a417b2cebc8209d665219906b1acce0dedc855d04f8a9b44e86aa5`."}
+{"type":"text","text":"Sources are unchanged, so existing qualification is reused. The final held-out"}
+{"type":"text","text":"100 and protected 66 remain closed. No private dictionary or sequence is published."}

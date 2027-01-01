@@ -1,0 +1,148 @@
+{"type":"document","version":1,"sha256":"03ac9598b8aeb64285758edc6505e584dfc3e9e8448b7d18e2e11a2cc8db135c","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"closure-holdout-v1 scorer log"}
+{"type":"break"}
+{"type":"text","text":"Scorer run for step 2 of \"Order of work\" in [PREREGISTRATION.md](PREREGISTRATION.md). The scorer is a separate"}
+{"type":"text","text":"agent session from the builder (same machine and model family). No committed script, rule or frozen file was"}
+{"type":"text","text":"edited. Each script was run once, with the parameters below."}
+{"type":"break"}
+{"type":"field","key":"Placeholders","space":" ","value":"`REPO` is the gamma checkout, `EXP` is `REPO/projects/algorithm_solver/literals/closure-holdout-v1`,"}
+{"type":"text","text":"`W` is a new temporary work directory outside the repository. `W` (downloaded parquet and tarballs) was deleted"}
+{"type":"text","text":"after scoring and before the commit."}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Run start: 2026-11-26T21:03:31Z"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Run end (scoring finished, `W` deleted): 2026-11-26T21:13:27Z"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Tools"}
+{"type":"break"}
+{"type":"columns","cells":[" Tool "," Version "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" `python3` "," Python 3.14.2 "]}
+{"type":"row","cells":[" `REPO/.venv/bin/python` "," Python 3.14.2 "]}
+{"type":"row","cells":[" pyarrow (venv) "," 23.0.0 "]}
+{"type":"row","cells":[" `shasum` "," 6.02 "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Step 1: freeze check"}
+{"type":"break"}
+{"type":"text","text":"Commands, from `REPO`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"git fetch origin main"}
+{"type":"code","text":"git rev-parse origin/main HEAD"}
+{"type":"code","text":"git merge-base --is-ancestor 96423fc63 origin/main"}
+{"type":"code","text":"git diff --stat 96423fc63 -- projects/algorithm_solver/literals/closure-holdout-v1"}
+{"type":"code","text":"shasum -a 256 frozen/dictionaries.json          (from EXP)"}
+{"type":"code","text":"grep -n \"^DICTIONARIES_SHA256\" score.py         (from EXP)"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Output:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"From github.com:clocksmith/gamma"}
+{"type":"code","text":" * branch                main       -> FETCH_HEAD"}
+{"type":"code","text":"fetch exit 0"}
+{"type":"code","text":"96423fc635c135326c653990cb08e6e8b44aad7b"}
+{"type":"code","text":"96423fc635c135326c653990cb08e6e8b44aad7b"}
+{"type":"code","text":"ancestor exit 0"}
+{"type":"code","text":"diff exit 0"}
+{"type":"code","text":"4f2d4410f6e6a841fbd01783ec9a0f03498f40f356d9f2996642debe0ba543b7  frozen/dictionaries.json"}
+{"type":"code","text":"31:DICTIONARIES_SHA256 = '4f2d4410f6e6a841fbd01783ec9a0f03498f40f356d9f2996642debe0ba543b7'  # frozen dictionaries; checked before scoring"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Result","space":" ","value":"`origin/main` and local `HEAD` were both 96423fc635c1; 96423fc63 is an ancestor of `origin/main`; the diff"}
+{"type":"text","text":"of the experiment folder against 96423fc63 was empty and the working tree was clean. SHA-256 of"}
+{"type":"text","text":"`frozen/dictionaries.json`: `4f2d4410f6e6a841fbd01783ec9a0f03498f40f356d9f2996642debe0ba543b7`, equal to the"}
+{"type":"text","text":"preregistered value and to `DICTIONARIES_SHA256` in `score.py`. All checks passed."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Step 2: select fresh2"}
+{"type":"break"}
+{"type":"text","text":"Command, from `EXP`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"REPO/.venv/bin/python -I select_fresh2.py --work W"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Start: 2026-11-26T21:03:59Z"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"End: 2026-11-26T21:11:58Z"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exit status: 0"}
+{"type":"break"}
+{"type":"text","text":"Complete console output (stdout and stderr):"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"python shard 0 read, 890 buffered problems"}
+{"type":"code","text":"python shard 1 read, 1090 buffered problems"}
+{"type":"code","text":"python shard 2 read, 1370 buffered problems"}
+{"type":"code","text":"python shard 3 read, 1757 buffered problems"}
+{"type":"code","text":"primary, secondary and fresh ranks reproduce"}
+{"type":"code","text":"fresh2: 200 problems, 400 files, 243510 bytes, ranks 601..811, skipped 11"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Downloaded into `W`: `JavaScript_train-00000-of-00001.parquet` (26,977,202 bytes) and"}
+{"type":"text","text":"`Python_train-0000{0,1,2,3}-of-00004.parquet` (150,191,423; 152,111,649; 149,199,300; 116,189,318 bytes)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Step 3: select projects"}
+{"type":"break"}
+{"type":"text","text":"Command, from `EXP`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"python3 -I select_projects.py --work W"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Start: 2026-11-26T21:12:08Z"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"End: 2026-11-26T21:12:13Z"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exit status: 0"}
+{"type":"break"}
+{"type":"text","text":"Complete console output (stdout and stderr):"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"project-python: TheAlgorithms/Python at 30507bbe4139, 1045 eligible, 200 kept, 382385 bytes"}
+{"type":"code","text":"project-javascript: ramda/ramda at 980b3bf7712a, 660 eligible, 200 kept, 203300 bytes"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"text","text":"Downloaded into `W`: `TheAlgorithms__Python-30507bbe4139.tar.gz` (8,457,964 bytes) and"}
+{"type":"text","text":"`ramda__ramda-980b3bf7712a.tar.gz` (473,296 bytes). Each language took the first candidate tried; no files were"}
+{"type":"text","text":"dropped as duplicates (see `sets/project-*.json`)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Step 4: score"}
+{"type":"break"}
+{"type":"text","text":"Command, from `EXP`:"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"python3 -I score.py --out out"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Start: 2026-11-26T21:12:18Z"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"End: 2026-11-26T21:13:05Z"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Exit status: 0"}
+{"type":"break"}
+{"type":"text","text":"Complete console output (stdout and stderr):"}
+{"type":"break"}
+{"type":"startCode","indent":"","marker":"```","language":"text"}
+{"type":"code","text":"train: K4096 closed vs token +24.87%, closed vs bpe -2.61%; K256 closed vs token +14.57%, closed vs bpe -0.44%"}
+{"type":"code","text":"dev: K4096 closed vs token -7.38%, closed vs bpe -1.45%; K256 closed vs token +13.08%, closed vs bpe -0.34%"}
+{"type":"code","text":"fresh: K4096 closed vs token -8.32%, closed vs bpe -1.22%; K256 closed vs token +13.65%, closed vs bpe -0.38%"}
+{"type":"code","text":"project: K4096 closed vs token -17.48%, closed vs bpe -1.09%; K256 closed vs token -5.35%, closed vs bpe -0.50%"}
+{"type":"code","text":"fresh2: K4096 closed vs token -8.47%, closed vs bpe -1.24%; K256 closed vs token +13.36%, closed vs bpe -0.39%"}
+{"type":"code","text":"project-python: K4096 closed vs token -18.29%, closed vs bpe -0.85%; K256 closed vs token -5.95%, closed vs bpe +0.92%"}
+{"type":"code","text":"project-javascript: K4096 closed vs token -17.28%, closed vs bpe -1.36%; K256 closed vs token -4.74%, closed vs bpe +0.52%"}
+{"type":"code","text":"rules: {\"S\": true, \"O\": true, \"P\": true, \"F\": true, \"G\": true, \"J-python\": true, \"J-javascript\": true}"}
+{"type":"endCode","marker":"```"}
+{"type":"break"}
+{"type":"field","key":"Outputs","space":" ","value":"`out/results.json`, `out/per-file.csv`."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Rule outcomes as printed by score.py"}
+{"type":"break"}
+{"type":"columns","cells":[" Rule "," Outcome "]}
+{"type":"alignment","cells":[" --- "," --- "]}
+{"type":"row","cells":[" S "," true "]}
+{"type":"row","cells":[" O "," true "]}
+{"type":"row","cells":[" P "," true "]}
+{"type":"row","cells":[" F "," true "]}
+{"type":"row","cells":[" G "," true "]}
+{"type":"row","cells":[" J-python "," true "]}
+{"type":"row","cells":[" J-javascript "," true "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Files added by this run"}
+{"type":"break"}
+{"type":"text","text":"`sets/fresh2.json`, `sets/project-python.json`, `sets/project-javascript.json`, `corpus/codenet-fresh2/`,"}
+{"type":"text","text":"`corpus/project-python/`, `corpus/project-javascript/`, `out/results.json`, `out/per-file.csv`, this log and"}
+{"type":"text","text":"`NOTICE`."}

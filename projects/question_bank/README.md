@@ -1,7 +1,7 @@
 # Interview question-bank intake
 
 Hack2Hire problems, company reports, public descriptions, source categories and
-LeetCode relationships in Gamma. [Browse the complete report](hack2hire/REPORT.md).
+LeetCode relationships in Gamma. [Browse the complete report](hack2hire/REPORT.doc.jsonl).
 
 The 2026-10-28 listing contains **827 groups / 1,048 entries and variants**:
 
@@ -16,7 +16,7 @@ The 2026-10-28 listing contains **827 groups / 1,048 entries and variants**:
 Databricks has 15 coding groups / 20 variants, 10 system-design groups and one
 ML-design group. The website sidebar uses variant totals for coding and SQL.
 Company associations are Hack2Hire reports, not independently verified employer
-statements. [The report](hack2hire/REPORT.md) lists every company and problem;
+statements. [The report](hack2hire/REPORT.doc.jsonl) lists every company and problem;
 its acquisition section records current description coverage.
 
 ## Find problems

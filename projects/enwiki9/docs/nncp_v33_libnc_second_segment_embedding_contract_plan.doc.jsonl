@@ -1,0 +1,22 @@
+{"type":"document","version":1,"sha256":"327fc2f44d93999f64691d8389f7d79d1576cbcca55bc366a84c9a08b47da33e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NNCP v3.3 LibNC second-segment embedding contract"}
+{"type":"break"}
+{"type":"field","key":"Candidate","space":" ","value":"`nncp_v33_libnc_second_segment_embedding_contract_v1`"}
+{"type":"break"}
+{"type":"text","text":"The nonzero-memory attention trajectory first differs at `a_embed`, before any"}
+{"type":"text","text":"attention arithmetic. Add one observation-only scalar at state zero after the"}
+{"type":"text","text":"source slices and reshapes its decoder input. Compare that symbol with the"}
+{"type":"text","text":"assumed preceding truth symbol, then index the exact source post-update-one"}
+{"type":"text","text":"embedding with the observed value and replay the existing attention trajectory."}
+{"type":"break"}
+{"type":"text","text":"Require two byte-identical executions, unchanged parent archive, teacher trace,"}
+{"type":"text","text":"post-update states, and all pre-existing internal observations. The observed"}
+{"type":"text","text":"symbol must be an exact integer in `[0,255]`. If using it restores `a_embed`,"}
+{"type":"text","text":"localize the missing contract to input scheduling. If it equals the assumed"}
+{"type":"text","text":"symbol but `a_embed` remains divergent, localize to live-versus-exported"}
+{"type":"text","text":"embedding state. Any other result is an infrastructure failure."}
+{"type":"break"}
+{"type":"text","text":"Only the localized contract may be changed next. Do not sweep parameters,"}
+{"type":"text","text":"widths, memory lengths, tolerances, optimizers, or populations. This diagnostic"}
+{"type":"text","text":"has zero score and forecast credit; the forecast stays `109,389,323` bytes and"}
+{"type":"text","text":"the verified full-1G score remains unknown."}

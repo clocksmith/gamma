@@ -65,7 +65,7 @@ No globally optimal vocabulary, unfamiliar-family success or human usability cla
 
 ## Evidence and reproduction
 
-- [Initial contract](CONTRACT.md), [ASCII continuation](ASCII-CONTINUATION.md).
+- [Initial contract](CONTRACT.doc.jsonl), [ASCII continuation](ASCII-CONTINUATION.doc.jsonl).
 - [Initial source-free results](results.json), [continuation results](ascii-results.json).
 - [Matched comparisons](comparison.json), [initial replay](verification.json), [ASCII replay](ascii-verification.json).
 - `test_core.py` and `test_verify.py`: 15 focused tests, including brute-force short

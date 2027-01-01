@@ -4,7 +4,7 @@ Goal v2:2a/2b, Track A development optimization. Frozen **2026-10-21 22:49 EDT**
 at parent `8e9593c3f` before any arm ran. [contract.json](contract.json) pins every
 input by SHA-256 and states each rule below; this page summarizes it. The design was
 committed at `492ff3c6c` before any arm ran; the [outcome](#outcome-2026-10-21) below
-was added afterwards. Generated tables are in [RESULTS.md](RESULTS.md).
+was added afterwards. Generated tables are in [RESULTS.md](RESULTS.doc.jsonl).
 
 ## Question
 
@@ -80,7 +80,7 @@ limit, so results are fixed by the trial caps. Every one of the 18 arms covers *
 programs, each packet verified against its qualified hash by the canonical codec. The
 unchanged scale-v2 control reproduced all four stored results with identical
 dictionaries (canonical 16,932 / 7,866; compact 10,155 / 6,413 selections).
-[RESULTS.md](RESULTS.md) has every metric; [results.json](results.json) adds per-tag and
+[RESULTS.md](RESULTS.doc.jsonl) has every metric; [results.json](results.json) adds per-tag and
 primary-tag breakdowns, peak memory and inherited joint search costs;
 [preparation.json](preparation.json) records preparation costs.
 

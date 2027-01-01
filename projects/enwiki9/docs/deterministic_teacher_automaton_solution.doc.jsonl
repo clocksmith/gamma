@@ -1,0 +1,93 @@
+{"type":"document","version":1,"sha256":"3629dca195353c8c1735a0321f5476f4c1b7b55da6503857d7723dfc46b774bd","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"DTA-1 Constructive Solution"}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Transition closure"}
+{"type":"break"}
+{"type":"text","text":"For each pair \\((q,a)\\), let"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"n_{q,a,j}"}
+{"type":"text","text":"=\\#\\{t:z_t=q,\\ x_t=a,\\ z_{t+1}=j\\}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"The total disagreement count is a sum of independent cell costs:"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"\\sum_{q,a}"}
+{"type":"text","text":"\\left("}
+{"type":"text","text":"\\sum_j n_{q,a,j}-n_{q,a,\\delta(q,a)}"}
+{"type":"text","text":"\\right)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Each cell is therefore minimized by selecting a state \\(j\\) of maximum"}
+{"type":"text","text":"count. Choosing the smallest such \\(j\\) makes the table canonical."}
+{"type":"text","text":"An unobserved cell uses the self-loop \\(q\\)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Closed-loop outputs"}
+{"type":"break"}
+{"type":"text","text":"Starting from the fixed initial state, run \\(\\delta\\) over the training"}
+{"type":"text","text":"symbols to obtain decoder-visible states \\(q_t\\). For one state \\(q\\),"}
+{"type":"text","text":"define"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"R_q(a)=\\sum_{t:q_t=q}r_t(a)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Writing \\(W_q=\\sum_aR_q(a)\\) and"}
+{"type":"text","text":"\\(\\bar R_q=R_q/W_q\\), the cross entropy satisfies"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"-\\sum_aR_q(a)\\log p(a)"}
+{"type":"text","text":"=W_qH(\\bar R_q)+W_qD_{\\rm KL}(\\bar R_q\\Vert p)."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Thus the unique real-valued optimum is the teacher centroid"}
+{"type":"text","text":"\\(\\bar R_q\\). A state absent from the closed-loop path uses the global"}
+{"type":"text","text":"training centroid."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Exact integer outputs"}
+{"type":"break"}
+{"type":"text","text":"After assigning one count to every symbol, the gain from assigning the"}
+{"type":"text","text":"next count to symbol \\(a\\) is"}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"R_q(a)\\log\\frac{k_a+1}{k_a}."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"These marginal gains decrease as \\(k_a\\) grows. Selecting the largest"}
+{"type":"text","text":"available gain at each step chooses the maximum-weight prefix-closed"}
+{"type":"text","text":"set of \\(M-V\\) increments. An exchange argument replaces any selected"}
+{"type":"text","text":"smaller gain by an available larger gain without violating prefix"}
+{"type":"text","text":"closure. The greedy table is therefore globally optimal. Symbol order"}
+{"type":"text","text":"breaks ties canonically."}
+{"type":"break"}
+{"type":"text","text":"The hard control replaces \\(r_t(a)\\) with"}
+{"type":"text","text":"\\(\\mathbf 1[x_t=a]\\) while retaining every other object."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Causality and roundtrip"}
+{"type":"break"}
+{"type":"text","text":"Before the first coded symbol, encoder and decoder use the same shipped"}
+{"type":"text","text":"state. Assume their states and decoded prefixes agree before symbol"}
+{"type":"text","text":"\\(t\\). They select the same integer output table and therefore perform"}
+{"type":"text","text":"inverse updates on the same arithmetic interval. The decoder recovers"}
+{"type":"text","text":"\\(x_t\\). Both then apply the same table lookup"}
+{"type":"text","text":"\\(\\delta(q_t,x_t)\\), so their next states agree. Induction proves exact"}
+{"type":"text","text":"state agreement and reconstruction for the whole stream."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Accounting boundary"}
+{"type":"break"}
+{"type":"text","text":"Serialize \\(K,V,M\\), the initial state, the complete \\(K\\times V\\)"}
+{"type":"text","text":"transition table, and all \\(K\\) integer output tables in fixed order."}
+{"type":"text","text":"The archive contains the decoded length, any conservative seed state,"}
+{"type":"text","text":"and the finalized arithmetic payload."}
+{"type":"break"}
+{"type":"text","text":"\\["}
+{"type":"text","text":"S_{\\rm student}"}
+{"type":"text","text":"=|{\\rm compressed\\ model}|+|{\\rm framing}|+|{\\rm payload}|."}
+{"type":"text","text":"\\]"}
+{"type":"break"}
+{"type":"text","text":"Teacher labels, clustering loss, teacher ideal bits, and unshipped"}
+{"type":"text","text":"probabilities receive zero score credit. A Hutter result additionally"}
+{"type":"text","text":"requires a native full-corpus program, exact package accounting,"}
+{"type":"text","text":"determinism, reconstruction, runtime, and memory qualification."}
+{"type":"break"}

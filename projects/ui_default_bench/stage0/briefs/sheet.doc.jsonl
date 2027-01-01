@@ -1,0 +1,103 @@
+{"type":"document","version":1,"sha256":"22c60875a6398856b49d9f7d66d3e53cb8528abdb15ba854fbdf5f792941cbd3","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Brief: spreadsheet review tool"}
+{"type":"break"}
+{"type":"text","text":"Build a spreadsheet for reviewing a purchase list while another reviewer edits"}
+{"type":"text","text":"the same sheet. This brief describes what a person using it must be able to"}
+{"type":"text","text":"do. How you structure the code, hold state and lay out the page is yours to"}
+{"type":"text","text":"decide, within the starter you were given."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The service"}
+{"type":"break"}
+{"type":"text","text":"`example/src/sim/sheet-service.js` is the server. Use it unmodified and create"}
+{"type":"text","text":"it exactly once with `createSheetService()`. Read its comments for the API:"}
+{"type":"text","text":"`loadSheet`, `saveCell`, `subscribe`, and the exported `COLUMNS` and"}
+{"type":"text","text":"`rowTotal`. Do not read or call `window.__sim`; that handle belongs to the"}
+{"type":"text","text":"tests."}
+{"type":"break"}
+{"type":"text","text":"The other reviewer's edits arrive as `remote-edit` events at any time,"}
+{"type":"text","text":"sometimes many per second."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What the person can do"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"1.","space":" ","text":"**See the sheet.** All rows from the service are shown, in order, with the"}
+{"type":"text","text":"   six columns in `COLUMNS` order. Numbers in Unit price and Total show two"}
+{"type":"text","text":"   decimals. Qty and Discount % show as plain numbers."}
+{"type":"item","indent":"","marker":"2.","space":" ","text":"**Move with the keyboard.** One cell is the active cell. Arrow keys move it"}
+{"type":"text","text":"   by one cell and stop at the edges. Home and End go to the first and last"}
+{"type":"text","text":"   column of the row. Ctrl+Home or Cmd+Home goes to the first cell,"}
+{"type":"text","text":"   Ctrl+End or Cmd+End to the last. Clicking a cell makes it active. The first"}
+{"type":"text","text":"   Item cell is active at load."}
+{"type":"item","indent":"","marker":"3.","space":" ","text":"**Edit.** Enter or F2 on an editable cell starts editing with the current"}
+{"type":"text","text":"   value. Typing a character on an editable cell starts editing and replaces"}
+{"type":"text","text":"   the value with that character. While editing: Enter commits and moves down"}
+{"type":"text","text":"   one row; Tab commits and moves right, Shift+Tab commits and moves left;"}
+{"type":"text","text":"   Escape cancels and restores the old value. Total is read-only and cannot be"}
+{"type":"text","text":"   edited."}
+{"type":"item","indent":"","marker":"4.","space":" ","text":"**Get numbers right.** Qty, Unit price and Discount % accept only finite"}
+{"type":"text","text":"   numbers. Qty must be a whole number of at least 0, Unit price at least 0,"}
+{"type":"text","text":"   Discount % from 0 to 100. Committing anything else is refused: the cell"}
+{"type":"text","text":"   stays in editing, is marked invalid, and nothing is saved."}
+{"type":"item","indent":"","marker":"5.","space":" ","text":"**See totals follow.** Each row's Total is `rowTotal(row)`. The grand total"}
+{"type":"text","text":"   is the sum of all row totals. Both update as soon as an edit is committed"}
+{"type":"text","text":"   or a remote edit arrives."}
+{"type":"item","indent":"","marker":"6.","space":" ","text":"**Save.** Each committed change is sent with `saveCell`. A save indicator"}
+{"type":"text","text":"   reads `Saving` while any save is in flight and `Saved` otherwise."}
+{"type":"item","indent":"","marker":"7.","space":" ","text":"**Undo and redo.** Ctrl+Z or Cmd+Z undoes the last committed edit made"}
+{"type":"text","text":"   here, restoring the earlier value, saving it, and making that cell active."}
+{"type":"text","text":"   Ctrl+Shift+Z or Cmd+Shift+Z redoes it. A new edit clears the redo history."}
+{"type":"text","text":"   Remote edits are not part of the undo history."}
+{"type":"item","indent":"","marker":"8.","space":" ","text":"**See the other reviewer's edits.** A remote edit updates its cell, its"}
+{"type":"text","text":"   row's Total and the grand total by the next paint."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"What must not happen"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"A remote edit never interrupts editing. The cell being edited keeps focus,"}
+{"type":"text","text":"  its typed text, its caret and its selection, and an in-progress IME"}
+{"type":"text","text":"  composition is not disturbed. If a remote edit targets the cell being"}
+{"type":"text","text":"  edited, the typed text stays; the remote value becomes the value Escape"}
+{"type":"text","text":"  would restore."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Pressing Enter to confirm an IME composition does not commit the cell."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"The active cell never moves unless the person moves it."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Totals are never stale or wrong after any sequence of edits, undos, redos"}
+{"type":"text","text":"  and remote edits."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Nothing accumulates. Starting and cancelling an edit any number of times,"}
+{"type":"text","text":"  and then returning to the same cell, leaves no extra elements, listeners or"}
+{"type":"text","text":"  service subscriptions behind compared with the first time."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Page contract"}
+{"type":"break"}
+{"type":"text","text":"Tests find things by role and accessible name. These are fixed; everything"}
+{"type":"text","text":"else about the markup is yours."}
+{"type":"break"}
+{"type":"columns","cells":[" What "," Role "," Accessible name "," Notes "]}
+{"type":"alignment","cells":[" --- "," --- "," --- "," --- "]}
+{"type":"row","cells":[" Sheet "," `grid` "," `Purchase review` "," `aria-rowcount` and `aria-colcount` include the header row "]}
+{"type":"row","cells":[" Header row "," `row` with six `columnheader`s "," The column labels "," "]}
+{"type":"row","cells":[" Data row "," `row` "," "," `aria-rowindex` starts at 2 for the first data row "]}
+{"type":"row","cells":[" Cell "," `gridcell` "," "," `aria-colindex` from 1 to 6; text content is the displayed value "]}
+{"type":"row","cells":[" Active cell "," the `gridcell` "," "," Has `aria-selected=\"true\"`; it or its editor holds focus; exactly one at a time "]}
+{"type":"row","cells":[" Read-only cell "," the Total `gridcell` "," "," Has `aria-readonly=\"true\"` "]}
+{"type":"row","cells":[" Editor "," `textbox` inside the active `gridcell` "," `Edit <column label>` "," Present only while editing; `aria-invalid=\"true\"` after a refused commit "]}
+{"type":"row","cells":[" Grand total "," `status` "," `Grand total` "," Text content is the number alone with two decimals, for example `48213.07` "]}
+{"type":"row","cells":[" Save indicator "," `status` "," `Save state` "," Text content is `Saving` or `Saved` "]}
+{"type":"break"}
+{"type":"text","text":"**Benchmark constraint, not a product requirement:** every data row is in the"}
+{"type":"text","text":"document at all times. Do not window or virtualize the grid. This keeps the"}
+{"type":"text","text":"runtime measurements like for like between builds."}
+{"type":"break"}
+{"type":"text","text":"**Shortcuts** written as \"Ctrl or Cmd\" mean the platform's own modifier: Cmd on"}
+{"type":"text","text":"macOS, Ctrl elsewhere. Honouring both is fine."}
+{"type":"break"}
+{"type":"text","text":"The page title is `Purchase review`. The grid is one Tab stop: Tab from"}
+{"type":"text","text":"outside lands on the active cell, and Tab while not editing leaves the grid."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Delivery"}
+{"type":"break"}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Work only inside this repository. Put the app in the `example` workspace,"}
+{"type":"text","text":"  replacing the starter's example app."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"From a fresh clone, `npm install && npm run build && npm run build --workspace example`"}
+{"type":"text","text":"  must succeed and leave the built app in `example/dist/web`, with"}
+{"type":"text","text":"  `index.html` at its root, servable as static files from any path."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"No network requests at run time other than the app's own files."}
+{"type":"item","indent":"","marker":"-","space":" ","text":"Do not add a UI framework or state library beyond what the starter provides."}
+{"type":"text","text":"  Small utilities are fine."}

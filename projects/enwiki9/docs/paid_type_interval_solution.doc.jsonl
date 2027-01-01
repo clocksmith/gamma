@@ -1,0 +1,35 @@
+{"type":"document","version":1,"sha256":"b47ae9fdaead2059374faead55141173cc5f70baf0a89971df2c1cbd8b737a3a","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"TI-1 Solution: Paid Ordered Type-Interval Coding"}
+{"type":"break"}
+{"type":"text","text":"The length-\\(N\\), weight-\\(E\\) binary strings are in bijection with the"}
+{"type":"text","text":"\\(E\\)-subsets of \\(\\{1,\\ldots,N\\}\\). Ordering their one-positions"}
+{"type":"text","text":"lexicographically gives \\({N\\choose E}\\) ranks. Counting proves that every"}
+{"type":"text","text":"injective fixed-length representation needs at least"}
+{"type":"text","text":"\\(\\lceil\\log_2{N\\choose E}\\rceil\\) bits, and zero-padded binary ranks attain"}
+{"type":"text","text":"the bound."}
+{"type":"break"}
+{"type":"text","text":"For the recurrence, assume inductively that \\(D(t-1)\\) is optimal on the"}
+{"type":"text","text":"first \\(t-1\\) cells. An optimum on the first \\(t\\) cells either leaves cell"}
+{"type":"text","text":"\\(t-1\\) uncovered, with value at most \\(D(t-1)\\), or has a unique last"}
+{"type":"text","text":"selected interval \\([a,t-1]\\). All earlier selected intervals lie in"}
+{"type":"text","text":"\\(\\{0,\\ldots,a-1\\}\\), so their value is at most \\(D(a)\\). Conversely, every"}
+{"type":"text","text":"branch in the recurrence combines an optimal prefix with a disjoint final"}
+{"type":"text","text":"interval and is feasible. This proves equality by induction."}
+{"type":"break"}
+{"type":"text","text":"On equal values, skipping removes the final interval and therefore produces"}
+{"type":"text","text":"an inclusion-minimal optimum. If interval branches tie above the skip value,"}
+{"type":"text","text":"the least left endpoint is a fixed canonical rule. Stored predecessor"}
+{"type":"text","text":"pointers reconstruct the selected family."}
+{"type":"break"}
+{"type":"text","text":"Before decoding outcomes, decode every descriptor, count, and rank. Unrank"}
+{"type":"text","text":"each selected interval's binary sequence independently. During the global"}
+{"type":"text","text":"left-to-right scan, compute the current cell before reading its outcome. If"}
+{"type":"text","text":"the cell lies in a selected interval, consume the next bit from that"}
+{"type":"text","text":"interval's unranked sequence. Otherwise consume the next residual baseline"}
+{"type":"text","text":"outcome. Disjointness makes the source stream unique, while the stored"}
+{"type":"text","text":"cardinalities detect underrun or unused bits. Thus temporal interleaving does"}
+{"type":"text","text":"not impair exact reconstruction."}
+{"type":"break"}
+{"type":"text","text":"There are \\(M(M+1)/2\\) interval branches. Prefix sums provide each"}
+{"type":"text","text":"\\((N_I,E_I,C_I)\\) in constant time, giving \\(O(M^2)\\) arithmetic operations."}
+{"type":"text","text":"The value and predecessor arrays use \\(O(M)\\) storage."}

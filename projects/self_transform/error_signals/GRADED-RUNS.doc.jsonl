@@ -1,0 +1,33 @@
+{"type":"document","version":1,"sha256":"b0ea57908d488a94fd6a5081b00f7b6b6802084878e5f12607bb421918cfba73","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"Graded runs that could serve as development data"}
+{"type":"break"}
+{"type":"text","text":"Paths are under `projects/self_transform/`. \"One more reading\" means that the saved text has to be read by the model once to get token scores and states. No run saved token scores for a written answer."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Answers of one word or one choice"}
+{"type":"columns","cells":[" Run "," Answers "," Wrong "," Signals saved "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," --- "]}
+{"type":"row","cells":[" `readouts/`, test "," 240 "," 78 "," Yes/No gap after every pass "]}
+{"type":"row","cells":[" `coda_skip/` "," 480 "," 112 "," Yes/No gap "]}
+{"type":"row","cells":[" `helper_screen/`, forced at once "," 480 "," 250 "," All option scores after passes 1, 2 and 3. **Used in `saved_choices.py`** "]}
+{"type":"row","cells":[" `helper_screen/`, three thinking arms "," 480 each "," 3, 6, 6 "," Final option scores, thought length. Too few errors "]}
+{"type":"row","cells":[" `consultation/`, the v16 recording "," 960 "," 117 "," Scores in the repo, states on Jupiter. **Used in `saved_states.py`** "]}
+{"type":"row","cells":[" `lesson_choice/`, plain arm "," 120 "," 38 "," Yes/No gap "]}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Written answers"}
+{"type":"columns","cells":[" Run "," Answers "," Wrong "," Signals saved "]}
+{"type":"alignment","cells":[" --- "," ---: "," ---: "," --- "]}
+{"type":"row","cells":[" `lora_function/char/`, draw 1, at once "," 240 "," 197 "," Text only. One more reading "]}
+{"type":"row","cells":[" `lora_function/char/`, draw 1, after a thought "," 240 "," 41 "," Text and thought length. **Used in `saved_written.py`** "]}
+{"type":"row","cells":[" `lora_function/char/trained/`, stock at once "," 240 "," 158 "," Text only. One more reading "]}
+{"type":"row","cells":[" `lora_function/ceam/`, at once / long / near "," 40 / 12 / 60 "," 24 / 9 / 32 "," Text only. One more reading "]}
+{"type":"row","cells":[" `lora_function/state/`, at once "," 120 "," 109 "," Text only. Nearly all wrong "]}
+{"type":"row","cells":[" `lora_function/state/`, thinking 0.1 and 0.2 "," 120 each "," 1, 3 "," Too few errors "]}
+{"type":"row","cells":[" `lora_function/swift/`, stock "," 240 "," 2 "," Too few errors "]}
+{"type":"row","cells":[" `lora_function/calls/`, six arms "," 48 each "," 47, 40, 41, 10, 6, 2 "," Text only. Few questions "]}
+{"type":"row","cells":[" `wgsl/`, thinking / at once "," 24 an arm "," 6, 9, 9 / 18, 14 "," Text only. Few questions. The sealed 48 are closed "]}
+{"type":"row","cells":[" `lora_function/quick/sql/`, round 1, `stock` and `few` "," 128 each "," 36, 31 "," Text only. Answers and marks were closed to the author of this plan "]}
+{"type":"row","cells":[" The same, round 2, up to six stock arms "," 128 each "," not graded yet "," Text only "]}
+{"type":"break"}
+{"type":"text","text":"**Answers after a thought cannot be read again,** because their thoughts are in closed files. Without the thought, the scores would not be the ones Inkling had."}
+{"type":"break"}
+{"type":"text","text":"**None of these is enough for the SQL test.** It needs new development data: queries written at once, and many of them on each database."}

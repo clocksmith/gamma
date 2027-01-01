@@ -8,4 +8,4 @@ A serialized three-site adapter uses 258,096 bytes in FP32 at rank four and 32,3
 
 Run **WITH_TENSORS=1 bash verify.sh** with PyTorch, NumPy, a C11 compiler and the earlier source tree. The independent image comparison uses generated copies. In the training path the original numerical arrays are recovered by executing the inverse. The separately allocated adjoints and tile intermediates count toward training space. They cannot recover the original values and are never passed to the inverse.
 
-[Registered test](PLAN.md) · [Checks](checks.json) · [Rounding and derivative](derivative.py) · [Task test](../service/PLAN.md)
+[Registered test](PLAN.doc.jsonl) · [Checks](checks.json) · [Rounding and derivative](derivative.py) · [Task test](../service/PLAN.doc.jsonl)

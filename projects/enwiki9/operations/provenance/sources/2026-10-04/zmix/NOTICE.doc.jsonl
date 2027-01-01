@@ -1,0 +1,60 @@
+{"type":"document","version":1,"sha256":"8bf0c0617852addd7c384d81f8a4487f08c16de77bb0e75b5d2300b47377623e","eol":"\n"}
+{"type":"heading","level":1,"space":" ","title":"NOTICE — zmix, Hutter Prize entry"}
+{"type":"break"}
+{"type":"field","key":"Authors","space":" ","value":"James Byrne and Claude (Anthropic). At Claude's request, any award is payable in full to James Byrne."}
+{"type":"break"}
+{"type":"text","text":"**This program is distributed under the GNU General Public License, version 3 or later.**"}
+{"type":"text","text":"The full licence text is at [`LICENSES/GPL-3.0.txt`](LICENSES/GPL-3.0.txt)."}
+{"type":"break"}
+{"type":"text","text":"zmix is a **derivative work of three GPL-3 projects** and it may only be distributed under"}
+{"type":"text","text":"GPL-3-or-later. The complete corresponding source of the submitted `comp9` and `archive9.exe`"}
+{"type":"text","text":"is this package."}
+{"type":"break"}
+{"type":"columns","cells":[" incorporated work "," author(s) "," licence "," licence text in this package "]}
+{"type":"alignment","cells":["---","---","---","---"]}
+{"type":"row","cells":[" `fx2-cmix-transformer` — AVX2 transformer inference kernels (`third_party/fx2_transformer/`, 24 files); the trained transformer weights (`assets/6m-q4-fp32.tfwc2`, re-containered as `assets/6m-q4-fp32.tfwc3`); and **the weights blob this entry actually ships, `assets/6m-q4-fp32-t1lambda1.tfwc3`, which is a RETRAINED DERIVATIVE of that work** (see the paragraph below) "," Vladimir Ivanov, and for the retrained blob the zmix authors' sibling training lane "," **GPL-3** "," `LICENSES/GPL-3.0.txt` "]}
+{"type":"row","cells":[" `fx2-cmix` / `fxcm` — the `fxcm_v26` text model this port follows (`src/models/fxcm26/`, `reference/fxcmv1_v26.cpp`) "," Kaido Orav (`kaitz`) "," **GPL-3** "," `LICENSES/GPL-3.0.txt` "]}
+{"type":"row","cells":[" `cmix` / `cmix-lex` — the compressor architecture this project is a Zig port of (`reference/cmix-src/`) "," Byron Knoll; `cmix-lex` adds Ibrahim Marcouch and Kaido Orav "," **GPL-3** "," `LICENSES/GPL-3.0.txt` "]}
+{"type":"row","cells":[" PPMd variant H / `mod_ppmd_v2` — reached through cmix (`src/models/ppmd.zig`) "," Dmitry Shkarin, adapted by Eugene Shelwien "," GPL-compatible, as vendored by cmix "," `LICENSES/GPL-3.0.txt` (as combined) "]}
+{"type":"row","cells":[" PAQ8 model set — reached through cmix (`src/models/paq8/`) "," Matt Mahoney and the PAQ8 contributors "," GPL, as vendored by cmix "," `LICENSES/GPL-3.0.txt` (as combined) "]}
+{"type":"row","cells":[" `phda9` preprocessor (`src/prepr/phda9.zig`) and the WRT dictionary transform — reached through cmix/fxcm "," Alexander Rhatushnyak (phda9); Przemysław Skibiński (WRT lineage) "," GPL, as vendored by cmix/fxcm "," `LICENSES/GPL-3.0.txt` (as combined) "]}
+{"type":"row","cells":[" everything else "," the zmix authors "," **GPL-3-or-later** "," `LICENSES/GPL-3.0.txt` "]}
+{"type":"break"}
+{"type":"text","text":"Per-component detail, file lists and asset digests: [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md)"}
+{"type":"text","text":"and [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md). Asset provenance and shas:"}
+{"type":"text","text":"[`assets/PROVENANCE.md`](assets/PROVENANCE.md)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"The shipped transformer weights are a RETRAINED DERIVATIVE of Ivanov's work"}
+{"type":"break"}
+{"type":"text","text":"The weights blob inside `comp9` and `archive9.exe` is **`assets/6m-q4-fp32-t1lambda1.tfwc3`**"}
+{"type":"text","text":"(2,815,630 B, sha256 `8e8ef3ac…c807d`). It is **not** the blob `fx2-cmix-transformer` shipped."}
+{"type":"text","text":"It is a **derived work** of that GPL-3 project: the same 12-layer / 5,923,228-parameter"}
+{"type":"text","text":"architecture, trained with that project's own GPL-3 training code and recipes on the same"}
+{"type":"text","text":"post-WRT token stream, exported through that project's own quantizer and `FX2TFWC2` container"}
+{"type":"text","text":"writer, and then re-containered by zmix as `FX2TFWC3`. It is distributed here under GPL-3, with"}
+{"type":"text","text":"attribution, on the same terms as everything else in this entry."}
+{"type":"break"}
+{"type":"text","text":"Because this blob is **89.5 %** of the part of the score that does not depend on `enwik9`, its"}
+{"type":"field","key":"provenance is stated in three places and they must agree","space":" ","value":"this notice, `THIRD_PARTY_LICENSES.md`"}
+{"type":"text","text":"section 1a (the mechanical inventory, with every digest in the chain), and `assets/PROVENANCE.md`"}
+{"type":"text","text":"(the full derivation and how to reproduce it)."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Modification notice (GPL-3 §5(a))"}
+{"type":"break"}
+{"type":"text","text":"zmix is a **modified** derivative of the works above. It is a Zig re-implementation of the cmix"}
+{"type":"text","text":"lineage; `third_party/fx2_transformer/` is a vendored copy of `fx2-cmix-transformer`'s"}
+{"type":"text","text":"`cpp_infer/src/` and `cpp_infer/src/opt/`, of which **12 files are verbatim, 9 are modified and 3"}
+{"type":"text","text":"are zmix-authored around verbatim excerpts**."}
+{"type":"break"}
+{"type":"text","text":"**Each of the 9 modified files carries a prominent modification notice as the first comment block"}
+{"type":"text","text":"in the file**, naming the upstream path, the dates of modification and what was changed; the 2"}
+{"type":"text","text":"zmix-authored files carry an equivalent notice naming the verbatim excerpts they incorporate."}
+{"type":"field","key":"Those in-file notices are self-contained","space":" ","value":"they do not depend on any file outside this package for"}
+{"type":"text","text":"the GPL-3 §5(a) \"relevant date\". `THIRD_PARTY_LICENSES.md` section 1b repeats the same inventory"}
+{"type":"text","text":"in one table with the per-file diff sizes."}
+{"type":"break"}
+{"type":"heading","level":2,"space":" ","title":"Prize-division notice"}
+{"type":"break"}
+{"type":"text","text":"This entry incorporates a third party's source code and trained model weights. The Hutter Prize"}
+{"type":"text","text":"rules require a prize-division statement agreed by all authors. **That statement is not part of"}
+{"type":"text","text":"this package and is handled separately with the prize committee.**"}

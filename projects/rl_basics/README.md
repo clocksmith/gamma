@@ -38,4 +38,4 @@ When all nine full receipts exist, run `python report.py RECEIPTS OUTPUT` to gen
 
 ## v2 (Orin CUDA / Base / Matched-KL)
 
-See [v2/README.md](v2/README.md) and [v2/PROTOCOL.md](v2/PROTOCOL.md) for the Orin-guarded `Qwen/Qwen3.5-0.8B-Base` loop (`rl_loop.py`) with `mu=1` token-normalized GRPO, matched $k_3$ KL on Online Filtered SFT, AST MBPP signature extraction, and a 12 GiB available-memory floor alongside live Orin Reploid services.
+See [v2/README.md](v2/README.md) and [v2/PROTOCOL.md](v2/PROTOCOL.doc.jsonl) for the Orin-guarded `Qwen/Qwen3.5-0.8B-Base` loop (`rl_loop.py`) with `mu=1` token-normalized GRPO, matched $k_3$ KL on Online Filtered SFT, AST MBPP signature extraction, and a 12 GiB available-memory floor alongside live Orin Reploid services.
