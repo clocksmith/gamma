@@ -95,9 +95,14 @@ function generate(destination, loaders) {
 const [command,target] = process.argv.slice(2);
 if (command === 'check' && !target) {
   let count = 0;
-  for (const file of git('ls-files','-z','--','*.doc.jsonl').split('\0').filter(Boolean)) {
-    try { decode(readFileSync(path.join(root,file),'utf8')); }
-    catch (error) { throw Error(file+': '+error.message); }
+  for (const entry of git('ls-files','-t','-z','--','*.doc.jsonl').split('\0').filter(Boolean)) {
+    const file = entry.slice(2);
+    // Sparse checkouts intentionally omit archived trees. Verify those blobs
+    // from the index without masking a missing file in the active checkout.
+    try {
+      const source = entry.startsWith('S ') ? git('cat-file','blob',':'+file) : readFileSync(path.join(root,file),'utf8');
+      decode(source);
+    } catch (error) { throw Error(file+': '+error.message); }
     count++;
   }
   console.log('Verified '+count+' document records.');

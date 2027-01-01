@@ -69,4 +69,9 @@ test('old readers see original bytes and aliases only in an external index expor
   assert.deepEqual(readFileSync(join(view,'PLAN.md')),data);
   assert.equal(existsSync(join(cwd,'PLAN.md')),false);
   assert.equal(existsSync(file),true);
+  const verify = () => execFileSync(process.execPath,['tools/document-view.mjs','check'],{cwd,stdio:'pipe'});
+  rmSync(file);
+  assert.throws(verify);
+  execFileSync('git',['update-index','--skip-worktree','PLAN.doc.jsonl'],{cwd});
+  assert.match(verify().toString(),/Verified 2/);
 });
