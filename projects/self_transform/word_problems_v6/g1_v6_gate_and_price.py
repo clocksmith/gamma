@@ -7,8 +7,8 @@ Enforces fail-closed Stage 0 and Stage 1 qualification and futility-only stop ba
          (pkg16/old_reader_cpu.py --mode score --states-dtype f32) under ALL UNCHANGED frozen
          logit/yes-no/state limits (states.dtype == 'float32').
       2. Clean price gate WITHOUT GGML_SCHED_DEBUG, WITH full rivals (--yes-no and --samples 8 verified
-         directly from timings['counts']), WITH longest_submit_ms REQUIRED and <= 500.0 ms (missing or
-         null FAILS; stopped_early must be False), and WITH n_questions derived directly from the bound
+         directly from timings['counts']), WITH submit_clock.longest_ms REQUIRED and <= 500.0 ms (missing
+         or null FAILS; stopped_early must be False), and WITH n_questions derived directly from the bound
          clean-timing answers JSONL (NEVER trusted as a CLI integer) and cross-checked against
          timings['counts']. Stage 2 projects 2 * N_half + 2 * late_n(N_half) chip questions across 4 starts <= 60.0 min.
   - Stage 1 (400-question screen ONLY after Stage 0 passes; practice group 1 & 400 excluded from Stage 2):
@@ -150,13 +150,13 @@ def evaluate_price(timings: dict[str, Any], answer_rows: list[dict[str, Any]]) -
     if env.get("GGML_SCHED_DEBUG"):
         raise ValueError(f"Clean timing must NOT have GGML_SCHED_DEBUG set (got {env.get('GGML_SCHED_DEBUG')!r})")
 
-    # longest_submit_ms MUST be present, numeric, finite, >= 0, and <= 500.0 ms
+    # submit_clock.longest_ms (submit_clock.hpp:875) MUST be present, numeric, finite, >= 0, and <= 500.0 ms
     submit_clock = timings.get("submit_clock")
-    if not isinstance(submit_clock, dict) or "longest_submit_ms" not in submit_clock:
-        raise ValueError("Timings missing required submit_clock.longest_submit_ms (cannot pass without submit clock)")
-    raw_sub = submit_clock["longest_submit_ms"]
+    if not isinstance(submit_clock, dict) or "longest_ms" not in submit_clock:
+        raise ValueError("Timings missing required submit_clock.longest_ms (cannot pass without submit clock)")
+    raw_sub = submit_clock["longest_ms"]
     if isinstance(raw_sub, bool) or not isinstance(raw_sub, (int, float)) or not math.isfinite(float(raw_sub)) or float(raw_sub) < 0.0:
-        raise ValueError(f"Invalid submit_clock.longest_submit_ms: {raw_sub!r}")
+        raise ValueError(f"Invalid submit_clock.longest_ms: {raw_sub!r}")
     longest_submit_ms = float(raw_sub)
     submit_ok = longest_submit_ms <= MAX_SUBMIT_LIMIT_MS
 
@@ -350,7 +350,7 @@ def check_stage1_futility_gate(
         stop_reasons.append(f"n_screen_mismatch: summary={n_screen}, answers={len(answer_rows)}, expected={STAGE1_EXPECTED_N}")
 
     # Bar 0: Carried-over groups.py neighbour-independence & CPU sample/diff parity check
-    g_pass_file = (gchk.get("result") == "pass") or (gchk.get("pass") is True)
+    g_pass_file = gchk.get("result") == "pass"
     if src.get("groups_check_passed") is not True or not g_pass_file:
         stop_reasons.append(
             f"bar0_groups_exactness_failed: summary={src.get('groups_check_passed')!r}, file_pass={g_pass_file}"

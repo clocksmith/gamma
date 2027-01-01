@@ -380,10 +380,13 @@ class TestG1V6FitDrivers(unittest.TestCase):
                 "model_load_ms": 8800.0, "opening_ms": 2400.0, "yes_no_ms": 40000.0,
                 "samples_ms": 30000.0, "total_ms": 11200.0 + 400 * 1300.0, "stopped_early": False,
                 "counts": {"opening_calls": 1, "written_tokens": 800, "stored_state_rows": 1200, "sample_count": 3200, "yes_no_tokens": 400},
-                "options": {"environment": {}}, "submit_clock": {"longest_submit_ms": 35.0},
+                "options": {"environment": {}}, "submit_clock": {"longest_ns": 35000000, "longest_ms": 35.0},
             }), encoding="utf-8")
             p_s1_gc.write_text(json.dumps({
-                "result": "pass", "answers_sha256": ss.sha256_file(p_s1_ans), "n_moved": 1, "n_cut_questions": 19,
+                "result": "pass",
+                "S": {"answers.jsonl": ss.sha256_file(p_s1_ans), "states.bin": "0" * 64, "states.bin.meta.json": "0" * 64},
+                "answers_differ": ["s-000"],
+                "parity": {"cut": "0" * 64, "sample": 18, "questions": 19},
             }), encoding="utf-8")
             p_s1_lc.write_text(json.dumps(s1_diag), encoding="utf-8")
             s1_sum = ss.build_screen_summary(p_s1_items, p_s1_ans, p_s1_st, p_s1_tm, p_s1_gc, learning_curve_json=p_s1_lc)

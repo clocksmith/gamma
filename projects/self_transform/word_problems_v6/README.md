@@ -83,7 +83,8 @@ Every step that reads a key is run by the host. The plan's author never sees a q
 
 ## Files
 
-- The plan: [G1_V6_PLAN.json](G1_V6_PLAN.json), built by [build_g1_v6_plan.py](build_g1_v6_plan.py). The list of its files with their hashes: [g1-plan-v6.5.3.sha256](g1-plan-v6.5.3.sha256), sha256 `12553a6f3e9bb513ad6605719af430cca854825274a60562f44d53f2ce493ee1`.
+- The plan: [G1_V6_PLAN.json](G1_V6_PLAN.json), built by [build_g1_v6_plan.py](build_g1_v6_plan.py). The list of its files with their hashes: [g1-plan-v6.5.6.sha256](g1-plan-v6.5.6.sha256), sha256 `71196e2af0d92f7cb9c3221618f891342c4ebabb018248e75ab12e671384fb5f`.
+- Erratum before any reading: two programs read field names that the reader and groups.py don't write; fixed in v6.5.6, no rule changed. [The erratum](G1_V6_ERRATUM_1.json) names each changed file with its old and new hash, and [the audit](g1_v6_binding_audit.json) lists every field that one program reads from another. The seal records the first list, [g1-plan-v6.5.3.sha256](g1-plan-v6.5.3.sha256), sha256 `12553a6f3e9bb513ad6605719af430cca854825274a60562f44d53f2ce493ee1`, which stays as it was published.
 - The programs, each with its test: the fits ([g1_v6_fit_drivers.py](g1_v6_fit_drivers.py)), the screen ([g1_v6_screen_summary.py](g1_v6_screen_summary.py), [g1_v6_gate_and_price.py](g1_v6_gate_and_price.py)) and the verdict ([g1_v6_eval_stage2.py](g1_v6_eval_stage2.py)). The reader's changes: [states_f32_patch_spec.json](states_f32_patch_spec.json).
 - The split: [split_v6.py](split_v6.py) and [its test](test_split_v6.py), listed in [seal-v6-scripts.sha256](seal-v6-scripts.sha256).
 - One file in the plan's list isn't published: `G1_V6_OPS.json`, sha256 `9fff282cd939e3c09367479bd59bc51dd4e2ecd71f6273a9300014f4d238574a`. It says who runs each step, where and when, and holds our measured times. Every rule is in the published plan.

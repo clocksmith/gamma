@@ -10,10 +10,11 @@ and cryptographically binds the summary to the exact SHA-256 digests of:
   - screen_timings_json  (raw clean timings JSON for the 400)
   - groups_check_json    (carried-over groups.py check report for S vs R + CPU sample/diff parity)
 
-Fail-closed requirements on groups_check_json:
-  - 's_answers_sha256' or 'answers_sha256' MUST be present (64-char hex) and MUST match sha256(screen_answers_jsonl).
-  - 'n_moved' MUST be present (non-bool int >= 0); exceeding MAX_STAGE1_MOVED_ANSWERS (4) fails groups_check_passed.
-  - 'n_cut_questions' MUST be present (non-bool int >= 0); exceeding MAX_STAGE1_CUT_QUESTIONS (22) fails groups_check_passed.
+Fail-closed requirements on groups_check_json (real pkg16/groups.py check output):
+  - 'S' dict with 'answers.jsonl' (64-char hex) MUST be present and MUST match sha256(screen_answers_jsonl).
+  - 'answers_differ' (list of moved question IDs) MUST be present; len > MAX_STAGE1_MOVED_ANSWERS (4) fails groups_check_passed.
+  - 'parity' dict with 'questions' (non-bool int >= 0) MUST be present; > MAX_STAGE1_CUT_QUESTIONS (22) fails groups_check_passed.
+  - 'result' MUST equal 'pass' for groups_check_passed to be True.
 
 Emits aggregate counts and metrics ONLY (zero item IDs, keys, marks, or per-item scores),
 safe to pass to g1_v6_gate_and_price.py stage1 (which independently rebuilds and cross-checks
@@ -117,18 +118,28 @@ def build_screen_summary(
     oracle_grid = oracle_grid_precision(n_wrong, n)
     oracle_headroom = oracle_grid - grid_ot
 
-    # Fail-closed: ALL THREE fields in groups_check_json are strictly REQUIRED
+    # Fail-closed: ALL real groups.py check fields (S['answers.jsonl'], answers_differ, parity['questions'], result) REQUIRED
     answers_sha = sha256_file(screen_answers_jsonl)
-    g_ans_sha = gchk.get("s_answers_sha256") if "s_answers_sha256" in gchk else gchk.get("answers_sha256")
+    s_files = gchk.get("S")
+    if not isinstance(s_files, dict):
+        raise ValueError(f"groups_check_json missing required 'S' dict: {s_files!r}")
+    g_ans_sha = s_files.get("answers.jsonl")
     if not isinstance(g_ans_sha, str) or not HEX64_RE.match(g_ans_sha):
-        raise ValueError(f"groups_check_json missing valid 64-char s_answers_sha256/answers_sha256: {g_ans_sha!r}")
+        raise ValueError(f"groups_check_json missing valid 64-char S['answers.jsonl']: {g_ans_sha!r}")
     if g_ans_sha != answers_sha:
-        raise ValueError(f"groups_check answers sha256 mismatch: {g_ans_sha} != {answers_sha}")
+        raise ValueError(f"groups_check S['answers.jsonl'] sha256 mismatch: {g_ans_sha} != {answers_sha}")
 
-    n_moved = _require_nonneg_int(gchk.get("n_moved"), "groups_check.n_moved")
-    n_cut = _require_nonneg_int(gchk.get("n_cut_questions"), "groups_check.n_cut_questions")
+    ans_diff = gchk.get("answers_differ")
+    if not isinstance(ans_diff, list):
+        raise ValueError(f"groups_check_json missing valid list 'answers_differ': {ans_diff!r}")
+    n_moved = len(ans_diff)
 
-    groups_pass = (gchk.get("result") == "pass") or (gchk.get("pass") is True)
+    parity_obj = gchk.get("parity")
+    if not isinstance(parity_obj, dict):
+        raise ValueError(f"groups_check_json missing required 'parity' dict: {parity_obj!r}")
+    n_cut = _require_nonneg_int(parity_obj.get("questions"), "groups_check.parity.questions")
+
+    groups_pass = gchk.get("result") == "pass"
     if n_moved > MAX_STAGE1_MOVED_ANSWERS:
         groups_pass = False
     if n_cut > MAX_STAGE1_CUT_QUESTIONS:

@@ -1,0 +1,454 @@
+{
+  "schema_version": "1.0",
+  "record_type": "g1_v6_5_6_complete_binding_and_tokenizer_audit",
+  "plan_version": "v6.5.6",
+  "seal_v6_json_sha256": "21f2357a29a1a2843e39e81ebf4a586ffcd2f4cb9294dae09ce3b0897b61bb4f",
+  "audit_method": "Exhaustive AST extraction of every subscript and .get() key access across all four plan programs (g1_v6_gate_and_price.py, g1_v6_screen_summary.py, g1_v6_fit_drivers.py, g1_v6_eval_stage2.py), cross-checked line-by-line against each producer program, plus audit of all hard-coded plan/OPS SHA-256 hashes and every tokenizer invocation.",
+  "bugs_found_in_v6_5_3_and_fixed_in_v6_5_6": [
+    {
+      "id": "bug_1_submit_clock_field",
+      "consumer": "g1_v6_gate_and_price.py::evaluate_price",
+      "v6_5_3_read": "timings['submit_clock']['longest_submit_ms']",
+      "producer": "pkg16/submit_clock.hpp (7cba0d82, unchanged from pkg15) L875",
+      "producer_emits": "submit_clock['longest_ms'] (double)",
+      "v6_5_6_fix": "Reads ONLY submit_clock['longest_ms'] (no fallback/alias), with the frozen validation (numeric, non-bool, finite, >= 0, <= 500.0 ms). Zero new keys and zero new stop rules."
+    },
+    {
+      "id": "bug_2_groups_check_fields",
+      "consumer": "g1_v6_screen_summary.py::build_screen_summary",
+      "v6_5_3_read": "gchk['s_answers_sha256'] / gchk['answers_sha256'], gchk['n_moved'], gchk['n_cut_questions'], gchk['result'] or gchk['pass']",
+      "producer": "pkg16/groups.py (9efd8e6e, output shape unchanged from Gamma 75a72ac2c) L77, L86, L105, L112, L123",
+      "producer_emits": "gchk['S']['answers.jsonl'] (64-hex), gchk['answers_differ'] (list), gchk['parity']['questions'] (int), gchk['result'] ('pass'|'fail')",
+      "v6_5_6_fix": "Reads ONLY gchk['S']['answers.jsonl'], len(gchk['answers_differ']) (requiring a list, taking its length only), gchk['parity']['questions'] (requiring non-bool int >= 0), and gchk['result'] == 'pass' (no fallback/alias keys, no element-type rule)."
+    }
+  ],
+  "cross_program_key_bindings": [
+    {
+      "consumer_file": "g1_v6_gate_and_price.py",
+      "consumer_function": "verify_timings_match_answers",
+      "consumer_lines": "L109, L120-L121",
+      "artifact": "answers.jsonl (Stage 0 clean timing answers / Stage 1 screen S answers)",
+      "keys_read": ["id", "answer_ids"],
+      "producer_file": "pkg16/inkling_reader.cpp (92e76868)",
+      "producer_lines": "L4290-L4296",
+      "status_v6_5_6": "match"
+    },
+    {
+      "consumer_file": "g1_v6_gate_and_price.py",
+      "consumer_function": "verify_timings_match_answers & evaluate_price",
+      "consumer_lines": "L113-L128, L145-L176",
+      "artifact": "answers.jsonl.timings.json (Stage 0 clean timing / Stage 1 screen S timings)",
+      "keys_read": [
+        "stopped_early",
+        "counts.opening_calls",
+        "counts.written_tokens",
+        "counts.stored_state_rows",
+        "counts.sample_count",
+        "counts.yes_no_tokens",
+        "options.environment.GGML_SCHED_DEBUG",
+        "model_load_ms",
+        "opening_ms",
+        "total_ms",
+        "samples_ms",
+        "yes_no_ms"
+      ],
+      "producer_file": "pkg16/inkling_reader.cpp (92e76868)",
+      "producer_lines": "L290-L315 (GGML_* capture), L1304-L1350 (TimingLedger::to_json), L4845-L4870 (options_info)",
+      "status_v6_5_6": "match"
+    },
+    {
+      "consumer_file": "g1_v6_gate_and_price.py",
+      "consumer_function": "evaluate_price",
+      "consumer_lines": "L154-L161",
+      "artifact": "answers.jsonl.timings.json -> submit_clock",
+      "keys_read": ["submit_clock.longest_ms"],
+      "producer_file": "pkg16/submit_clock.hpp (7cba0d82)",
+      "producer_lines": "L875 (Tracker::to_json)",
+      "status_v6_5_6": "match_fixed_in_v6_5_6"
+    },
+    {
+      "consumer_file": "g1_v6_gate_and_price.py",
+      "consumer_function": "check_stage0_gate",
+      "consumer_lines": "L228-L242",
+      "artifact": "s0_parity_g16_f32.json (Stage 0 parity report)",
+      "keys_read": [
+        "status",
+        "pass",
+        "limits (exact 8 keys: median_abs_dlogp, p99_abs_dlogp, large_error_limit, tie_raw_margin, yes_no_odds_limit, yes_no_logp_limit, tv_limit, p99_method)",
+        "states.pass",
+        "states.limits (exact 4 keys: max_rel_l2, token_median_max_abs, token_p99_max_abs, token_max_abs)",
+        "states.dtype",
+        "cand_sha256",
+        "ref_sha256"
+      ],
+      "producer_file": "pkg16/check_answer_vs_ref.py (5693506d)",
+      "producer_lines": "L644-L673 (states dict), L1538-L1575 (report dict), L1590-L1599 (default limits)",
+      "status_v6_5_6": "match"
+    },
+    {
+      "consumer_file": "g1_v6_gate_and_price.py",
+      "consumer_function": "check_stage0_gate",
+      "consumer_lines": "L248-L253",
+      "artifact": "group1_jsonl, cand_jsonl, ref_jsonl, clean_timing_answers_jsonl",
+      "keys_read": ["group1: id", "cand: id, answer_ids", "ref: id", "clean_timing_answers: id, answer_ids"],
+      "producer_file": "pkg16/make_practice.py (7c91fa3c), pkg16/inkling_reader.cpp (92e76868) L4290/L4296, pkg16/old_reader_cpu.py (42caa64c) L778",
+      "producer_lines": "make_practice.py practice items, inkling_reader.cpp L4290/L4296, old_reader_cpu.py L778",
+      "status_v6_5_6": "match"
+    },
+    {
+      "consumer_file": "g1_v6_gate_and_price.py",
+      "consumer_function": "check_stage1_futility_gate",
+      "consumer_lines": "L301-L420",
+      "artifact": "screen_summary.json",
+      "keys_read": [
+        "bound_hashes.{screen_items_sha256, screen_answers_sha256, screen_states_sha256, screen_timings_sha256, groups_check_sha256, learning_curve_sha256}",
+        "empirical_p_invalid",
+        "learning_curve_and_spectrum_diagnostic",
+        "n_screen",
+        "groups_check_passed",
+        "empirical_p_wrong",
+        "empirical_oracle_grid_headroom_above_ot",
+        "cv5_n320_grid_lead_vs_ot",
+        "cv5_n320_dauc_vs_ot"
+      ],
+      "producer_file": "g1_v6_screen_summary.py (v6.5.6)",
+      "producer_lines": "L156-L185 (build_screen_summary)",
+      "status_v6_5_6": "match"
+    },
+    {
+      "consumer_file": "g1_v6_gate_and_price.py",
+      "consumer_function": "check_stage1_futility_gate",
+      "consumer_lines": "L353",
+      "artifact": "groups_check.json",
+      "keys_read": ["result"],
+      "producer_file": "pkg16/groups.py (9efd8e6e)",
+      "producer_lines": "L123 (return dict(result='fail' if bad else 'pass', ...))",
+      "status_v6_5_6": "match_fixed_in_v6_5_6"
+    },
+    {
+      "consumer_file": "g1_v6_screen_summary.py",
+      "consumer_function": "build_screen_summary",
+      "consumer_lines": "L82, L94-L112",
+      "artifact": "screen_items.jsonl",
+      "keys_read": ["id", "group", "valid", "wrong", "cv5_oof_scores['O+T+H']", "cv5_oof_scores['O+T']"],
+      "producer_file": "g1_v6_fit_drivers.py (1dae9d92)",
+      "producer_lines": "L553-L563 (run_stage1_cv5)",
+      "status_v6_5_6": "match"
+    },
+    {
+      "consumer_file": "g1_v6_screen_summary.py",
+      "consumer_function": "build_screen_summary",
+      "consumer_lines": "L83",
+      "artifact": "screen_answers.jsonl",
+      "keys_read": ["id"],
+      "producer_file": "pkg16/inkling_reader.cpp (92e76868)",
+      "producer_lines": "L4290",
+      "status_v6_5_6": "match"
+    },
+    {
+      "consumer_file": "g1_v6_screen_summary.py",
+      "consumer_function": "build_screen_summary",
+      "consumer_lines": "L123-L143",
+      "artifact": "groups_check.json",
+      "keys_read": ["S['answers.jsonl']", "answers_differ", "parity['questions']", "result"],
+      "producer_file": "pkg16/groups.py (9efd8e6e)",
+      "producer_lines": "L77 & L86 (S), L105 (parity.questions), L112 (answers_differ), L123 (result)",
+      "status_v6_5_6": "match_fixed_in_v6_5_6"
+    },
+    {
+      "consumer_file": "g1_v6_screen_summary.py",
+      "consumer_function": "build_screen_summary",
+      "consumer_lines": "L155-L157",
+      "artifact": "learning_curve.json (optional diagnostic JSON, passed through verbatim + hashed)",
+      "keys_read": ["(entire JSON object embedded verbatim and sha256-bound)"],
+      "producer_file": "g1_v6_fit_drivers.py (1dae9d92)",
+      "producer_lines": "L591-L601, L872-L873 (stage1-cv5 --out-learning-curve-json)",
+      "status_v6_5_6": "match"
+    },
+    {
+      "consumer_file": "g1_v6_fit_drivers.py",
+      "consumer_function": "verify_seal_v6 & load_and_verify_screen_folds",
+      "consumer_lines": "L121-L186",
+      "artifact": "seal-v6.json",
+      "keys_read": [
+        "record",
+        "inputs['questions.jsonl']",
+        "inputs['PROMPT']",
+        "inputs['TOKENIZER']",
+        "files['split-1250.jsonl']",
+        "files['split-1400.jsonl']",
+        "files['screen-folds.json']",
+        "files['keys-screen.jsonl']",
+        "files['keys-fit-1250.jsonl']",
+        "files['keys-fit-1400.jsonl']"
+      ],
+      "producer_file": "split_v6.py (manifest 834b82fc)",
+      "producer_lines": "L24-L33 (PINS), L205 (got -> inputs), L223-L229 (files & seal dict)",
+      "status_v6_5_6": "match"
+    },
+    {
+      "consumer_file": "g1_v6_fit_drivers.py",
+      "consumer_function": "load_and_verify_screen_folds",
+      "consumer_lines": "L191-L234",
+      "artifact": "screen-folds.json",
+      "keys_read": ["reading_group_size", "folds", "reading_groups[*].{k, fold, ids}", "reading_R"],
+      "producer_file": "split_v6.py (manifest 834b82fc)",
+      "producer_lines": "L130-L132 (folds()), L224",
+      "status_v6_5_6": "match"
+    },
+    {
+      "consumer_file": "g1_v6_fit_drivers.py",
+      "consumer_function": "load_reader_split",
+      "consumer_lines": "L336-L343, L401",
+      "artifact": "split-{1250|1400}.jsonl",
+      "keys_read": ["id", "group", "part", "block"],
+      "producer_file": "split_v6.py (manifest 834b82fc)",
+      "producer_lines": "L114 (rows()), L223",
+      "status_v6_5_6": "match"
+    },
+    {
+      "consumer_file": "g1_v6_fit_drivers.py",
+      "consumer_function": "load_reader_split",
+      "consumer_lines": "L355",
+      "artifact": "questions.jsonl (pinned closed-plan input 1ca1b605)",
+      "keys_read": ["id", "question"],
+      "producer_file": "closed plan questions.jsonl (verified by split_v6.py L159, L213)",
+      "producer_lines": "split_v6.py L159, L213",
+      "status_v6_5_6": "match"
+    },
+    {
+      "consumer_file": "g1_v6_fit_drivers.py",
+      "consumer_function": "load_reader_split",
+      "consumer_lines": "L327-L331, L388",
+      "artifact": "prompt.json (word_problems_direct.json, pinned fe736c5b)",
+      "keys_read": ["sample_count", "stop_tokens", "opening_text", "question_suffix_text"],
+      "producer_file": "pkg16/prompts/word_problems_direct.json (fe736c5b)",
+      "producer_lines": "L7 (sample_count), L10-L13 (stop_tokens), L33 (opening_text), L34 (question_suffix_text)",
+      "status_v6_5_6": "match"
+    },
+    {
+      "consumer_file": "g1_v6_fit_drivers.py",
+      "consumer_function": "load_reader_split",
+      "consumer_lines": "L420",
+      "artifact": "keys-{screen|fit-1250|fit-1400}.jsonl",
+      "keys_read": ["id", "key"],
+      "producer_file": "split_v6.py (manifest 834b82fc)",
+      "producer_lines": "L225, L228 (dict(id=r['id'], key=keys[r['id']]))",
+      "status_v6_5_6": "match_from_producer_code_private_files_unopened"
+    },
+    {
+      "consumer_file": "g1_v6_fit_drivers.py",
+      "consumer_function": "load_reader_split & load_states_H",
+      "consumer_lines": "L275-L298, L361, L384-L413",
+      "artifact": "answers.jsonl & states.bin.meta.json",
+      "keys_read": [
+        "answers: id, faults, prompt_ids, n_question, generated[*].{pos, token, logp, margin, entropy}, answer_ids, answer_text, stop_reason, samples[*].{sample_idx, seed, token_ids, text, stop_reason}, yes_no.log_odds",
+        "states_meta: dtype, endian, stages, tensor_names, n_embd, total_rows, items[*].{id, row_offset, n_rows, positions[*].{row, kind, answer_step, pos, token_id, valid}}"
+      ],
+      "producer_file": "pkg16/inkling_reader.cpp (92e76868)",
+      "producer_lines": "L2923-L2950 (states meta), L3671-L3681 (generated), L3922 (yes_no.log_odds), L4112-L4118 & L4262-L4268 (samples), L4290-L4302 (answer rec)",
+      "status_v6_5_6": "match"
+    },
+    {
+      "consumer_file": "g1_v6_fit_drivers.py",
+      "consumer_function": "run_stage2_fit & main(stage2-fit)",
+      "consumer_lines": "L624-L627, L881-L883",
+      "artifact": "stage1_gate.json",
+      "keys_read": ["result", "pass", "price.selected_stage2_n_half"],
+      "producer_file": "g1_v6_gate_and_price.py (v6.5.6)",
+      "producer_lines": "L208 (price.selected_stage2_n_half), L417-L421 (gate dict)",
+      "status_v6_5_6": "match"
+    },
+    {
+      "consumer_file": "g1_v6_fit_drivers.py",
+      "consumer_function": "run_stage2_fit & run_stage2_score",
+      "consumer_lines": "L632-L633, L723-L724",
+      "artifact": "fit_late_check.json & judge_late_check.json",
+      "keys_read": ["result"],
+      "producer_file": "pkg16/late.py (06316a7c)",
+      "producer_lines": "L70 (return dict(result='fail' if bad else 'pass', ...))",
+      "status_v6_5_6": "match"
+    },
+    {
+      "consumer_file": "g1_v6_fit_drivers.py",
+      "consumer_function": "run_stage2_score & main(stage2-score)",
+      "consumer_lines": "L708-L720, L772, L934",
+      "artifact": "frozen_fit.json",
+      "keys_read": [
+        "states_joined",
+        "score_py_sha256",
+        "seal_json_sha256",
+        "split_sha256",
+        "questions_sha256",
+        "prompt_sha256",
+        "tokenizer_sha256",
+        "weights_sha256",
+        "selected_stage2_n_half"
+      ],
+      "producer_file": "g1_v6_fit_drivers.py (1dae9d92)",
+      "producer_lines": "L656-L677 (run_stage2_fit meta)",
+      "status_v6_5_6": "match"
+    },
+    {
+      "consumer_file": "g1_v6_eval_stage2.py",
+      "consumer_function": "verify_stage2_scores_and_keys_binding",
+      "consumer_lines": "L138, L165-L168",
+      "artifact": "seal-v6.json",
+      "keys_read": ["record", "files['keys-judge-{1250|1400}.jsonl']"],
+      "producer_file": "split_v6.py (manifest 834b82fc)",
+      "producer_lines": "L228-L229",
+      "status_v6_5_6": "match"
+    },
+    {
+      "consumer_file": "g1_v6_eval_stage2.py",
+      "consumer_function": "verify_stage2_scores_and_keys_binding",
+      "consumer_lines": "L150-L196",
+      "artifact": "stage2_binding.json",
+      "keys_read": [
+        "seal_json_sha256",
+        "selected_stage2_n_half",
+        "scores_sha256",
+        "weights_sha256",
+        "judge_answers_sha256",
+        "judge_states_sha256",
+        "states_joined"
+      ],
+      "producer_file": "g1_v6_fit_drivers.py (1dae9d92)",
+      "producer_lines": "L769-L787 (run_stage2_score binding)",
+      "status_v6_5_6": "match"
+    },
+    {
+      "consumer_file": "g1_v6_eval_stage2.py",
+      "consumer_function": "verify_stage2_scores_and_keys_binding",
+      "consumer_lines": "L149-L196",
+      "artifact": "sealed_record.json (built by the independent reviewer from posted checkpoints 1-4)",
+      "keys_read": [
+        "seal_json_sha256",
+        "selected_stage2_n_half",
+        "keys_judge_sha256",
+        "weights_sha256",
+        "judge_answers_sha256",
+        "judge_states_sha256",
+        "states_joined"
+      ],
+      "producer_file": "independent reviewer (per G1_V6_PLAN.json checkpoints)",
+      "producer_lines": "G1_V6_PLAN.json L70-L82",
+      "status_v6_5_6": "match"
+    },
+    {
+      "consumer_file": "g1_v6_eval_stage2.py",
+      "consumer_function": "join_scores_with_keys_in_memory & _evaluate_stage2_core",
+      "consumer_lines": "L219-L248, L461-L470",
+      "artifact": "stage2_scores.jsonl & keys-judge-{1250|1400}.jsonl",
+      "keys_read": [
+        "stage2_scores: id, group, valid, value, scores.{'O+T+H', 'O+T', 'O', 'O+T, no extras', 'raw_log_probability'}",
+        "keys-judge: id, key"
+      ],
+      "producer_file": "g1_v6_fit_drivers.py (1dae9d92) L749-L760 & split_v6.py (834b82fc) L228",
+      "producer_lines": "g1_v6_fit_drivers.py L749-L760, split_v6.py L228",
+      "status_v6_5_6": "match_from_producer_code_private_files_unopened"
+    },
+    {
+      "consumer_file": "g1_v6_eval_stage2.py",
+      "consumer_function": "make_early_stop_verdict",
+      "consumer_lines": "L254-L263",
+      "artifact": "frozen_fit.json",
+      "keys_read": ["states_joined", "weights_sha256", "fit_answers_sha256", "n_fit"],
+      "producer_file": "g1_v6_fit_drivers.py (1dae9d92)",
+      "producer_lines": "L659, L663-L666",
+      "status_v6_5_6": "match"
+    }
+  ],
+  "hardcoded_plan_and_ops_hashes": [
+    {
+      "file": "g1_v6_fit_drivers.py",
+      "line": "L52",
+      "field": "PINNED_SCORE_PY_SHA256",
+      "value": "3d42f8023ba9de144995ec9e2911f514a33514026c9cc537ee6ac3901965181b",
+      "matches": "Gamma 75a72ac2c projects/self_transform/word_problems/score.py and pkg16/score.py (unchanged)"
+    },
+    {
+      "file": "G1_V6_PLAN.json",
+      "line": "L28, L217-L219, L552",
+      "field": "score.py, pkg15h (8f54b638 / 079d24c6 / 6400d4d6), states_f32_patch_spec.json (840a093c)",
+      "value": "All unchanged and verified against pkg16 and g1-plan-v6.5.6",
+      "matches": "exact"
+    },
+    {
+      "file": "G1_V6_PLAN.json",
+      "line": "L4891-L4905",
+      "field": "deliverable_scripts",
+      "value": "Refreshed exclusively for the 5 changed Python files (g1_v6_gate_and_price.py, test_g1_v6_gate_and_price.py, g1_v6_screen_summary.py, test_g1_v6_screen_summary.py, test_g1_v6_fit_drivers.py) by running unchanged build_g1_v6_plan.py; all other 8 script hashes identical to v6.5.3.",
+      "matches": "exact"
+    },
+    {
+      "file": "G1_V6_OPS.json (unpublished internal file)",
+      "line": "L24, L32, L54",
+      "field": "gatekeeper rules file hash, split_v6.py manifest (834b82fc), plan list text ref",
+      "value": "Unchanged (9fff282c); seal-v6.json (21f2357a) records v6.5.3 manifest 12553a6f and is NOT re-sealed; G1_V6_ERRATUM_1.json bridges v6.5.3 (12553a6f) -> v6.5.6.",
+      "matches": "unchanged_and_bridged_by_erratum"
+    },
+    {
+      "file": "states_f32_patch_spec.json",
+      "line": "all",
+      "field": "sha256 840a093cc4eb95a81b75a0b31751c4f15d16e13a2d32160a77c9bdd9bad17c13",
+      "value": "Unchanged; all pkg16 files already verified against it.",
+      "matches": "exact"
+    }
+  ],
+  "tokenizer_version_audit_0_22_2_vs_0_23_3": {
+    "context": "The sealing machine sealed split-1400/1250 using tokenizers 0.23.3 (recorded in seal-v6.json runtime); Jupiter /usr/bin/python3 has tokenizers 0.22.2. Policy: prefer (a) sealing-machine pre-tokenized IDs pinned by hash; use (b) full-part verification before scoring wherever a Jupiter program must tokenize text itself; any single token ID difference stops the part; install nothing on Jupiter; record python/numpy/torch/tokenizers versions in the Slot 0A pass file.",
+    "call_sites": [
+      {
+        "program": "split_v6.py (L167-L170)",
+        "where_run": "Sealing machine (already completed at seal time under tokenizers 0.23.3)",
+        "what_computed": "len(tok.encode(question + question_suffix_text, add_special_tokens=False).ids) for reading-block length sorting",
+        "must_agree_with_sealing_machine": "N/A (IS the sealing-machine reference; never recomputed on Jupiter)",
+        "policy": "(a) Sealed split-*.jsonl fixes exact block & row order on disk."
+      },
+      {
+        "program": "Stage 1 & Stage 2 rehearsal order checks (s1_rehearsal_no_chip, s2_*_rehearsal_no_chip)",
+        "where_run": "Jupiter",
+        "what_computed": "Compares input JSONL row IDs and order directly against sealed split-{1250|1400}.jsonl and screen-folds.json",
+        "must_agree_with_sealing_machine": "No tokenization performed (pure ID/order & SHA-256 check)",
+        "policy": "(a) Inputs carry sealing-machine pre-tokenized prompt_ids (opening_ids/question_ids/yes_no_ask_ids) pinned by hash."
+      },
+      {
+        "program": "pkg16/inkling_reader.cpp (L1580-L1599, L2625-L2665)",
+        "where_run": "Jupiter (C++ llama_tokenize / llama_detokenize using GGUF vocab, NOT Python tokenizers)",
+        "what_computed": "Uses explicit opening_ids / question_ids / yes_no_ask_ids / yes_token_id / no_token_id directly when present in input JSONL (zero text re-tokenization of prompts); calls llama_detokenize for answer_text and samples[*].text.",
+        "must_agree_with_sealing_machine": "YES -- g1_v6_fit_drivers.py::load_reader_split (L381, L388-L390) asserts r['prompt_ids'] == opening + tok.encode(q + suffix) AND tok.decode(answer_ids, skip_special_tokens=True) == r['answer_text'].",
+        "policy": "(a) Stage 0 practice input (price1_g16_group1.jsonl) and Stage 1/2 chip inputs carry pre-tokenized IDs pinned by hash; (b) in Stage 0 rehearsal, compare Jupiter tokenizers 0.22.2 vs inkling_reader --mode tokenize on every practice question and stop if any single token ID differs."
+      },
+      {
+        "program": "pkg16/make_answer_ref_input.py (L43-L44, L117, L219)",
+        "where_run": "Jupiter (Python /usr/bin/python3, tokenizers 0.22.2)",
+        "what_computed": "Copies cand['prompt_ids'] and cand['answer_ids'] directly from chip output; uses TokenizerAdapter only when yes_no_ask_text/yes_text lack explicit IDs in the practice/screen input.",
+        "must_agree_with_sealing_machine": "YES for yes_no_ask_ids / yes_token_id / no_token_id if text fields are passed instead of explicit IDs.",
+        "policy": "(a) Pass explicit yes_no_ask_ids / yes_token_id / no_token_id in pre-tokenized inputs; (b) verify every question's yes_no_ask_ids / yes_token_id / no_token_id and prompt_ids agree between Jupiter tokenizers 0.22.2 and inkling_reader/input before CPU scoring, stopping on any single ID difference."
+      },
+      {
+        "program": "pkg16/old_reader_cpu.py (L210, L573-L608)",
+        "where_run": "Jupiter (Python /usr/bin/python3, tokenizers 0.22.2)",
+        "what_computed": "Score mode reads explicit opening_ids / question_ids / answer_ids from make_answer_ref_input.py output (does not re-tokenize prompt or answer text). Loads tokenizer.json only for vocab/stop_ids metadata.",
+        "must_agree_with_sealing_machine": "Stop token IDs must match pkg16/prompts/word_problems_direct.json stop_tokens.",
+        "policy": "(a) Explicit IDs in ref_input.jsonl; stop IDs verified identical in Stage 0 rehearsal."
+      },
+      {
+        "program": "g1_v6_fit_drivers.py::load_reader_split (L326-L399)",
+        "where_run": "Host (sealing machine under tokenizers 0.23.3 for all key-reading runs: stage1-cv5, stage2-fit; or Jupiter under 0.22.2 for keyless stage2-score if run there)",
+        "what_computed": "Re-encodes opening_text and question + question_suffix_text with tokenizers and asserts exact list equality against r['prompt_ids']; decodes answer_ids and sample token_ids and asserts exact string equality against answer_text / text.",
+        "must_agree_with_sealing_machine": "YES -- exact list/string equality is asserted fail-closed on every single question.",
+        "policy": "(a) Chip inputs are pre-tokenized on the sealing machine under tokenizers 0.23.3 and pinned by hash; (b) if stage2-score runs on Jupiter (0.22.2), verify token IDs/decodes match across all questions first (fail-closed inside load_reader_split itself)."
+      }
+    ]
+  },
+  "producer_schema_verification": {
+    "cpu_test_binary_sha256": "4c94fa96a08ca8586d9508828b0a33c9a8616bd4fb55896423360bd209a827e3",
+    "submit_clock_hpp_sha256": "7cba0d82e84db6d567adabc0a865b84ec50a32956daf1d6e06d3dd3cf27fba14",
+    "check_answer_vs_ref_py_sha256": "5693506db854ccba103faefd646bb9d7193c425502db7196a95f52027d73d77d",
+    "groups_py_sha256": "9efd8e6e9b763c4fedff2902a87c233d5d8be90ae3c97cc502bb464e31a0a723",
+    "stage0_gate_synthetic_test_result": "PASS using CPU test binary 4c94fa96 outputs on 16 synthetic items + real check_answer_vs_ref.py (states.dtype='float32') + synthetic submit_clock JSON emitted by submit_clock.hpp Tracker::to_json() on synthetic timestamps (longest_ms=34.02, synthetic fixture value, NOT a live chip measurement); CPU test binary's own submit_clock={'vulkan': false} rejected fail-closed.",
+    "stage1_summary_and_gate_synthetic_test_result": "PASS using real pkg16/groups.py check output (N=400 synthetic items, G=16, float32, n_moved=1 from answers_differ, n_cut=19 from parity.questions, S['answers.jsonl'] verified against disk file) + synthetic submit_clock.hpp fixture (longest_ms=34.02)."
+  }
+}
