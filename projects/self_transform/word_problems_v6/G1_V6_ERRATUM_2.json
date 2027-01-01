@@ -1,0 +1,81 @@
+{
+ "schema_version": "1.0",
+ "record_type": "g1_v6_erratum",
+ "erratum_number": 2,
+ "previous_plan_version": "v6.5.6",
+ "previous_manifest_file": "g1-plan-v6.5.6.sha256",
+ "previous_manifest_sha256": "71196e2af0d92f7cb9c3221618f891342c4ebabb018248e75ab12e671384fb5f",
+ "new_plan_version": "v6.5.7",
+ "new_manifest_file": "g1-plan-v6.5.7.sha256",
+ "new_manifest_sha256": "pinned by shasum -a 256 g1-plan-v6.5.7.sha256 (outside self-hash)",
+ "gamma_base_commit": "6fe54569ee8f24613e3873d69638b5df2ac3ad01",
+ "seal_v6_json_sha256": "21f2357a29a1a2843e39e81ebf4a586ffcd2f4cb9294dae09ce3b0897b61bb4f",
+ "seal_unchanged_not_resealed": true,
+ "questions_read_before_erratum": 0,
+ "where_the_plan_stood": "Stage 0 stopped in its first step, the build self-test on Jupiter, before any chip part and on practice group 1 only. No model has read any question of the screen of 400 or of the main test.",
+ "scientific_or_rule_changes": "One unit-test bound in the build self-test. No run limit, parity limit, stop rule, statistical rule or seal changes.",
+ "amends": {
+  "file": "states_f32_patch_spec.json",
+  "sha256": "840a093cc4eb95a81b75a0b31751c4f15d16e13a2d32160a77c9bdd9bad17c13",
+  "item": "build_and_verification_split.local_source_patch_and_unit_tests[3]",
+  "requirement_as_written": "must PASS with states.dtype == \"float32\" and max_abs < 1e-5",
+  "file_left_unedited": true
+ },
+ "scope": {
+  "changed": "Only the final-stage part of two assertions in the package's states unit test, both on the synthetic seed-42 fixture (rdrr42) read in answer mode at batch size 4: after the full reading of 8 items, and after cut_answers keeps 3 of them.",
+  "unchanged_1e-5": "pass1, pass2 and pass3 at those two assertions; score mode on the seed-20270101 fixture; the late.py replay; every other assertion in the package"
+ },
+ "new_assertions": [
+  "per_stage_max_abs[pass1], [pass2] and [pass3] < 1e-5, each",
+  "max_rel_l2 < 4.0e-05 (the checker's own field: the largest, over its row pairs and all four stages, of ||c - r||_2 / max(||r||_2, 1e-8))",
+  "token_max_abs is no longer asserted at those two lines"
+ ],
+ "why": "A correct float32 reader cannot meet max_abs < 1e-5 at the final stage of this fixture. The fixture's last layers are ill-conditioned, so float32 rounding order alone moves the final stage by more than 1e-5: the same reader binary on Jupiter, changing only the batch size and the thread count (4 and 2 against 1 and 1), differs from itself by 1.66e-05 there. The bound passed once on a second machine at 9.95e-06, 0.5% under the line.",
+ "evidence": [
+  {
+   "what": "the stop: the self-test's answer-mode assertion measured token_max_abs 1.8835067749023438e-05, final stage only; pass1-3 at most 2.09e-07; the checker itself passed, 48 of 48 rows"
+  },
+  {
+   "what": "a diagnosis under a decision rule fixed before its data: verdict float32 rounding, arising upstream of the final norm; the final norm's own arithmetic is 2.4e-07 of the 1.88e-05",
+   "report_sha256": "6fffbcd95883826e7877f27e0235a94a922bfd8719e0c77b7087dffeddd5906d",
+   "files_sha256": "0a632a476ca8f97a5192e616d21ef7aa02040c4b33f7cc706335d6084a12d12a"
+  },
+  {
+   "what": "the bound's plan: the form (the checker's own max_rel_l2), the bound rule and the decision were fixed in its first version, before the float32 side's value in that form was first reported; a second version added one validity check (the emulator's float64 mode must reproduce the reference byte for byte) and disclosed that value",
+   "plan_v1_sha256": "147c859edab7d8d0d9c3a22dd3e17697ab405e3c0e8cd6c92eb5f2264ec37c1c",
+   "plan_v2_sha256": "05df6026794dc067f72c798892f894dd1efbafd4b0a6d2fca222332bcc6277a7",
+   "inputs_list_sha256": "9bfd0d833ad90f3ecad09d61b67cde6e34804b7ce3b71a427fd0bb7d41febfdd"
+  },
+  {
+   "what": "the one run of that plan",
+   "report_sha256": "6ba5e277dce1e2c888a0f2b8c3bd07657629ad81c80e6fe8639291f51f5fe01c",
+   "files_sha256": "6458f514f447f053cae51c5405d7448ce8c9242811f7aaf8bfe1eecc6725fe7d"
+  },
+  {
+   "what": "an independent reviewer's reproduction of every deciding number with separate code"
+  }
+ ],
+ "the_bound": {
+  "rule": "B = sqrt(M32 * M16), rounded to 2 significant figures; found only if B >= 5 * M32 and min(M16, M16_cut) >= 5 * B",
+  "M32": "6.2231e-06: the largest max_rel_l2 of three float32 emulations of the pure reference (dot products summed left to right, right to left, and in 8 lanes) against the stored reference; the emulator's float64 mode reproduces the reference byte for byte",
+  "M16": "2.5661e-04: the reference's own float16 states against its float32 states (median over the 192 row-stage slices 2.036e-04); the same on the cut path",
+  "B": "4.0e-05",
+  "margins": "6.43x above the float32 band and 6.42x below the float16 states"
+ },
+ "what_f16_still_fails": "A reader whose states carry float16 precision fails both kept checks: pass1-3 max_abs 6.10e-05, 1.32e-04 and 1.05e-04 against 1e-5 (at least 6.1x), and max_rel_l2 2.57e-04 against 4.0e-05.",
+ "margins_stated_plainly": "6.43x and 6.42x clear the 5x floor, but not by much. An absolute bound on the final stage could not: its margins would have been 4.83x and 4.48x. The bound is calibrated on one synthetic fixture at batch size 4 and says nothing about real-model precision. The Stage 0 parity limits on the practice questions are unchanged.",
+ "readers_against_the_new_bound": "the Jupiter reader that stopped: max_rel_l2 2.79e-06 (14x under); the same reader against itself at batch size 1 with 1 thread: 2.46e-06; after cut_answers: 9.9e-07",
+ "lessons": [
+  "A bound that passes locally with less than 2x margin is flagged before it is frozen. This one passed at 99.5% of its limit and was frozen anyway.",
+  "The form of a replacement bound is named before any margin is computed. Here the absolute form fails the rule and the row-scaled form passes; chosen afterwards, that would look like shopping for a form."
+ ],
+ "readme_erratum_sentence": "Erratum 2, before any reading: the build self-test's final-stage bound of 1e-5 could not be met by a correct float32 reader on its synthetic fixture; replaced there by max_rel_l2 < 4.0e-05 under a rule fixed in advance; pass1-3 keep 1e-5.",
+ "changed_files_in_gamma": [],
+ "added_files_in_gamma": [
+  {
+   "file": "G1_V6_ERRATUM_2.json",
+   "new_sha256": "pinned in g1-plan-v6.5.7.sha256"
+  }
+ ],
+ "package": "The package's states unit test changes at those two assertions and their two print lines only, recorded as dev_6 in its deviations file with this erratum's sha256."
+}
