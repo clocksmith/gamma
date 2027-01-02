@@ -197,3 +197,18 @@ gamma_b0_status gamma_b0_decode_u32(gamma_b0_decoder *decoder, uint32_t *value_o
 size_t gamma_b0_decoder_consumed(const gamma_b0_decoder *decoder) {
     return decoder != NULL ? decoder->in_pos : 0u;
 }
+
+gamma_b0_status gamma_b0_decoder_finish(const gamma_b0_decoder *decoder) {
+    if (decoder == NULL) {
+        return GAMMA_B0_ERR_ARGUMENT;
+    }
+    if (decoder->ran_out != 0u) {
+        return GAMMA_B0_ERR_INPUT_END;
+    }
+    /* The encoder ends with the four bytes of its low bound, and the decoder
+     * holds the last four bytes it read. */
+    if (decoder->in_pos != decoder->in_len || decoder->code != decoder->low) {
+        return GAMMA_B0_ERR_CORRUPT;
+    }
+    return GAMMA_B0_OK;
+}

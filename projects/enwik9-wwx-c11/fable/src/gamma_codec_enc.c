@@ -47,6 +47,7 @@ static gamma_codec_status codec_enc_from_b0(gamma_b0_status status) {
     case GAMMA_B0_ERR_STORAGE:
     case GAMMA_B0_ERR_OUTPUT_FULL:
     case GAMMA_B0_ERR_INPUT_END:
+    case GAMMA_B0_ERR_CORRUPT:
         return GAMMA_CODEC_ERR_WORKSPACE;
     }
     return GAMMA_CODEC_ERR_ARGUMENT;
@@ -159,6 +160,10 @@ gamma_codec_status gamma_codec_encoder_init(gamma_codec_encoder *encoder,
     }
     status = codec_enc_from_b0(gamma_b0_encoder_begin(&encoder->coder, base + layout.coder_out,
                                                       CODER_OUT_BYTES));
+    if (status != GAMMA_CODEC_OK) {
+        return status;
+    }
+    status = codec_enc_from_b0(gamma_b0_encode_u32(&encoder->coder, config->block_cap));
     if (status != GAMMA_CODEC_OK) {
         return status;
     }

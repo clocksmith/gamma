@@ -92,6 +92,8 @@ static gamma_codec_status codec_from_b0(gamma_b0_status status) {
         return GAMMA_CODEC_ERR_WORKSPACE;
     case GAMMA_B0_ERR_INPUT_END:
         return GAMMA_CODEC_ERR_TRUNCATED;
+    case GAMMA_B0_ERR_CORRUPT:
+        return GAMMA_CODEC_ERR_CORRUPT;
     }
     return GAMMA_CODEC_ERR_ARGUMENT;
 }
@@ -342,7 +344,7 @@ gamma_codec_status gamma_codec_decode(const uint8_t *archive, size_t archive_len
     if (!gamma_codec_aligned(storage) || storage_bytes < layout.total) {
         return GAMMA_CODEC_ERR_WORKSPACE;
     }
-    if (archive_len - header_len < GAMMA_B0_FLUSH_BYTES + GAMMA_CODEC_TRAILER_BYTES) {
+    if (archive_len - header_len < GAMMA_CODEC_STREAM_MIN + GAMMA_CODEC_TRAILER_BYTES) {
         return GAMMA_CODEC_ERR_TRUNCATED;
     }
     const uint8_t *trailer = archive + archive_len - GAMMA_CODEC_TRAILER_BYTES;
@@ -361,6 +363,14 @@ gamma_codec_status gamma_codec_decode(const uint8_t *archive, size_t archive_len
     if (status != GAMMA_CODEC_OK) {
         return status;
     }
+    uint32_t coded_cap = 0u;
+    status = codec_from_b0(gamma_b0_decode_u32(&run.coder, &coded_cap));
+    if (status != GAMMA_CODEC_OK) {
+        return status;
+    }
+    if (coded_cap != header.block_cap) {
+        return GAMMA_CODEC_ERR_CORRUPT;
+    }
     gamma_sha256_begin(&run.digest);
     run.stage_count = header.stage_count;
     run.arena_a = base + layout.arena_a;
@@ -376,8 +386,11 @@ gamma_codec_status gamma_codec_decode(const uint8_t *archive, size_t archive_len
     if (status != GAMMA_CODEC_OK) {
         return status;
     }
-    if (gamma_b0_decoder_consumed(&run.coder) != stream_len ||
-        gamma_codec_get_u64(trailer + TRAILER_LENGTH_AT) != run.raw_bytes) {
+    status = codec_from_b0(gamma_b0_decoder_finish(&run.coder));
+    if (status != GAMMA_CODEC_OK) {
+        return status;
+    }
+    if (gamma_codec_get_u64(trailer + TRAILER_LENGTH_AT) != run.raw_bytes) {
         return GAMMA_CODEC_ERR_CORRUPT;
     }
     uint8_t digest[GAMMA_SHA256_BYTES];

@@ -46,6 +46,42 @@ static uint8_t *encode_all(const uint8_t *raw, size_t length, size_t chunk, size
     return coded;
 }
 
+/* The stream is canonical: with any one bit of its last six bytes changed,
+ * or a byte added, it no longer decodes to the input and finishes clean. The
+ * archive test changes every bit of a whole archive. */
+static void check_canonical(const uint8_t *coded, size_t coded_len, const uint8_t *raw,
+                            size_t length) {
+    uint8_t *copy = malloc(coded_len + 1u);
+    uint8_t *decoded = malloc(length == 0u ? 1u : length);
+    assert(copy != NULL && decoded != NULL);
+    memcpy(copy, coded, coded_len);
+    copy[coded_len] = 0u;
+    const size_t first = coded_len > 6u ? coded_len - 6u : 0u;
+    for (size_t bit = first * 8u; bit <= coded_len * 8u; ++bit) {
+        const size_t changed_len = bit == coded_len * 8u ? coded_len + 1u : coded_len;
+        if (bit < coded_len * 8u) {
+            copy[bit / 8u] ^= (uint8_t)(1u << (bit % 8u));
+        }
+        b0_fixture fixture;
+        fixture_open(&fixture);
+        gamma_b0_decoder decoder;
+        gamma_b0_status status = gamma_b0_decoder_begin(&decoder, copy, changed_len);
+        if (status == GAMMA_B0_OK) {
+            status = gamma_b0_decode_bytes(&fixture.model, &decoder, decoded, length);
+        }
+        if (status == GAMMA_B0_OK) {
+            status = gamma_b0_decoder_finish(&decoder);
+        }
+        assert(status != GAMMA_B0_OK || (length != 0u && memcmp(decoded, raw, length) != 0));
+        fixture_close(&fixture);
+        if (bit < coded_len * 8u) {
+            copy[bit / 8u] ^= (uint8_t)(1u << (bit % 8u));
+        }
+    }
+    free(decoded);
+    free(copy);
+}
+
 static void round_trip(const char *name, const uint8_t *raw, size_t length) {
     size_t coded_len = 0u;
     uint8_t *coded = encode_all(raw, length, length == 0u ? 1u : length, &coded_len);
@@ -60,7 +96,11 @@ static void round_trip(const char *name, const uint8_t *raw, size_t length) {
     assert(length == 0u || memcmp(decoded, raw, length) == 0);
     /* The decoder reads exactly what the encoder wrote: no more, no less. */
     assert(gamma_b0_decoder_consumed(&decoder) == coded_len);
+    assert(gamma_b0_decoder_finish(&decoder) == GAMMA_B0_OK);
     fixture_close(&fixture);
+    if (length <= 70000u) {
+        check_canonical(coded, coded_len, raw, length);
+    }
 
     /* The same input codes to the same bytes, whole or in 777-byte calls. */
     size_t again_len = 0u;

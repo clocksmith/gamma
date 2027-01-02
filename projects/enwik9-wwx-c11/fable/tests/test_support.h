@@ -28,8 +28,38 @@ static inline uint32_t test_random(uint32_t *state) {
 static inline void test_fill_random(uint8_t *out, size_t length, uint32_t seed) {
     uint32_t state = seed;
     for (size_t i = 0u; i < length; ++i) {
-        out[i] = (uint8_t)test_random(&state);
+        out[i] = (uint8_t)(test_random(&state) >> 16); /* the top byte: full period */
     }
+}
+
+/* A sink that collects bytes on the heap, or refuses them past a limit. */
+typedef struct grow {
+    uint8_t *data;
+    size_t len;
+    size_t cap;
+    size_t refuse_at; /* the sink fails once len would pass this */
+    size_t calls;
+} grow;
+
+static inline int grow_write(void *userdata, const uint8_t *data, size_t length) {
+    grow *out = userdata;
+    out->calls += 1u;
+    if (out->len + length > out->refuse_at) {
+        return 1;
+    }
+    if (out->len + length > out->cap) {
+        out->cap = (out->len + length) * 2u;
+        out->data = realloc(out->data, out->cap);
+        assert(out->data != NULL);
+    }
+    memcpy(out->data + out->len, data, length);
+    out->len += length;
+    return 0;
+}
+
+static inline grow grow_open(void) {
+    const grow out = {NULL, 0u, 0u, SIZE_MAX, 0u};
+    return out;
 }
 
 static inline size_t test_put(uint8_t *out, size_t cap, size_t length, const char *text) {

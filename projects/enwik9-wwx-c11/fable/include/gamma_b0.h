@@ -29,7 +29,8 @@ typedef enum gamma_b0_status {
     GAMMA_B0_ERR_ARGUMENT = 1,    /* null pointer, bad configuration or alignment */
     GAMMA_B0_ERR_STORAGE = 2,     /* caller storage is too small */
     GAMMA_B0_ERR_OUTPUT_FULL = 3, /* nothing was coded; give more output room */
-    GAMMA_B0_ERR_INPUT_END = 4    /* the coded stream ended early */
+    GAMMA_B0_ERR_INPUT_END = 4,   /* the coded stream ended early */
+    GAMMA_B0_ERR_CORRUPT = 5      /* not a stream the encoder writes */
 } gamma_b0_status;
 
 /* Input index of each prediction, also the model nibble of a trace tag. */
@@ -139,5 +140,12 @@ gamma_b0_status gamma_b0_decode_u32(gamma_b0_decoder *decoder, uint32_t *value_o
 /* Bytes of the stream the decoder has consumed. After the last decode of a
  * complete stream this equals the encoder's total output. */
 size_t gamma_b0_decoder_consumed(const gamma_b0_decoder *decoder);
+/* Call after the last decode. GAMMA_B0_OK only when no byte is unread, none
+ * was missing, and the last four are the encoder's own. This makes the stream
+ * canonical. The decoder's interval always contains its code, so every byte
+ * it drops is the byte an encoder emits for the same symbols; this check
+ * covers the four it never drops. A changed stream therefore decodes to
+ * different symbols or is refused here. */
+gamma_b0_status gamma_b0_decoder_finish(const gamma_b0_decoder *decoder);
 
 #endif /* GAMMA_B0_H */

@@ -9,6 +9,8 @@
 
 #define GAMMA_CODEC_CHUNK 4096u /* frame bytes per coder call */
 #define GAMMA_CODEC_MAGIC_BYTES 8u
+/* The shortest stream: the block cap, the end marker and the coder's flush. */
+#define GAMMA_CODEC_STREAM_MIN (8u + GAMMA_B0_FLUSH_BYTES)
 
 extern const uint8_t gamma_codec_magic[GAMMA_CODEC_MAGIC_BYTES];
 extern const uint8_t gamma_codec_end_magic[GAMMA_CODEC_MAGIC_BYTES];

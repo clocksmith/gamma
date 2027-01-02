@@ -7,9 +7,11 @@
  *   header   magic "GMB0ARC1", u16 version, u8 hash_bits, u8 history_bits,
  *            u8 stage_count, 3 zero bytes, u32 block_cap, u32 model_version,
  *            8 zero bytes, then u16 tx_id per stage in forward order
- *   stream   one B_0 stream: per block a u32 frame length coded at probability
- *            one half, then the frame bytes coded through the model; a zero
- *            length ends the stream. The model stays warm across blocks.
+ *   stream   one B_0 stream. First block_cap again, as a u32 coded at
+ *            probability one half, so a changed header cannot pass. Then per
+ *            block a u32 frame length coded the same way and the frame bytes
+ *            coded through the model; a zero length ends the stream. The
+ *            model stays warm across blocks.
  *   trailer  u64 raw length, SHA-256 of the raw bytes, magic "GMB0END1"
  * A frame is what gamma_tx_chain_encode_block returned for one raw block.
  */
