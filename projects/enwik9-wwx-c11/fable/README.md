@@ -6,11 +6,11 @@ build reads them. It is the compressor that the
 [residual trace and transform kit](../../enwik9-block-search-v1/tx/README.md)
 plugs into, written to [Fawn's C style](#style).
 
-No whole-corpus enwik9 result is claimed and no sealed range has been read.
-The numbers below come from generated pages, this collection's three existing
-inputs, and the first 1, 10 and 100 MB of enwik9, a range that earlier steps
-had already used. A trial like this can choose what to build next. It does
-not meet goal E3 or E4.
+No whole-corpus enwik9 result is claimed. The numbers below come from
+generated pages, this collection's three existing inputs, and the first 1, 10
+and 100 MB of enwik9. The 100 MB runs read three ranges that the block-search
+project keeps sealed; [the prefix section](#ranges-read) names them. A trial
+like this can choose what to build next. It does not meet goal E3 or E4.
 
 ## What it does
 
@@ -139,8 +139,24 @@ is far below the 3.8% on generated pages. The larger tables save 1.0% at
 
 Encoding 100 MB took 53 to 57 seconds, one run each with twelve jobs at once.
 The program's sources gzip to 38,187 bytes, which these sizes exclude. The
-other builds' prefix sizes are not yet in this collection's evidence folder,
-so no ranking is stated here.
+other builds' prefix sizes are in [the matched comparison](../evidence/matched-20270101.json).
+
+### Ranges read
+
+The [block-search plan](../../enwik9-block-search-v1/PLAN.doc.jsonl) fixes
+what each enwik9 range is for. These runs did not follow it. Until
+2027-01-02 this page wrongly said that no sealed range had been read.
+
+| Runs | Bytes read | What the plan says about them |
+| --- | --- | --- |
+| 1 MB | 0 to 1,000,000 | Exposed calibration |
+| 10 MB | 0 to 10,000,000 | Includes 3,000,000 to 10,000,000, reserved for the independent-vocabulary project |
+| 100 MB | 0 to 100,000,000 | Includes E2 calibration (28,311,552 to 33,554,432), H2 (33,554,432 to 41,943,040) and H3 (67,108,864 to 83,886,080), all sealed |
+
+Each run recorded one archive size for its whole prefix and none for a range
+inside it. The program was not changed afterwards; its code is still that of
+`444597a11`. Those ranges are no longer blind for B_0 or transform 204, so
+no later result for either on them counts as held out.
 
 ## What has been checked
 
@@ -157,8 +173,8 @@ so no ranking is stated here.
   refuses six altered copies. Its `trace.mjs` packs this build's records.
   Release and research builds write the same stream.
 
-Not checked: the rest of enwik9, any sealed range, big-endian or 32-bit
-hosts, Clang, and speed under controlled conditions.
+Not checked: the rest of enwik9, big-endian or 32-bit hosts, Clang, and
+speed under controlled conditions. No blind range has served as a test.
 
 ## Style
 

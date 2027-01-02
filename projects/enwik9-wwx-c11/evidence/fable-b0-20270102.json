@@ -17,7 +17,7 @@
     "history_bits": 22,
     "block_bytes": 8388608
   },
-  "claims_boundary": "Prefix measurements only. The runs read bytes 0 to 100,000,000 of enwik9 through three prefix files, a range earlier steps had already used, and no sealed range. No whole-corpus result and no E3 or E4 claim. Sizes on generated pages show the transform works on its target, not its worth on real text.",
+  "claims_boundary": "Prefix measurements only, and not blind. The runs read bytes 0 to 100,000,000 of enwik9 through three prefix files. The 100 MB runs read three ranges that projects/enwik9-block-search-v1/PLAN.doc.jsonl keeps sealed, and the 10 MB runs read the range it reserves for the independent-vocabulary project. No whole-corpus result and no E3 or E4 claim. Sizes on generated pages show the transform works on its target, not its worth on real text.",
   "timing": "one run each, elapsed seconds including launch and file IO; not a benchmark",
   "peak_rss_kb": 100192,
   "results": [
@@ -259,7 +259,6 @@
       "default": "-m 22 -w 22",
       "large": "-m 26 -w 27"
     },
-    "range_read": "enwik9 bytes [0, 100000000); exposed, not sealed",
     "timing": "one run each, twelve jobs at once on a 32-thread host; elapsed seconds including launch and file IO; not a benchmark",
     "program_source": {
       "files": 23,
@@ -485,6 +484,33 @@
         "peak_rss_kb": 1696356,
         "round_trip": "exact"
       }
-    ]
+    ],
+    "ranges_read": [
+      {
+        "runs": "1 MB",
+        "bytes": [
+          0,
+          1000000
+        ],
+        "plan": "inside C0 exposed calibration [0, 3000000)"
+      },
+      {
+        "runs": "10 MB",
+        "bytes": [
+          0,
+          10000000
+        ],
+        "plan": "includes [3000000, 10000000), reserved for the earlier independent-vocabulary project"
+      },
+      {
+        "runs": "100 MB",
+        "bytes": [
+          0,
+          100000000
+        ],
+        "plan": "includes E2 calibration [28311552, 33554432), H2 blind pruning [33554432, 41943040) and H3 codec confirmation [67108864, 83886080), all sealed"
+      }
+    ],
+    "correction": "Until 2027-01-02T02:50Z this record and the README said the range was exposed and not sealed. That was wrong. Each run recorded one archive size for its whole prefix and none for a range inside it. The program is unchanged since 444597a11. The sealed ranges are no longer blind for B_0 or transform 204."
   }
 }
