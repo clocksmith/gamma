@@ -30,12 +30,15 @@ jobs:
         with:
           sparse-checkout: |
             projects/self_transform
+            projects/enwik9-block-search-v1/tx
             tools/codegen-bench
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Preserved study tests from a foreign working directory
         run: npm --prefix projects/self_transform test
+      - name: Synthetic C11 transform and residual trace contracts
+        run: node --test projects/enwik9-block-search-v1/tx/tests/kit.test.mjs
       - name: Benchmark infrastructure and optional browser dependency
         run: |
           node tools/codegen-bench/tests/benchmark.test.js

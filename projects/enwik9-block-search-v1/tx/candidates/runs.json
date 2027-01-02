@@ -1,0 +1,26 @@
+{
+  "schema_version": "gamma.tx_candidate.v1",
+  "tx_id": 1,
+  "domain_id": 1,
+  "name": "synthetic_runs",
+  "target_trace_motifs": {
+    "slice_sha256": "6896d9ea3f73a4434f5832bc65714e7d066f177373f36f34dc8a6f735daa41b1",
+    "ctx_regimes": [0],
+    "min_targeted_excess_kb": 0
+  },
+  "abi": {
+    "dec_source": "candidates/runs_dec.c",
+    "enc_source": "candidates/runs_enc.c",
+    "dec_symbol": "runs_decode",
+    "enc_symbol": "runs_encode",
+    "max_side_streams": 1,
+    "dec_scratch_bytes": 0,
+    "enc_scratch_bytes": 8388608,
+    "external_binaries": []
+  },
+  "compile_gates": {
+    "ubsan_asan_s_dev_required": true,
+    "freestanding_nostdlib_clean": true,
+    "max_fallback_block_ratio": 0.15
+  }
+}
