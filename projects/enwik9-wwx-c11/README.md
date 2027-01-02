@@ -46,6 +46,9 @@ cmp README.md "$out/decoded"
 
 ## Hybrid development results
 
+An [extra vote from a normalized suffix](folded-match/README.md) saved 119 bytes
+including program cost on the 10 MB raw test. It lost the other three comparisons.
+
 [Revision 41](hybrid/README.md) reduced the first 10 MB archive from 1,932,506
 to 1,914,333 bytes. Raw and automatic mode produced identical archives.
 The [measurements](hybrid/results.json) include the two forced modes,
