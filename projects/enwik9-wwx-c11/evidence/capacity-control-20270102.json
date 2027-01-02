@@ -1,0 +1,156 @@
+{
+ "purpose": "Capacity control for the matched comparison: two-layer with only its table cap changed (line_mask bits < N instead of bits < 22), so its memory comes near the Gemini build's.",
+ "date_utc": "2027-01-02",
+ "base": "two-layer/wwx_beat_part2.c at eb795a1a2, assembled with the codex-patched Part 1; the only change is the cap in line_mask",
+ "host": "mars",
+ "machine": "arm64",
+ "compiler": "Apple clang version 17.0.0 (clang-1700.3.19.1)",
+ "flags": [
+  "-O3",
+  "-std=c11"
+ ],
+ "jobs": {
+  "10 MB": 2,
+  "100 MB": 2,
+  "note": "the 10 MB and 100 MB runs ran at the same time on one host; times compare only within one file"
+ },
+ "complete_bytes": "archive plus gzip -9 of the one-file C source; the same program decodes",
+ "builds": {
+  "two-layer-b16": {
+   "source_bytes": 50414,
+   "source_gzip9_bytes": 13809,
+   "source_sha256": "b9b79139f4c52729a1201a1ed6e2a615c8d359b41eb08963fca4f5b44b44d54f",
+   "binary_bytes": 68240
+  },
+  "two-layer-b17": {
+   "source_bytes": 50414,
+   "source_gzip9_bytes": 13811,
+   "source_sha256": "2f689f91c25bc2872fbd9a82a6506812e3ffa5d8c2ccb855b1085e14b1de62e0",
+   "binary_bytes": 68240
+  },
+  "two-layer-b18": {
+   "source_bytes": 50414,
+   "source_gzip9_bytes": 13811,
+   "source_sha256": "917d8964db6a8a06492ded206c0b9a0adccd4d58bd380246584ac3697cef7ad5",
+   "binary_bytes": 68240
+  },
+  "two-layer-b20": {
+   "source_bytes": 50414,
+   "source_gzip9_bytes": 13809,
+   "source_sha256": "59b2c73307a005fdf65770d16b918897680fec57fd4fa98caa1b7db6e38883c7",
+   "binary_bytes": 68240
+  }
+ },
+ "inputs": {
+  "enwik9_10000000.bin": {
+   "bytes": 10000000,
+   "sha256": "5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97"
+  },
+  "enwik9_100000000.bin": {
+   "bytes": 100000000,
+   "sha256": "2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8"
+  }
+ },
+ "results": [
+  {
+   "impl": "two-layer-b16",
+   "input": "enwik9_10000000.bin",
+   "mode": "raw",
+   "bytes": 2090242,
+   "archive_sha256": "88a2858bcce2334e47ecd648a5646bd99bf7491ea7310dea0319cf016db77c3f",
+   "exact": true,
+   "encode_s": 52.92,
+   "decode_s": 65.2,
+   "encode_peak_mib": 84,
+   "decode_peak_mib": 84,
+   "complete_bytes": 2104051
+  },
+  {
+   "impl": "two-layer-b17",
+   "input": "enwik9_10000000.bin",
+   "mode": "raw",
+   "bytes": 2033105,
+   "archive_sha256": "ee705098ce68d0d3a3bfe6f3a7d596acf11deef95f826f569e799c50e77863c3",
+   "exact": true,
+   "encode_s": 53.22,
+   "decode_s": 65.49,
+   "encode_peak_mib": 110,
+   "decode_peak_mib": 110,
+   "complete_bytes": 2046916
+  },
+  {
+   "impl": "two-layer-b18",
+   "input": "enwik9_10000000.bin",
+   "mode": "raw",
+   "bytes": 1991403,
+   "archive_sha256": "ebb4b44ddd74e78dcff020dfa3d057fc82b0e0f4d0be3a765164ad628fab34b1",
+   "exact": true,
+   "encode_s": 80.16,
+   "decode_s": 76.95,
+   "encode_peak_mib": 160,
+   "decode_peak_mib": 160,
+   "complete_bytes": 2005214
+  },
+  {
+   "impl": "two-layer-b20",
+   "input": "enwik9_10000000.bin",
+   "mode": "raw",
+   "bytes": 1947822,
+   "archive_sha256": "db63ac682dc79884625e5afcbe53be29ede0bea206563557708ba9b578b7d20e",
+   "exact": true,
+   "encode_s": 79.45,
+   "decode_s": 76.3,
+   "encode_peak_mib": 461,
+   "decode_peak_mib": 460,
+   "complete_bytes": 1961631
+  },
+  {
+   "impl": "two-layer-b16",
+   "input": "enwik9_100000000.bin",
+   "mode": "raw",
+   "bytes": 20564533,
+   "archive_sha256": "4428be16b196a982c42ce2ad082400392cc54dada4865b4d3f07f73295add0cb",
+   "exact": true,
+   "encode_s": 596.5,
+   "decode_s": 535.38,
+   "encode_peak_mib": 274,
+   "decode_peak_mib": 274,
+   "complete_bytes": 20578342
+  },
+  {
+   "impl": "two-layer-b17",
+   "input": "enwik9_100000000.bin",
+   "mode": "raw",
+   "bytes": 19905710,
+   "archive_sha256": "588839e498540a2bf75a8a4dc443ed090703fb4f7acee83455c3bb729eb170f7",
+   "exact": true,
+   "encode_s": 598.71,
+   "decode_s": 538.25,
+   "encode_peak_mib": 298,
+   "decode_peak_mib": 298,
+   "complete_bytes": 19919521
+  }
+ ],
+ "references": {
+  "two-layer full tables": {
+   "10 MB": {
+    "bytes": 1932506,
+    "peak_mib": 1690
+   },
+   "100 MB": {
+    "bytes": 17875045,
+    "peak_mib": 1798
+   }
+  },
+  "gemini auto": {
+   "10 MB": {
+    "bytes": 2154519
+   },
+   "100 MB": {
+    "bytes": 20804450
+   }
+  },
+  "source": "evidence/matched-20270101.json"
+ },
+ "ranges_read": "The 10 MB prefix contains [3000000,10000000), reserved in ../enwik9-block-search-v1/PLAN.doc.jsonl for the independent-vocabulary study. The 100 MB prefix also contains E2 [28311552,33554432), H2 [33554432,41943040) and H3 [67108864,83886080), which that plan seals. Not sealed-range evidence."
+}

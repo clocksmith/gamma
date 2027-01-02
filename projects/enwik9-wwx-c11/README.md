@@ -79,6 +79,20 @@ so these runs do not separate its model from table capacity. Its settings were
 tuned on the first 1 MB and on bytes 5,000,000 to 8,999,999, so its 10 MB result
 is not held out.
 
+A [capacity control](evidence/capacity-control-20270102.json) changed only
+two-layer's table cap. With 2^16 and 2^17 slots per context it peaked at 84 and
+110 MiB on 10 MB, for 2,090,242 and 2,033,105 B, and at 274 and 298 MiB on
+100 MB, for 20,564,533 and 19,905,710 B. So near Gemini's memory two-layer is
+3% to 6% smaller than Gemini on 10 MB and 1% to 4% smaller on 100 MB, against
+10% and 14% with full tables. Most of the 100 MB lead comes from memory.
+
+Ranges read: the 10 MB prefix contains bytes 3,000,000 to 9,999,999, which the
+[block-search plan](../enwik9-block-search-v1/PLAN.doc.jsonl) reserves for the
+independent-vocabulary study, and two-layer's tuning slice lies inside them. The
+100 MB prefix also contains the ranges that plan seals: E2 [28,311,552,
+33,554,432), H2 [33,554,432, 41,943,040) and H3 [67,108,864, 83,886,080). None
+of these results is sealed-range evidence.
+
 The same file records two faults in the Gemini build. Its mixer shifts a
 negative value left, which the undefined-behaviour sanitizer stops on. Its
 decoder keeps running on an archive that states a 2^33-byte stream.
