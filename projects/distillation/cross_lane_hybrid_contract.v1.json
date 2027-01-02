@@ -23,6 +23,7 @@
         "p95",
         "p99"
       ],
+      "quantile_definition": "linear_interpolation_sorted_complete_requests",
       "mean_vs_quantile_rule": "Compute p50, p95, and p99 empirically from complete per-request latencies T_req (never from a mean formula using p_fallback * T_fallback, which hides rare fallback spikes). Report all 3 quantiles on every lane; p50 and p99 gate every lane, and p95 additionally gates ANN retrieval comparisons."
     },
     "safe_abstention_invariant": {
@@ -36,10 +37,13 @@
         "seed",
         "verifier_call_count",
         "raw_heldout_outputs_path",
+        "raw_heldout_outputs_sha256",
+        "latency_measurements_path",
+        "latency_measurements_sha256",
         "b_sys_bytes",
         "latency_ms_quantiles"
       ],
-      "rule": "Block comparative policy or capability claims until contract checks and smoke suites pass and every run emits an immutable receipt pinning all required_receipt_fields."
+      "rule": "Block comparative policy or capability claims until contract checks and smoke suites pass and every run emits an immutable receipt pinning all required_receipt_fields with verified file digests and recomputed quantiles."
     }
   },
   "lanes": {

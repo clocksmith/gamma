@@ -68,6 +68,47 @@
     "max_accuracy_drop_vs_g4a_at_32_64_128",
     "max_switch_to_first_token_ms"
   ],
+  "threshold_bounds": {
+    "min_program_marginal_gain_pp": {
+      "type": "number",
+      "gt": 0.0,
+      "lte": 100.0
+    },
+    "max_residual_only_retention_fraction": {
+      "type": "number",
+      "gt": 0.0,
+      "lt": 1.0
+    },
+    "max_fit_flop_ratio_vs_g4a": {
+      "type": "number",
+      "gt": 0.0,
+      "lte": 100.0
+    },
+    "min_net_byte_saving_fraction": {
+      "type": "number",
+      "gt": 0.0,
+      "lt": 1.0
+    },
+    "max_accuracy_drop_vs_g4a_at_32_64_128": {
+      "type": "integer",
+      "gte": 0,
+      "lte": 2
+    },
+    "max_switch_to_first_token_ms": {
+      "type": "number",
+      "gt": 0.0,
+      "lte": 600000.0
+    }
+  },
+  "canonical_arm_ids": [
+    "program_residual_g4b",
+    "stored_lora_g4a",
+    "byte_rank_matched_control",
+    "episodic_retrieval_g3",
+    "strong_prompting_thinking",
+    "unchanged_base_weights",
+    "larger_unspecialized_generic_model"
+  ],
   "structural_rules": {
     "g4a_before_g4b": "Do not search for compact weight-synthesis programs P to reconstruct an unqualified LoRA delta that fails to beat prompting or retrieval on sealed holdouts.",
     "functional_objective_not_frobenius": "Fit (P, alpha, R) against activation- or Fisher-weighted functional divergence (e.g., teacher-student logit KL or middle-loop hidden-state matching on a calibration slice excluding sealed holdouts), never raw Euclidean weight distance alone, and accept solely on sealed unseen-task verification.",

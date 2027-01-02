@@ -57,6 +57,8 @@ jobs:
           sparse-checkout: |
             /tools/
             /tests/
+            /projects/self_transform/g4b_program_residual_contract.v1.json
+            /projects/distillation/cross_lane_hybrid_contract.v1.json
             /projects/enwiki9/tools/
             /projects/enwiki9/tests/
             /projects/enwiki9/docs/archive-maintenance/
@@ -71,11 +73,13 @@ jobs:
           python tools/retained_artifacts.py check-boundary --catalog projects/enwiki9/docs/archive-maintenance/retained-artifacts.json --root .
           python tools/retained_artifacts.py check-boundary --catalog projects/enwiki9/docs/archive-maintenance/retained-attention-traces.json --root .
           python tools/retained_artifacts.py check-boundary --catalog projects/enwiki9/docs/archive-maintenance/retained-results-20261227.json --root .
+          python tools/check_hybrid_contracts.py
           python -m unittest discover -s tests -p test_retained_artifacts.py
           python -m unittest discover -s projects/enwiki9/tests -p test_archive_inventory.py
           python -m unittest discover -s projects/enwiki9/tests -p test_raw_reverse_restore.py
           python -m unittest discover -s projects/enwiki9/tests -p test_attention_trace_restore.py
           python -m unittest discover -s tests -p test_component_map.py
+          python -m unittest discover -s tests -p test_hybrid_contracts.py
 
   enwiki9:
     if: github.event_name == 'workflow_dispatch' && inputs.enwiki9_groups
