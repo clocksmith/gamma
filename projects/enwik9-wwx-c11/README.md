@@ -125,3 +125,18 @@ checks. No full enwik9 result or sealed-range evidence is claimed here.
 
 The [residual trace and transform kit](../enwik9-block-search-v1/tx/README.md)
 has its own interface and tests.
+
+## Fable B_0
+
+[Fable B_0](fable/README.md) is a separate compressor with its own archive
+format, Makefile and tests. Its archives start with `GMB0ARC1`. `assemble.py`
+does not build it and it cannot read WWB1 files. It is the integer-only
+context-mixing coder that the transform kit plugs into.
+
+On the same three enwik9 prefixes, with transform 204, its archives are
+237,576, 2,246,779 and 21,331,695 bytes using 1.7 GB of tables, and 240,003,
+2,342,736 and 23,094,363 bytes at its default 0.2 GB. With the larger tables
+it is smaller than XML depth at every size and smaller than Codex on 100 MB.
+Gemini and two-layer are smaller throughout. [Its record](evidence/fable-b0-20270102.json)
+has the hashes, settings and checks. Its runs used another host, so the times
+do not compare with the table above.
