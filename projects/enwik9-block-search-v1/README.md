@@ -7,6 +7,10 @@ transforms in the [revised protocol](E1b.doc.jsonl).
 
 ## Evidence
 
+[The cmix-max-flex 1.2 build](parent-build/README.md) reproduced the published
+compressor and decoder stub hashes. Its corpus score remains unreplicated.
+[Component tests](semantic-cache/README.md) cover index storage and paging.
+
 The [first protocol](PLAN.doc.jsonl) failed during the reference decode. In
 [trial 6](C0-legacy-failure.json) all three blocks chose the archived
 word-map transform. This format lets an escaped high byte double as a
