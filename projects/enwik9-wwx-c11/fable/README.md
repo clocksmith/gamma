@@ -6,10 +6,11 @@ build reads them. It is the compressor that the
 [residual trace and transform kit](../../enwik9-block-search-v1/tx/README.md)
 plugs into, written to [Fawn's C style](#style).
 
-No enwik9 result is claimed. Nothing here has read enwik9 or a sealed range.
-Every number below comes from generated pages or from this collection's three
-existing inputs. A trial like this can choose what to build next. It does not
-meet goal E3.
+No whole-corpus enwik9 result is claimed and no sealed range has been read.
+The numbers below come from generated pages, this collection's three existing
+inputs, and the first 1, 10 and 100 MB of enwik9, a range that earlier steps
+had already used. A trial like this can choose what to build next. It does
+not meet goal E3 or E4.
 
 ## What it does
 
@@ -117,6 +118,30 @@ and came out 1.3% to 3.7% smaller. The generated pages came out 3.4% larger.
 The freestanding decoder is 31,605 bytes of code and constant data, of which
 the three tables are 20,994.
 
+## enwik9 prefixes
+
+Same host and build, commit `444597a11`. The runs read bytes 0 to 100,000,000
+of enwik9 through the three prefix files in `projects/enwiki9/data`. Both
+settings were fixed before the run. Sizes are whole archives in bytes.
+
+| Prefix | Default | Default, `-t 204` | `-m 26 -w 27` | `-m 26 -w 27 -t 204` |
+| --- | ---: | ---: | ---: | ---: |
+| 1 MB | 240,998 | 240,003 | 238,515 | 237,576 |
+| 10 MB | 2,351,011 | 2,342,736 | 2,253,059 | 2,246,779 |
+| 100 MB | 23,152,097 | 23,094,363 | 21,364,632 | 21,331,695 |
+
+All twelve archives decoded to their input. The default setting peaks at
+214 MB including the input held in memory, and `-m 26 -w 27` at 1.7 GB.
+
+Transform 204 saves 0.15% to 0.41% on this text and stores no block raw. That
+is far below the 3.8% on generated pages. The larger tables save 1.0% at
+1 MB, 4.1% at 10 MB and 7.6% at 100 MB.
+
+Encoding 100 MB took 53 to 57 seconds, one run each with twelve jobs at once.
+The program's sources gzip to 38,187 bytes, which these sizes exclude. The
+other builds' prefix sizes are not yet in this collection's evidence folder,
+so no ranking is stated here.
+
 ## What has been checked
 
 - Tests, plain and under address and undefined-behaviour sanitizers: tables,
@@ -132,8 +157,8 @@ the three tables are 20,994.
   refuses six altered copies. Its `trace.mjs` packs this build's records.
   Release and research builds write the same stream.
 
-Not checked: any real MediaWiki dump, inputs above 2 MiB, big-endian or 32-bit
-hosts, Clang, and speed.
+Not checked: the rest of enwik9, any sealed range, big-endian or 32-bit
+hosts, Clang, and speed under controlled conditions.
 
 ## Style
 

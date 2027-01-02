@@ -17,7 +17,7 @@
     "history_bits": 22,
     "block_bytes": 8388608
   },
-  "claims_boundary": "No enwik9 or sealed-range input was read. Sizes on generated pages show the transform works on its target, not its worth on real text.",
+  "claims_boundary": "Prefix measurements only. The runs read bytes 0 to 100,000,000 of enwik9 through three prefix files, a range earlier steps had already used, and no sealed range. No whole-corpus result and no E3 or E4 claim. Sizes on generated pages show the transform works on its target, not its worth on real text.",
   "timing": "one run each, elapsed seconds including launch and file IO; not a benchmark",
   "peak_rss_kb": 100192,
   "results": [
@@ -240,5 +240,251 @@
       "excess_kb": 193.4929296875,
       "targeted_excess_kb": 26.92228466796875
     }
+  },
+  "enwik9_prefixes": {
+    "measured_utc": "2027-01-02T02:00:42Z",
+    "commit": "444597a11",
+    "host": "amd-host, x86-64 Linux 7.0",
+    "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "flags": [
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Wconversion",
+      "-Werror",
+      "-O2"
+    ],
+    "settings_stated_before_the_run": {
+      "default": "-m 22 -w 22",
+      "large": "-m 26 -w 27"
+    },
+    "range_read": "enwik9 bytes [0, 100000000); exposed, not sealed",
+    "timing": "one run each, twelve jobs at once on a 32-thread host; elapsed seconds including launch and file IO; not a benchmark",
+    "program_source": {
+      "files": 23,
+      "bytes": 172006,
+      "gzip9_bytes": 38187,
+      "gzip9_bytes_with_table_generator_in_place_of_tables": 27868,
+      "note": "concatenated sources of build/gamma_b0, including the four kit files it compiles"
+    },
+    "results": [
+      {
+        "input": "projects/enwiki9/data/enwik9_1000000.bin",
+        "input_bytes": 1000000,
+        "input_sha256": "369b688978f649681136198fb96db14c1616756260c55fb4b65e9bc049552cad",
+        "hash_bits": 22,
+        "history_bits": 22,
+        "transforms": [],
+        "archive_bytes": 240998,
+        "archive_sha256": "8f3a6d3f3eff91eaf5ee0fa6896a99c6065403d040d5ad4e36d478246dd71867",
+        "blocks": 1,
+        "blocks_stored_raw": [],
+        "encode_seconds": 0.65,
+        "decode_seconds": 0.56,
+        "peak_rss_kb": 93792,
+        "round_trip": "exact"
+      },
+      {
+        "input": "projects/enwiki9/data/enwik9_1000000.bin",
+        "input_bytes": 1000000,
+        "input_sha256": "369b688978f649681136198fb96db14c1616756260c55fb4b65e9bc049552cad",
+        "hash_bits": 22,
+        "history_bits": 22,
+        "transforms": [
+          204
+        ],
+        "archive_bytes": 240003,
+        "archive_sha256": "1d89d045b41600c8bcd51215e8c76a30e96ce7b3b5f8273c14263695317bb6c6",
+        "blocks": 1,
+        "blocks_stored_raw": [
+          0
+        ],
+        "encode_seconds": 0.58,
+        "decode_seconds": 0.55,
+        "peak_rss_kb": 96100,
+        "round_trip": "exact"
+      },
+      {
+        "input": "projects/enwiki9/data/enwik9_1000000.bin",
+        "input_bytes": 1000000,
+        "input_sha256": "369b688978f649681136198fb96db14c1616756260c55fb4b65e9bc049552cad",
+        "hash_bits": 26,
+        "history_bits": 27,
+        "transforms": [],
+        "archive_bytes": 238515,
+        "archive_sha256": "460221435201b9654e9c1f06a84a887c627425d9fd44cecba104a46cfec2b25a",
+        "blocks": 1,
+        "blocks_stored_raw": [],
+        "encode_seconds": 1.17,
+        "decode_seconds": 0.97,
+        "peak_rss_kb": 1576612,
+        "round_trip": "exact"
+      },
+      {
+        "input": "projects/enwiki9/data/enwik9_1000000.bin",
+        "input_bytes": 1000000,
+        "input_sha256": "369b688978f649681136198fb96db14c1616756260c55fb4b65e9bc049552cad",
+        "hash_bits": 26,
+        "history_bits": 27,
+        "transforms": [
+          204
+        ],
+        "archive_bytes": 237576,
+        "archive_sha256": "84348a9a6ee1c8fdcf6c8833c07cd902de472f0dc35a82ea249569fe4768908b",
+        "blocks": 1,
+        "blocks_stored_raw": [
+          0
+        ],
+        "encode_seconds": 1.21,
+        "decode_seconds": 0.94,
+        "peak_rss_kb": 1578588,
+        "round_trip": "exact"
+      },
+      {
+        "input": "projects/enwiki9/data/enwik9_10000000.bin",
+        "input_bytes": 10000000,
+        "input_sha256": "5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97",
+        "hash_bits": 22,
+        "history_bits": 22,
+        "transforms": [],
+        "archive_bytes": 2351011,
+        "archive_sha256": "ae94beb98e2f81652af1461b75d9aabe9cde3524f64437d2ac89b5e2367f1d51",
+        "blocks": 2,
+        "blocks_stored_raw": [],
+        "encode_seconds": 5.76,
+        "decode_seconds": 5.73,
+        "peak_rss_kb": 109924,
+        "round_trip": "exact"
+      },
+      {
+        "input": "projects/enwiki9/data/enwik9_10000000.bin",
+        "input_bytes": 10000000,
+        "input_sha256": "5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97",
+        "hash_bits": 22,
+        "history_bits": 22,
+        "transforms": [
+          204
+        ],
+        "archive_bytes": 2342736,
+        "archive_sha256": "e62d3eef0331eb3633a43dd976d8b7c9a1ca57f29506984cb59f063b66274ba3",
+        "blocks": 2,
+        "blocks_stored_raw": [
+          0
+        ],
+        "encode_seconds": 5.58,
+        "decode_seconds": 5.72,
+        "peak_rss_kb": 126372,
+        "round_trip": "exact"
+      },
+      {
+        "input": "projects/enwiki9/data/enwik9_10000000.bin",
+        "input_bytes": 10000000,
+        "input_sha256": "5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97",
+        "hash_bits": 26,
+        "history_bits": 27,
+        "transforms": [],
+        "archive_bytes": 2253059,
+        "archive_sha256": "0b22535f2004570cf0ec85c11fa48ae2ecde25990a6f2051851fb870bc75329d",
+        "blocks": 2,
+        "blocks_stored_raw": [],
+        "encode_seconds": 6.81,
+        "decode_seconds": 6.4,
+        "peak_rss_kb": 1592484,
+        "round_trip": "exact"
+      },
+      {
+        "input": "projects/enwiki9/data/enwik9_10000000.bin",
+        "input_bytes": 10000000,
+        "input_sha256": "5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97",
+        "hash_bits": 26,
+        "history_bits": 27,
+        "transforms": [
+          204
+        ],
+        "archive_bytes": 2246779,
+        "archive_sha256": "ea1d0ef40f9c860cb3a21825cde99be5950b3ec62386dae70a299fb2918856e4",
+        "blocks": 2,
+        "blocks_stored_raw": [
+          0
+        ],
+        "encode_seconds": 6.76,
+        "decode_seconds": 6.41,
+        "peak_rss_kb": 1609120,
+        "round_trip": "exact"
+      },
+      {
+        "input": "projects/enwiki9/data/enwik9_100000000.bin",
+        "input_bytes": 100000000,
+        "input_sha256": "2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8",
+        "hash_bits": 22,
+        "history_bits": 22,
+        "transforms": [],
+        "archive_bytes": 23152097,
+        "archive_sha256": "e8da72f527d9ec1da5e0c45674c22d75dd4e74997a34abf6ee03eea02743bd71",
+        "blocks": 12,
+        "blocks_stored_raw": [],
+        "encode_seconds": 52.76,
+        "decode_seconds": 51.72,
+        "peak_rss_kb": 197732,
+        "round_trip": "exact"
+      },
+      {
+        "input": "projects/enwiki9/data/enwik9_100000000.bin",
+        "input_bytes": 100000000,
+        "input_sha256": "2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8",
+        "hash_bits": 22,
+        "history_bits": 22,
+        "transforms": [
+          204
+        ],
+        "archive_bytes": 23094363,
+        "archive_sha256": "b129cdc8eb715bf1878af40ca5660e38f7a8135729abc9ea7d044561e79f3b63",
+        "blocks": 12,
+        "blocks_stored_raw": [
+          0
+        ],
+        "encode_seconds": 52.63,
+        "decode_seconds": 51.74,
+        "peak_rss_kb": 214180,
+        "round_trip": "exact"
+      },
+      {
+        "input": "projects/enwiki9/data/enwik9_100000000.bin",
+        "input_bytes": 100000000,
+        "input_sha256": "2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8",
+        "hash_bits": 26,
+        "history_bits": 27,
+        "transforms": [],
+        "archive_bytes": 21364632,
+        "archive_sha256": "a6507e7ca0351d85592fb9877d339736bd413b7ce36e090d1601f228b7bf7c78",
+        "blocks": 12,
+        "blocks_stored_raw": [],
+        "encode_seconds": 57.18,
+        "decode_seconds": 54.94,
+        "peak_rss_kb": 1680484,
+        "round_trip": "exact"
+      },
+      {
+        "input": "projects/enwiki9/data/enwik9_100000000.bin",
+        "input_bytes": 100000000,
+        "input_sha256": "2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8",
+        "hash_bits": 26,
+        "history_bits": 27,
+        "transforms": [
+          204
+        ],
+        "archive_bytes": 21331695,
+        "archive_sha256": "91cd51693ca7a6ad80861c3bee130c2cbaecaee12ff693eb137f580afe53dbb8",
+        "blocks": 12,
+        "blocks_stored_raw": [
+          0
+        ],
+        "encode_seconds": 56.29,
+        "decode_seconds": 55.02,
+        "peak_rss_kb": 1696356,
+        "round_trip": "exact"
+      }
+    ]
   }
 }
