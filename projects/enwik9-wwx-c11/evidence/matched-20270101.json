@@ -1,0 +1,328 @@
+{
+ "host": "mars",
+ "machine": "arm64",
+ "compiler": "Apple clang version 17.0.0 (clang-1700.3.19.1)",
+ "flags": [
+  "-O3",
+  "-std=c11"
+ ],
+ "jobs": {
+  "1 MB and 10 MB": 2,
+  "100 MB, three earlier builds": 2,
+  "100 MB, two-layer": 1
+ },
+ "complete_bytes": "archive plus gzip -9 of the one-file C source; the same program decodes",
+ "builds": {
+  "gemini": {
+   "source_bytes": 58434,
+   "source_gzip9_bytes": 14364,
+   "source_sha256": "a41d5cfb98a08b7fce413dd7d863e5acb8a30e9cd22d427e381a2b72333b7175",
+   "binary_bytes": 51880
+  },
+  "codex": {
+   "source_bytes": 42468,
+   "source_gzip9_bytes": 11899,
+   "source_sha256": "08b8d2b7a91858cce1c8b46d3fb8cb33b2102bcc5e04aa33c6780f00b42462a1",
+   "binary_bytes": 68328
+  },
+  "xml-depth": {
+   "source_bytes": 49847,
+   "source_gzip9_bytes": 12408,
+   "source_sha256": "419ef92566bf2deb1fc03bdf260c91d3545bcff731eb87d277f760d8cf62049d",
+   "binary_bytes": 51784
+  },
+  "two-layer": {
+   "source_bytes": 50414,
+   "source_gzip9_bytes": 13810,
+   "source_sha256": "322847da9a0194a265c29cff9924219c39c8384e49c6e18dc73e19cdf8095ac6",
+   "binary_bytes": 68232
+  }
+ },
+ "inputs": {
+  "enwik9_1000000.bin": {
+   "bytes": 1000000,
+   "sha256": "369b688978f649681136198fb96db14c1616756260c55fb4b65e9bc049552cad"
+  },
+  "enwik9_10000000.bin": {
+   "bytes": 10000000,
+   "sha256": "5985c81c39d927ae0e169625790ca4d9e7d1531270c8b09ad73176a375bb3d97"
+  },
+  "enwik9_100000000.bin": {
+   "bytes": 100000000,
+   "sha256": "2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8"
+  }
+ },
+ "results": [
+  {
+   "impl": "gemini",
+   "input": "enwik9_10000000.bin",
+   "mode": "auto",
+   "bytes": 2154519,
+   "archive_sha256": "8584e97978d9518bb8bf7f6f2a6c16657a9cab9a4fc137d87da6c5d89e64a3a8",
+   "exact": true,
+   "encode_s": 18.56,
+   "decode_s": 19.39,
+   "encode_peak_mib": 97,
+   "decode_peak_mib": 78,
+   "complete_bytes": 2168883
+  },
+  {
+   "impl": "gemini",
+   "input": "enwik9_10000000.bin",
+   "mode": "raw",
+   "bytes": 2186668,
+   "archive_sha256": "062ae89af74b40970be76a6349b8e7ef777b7c71595b7df29e4d6a9962d47f41",
+   "exact": true,
+   "encode_s": 30.5,
+   "decode_s": 32.38,
+   "encode_peak_mib": 77,
+   "decode_peak_mib": 77,
+   "complete_bytes": 2201032
+  },
+  {
+   "impl": "codex",
+   "input": "enwik9_10000000.bin",
+   "mode": "auto",
+   "bytes": 2204707,
+   "archive_sha256": "081e869462ee38a3d55dc4089c87f6e22758c730aecf0350427c9abd1b89e260",
+   "exact": true,
+   "encode_s": 18.43,
+   "decode_s": 7.12,
+   "encode_peak_mib": 75,
+   "decode_peak_mib": 42,
+   "complete_bytes": 2216606
+  },
+  {
+   "impl": "codex",
+   "input": "enwik9_10000000.bin",
+   "mode": "raw",
+   "bytes": 2261807,
+   "archive_sha256": "d8668dd31da42addb427f435e5c0f85581f3ed504908463faa9a399fb6af2ecb",
+   "exact": true,
+   "encode_s": 11.91,
+   "decode_s": 13.66,
+   "encode_peak_mib": 36,
+   "decode_peak_mib": 36,
+   "complete_bytes": 2273706
+  },
+  {
+   "impl": "xml-depth",
+   "input": "enwik9_10000000.bin",
+   "mode": "auto",
+   "bytes": 2372407,
+   "archive_sha256": "987e964ca6caba3368cbf3b043b236c9fb98bd9f1c73b023baff594396dafa2b",
+   "exact": true,
+   "encode_s": 14.81,
+   "decode_s": 16.41,
+   "encode_peak_mib": 184,
+   "decode_peak_mib": 159,
+   "complete_bytes": 2384815
+  },
+  {
+   "impl": "xml-depth",
+   "input": "enwik9_10000000.bin",
+   "mode": "raw",
+   "bytes": 2401739,
+   "archive_sha256": "534b4974235d5c605773bec0ba982b5cb5cf9e3e12869a5e903ebad9c787ec2d",
+   "exact": true,
+   "encode_s": 29.49,
+   "decode_s": 29.24,
+   "encode_peak_mib": 160,
+   "decode_peak_mib": 163,
+   "complete_bytes": 2414147
+  },
+  {
+   "impl": "two-layer",
+   "input": "enwik9_10000000.bin",
+   "mode": "auto",
+   "bytes": 1932506,
+   "archive_sha256": "8514d16d8bd7d23a97d4a4cfef8c2277bc85838fddb2d5463a9f8e55e3a82b40",
+   "exact": true,
+   "encode_s": 111.46,
+   "decode_s": 86.43,
+   "encode_peak_mib": 1690,
+   "decode_peak_mib": 1625,
+   "complete_bytes": 1946316
+  },
+  {
+   "impl": "two-layer",
+   "input": "enwik9_10000000.bin",
+   "mode": "raw",
+   "bytes": 1932506,
+   "archive_sha256": "8514d16d8bd7d23a97d4a4cfef8c2277bc85838fddb2d5463a9f8e55e3a82b40",
+   "exact": true,
+   "encode_s": 75.06,
+   "decode_s": 85.81,
+   "encode_peak_mib": 1618,
+   "decode_peak_mib": 1626,
+   "complete_bytes": 1946316
+  },
+  {
+   "impl": "gemini",
+   "input": "enwik9_1000000.bin",
+   "mode": "auto",
+   "bytes": 235191,
+   "archive_sha256": "1a4d1ff85c46617774df6f3a210c1e3ef56f00ac232e54e3b2b041c115ed4b45",
+   "exact": true,
+   "encode_s": 2.44,
+   "decode_s": 2.62,
+   "encode_peak_mib": 82,
+   "decode_peak_mib": 59,
+   "complete_bytes": 249555
+  },
+  {
+   "impl": "gemini",
+   "input": "enwik9_1000000.bin",
+   "mode": "raw",
+   "bytes": 232190,
+   "archive_sha256": "9827255ed765f2a7dc71ba351b18e64671d44c0b762bdb6de61cf06741d89ceb",
+   "exact": true,
+   "encode_s": 3.91,
+   "decode_s": 3.97,
+   "encode_peak_mib": 58,
+   "decode_peak_mib": 58,
+   "complete_bytes": 246554
+  },
+  {
+   "impl": "codex",
+   "input": "enwik9_1000000.bin",
+   "mode": "auto",
+   "bytes": 228707,
+   "archive_sha256": "23e46f89ed64e9eecc3e72c8d6a0654b9115dbe50c1e423ee348615fed7d0005",
+   "exact": true,
+   "encode_s": 2.29,
+   "decode_s": 1.82,
+   "encode_peak_mib": 30,
+   "decode_peak_mib": 26,
+   "complete_bytes": 240606
+  },
+  {
+   "impl": "codex",
+   "input": "enwik9_1000000.bin",
+   "mode": "raw",
+   "bytes": 228707,
+   "archive_sha256": "23e46f89ed64e9eecc3e72c8d6a0654b9115dbe50c1e423ee348615fed7d0005",
+   "exact": true,
+   "encode_s": 1.69,
+   "decode_s": 1.75,
+   "encode_peak_mib": 26,
+   "decode_peak_mib": 26,
+   "complete_bytes": 240606
+  },
+  {
+   "impl": "xml-depth",
+   "input": "enwik9_1000000.bin",
+   "mode": "auto",
+   "bytes": 248867,
+   "archive_sha256": "3d650373fcf961bb408dc41e49c08171bc17aaed2ec691f91cfffdc7232b3b17",
+   "exact": true,
+   "encode_s": 2.05,
+   "decode_s": 1.93,
+   "encode_peak_mib": 165,
+   "decode_peak_mib": 144,
+   "complete_bytes": 261275
+  },
+  {
+   "impl": "xml-depth",
+   "input": "enwik9_1000000.bin",
+   "mode": "raw",
+   "bytes": 240728,
+   "archive_sha256": "c73839ac041ed168b26dab4cebe09d330dfd761e32cf14bb290a494dc8606b60",
+   "exact": true,
+   "encode_s": 3.28,
+   "decode_s": 3.14,
+   "encode_peak_mib": 143,
+   "decode_peak_mib": 143,
+   "complete_bytes": 253136
+  },
+  {
+   "impl": "two-layer",
+   "input": "enwik9_1000000.bin",
+   "mode": "auto",
+   "bytes": 211818,
+   "archive_sha256": "501667e9b80460bb7856400b41b263ba1b24dbb6d6c9a0a9455d4b69e90c12c0",
+   "exact": true,
+   "encode_s": 11.78,
+   "decode_s": 8.51,
+   "encode_peak_mib": 649,
+   "decode_peak_mib": 440,
+   "complete_bytes": 225628
+  },
+  {
+   "impl": "two-layer",
+   "input": "enwik9_1000000.bin",
+   "mode": "raw",
+   "bytes": 211818,
+   "archive_sha256": "501667e9b80460bb7856400b41b263ba1b24dbb6d6c9a0a9455d4b69e90c12c0",
+   "exact": true,
+   "encode_s": 7.56,
+   "decode_s": 8.49,
+   "encode_peak_mib": 440,
+   "decode_peak_mib": 440,
+   "complete_bytes": 225628
+  },
+  {
+   "impl": "gemini",
+   "input": "enwik9_100000000.bin",
+   "mode": "auto",
+   "bytes": 20804450,
+   "archive_sha256": "7a6813b4b791614503a073f803200b2832351d3c2e247bd4b9fe268cd8d44cc0",
+   "exact": true,
+   "encode_s": 224.99,
+   "decode_s": 242.62,
+   "encode_peak_mib": 238,
+   "decode_peak_mib": 222,
+   "complete_bytes": 20818814
+  },
+  {
+   "impl": "codex",
+   "input": "enwik9_100000000.bin",
+   "mode": "auto",
+   "bytes": 21554731,
+   "archive_sha256": "501a99223213a5020862bbc4aa9119442500f06d5b93198e0e38f8925bf35b95",
+   "exact": true,
+   "encode_s": 195.79,
+   "decode_s": 95.86,
+   "encode_peak_mib": 232,
+   "decode_peak_mib": 179,
+   "complete_bytes": 21566630
+  },
+  {
+   "impl": "xml-depth",
+   "input": "enwik9_100000000.bin",
+   "mode": "auto",
+   "bytes": 23644286,
+   "archive_sha256": "d80137d678b53911d41bf5579930300f79f1afa0cee11763cb0dcb01dcd16861",
+   "exact": true,
+   "encode_s": 166.3,
+   "decode_s": 200.68,
+   "encode_peak_mib": 335,
+   "decode_peak_mib": 309,
+   "complete_bytes": 23656694
+  },
+  {
+   "impl": "two-layer",
+   "input": "enwik9_100000000.bin",
+   "mode": "raw",
+   "bytes": 17875045,
+   "archive_sha256": "9162b82736e6fff6cb22f10ab8190902fe4946dcec6e7ee2e948bcbeb19026f5",
+   "exact": true,
+   "encode_s": 702.04,
+   "decode_s": 463.5,
+   "encode_peak_mib": 1737,
+   "decode_peak_mib": 1798,
+   "complete_bytes": 17888855
+  }
+ ],
+ "concurrency": "The three runs shared the host, so five coders ran at once; times are for comparison within this file only.",
+ "checks": {
+  "two-layer/check.py": "66 round trips (11 fixtures x auto, raw, wrt x optimized and UBSan builds), deterministic encoding, 34 damaged archives refused or decoded exactly within 60 s; 0 failures",
+  "address_sanitizer": "not run: on this macOS host even an empty program built with -fsanitize=address does not exit"
+ },
+ "observations": [
+  "gemini: gemini/wwx_beat_part2.c line 291 shifts a negative int64 left (UBSan: left shift of negative value -64) on every input tried, including a 24-byte text file",
+  "gemini: an archive whose stated stream length is 2^33 keeps decoding after 10 s instead of being refused",
+  "two-layer: auto mode kept the raw archive at 1 MB and 10 MB (identical archive digests); at 100 MB only forced raw was run",
+  "two-layer: its settings were tuned on the first 1,000,000 bytes and on bytes 5,000,000 to 8,999,999, both inside the 10 MB input, so the 10 MB result is not held out"
+ ]
+}
