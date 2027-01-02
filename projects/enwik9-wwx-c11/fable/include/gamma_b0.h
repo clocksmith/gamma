@@ -12,7 +12,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define GAMMA_B0_MODEL_VERSION 1u
+#define GAMMA_B0_MODEL_VERSION 2u /* raise whenever a coded bit could change */
 #define GAMMA_B0_INPUTS 8u          /* predictions mixed for every bit */
 #define GAMMA_B0_HASHED 5u          /* orders 2, 3, 4, 6 and the word context */
 #define GAMMA_B0_HASH_BITS_MIN 12u

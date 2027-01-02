@@ -12,7 +12,7 @@
 
 #define B0_COUNT_MASK 255u
 #define B0_COUNT_BITS 8u
-#define B0_COUNT_LIMIT 255u
+#define B0_COUNT_LIMIT 12u           /* a slot never adapts slower than 1 / 13.5 */
 #define B0_PROB_MAX 0x00FFFFFFu
 #define B0_SLOT_INITIAL 0x80000000u   /* one half, nothing observed */
 #define B0_BUCKET_SLOTS 16u
@@ -24,9 +24,9 @@
 #define B0_MATCH_MIN_LENGTH 6u
 #define B0_MATCH_LENGTH_MAX 65535u
 #define B0_WEIGHT_SETS 256u
-#define B0_WEIGHT_INITIAL 19661       /* 0.3 in Q16 */
+#define B0_WEIGHT_INITIAL 16384       /* 0.25 in Q16 */
 #define B0_WEIGHT_LIMIT (1 << 22)     /* 64.0 in Q16 */
-#define B0_MIX_GAIN 5
+#define B0_MIX_GAIN 16
 #define B0_MIX_SHIFT 16u
 
 typedef struct b0_layout {

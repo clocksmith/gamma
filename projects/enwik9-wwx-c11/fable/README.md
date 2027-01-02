@@ -81,7 +81,7 @@ extra byte.
 
 The stream is canonical: a changed archive either decodes to different bytes,
 which the digest catches, or is refused when the stream ends. The archive test
-changes every bit of a small archive, 4,472 of them, and cuts it at every
+changes every bit of a small archive, 4,376 of them, and cuts it at every
 length. All are refused.
 
 ## Measured
@@ -92,24 +92,29 @@ is in [the evidence file](../evidence/fable-b0-20270102.json).
 
 | Input | Bytes | Gemini | Codex | Fable B_0 |
 | --- | ---: | ---: | ---: | ---: |
-| 256.one feed.xml | 208,337 | 43,367 | 39,891 | 43,772 |
-| Gemini source | 58,434 | 11,244 | 10,407 | 11,962 |
-| Codex source | 42,468 | 9,574 | 8,914 | 10,040 |
+| 256.one feed.xml | 208,337 | 43,367 | 39,891 | 43,208 |
+| Gemini source | 58,434 | 11,244 | 10,407 | 11,517 |
+| Codex source | 42,468 | 9,574 | 8,914 | 9,717 |
 
-B_0 is the largest of the three on all three inputs. Its constants were not
-tuned on them, and it has no word replacement stage. The Gemini and Codex
+Codex is smallest on all three. B_0 is smaller than Gemini on the feed and
+the largest on both sources. It has no word replacement stage. The Gemini and Codex
 sizes are copied from [the January 1 comparison](../evidence/comparison-20270101.json),
 measured on another host; archive sizes do not depend on the host. Each B_0
 archive includes 96 bytes of framing and digest.
 
-On 2,095,172 bytes of generated MediaWiki-like pages the archive is 271,801
-bytes without transform 204 and 262,493 with it, 3.4% smaller, with no block
+On 2,095,172 bytes of generated MediaWiki-like pages the archive is 281,156
+bytes without transform 204 and 270,444 with it, 3.8% smaller, with no block
 stored raw. Those pages carry an id or timestamp every few hundred bytes, so
 this shows that the transform works on its target, not what it is worth on
 real text. On the three inputs above it moves nothing and stores each block
 raw, at a cost of 3 to 4 bytes.
 
-The freestanding decoder is 31,608 bytes of code and constant data, of which
+Three predictor constants (counter limit, mixer rate and starting weight)
+were chosen on three other files: a licence text, a system XML file and this
+directory's own sources. The three inputs above were measured once afterwards
+and came out 1.3% to 3.7% smaller. The generated pages came out 3.4% larger.
+
+The freestanding decoder is 31,605 bytes of code and constant data, of which
 the three tables are 20,994.
 
 ## What has been checked
