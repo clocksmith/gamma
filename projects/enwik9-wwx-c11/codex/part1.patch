@@ -1,0 +1,52 @@
+--- a/wwx_beat_part1.c
++++ b/wwx_beat_part1.c
+@@ -228 +228,3 @@
+-    return (ac->pos < ac->cap) ? ac->buf[ac->pos++] : 0U;
++    if (ac->pos < ac->cap) return ac->buf[ac->pos++];
++    ac->pos = ac->cap + 1; /* Sticky underrun for the frame validator. */
++    return 0;
+@@ -386,2 +388,2 @@
+-    const uint32_t CAP_SLOTS = 1U << 19; /* 524,288 slots */
+-    WordCand *tab = (WordCand *)calloc(CAP_SLOTS, sizeof(WordCand));
++    uint32_t slots = 1024;
++    WordCand *tab = (WordCand *)calloc(slots, sizeof(WordCand));
+@@ -393 +395 @@
+-        if (!is_ascii_alpha(in[i]) || (i > 0 && in[i - 1] >= 0x80U)) {
++        if (!is_ascii_alpha(in[i])) {
+@@ -400 +402,2 @@
+-        if (wlen >= 2 && wlen <= MAX_WLEN && !(j < n && in[j] >= 0x80U)) {
++        if (wlen >= 2 && wlen <= MAX_WLEN && !(i && in[i - 1] >= 0x80U) &&
++            !(j < n && in[j] >= 0x80U)) {
+@@ -413 +416 @@
+-                uint32_t h = hash_word(lw, (int)wlen) & (CAP_SLOTS - 1);
++                uint32_t h = hash_word(lw, (int)wlen) & (slots - 1);
+@@ -416 +419 @@
+-                    h = (h + 1) & (CAP_SLOTS - 1);
++                    h = (h + 1) & (slots - 1);
+@@ -418 +421,19 @@
+-                if (tab[h].cnt == 0 && used < (CAP_SLOTS * 3U) / 4U) {
++                /* Rehash before admitting a new word. A late high-frequency
++                   word must compete with the same rules as the first one. */
++                if (!tab[h].cnt && used >= slots - slots / 4) {
++                    uint32_t cap = slots * 2U;
++                    WordCand *next = (WordCand *)calloc(cap, sizeof(*next));
++                    if (!next) { fprintf(stderr, "OOM growing lexicon\n"); exit(1); }
++                    for (uint32_t k = 0; k < slots; ++k) {
++                        if (!tab[k].cnt) continue;
++                        uint32_t ix = hash_word(tab[k].w, tab[k].len) & (cap - 1);
++                        while (next[ix].cnt) ix = (ix + 1) & (cap - 1);
++                        next[ix] = tab[k];
++                    }
++                    free(tab);
++                    tab = next;
++                    slots = cap;
++                    h = hash_word(lw, (int)wlen) & (slots - 1);
++                    while (tab[h].cnt) h = (h + 1) & (slots - 1);
++                }
++                if (tab[h].cnt == 0) {
+@@ -438 +459 @@
+-    for (uint32_t s = 0; s < CAP_SLOTS; s++) {
++    for (uint32_t s = 0; s < slots; s++) {
+@@ -448 +469 @@
+-    qsort(list, m, sizeof(WordCand), cmp_cand_s1);
++    if (m > 1) qsort(list, m, sizeof(WordCand), cmp_cand_s1);

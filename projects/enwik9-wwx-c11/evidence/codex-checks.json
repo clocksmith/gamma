@@ -1,0 +1,97 @@
+{
+  "cross": {
+    "matching_release_archives": 27,
+    "input": "wwx_beat.c",
+    "bytes": 42468,
+    "sha256": "08b8d2b7a91858cce1c8b46d3fb8cb33b2102bcc5e04aa33c6780f00b42462a1",
+    "mac_to_linux": {
+      "mode": "wrt",
+      "bytes": 9073,
+      "cmp_exit": 0
+    },
+    "linux_to_mac": {
+      "mode": "raw",
+      "bytes": 8914,
+      "cmp_exit": 0
+    }
+  },
+  "builds": {
+    "release": {
+      "host": [
+        "Linux",
+        "x86_64"
+      ],
+      "compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "flags": [
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O3",
+        "-march=native"
+      ],
+      "source_sha256": "08b8d2b7a91858cce1c8b46d3fb8cb33b2102bcc5e04aa33c6780f00b42462a1",
+      "binary_bytes": 54872,
+      "round_trips": 27,
+      "rejected_frames": 14,
+      "late_vocabulary": true,
+      "utf8_boundary": true,
+      "deterministic": true
+    },
+    "mac": {
+      "host": [
+        "Darwin",
+        "arm64"
+      ],
+      "compiler": "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+      "flags": [
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O3",
+        "-march=native"
+      ],
+      "source_sha256": "08b8d2b7a91858cce1c8b46d3fb8cb33b2102bcc5e04aa33c6780f00b42462a1",
+      "binary_bytes": 69448,
+      "round_trips": 27,
+      "rejected_frames": 14,
+      "late_vocabulary": true,
+      "utf8_boundary": true,
+      "deterministic": true
+    },
+    "san": {
+      "host": [
+        "Linux",
+        "x86_64"
+      ],
+      "compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "flags": [
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-sanitize-recover=all",
+        "-no-pie"
+      ],
+      "source_sha256": "08b8d2b7a91858cce1c8b46d3fb8cb33b2102bcc5e04aa33c6780f00b42462a1",
+      "binary_bytes": 427072,
+      "round_trips": 24,
+      "rejected_frames": 14,
+      "late_vocabulary": true,
+      "utf8_boundary": true,
+      "deterministic": true
+    }
+  },
+  "matching_archives_vs_linux": {
+    "mac": 27,
+    "san": 24
+  }
+}

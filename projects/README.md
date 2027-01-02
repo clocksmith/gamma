@@ -20,6 +20,7 @@ applications are listed in [apps](../apps/README.md).
 | [Chemical inference](chemical_inference/README.md) | Models and a sourced cost ledger for PICK #128: whether chemistry can do inference more cheaply than silicon. Standard-library Python; run `python3 run_checks.py`. No gate has run and nothing physical is claimed. |
 | [Reading orders](reading_orders/README.md) | Study of how one model should read a file: whole at once, or in order with rereading. Plan only; nothing frozen and no runs yet. |
 | [enwik9 dictionary and neural pilot](enwik9-dict-neural-pilot-v1/README.md) | Public 10 MB compression study with matched controls and a tuning stop rule. |
+| [WWX compressors](enwik9-wwx-c11/README.md) | Three C11 implementations, source assembly and verified comparison records. |
 | [enwiki9](enwiki9/README.md) | Archived compression research and [retained-output restoration](enwiki9/docs/archive-maintenance/README.md). |
 
 The Python test entry points run from a source checkout with adjacent inputs.
