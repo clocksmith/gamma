@@ -1,0 +1,133 @@
+/* SPDX-License-Identifier: MIT
+ * Offline generator for src/gamma_tables.c. Integer arithmetic only, so every
+ * host writes the same bytes. `make check-tables` compares its output with the
+ * committed file.
+ */
+#include <stdint.h>
+#include <stdio.h>
+
+#define PROB_ONE 4096u
+#define PROB_BITS 12u
+#define STRETCH_LIMIT 3072
+#define SQUASH_COUNT 6145u
+#define RATE_COUNT 256u
+#define LOG_FRACTION_BITS 28u
+#define ROUND_SHIFT 20u
+#define TIE_GUARD 64u
+#define ZERO_PROBABILITY_COST 3328u /* 13.0 bits: one bit worse than 1/4096 */
+#define PER_LINE 16u
+
+/* 256 * -log2(q / 4096), correctly rounded, for q in 1..4095.
+ *
+ * log2(q) = exponent + fraction. The mantissa is Q1.31; squaring it doubles the
+ * logarithm, so each squaring yields one fraction bit. A truncation of 2^-31
+ * at step k moves the result by about 1.44 * 2^-31 * 2^-k, so the computed
+ * fraction is below the true one by less than 2^-27. In the 2^-20 units that
+ * are rounded here that is under 2 units. An entry within TIE_GUARD units of a
+ * rounding tie is refused instead of guessed. */
+static int neg_log2_q8_8(uint32_t q, uint16_t *out) {
+    uint32_t exponent = 0u;
+    while ((q >> (exponent + 1u)) != 0u) {
+        exponent += 1u;
+    }
+    uint64_t mantissa = (uint64_t)q << (31u - exponent);
+    uint64_t fraction = 0u;
+    for (uint32_t bit = 0u; bit < LOG_FRACTION_BITS; ++bit) {
+        mantissa = (mantissa * mantissa) >> 31u;
+        fraction <<= 1u;
+        if (mantissa >= ((uint64_t)2u << 31u)) {
+            fraction |= 1u;
+            mantissa >>= 1u;
+        }
+    }
+    const uint64_t whole = (uint64_t)(PROB_BITS - exponent) << LOG_FRACTION_BITS;
+    const uint64_t cost = whole - fraction; /* bits, Q28; times 256 is Q20 */
+    const uint64_t remainder = cost & (((uint64_t)1u << ROUND_SHIFT) - 1u);
+    const uint64_t tie = (uint64_t)1u << (ROUND_SHIFT - 1u);
+    const uint64_t distance = remainder > tie ? remainder - tie : tie - remainder;
+    if (distance < TIE_GUARD) {
+        return 0;
+    }
+    *out = (uint16_t)((cost + tie) >> ROUND_SHIFT);
+    return 1;
+}
+
+static int32_t stretch_of(const uint16_t *cost, uint32_t p) {
+    return (int32_t)cost[PROB_ONE - p] - (int32_t)cost[p];
+}
+
+static void print_table(FILE *file, const char *name, const char *count,
+                        const uint16_t *values, uint32_t length) {
+    fprintf(file, "const uint16_t %s[%s] = {\n", name, count);
+    for (uint32_t i = 0u; i < length; ++i) {
+        const char *lead = (i % PER_LINE) == 0u ? "    " : " ";
+        const char *tail = (i + 1u == length) ? "\n" : ((i + 1u) % PER_LINE == 0u ? ",\n" : ",");
+        fprintf(file, "%s%u%s", lead, (unsigned)values[i], tail);
+    }
+    fprintf(file, "};\n");
+}
+
+int main(void) {
+    static uint16_t cost[PROB_ONE];
+    static uint16_t squash[SQUASH_COUNT];
+    static uint16_t rate[RATE_COUNT];
+
+    cost[0] = (uint16_t)ZERO_PROBABILITY_COST;
+    for (uint32_t q = 1u; q < PROB_ONE; ++q) {
+        if (!neg_log2_q8_8(q, &cost[q])) {
+            fprintf(stderr, "gen_tables: entry %u is too close to a rounding tie\n", (unsigned)q);
+            return 1;
+        }
+    }
+
+    /* squash inverts stretch(p) = cost[4096 - p] - cost[p], which never falls as
+     * p rises. Near one half several p share one stretch value; towards the
+     * ends some values of d are skipped. For d >= 0, `last` is the largest p
+     * whose stretch is at most d and `first` starts its run of equal values.
+     * Take the middle of that run, or the next p if its stretch is strictly
+     * nearer to d. squash(0) is exactly one half. Mirror for d < 0, so
+     * squash(-d) == 4096 - squash(d). */
+    uint32_t first = PROB_ONE / 2u;
+    uint32_t last = PROB_ONE / 2u;
+    for (int32_t d = 0; d <= STRETCH_LIMIT; ++d) {
+        while (last + 1u < PROB_ONE && stretch_of(cost, last + 1u) <= d) {
+            if (stretch_of(cost, last + 1u) != stretch_of(cost, last)) {
+                first = last + 1u;
+            }
+            last += 1u;
+        }
+        uint32_t chosen = (first + last) / 2u;
+        if (d == 0) {
+            chosen = PROB_ONE / 2u; /* the run around one half is centred on it */
+        } else if (last + 1u < PROB_ONE) {
+            const int32_t miss_below = d - stretch_of(cost, last);
+            const int32_t miss_above = stretch_of(cost, last + 1u) - d;
+            if (miss_above < miss_below) {
+                chosen = last + 1u;
+            }
+        }
+        squash[(uint32_t)(STRETCH_LIMIT + d)] = (uint16_t)chosen;
+        squash[(uint32_t)(STRETCH_LIMIT - d)] = (uint16_t)(PROB_ONE - chosen);
+    }
+
+    /* rate[n] = round(65536 / (n + 1.5)): the step of a counter that has seen n bits. */
+    for (uint32_t n = 0u; n < RATE_COUNT; ++n) {
+        rate[n] = (uint16_t)((131072u + n + 1u) / (2u * n + 3u));
+    }
+
+    FILE *file = stdout;
+    fprintf(file, "/* SPDX-License-Identifier: MIT\n");
+    fprintf(file, " * GENERATED by tools/gen_tables.c. Do not edit; run `make tables`.\n");
+    fprintf(file, " */\n");
+    fprintf(file, "#include \"gamma_tables.h\"\n\n");
+    print_table(file, "gamma_neg_log2_q8_8", "GAMMA_PROB_ONE", cost, PROB_ONE);
+    fprintf(file, "\n");
+    print_table(file, "gamma_squash_q12", "GAMMA_SQUASH_COUNT", squash, SQUASH_COUNT);
+    fprintf(file, "\n");
+    print_table(file, "gamma_rate_q16", "GAMMA_RATE_COUNT", rate, RATE_COUNT);
+    if (fflush(file) != 0 || ferror(file)) {
+        fprintf(stderr, "gen_tables: write failed\n");
+        return 1;
+    }
+    return 0;
+}
