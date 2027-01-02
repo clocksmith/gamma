@@ -1,0 +1,120 @@
+{
+  "schema": "gamma.distillation.cross_lane_hybrid_contract/v1",
+  "status": "active_governance_addendum",
+  "recorded_at": "2027-01-01",
+  "validator_ref": "tools/check_hybrid_contracts.py",
+  "scope": "Binding full-system cost accounting, receipt invariants, and per-lane promotion rules for hybrid program-plus-weights studies across translation, embedding, WGSL, and RL policy lanes. Preserves all existing frozen lane contracts and receipts unchanged.",
+  "theoretical_references": [
+    {
+      "id": "shi-2026-brevis",
+      "citation": "Jieke Shi et al., Lossless Tensor Compression as Program Synthesis (Brevis, arXiv:2608.02162, Aug 2026)",
+      "relevance": "Complete serialized-length accounting across compressed weights, compiled program bytecode, tables, and runtime overhead."
+    }
+  ],
+  "binding_ledgers": {
+    "system_footprint": {
+      "formula": "B_sys = B_weights + B_program + B_tables + delta_B_runtime",
+      "rule": "Charge quantized model weights, compiled program bytecode, lookup tables or codebooks, and incremental runtime dependency bytes (locale tables, parser bundles, WASM modules) above the bare host environment."
+    },
+    "tail_latency": {
+      "per_request_formula": "T_req = T_pre + T_inference + T_post + I_fallback * T_fallback (I_fallback in {0, 1})",
+      "quantiles": [
+        "p50",
+        "p95",
+        "p99"
+      ],
+      "mean_vs_quantile_rule": "Compute p50, p95, and p99 empirically from complete per-request latencies T_req (never from a mean formula using p_fallback * T_fallback, which hides rare fallback spikes). Report all 3 quantiles on every lane; p50 and p99 gate every lane, and p95 additionally gates ANN retrieval comparisons."
+    },
+    "safe_abstention_invariant": {
+      "rule": "Every programmatic pre- or post-processor must implement an explicit precondition check and clean passthrough without mutating input spans on violation. Log intervention rate and per-intervention quality delta separately from untouched examples."
+    },
+    "repository_receipt_prerequisite": {
+      "required_receipt_fields": [
+        "commit_sha",
+        "base_checkpoint_digest",
+        "dataset_split_hash",
+        "seed",
+        "verifier_call_count",
+        "raw_heldout_outputs_path",
+        "b_sys_bytes",
+        "latency_ms_quantiles"
+      ],
+      "rule": "Block comparative policy or capability claims until contract checks and smoke suites pass and every run emits an immutable receipt pinning all required_receipt_fields."
+    }
+  },
+  "lanes": {
+    "translation_en_es": {
+      "existing_frozen_contracts": [
+        "projects/distillation/translation/promotion/promotion-contract.v1.json",
+        "projects/distillation/translation/promotion/population-procurement-contract.v1.json"
+      ],
+      "existing_contract_precedence": "Do not weaken the frozen procurement contract: WMT13 stays diagnostic-only; public corpora (FLORES+, TICO-19, MASSIVE, WMT24/WMT25) are restricted to pre-promotion calibration/diagnostics only; terminal promotion requires newly commissioned, never-public, externally custodied populations evaluated on the exact hosted <= 1B single-checkpoint Doppler browser artifact (no router).",
+      "hybrid_wrapper_addendum": {
+        "program_plane": "Span-preserving tag parser, ICU/HTML/URL structural locks, and locale number/date canonicalizer with safe abstention.",
+        "weight_plane": "Single bidirectional Gemma 3 1B student handling lexical choice, idiom, register, and morphosyntax.",
+        "agreement_rule": "Never blind morphosyntactic agreement with opaque placeholders (e.g., __PH_0__) that hide Spanish gender, pluralization, and contractions (el/la, un/una, al/del, date/time, currency singular/plural). Use surface-visible attributed spans so attention sees source tokens while constrained decoding or post-verification enforces exact value and locale conversion.",
+        "evaluation_arms": [
+          "TranslateGemma 4B teacher ceiling",
+          "Weights-only Gemma 3 1B",
+          "Gemma 3 1B + post-hoc deterministic wrapper",
+          "Gemma 3 1B distilled jointly with the wrapper contract"
+        ],
+        "stress_suites": [
+          "Direction-stratified general, medical, and conversational prose (scored separately in EN->ES and ES->EN with BLEU, chrF, COMET/MetricX, and blinded human review)",
+          "Structured-invariant stress suite (Markdown/HTML, ICU plural/gender placeholders, code spans, financial tables)",
+          "Adversarial malformed markup suite verifying wrapper abstention"
+        ],
+        "kill_criterion": "Kill any wrapper arm if prose quality regresses in either direction beyond pre-registered non-regression bounds or fails to beat weights-only Gemma 3 1B at matched B_sys and empirical p50/p95/p99 T_req. Any change to the single-artifact browser promotion target requires a separate contract revision."
+      }
+    },
+    "embeddinggemma_subsets": {
+      "existing_pipeline_ref": "projects/distillation/embedding/README.md",
+      "verified_architecture": {
+        "total_params_approx": "308M",
+        "vocab_table": "262,144 x 768 (~201M params, roughly two-thirds of total)",
+        "output_dim": 768,
+        "activation_precision": "bfloat16 or float32 (avoid float16 overflow drift)",
+        "training_geometry": "Contrastive + Matryoshka Representation Learning + Global Orthogonal Regularizer (GOR) on unit hypersphere"
+      },
+      "program_plane": "Unicode/script canonicalization, lexical/input-plane factorizations (script-normalized subword hash bases, morphological projections, low-rank residual tables), and exact identifier/numeric routing.",
+      "weight_plane": "Low-parameter bidirectional encoder + learned residual vectors trained in bfloat16/float32.",
+      "charged_overhead": "Lookup tables, projection matrices, query pre-encode ms, corpus ANN index RAM, and ANN search latency.",
+      "ann_geometry_rule": "Train any relational or subspace operator end-to-end under the contrastive + GOR objective so unit-sphere angular neighborhoods and standard single-vector ANN indexing remain intact.",
+      "mandatory_baseline_and_kill_criterion": "Must beat Matryoshka-sliced (256d/128d) + quantized (int8/int4) weights-only EmbeddingGemma at matched B_sys and empirical p50/p95/p99 end-to-end retrieval latency on zero-shot unseen multilingual and technical/identifier retrieval (nDCG@10, Recall@100). Naive vocab pruning that inflates byte-fallback sequence length L and O(L^2) attention cost without beating this baseline fails."
+    },
+    "wgsl_synthesis": {
+      "existing_campaign_refs": [
+        "projects/distillation/wgsl/README.md",
+        "projects/distillation/wgsl/campaign/README.md"
+      ],
+      "existing_measured_baseline": "Frozen Qwen/Qwen3.5-9B campaign on Radeon 8060S + Doppler WebGPU: V10 SFT 88.29% pass@1, V11 GRPO 94.98% (20 paired wins / 0 losses vs SFT), matched DPO negative 36.79%, V12 3-seed external20 99.443% vs anchor 98.439% on 299 public compiler-repair tasks. Semantic-kernel correctness remains the open gate for the V9-V13 repair campaign.",
+      "new_generator_lane_scope": "Keep any new parametric kernel/schedule generator study separate from the frozen V9-V13 repair campaign.",
+      "program_plane": "Verified parametric kernel/schedule generators or AST rewrite recipes (workgroup dims, tile shapes, vec4 coalescing, shared-memory padding, bounds hoisting, fused epilogues) emitting deterministic static WGSL offline.",
+      "weight_plane": "Offline Gamma search/policy model only; zero runtime LLM resident in Doppler deployment.",
+      "charged_overhead": "Cold createComputePipelineAsync ms, peak workgroup and VRAM bytes, host-device readback bytes.",
+      "mandatory_gates": [
+        "Static WGSL validation, strict Tint/Naga uniformity across workgroupBarrier() and subgroup intrinsics, and binding/workgroup storage limits.",
+        "Bit-exact integer parity and bounded ULP/tail-error tolerances across non-power-of-two ragged tensor shapes and f16 overflow (65,504) / NaN fixtures.",
+        "Hardware GPU timestamp dispatch speedups (empirical p50/p95/p99), cold pipeline-compile latency, and readback budgets verified across at least 2 distinct GPU backends under frozen compiler/runtime digests."
+      ]
+    },
+    "rl_policy_study": {
+      "lane_separation": {
+        "rl_basics": "projects/rl_basics/README.md and projects/rl_basics/v2/README.md remain minimal binary-reward (unit-test pass/fail, no teacher, no shaping) educational comparisons of Online Filtered SFT vs 1-step on-policy GRPO (CPU-verified; 0 GPU runs recorded yet).",
+        "shaped_reward_synthesis": "Applies to verifier-guided program/WGSL optimization lanes where dense shaping rewards (compile, partial fixtures, latency, compactness) exist."
+      },
+      "dual_ledgers": {
+        "discovery_ledger": "Report total model token FLOPs (forward + 2 * backward) AND total CPU/GPU verifier wall-clock seconds separately.",
+        "deployment_ledger": "Report offline artifact discovery (best verified program within discovery budget C) separately from online generalization (pass@1 and pass@k on held-out unseen specs at fixed test-time inference + verifier budgets)."
+      },
+      "four_arm_ladder": [
+        "Prompt-only verifier-guided search",
+        "AST/behavior-deduplicated Filtered SFT",
+        "Pure GRPO",
+        "Filtered SFT warm-start -> GRPO (from the identical pinned base checkpoint and matched discovery budget)"
+      ],
+      "anti_reward_hacking_gate": "In shaped-reward lanes, clamp compactness and speedup rewards strictly to 0 on any rollout that fails even one correctness assertion, and evaluate final checkpoints on a sealed property-based fuzzing oracle with randomized seeds and out-of-distribution shapes unseen by the training grader.",
+      "kill_criterion": "Kill GRPO on a task family if it fails to beat AST-deduplicated Filtered SFT or SFT -> GRPO at matched total rollout + verifier + gradient cost on blind fuzz seeds."
+    }
+  }
+}

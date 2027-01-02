@@ -1,0 +1,195 @@
+{
+  "schema": "gamma.self_transform.g4b_program_residual_contract/v1",
+  "status": "frozen_until_g4a_qualified",
+  "recorded_at": "2027-01-01",
+  "owner_freeze_ref": "projects/self_transform/lora_function/AUDIT-4.doc.jsonl",
+  "active_priority_ref": "projects/self_transform/word_problems_v6/README.md",
+  "validator_ref": "tools/check_hybrid_contracts.py",
+  "theoretical_references": [
+    {
+      "id": "leviathan-2026-coding-agent-compression",
+      "citation": "Yaniv Leviathan, Data Compression via Coding Agents (arXiv:2612.43157, Dec 2026)",
+      "relevance": "Two-part MDL archive (header, program P, residual data D) with complete serialized byte accounting and cross-instance program amortization."
+    },
+    {
+      "id": "finzi-2026-epiplexity",
+      "citation": "Marc Finzi et al., From Entropy to Epiplexity: Rethinking Information for Computationally Bounded Intelligence (arXiv:2601.03220, Jan 2026)",
+      "relevance": "Time-bounded structural information S_T(X) counts only structure extractable and usable within mount-time and forward-pass compute budgets."
+    }
+  ],
+  "verified_architecture": {
+    "model": "Inkling 2 Mini",
+    "source_ref": "projects/self_transform/inkling_warp_v14/common.py",
+    "shapes": {
+      "self_attn.q_proj.linear.weight": [
+        3072,
+        2304
+      ],
+      "self_attn.k_proj.linear.weight": [
+        1024,
+        2304
+      ],
+      "self_attn.v_proj.linear.weight": [
+        1024,
+        2304
+      ],
+      "mlp.gate.weight": [
+        128,
+        2304
+      ]
+    },
+    "note": "mlp.gate.weight maps hidden width 2304 to 128 experts (not 1024 to 128; 1024 is the output width of k_proj and v_proj)."
+  },
+  "current_prerequisites_status": {
+    "t1_goals_source": {
+      "mode": "dynamic_registry_lookup",
+      "registry_paths": [
+        "ouroboros/deco/mesh/registry/goals/inkling.json",
+        "ouroboros/deco/mesh/registry/goals/gamma.json"
+      ],
+      "rule": "Derive T1 goal totals and completion counts dynamically from the Mesh goal registry rather than hardcoding static counts."
+    },
+    "ground_pilot": "Finished 2026-12-31 (8 small code requests, 0 silent mistakes); query and list screens deferred by projects/self_transform/ground/AUDIT.doc.jsonl.",
+    "switching_benchmark": "Passed 2026-12-31 (3rd try: 40/40 switches bit-exact, 32/32 unmount parity, 0.7-3.7 ms switch selection, 5.0-6.9 s switch-to-first-scores after deferred 240-matrix upload and KV reset; Reploid still loses old adapter on failed load) in projects/self_transform/switching/README.md.",
+    "active_g1_study": "projects/self_transform/word_problems_v6/README.md (locked 2027-01-01, Erratum 2 landed 2027-01-01, GSM8K 400-question screen).",
+    "g4_state": "Frozen by owner decision (2026-12-27 22:23 ET) as a negative result on the tested regime; exact undo retained; reopen only for a task where an adapter beats simpler alternatives."
+  },
+  "promotion_ladder": [
+    "Complete active G1/G2/G3 studies under projects/self_transform/README.md#execution-order.",
+    "G4a (Uncompressed Stored-LoRA Qualification): prove an unconstrained resident LoRA beats strong prompting (with thinking and examples), episodic retrieval, and a larger unspecialized model on sealed unseen tasks.",
+    "G4b (Program + Residual Synthesis): only after G4a qualifies a real skill, test whether (P, alpha, R) preserves the behavioral margin at lower full lifecycle cost.",
+    "Stage G4b in accordance with inkling.json: qualify 1 skill, then a 2nd skill, then mid-chat switching and composition, then scale to 20 interleaved jobs."
+  ],
+  "required_preregistered_thresholds": [
+    "min_program_marginal_gain_pp",
+    "max_residual_only_retention_fraction",
+    "max_fit_flop_ratio_vs_g4a",
+    "min_net_byte_saving_fraction",
+    "max_accuracy_drop_vs_g4a_at_32_64_128",
+    "max_switch_to_first_token_ms"
+  ],
+  "structural_rules": {
+    "g4a_before_g4b": "Do not search for compact weight-synthesis programs P to reconstruct an unqualified LoRA delta that fails to beat prompting or retrieval on sealed holdouts.",
+    "functional_objective_not_frobenius": "Fit (P, alpha, R) against activation- or Fisher-weighted functional divergence (e.g., teacher-student logit KL or middle-loop hidden-state matching on a calibration slice excluding sealed holdouts), never raw Euclidean weight distance alone, and accept solely on sealed unseen-task verification.",
+    "byte_accounting_formula": "B_total(A_W) = B_header + B_prog(P) / K + B_coords(alpha) + B_res(R) + B_seed",
+    "amortization_rule": "Set K = 1 unless the identical frozen bytecode P is evaluated unchanged across K disjoint task families. Do not artificially gate 1st-skill qualification on K >= 3, but charge 100% of B_prog(P) when K = 1.",
+    "mount_time_decode_budget": {
+      "zero_example_boundary": "Zero-example switchable weight programs enforce B_examples = 0 at mount time so test-time gradient training or episodic replay is not misclassified as a static weight switch.",
+      "charged_switch_latency": "Charge full switch-to-first-token latency including deferred matrix uploads and KV cache recomputation (C_state), not handle-selection latency alone (switching/README.md measured 0.7-3.7 ms selection vs 5.0-6.9 s to first scores).",
+      "exact_rollback": "Unmount must restore every weight byte and runtime setting bit-exactly."
+    },
+    "library_governance": {
+      "pre_registration": "Before opening any G4a-qualified target adapter for G4b search, pre-register a small versioned primitive grammar, a fixed search-compute budget, and every numeric cutoff in required_preregistered_thresholds.",
+      "circuit_aligned_prior": [
+        "Cross-visit coupled basis operators tying middle layers across coupled passes 2 and 3 (noting ONE-LOOP-RESULT.doc.jsonl's offset-count caveat).",
+        "Router-subspace affine projections on the (128, 2304) mlp.gate.weight matrices parameterized jointly across middle layers.",
+        "Structured head-group or expert-group factored maps with quantized or rank-capped residuals."
+      ],
+      "anti_narrowing_guard": "Per projects/self_transform/AGENTS.md, an unsuccessful implementation bounds only the claim it tested; do not turn disposable experiment priors into permanent bans if a new mechanism passes a cheap kill screen."
+    }
+  },
+  "seven_way_qualification_ledger": [
+    {
+      "arm": 1,
+      "name": "Program + Residual (G4b)",
+      "charged_bytes": "B_header + B_prog(P)/K + B_coords(alpha) + B_res(R) + B_seed (B_examples = 0 for static switch)",
+      "charged_compute": "Library search + residual fit FLOPs; deterministic mount + matrix upload + C_state; forward FLOPs + delta matmuls",
+      "role": "Candidate compressed parametric memory",
+      "disqualification_trigger": "Fails if sealed accuracy gain over Residual Only (P = 0) is below the pre-registered min_program_marginal_gain_pp or if Residual Only retains >= max_residual_only_retention_fraction of the G4b gain over base."
+    },
+    {
+      "arm": 2,
+      "name": "Stored LoRA (G4a Anchor)",
+      "charged_bytes": "Header + compressed (A, B) adapter tensors across target layers and visits",
+      "charged_compute": "Standard LoRA fit FLOPs; full switch-to-first-token load + upload + C_state; active forward FLOPs",
+      "role": "Qualified parametric capability upper bound being compressed",
+      "disqualification_trigger": "Fails if G4b falls more than max_accuracy_drop_vs_g4a_at_32_64_128 (default 2 answers under the December 23 rule) behind Stored LoRA at cumulative 32/64/128, exceeds max_fit_flop_ratio_vs_g4a, or delivers less than min_net_byte_saving_fraction."
+    },
+    {
+      "arm": 3,
+      "name": "Byte-/Rank-Matched Control",
+      "charged_bytes": "Standard rank-r' LoRA or sparse delta with B_total(Control) <= B_total(P, R)",
+      "charged_compute": "Matched training budget; full switch-to-first-token load; equal or lower forward FLOPs",
+      "role": "Direct MDL test that P captures structure beyond standard low-rank compression",
+      "disqualification_trigger": "Reject transformation family if an equal- or smaller-byte ordinary LoRA matches or beats G4b on sealed holdouts."
+    },
+    {
+      "arm": 4,
+      "name": "Episodic Retrieval (G3 RAG)",
+      "charged_bytes": "Compressed indexed lesson bank + retriever index metadata",
+      "charged_compute": "Zero weight-fit FLOPs; zero weight-mount latency; retrieval lookup + extra prefill/KV tokens per query",
+      "role": "Non-parametric experience rival",
+      "disqualification_trigger": "Keep G4a/G4b frozen if retrieval matches or beats accuracy within pre-registered deployment latency and context budgets."
+    },
+    {
+      "arm": 5,
+      "name": "Strong Prompting (Rubric + Few-Shot + Thinking)",
+      "charged_bytes": "Compressed rubric + pinned demonstration examples",
+      "charged_compute": "Zero weight-fit FLOPs; zero mount time; fixed prefill and thinking token cost per query",
+      "role": "Zero-training capability ceiling",
+      "disqualification_trigger": "Reject task family or weight edit if strong prompting + thinking already matches or beats held-out accuracy."
+    },
+    {
+      "arm": 6,
+      "name": "Unchanged Base Weights",
+      "charged_bytes": "0 delta bytes",
+      "charged_compute": "0 fit FLOPs; 0 mount latency; baseline forward pass",
+      "role": "Null floor, collateral retention anchor, and exact unmount parity reference",
+      "disqualification_trigger": "Disqualify if mounting degrades unrelated abilities or novel-error calibration beyond pre-registered bounds, or fails bit-exact base restoration on unmount."
+    },
+    {
+      "arm": 7,
+      "name": "Larger Unspecialized Generic Model",
+      "charged_bytes": "Full resident model weights on the same hardware (e.g., Qwen 27B/35B)",
+      "charged_compute": "Zero adaptation FLOPs; zero switch cost; measured wall-clock latency and token cost on the same host",
+      "role": "Mandatory product-win rival per projects/self_transform/AGENTS.md Rule 4 (see second_model/AUDIT.doc.jsonl where Qwen3.6 35B A3B ran cheaper than Inkling on 8/8 saved comparisons)",
+      "disqualification_trigger": "If an unspecialized larger model beats or ties adapted Inkling at equal or lower wall-clock cost on the same host, no product advantage is established."
+    }
+  ],
+  "mandatory_ablations": [
+    "Program Only (R = 0): verifies P itself carries usable functional signal on sealed holdouts.",
+    "Residual Only (P = 0): verifies P is not dead algebra carried by R."
+  ],
+  "lane_separation": {
+    "inkling_g4_reconfiguration": "Park query-conditioned static-adapter reconfiguration inside Inkling G4 until G4a produces at least two individually qualified static adapters that beat strong prompting in their own domains and degrade when combined.",
+    "projects_reconfiguration": "Keep projects/reconfiguration/ (earlier 27B cross_domain_screen 4/6 tie and subsequent closed-form query_swiglu_fastweight v1-v5 studies) tracked as a separate lane from Inkling G4a static-adapter interference."
+  },
+  "tombstone_ledger": [
+    {
+      "id": "v11-factor-entropy",
+      "tested_operator_or_signal": "Bit-plane entropy coding of stored adapter factors (inkling_warp_v11/factor_entropy)",
+      "matched_control_result": "Reduced stored factor body from 52,441,117 to 49,893,406 B (4.858%) excluding decoder/layout; pure storage packing with zero capability gain.",
+      "reopening_precondition": "Only relevant on top of an already G4a-qualified adapter after charging decoder bytes and unpack time."
+    },
+    {
+      "id": "v12-generation-rank-vs-behavior",
+      "tested_operator_or_signal": "4,092 B turn + harmonic sibling program shifting 14,140,959 FP32 words at rank 2,048 (inkling_warp_v12/generation)",
+      "matched_control_result": "Identical token sequences (8/8) to equal-byte 2-bit rank-1 LoRA, learned real shears, rank-4 LoRA, and 4-shot prompt.",
+      "reopening_precondition": "A sealed unseen task where high-rank displacement beats equal-byte rank-1 LoRA and strong prompting on accuracy or full serving cost."
+    },
+    {
+      "id": "error-signals-spider-sql",
+      "tested_operator_or_signal": "Inkling internal state error signals on Spider SQL (error_signals/RESULT.doc.jsonl)",
+      "matched_control_result": "Found 221 of 349 wrong queries vs 220 for ordinary confidence signals (required lead +8); closed_thoughts also missed (34/62 vs 34/62, margin 38/62).",
+      "reopening_precondition": "A newly locked protocol with sufficient error headroom and calibrated multi-rival power (e.g., word_problems_v6) or a genuinely new internal signal."
+    },
+    {
+      "id": "weights-only-sine-and-stack-lifts",
+      "tested_operator_or_signal": "Sine and stacked shift/turn/sine functions fitted offline to stored LoRA weights (lora_function/weights_only)",
+      "matched_control_result": "Left out 37.2% of state-tracking LoRA delta vs 28.5% for an equal-size plain cut; stacked form lost on all 6 fitted matrices.",
+      "reopening_precondition": "Functional/KL task-trained fitting (not weight-only Frobenius fitting) on a G4a-qualified adapter."
+    },
+    {
+      "id": "written-in-r2b4-vs-beside",
+      "tested_operator_or_signal": "Written-in r2b4 cut vs same file kept beside weights (lora_function/state/beside)",
+      "matched_control_result": "-3.3% and +4.6% speed delta against required >= 5% on both sets (12/12 right, exact undo both); side products were 0.40% of a step.",
+      "reopening_precondition": "A runner or active-set regime where sidecar overhead measurably exceeds 5% on hardware timestamps."
+    },
+    {
+      "id": "single-loop-router-edit",
+      "tested_operator_or_signal": "Single-pass (loop 2 or loop 3 alone) MoE expert-score edit (inkling_warp_v15/ONE-LOOP-RESULT.doc.jsonl)",
+      "matched_control_result": "1/16 to 2/16 solved vs 14/16 to 15/16 for joint loops 2+3; note single-loop also halved trainable offsets (1,536 vs 3,072) and was not trained longer.",
+      "reopening_precondition": "Offset-count-matched and step-matched single-loop ablation on a non-saturated task."
+    }
+  ]
+}

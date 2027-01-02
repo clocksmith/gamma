@@ -41,4 +41,6 @@ test commands.
 4. **Include a larger generic model in the standard rival table:** Compare self-adapted Inkling not only against itself (prompting, retrieval, calibration, matched Activated LoRA) but also against an unspecialized larger general model (e.g. Qwen 27B/35B on the same hardware) to measure the real product win.
 5. **Require a 2-line Goal & Headroom Check at the top of every frozen `PLAN.md`:** State (a) how a win advances the named goal, such as prepared-transform specialization in G4 or learning from corrections in G3, and (b) explicit headroom math proving the target margin fits cleanly below `100%` against calibrated baselines before spending GPU compute.
 
+For any future `G4b` (`Program + Residual`) synthesis proposal once `G4a` qualifies a skill, follow [g4b_program_residual_contract.v1.json](g4b_program_residual_contract.v1.json) (7-way ledger including a larger generic model, `P`-only/`R`-only ablations, full switch-to-first-token accounting, pre-registered thresholds, and tombstone ledger; validate with `python3 tools/check_hybrid_contracts.py`).
+
 Edit [project goals](README.md#project-goals) in `ouroboros/deco/mesh/registry/goals/inkling.json`.
