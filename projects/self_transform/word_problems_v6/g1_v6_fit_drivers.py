@@ -59,6 +59,12 @@ SEALED_N_FOLDS = 5
 SEALED_GROUPS_PER_FOLD = 5
 SEALED_TRAIN_PER_FOLD = 320
 VALID_STAGE2_N_HALF: tuple[int, ...] = (1250, 1400)
+# Erratum 4: every token on which the reader ends an answer or a sample; the basis for each is in G1_V6_ERRATUM_4.json.
+READER_STOP_IDS: frozenset[int] = frozenset({
+    199999,  # <|endoftext|>: a name that run_jupiter.sh resolves
+    200006,  # <|content_model_end_sampling|>: the prompt, run_jupiter.sh, the vocabulary's EOS and EOT
+    200010,  # <|end_message|>: the prompt, run_jupiter.sh
+})
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -328,6 +334,7 @@ def load_reader_split(
     ends = {tok.token_to_id(x) for x in prompt["stop_tokens"]}
     if None in ends:
         raise ValueError("Unknown stop token in prompt.json")
+    ends |= READER_STOP_IDS
     opening = tok.encode(prompt["opening_text"], add_special_tokens=False).ids
     special = set(tok.get_added_tokens_decoder())
     digits = {i for t, i in tok.get_vocab().items() if any("0" <= c <= "9" for c in t)} - special

@@ -1,0 +1,140 @@
+{
+ "schema_version": "1.0",
+ "record_type": "g1_v6_erratum",
+ "erratum_number": 4,
+ "previous_plan_version": "v6.5.8",
+ "previous_manifest_file": "g1-plan-v6.5.8.sha256",
+ "previous_manifest_sha256": "b2bd820ada235dc7afe0b712778f278de2a2b360fa3d53b34d77bb36f3642a9f",
+ "new_plan_version": "v6.5.9",
+ "new_manifest_file": "g1-plan-v6.5.9.sha256",
+ "new_manifest_sha256": "pinned by shasum -a 256 g1-plan-v6.5.9.sha256 (outside self-hash)",
+ "gamma_base_commit": "84d2811c6c41379e1b8a6aaf723c7b48f15bc488",
+ "seal_v6_json_sha256": "21f2357a29a1a2843e39e81ebf4a586ffcd2f4cb9294dae09ce3b0897b61bb4f",
+ "seal_unchanged_not_resealed": true,
+ "questions_read_before_erratum": 0,
+ "where_the_plan_stood": "Stage 0, on practice group 1 only. No model had read any question of the screen of 400 or of the main test.",
+ "scientific_or_rule_changes": "No limit, threshold, stop rule or statistical rule changes, and the seal stays. The fit program's list of tokens that end an answer is aligned to the reader's. Two parts of Stage 2 are split into steps inside their limits: the last part into three steps inside its 600 s, because the independent reviewer works between them, and the part with the fit into two steps inside its 900 s, so that the fit's keys are opened only after the late check has passed. Both were decided before any reading of the 400 and don't depend on any data.",
+ "stop_tokens": {
+  "the_plan_says": "The reader writes an answer and 8 samples, and g1_v6_fit_drivers.py checks each one's text, tokens and stop_reason against one another.",
+  "the_code_did": "The reader stops on three tokens. The fit program knew only the two that the prompt names. One answer or one sample that ended on the third, <|endoftext|>, made it refuse the whole reading: stage1-cv5, stage2-fit and stage2-score alike.",
+  "ruling": "The fit program takes the reader's own stop set. An answer or a sample that ends on any of the three parses as ended, exactly as one that ends on <|end_message|>. Nothing else in the parse changes: a stop token in the middle, an ending on any other token, and an ending that doesn't fit its stop_reason still refuse.",
+  "the_reader's_set_comes_from": [
+   "the names in run_jupiter.sh's rule for --stop-token-ids, where the tokenizer has them: <|end_message|>, <|content_model_end_sampling|>, <|eot_id|>, <|endoftext|> (run_jupiter.sh:2728-2745)",
+   "the end tokens that the model's manifest names (the same rule)",
+   "the vocabulary's EOS and EOT (inkling_reader.cpp:3543-3545)"
+  ],
+  "ids": {
+   "199999": "<|endoftext|>. Source: run_jupiter.sh's names. Number and name: llama.cpp's print of the end tokens when it loaded the real model in an earlier practice run (log sha256 83866cd5d44d308db9a73f7faac6267d4c2b11a7ab33c402c0f5336dc3ee4058, lines 79-81 and 136-137).",
+   "200006": "<|content_model_end_sampling|>. Sources: the prompt, run_jupiter.sh's names, and the vocabulary's EOS and EOT, which the converter took from the manifest. Number and name: the same print.",
+   "200010": "<|end_message|>. Sources: the prompt and run_jupiter.sh's names. Number: the first token of the prompt's question_suffix_text in all 16 questions of practice group 1."
+  },
+  "no_fourth": "<|eot_id|> isn't in this vocabulary: llama.cpp counts a token of that name as an end token, and its print at load shows only 199999 and 200006.",
+  "checked_on_the_real_files": "check_stop_ids.py (sha256 a497566995bfef28d3e61adeb106aad6acf460d7c5d0bd23911a64a1f7d1de4e) ran run_jupiter.sh's own rule on the model's tokenizer.json (sha256 b38a350492a8ec121a43b25603167867a2d739eab41c143220be0f1ad7c7de04, the tokenizer that seal-v6.json pins) and its manifest.json (sha256 ddc09c8c476cdecd9959c531842907f43f02a7c7db65f2e2fe6f3b522bcead17). The reader's set is {199999, 200006, 200010}, equal to READER_STOP_IDS, and all three are special tokens; 200006 is also the manifest's end token. Result: EQUAL.",
+  "file": "g1_v6_fit_drivers.py",
+  "difference": [
+   "--- v6.5.8/g1_v6_fit_drivers.py",
+   "+++ v6.5.9/g1_v6_fit_drivers.py",
+   "@@ -61,2 +61,8 @@",
+   " VALID_STAGE2_N_HALF: tuple[int, ...] = (1250, 1400)",
+   "+# Erratum 4: every token on which the reader ends an answer or a sample; the basis for each is in G1_V6_ERRATUM_4.json.",
+   "+READER_STOP_IDS: frozenset[int] = frozenset({",
+   "+    199999,  # <|endoftext|>: a name that run_jupiter.sh resolves",
+   "+    200006,  # <|content_model_end_sampling|>: the prompt, run_jupiter.sh, the vocabulary's EOS and EOT",
+   "+    200010,  # <|end_message|>: the prompt, run_jupiter.sh",
+   "+})",
+   " HEX64_RE = re.compile(r\"^[0-9a-f]{64}$\")",
+   "@@ -330,2 +336,3 @@",
+   "         raise ValueError(\"Unknown stop token in prompt.json\")",
+   "+    ends |= READER_STOP_IDS",
+   "     opening = tok.encode(prompt[\"opening_text\"], add_special_tokens=False).ids"
+  ]
+ },
+ "stage_2_steps": {
+  "amends": "per_stage_hard_limits_and_stop_rules, stage_2_fit_and_judge",
+  "s2_late_check_and_locked_verdict": {
+   "the_plan_says": "One part of 600 s holds the late check, the host's posting of two hashes, the independent reviewer's building and posting of sealed_record.json, stage2-score and the opening of the judging keys.",
+   "why_it_cannot_run_so": "The part waits for another person's work in its middle, and its limit would count that wait.",
+   "ruling": "Three steps, each started by the host and each with a limit of its own; together 600 s. The time between two steps isn't counted. A step that fails or runs out of time writes STAGE2_VERDICT_STOP.sentinel, as the part did.",
+   "steps": [
+    {
+     "step": 1,
+     "what": "late.py check on the judge's reading. After its pass the host posts judge_answers_sha256 and judge_states_sha256.",
+     "limit_s": 120
+    },
+    {
+     "step": 2,
+     "what": "stage2-score, only after the independent reviewer has built sealed_record.json from the earlier posts and posted its sha256. It opens no judging key.",
+     "limit_s": 180
+    },
+    {
+     "step": 3,
+     "what": "g1_v6_eval_stage2.py judge, which opens the judging keys once.",
+     "limit_s": 300
+    }
+   ]
+  },
+  "s2_late_check_and_frozen_fit": "Its two steps get their own limits in the same way: late.py check on the fit's reading 120 s, stage2-fit 780 s; together the plan's 900 s, with the time between them not counted. No other person works between them; the part is split so that stage2-fit, which opens the fit's keys, starts only after the late check has passed and its record has been checked. Each writes STAGE2_CPUFIT_STOP.sentinel.",
+  "upon_pass": "s2_late_judge says that the host posts the two hashes \"upon pass\". That part only makes the second reading; late.py check compares it in the next part. \"Upon pass\" means the pass of that check. The hashes are still posted before stage2-score."
+ },
+ "changed_files": [
+  {
+   "file": "g1_v6_fit_drivers.py",
+   "old_sha256": "1dae9d9285c56ece330d95348e27d4bedf2137b7db196944e7bd074039c7c287",
+   "new_sha256": "16aae8edb1957128cab990c3679c665eac2a12764a936c64809427fe0f7ca918",
+   "what": "the three numbers and one line that adds them to the set of ends"
+  },
+  {
+   "file": "test_g1_v6_fit_drivers.py",
+   "old_sha256": "ea759428ac69ddd848aa49c5c5a219488793c1a92c297571cf9404af8cc8b2cf",
+   "new_sha256": "39a82125d3f59cb63a04ec73aba02ce8cbe2f9cd95f0432fcd0686553d1cab30",
+   "what": "one test added, the others unchanged"
+  },
+  {
+   "file": "G1_V6_PLAN.json",
+   "old_sha256": "49f8ac4b2470ae27da218bcbd0dd1f26b99d3d9d2df6bf0d0a5c271ac72c6313",
+   "new_sha256": "8089a40c7b69fc569f13016fe6488cd1e5f6e7c9e115c036356cbdd3565f38cf",
+   "what": "only the two lines in deliverable_scripts that name the hashes of the two files above"
+  }
+ ],
+ "added_files": [
+  {
+   "file": "G1_V6_ERRATUM_4.json",
+   "new_sha256": "pinned in g1-plan-v6.5.9.sha256"
+  }
+ ],
+ "unchanged_files_count": 22,
+ "not_refreshed": "g1_v6_binding_audit.json names the fit program by its earlier hash, 1dae9d92. It stays as the audit of that version; no field name has changed since.",
+ "evidence": [
+  {
+   "what": "The refusal: the real reader on a made-up model, and one changed sample among 1,250 x 8 in a made-up Stage 2, each with a control that passes",
+   "files": {
+    "reader_form.py": "abac8c2635ed935dba76a2ec9497b454f0fd2d424c27a21aaa28eb67f231d10d",
+    "stage2_world.py": "c4facb7d6c7618d2ccca8803b025a3501ebec9c7fdd12f3436d4d03bbde50c81",
+    "stage2_conflicts.py": "cb807bac83f5d2d4a3f8dd47559ff5b1c492048bac58cb21c42116374eeadca2",
+    "output.txt": "e3c7d7b773d088911628181da35abb2da742771c4e6a668ca3209c26aec0184c"
+   }
+  },
+  {
+   "what": "The same reader output with the changed program: accepted. A reading made with a shorter stop list is now refused.",
+   "files": {
+    "reader_replay.py": "12396f6ee0a821060ff6ca6cc806a55d1cf10cff8d7ecd3188f815c8a6ec0a51",
+    "output.txt": "c8a31ff9f8430437ee6845806212918a5d037c7da1339346c74cf569ea8929d4"
+   }
+  },
+  {
+   "what": "The host's check on the real tokenizer and manifest",
+   "files": {
+    "check_stop_ids.py": "a497566995bfef28d3e61adeb106aad6acf460d7c5d0bd23911a64a1f7d1de4e"
+   }
+  },
+  {
+   "what": "Times of the steps on made-up data of full size, on the development computer and not on Jupiter: each late check 0.2 s, stage2-fit 6 to 11 s, stage2-score under 1 s, judge about 2 s."
+  }
+ ],
+ "disclosed": [
+  "A first version of the ruling kept the program and ended the stage if such an ending appeared, as long as its probability on practice questions was below a limit. The independent reviewer objected that greedy practice positions don't bound sampled ones. It was withdrawn before any figure was computed on Stage 0's readings.",
+  "On 91 positions of made-up practice prompts from an earlier run, the probability of <|endoftext|> was at most 1.5e-9. This is for information only; the ruling doesn't rest on it."
+ ],
+ "lesson": "The reader and the program that checks its output must take their list of stop tokens from one place.",
+ "readme_erratum_sentence": "Erratum 4, before any reading of the 400: the reader stops on three tokens and the fit program knew two, so one sample ending on the third would have refused a whole reading; the program now takes the reader's list. Two parts of Stage 2 are split into steps inside their limits: the last into three, because the independent reviewer works between them, and the fit's into two, so that its keys open only after the late check passes. No limit or rule changed."
+}

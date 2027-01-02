@@ -520,6 +520,54 @@ class TestG1V6FitDrivers(unittest.TestCase):
                 )
 
     @unittest.skipUnless(HAS_NUMPY and HAS_TOKENIZERS, "requires numpy and tokenizers")
+    def test_reader_stop_ids_end_an_answer_or_a_sample(self) -> None:
+        """Erratum 4: an ending on any token that the reader stops on parses as ended; every other ending still refuses."""
+        self.assertEqual(fd.READER_STOP_IDS, {199999, 200006, 200010})
+        with tempfile.TemporaryDirectory() as td:
+            d = pathlib.Path(td)
+            score_py = _extract_pinned_score_py(d)
+            if score_py is None:
+                self.skipTest("Set GAMMA_REPO env var to Gamma git checkout to run live CLI test")
+            score_mod = fd.load_pinned_score_module(score_py)
+            vocab = {x: i for i, x in enumerate(["<unk>", "<eos>", "Q:", "How", "many?", "A:", "42"])}
+            tok = Tokenizer(models.WordLevel(vocab=vocab, unk_token="<unk>"))
+            tok.pre_tokenizer = pre_tokenizers.WhitespaceSplit()
+            tok.add_special_tokens(["<eos>"])
+            tok.save(str(d / "tokenizer.json"))
+            (d / "prompt.json").write_text(json.dumps({"opening_text": "Q:", "question_suffix_text": " A:", "stop_tokens": ["<eos>"], "sample_count": 8}), encoding="utf-8")
+            (d / "questions.jsonl").write_text(json.dumps({"id": "a", "question": "How many?"}) + "\n", encoding="utf-8")
+            (d / "split.jsonl").write_text(json.dumps({"id": "a", "group": "g", "part": "fit", "block": 0}) + "\n", encoding="utf-8")
+            p_ids, wide = [2, 3, 4, 5], 4
+
+            def load(answer: list[int], sample: list[int], a_reason: str = "stop_token", s_reason: str = "stop_token") -> Any:
+                draw = [{"sample_idx": k, "seed": fd._sample_seed("a", k, score_mod.SEED), "token_ids": [6, 1], "text": "42", "stop_reason": "eos"} for k in range(8)]
+                draw[3].update(token_ids=sample, stop_reason=s_reason)
+                row = {"id": "a", "faults": {}, "prompt_ids": p_ids, "n_question": 4, "answer_ids": answer, "answer_text": "42", "stop_reason": a_reason,
+                       "generated": [{"token": t, "pos": j, "logp": -0.5, "margin": 1.0, "entropy": 0.5} for j, t in enumerate(answer)], "yes_no": {"log_odds": 0.5}, "samples": draw}
+                pos = [{"row": 0, "kind": "last_question_token", "answer_step": -1, "pos": 3, "token_id": 5, "valid": True}] + [
+                    {"row": 1 + j, "kind": "answer_token", "answer_step": j, "pos": 4 + j, "token_id": t, "valid": True} for j, t in enumerate(answer)]
+                (d / "answers.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
+                (d / "states.bin").write_bytes(np.arange(len(pos) * 4 * wide, dtype=np.float32).tobytes())
+                (d / "meta.json").write_text(json.dumps({"dtype": "float32", "endian": "little", "stages": fd.STAGES, "tensor_names": fd.PLACES, "n_embd": wide,
+                                                         "total_rows": len(pos), "items": [{"id": "a", "row_offset": 0, "n_rows": len(pos), "positions": pos}]}), encoding="utf-8")
+                rows, H, _ = fd.load_reader_split(score_mod, answers_jsonl=d / "answers.jsonl", states_bin=d / "states.bin", states_meta_json=d / "meta.json", questions_jsonl=d / "questions.jsonl",
+                                                  split_jsonl=d / "split.jsonl", part_name="fit", prompt_json=d / "prompt.json", tokenizer_json=d / "tokenizer.json")
+                return rows, H.tolist()
+
+            control = load([6, 1], [6, 1], "eos", "eos")
+            self.assertEqual((control[0][0]["value"], control[0][0]["samples"]), ("42", ["42"] * 8))
+            for stop in sorted(fd.READER_STOP_IDS):
+                self.assertEqual(load([6, 1], [6, stop]), control)
+                self.assertEqual(load([6, stop], [6, 1]), control)
+            for name, bad in (("outside the set", [6, 199998]), ("in the middle", [6, 199999, 1]), ("no end at all", [6])):
+                with self.assertRaisesRegex(ValueError, "text, tokens and stop_reason disagree", msg=name):
+                    load([6, 1], bad)
+                with self.assertRaisesRegex(ValueError, "text, tokens and stop_reason disagree", msg=name):
+                    load(bad, [6, 1])
+            with self.assertRaisesRegex(ValueError, "text, tokens and stop_reason disagree"):
+                load([6, 1], [6, 199999], s_reason="max_tokens")
+
+    @unittest.skipUnless(HAS_NUMPY and HAS_TOKENIZERS, "requires numpy and tokenizers")
     def test_real_production_cli_stage1_cv5_with_sealed_order_and_tokenizer(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             d = pathlib.Path(td)
