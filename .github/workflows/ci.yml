@@ -35,10 +35,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Preserved study tests from a foreign working directory
-        run: npm --prefix projects/self_transform test
       - name: Synthetic C11 transform and residual trace contracts
         run: node --test projects/enwik9-block-search-v1/tx/tests/kit.test.mjs
+      - name: Preserved study tests from a foreign working directory
+        run: |
+          # Frozen readers still use the original paths and byte digests.
+          view="$(mktemp -d)/study"
+          node tools/document-view.mjs view "$view"
+          npm --prefix "$view/projects/self_transform" test
       - name: Benchmark infrastructure and optional browser dependency
         run: |
           node tools/codegen-bench/tests/benchmark.test.js
