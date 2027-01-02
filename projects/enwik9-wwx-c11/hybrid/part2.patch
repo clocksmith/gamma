@@ -1,0 +1,84 @@
+--- a/wwx_beat_part2.c
++++ b/wwx_beat_part2.c
+@@ -2 +2 @@
+-/* ================= WWB1 Part 2: two-layer mixer over word and wiki contexts ==========
++/* WWB1 hybrid, revision 41. Two-layer mixer over word, byte and XML contexts.
+@@ -11 +11 @@
+-#define REVISION 3U
++#define REVISION 41U
+@@ -13 +13 @@
+-#define NCTX 22
++#define NCTX 30
+@@ -109,0 +110,3 @@
++    uint32_t xml_depth, field, tag_name, xml_state; /* 0 text, 1 name, 2 attributes, 3 close */
++    uint32_t punctuation, distance, word_shape, letters;
++    uint32_t c12, c16;
+@@ -169 +172 @@
+-    uint32_t c4 = m->c4, c8 = m->c8, c1 = c4 & 255U, c2 = (c4 >> 8) & 255U;
++    uint32_t c4 = m->c4, c8 = m->c8, c1 = c4 & 255U;
+@@ -193 +196,13 @@
+-    h[n++] = hash2(hash2(m->line_head, m->format), c2 > 255U);
++    h[n++] = hash2(hash2(m->line_head, m->format), 0U);
++    /* Codex: longer exact orders and sparse bytes with character classes. */
++    uint32_t tail = hash2(c4, c8);
++    h[n++] = hash2(tail, m->c12);
++    h[n++] = hash2(hash2(tail, m->c12), m->c16);
++    h[n++] = (c4 & 0xFF00FFU) ^ (m->classes << 24);
++    /* XML Depth and Gemini: distinguish field names, markup and content. */
++    uint32_t syntax = (m->xml_depth << 3) | m->xml_state;
++    h[n++] = hash2(hash2(m->field, syntax), c4 & 65535U);
++    h[n++] = hash2(m->word, hash2(m->punctuation, c1));
++    h[n++] = hash2(m->word_shape, c4 & 65535U);
++    h[n++] = hash2(m->classes & 0xFFFFU, c4 & 0xFFFFFFU);
++    h[n++] = hash2(m->punctuation << 8 | m->distance, c4 & 255U);
+@@ -236 +251 @@
+-        for (size_t i = 0; i < cells; i++) m->weights[s][i] = 5000;
++        for (size_t i = 0; i < cells; i++) m->weights[s][i] = 3000;
+@@ -266 +281,2 @@
+-            x[1] = (int16_t)((p - 32768) >> 5);
++            /* Only states 1..92 saw a single bit value (see init_tables). */
++            x[1] = (int16_t)(s <= 92U ? ((p - 32768) >> 5) : 0);
+@@ -307 +323 @@
+-        (m->line_head & 127U) << 3 | bit,
++        (m->punctuation & 127U) << 3 | bit,
+@@ -309 +325 @@
+-        ((m->c4 >> 8) & 255U) << 3 | bit
++        hash2(m->c4 & 65535U, 0U) & 2047U
+@@ -381,0 +398,2 @@
++    m->c16 = m->c16 << 8 | m->c12 >> 24;
++    m->c12 = m->c12 << 8 | m->c8 >> 24;
+@@ -404,0 +423,31 @@
++    /* These are causal hints, never a parser or a constraint on valid input.
++       Escape bytes and the low byte of a dictionary symbol are opaque. */
++    if (!literal && !low) {
++        if (c == '<') { m->xml_state = 1; m->tag_name = 0; }
++        else if (c == '>' && m->xml_state) {
++            if (m->xml_state == 3) {
++                if (m->xml_depth) m->xml_depth--;
++                m->field = 0;
++            } else if (c1 != '/') {
++                if (m->xml_depth < 31U) m->xml_depth++;
++                m->field = m->tag_name;
++            }
++            m->xml_state = 0;
++        } else if (m->xml_state == 1) {
++            if (c == '/' && c1 == '<') m->xml_state = 3;
++            else if (c <= ' ') m->xml_state = 2;
++            else m->tag_name = m->tag_name * 263U + c;
++        }
++        if (c == '[' || c == ']' || c == '{' || c == '}' || c == '|' ||
++            c == '\n' || c == '.' || c == ',' || c == '(' || c == ')' ||
++            c == '<' || c == '>' || c == ':' || c == '=') {
++            m->punctuation = c;
++            m->distance = 0;
++        } else if (m->distance < 31U) m->distance++;
++    }
++    if (m->word) {
++        if (m->letters < 15U) m->letters++;
++    } else if (m->letters) {
++        m->word_shape = ((m->word_shape << 4) | m->letters) & 4095U;
++        m->letters = 0;
++    }
+@@ -430 +479 @@
+-    int rate = 48 + (int)(1200U / (6U + st));
++    int rate = 26 + (int)(1200U / (6U + st));

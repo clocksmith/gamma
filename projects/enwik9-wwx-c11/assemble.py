@@ -20,14 +20,14 @@ def patched(path, delta):
 
 def assemble():
     common = read("wwx_beat_part1.c")
+    fixed = patched("wwx_beat_part1.c", "codex/part1.patch")
     versions = {
         "gemini": (common, read("gemini/wwx_beat_part2.c")),
-        "codex": (patched("wwx_beat_part1.c", "codex/part1.patch"),
-                  read("codex/wwx_beat_part2.c")),
+        "codex": (fixed, read("codex/wwx_beat_part2.c")),
         "xml-depth": (common, read("xml-depth/wwx_beat_part2.c")),
         "gemini-paste": (common, patched("gemini/wwx_beat_part2.c", "variants/gemini-paste.patch")),
-        "two-layer": (patched("wwx_beat_part1.c", "codex/part1.patch"),
-                      read("two-layer/wwx_beat_part2.c")),
+        "two-layer": (fixed, read("two-layer/wwx_beat_part2.c")),
+        "hybrid": (fixed, patched("two-layer/wwx_beat_part2.c", "hybrid/part2.patch")),
     }
     manifest = json.loads(read("sources.json"))
     if versions.keys() != manifest.keys():

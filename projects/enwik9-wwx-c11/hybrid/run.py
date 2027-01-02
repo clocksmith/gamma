@@ -35,16 +35,12 @@ def package(code, binary):
 
 
 def build(sanitize):
-    first = subprocess.run(
-        ["patch", "-s", "-f", "-o", "-", "wwx_beat_part1.c"], cwd=ROOT,
-        input=(ROOT / "codex/part1.patch").read_bytes(), capture_output=True, check=True,
-    ).stdout
-    code = first + (HERE / "wwx_beat_part2.c").read_bytes()
+    src = BUILD / "wwx_beat.c"
+    if not src.is_file():
+        raise SystemExit("Run python3 assemble.py from the WWX collection first.")
+    code = src.read_bytes()
     if sha(code) != DIGEST:
         raise ValueError("Source changed. Review the hybrid before reusing its results.")
-    BUILD.mkdir(parents=True, exist_ok=True)
-    src = BUILD / "wwx_beat.c"
-    src.write_bytes(code)
     binary = BUILD / ("checked" if sanitize else "wwx_beat")
     flags = ["-O3", "-std=c11", "-Wall", "-Wextra", "-Wpedantic", "-Werror"]
     if sanitize:

@@ -1,6 +1,6 @@
 # WWX compressor collection
 
-Four C11 implementations share the WWB1 magic bytes. Their predictors and
+Five C11 implementations share the WWB1 magic bytes. Their predictors and
 header conventions differ. Always decode a file with the build that encoded
 it. Keep each implementation's archives in its own directory.
 
@@ -10,10 +10,11 @@ it. Keep each implementation's archives in its own directory.
 | Codex | [Independent mixer](codex/wwx_beat_part2.c) | 42,468 B | Tries both modes and retains the smaller archive |
 | XML depth | [Supplied XML-aware mixer](xml-depth/wwx_beat_part2.c) | 49,847 B | Uses word replacement for at least 64 bytes with a nonempty lexicon |
 | Two-layer | [Two-layer mixer](two-layer/wwx_beat_part2.c) | 50,414 B | Tries both modes and retains the smaller archive |
+| Hybrid | [Revision 41](hybrid/README.md) | 52,706 B | Tries both modes and retains the smaller archive |
 
 [Part 1](wwx_beat_part1.c) is shared. The [Codex changes](codex/part1.patch)
 address word boundaries, vocabulary growth, empty sorting and decoder underrun.
-Two-layer uses the same patched Part 1.
+Two-layer and hybrid use the same patched Part 1.
 The [58,198-byte Gemini variant](variants/gemini-paste.patch) differs only in
 comments and whitespace. It counts as the same algorithm.
 
@@ -25,14 +26,14 @@ The build directory is disposable. Edit the tracked inputs, never the generated 
 
 ```sh
 python3 assemble.py
-for name in gemini codex xml-depth gemini-paste two-layer; do
+for name in gemini codex xml-depth gemini-paste two-layer hybrid; do
   cc -O3 -std=c11 -Wall -Wextra -Wpedantic -Werror "build/$name/wwx_beat.c" -lm -o "build/$name/wwx_beat" || exit 1
 done
 ```
 
-All four support automatic compression, forced raw compression with
+All five support automatic compression, forced raw compression with
 `c --raw`, and decoding with `d`. Raw mode still uses context compression.
-Gemini, Codex and two-layer also accept `c --wrt` to force word replacement. Only
+Gemini, Codex, two-layer and hybrid also accept `c --wrt` to force word replacement. Only
 Gemini provides the in-memory `v` command. Choose fresh output paths.
 
 ```sh
@@ -43,9 +44,17 @@ out=$(mktemp -d)
 cmp README.md "$out/decoded"
 ```
 
+## Hybrid development results
+
+[Revision 41](hybrid/README.md) reduced the first 10 MB archive from 1,932,506
+to 1,914,333 bytes. Raw and automatic mode produced identical archives.
+The [measurements](hybrid/results.json) include the two forced modes,
+package costs and a second 1 MB slice. To include the hybrid in the shared
+benchmark, pass `--impls gemini,codex,xml-depth,two-layer,hybrid`.
+
 ## Matched enwik9 comparison
 
-The [matched comparison](evidence/matched-20270101.json) ran every build on
+The [matched comparison](evidence/matched-20270101.json) ran the original four builds on
 the first 1,000,000, 10,000,000 and 100,000,000 bytes of enwik9. Their SHA-256
 digests are in the file. Each archive was decoded by its own build and matched
 its input. The table gives archive bytes.
@@ -94,7 +103,7 @@ python3 two-layer/bench.py --out result.json INPUT [INPUT ...]
 `check.py` round-trips generated inputs in every mode with an optimized build
 and an undefined-behaviour-sanitizer build. It also checks that encoding is
 deterministic and that damaged archives are refused or decode exactly. It finishes in under a minute.
-`bench.py` measures every build on the inputs it is given.
+`bench.py` defaults to the original four builds.
 
 ## Existing evidence
 

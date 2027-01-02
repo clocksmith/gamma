@@ -70,6 +70,7 @@ compiler. The runner checks the assembled source hash and writes the
 program and source package under `build/hybrid/`.
 
 ```sh
+python3 assemble.py
 python3 hybrid/run.py --check
 python3 hybrid/run.py --sanitize --check
 python3 hybrid/run.py /path/to/enwik9_1000000.bin /path/to/enwik9_10000000.bin

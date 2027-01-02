@@ -21,7 +21,7 @@ import time
 ROOT = Path(__file__).resolve().parent.parent
 FLAGS = ["-O3", "-std=c11"]
 MODES = {"auto": [], "raw": ["--raw"], "wrt": ["--wrt"]}
-WRT_CAPABLE = {"gemini", "codex", "two-layer"}
+WRT_CAPABLE = {"gemini", "codex", "two-layer", "hybrid"}
 
 
 def sha256(path):
