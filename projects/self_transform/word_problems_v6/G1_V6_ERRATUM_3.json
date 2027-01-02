@@ -1,0 +1,145 @@
+{
+ "schema_version": "1.0",
+ "record_type": "g1_v6_erratum",
+ "erratum_number": 3,
+ "previous_plan_version": "v6.5.7",
+ "previous_manifest_file": "g1-plan-v6.5.7.sha256",
+ "previous_manifest_sha256": "f8eee56fc77662e9350df6285600e3641d4dc6860898c019d4565ef1924eb14a",
+ "new_plan_version": "v6.5.8",
+ "new_manifest_file": "g1-plan-v6.5.8.sha256",
+ "new_manifest_sha256": "pinned by shasum -a 256 g1-plan-v6.5.8.sha256 (outside self-hash)",
+ "gamma_base_commit": "9587123a03336b03ef0144cd2cb68c824857ba18",
+ "seal_v6_json_sha256": "21f2357a29a1a2843e39e81ebf4a586ffcd2f4cb9294dae09ce3b0897b61bb4f",
+ "seal_unchanged_not_resealed": true,
+ "questions_read_before_erratum": 0,
+ "where_the_plan_stood": "Stage 0's processor part had passed on Jupiter; its chip part, on practice group 1 only, had not yet run. No model had read any question of the screen of 400 or of the main test.",
+ "scientific_or_rule_changes": "No limit, threshold, stop rule of the plan or statistical rule changes, and the seal stays. Two tests inside the carried-over groups.py check are replaced, because no run that follows the plan could pass them. One check on practice questions is added; it can only stop Stage 1.",
+ "amends": {
+  "file": "G1_V6_PLAN.json",
+  "sha256": "49f8ac4b2470ae27da218bcbd0dd1f26b99d3d9d2df6bf0d0a5c271ac72c6313",
+  "file_left_unedited": true
+ },
+ "conflicts": [
+  {
+   "number": 1,
+   "subject": "the order of the second reading R",
+   "the_plan_says": "s1_screen_R: the same 400 questions in exact sealed reading_R blocks of 16 from screen-folds.json; the groups.py check must pass",
+   "the_code_does": "groups.py refuses every R that isn't in its own order by hash, neighbours(S). The sealed reading_R was made by split_v6.py with another hash. On 400 made-up IDs the two orders have 0 of 25 blocks in common.",
+   "ruling": "R keeps the sealed reading_R. The check demands exactly that order, read from a screen-folds.json whose sha256 is the one named in seal-v6.json. Its test that no question keeps half of its neighbours stays as it is."
+  },
+  {
+   "number": 2,
+   "subject": "what D reads again",
+   "the_plan_says": "s1_screen_D_logits: re-read only the groups of S that hold cut IDs, with logits; D equals S bit for bit",
+   "the_code_does": "groups.py compares the sha256 of D's whole files with S's, which only a D of all 25 blocks can meet",
+   "ruling": "D reads only the blocks with a cut ID. The check works out these blocks itself from S and the cut IDs and refuses any other D: a block more, a block less, a block that isn't whole, another order, more than 22 blocks. Each question's answer line and state rows must have S's bytes, and its positions must be S's when counted from its own first row. The states' meta must be equal but for total_rows, n_bytes and items; n_bytes must be D's own total_rows times 4 places x n_embd x the bytes of the dtype."
+  }
+ ],
+ "the_replacement": {
+  "file": "groups_v6.py",
+  "sha256": "c4fff4aa2f45cb180cfce2dd2ced049e4bd09c7963918e5500e4bbffcba01851",
+  "groups_py_sha256_unchanged": "9efd8e6e9b763c4fedff2902a87c233d5d8be90ae3c97cc502bb464e31a0a723",
+  "difference_sha256": "cb0a16876796e52303d303f201bb8ea27d5973832b909cad2b1048ef985f2e4c",
+  "how": "groups_v6.py imports groups.py unchanged and holds a copy of its check() that differs in four lines: the two tests, two further arguments and the numbers of D's blocks in the record. It doesn't load if groups.py or this difference is another one.",
+  "difference": [
+   "--- groups.check",
+   "+++ groups_v6.check",
+   "@@ -1 +1 @@",
+   "-def check(groups, s_dir, r_dir, d_dir, practice, p):",
+   "+def check(groups, s_dir, r_dir, d_dir, practice, p, folds, seal):",
+   "@@ -8 +8 @@",
+   "-    if r != neighbours(s): raise ValueError(\"R isn't in the groups of the hash\")",
+   "+    if r != sealed_r(folds, seal): raise ValueError(\"R isn't in the sealed order reading_R\")",
+   "@@ -15 +15 @@",
+   "-    if files[\"D\"] != files[\"S\"]: raise ValueError(\"S, read again with its logits (D), isn't bit-identical to S\")",
+   "+    d_blocks = reread(s_dir, d_dir, s, cut_ids(a, b, size), size)          # D is exactly S's blocks with a cut ID, byte for byte",
+   "@@ -17 +17 @@",
+   "-    out = dict(groups=sha(groups), group=size, S=files[\"S\"], R=files[\"R\"], D=files[\"D\"], practice=dict(reading=first, again=sha(p / \"again.jsonl\"), parity=sha(p / \"practice.json\"), reference=sha(p / \"practice_ref.jsonl\"))); bad = []",
+   "+    out = dict(groups=sha(groups), group=size, S=files[\"S\"], R=files[\"R\"], D=files[\"D\"], D_blocks=d_blocks, practice=dict(reading=first, again=sha(p / \"again.jsonl\"), parity=sha(p / \"practice.json\"), reference=sha(p / \"practice_ref.jsonl\"))); bad = []"
+  ],
+  "call_sites_that_now_mean_groups_v6.py": [
+   "the part s1_groups_cv_and_gate1",
+   "the execution step 1.2",
+   "bar0_groups_exactness",
+   "carried_over_exactness_guards 1 and 2, guard 2 being also Stage 2's precondition"
+  ],
+  "call_sites_without_change": [
+   "g1_v6_screen_summary.py and g1_v6_gate_and_price.py read only fields of the record whose form is unchanged",
+   "the choice of the cut and the count of moved answers still come from groups.py itself"
+  ]
+ },
+ "added_check": {
+  "part": "s1_position_check_practice",
+  "when": "in Slot 1A, after the rehearsal and before S",
+  "limit_s": 300,
+  "stop": "STAGE1_POSITION_STOP.sentinel; Stage 1 stops before S; no second try",
+  "what": "The 48 practice questions in the order group 3, 2, 1, in one start with D's binary, settings and flags. Group 1, read third, must have the same answer-line bytes, state-row bytes and positions as in Stage 0's reading s0_chip_answers_g16_f32, where it was read first.",
+  "why": "D reads a block at another place of the input than S did. Ruling 2 rests on the reader giving the same bits at both places. No chip run had shown that."
+ },
+ "interpretations": [
+  {
+   "subject": "the practice folders that groups.py reads",
+   "text": "Byte copies of Stage 0's files, each checked against the pass file of the part that wrote it: price1_g16_group1 is s0_chip_clean_timing_g16_f32, again is s0_chip_answers_g16_f32, practice.json is the Stage 0 parity report, practice_ref.jsonl is the output of s0_cpu_score_chip_path_g16_f32. At groups of 16 there is no _rest file. groups.json is {\"group\": 16}.",
+   "end_to_end_check": {
+    "file": "parity_after_0c.sh",
+    "sha256": "6a5c0316807b0ccb79f12c2df4678cc4534310363e8cd975ae67bb524e6bbc1c",
+    "what": "After s0_gate0_parity_and_price_check, groups.py's own parity() reads the report that the real check_answer_vs_ref.py wrote for practice group 1, and the two chip readings of that group are compared byte for byte. Processor only, in bwrap with --dev /dev and no network; it writes nothing and ends after at most 60 s. It is a request of its own and runs only after its own yes.",
+    "its_tests": "pkg17-delivery/tests/test_parity_after_0c.py"
+   }
+  },
+  {
+   "subject": "the Yes/No question of the 400",
+   "text": "The plan names no text. All 48 practice rows of Stage 0 carry the prompt's yes_no_ask_text_if_no_end_message. The 400 must ask the same way. This is checked before S by a count of their rows: 400 of 400 must carry the practice value, with max_tokens 12. The reader drops the first token of this text only if it is a stop token, the answer's last token is the same one, and the answer was not cut off at max_tokens. So the text differs from yes_no_ask_text_after_end_message only for answers that don't end on <|end_message|> (cut at 12 tokens, or stopped on another stop token). The plan's \"--yes-no\" is no flag of the reader. The reader does take --yes-no-ask-ids and --yes-no-ask-text as defaults; Stage 0 switched the question on through the fields of each input row instead, and Stage 1 does the same.",
+   "reader_lines": {
+    "file": "inkling_reader.cpp",
+    "sha256": "92e768689589751429f082c40d1e77ab1e5b362a3ba7e64cd45514325e8a0e67",
+    "the dropped token": "3888-3894",
+    "the stop tokens": "3543-3545 and --stop-token-ids",
+    "the two flags": "1441-1442",
+    "the fields of a row": "2682-2683"
+   }
+  },
+  {
+   "subject": "the size of D in the disk gate before D",
+   "text": "The largest of three figures: written tokens x 804,352 bytes; the same scaled by Stage 0's measured bytes per written token; (written tokens + questions) x 804,352, for one Yes/No row each. All three are recorded."
+  },
+  {
+   "subject": "what the driver leaves to the host",
+   "text": "stage1-cv5, the screen summary and the Stage 1 gate. The driver opens no key and deletes nothing."
+  }
+ ],
+ "evidence": [
+  {
+   "what": "both conflicts, shown with groups.py's own fixture and split_v6.py on made-up IDs; repeated by the host with identical output",
+   "files": {
+    "groups_conflicts.py": "e806adab0a45ad18393b855dcdd35b1434a4f6bb9f684bd41e5611568c39e02b",
+    "split_v6.py": "1ebcaf30cffca3b9165bba3d928b967dead4decbb18d2ca5acdd5185eae3b4dc",
+    "output.txt": "703dc0d4c641c8e998439e29dbc6376689a7f5d5e90bf1eafbac77ec5db6e7fe"
+   }
+  },
+  {
+   "what": "On a processor build of the reader with a made-up model, 48 made-up questions in 3 blocks: seven selections and orders of blocks, read with logits, against the full reading. 0 answer lines and 0 state rows differ, with openings of 40 and 300 tokens and 1 and 8 threads. This is evidence for the reader's logic only, not for the chip.",
+   "files": {
+    "position.py": "6ae12051dd7b2fab95b792d0fb2d400749465198547661c4ad5b6137c54d9f0d",
+    "output.txt": "518bad6e36d81647e05c74eae0f187aa6a93fb9b70a684522e7e1512b787e0b8"
+   }
+  },
+  {
+   "what": "counts made from the sealed IDs alone, before any reading: with the sealed R no question keeps more than 3 of its 15 neighbours; the 16 questions of the hash sample lie in 13 blocks, so D holds at most 19 (13, two for the shortest and the longest question, four for moved answers)"
+  }
+ ],
+ "disclosed": [
+  "The first ruling considered a D of all 25 blocks, which groups.py would have accepted unchanged. It was declined because the plan says to read only the blocks with a cut ID.",
+  "The disk gate before D, from the operations table, runs as its own step of at most 60 s, s1_pre_D_exact_byte_gate. A refusal is a pause, not D's try: only non-evidence files may be freed, never S, R, the seal or the model file; nothing of S or R is read meanwhile but hashes, sizes and the token counts the gate needs; and D then starts once under a new written go from the independent reviewer and the machine's gatekeeper, asked for the same way whatever S shows. If the gate refuses again, if no go comes within 24 hours of S's end, or if D stops on the disk floor, Stage 1 ends as no_verdict_disk: no third try, no key opened, no Stage 2, and no verdict is drawn. It changes no limit of the plan."
+ ],
+ "lesson": "A check that is carried over from a closed plan is run on a made-up example of the new plan's own orders and files before the plan is frozen. Both conflicts would have shown.",
+ "readme_erratum_sentence": "Erratum 3, before any reading of the 400: two tests in the carried-over groups check could not pass for a run that follows the plan (the order of R, and a D of only some blocks); replaced by the sealed order and a byte-for-byte check of exactly those blocks; one practice check added, no limit changed.",
+ "changed_files_in_gamma": [],
+ "added_files_in_gamma": [
+  {
+   "file": "G1_V6_ERRATUM_3.json",
+   "new_sha256": "pinned in g1-plan-v6.5.8.sha256"
+  }
+ ],
+ "package": "pkg17: pkg16.10 with new files, Stage 1 parts in the driver and Stage 1 entries in the slot table. Without its marked blocks the driver is pkg16.10's, byte for byte. The driver pins g1-plan-v6.5.8.sha256, so no Stage 1 part starts without this erratum."
+}
